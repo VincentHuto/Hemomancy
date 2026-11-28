@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
@@ -13,6 +12,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+/**
+ * A Living Staff weapon form's memory (weapon forms in the moveset, 2026-11-28): known, never equipped, and never cast.
+ * G flicks the form of the Temper set at the Staff Cradle out of the Staff ({@code FormFlick}); this memory is only
+ * what says the player has learned it.
+ */
 public class StaffWeaponFormManip extends BloodManipulation {
 	private final DeferredHolder<Item, Item> formItem;
 
@@ -22,20 +26,21 @@ public class StaffWeaponFormManip extends BloodManipulation {
 		this.formItem = formItem;
 	}
 
+	/** A form is flicked with G, never cast. */
+	@Override
+	protected boolean canPerformAction(Player player, ItemStack heldItemMainhand, float chargeTicks) {
+		return false;
+	}
+
 	@Override
 	public void getAction(Player player, Level world, ItemStack heldItemMainhand, BlockPos position) {
-        try (var schoolCast = com.vincenthuto.hemomancy.common.damage.SchoolDamage.cast(this, player, 1)) {
-
-        // The morph itself sends the conjure cue (LivingStaffWeaponFormHelper.syncMorph), whichever path changed the form.
-        LivingStaffWeaponFormHelper.applySelection(player, this);
-	        }
-    }
+	}
 
 	public DeferredHolder<Item, Item> getFormItem() {
 		return formItem;
 	}
 
-	/** Conjuring a tool is not a school's effect: it burns no Temper. */
+	/** A form's memory casts nothing: it burns no Temper (the flick burns its own). */
 	@Override
 	public boolean chargesTemper() {
 		return false;

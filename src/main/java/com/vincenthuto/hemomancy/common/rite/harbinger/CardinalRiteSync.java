@@ -181,7 +181,8 @@ public final class CardinalRiteSync {
 								.mapToInt(net.minecraft.world.level.block.Block::getId).toArray() : new int[0],
 						rite.getPhase() == CardinalRitePhase.SUBJECT_FEEDING ? rite.subjectFill()
 								: rite.isWorkingCraft() ? 1.0F : 0.0F)
-				.withStaffRings(plantedStaffRings(level, rite, caster));
+				.withStaffRings(plantedStaffRings(level, rite, caster))
+				.withStaffVisual(plantedStaffVisual(level, rite));
 	}
 
 	/**
@@ -193,6 +194,12 @@ public final class CardinalRiteSync {
 		int stamped = rite.escrowedStaffRings(level.registryAccess());
 		if (stamped >= 0) return stamped;
 		return caster == null ? 0 : com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowth.ring(caster);
+	}
+
+	/** The planted Staff's fitting look, from the escrowed Staff's own component; 0 when no Staff stands in the Focus. */
+	private static int plantedStaffVisual(ServerLevel level, ActiveCardinalRite rite) {
+		if (!rite.hasEscrowedStaff() || !rite.isStaffImpactReached()) return 0;
+		return rite.escrowedStaffVisual(level.registryAccess());
 	}
 
 	private static Component sacrificeLine(ActiveCardinalRite rite) {

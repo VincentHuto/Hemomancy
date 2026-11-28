@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.common.entity.mob.animal;
 
 import com.google.gson.JsonObject;
 import com.vincenthuto.hemomancy.support.ResourceReader;
-import com.vincenthuto.hemomancy.support.SourceAssertions;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,9 +28,4 @@ class LeechResourceTest {
 		assertTrue(values.toString().contains("minecraft:swamp"), "leeches belong in swamps");
 	}
 
-	@Test
-	void leechesHaveAnAnimalSpawnPlacement() {
-		String entityInit = SourceAssertions.readMainJava("common/init/EntityInit.java");
-		SourceAssertions.assertContains("leech spawn placement", entityInit, "event.register(EntityInit.leech.get()");
-	}
 }

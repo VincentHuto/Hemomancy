@@ -1,0 +1,67 @@
+{
+  "type": "hemomancy:cardinal_rite_recipe",
+  "id": "hemomancy:cardinal_rite/working/staff_cradle",
+  "bloodCost": 0,
+  "riteType": "greater",
+  "purpose": "making",
+  "required_degree": 3,
+  "rankup": false,
+  "riteName": "Working of the Staff Cradle",
+  "riteDescription": "Build the Staff Cradle beside the Cardinal Focus, feed it, and let the Working floor take it.",
+  "floor": "hemomancy:working_greater",
+  "medium": {
+    "item": "hemomancy:sanguine_formation"
+  },
+  "brazier_signature": [
+    {
+      "ingredient": {
+        "item": "minecraft:bone"
+      },
+      "count": 2
+    }
+  ],
+  "subject": {
+    "pattern": [
+      [
+        " K ",
+        " T ",
+        "LTL"
+      ]
+    ],
+    "key": {
+      "K": {
+        "block": "minecraft:bone_block"
+      },
+      "T": {
+        "block": "hemomancy:hematic_iron_block"
+      },
+      "L": {
+        "block": "hemomancy:dark_lacquer_planks"
+      }
+    },
+    "feed": 100
+  },
+  "result": {
+    "id": "hemomancy:staff_cradle"
+  },
+  "ceremony": {
+    "profile": "simple",
+    "anchors": [],
+    "support_sockets": [],
+    "waves": [],
+    "guaranteed_waves": [],
+    "fragile_offsets": [],
+    "target_duration_ticks": 600,
+    "focus": "living_staff",
+    "required_helpers": 0,
+    "helper_roles": [],
+    "still_interval_ticks": 0,
+    "atmosphere": {
+      "fog": "faint",
+      "lightning": false,
+      "dome": false
+    },
+    "failure": "safe_retry",
+    "culmination": "forging"
+  }
+}

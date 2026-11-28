@@ -210,7 +210,7 @@ public final class HarbingerArtificerDialogueTrees {
 				"hemomancy.artificer.grafts.line2",
 				"hemomancy.artificer.grafts.line3",
 				"hemomancy.artificer.grafts.rings",
-				"hemomancy.artificer.grafts.pickaxe"
+				"hemomancy.artificer.grafts.forms"
 		), List.of(new DialogueOption("hemomancy.dialogue.artificer.option.leave", null, null)));
 	}
 

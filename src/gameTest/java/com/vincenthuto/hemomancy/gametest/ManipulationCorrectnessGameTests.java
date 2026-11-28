@@ -156,7 +156,8 @@ public final class ManipulationCorrectnessGameTests {
                     h.assertTrue(com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper.getCrimsonMasteryMultiplier(p) > 1, "Mastery fixture did not increase damage");
                 }
                 for (int health : new int[]{20, 100, 1000}) {
-                    var boss = EntityType.WITHER.create(h.getLevel());
+                    // A Wither takes no effect, so it can carry no Rime for the Bloom to spend; the Warden is a boss that can.
+                    var boss = EntityType.WARDEN.create(h.getLevel());
                     boss.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
                     boss.getAttribute(Attributes.ARMOR).setBaseValue(0);
                     boss.setHealth(health);
@@ -165,6 +166,8 @@ public final class ManipulationCorrectnessGameTests {
                     h.getLevel().addFreshEntity(boss);
                     try {
                         var bloom = ManipulationInit.osseous_bloom.get();
+                        com.vincenthuto.hemomancy.common.damage.SchoolStates.apply(p, boss,
+                                com.vincenthuto.hemomancy.common.damage.SchoolState.RIME, 200, 3);
                         bloom.getAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition());
                         float raw = health * .25F * (float) com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper.getCrimsonMasteryMultiplier(p);
                         float adjusted = TemperAffinityRules.adjustManipulationDamage(p, boss, bloom, raw);
@@ -301,6 +304,8 @@ public final class ManipulationCorrectnessGameTests {
                 h.getLevel().addFreshEntity(target);
                 try {
                     var bloom = ManipulationInit.osseous_bloom.get();
+                    com.vincenthuto.hemomancy.common.damage.SchoolStates.apply(p, target,
+                            com.vincenthuto.hemomancy.common.damage.SchoolState.RIME, 200, 3);
                     bloom.getAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition());
                     float scaled = TemperAffinityRules.adjustManipulationDamage(p, target, bloom, health * .25F);
                     // CB-8: a body over 100 max health takes at most 20 a bloom; 100 and under scale freely.

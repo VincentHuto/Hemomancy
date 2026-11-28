@@ -77,9 +77,10 @@ public final class CastingAnimationManager {
         var known=HemoCapabilityAccess.getKnownManipulations(player);
         return player.isAlive()
                 && !com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis.blocksActions(player)
-                && known!=null && known.getSelectedMemoryRef().kind()==MemoryEntryKind.MANIPULATION
-                && known.getSelectedManip()!=null
-                && known.getSelectedManip().getName().equals(manipulation.getName())
+                && known!=null
+                && (known.getSelectedMemoryRef().kind()==MemoryEntryKind.MANIPULATION
+                        && known.getSelectedManip()!=null
+                        && known.getSelectedManip().getName().equals(manipulation.getName()))
                 && manipulation.isEquippedCastReady(player, known);
     }
     private static boolean canPresentStillArt(ServerPlayer player,StillArt art) {

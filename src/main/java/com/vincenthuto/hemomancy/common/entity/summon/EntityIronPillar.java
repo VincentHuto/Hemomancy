@@ -36,6 +36,8 @@ public class EntityIronPillar extends FerricConstructEntity {
 	private boolean magnetic;
 	private int lifeTicks = 120;
 	private final java.util.Set<java.util.UUID> pulled = new java.util.HashSet<>();
+	/** Bodies pinned by their needles (blood moveset, stage 3): entity id to the game tick the pin ends. */
+	private final java.util.Map<Integer, Long> pinned = new java.util.HashMap<>();
 
 	public EntityIronPillar(EntityType<? extends EntityIronPillar> type, Level worldIn) {
 		super(type, worldIn);
@@ -44,7 +46,7 @@ public class EntityIronPillar extends FerricConstructEntity {
 
 	public EntityIronPillar(EntityType<? extends EntityIronPillar> type, Level worldIn, LivingEntity creator) {
 		super(type, worldIn);
-		this.creator = creator;
+		setCreator(creator);
 	}
 
 	@Override
@@ -130,6 +132,12 @@ public class EntityIronPillar extends FerricConstructEntity {
 				target == getCreator());
 	}
 
+	/** The game tick {@code body}'s needle pin against this pillar ends, or -1 when it is not pinned; for tests. */
+	public long pinnedUntil(LivingEntity body) {
+		Long until = pinned.get(body.getId());
+		return until == null ? -1L : until;
+	}
+
 	public boolean attracts(LivingEntity target, java.util.UUID owner) {
         return isAlive() && isMagnetic() && getCreator() != null && getCreator().getUUID().equals(owner)
                 && distanceToSqr(target) <= MAGNETIC_RADIUS * MAGNETIC_RADIUS && isMagneticTarget(target);
@@ -142,12 +150,32 @@ public class EntityIronPillar extends FerricConstructEntity {
 			return;
 		}
 		if (!level().isClientSide) pulled.add(target.getUUID());
-		double strength = (distance <= MAGNETIC_PIN_RADIUS ? 0.08D : 0.22D);
-        if (target.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.lodestone)) strength *= 1.5;
+		// A body pinned by its needles is held where it is, its motion cut, until the pin ends.
+		Long pinnedUntil = pinned.get(target.getId());
+		if (pinnedUntil != null && level().getGameTime() < pinnedUntil) {
+			target.setDeltaMovement(target.getDeltaMovement().scale(com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedleRules.PIN_MOTION));
+			target.hurtMarked = true;
+			return;
+		}
+		int needles = com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedles.count(target);
+		// Bare 1, on Lodestone 1.5, and 0.15 more for each needle lodged in the body.
+		double strength = (distance <= MAGNETIC_PIN_RADIUS ? 0.08D : 0.22D)
+				* com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedleRules.pillarMultiplier(
+						target.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.lodestone), needles);
         strength *= 1 - target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
         Vec3 pull = toAnchor.normalize().scale(strength);
 		target.setDeltaMovement(target.getDeltaMovement().add(pull).multiply(0.72D, 0.92D, 0.72D));
 		target.hurtMarked = true;
+		// Drawn in, a needled body is pinned against the iron ten ticks a needle, its needles spent. "Drawn in" is read
+		// across the ground from the pillar's axis: the anchor stands 1.26 above the pillar's foot, so a body standing
+		// on the same floor is never within the pin radius of it, however close it is drawn.
+		double across = Math.hypot(target.getX() - getX(), target.getZ() - getZ());
+		if (!level().isClientSide && needles > 0
+				&& across <= com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedleRules.PIN_RADIUS) {
+			pinned.put(target.getId(), level().getGameTime()
+					+ com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedleRules.pinTicks(needles));
+			com.vincenthuto.hemomancy.common.manipulation.ferric.LodgedNeedles.spendAll(target);
+		}
 	}
 
 	/** Player-cast magnetism ends by slamming everything it drew in against the iron: a direct Ferric hit. */

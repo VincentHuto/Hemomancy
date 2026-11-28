@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * The numbers and shapes of the Staff's projection mining (core-loop Track 8), free of Minecraft types so they are
  * tested on the JVM. Lode Draw crawls an ore lode one block a pulse and breaks what it reached on release; Hematic
- * Hewing cuts a set shape out of the struck face each pulse. Both cost more blood per block than the pickaxe form's
+ * Hewing cuts a set shape out of the struck face each pulse. Both cost more blood per block than the Axe form's
  * {@code LivingDigRules}: they trade blood for time, and their drops are always plain.
  */
 public final class StaffMiningRules {
@@ -16,7 +16,7 @@ public final class StaffMiningRules {
 	public static final double LODE_BLOOD_PER_PULSE = 12.0D;
 	public static final int LODE_CADENCE = 10;
 	/**
-	 * Hematic Hewing: one cut a second, priced 2 mL a hardness point for each block cut (the pickaxe's
+	 * Hematic Hewing: one cut a second, priced 2 mL a hardness point for each block cut (the Axe's
 	 * {@link LivingDigRules#bloodPerBlock}), never less than this floor (CB-20, NQ-04-14).
 	 */
 	public static final double HEW_MIN_BLOOD_PER_CUT = 36.0D;
@@ -49,7 +49,7 @@ public final class StaffMiningRules {
 
 	/**
 	 * The lode a crawl reaches in one pulse: one block, slowed by a dry pulse's weaker work but never sped up by the
-	 * Staff, so the price per block stays above the pickaxe's.
+	 * Staff, so the price per block stays above the Axe's.
 	 */
 	public static double lodeBlocksPerPulse(double workScale) {
 		if (!Double.isFinite(workScale)) return 1.0D;

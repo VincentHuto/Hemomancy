@@ -3,6 +3,10 @@ package com.vincenthuto.hemomancy.common.manipulation.verb;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncVerbPresence;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,7 +23,8 @@ import java.util.UUID;
 
 /**
  * What another player's client needs to draw a caster's verb where the caster's own client does: both verbs' reach,
- * the active verb and the selected manipulation ({@link PacketSyncVerbPresence}). Sent to the caster's trackers when a
+ * the active verb, the manipulation answering it, the Staff's grip and the held weapon-grip slot
+ * ({@link PacketSyncVerbPresence}). Sent to the caster's trackers when a
  * channel opens, then every {@link #REFRESH_TICKS} while it is held but only when something changed, and to a player
  * who starts tracking a caster mid-channel. Nothing is computed for an idle player or one whose blood sleeps, so no
  * player is given state they did not have.
@@ -66,9 +71,28 @@ public final class VerbPresence {
 	public static Optional<PacketSyncVerbPresence> presence(Player player) {
 		if (!player.isUsingItem() || !HemoCapabilityAccess.getBloodVolume(player).isActive()) return Optional.empty();
 		if (VerbChannel.channelling(player).isEmpty()) return Optional.empty();
-		String selected = SculptingDispatcher.selectedManipulation(player).map(BloodManipulation::getName).orElse("");
+		MovesetSlot heldSlot = MovesetHolds.held(player);
+		// In the weapon grip an onlooker draws the held slot's move, so it is sent by its owner (blood moveset, stage 1).
+		// Elsewhere it is the memory that is answering, selected or not (stage 2), since an onlooker cannot know what the
+		// caster knows.
+		String selected = Moveset.weaponGrip(player) || FormGuard.channelling(player)
+				? Moveset.held(player, heldSlot).map(SculptingDispatcher.Selected::manipulation).map(BloodManipulation::getName).orElse("")
+				: answering(player);
 		return Optional.of(new PacketSyncVerbPresence(player.getId(), (float) VerbReach.of(player, Verb.PROJECT),
-				(float) VerbReach.of(player, Verb.ABSORB), VerbChannel.activeVerb(player), selected));
+				(float) VerbReach.of(player, Verb.ABSORB), VerbChannel.activeVerb(player), selected, Moveset.grip(player),
+				heldSlot));
+	}
+
+	/**
+	 * The memory answering {@code player}'s verb outside the weapon grip: the open session's, or else the selected tool
+	 * memory's; blank when neither.
+	 */
+	private static String answering(Player player) {
+		if (player instanceof ServerPlayer server) {
+			SculptingSessions.Session session = SculptingSessions.current(server);
+			if (session != null) return session.manipulation();
+		}
+		return SculptingDispatcher.selectedTool(player).map(BloodManipulation::getName).orElse("");
 	}
 
 	public static void clearSessionState() {

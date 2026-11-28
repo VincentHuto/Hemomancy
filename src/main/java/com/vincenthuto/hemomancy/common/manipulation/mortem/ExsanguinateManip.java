@@ -41,7 +41,7 @@ public class ExsanguinateManip extends BloodManipulation {
 
 	private static final double RADIUS = 10.0;
 	/** Target must be at or below this fraction of max health. */
-	private static final float HP_THRESHOLD_FRACTION = 0.30f;
+	public static final float HP_THRESHOLD_FRACTION = 0.30f;
 	/** Damage multiplier applied to the target's current health. */
 	private static final float DRAIN_DAMAGE_MULTIPLIER = 1.5f;
 	/** Share of the blood paid for the cast that an execution returns (LP-7). */
@@ -58,6 +58,12 @@ public class ExsanguinateManip extends BloodManipulation {
 	}
 
 	private Optional<LivingEntity> target(Player player) {
+		// The Hunger's wrench (blood moveset, stage 3) casts this through the tether, at the drunk body alone.
+		if (MortemAim.aiming()) {
+			return Optional.ofNullable(MortemAim.current()).filter(e -> ManipulationCombatHelper.canHarm(player, e)
+					&& !com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates.NOBLOOD.test(e)
+					&& e.getHealth() <= e.getMaxHealth() * HP_THRESHOLD_FRACTION);
+		}
 		AABB searchBox = new AABB(player.blockPosition()).inflate(RADIUS);
 		List<LivingEntity> nearby = player.level().getEntitiesOfClass(LivingEntity.class, searchBox,
 				e -> ManipulationCombatHelper.canHarm(player, e) && !com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates.NOBLOOD.test(e));

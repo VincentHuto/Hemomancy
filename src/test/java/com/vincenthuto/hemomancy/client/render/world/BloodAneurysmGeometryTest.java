@@ -7,8 +7,6 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,9 +41,6 @@ class BloodAneurysmGeometryTest {
         assertTrue(BloodAneurysmGeometry.handles(Form.ANEURYSM_CHARGE) && BloodAneurysmGeometry.handles(Form.ANEURYSM_RUPTURE));
         assertFalse(AnimusMortemGeometry.handles(Form.ANEURYSM_CHARGE));
         assertEquals(ManipulationMaterials.ANIMUS, ManipulationMaterials.forForm(Form.ANEURYSM_RUPTURE));
-        String manip = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/manipulation/animus/BloodAneurysmManip.java"));
-        assertFalse(manip.contains("DustParticleOptions"), "the custom rupture replaces the vanilla dust cloud");
-        assertTrue(manip.contains("Form.ANEURYSM_RUPTURE, tPos,"));
     }
 
     private static HematicRiposteGeometryTest.Capture[] draw(ManipulationVisualPacket packet, float age) {

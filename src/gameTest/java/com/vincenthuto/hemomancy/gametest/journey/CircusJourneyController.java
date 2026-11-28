@@ -97,8 +97,9 @@ public final class CircusJourneyController {
 			case ATTENTION -> require(stage, (CircusPlayerProgress.challenges(player) & 1) != 0,
 					"Complete the neutral peacock-spider attention act.");
 			case ACTS -> require(stage, LIBERATION.equals(mode(player))
-					|| (CircusPlayerProgress.challenges(player) & CircusRouteRules.ALL_CHALLENGES) == CircusRouteRules.ALL_CHALLENGES,
-					"Complete all four controlled acts.");
+					|| (CircusPlayerProgress.challenges(player) & CircusRouteRules.SUCCESSION_CHALLENGES)
+							== CircusRouteRules.SUCCESSION_CHALLENGES,
+					"Complete the three Succession acts.");
 			case FINALE -> require(stage, CircusPlayerProgress.route(player) == completedRoute(player), "Finish the Ringmaster encounter.");
 			case REWARD -> require(stage, CircusJourneyAutomation.hasReward(player, mode(player)), "The route reward was not awarded.");
 			case COMPLETE -> new CircusJourneyResult(true, stage, "Ready to restore the snapshot.");

@@ -1,7 +1,5 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.equipment.HarbingerEquipmentType;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.equipment.IHarbingerEquipment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -10,7 +8,11 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class LivingStaffFittingItem extends Item implements IHarbingerEquipment {
+/**
+ * A model-changing fitting for the Living Staff's head, seated at the Staff Cradle, where it is stored on the Staff
+ * ({@link LivingStaffFittingHelper}). Cosmetic: it does nothing else.
+ */
+public class LivingStaffFittingItem extends Item {
 	private final int staffVisualId;
 
 	public LivingStaffFittingItem(Properties properties, int staffVisualId) {
@@ -20,11 +22,6 @@ public class LivingStaffFittingItem extends Item implements IHarbingerEquipment 
 
 	public int getStaffVisualId() {
 		return staffVisualId;
-	}
-
-	@Override
-	public HarbingerEquipmentType getHarbingerEquipmentType() {
-		return HarbingerEquipmentType.FITTING;
 	}
 
 	@Override

@@ -10,9 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class LivingTorchRenderPlacementTest {
 	@Test
-	void authoredEmitterIsTheFlameTipRatherThanTheModelCenter() {
-		assertEquals(27.5F / 16.0F, LivingTorchRenderPlacement.TIP_LOCAL_Y, 0.0001F);
-		assertTrue(LivingTorchRenderPlacement.TIP_LOCAL_Y > 1.5F);
+	void authoredEmitterSitsJustAboveTheCoals() {
+		assertEquals(new Vec3(0.0D, 15.75D / 16.0D, 0.0D),
+				LivingTorchRenderPlacement.tipFromCurrentPose(new PoseStack(), Vec3.ZERO));
 	}
 
 	@Test
@@ -22,6 +22,6 @@ final class LivingTorchRenderPlacementTest {
 				poseStack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
 		Vec3 tip = LivingTorchRenderPlacement.tipFromCurrentPose(poseStack, Vec3.ZERO);
 		assertTrue(tip.distanceTo(Vec3.ZERO) > 0.75D,
-				"the transformed flame tip must not collapse to the camera/crosshair origin");
+				"the transformed coal-bed emitter must not collapse to the camera/crosshair origin");
 	}
 }

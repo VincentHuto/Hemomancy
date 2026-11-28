@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.capability.player.harbinger.circus;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.entity.summon.puppeteer.PuppeteerSummonTrialEvents;
 import com.vincenthuto.hemomancy.common.mission.circus.CircusCurriculum;
+import com.vincenthuto.hemomancy.common.mission.circus.CircusSchoolRules;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,9 +37,14 @@ public final class CircusApprenticeshipProgress {
         return CircusCurriculum.instructionSatisfied(state(player).getBoolean("taught." + summon), knows(player, summon));
     }
 
+    /** Whether {@code teacher} refuses to school {@code player}: the pact's own Unstained check (D-31, faculty). */
+    public static boolean refusedPupil(Player player, String teacher) {
+        return CircusSchoolRules.refusesPupil(teacher, com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.turnsAway(player));
+    }
+
     public static boolean teach(ServerPlayer player, String summon) {
         var lesson = CircusCurriculum.lesson(summon).orElse(null);
-        if (lesson == null || !player.isAlive() || player.isSpectator()
+        if (lesson == null || refusedPupil(player, lesson.teacher()) || !player.isAlive() || player.isSpectator()
                 || !ProgressionGates.hasDegree(player, lesson.degree())
                 || !ProgressionGates.isBloodActive(player)) return false;
         state(player).putBoolean("taught." + summon, true);

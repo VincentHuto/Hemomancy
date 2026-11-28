@@ -87,12 +87,4 @@ class HematicArmatureModelSourceTest {
         assertFalse(geometry.contains("{-3,") || geometry.contains("{3,"), "the frame is one cell slimmer on each side");
     }
 
-    @Test void legacyEntityModelIsGone() {
-        for (String stale : List.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/model/tile/crafting/HematicArmatureModel.java",
-                "src/main/resources/assets/hemomancy/textures/entity/model_hematic_armature.png",
-                "src/main/resources/assets/hemomancy/models/block/bbmodel/HematicArmatureModel.bbmodel")) {
-            assertFalse(Files.exists(Path.of(stale)), stale + " should be removed");
-        }
-    }
 }

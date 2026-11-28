@@ -72,8 +72,10 @@ public abstract class FerricConstructEntity extends BloodConstructEntity {
         if (creator != null && creator.isAlive() && creator.level() == level()) return creator;
         creator = null;
         var id = entityData.get(OWNER);
-        if (id.isPresent() && level() instanceof ServerLevel server && server.getEntity(id.get()) instanceof LivingEntity living)
-            creator = living;
+        if (id.isEmpty()) return null;
+        // A player maker is found the same way on both sides, so a client reads the maker a server does (Mending's claim).
+        if (level().getPlayerByUUID(id.get()) instanceof Player player) creator = player;
+        else if (level() instanceof ServerLevel server && server.getEntity(id.get()) instanceof LivingEntity living) creator = living;
         return creator;
     }
 

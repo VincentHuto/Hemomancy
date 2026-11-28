@@ -17,7 +17,7 @@ public final class HarbingerRecipeMapDefinitions {
 	/** The machines made as Working crafts; every other crafting entry is a floorless Blood Structure. */
 	private static final Set<String> WORKING_CRAFTS = Set.of(
 			"resonant_forge", "scarlet_vanity", "somatic_loom", "mycelial_lantern", "fungal_implantation_pylon",
-			"sporitic_thurible", "enzymatic_scriptorium", "mnemonic_reliquary", "somnolent_seat",
+			"sporitic_thurible", "enzymatic_scriptorium", "mnemonic_reliquary", "staff_cradle", "somnolent_seat",
 			"mason_effigy", "runic_chisel_station", "dendritic_distributor", "morphling_incubator",
 			"morphling_cradle", "vacant_effigy", "sanguine_monolith", "covenant_throne", "vascular_effigy");
 
@@ -80,7 +80,7 @@ public final class HarbingerRecipeMapDefinitions {
 
 		registerCrafting("Floorless Crafts", "dried_gourd", "hematic_iron_block", "iron_brazier", "liber_sanguinum",
 				"living_staff", "vial_centrifuge", "ghastly_alembic", "hematic_stake", "mycelial_synapse");
-		registerCrafting("Apparatus", "mnemonic_reliquary", "somatic_loom", "sporitic_thurible", "morphling_incubator",
+		registerCrafting("Apparatus", "mnemonic_reliquary", "staff_cradle", "somatic_loom", "sporitic_thurible", "morphling_incubator",
 				"morphling_cradle", "mycelial_lantern");
 		registerCrafting("Ritual Infrastructure", "runic_chisel_station", "dendritic_distributor",
 				"sanguine_monolith", "covenant_throne");

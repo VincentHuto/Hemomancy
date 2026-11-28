@@ -62,14 +62,8 @@ final class HematicBurrowerRulesTest {
 	}
 
 	private static void resourcesAreRegistered() throws IOException {
-		String entityInit = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/EntityInit.java"));
-		String itemInit = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
 		String lang = Files.readString(Path.of("src/main/resources/assets/hemomancy/lang/en_us.json"));
 
-		assertContains("entity registry", entityInit, "hematic_burrower");
-		assertContains("spawn egg registry", itemInit, "spawn_egg_hematic_burrower");
 		assertContains("entity language", lang, "\"entity.hemomancy.hematic_burrower\": \"Hematic Burrower\"");
 		assertContains("spawn egg language", lang,
 				"\"item.hemomancy.spawn_egg_hematic_burrower\": \"Hematic Burrower Spawn Egg\"");

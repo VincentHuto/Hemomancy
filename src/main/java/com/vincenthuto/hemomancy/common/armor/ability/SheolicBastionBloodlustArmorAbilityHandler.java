@@ -22,9 +22,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -63,6 +65,8 @@ public final class SheolicBastionBloodlustArmorAbilityHandler {
 		player.setDeltaMovement(Vec3.ZERO);
 		player.fallDistance = 0.0F;
 		player.displayClientMessage(Component.translatable("message.hemomancy.sheolic_bastion_bloodlust_armor_ability_handler.bastion_stance").withStyle(ChatFormatting.DARK_RED), true);
+		// The stance opens by taking every school charge off the enemies around it (SS-11).
+		SheolicCharges.harvest(player);
 	}
 
 	public static boolean isBastionActive(ServerPlayer player) {
@@ -94,6 +98,14 @@ public final class SheolicBastionBloodlustArmorAbilityHandler {
 		}
 	}
 
+	/** An enemy the wearer kills gives up its school charges, read before {@code SchoolCombatEvents} clears them. */
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void onEnemyDeath(LivingDeathEvent event) {
+		if (event.getEntity().getKillCredit() instanceof ServerPlayer player && player != event.getEntity()) {
+			SheolicCharges.onKill(player, event.getEntity());
+		}
+	}
+
 	/** Defender stage of {@link com.vincenthuto.hemomancy.common.damage.DamageStages}. */
 	public static void onPlayerDamage(LivingDamageEvent.Pre event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) {
@@ -113,6 +125,8 @@ public final class SheolicBastionBloodlustArmorAbilityHandler {
 				player.clearFire();
 			}
 			if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker != player) {
+				// A hit that lands spends one of the attacker's school charges into a ward (SS-11).
+				if (event.getNewDamage() > 0.0F) SheolicCharges.onHit(player, attacker);
 				triggerCrimsonRetribution(player, attacker);
 			}
 		}

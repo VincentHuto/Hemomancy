@@ -1,6 +1,9 @@
 package com.vincenthuto.hemomancy.mixin.core;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vincenthuto.hemomancy.mixin.util.MixinHooks;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingAxeItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBaghnakhItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBladeItem;
@@ -22,12 +25,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import java.util.List;
 
 @Mixin(LivingEntity.class)
 public abstract class MixinLivingEntity extends Entity {
@@ -63,8 +68,7 @@ public abstract class MixinLivingEntity extends Entity {
 		if (item instanceof SilthmereGlaiveItem) return 16;
 		if (item instanceof LivingSickleItem) return LivingSickleItem.mode(stack) == LivingSickleMode.BLOOD_HOOK ? 14 : 9;
 		if (item instanceof SanguisLanceaItem || item instanceof AnnettasSanguisLanceaItem) return 12;
-		if (item instanceof LivingBladeItem || item instanceof LivingSpearItem || item instanceof LivingTorchItem
-				|| item instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingPickaxeItem) return 10;
+		if (item instanceof LivingBladeItem || item instanceof LivingSpearItem || item instanceof LivingTorchItem) return 10;
 		if (item instanceof AbsolutionDaggerItem) return 9;
 		if (item instanceof LivingBaghnakhItem) return 7;
 		return 6;
@@ -84,5 +88,17 @@ public abstract class MixinLivingEntity extends Entity {
 		if (adjusted != newFlag) {
 			this.setSharedFlag(7, adjusted);
 		}
+	}
+
+	/**
+	 * The Living Spear's lunge passes through Illuminated bodies (weapon forms in the moveset, 2026-11-28): the bodies
+	 * the spin touched, less the lit ones it passes, so vanilla stops only on a plain body. Wrapped, not redirected.
+	 */
+	@WrapOperation(method = "checkAutoSpinAttack", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"),
+			remap = false)
+	private List<Entity> hemomancy$lungePassesThroughLight(Level level, Entity self, AABB area,
+			Operation<List<Entity>> original) {
+		return LivingSpearLunge.passThrough((LivingEntity) (Object) this, original.call(level, self, area));
 	}
 }

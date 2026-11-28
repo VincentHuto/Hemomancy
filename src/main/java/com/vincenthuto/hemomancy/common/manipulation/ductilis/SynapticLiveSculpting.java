@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.verb.HeldSkills;
+import com.vincenthuto.hemomancy.common.manipulation.verb.ReceivesBlood;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
@@ -33,6 +34,9 @@ import java.util.Set;
  *
  * <p>The R cast does the same once. Held, the charge is kept up, which is what makes a flooded room or an iron floor a
  * weapon.
+ *
+ * <p>Since the blood moveset (stage 1) its two halves are attached apart: the jolt on a creature is Synaptic Jolt's
+ * weapon-grip heavy, and keeping a conductor live is its tool work on open-grip Projection.
  */
 public final class SynapticLiveSculpting implements VerbSculpting {
 	/** Blood a pulse costs before the cost ledger: 40 mL a second. */
@@ -42,18 +46,47 @@ public final class SynapticLiveSculpting implements VerbSculpting {
 	/** How long each pulse leaves a creature Disrupted. */
 	public static final int DISRUPTED_TICKS = 10;
 
+	private final boolean creatures;
+	private final boolean conductors;
+
+	/** Both halves: the jolt on a creature and the live conductor. */
+	public SynapticLiveSculpting() {
+		this(true, true);
+	}
+
+	public SynapticLiveSculpting(boolean creatures, boolean conductors) {
+		this.creatures = creatures;
+		this.conductors = conductors;
+	}
+
 	@Override
 	public Set<VerbTargetKind> wants() {
-		return EnumSet.of(VerbTargetKind.CREATURE, VerbTargetKind.BLOCK);
+		EnumSet<VerbTargetKind> kinds = EnumSet.noneOf(VerbTargetKind.class);
+		if (creatures) kinds.add(VerbTargetKind.CREATURE);
+		if (conductors) kinds.add(VerbTargetKind.BLOCK);
+		return kinds;
 	}
 
 	@Override
 	public boolean claims(Player player, VerbTarget target) {
 		return switch (target) {
-			case VerbTarget.Creature creature -> ManipulationCombatHelper.canHarm(player, creature.living());
-			case VerbTarget.Block block -> conductor(player.level(), block) != null;
+			case VerbTarget.Creature creature -> creatures && ManipulationCombatHelper.canHarm(player, creature.living());
+			case VerbTarget.Block block -> conductors && conductor(player.level(), block) != null;
 			default -> false;
 		};
+	}
+
+	/**
+	 * Unasked (blood moveset, stage 2): only the conductor half, on a conductor block or water. A struck block that
+	 * receives blood (the Iron Brazier is iron) is the dispatcher's to drop; a conductor reached through the struck face
+	 * is checked here, so a pour beside a brazier does not jolt it. A creature is never answered unasked: the jolt is the
+	 * weapon grip's heavy.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		if (!conductors || !(target instanceof VerbTarget.Block block)) return false;
+		BlockPos seed = conductor(player.level(), block);
+		return seed != null && (seed.equals(block.pos()) || !ReceivesBlood.test(player.level(), seed, player));
 	}
 
 	/**

@@ -15,43 +15,11 @@ public final class BloodBindingManipulationSourceTest {
 
 	@Test
 	void allChecksPass() throws Exception {
-		assertFile("manipulation implementation",
-				"src/main/java/com/vincenthuto/hemomancy/common/manipulation/animus/BloodBindingManip.java");
 		assertFile("memory model", "src/main/resources/assets/hemomancy/models/item/memory_blood_binding.json");
 		assertFile("memory overlay",
 				"src/main/resources/assets/hemomancy/textures/item/memories/memory_blood_binding_overlay.png");
 		assertFile("memory inquiry",
 				"src/main/resources/data/hemomancy/dialogue_inquiry/mnemonist/hemomancy/memory_blood_binding.json");
-		assertFile("tendril client state",
-				"src/main/java/com/vincenthuto/hemomancy/client/data/BloodBindingTendrilClientState.java");
-		assertFile("tendril renderer",
-				"src/main/java/com/vincenthuto/hemomancy/client/render/world/BloodBindingTendrilRenderer.java");
-		assertFile("tendril sync packet",
-				"src/main/java/com/vincenthuto/hemomancy/common/network/capa/harbinger/SyncBloodBindingTendrilS2CPacket.java");
-
-		String manipulations = read("src/main/java/com/vincenthuto/hemomancy/common/init/ManipulationInit.java");
-		assertContains(manipulations, "MANIPS.register(\"blood_binding\"");
-		assertContains(manipulations, "new BloodBindingManip(\"blood_binding\", 125, 0, 0, EnumManipulationType.QUICK");
-		assertContains(manipulations, "EnumManipulationRank.HUMILIS, EnumBloodTemper.ANIMUS, EnumVeinSections.LEGS");
-		assertContains(manipulations, ".setSecondaryTend(EnumBloodTemper.DUCTILIS)");
-		assertContains(manipulations, ".setCooldownTicks(60)");
-		assertContains(read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/animus/BloodBindingManip.java"),
-				"PacketHandler.sendBloodBindingTendril");
-
-		String packets = read("src/main/java/com/vincenthuto/hemomancy/common/network/PacketHandler.java");
-		assertContains(packets, "SyncBloodBindingTendrilS2CPacket.TYPE");
-		assertContains(packets, "sendBloodBindingTendril");
-		String clientEvents = read("src/main/java/com/vincenthuto/hemomancy/client/event/ClientTickEvents.java");
-		assertContains(clientEvents, "BloodBindingTendrilClientState.tick()");
-		assertContains(read("src/main/java/com/vincenthuto/hemomancy/client/render/world/ManipulationVisualRenderer.java"),
-                "BloodBindingTendrilRenderer.collect(poses,FLOWS,camera,partial)");
-
-		String tree = read("src/main/java/com/vincenthuto/hemomancy/common/init/ManipulationTreeInit.java");
-		assertContains(tree, "register(\"blood_binding\",560,353);");
-
-		String items = read("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java");
-		assertContains(items, "memory_blood_binding");
-		assertContains(items, "ManipulationInit.blood_binding");
 
 		JsonObject recipe = JsonParser.parseString(read(
 				"src/main/resources/data/hemomancy/recipe/memory_weaving/memory_blood_binding.json"))

@@ -63,6 +63,17 @@ public final class EclipseSnuffSculpting implements VerbSculpting {
 		return target instanceof VerbTarget.Block block && !snuffable(player.level(), block.pos(), 1).isEmpty();
 	}
 
+	/**
+	 * Unasked (blood moveset, stage 2), narrower than selected: only when the aimed block is itself a lit campfire,
+	 * candle or candle cake. A wall or floor beside a light is left to the plain verb, and Lux traces and gouge runs
+	 * are ground marks, which always get the plain verb. Once it answers it works as selected, snuffing within
+	 * {@link #RADIUS}.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return target instanceof VerbTarget.Block block && SwitchableLights.snuffed(block.state()).isPresent();
+	}
+
 	/** Up to {@code wanted} lights that can be put out within {@link #RADIUS} of {@code around}, nearest first. */
 	static List<BlockPos> snuffable(Level level, BlockPos around, int wanted) {
 		List<BlockPos> found = new ArrayList<>();

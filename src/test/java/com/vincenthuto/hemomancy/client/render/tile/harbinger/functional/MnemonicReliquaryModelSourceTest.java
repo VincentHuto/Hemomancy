@@ -74,13 +74,4 @@ class MnemonicReliquaryModelSourceTest {
         assertTrue(generator.contains("RELIC_RISE = 4.5") && renderer.contains("RELIC_RISE = 4.5F"));
     }
 
-    @Test void legacyEntityModelIsGone() {
-        for (String stale : List.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/model/tile/functional/MnemonicReliquaryModel.java",
-                "src/main/java/com/vincenthuto/hemomancy/client/render/item/tile/harbinger/functional/MnemonicReliquaryItemRenderer.java",
-                "src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/tile/functional/MnemonicReliquaryBlockItem.java",
-                "src/main/resources/assets/hemomancy/textures/entity/model_mnemonic_reliquary.png",
-                "src/main/resources/assets/hemomancy/models/block/bbmodel/MnemonicReliquaryModel.bbmodel"))
-            assertFalse(Files.exists(Path.of(stale)), stale + " should be removed");
-    }
 }

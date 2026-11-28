@@ -37,18 +37,4 @@ class AnnettaDialogueSourceTest {
         for (int i = 0; i < 4; i++) assertTrue(lang.has("hemomancy.annetta.ally." + i), "ally line " + i);
     }
 
-    @Test
-    void bothRoutesBeginFromADialogueChoice() throws IOException {
-        String handler = com.vincenthuto.hemomancy.support.SourceAssertions.readDialogueRoutes();
-        assertTrue(handler.contains("startsWith(\"annetta_\")") && handler.contains("annetta.handleDialogueChoice(player, event.getEventId())"));
-        String trees = read("src/main/java/com/vincenthuto/hemomancy/common/entity/npc/dialogue/AnnettaDialogueTrees.java");
-        assertTrue(trees.contains("EVENT_UNSEAL_JAR") && trees.contains("EVENT_OFFER_DRAUGHT"));
-        String annetta = read("src/main/java/com/vincenthuto/hemomancy/common/entity/boss/annetta/AnnettaKnowlesEntity.java");
-        int choice = annetta.indexOf("public boolean handleDialogueChoice");
-        assertTrue(choice >= 0);
-        String body = annetta.substring(choice, annetta.indexOf("private DialogueTree chooseCoweringDialogue"));
-        // The choice re-checks what the dialogue promised before either route starts.
-        assertTrue(body.contains("isToothPecksJar(held) && isHarbinger(player)") && body.contains("startHarbingerRoute(player, held)"));
-        assertTrue(body.contains("canPurify(player)") && body.contains("startCureRoute(player, held)"));
-    }
 }

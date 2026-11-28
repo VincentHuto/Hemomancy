@@ -6,6 +6,8 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodAbsorpti
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodAbsorptionItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodProjectionItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.EngramTracing;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,7 +25,7 @@ public final class VerbChannel {
 	private VerbChannel() {
 	}
 
-	/** The player's active verb: what the Staff channels and which cell hand the verb key conjures. */
+	/** The player's active verb: what the Staff channels and which cell hand the inner ring conjures. */
 	public static Verb activeVerb(Player player) {
 		if (player.level().isClientSide) {
 			Optional<Verb> sent = com.vincenthuto.hemomancy.common.util.ClientBridge.get().onlookerVerb(player);
@@ -39,12 +41,19 @@ public final class VerbChannel {
 		return verbOf(user, user.getUseItem());
 	}
 
-	/** The verb {@code stack} channels for {@code user}: a cell hand's own, or the Staff's active verb. */
+	/**
+	 * The verb {@code stack} channels for {@code user}: a cell hand's own, or the Staff's active verb. The Staff held in
+	 * the weapon grip channels Projection's slot only: its held move is a Projection Sculpting, so the HUD, the pace and
+	 * the strand's hand read it as one (blood moveset, stage 1).
+	 */
 	public static Optional<Verb> verbOf(LivingEntity user, ItemStack stack) {
 		if (stack.getItem() instanceof BloodAbsorptionItem) return Optional.of(Verb.ABSORB);
 		if (stack.getItem() instanceof BloodProjectionItem) return Optional.of(Verb.PROJECT);
+		// A weapon form's guard channels as the Staff's weapon grip does: the held slot's move on Projection (BM-53).
+		if (user instanceof Player player && stack == player.getMainHandItem() && FormGuard.channelling(player)) return Optional.of(Verb.PROJECT);
 		if (stack.getItem() instanceof LivingStaffItem && user instanceof Player player
 				&& !EngramTracing.isTracing(player)) {
+			if (Moveset.weaponGrip(player) && stack == player.getMainHandItem()) return Optional.of(Verb.PROJECT);
 			return Optional.of(activeVerb(player));
 		}
 		return Optional.empty();
@@ -79,6 +88,9 @@ public final class VerbChannel {
 	}
 
 	private static OptionalDouble declaredMovement(Player player, Verb verb) {
+		// The plain guard holds its bearer to its own pace, on both sides (blood moveset, stage 1).
+		OptionalDouble guard = com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService.movement(player);
+		if (guard.isPresent()) return guard;
 		return SculptingDispatcher.selected(player, verb)
 				.map(selected -> selected.sculpting().movement(player))
 				.filter(OptionalDouble::isPresent)

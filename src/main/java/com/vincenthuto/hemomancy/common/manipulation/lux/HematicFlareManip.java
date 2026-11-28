@@ -1,52 +1,52 @@
 package com.vincenthuto.hemomancy.common.manipulation.lux;
 
-import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.BodyRefinementSkillRules;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
+import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
+import com.vincenthuto.hemomancy.common.damage.SchoolState;
+import com.vincenthuto.hemomancy.common.damage.SchoolStates;
 import com.vincenthuto.hemomancy.common.manipulation.*;
-import com.vincenthuto.hutoslib.client.particle.data.ColorParticleData;
-import com.vincenthuto.hutoslib.common.registry.HLParticleInit;
-import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
+import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 
+/**
+ * Hematic Flare — Lux Humilis, the Flare family's baseline. In the weapon grip its light is the glint
+ * ({@link FlareGlintLight}), its hold the searchlight ({@link FlareBeamSculpting}) and its accent the flash. Its R cast
+ * is the Reveal (blood moveset, stage 3): a piercing line of light down the look that wounds nothing, Illuminates every
+ * body it passes and strips their invisibility (never a boss's), so a line of hidden things stands lit for a Verdict.
+ * It refuses, before paying, when no body stands in the line.
+ */
 public class HematicFlareManip extends BloodManipulation {
-	private static final double BASE_RANGE = 16.0D;
-	private static final double RAY_DOT = 0.975D;
-	private static final int GLOWING_TICKS = 180;
-	private static final float BASE_DAMAGE = 3.0F;
-
-
 	public HematicFlareManip(String name, double cost, double alignLevel, double xpCost,
 			EnumManipulationType type, EnumManipulationRank rank, EnumBloodTemper temper,
 			EnumVeinSections section) {
 		super(name, cost, alignLevel, xpCost, type, rank, temper, section);
 	}
 
-	private double range(Player player) {
-		return BASE_RANGE * SkillPointHelper.getSanguineReachMultiplier(player)
-				* BodyRefinementSkillRules.perceptionRangeMultiplier(SkillPointHelper.getBrightEyedLevel(player));
+	private static double range(Player player) {
+		return FlareRevealRules.range(SkillPointHelper.getSanguineReachMultiplier(player),
+				BodyRefinementSkillRules.perceptionRangeMultiplier(SkillPointHelper.getBrightEyedLevel(player)));
 	}
 
 	@Override
 	protected boolean canPerformAction(Player player, ItemStack heldItem, float ticks) {
-		if (findTarget(player, player.level(), range(player)) == null) {
-			player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hemomancy.hematic_flare_manip.no_visible_target_answers_your_flare"), true);
+		if (inLine(player).isEmpty()) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.hematic_flare_manip.no_visible_target_answers_your_flare"), true);
 			return false;
 		}
 		return super.canPerformAction(player, heldItem, ticks);
@@ -54,74 +54,32 @@ public class HematicFlareManip extends BloodManipulation {
 
 	@Override
 	public void getAction(Player player, Level world, ItemStack heldItemMainhand, BlockPos position) {
-        try (var schoolCast = com.vincenthuto.hemomancy.common.damage.SchoolDamage.cast(this, player, 1)) {
-
-		if (!(world instanceof ServerLevel sLevel)) return;
-
-		int brightEyed = SkillPointHelper.getBrightEyedLevel(player);
-		double range = range(player);
-		LivingEntity target = findTarget(player, world, range);
-		Vec3 eye = player.getEyePosition();
-		Vec3 look = player.getLookAngle().normalize();
-
-		if (target != null) {
-			boolean concealed = target.hasEffect(MobEffects.INVISIBILITY);
-			float damage = (float) (BASE_DAMAGE * SkillPointHelper.getCrimsonMasteryMultiplier(player));
-            ManipulationCombatHelper.hurt(this, player, target, sLevel, damage,
-                    BodyRefinementSkillRules.revealTicks(GLOWING_TICKS, brightEyed), 1);
-			world.playSound(null, target.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
-					0.85F, concealed ? 1.75F : 1.45F);
-        HemomancyTendrilEffects.luxRelease(player, target.getEyePosition());
-			sendImpactParticles(sLevel, target);
-            ManipulationVisuals.burst(sLevel, ManipulationVisuals.Form.FLARE, target.getEyePosition(), target.getEyePosition(), 1.1, 18);
-		} else {
-			world.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS,
-					0.55F, 1.2F);
+		if (!(world instanceof ServerLevel level)) return;
+		try (var schoolCast = SchoolDamage.cast(this, player, 1)) {
+			int ticks = BodyRefinementSkillRules.revealTicks(FlareRevealRules.ILLUMINATED_TICKS, SkillPointHelper.getBrightEyedLevel(player));
+			for (LivingEntity body : inLine(player)) {
+				if (FlareRevealRules.strips(HemoEntityPredicates.isBoss(body)) && body.hasEffect(MobEffects.INVISIBILITY)) {
+					body.removeEffect(MobEffects.INVISIBILITY);
+				}
+				SchoolStates.apply(player, body, SchoolState.ILLUMINATED, ticks, 1);
+			}
 		}
-
-		sendRayParticles(sLevel, eye, look, range);
-	        }
-    }
-
-	@Nullable
-	private LivingEntity findTarget(Player player, Level world, double range) {
 		Vec3 eye = player.getEyePosition();
-		Vec3 look = player.getLookAngle().normalize();
-		return world.getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range),
-						target -> ManipulationCombatHelper.canHarm(player, target)
-								&& ManipulationCombatHelper.visible(player, target))
-				.stream()
-				.filter(target -> {
-					Vec3 toTarget = target.getEyePosition().subtract(eye);
-					double distance = toTarget.length();
-					return distance > 0.001D && distance <= range && look.dot(toTarget.normalize()) >= RAY_DOT;
-				})
-				.min((a, b) -> Double.compare(player.distanceToSqr(a), player.distanceToSqr(b)))
-				.orElse(null);
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.FLARE, eye, lineEnd(player), FlareRevealRules.RADIUS,
+				FlareRevealRules.CUE_TICKS);
+		world.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.7F, 1.45F);
 	}
 
-	private void sendRayParticles(ServerLevel level, Vec3 eye, Vec3 look, double range) {
-		RandomSource random = level.random;
-		for (int i = 0; i < 8; i++) {
-			double distance = 0.8D + random.nextDouble() * range;
-			Vec3 pos = eye.add(look.scale(distance));
-			level.sendParticles(new ColorParticleData(HLParticleInit.glow.get(), new ParticleColor(255, 250, 239)),
-					pos.x + (random.nextDouble() - 0.5D) * 0.16D,
-					pos.y + (random.nextDouble() - 0.5D) * 0.16D,
-					pos.z + (random.nextDouble() - 0.5D) * 0.16D,
-					1, 0.0D, 0.0D, 0.0D, 0.012D);
-		}
+	/** Where the line ends: the first block in the look's way, or its full reach. */
+	private static Vec3 lineEnd(Player player) {
+		Vec3 eye = player.getEyePosition();
+		return ManipulationCombatHelper.clipToGeometry(player, eye.add(player.getLookAngle().normalize().scale(range(player))));
 	}
 
-	private void sendImpactParticles(ServerLevel level, LivingEntity target) {
-		Vec3 center = target.getEyePosition();
-		RandomSource random = level.random;
-		for (int i = 0; i < 6; i++) {
-			level.sendParticles(new ColorParticleData(HLParticleInit.glow.get(), new ParticleColor(255, 250, 239)),
-					center.x + (random.nextDouble() - 0.5D) * 0.7D,
-					center.y + (random.nextDouble() - 0.5D) * 0.7D,
-					center.z + (random.nextDouble() - 0.5D) * 0.7D,
-					1, 0.0D, 0.03D, 0.0D, 0.01D);
-		}
+	/** Every body the caster may harm that the line passes, nearest first. */
+	private static List<LivingEntity> inLine(Player player) {
+		Vec3 eye = player.getEyePosition();
+		return ManipulationCombatHelper.swept(player, List.<Vec3[]>of(new Vec3[] {eye, lineEnd(player)}), FlareRevealRules.RADIUS)
+				.stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).toList();
 	}
 }

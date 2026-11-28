@@ -237,6 +237,7 @@ public final class MachineAccessEvents {
 					BlockInit.sanguine_vigil.get(),
 					BlockInit.covenant_throne.get(),
 					BlockInit.mnemonic_reliquary.get(),
+					BlockInit.staff_cradle.get(),
 					BlockInit.semi_sentient_construct.get());
 		}
 		return gatedBlocks;

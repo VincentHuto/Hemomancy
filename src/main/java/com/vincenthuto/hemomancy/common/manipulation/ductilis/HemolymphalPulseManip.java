@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.manipulation.ductilis;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
-import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
@@ -51,8 +50,7 @@ public class HemolymphalPulseManip extends BloodManipulation {
 			if (!ManipulationCombatHelper.canHarm(player, entity) || HemoEntityPredicates.NOBLOOD.test(entity)) continue;
 			entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW_DURATION, 0, false, false));
 			if (entity.getHealth() <= entity.getMaxHealth() * .5F) {
-				entity.addEffect(new MobEffectInstance(EffectInit.conductive_mark, 200, 0, false, true));
-				SchoolHitHelper.markConductive(entity, 200);
+				SchoolHitHelper.charge(player, entity, 1);
 			}
 			DuctilisLightningEffects.sensoryResponse(entity);
 			tagged++;

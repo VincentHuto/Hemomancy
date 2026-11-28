@@ -19,6 +19,12 @@ public final class SchoolCombatState implements INBTSerializable<CompoundTag> {
         public long expires;
         public long lastBuild;
         public long nextTick;
+        /**
+         * Ferric needles lodged in the body beside its Lodestone (blood moveset, stage 3): a count apart from
+         * {@link #levels}, which stays 1, so Lodestone's depth and every reader of its levels are unchanged. Saved and
+         * synced under {@code needles}; it ends with the entry. Read and written only through {@code LodgedNeedles}.
+         */
+        public int needles;
 
         public Entry(SchoolHitContext origin, long now, int duration) {
             this.origin = origin;
@@ -35,6 +41,15 @@ public final class SchoolCombatState implements INBTSerializable<CompoundTag> {
     private boolean dirty;
     private long observedAt;
     private boolean loaded;
+    /** When this body last burst under a Phantasmal reaction (SS-6), or -1. Not saved: a reload forgives the gap. */
+    public long reactedAt = -1;
+    /**
+     * When this body last arced its charge (Ductilis, the owner's ruling of 2026-11-27), or -1: the per-body pacing that
+     * keeps a held channel from arcing every pulse. Not saved: a reload forgives the gap.
+     */
+    public long lastArc = -1;
+    /** When this body was last paralysed by reaching a full Disrupted stack, or -1. Not saved. */
+    public long fullStackParalysedAt = -1;
 
     public void observe(long tick) { observedAt = tick; }
 
@@ -104,6 +119,7 @@ public final class SchoolCombatState implements INBTSerializable<CompoundTag> {
             data.putLong("expires", value.expires);
             data.putLong("lastBuild", value.lastBuild);
             data.putLong("nextTick", value.nextTick);
+            if (value.needles > 0) data.putInt("needles", value.needles);
             tag.put(state.getKey().name(), data);
         }
         tag.put("applications", saveLedger(applications));
@@ -132,11 +148,12 @@ public final class SchoolCombatState implements INBTSerializable<CompoundTag> {
             SchoolHitContext origin = SchoolHitContext.load(data);
             if (origin == null) continue;
             Entry value = new Entry(origin, 0, 0);
-            value.levels = Math.clamp(data.getInt("stacks"), 1, 3);
+            value.levels = Math.clamp(data.getInt("stacks"), 1, SchoolStateRules.MAX_LEVELS);
             value.stored = Math.clamp(data.getFloat("stored"), 0, 6);
             value.expires = data.getLong("expires");
             value.lastBuild = data.getLong("lastBuild");
             value.nextTick = data.getLong("nextTick");
+            value.needles = Math.clamp(data.getInt("needles"), 0, SchoolStateRules.MAX_LEVELS);
             entries.put(state, value);
         }
         loadLedger(tag.getList("applications", Tag.TAG_COMPOUND), applications);

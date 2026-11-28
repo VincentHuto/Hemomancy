@@ -1,1 +1,4631 @@
-{"meta":{"format_version":"3.6","creation_time":1615852389,"model_format":"java_block","box_uv":false},"name":"living_baghnakh","parent":"","ambientocclusion":true,"front_gui_light":false,"visible_box":[1,1,0],"resolution":{"width":16,"height":16},"elements":[{"name":"cube","rescale":false,"from":[6.5,2.2,5.5],"to":[6.5,2.9,8],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":0},"east":{"uv":[0,0,16,16],"texture":0},"south":{"uv":[0,0,16,16],"texture":0},"west":{"uv":[0,0,16,16],"texture":0},"up":{"uv":[0,0,16,16],"texture":0},"down":{"uv":[0,0,16,16],"texture":0}},"uuid":"9b02f6d6-b73c-7564-8a27-c4cd12403bca"},{"name":"cube","rescale":false,"from":[6,2,8],"to":[10,3,9],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"c3062057-3fc0-9889-d0fd-b531edd16890"},{"name":"cube","rescale":false,"from":[6.5,1.5,5.099999999999998],"to":[6.5,2.5,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"9fda57f0-9075-5e71-a19b-345990c4017e"},{"name":"cube","rescale":false,"from":[5.5,2.1,9],"to":[10.5,3.1,10],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"2cadd399-959a-ea11-b1c6-a0e3a157d0ac"},{"name":"cube","rescale":false,"from":[5.8999999999999995,2,9.5],"to":[10.1,3.25,10.5],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"9d4631e6-19c8-64cd-5cbe-7758c00250d8"},{"name":"cube","rescale":false,"from":[6.5,1.25,5.399999999999999],"to":[6.5,1.5,5.749999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"92368c22-26d2-f293-be68-a1f55eb04739"},{"name":"cube","rescale":false,"from":[6.5,2.5,5.149999999999999],"to":[6.5,2.75,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"acbf4756-c6d5-4681-1856-8fcd0c2f50e3"},{"name":"cube","rescale":false,"from":[10,2,8.5],"to":[10.4,3,9],"autouv":0,"color":5,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"f29b540a-916a-97bf-6b89-201a22850a25"},{"name":"cube","rescale":false,"from":[5.6,2,8.5],"to":[6,3,9],"autouv":0,"color":5,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"9269ca5f-5b5f-1b63-f645-f8913e2c3465"},{"name":"cube","rescale":false,"from":[7.5,2.4000000000000004,5.5],"to":[7.5,3.1,8],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":0},"east":{"uv":[0,0,16,16],"texture":0},"south":{"uv":[0,0,16,16],"texture":0},"west":{"uv":[0,0,16,16],"texture":0},"up":{"uv":[0,0,16,16],"texture":0},"down":{"uv":[0,0,16,16],"texture":0}},"uuid":"725f5f5f-64c1-876a-8815-7698549df8f3"},{"name":"cube","rescale":false,"from":[7.5,2.7,5.149999999999999],"to":[7.5,2.95,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"8b956110-1f1e-89d9-1b8f-0e5e697f7f68"},{"name":"cube","rescale":false,"from":[7.5,1.7000000000000002,5.099999999999998],"to":[7.5,2.7,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"172e6c0f-7be2-7077-c7ab-a2cbd8d81b17"},{"name":"cube","rescale":false,"from":[7.5,1.4500000000000002,5.399999999999999],"to":[7.5,1.7000000000000002,5.749999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"8704cefc-adb4-8387-27c3-2dd0b96d6db8"},{"name":"cube","rescale":false,"from":[8.5,2.4000000000000004,5.5],"to":[8.5,3.1,8],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":0},"east":{"uv":[0,0,16,16],"texture":0},"south":{"uv":[0,0,16,16],"texture":0},"west":{"uv":[0,0,16,16],"texture":0},"up":{"uv":[0,0,16,16],"texture":0},"down":{"uv":[0,0,16,16],"texture":0}},"uuid":"46b9b498-6c9e-999c-b9f5-cc76740fc929"},{"name":"cube","rescale":false,"from":[8.5,2.7,5.149999999999999],"to":[8.5,2.95,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"30629cf0-1088-d1f0-9324-720839b24857"},{"name":"cube","rescale":false,"from":[8.5,1.7000000000000002,5.099999999999998],"to":[8.5,2.7,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"3fdeae89-0fc8-16c3-3f02-5f37f8f9e060"},{"name":"cube","rescale":false,"from":[8.5,1.4500000000000002,5.399999999999999],"to":[8.5,1.7000000000000002,5.749999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"8817b0b4-ff61-138b-919d-37be9b9e5680"},{"name":"cube","rescale":false,"from":[9.5,2.2,5.5],"to":[9.5,2.9,8],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":0},"east":{"uv":[0,0,16,16],"texture":0},"south":{"uv":[0,0,16,16],"texture":0},"west":{"uv":[0,0,16,16],"texture":0},"up":{"uv":[0,0,16,16],"texture":0},"down":{"uv":[0,0,16,16],"texture":0}},"uuid":"ef21a51b-87ea-6411-d4af-bb583b07e778"},{"name":"cube","rescale":false,"from":[9.5,2.5,5.149999999999999],"to":[9.5,2.75,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"33f74e37-8c52-80d2-2508-e772c2f5aeb5"},{"name":"cube","rescale":false,"from":[9.5,1.5,5.099999999999998],"to":[9.5,2.5,5.499999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"b6e6bc65-2036-b4da-ddf1-314ef139aca6"},{"name":"cube","rescale":false,"from":[9.5,1.25,5.399999999999999],"to":[9.5,1.5,5.749999999999998],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"rotation":90,"texture":0},"east":{"uv":[0,0,16,16],"rotation":90,"texture":0},"south":{"uv":[0,0,16,16],"rotation":90,"texture":0},"west":{"uv":[0,0,16,16],"rotation":90,"texture":0},"up":{"uv":[0,0,16,16],"rotation":90,"texture":0},"down":{"uv":[0,0,16,16],"rotation":90,"texture":0}},"uuid":"d726d68c-c930-4111-11da-8941b40e47ce"},{"name":"cube","rescale":false,"from":[9.049999999999999,2.6,10.5],"to":[9.5,3.1,11.75],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"eb86bab7-781e-ccee-c4c7-22243f5f11fa"},{"name":"cube","rescale":false,"from":[6.8999999999999995,2.75,10.5],"to":[9.1,3.25,12.75],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"6e338ed6-f5e7-b617-cf55-3936f7874f78"},{"name":"cube","rescale":false,"from":[6.499999999999998,2.6,10.5],"to":[6.949999999999999,3.1,11.75],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":1},"east":{"uv":[0,0,16,16],"texture":1},"south":{"uv":[0,0,16,16],"texture":1},"west":{"uv":[0,0,16,16],"texture":1},"up":{"uv":[0,0,16,16],"texture":1},"down":{"uv":[0,0,16,16],"texture":1}},"uuid":"774c2be6-1dfa-85d0-b7d0-160d7743e349"},{"name":"cube","rescale":false,"from":[5.899999999999999,1.6,9.3],"to":[5.899999999999999,2.1,11.75],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"50904491-7962-9caa-2ac6-713c1f85e6b6"},{"name":"cube","rescale":false,"from":[10.1,1.6,9.3],"to":[10.1,2.1,11.75],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"6b479cc6-4892-8b24-0a63-8c8d5c58dce8"},{"name":"cube","rescale":false,"from":[5.899999999999999,1.1,14.700000000000003],"to":[5.899999999999999,1.6000000000000005,15.150000000000002],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"14959262-81f3-e1ba-8fa1-96a835eb7232"},{"name":"cube","rescale":false,"from":[10.1,1.1,14.700000000000003],"to":[10.1,1.6000000000000005,15.150000000000002],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"cc2559be-7202-628e-3dbd-928738dcfbb6"},{"name":"cube","rescale":false,"from":[5.899999999999999,1.5999999999999996,14.300000000000004],"to":[5.899999999999999,2.1,14.750000000000004],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"9fd0102e-bdd5-bfe7-8367-01e7d655054c"},{"name":"cube","rescale":false,"from":[10.1,1.5999999999999996,14.300000000000004],"to":[10.1,2.1,14.750000000000004],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"649afb4f-5915-3332-c034-b966ba4d7ac6"},{"name":"cube","rescale":false,"from":[5.899999999999999,0.10000000000000014,13.300000000000004],"to":[5.899999999999999,0.6000000000000005,14.750000000000004],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"02b41ed7-4668-3fc2-8286-6d800a05bbc9"},{"name":"cube","rescale":false,"from":[10.1,0.10000000000000014,13.300000000000004],"to":[10.1,0.6000000000000005,14.750000000000004],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"c5966afa-24bf-2512-c879-d982c05ae0a1"},{"name":"cube","rescale":false,"from":[10.1,0.6000000000000001,11.90000000000001],"to":[10.1,1.1000000000000005,13.350000000000009],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"9a0ce797-c46b-8350-1e13-cc4fb3f400ce"},{"name":"cube","rescale":false,"from":[5.899999999999999,0.6000000000000001,11.90000000000001],"to":[5.899999999999999,1.1000000000000005,13.350000000000009],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"39ee4883-61af-0633-9841-a91f97ec84c5"},{"name":"cube","rescale":false,"from":[10.1,1.1,10.500000000000009],"to":[10.1,1.6000000000000005,11.950000000000008],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"003ba672-6e71-5d60-4ffa-6184fb1fbcec"},{"name":"cube","rescale":false,"from":[5.899999999999999,1.1,10.500000000000009],"to":[5.899999999999999,1.6000000000000005,11.950000000000008],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"d991f17b-dc1b-8634-5aa5-039df8541afa"},{"name":"cube","rescale":false,"from":[5.899999999999999,0.6000000000000001,14.500000000000004],"to":[5.899999999999999,1.1,14.950000000000003],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"fdce2d24-0af8-7834-2e33-1d893085b322"},{"name":"cube","rescale":false,"from":[10.1,0.6000000000000001,14.500000000000004],"to":[10.1,1.1,14.950000000000003],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"15a57001-d8e3-dd47-1c50-9240756867ef"},{"name":"cube","rescale":false,"from":[5.899999999999999,1.1,9.300000000000013],"to":[5.899999999999999,1.600000000000001,9.950000000000014],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"e3372bb0-e360-7403-4b30-921b419d6194"},{"name":"cube","rescale":false,"from":[10.1,1.1,9.300000000000013],"to":[10.1,1.600000000000001,9.950000000000014],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"17cf9cf8-2d6a-4211-3f5d-529490990bcb"},{"name":"cube","rescale":false,"from":[5.899999999999999,0.6000000000000001,9.600000000000012],"to":[5.899999999999999,1.100000000000001,10.250000000000012],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"e8973774-e06e-b136-a961-4454b1255e23"},{"name":"cube","rescale":false,"from":[10.1,0.6000000000000001,9.600000000000012],"to":[10.1,1.100000000000001,10.250000000000012],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"8cb96552-9563-57e0-a28d-02feb9219e26"},{"name":"cube","rescale":false,"from":[5.899999999999999,0.20000000000000012,10.20000000000001],"to":[5.899999999999999,0.700000000000001,10.85000000000001],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"3ec00084-e066-c0c2-aed7-afb09596fbeb"},{"name":"cube","rescale":false,"from":[10.1,0.20000000000000012,10.20000000000001],"to":[10.1,0.700000000000001,10.85000000000001],"autouv":0,"color":0,"locked":false,"origin":[0,0,0],"faces":{"north":{"uv":[0,0,16,16],"texture":2},"east":{"uv":[0,0,16,16],"texture":2},"south":{"uv":[0,0,16,16],"texture":2},"west":{"uv":[0,0,16,16],"texture":2},"up":{"uv":[0,0,16,16],"texture":2},"down":{"uv":[0,0,16,16],"texture":2}},"uuid":"18b4fbc1-2bc5-f027-a70d-0db1d02cdff1"}],"outliner":["9b02f6d6-b73c-7564-8a27-c4cd12403bca","725f5f5f-64c1-876a-8815-7698549df8f3","46b9b498-6c9e-999c-b9f5-cc76740fc929","ef21a51b-87ea-6411-d4af-bb583b07e778","9fda57f0-9075-5e71-a19b-345990c4017e","172e6c0f-7be2-7077-c7ab-a2cbd8d81b17","3fdeae89-0fc8-16c3-3f02-5f37f8f9e060","b6e6bc65-2036-b4da-ddf1-314ef139aca6","acbf4756-c6d5-4681-1856-8fcd0c2f50e3","8b956110-1f1e-89d9-1b8f-0e5e697f7f68","30629cf0-1088-d1f0-9324-720839b24857","33f74e37-8c52-80d2-2508-e772c2f5aeb5","92368c22-26d2-f293-be68-a1f55eb04739","8704cefc-adb4-8387-27c3-2dd0b96d6db8","8817b0b4-ff61-138b-919d-37be9b9e5680","d726d68c-c930-4111-11da-8941b40e47ce","c3062057-3fc0-9889-d0fd-b531edd16890","9d4631e6-19c8-64cd-5cbe-7758c00250d8","eb86bab7-781e-ccee-c4c7-22243f5f11fa","6b479cc6-4892-8b24-0a63-8c8d5c58dce8","cc2559be-7202-628e-3dbd-928738dcfbb6","15a57001-d8e3-dd47-1c50-9240756867ef","c5966afa-24bf-2512-c879-d982c05ae0a1","9a0ce797-c46b-8350-1e13-cc4fb3f400ce","003ba672-6e71-5d60-4ffa-6184fb1fbcec","17cf9cf8-2d6a-4211-3f5d-529490990bcb","8cb96552-9563-57e0-a28d-02feb9219e26","18b4fbc1-2bc5-f027-a70d-0db1d02cdff1","649afb4f-5915-3332-c034-b966ba4d7ac6","774c2be6-1dfa-85d0-b7d0-160d7743e349","50904491-7962-9caa-2ac6-713c1f85e6b6","14959262-81f3-e1ba-8fa1-96a835eb7232","fdce2d24-0af8-7834-2e33-1d893085b322","02b41ed7-4668-3fc2-8286-6d800a05bbc9","39ee4883-61af-0633-9841-a91f97ec84c5","d991f17b-dc1b-8634-5aa5-039df8541afa","e3372bb0-e360-7403-4b30-921b419d6194","e8973774-e06e-b136-a961-4454b1255e23","3ec00084-e066-c0c2-aed7-afb09596fbeb","9fd0102e-bdd5-bfe7-8367-01e7d655054c","6e338ed6-f5e7-b617-cf55-3936f7874f78","2cadd399-959a-ea11-b1c6-a0e3a157d0ac","f29b540a-916a-97bf-6b89-201a22850a25","9269ca5f-5b5f-1b63-f645-f8913e2c3465"],"textures":[{"path":"C:\\Users\\amae8\\Desktop\\Hemomancy\\Mod\\src\\main\\resources\\assets\\hemomancy\\textures\\block\\hematic_iron_block.png","name":"hematic_iron_block.png","folder":"block","namespace":"hemomancy","id":"0","particle":true,"visible":true,"mode":"bitmap","saved":true,"uuid":"37461814-8b90-24d2-7691-a7f7b69b09aa","source":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACXElEQVQ4Tz1Ta1PaQBQ9u5uQkAcJKHaUOqhjR1v90v//c9pPFskDTEj21bk3SjKZgc3l3PNC/H5+9lEUoe86eADOGHjvIYSAtRZKKQACztnzuRQSWo+gS7zc3flyuUT1vkeUzJEkCYMlWYZj0yCMIgZpqgp5UeBQ10jyHMPpBD0MEC/brc/KEm1VIaUXfY/+cEBxucaxrjHPc6ggwEfbYLFaodm9o1xfwlmLdr+H+Hl762mbNQZaaxitIaVkCVIpqCCE1RrWGuhhRLrImZXRhkHF083GL1ZL1tsdDvzDSb8D4BnEjhrOfnojJcr1mmeqtzeI14cHv7q4hDEax8OBjeLHeWYVhAGccxBCMgiEQJwkDNC+7yGeNhs/T1N2uv84Mn36rALFAMSAhr1zDEzfh65DEEUYjh8QT9c3PisLfkGuT8OeN0k1efF1eQ8EFKuSiKIYb3//QPzabn15ccEbmn0FZx1koACa5qDB4GPfM7CQArM4RhTP0ex2k4Q4TRmZojHGnBP4KhTJonTI6HBGCYwsb+h6iMerb55cpcNj3TATok7Zj8MA/8lIUBut5UbGWYYky1Hv/kG83t+zibTl2LY89GUi+8GJOJhRw3OsAZIs5QXtvoJ43nz3s3mMIAy5mlRRiiychSSfzaQYCdR7h9kswqnvoMIQJ0rhx/W1p46TPjKLmdQ1sqJkiuX6ig2l2lKViWU0j9kTM47Tnykrikmrmszqux7FskRT1SwpyTOMpwF5scA4jkizDG3T8CLxuL7yQkpYo88xEV3WT7d17Lh3FlIqqFl4biqd/QdUkXQYrRL4uQAAAABJRU5ErkJggg=="},{"path":"C:\\Users\\amae8\\Desktop\\Hemomancy\\Mod\\src\\main\\resources\\assets\\hemomancy\\textures\\block\\venous_stone.png","name":"venous_stone.png","folder":"block","namespace":"hemomancy","id":"1","particle":false,"visible":true,"mode":"bitmap","saved":true,"uuid":"0e8f4aa8-7abe-d207-c41d-98f09e867287","source":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB7klEQVQ4T02TyWqUURCFv/v/3R2nJGCaFpWIU1AXCkYQ1GycEBcu3PkILlz4EiK4cuE76Ds4gAtF3DtP0Y2aTlaKkB5y5fu7rlibC/eeOnXqVN10GfJ+YAh8AxIwBpaBA8BC3Hm/C/iyZZrng0GDa43WSdchP2ES2+L8HafEkmSgAvZJnhJfgRdUHJ+dIy1Ano6EHXH+BCS5FIk7gc3AhgqAT8D3lBpMQ7A3KkU+HeAD4H0bOKyK9iZmds9zd/kjiUy3VbO6kUiLkE9Gn0o2lPwYuBJVTwF/qppbNfRHvma6Uy36Q0h3JngWgbfAO+A90AfOAm+CfCSoSqxUHRgP6U21G7LGRCXa3+for7QiyekgkFRMv2rR61SsDcaMqnrSwpwjCYDJjtC4EKb9CCL9UNGKpCmxRHggWJIjsQOPgHPAoVD0LKYyG0V6cR5N1aSFIvllAB3rmfBkDfgFzACa6T7ok4tky+liEHjhFJyxLUgieDtwELgKvALqwKzHpP6NURVl6x5EVTdPBUq8Fgpc+dcxKVtLNyG7+3tKH1HBdvRFAtWV/VgC5oH7QNe325C3AieAVeDef0QmS1JC+YZT0Bc3tVkk53sMeAg8DZCJZZzlr/hk4vnAqDLdgKyrhhU1TkLl+XGsUkKPNLmc3v8FmRSPOzQ87IcAAAAASUVORK5CYII="},{"path":"C:\\Users\\amae8\\Desktop\\Hemomancy\\Mod\\src\\main\\resources\\assets\\hemomancy\\textures\\block\\venous_stone_trans.png","name":"venous_stone_trans.png","folder":"block","namespace":"hemomancy","id":"2","particle":false,"visible":true,"mode":"bitmap","saved":true,"uuid":"f4c2efee-8feb-d4d5-8201-51871cbbd479","source":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB3UlEQVQ4T02TsWoUURSGv7kMQxBZCEuQIEFEQggSFGKhYhFCsLBIkSaPkMIqzzAkRRoLn8J3EJEQgoWtiEgIwUJkHQQREoZhkG/2XJgDy9179p7//P9/zhavoL4PtMAPIAEdcAU8AFaZh/ll4PLWhPO2He5ld0NxAPXHeHQ7zn9xCixIHwDe+5QG8E8kHk8WKVahnkTBnTh/AYK8HHVeCCCLL4CfKQ1vBoB70Snq8fF3wHwFrPlDtcBkeYU3VxckeqZlSdNDsQn1kxHFDPIe2I2uT4HrVHJUwqxTEEyrkqaD4gRqE5vAV+BbfBpgK3IapsmkxCxV0LcsVRVN189NXI9OarvMFIAZ8DzuSnI6TSpZqhJN29OlNJewGFp9YGiUsROAmqoM/ZClwLJ5oYkCeBfkYXRR/3aYJ6vzmIrT0gGnZbNHMlBCZv05HroPottNLxyXxbLQD33yFLzYCQATLopJJVhgTmYu0x7wxe2LNzfAhyzBMRo+NN4BfwNQBsY+8CyoC6SpZwIcQq2elZH7slCO3f+M8n5V2t1oMhXgGGo1uwe/gbejAosFySF9wynI0E0dFklnNwDdP41HFuZx5v+KP1nohAxZFq+h1lXDjhonoPRcKrvk0CPl5dP8f/1qgYVg0MQ4AAAAAElFTkSuQmCC"}],"display":{"thirdperson_righthand":{"rotation":[0,0,-90],"translation":[7.25,-2,-0.5]},"thirdperson_lefthand":{"rotation":[0,0,-90],"translation":[7.25,-2,-0.5]},"firstperson_righthand":{"rotation":[0,0,-60],"translation":[6,5,0]},"firstperson_lefthand":{"rotation":[0,0,-60],"translation":[6,5,0]},"ground":{"translation":[0,2.25,0]},"gui":{"rotation":[82,-105,40],"translation":[4.75,5.75,0],"scale":[1.5,1.5,1.5]},"fixed":{"rotation":[1,80,-83],"translation":[0.5,1.5,-11],"scale":[2,2,2]}}}
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "Living Claw",
+  "model_identifier": "LivingClaw",
+  "modded_entity_entity_class": "",
+  "modded_entity_version": "1.17",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    2,
+    2,
+    0
+  ],
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Living knuckle arch",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.5,
+        3.25,
+        1.35
+      ],
+      "to": [
+        3.5,
+        4.75,
+        3.85
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        4,
+        2.6
+      ],
+      "type": "cube",
+      "uuid": "e06c88fd-85f7-545f-8ea6-197dd2f9d7b6",
+      "uv_offset": [
+        1,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            3.5,
+            10.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            3.5,
+            3.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13.0,
+            3.5,
+            20.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.5,
+            3.5,
+            13.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.5,
+            3.5,
+            3.5,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17.5,
+            1,
+            10.5,
+            3.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm tendon",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.5,
+        0.75,
+        3.85
+      ],
+      "to": [
+        3.5,
+        1.75,
+        5.35
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        1,
+        4.5
+      ],
+      "type": "cube",
+      "uuid": "808a635d-e817-52be-8910-e508b81d6e82",
+      "uv_offset": [
+        22,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            23.5,
+            2.5,
+            30.5,
+            3.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            2.5,
+            23.5,
+            3.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32.0,
+            2.5,
+            39.0,
+            3.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30.5,
+            2.5,
+            32.0,
+            3.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30.5,
+            2.5,
+            23.5,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37.5,
+            1,
+            30.5,
+            2.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Marrow along the palm",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -2.5,
+        0.5,
+        4.1
+      ],
+      "to": [
+        2.5,
+        1.0,
+        5.1
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        1,
+        4.5
+      ],
+      "type": "cube",
+      "uuid": "db8f0cf6-9715-595f-83bc-4572cdd171db",
+      "uv_offset": [
+        41,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            2,
+            47,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            2,
+            42,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            2,
+            53,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            47,
+            2,
+            48,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47,
+            2,
+            42,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            1,
+            47,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left braided cheek",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -4.125,
+        0.02,
+        2.1
+      ],
+      "to": [
+        -2.875,
+        3.77,
+        3.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.5,
+        3.45,
+        2.85
+      ],
+      "type": "cube",
+      "uuid": "e813c5b3-7928-5516-9987-87d98dfd6480",
+      "rotation": [
+        -29,
+        0,
+        0
+      ],
+      "uv_offset": [
+        55,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            56.5,
+            2.5,
+            57.75,
+            6.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            2.5,
+            56.5,
+            6.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59.25,
+            2.5,
+            60.5,
+            6.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            57.75,
+            2.5,
+            59.25,
+            6.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            57.75,
+            2.5,
+            56.5,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59.0,
+            1,
+            57.75,
+            2.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left heel tendon",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -4.0,
+        0.65,
+        3.9
+      ],
+      "to": [
+        -3.0,
+        2.15,
+        5.65
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.5,
+        1.7,
+        4.6
+      ],
+      "type": "cube",
+      "uuid": "a27ef510-0876-59a7-b211-afaabfd5d817",
+      "rotation": [
+        -15,
+        0,
+        0
+      ],
+      "uv_offset": [
+        33,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34.75,
+            7.75,
+            35.75,
+            9.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            33,
+            7.75,
+            34.75,
+            9.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37.5,
+            7.75,
+            38.5,
+            9.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35.75,
+            7.75,
+            37.5,
+            9.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35.75,
+            7.75,
+            34.75,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36.75,
+            6,
+            35.75,
+            7.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Left crest of bone",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.875,
+        4.12,
+        1.9
+      ],
+      "to": [
+        -3.125,
+        4.62,
+        3.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.5,
+        4.2,
+        2.65
+      ],
+      "type": "cube",
+      "uuid": "28c0ea52-c878-5aab-9cec-2d7f06dbebbb",
+      "rotation": [
+        9,
+        0,
+        11
+      ],
+      "uv_offset": [
+        1,
+        27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            29,
+            3.75,
+            29.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            29,
+            3,
+            29.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.75,
+            29,
+            6.5,
+            29.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3.75,
+            29,
+            5.75,
+            29.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.75,
+            29,
+            3,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            27,
+            3.75,
+            29
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right braided cheek",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.875,
+        0.02,
+        2.1
+      ],
+      "to": [
+        4.125,
+        3.77,
+        3.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.5,
+        3.45,
+        2.85
+      ],
+      "type": "cube",
+      "uuid": "0309fa4b-4a0a-51d3-b110-fad7aebead7b",
+      "rotation": [
+        -29,
+        0,
+        0
+      ],
+      "uv_offset": [
+        41,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42.5,
+            6.5,
+            43.75,
+            10.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            6.5,
+            42.5,
+            10.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45.25,
+            6.5,
+            46.5,
+            10.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            43.75,
+            6.5,
+            45.25,
+            10.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43.75,
+            6.5,
+            42.5,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45.0,
+            5,
+            43.75,
+            6.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right heel tendon",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        3.0,
+        0.65,
+        3.9
+      ],
+      "to": [
+        4.0,
+        2.15,
+        5.65
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.5,
+        1.7,
+        4.6
+      ],
+      "type": "cube",
+      "uuid": "48b9d632-3443-5c11-8faf-9f57fc781984",
+      "rotation": [
+        -15,
+        0,
+        0
+      ],
+      "uv_offset": [
+        22,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            23.75,
+            21.75,
+            24.75,
+            23.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            21.75,
+            23.75,
+            23.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26.5,
+            21.75,
+            27.5,
+            23.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24.75,
+            21.75,
+            26.5,
+            23.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24.75,
+            21.75,
+            23.75,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            25.75,
+            20,
+            24.75,
+            21.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Right crest of bone",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        3.125,
+        4.12,
+        1.9
+      ],
+      "to": [
+        3.875,
+        4.62,
+        3.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.5,
+        4.2,
+        2.65
+      ],
+      "type": "cube",
+      "uuid": "af87456c-58e2-50cd-a1bf-154b4f008c05",
+      "rotation": [
+        9,
+        0,
+        -11
+      ],
+      "uv_offset": [
+        39,
+        27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41,
+            29,
+            41.75,
+            29.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            29,
+            41,
+            29.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43.75,
+            29,
+            44.5,
+            29.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            41.75,
+            29,
+            43.75,
+            29.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            41.75,
+            29,
+            41,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42.5,
+            27,
+            41.75,
+            29
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 1 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.75,
+        3.4,
+        -0.12
+      ],
+      "to": [
+        -2.25,
+        4.9,
+        2.38
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        4.15,
+        2.38
+      ],
+      "type": "cube",
+      "uuid": "9a4359db-b348-5e2f-b122-8f1662626b8d",
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        35,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37.5,
+            15.5,
+            39.0,
+            17.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            15.5,
+            37.5,
+            17.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41.5,
+            15.5,
+            43.0,
+            17.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39.0,
+            15.5,
+            41.5,
+            17.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39.0,
+            15.5,
+            37.5,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40.5,
+            13,
+            39.0,
+            15.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 2 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.625,
+        3.8957497,
+        -2.7108214
+      ],
+      "to": [
+        -2.375,
+        5.1457497,
+        0.4141786
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        4.5207497,
+        0.0391786
+      ],
+      "type": "cube",
+      "uuid": "f74e73f2-5919-5d9d-a69a-308947eea92d",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        24,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            27.125,
+            16.125,
+            28.375,
+            17.375
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            16.125,
+            27.125,
+            17.375
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31.5,
+            16.125,
+            32.75,
+            17.375
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28.375,
+            16.125,
+            31.5,
+            17.375
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28.375,
+            16.125,
+            27.125,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            29.625,
+            13,
+            28.375,
+            16.125
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 2 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.25,
+        3.7657497,
+        -2.5908214
+      ],
+      "to": [
+        -2.75,
+        4.0157497,
+        -0.5908214
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        4.5207497,
+        0.0391786
+      ],
+      "type": "cube",
+      "uuid": "2f3ff2b9-d8c9-5954-816a-e59fb58d4bbf",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        42,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            44.0,
+            34.0,
+            44.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            42,
+            34.0,
+            44.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46.5,
+            34.0,
+            47.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44.5,
+            34.0,
+            46.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44.5,
+            34.0,
+            44.0,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45.0,
+            32,
+            44.5,
+            34.0
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 3 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.5,
+        3.929313,
+        -4.8292253
+      ],
+      "to": [
+        -2.5,
+        4.929313,
+        -2.2042253
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        4.429313,
+        -2.5792253
+      ],
+      "type": "cube",
+      "uuid": "a11e2e9a-d250-5657-b5e8-358c52178b7e",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        12,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.625,
+            22.625,
+            15.625,
+            23.625
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            22.625,
+            14.625,
+            23.625
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18.25,
+            22.625,
+            19.25,
+            23.625
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            15.625,
+            22.625,
+            18.25,
+            23.625
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            15.625,
+            22.625,
+            14.625,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            16.625,
+            20,
+            15.625,
+            22.625
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 3 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.25,
+        3.799313,
+        -4.8292253
+      ],
+      "to": [
+        -2.75,
+        4.049313,
+        -2.3292253
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        4.429313,
+        -2.5792253
+      ],
+      "type": "cube",
+      "uuid": "610be410-404f-59ee-aee1-584e1b613283",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        47,
+        27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49.5,
+            29.5,
+            50.0,
+            29.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            47,
+            29.5,
+            49.5,
+            29.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52.5,
+            29.5,
+            53.0,
+            29.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50.0,
+            29.5,
+            52.5,
+            29.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50.0,
+            29.5,
+            49.5,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50.5,
+            27,
+            50.0,
+            29.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 4 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.375,
+        3.4699618,
+        -6.3671001
+      ],
+      "to": [
+        -2.625,
+        4.2199618,
+        -4.2421001
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        3.8449618,
+        -4.6171001
+      ],
+      "type": "cube",
+      "uuid": "462c5594-4bcb-5975-bc42-2c9a00031e19",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        45,
+        22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47.125,
+            24.125,
+            47.875,
+            24.875
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            45,
+            24.125,
+            47.125,
+            24.875
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50.0,
+            24.125,
+            50.75,
+            24.875
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            47.875,
+            24.125,
+            50.0,
+            24.875
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47.875,
+            24.125,
+            47.125,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48.625,
+            22,
+            47.875,
+            24.125
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 4 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.25,
+        3.3399618,
+        -6.3671001
+      ],
+      "to": [
+        -2.75,
+        3.5899618,
+        -4.3671001
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        3.8449618,
+        -4.6171001
+      ],
+      "type": "cube",
+      "uuid": "1d638ea8-db7c-5845-9852-03f3c4371159",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        49,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51.0,
+            34.0,
+            51.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            34.0,
+            51.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53.5,
+            34.0,
+            54.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            51.5,
+            34.0,
+            53.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51.5,
+            34.0,
+            51.0,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52.0,
+            32,
+            51.5,
+            34.0
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 5 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.25,
+        2.7126466,
+        -7.2257464
+      ],
+      "to": [
+        -2.75,
+        3.2126466,
+        -5.6007464
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        2.9626466,
+        -5.9757464
+      ],
+      "type": "cube",
+      "uuid": "f073dab4-2f3f-5bd1-951c-0f8327b04d6b",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        25,
+        35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26.625,
+            36.625,
+            27.125,
+            37.125
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            36.625,
+            26.625,
+            37.125
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28.75,
+            36.625,
+            29.25,
+            37.125
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            27.125,
+            36.625,
+            28.75,
+            37.125
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            27.125,
+            36.625,
+            26.625,
+            35
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27.625,
+            35,
+            27.125,
+            36.625
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon 5 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.1875,
+        2.5826466,
+        -7.2257464
+      ],
+      "to": [
+        -2.8125,
+        2.8326466,
+        -5.7257464
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        2.9626466,
+        -5.9757464
+      ],
+      "type": "cube",
+      "uuid": "51a07264-12b7-55cd-a03d-7e9e9e6dcaeb",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        49,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50.5,
+            6.5,
+            50.875,
+            6.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            6.5,
+            50.5,
+            6.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52.375,
+            6.5,
+            52.75,
+            6.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50.875,
+            6.5,
+            52.375,
+            6.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50.875,
+            6.5,
+            50.5,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51.25,
+            5,
+            50.875,
+            6.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Index talon honed point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -3.125,
+        1.8772431,
+        -7.1605853
+      ],
+      "to": [
+        -2.875,
+        2.1272431,
+        -6.4105853
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.0,
+        2.0922431,
+        -6.6805853
+      ],
+      "type": "cube",
+      "uuid": "de58c29e-829f-5278-85a2-28245b9047fe",
+      "rotation": [
+        -58,
+        0,
+        0
+      ],
+      "uv_offset": [
+        61,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.75,
+            9.75,
+            62.0,
+            10.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            9.75,
+            61.75,
+            10.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62.75,
+            9.75,
+            63.0,
+            10.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62.0,
+            9.75,
+            62.75,
+            10.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62.0,
+            9.75,
+            61.75,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.25,
+            9,
+            62.0,
+            9.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 1 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.77,
+        3.645,
+        -0.95
+      ],
+      "to": [
+        -0.27,
+        5.395,
+        2.05
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.52,
+        2.05
+      ],
+      "type": "cube",
+      "uuid": "d6f25143-aed1-500c-a2a0-5f7a1d257584",
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        22,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            9,
+            26.5,
+            10.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            9,
+            25,
+            10.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            29.5,
+            9,
+            31.0,
+            10.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26.5,
+            9,
+            29.5,
+            10.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26.5,
+            9,
+            25,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28.0,
+            6,
+            26.5,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 2 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.645,
+        4.3439669,
+        -4.0346655
+      ],
+      "to": [
+        -0.395,
+        5.5939669,
+        -0.4096655
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.9689669,
+        -0.7846655
+      ],
+      "type": "cube",
+      "uuid": "7179097b-1749-5f05-a42b-f2fbb7127012",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        1,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.625,
+            10.625,
+            5.875,
+            11.875
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            10.625,
+            4.625,
+            11.875
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9.5,
+            10.625,
+            10.75,
+            11.875
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.875,
+            10.625,
+            9.5,
+            11.875
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.875,
+            10.625,
+            4.625,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.125,
+            7,
+            5.875,
+            10.625
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 2 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.27,
+        4.2139669,
+        -3.9146655
+      ],
+      "to": [
+        -0.77,
+        4.4639669,
+        -1.4146655
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.9689669,
+        -0.7846655
+      ],
+      "type": "cube",
+      "uuid": "7a73354b-d48f-539a-b130-7accdb667a1f",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        55,
+        27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57.5,
+            29.5,
+            58.0,
+            29.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            29.5,
+            57.5,
+            29.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60.5,
+            29.5,
+            61.0,
+            29.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58.0,
+            29.5,
+            60.5,
+            29.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58.0,
+            29.5,
+            57.5,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58.5,
+            27,
+            58.0,
+            29.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 3 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.52,
+        4.3600805,
+        -6.4027649
+      ],
+      "to": [
+        -0.52,
+        5.3600805,
+        -3.5277649
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.8600805,
+        -3.9027649
+      ],
+      "type": "cube",
+      "uuid": "cb430f45-317e-5daf-86b4-36c1e78cc6c8",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        55,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57.875,
+            18.875,
+            58.875,
+            19.875
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            18.875,
+            57.875,
+            19.875
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            61.75,
+            18.875,
+            62.75,
+            19.875
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58.875,
+            18.875,
+            61.75,
+            19.875
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58.875,
+            18.875,
+            57.875,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59.875,
+            16,
+            58.875,
+            18.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 3 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.27,
+        4.2300805,
+        -6.4027649
+      ],
+      "to": [
+        -0.77,
+        4.4800805,
+        -3.6527649
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.8600805,
+        -3.9027649
+      ],
+      "type": "cube",
+      "uuid": "37f6634d-86be-53a0-aa13-4b2a01afeceb",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        30,
+        25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32.75,
+            27.75,
+            33.25,
+            28.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            27.75,
+            32.75,
+            28.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36.0,
+            27.75,
+            36.5,
+            28.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            33.25,
+            27.75,
+            36.0,
+            28.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33.25,
+            27.75,
+            32.75,
+            25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33.75,
+            25,
+            33.25,
+            27.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 4 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.395,
+        3.83182,
+        -8.1809551
+      ],
+      "to": [
+        -0.645,
+        4.58182,
+        -5.8059551
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.20682,
+        -6.1809551
+      ],
+      "type": "cube",
+      "uuid": "caea97b9-0651-5852-9167-5fb6deec4638",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        1,
+        21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.375,
+            23.375,
+            4.125,
+            24.125
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            23.375,
+            3.375,
+            24.125
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            23.375,
+            7.25,
+            24.125
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            23.375,
+            6.5,
+            24.125
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            23.375,
+            3.375,
+            21
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.875,
+            21,
+            4.125,
+            23.375
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 4 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.27,
+        3.70182,
+        -8.1809551
+      ],
+      "to": [
+        -0.77,
+        3.95182,
+        -5.9309551
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        4.20682,
+        -6.1809551
+      ],
+      "type": "cube",
+      "uuid": "5fe9c230-3c96-5afb-b70a-dbb4a956175d",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        27,
+        30
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29.25,
+            32.25,
+            29.75,
+            32.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            27,
+            32.25,
+            29.25,
+            32.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32.0,
+            32.25,
+            32.5,
+            32.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29.75,
+            32.25,
+            32.0,
+            32.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29.75,
+            32.25,
+            29.25,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30.25,
+            30,
+            29.75,
+            32.25
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 5 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.27,
+        2.938345,
+        -9.2492691
+      ],
+      "to": [
+        -0.77,
+        3.438345,
+        -7.3742691
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        3.188345,
+        -7.7492691
+      ],
+      "type": "cube",
+      "uuid": "99c3c18e-d9a2-5e76-879e-1f42847310b5",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        1,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.875,
+            33.875,
+            3.375,
+            34.375
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            33.875,
+            2.875,
+            34.375
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.25,
+            33.875,
+            5.75,
+            34.375
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3.375,
+            33.875,
+            5.25,
+            34.375
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.375,
+            33.875,
+            2.875,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.875,
+            32,
+            3.375,
+            33.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon 5 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.2075,
+        2.808345,
+        -9.2492691
+      ],
+      "to": [
+        -0.8325,
+        3.058345,
+        -7.4992691
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        3.188345,
+        -7.7492691
+      ],
+      "type": "cube",
+      "uuid": "73f262a1-ab22-5bd7-a104-5fdeb4e15b38",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        32,
+        37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33.75,
+            38.75,
+            34.125,
+            39.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            38.75,
+            33.75,
+            39.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35.875,
+            38.75,
+            36.25,
+            39.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34.125,
+            38.75,
+            35.875,
+            39.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34.125,
+            38.75,
+            33.75,
+            37
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34.5,
+            37,
+            34.125,
+            38.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Middle talon honed point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        -1.145,
+        1.908655,
+        -9.091438
+      ],
+      "to": [
+        -0.895,
+        2.158655,
+        -8.341438
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.02,
+        2.123655,
+        -8.611438
+      ],
+      "type": "cube",
+      "uuid": "80a163ca-b765-581e-ad85-c30f2c78842c",
+      "rotation": [
+        -58,
+        0,
+        0
+      ],
+      "uv_offset": [
+        61,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.75,
+            12.75,
+            62.0,
+            13.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            12.75,
+            61.75,
+            13.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62.75,
+            12.75,
+            63.0,
+            13.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62.0,
+            12.75,
+            62.75,
+            13.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62.0,
+            12.75,
+            61.75,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.25,
+            12,
+            62.0,
+            12.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 1 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.25,
+        3.7,
+        -0.65
+      ],
+      "to": [
+        1.75,
+        5.2,
+        2.1
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.45,
+        2.1
+      ],
+      "type": "cube",
+      "uuid": "c6a94ea6-430e-54f6-9b4b-4020c5012178",
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.75,
+            15.75,
+            17.25,
+            17.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            15.75,
+            15.75,
+            17.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20.0,
+            15.75,
+            21.5,
+            17.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17.25,
+            15.75,
+            20.0,
+            17.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17.25,
+            15.75,
+            15.75,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18.75,
+            13,
+            17.25,
+            15.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 2 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.375,
+        4.2348583,
+        -3.4877435
+      ],
+      "to": [
+        1.625,
+        5.4848583,
+        -0.1127435
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.8598583,
+        -0.4877435
+      ],
+      "type": "cube",
+      "uuid": "a79a2b6c-7deb-58d5-806a-ee2c56ca37b4",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        49,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            52.375,
+            12.375,
+            53.625,
+            13.625
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            12.375,
+            52.375,
+            13.625
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            57.0,
+            12.375,
+            58.25,
+            13.625
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53.625,
+            12.375,
+            57.0,
+            13.625
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53.625,
+            12.375,
+            52.375,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54.875,
+            9,
+            53.625,
+            12.375
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 2 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.75,
+        4.1048583,
+        -3.3677435
+      ],
+      "to": [
+        1.25,
+        4.3548583,
+        -1.1177435
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.8598583,
+        -0.4877435
+      ],
+      "type": "cube",
+      "uuid": "bc9f8ce3-24e2-5e06-9bf4-1ee78950c403",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        9,
+        31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.25,
+            33.25,
+            11.75,
+            33.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            9,
+            33.25,
+            11.25,
+            33.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14.0,
+            33.25,
+            14.5,
+            33.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11.75,
+            33.25,
+            14.0,
+            33.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11.75,
+            33.25,
+            11.25,
+            31
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.25,
+            31,
+            11.75,
+            33.25
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 3 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.5,
+        4.2596967,
+        -5.8559951
+      ],
+      "to": [
+        1.5,
+        5.2596967,
+        -2.9809951
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.7596967,
+        -3.3559951
+      ],
+      "type": "cube",
+      "uuid": "af91f0b0-baa1-54ce-8f32-34b878673563",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        35,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37.875,
+            21.875,
+            38.875,
+            22.875
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            21.875,
+            37.875,
+            22.875
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41.75,
+            21.875,
+            42.75,
+            22.875
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38.875,
+            21.875,
+            41.75,
+            22.875
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38.875,
+            21.875,
+            37.875,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39.875,
+            19,
+            38.875,
+            21.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 3 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.75,
+        4.1296967,
+        -5.8559951
+      ],
+      "to": [
+        1.25,
+        4.3796967,
+        -3.1059951
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.7596967,
+        -3.3559951
+      ],
+      "type": "cube",
+      "uuid": "d3c14d2b-250b-569c-9e7e-a7d8ad49f823",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        10,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.75,
+            28.75,
+            13.25,
+            29.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            28.75,
+            12.75,
+            29.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            16.0,
+            28.75,
+            16.5,
+            29.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13.25,
+            28.75,
+            16.0,
+            29.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13.25,
+            28.75,
+            12.75,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13.75,
+            26,
+            13.25,
+            28.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 4 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.625,
+        3.7314362,
+        -7.3841853
+      ],
+      "to": [
+        1.375,
+        4.4814362,
+        -5.2591853
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.1064362,
+        -5.6341853
+      ],
+      "type": "cube",
+      "uuid": "edbcfb97-6f28-5466-9567-7a8d0b7f7027",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        53,
+        22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            55.125,
+            24.125,
+            55.875,
+            24.875
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            24.125,
+            55.125,
+            24.875
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58.0,
+            24.125,
+            58.75,
+            24.875
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55.875,
+            24.125,
+            58.0,
+            24.875
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            55.875,
+            24.125,
+            55.125,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            56.625,
+            22,
+            55.875,
+            24.125
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 4 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.75,
+        3.6014362,
+        -7.3841853
+      ],
+      "to": [
+        1.25,
+        3.8514362,
+        -5.3841853
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        4.1064362,
+        -5.6341853
+      ],
+      "type": "cube",
+      "uuid": "256006a4-312a-56e5-a85c-53b68cc0fda6",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        56,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            58.0,
+            34.0,
+            58.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            34.0,
+            58.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60.5,
+            34.0,
+            61.0,
+            34.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58.5,
+            34.0,
+            60.5,
+            34.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58.5,
+            34.0,
+            58.0,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59.0,
+            32,
+            58.5,
+            34.0
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 5 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.75,
+        2.974121,
+        -8.4928317
+      ],
+      "to": [
+        1.25,
+        3.474121,
+        -6.6178317
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        3.224121,
+        -6.9928317
+      ],
+      "type": "cube",
+      "uuid": "f04d6041-1da9-5951-a4e8-f078035cc2c2",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        35,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            36.875,
+            33.875,
+            37.375,
+            34.375
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            33.875,
+            36.875,
+            34.375
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39.25,
+            33.875,
+            39.75,
+            34.375
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37.375,
+            33.875,
+            39.25,
+            34.375
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37.375,
+            33.875,
+            36.875,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37.875,
+            32,
+            37.375,
+            33.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon 5 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.8125,
+        2.844121,
+        -8.4928317
+      ],
+      "to": [
+        1.1875,
+        3.094121,
+        -6.7428317
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        3.224121,
+        -6.9928317
+      ],
+      "type": "cube",
+      "uuid": "7e6fa778-b418-5abf-84f8-24b761de7790",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        39,
+        37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            40.75,
+            38.75,
+            41.125,
+            39.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            38.75,
+            40.75,
+            39.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42.875,
+            38.75,
+            43.25,
+            39.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            41.125,
+            38.75,
+            42.875,
+            39.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            41.125,
+            38.75,
+            40.75,
+            37
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41.5,
+            37,
+            41.125,
+            38.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Ring talon honed point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        0.875,
+        1.944431,
+        -8.3350006
+      ],
+      "to": [
+        1.125,
+        2.194431,
+        -7.5850006
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.0,
+        2.159431,
+        -7.8550006
+      ],
+      "type": "cube",
+      "uuid": "ca362cf1-8545-579d-8b3a-8d67b139a2b9",
+      "rotation": [
+        -58,
+        0,
+        0
+      ],
+      "uv_offset": [
+        45,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45.75,
+            13.75,
+            46.0,
+            14.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            45,
+            13.75,
+            45.75,
+            14.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46.75,
+            13.75,
+            47.0,
+            14.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46.0,
+            13.75,
+            46.75,
+            14.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46.0,
+            13.75,
+            45.75,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46.25,
+            13,
+            46.0,
+            13.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 1 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.24,
+        3.38,
+        0.17
+      ],
+      "to": [
+        3.74,
+        4.88,
+        2.42
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        4.13,
+        2.42
+      ],
+      "type": "cube",
+      "uuid": "44d0bfb2-ec6c-59c9-83d7-c849ea01dfbf",
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        45,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47.25,
+            18.25,
+            48.75,
+            19.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            45,
+            18.25,
+            47.25,
+            19.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51.0,
+            18.25,
+            52.5,
+            19.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48.75,
+            18.25,
+            51.0,
+            19.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48.75,
+            18.25,
+            47.25,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50.25,
+            16,
+            48.75,
+            18.25
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 2 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.365,
+        3.8366411,
+        -2.1738993
+      ],
+      "to": [
+        3.615,
+        5.0866411,
+        0.7011007
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        4.4616411,
+        0.3261007
+      ],
+      "type": "cube",
+      "uuid": "0d9c76f3-7127-544f-9495-2c6b1afdb07d",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.875,
+            16.875,
+            5.125,
+            18.125
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            16.875,
+            3.875,
+            18.125
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            16.875,
+            9.25,
+            18.125
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.125,
+            16.875,
+            8.0,
+            18.125
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.125,
+            16.875,
+            3.875,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.375,
+            14,
+            5.125,
+            16.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 2 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.74,
+        3.7066411,
+        -2.0538993
+      ],
+      "to": [
+        3.24,
+        3.9566411,
+        -0.3038993
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        4.4616411,
+        0.3261007
+      ],
+      "type": "cube",
+      "uuid": "8c6e6825-c7ec-55e7-aeec-e2e0cd8571fb",
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "uv_offset": [
+        15,
+        36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16.75,
+            37.75,
+            17.25,
+            38.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            15,
+            37.75,
+            16.75,
+            38.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19.0,
+            37.75,
+            19.5,
+            38.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17.25,
+            37.75,
+            19.0,
+            38.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17.25,
+            37.75,
+            16.75,
+            36
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17.75,
+            36,
+            17.25,
+            37.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 3 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.49,
+        3.8789293,
+        -4.0424555
+      ],
+      "to": [
+        3.49,
+        4.8789293,
+        -1.6674555
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        4.3789293,
+        -2.0424555
+      ],
+      "type": "cube",
+      "uuid": "ff87a8c8-3160-5760-94df-3834b0742820",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        13,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.375,
+            9.375,
+            16.375,
+            10.375
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            9.375,
+            15.375,
+            10.375
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18.75,
+            9.375,
+            19.75,
+            10.375
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16.375,
+            9.375,
+            18.75,
+            10.375
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16.375,
+            9.375,
+            15.375,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17.375,
+            7,
+            16.375,
+            9.375
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 3 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.74,
+        3.7489293,
+        -4.0424555
+      ],
+      "to": [
+        3.24,
+        3.9989293,
+        -1.7924555
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        4.3789293,
+        -2.0424555
+      ],
+      "type": "cube",
+      "uuid": "f28faec9-1db3-518a-b526-c27ffd2fe48c",
+      "rotation": [
+        -16,
+        0,
+        0
+      ],
+      "uv_offset": [
+        17,
+        31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            19.25,
+            33.25,
+            19.75,
+            33.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17,
+            33.25,
+            19.25,
+            33.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22.0,
+            33.25,
+            22.5,
+            33.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.75,
+            33.25,
+            22.0,
+            33.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19.75,
+            33.25,
+            19.25,
+            31
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20.25,
+            31,
+            19.75,
+            33.25
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 4 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.615,
+        3.4884874,
+        -5.3400149
+      ],
+      "to": [
+        3.365,
+        4.2384874,
+        -3.4650149
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        3.8634874,
+        -3.8400149
+      ],
+      "type": "cube",
+      "uuid": "4b87560b-04bd-53ab-b9d2-8688ea71e60b",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        19,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20.875,
+            27.875,
+            21.625,
+            28.625
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            27.875,
+            20.875,
+            28.625
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23.5,
+            27.875,
+            24.25,
+            28.625
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21.625,
+            27.875,
+            23.5,
+            28.625
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21.625,
+            27.875,
+            20.875,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22.375,
+            26,
+            21.625,
+            27.875
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 4 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.74,
+        3.3584874,
+        -5.3400149
+      ],
+      "to": [
+        3.24,
+        3.6084874,
+        -3.5900149
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        3.8634874,
+        -3.8400149
+      ],
+      "type": "cube",
+      "uuid": "c34c7a31-df89-52bd-bc84-8adfaac68bad",
+      "rotation": [
+        -33,
+        0,
+        0
+      ],
+      "uv_offset": [
+        1,
+        37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            38.75,
+            3.25,
+            39.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            38.75,
+            2.75,
+            39.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.0,
+            38.75,
+            5.5,
+            39.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3.25,
+            38.75,
+            5.0,
+            39.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.25,
+            38.75,
+            2.75,
+            37
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.75,
+            37,
+            3.25,
+            38.75
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 5 flesh",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.74,
+        2.8673319,
+        -6.2389936
+      ],
+      "to": [
+        3.24,
+        3.3673319,
+        -4.6139936
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        3.1173319,
+        -4.9889936
+      ],
+      "type": "cube",
+      "uuid": "dfd5de49-3301-56ba-a647-b6e6b54d3771",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        8,
+        36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.625,
+            37.625,
+            10.125,
+            38.125
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            37.625,
+            9.625,
+            38.125
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11.75,
+            37.625,
+            12.25,
+            38.125
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.125,
+            37.625,
+            11.75,
+            38.125
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.125,
+            37.625,
+            9.625,
+            36
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.625,
+            36,
+            10.125,
+            37.625
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon 5 hematic edge",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.8025,
+        2.7373319,
+        -6.2389936
+      ],
+      "to": [
+        3.1775,
+        2.9873319,
+        -4.7389936
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        3.1173319,
+        -4.9889936
+      ],
+      "type": "cube",
+      "uuid": "06215741-9720-59d3-aad2-bc29b3d9de4c",
+      "rotation": [
+        -51,
+        0,
+        0
+      ],
+      "uv_offset": [
+        46,
+        37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47.5,
+            38.5,
+            47.875,
+            38.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            38.5,
+            47.5,
+            38.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49.375,
+            38.5,
+            49.75,
+            38.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            47.875,
+            38.5,
+            49.375,
+            38.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47.875,
+            38.5,
+            47.5,
+            37
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48.25,
+            37,
+            47.875,
+            38.5
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Little talon honed point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "from": [
+        2.865,
+        2.0319284,
+        -6.1738324
+      ],
+      "to": [
+        3.115,
+        2.2819284,
+        -5.4238324
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.99,
+        2.2469284,
+        -5.6938324
+      ],
+      "type": "cube",
+      "uuid": "592bdcd8-c0a8-59b4-bef8-18a950c2f237",
+      "rotation": [
+        -58,
+        0,
+        0
+      ],
+      "uv_offset": [
+        30,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            30.75,
+            20.75,
+            31.0,
+            21.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            20.75,
+            30.75,
+            21.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31.75,
+            20.75,
+            32.0,
+            21.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31.0,
+            20.75,
+            31.75,
+            21.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31.0,
+            20.75,
+            30.75,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31.25,
+            20,
+            31.0,
+            20.75
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Knuckle grip",
+      "uuid": "a818a358-eb0f-56e7-841b-1d635b4e8d4e",
+      "origin": [
+        0,
+        3,
+        2.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "shade": true,
+      "color": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Index talon",
+      "uuid": "68479cc8-d911-5042-8032-99bb3957d8eb",
+      "origin": [
+        -3.0,
+        4.15,
+        2.38
+      ],
+      "rotation": [
+        0,
+        6,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "shade": true,
+      "color": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Middle talon",
+      "uuid": "6feed040-7757-5641-9b43-aa11922b66c7",
+      "origin": [
+        -1.02,
+        4.52,
+        2.05
+      ],
+      "rotation": [
+        0,
+        2,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "shade": true,
+      "color": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Ring talon",
+      "uuid": "5389752b-de6f-55bc-85c1-fe9fc3b196ad",
+      "origin": [
+        1.0,
+        4.45,
+        2.1
+      ],
+      "rotation": [
+        0,
+        -2,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "shade": true,
+      "color": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Little talon",
+      "uuid": "79ee986e-2393-550b-9362-550824058928",
+      "origin": [
+        2.99,
+        4.13,
+        2.42
+      ],
+      "rotation": [
+        0,
+        -6,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "shade": true,
+      "color": 0,
+      "isOpen": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "a818a358-eb0f-56e7-841b-1d635b4e8d4e",
+      "isOpen": false,
+      "children": [
+        "e06c88fd-85f7-545f-8ea6-197dd2f9d7b6",
+        "808a635d-e817-52be-8910-e508b81d6e82",
+        "db8f0cf6-9715-595f-83bc-4572cdd171db",
+        "e813c5b3-7928-5516-9987-87d98dfd6480",
+        "a27ef510-0876-59a7-b211-afaabfd5d817",
+        "28c0ea52-c878-5aab-9cec-2d7f06dbebbb",
+        "0309fa4b-4a0a-51d3-b110-fad7aebead7b",
+        "48b9d632-3443-5c11-8faf-9f57fc781984",
+        "af87456c-58e2-50cd-a1bf-154b4f008c05"
+      ]
+    },
+    {
+      "uuid": "68479cc8-d911-5042-8032-99bb3957d8eb",
+      "isOpen": false,
+      "children": [
+        "9a4359db-b348-5e2f-b122-8f1662626b8d",
+        "f74e73f2-5919-5d9d-a69a-308947eea92d",
+        "2f3ff2b9-d8c9-5954-816a-e59fb58d4bbf",
+        "a11e2e9a-d250-5657-b5e8-358c52178b7e",
+        "610be410-404f-59ee-aee1-584e1b613283",
+        "462c5594-4bcb-5975-bc42-2c9a00031e19",
+        "1d638ea8-db7c-5845-9852-03f3c4371159",
+        "f073dab4-2f3f-5bd1-951c-0f8327b04d6b",
+        "51a07264-12b7-55cd-a03d-7e9e9e6dcaeb",
+        "de58c29e-829f-5278-85a2-28245b9047fe"
+      ]
+    },
+    {
+      "uuid": "6feed040-7757-5641-9b43-aa11922b66c7",
+      "isOpen": false,
+      "children": [
+        "d6f25143-aed1-500c-a2a0-5f7a1d257584",
+        "7179097b-1749-5f05-a42b-f2fbb7127012",
+        "7a73354b-d48f-539a-b130-7accdb667a1f",
+        "cb430f45-317e-5daf-86b4-36c1e78cc6c8",
+        "37f6634d-86be-53a0-aa13-4b2a01afeceb",
+        "caea97b9-0651-5852-9167-5fb6deec4638",
+        "5fe9c230-3c96-5afb-b70a-dbb4a956175d",
+        "99c3c18e-d9a2-5e76-879e-1f42847310b5",
+        "73f262a1-ab22-5bd7-a104-5fdeb4e15b38",
+        "80a163ca-b765-581e-ad85-c30f2c78842c"
+      ]
+    },
+    {
+      "uuid": "5389752b-de6f-55bc-85c1-fe9fc3b196ad",
+      "isOpen": false,
+      "children": [
+        "c6a94ea6-430e-54f6-9b4b-4020c5012178",
+        "a79a2b6c-7deb-58d5-806a-ee2c56ca37b4",
+        "bc9f8ce3-24e2-5e06-9bf4-1ee78950c403",
+        "af91f0b0-baa1-54ce-8f32-34b878673563",
+        "d3c14d2b-250b-569c-9e7e-a7d8ad49f823",
+        "edbcfb97-6f28-5466-9567-7a8d0b7f7027",
+        "256006a4-312a-56e5-a85c-53b68cc0fda6",
+        "f04d6041-1da9-5951-a4e8-f078035cc2c2",
+        "7e6fa778-b418-5abf-84f8-24b761de7790",
+        "ca362cf1-8545-579d-8b3a-8d67b139a2b9"
+      ]
+    },
+    {
+      "uuid": "79ee986e-2393-550b-9362-550824058928",
+      "isOpen": false,
+      "children": [
+        "44d0bfb2-ec6c-59c9-83d7-c849ea01dfbf",
+        "0d9c76f3-7127-544f-9495-2c6b1afdb07d",
+        "8c6e6825-c7ec-55e7-aeec-e2e0cd8571fb",
+        "ff87a8c8-3160-5760-94df-3834b0742820",
+        "f28faec9-1db3-518a-b526-c27ffd2fe48c",
+        "4b87560b-04bd-53ab-b9d2-8688ea71e60b",
+        "c34c7a31-df89-52bd-bc84-8adfaac68bad",
+        "dfd5de49-3301-56ba-a647-b6e6b54d3771",
+        "06215741-9720-59d3-aad2-bc29b3d9de4c",
+        "592bdcd8-c0a8-59b4-bef8-18a950c2f237"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "living_claw.png",
+      "relative_path": "living_claw.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "ce2eb007-f9b9-5abc-a713-76092844326e",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGwUlEQVR42u1ZX2hTVxj/3RGqNq2kzT/TNK1Tx7CrM9JBu86HzVYEFdcnXxQ0BWGjCGVipw9KmQ9zZiuCSAeDxQdlMtzDxnQ4mRWmnUKnSc10cc61Nn9smjQX25s22cPZQ3eu9yb33CRNa7t5fxDOPbnnnnu+P+f3fd+5wAsOTtq50LaTxPhJAIDJUAbfUBB2gwEmQxkA4Pt7D8Wx4eQ0qkqXiv0zD25zmZO71jQQy5IS2Mr1sv8jEwIAwDvOAwCq9KUzcwpJcczlyH3ZfGf3u8iGt+rFfnRkFKHHY8j8752DJ7JkomtXWuNL0k6Mn0SI58X++pXVssHh5LR43WgyqGp2i20tCQtJRFNp+GIJRCYERCYE+GIJRFNpRFNpUXAKZ6UBzkoDqvSlcK1pIFLhWe+5c8MvXlscVvS5u8SxR5zNxDcUhG8oiNYt63HE2Uw+f3sryfKAI85mxReMJKfhkFiZBem4Y95+jipAal3LkpIZK6XScqUKSeYYz8NfuWLcmyUXXSMA6KgAUlBhmqpWyDyCCkrHs8YpufBCwG7I9tLMdepY+3exIdde9vT0ksqK5XjXtYtjCZuTBOcLJ5taSWRCgHecZ3rGh6+9SSgxKhFg4OcA05U9Pb1kYNCPN16fIUTXB+9zBW0BKShJ3Aw/QTg5jR+D95hK+qndRa7dDmRNmgnK+iy41jSQaCotcgAlQMoBSsLLnv9XYDVBWdCp3azKQYCJcSGLP1iwleuzCDATSpFhvqFjkURmnM/0khDPI8ZPYs++VgDAHrSSwEU/3rt2iaMuLRXYF0vIcoNoKl0UyysRXD5cAQDNzi0EAPq9lzkdAFnstDisuH/+lsj60n2Uj0tJrUlDm1QRmf25CHeFot97mVPdAr6hoOoE1MoAgGuXFMfMpVCFKL6oVPi/CiW237Rro5gqnz/+jUyR9a80EQDw/3GT0xXzYmnoyif5udC2k1DvUrPqV1vbiHd4FNFUGmEhmTWvVIDZrFv6nI4VAh2lS+fc9WL8ZF5RY3R8Mqs4YgnAUuYxb//MxalZhkG1hUoLlUyPKCaPp89HJgREU2k4Kw2IptLi//NBljq6h2hYMRnK4OBn8v0+dxe5eu467AaDnPgKiN20kguOJAA+LdYN0nfSuanyWK1ShgkAPwyHUKUvZSpI6tmZoVGnFAE27dpYUKhj9QHAXmOGxWEFbvgRGApkeBhfVOSgnhL9ewpRfmr2UYCyKK329CstqHZUwF5jxtVz1+c9FBUKaTKl1H7y2y8czW8sDiuiI6MIXPSL3CblDp2icN7FUfn5hoKKig8LSZEgWa1Shqt0tsHNV3maq8J7ubqeAMBfQT9XyJ6d11rgcOM2cmX4EQaeFH+YkavCYwke4nncDD9BU9UKAMDxtjZS7ajA5N1RJhEXA9mZ4FqbGRvM1aoPnN3vIn3uLjLt0MsyMfqbywqPFlosHG7cRravaiSzvS96wPZVjcSmX46vB+8DAPat20wiwtOZk+BHt5ha9w0F8zozzBdSC595wK4z8oWxTA9bMp07ClAFUKGl12oKWCjsW7dZ0apf3L3C5XN/UaFjbwfpPnCULNT7Cy6Gug8cJbV2G/MY6tOWmegQiCby0rjZaESt3YZFoQCatu4+5WEuvNZuQ2XFcibpBKIJmEpLEBGe4nDjNgIAH9+6yClZ3mw0yhQLAGPxOE6fOS0bTw9sMr/65GsUd3snMZkMcJ3o5lQVYK8xq1p+LB7HwKAfZqMRHXs7CLVg92cfZU28zmxS1XymkMVAzSgAEI/F1EmQfnejn5notZonPA/0ubtI6PGYaBh6TT2BxR3UIO72TkKFN5pMiMdiMJpMOPjlSe6FJj5mIpQLh3bsJu72TubCPT295FvPObLYiU9RAS11LWS1ra4oqwyHIhhPPFW1vKenV+QST08voVwiXYfVWEPUjKDGU4Xe0wGAs/bZCU9LXQuJCzy8w89q80M7dpPR0XGRUFyNW4nVWonj350VP00NhyKiVVmsnIv4VtvqSFzgYSszw1ZmJhPpKfwZkX+ZMprY5DoWj6sSJZMEnbUNxKg3IC7woK1UAc8Lq211pLxkGSbSU6AtVQA1gtVaCdpSAyhZlxKh2r3nirnYYgtGgmqLd7d3Ek9Xt6pgdIuVlyxDS10LkW65RaMAFoM7axtIXOBRXrIMztoG2eJpnA38/jBnhJhtWOw+cJR4enrJfIXTLBKjLSUwJWvNJT907O0g9Ls+AAwM+kWypMJtqH8Vd/wB2f6lqTQlvrnMLDVo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGv6X+AeEmA32KM1YcAAAAABJRU5ErkJggg=="
+    }
+  ]
+}

@@ -78,6 +78,15 @@ public final class LignumMortisSculpting implements VerbSculpting {
 		return target instanceof VerbTarget.Block block && LignumMortisManip.isSelectable(player.level(), block.pos(), mode);
 	}
 
+	/**
+	 * Unasked, as selected: logs, mushroom and wart blocks (or planks, for the worked form). A form answers only once it
+	 * is unlocked, which the unasked order checks before it asks.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	@Override
 	public double bloodPerPulse() {
 		return BLOOD_PER_PULSE;

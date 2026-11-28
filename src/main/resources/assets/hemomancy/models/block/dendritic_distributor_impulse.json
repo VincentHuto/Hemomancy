@@ -1,88 +1,77 @@
 {
-  "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "texture_size": [
-    128,
-    32
-  ],
   "textures": {
     "atlas": "hemomancy:block/dendritic_distributor",
     "particle": "hemomancy:block/dendritic_distributor"
   },
   "elements": [
     {
-      "name": "impulse",
       "from": [
-        7.625,
-        8.5,
-        7.125
+        -0.5,
+        -0.5,
+        -0.5
       ],
       "to": [
-        8.375,
-        9.25,
-        7.875
+        0.5,
+        0.5,
+        0.5
       ],
+      "shade": false,
       "faces": {
         "north": {
           "uv": [
-            9.75,
-            9.5,
-            9.875,
-            10.0
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
           ],
           "texture": "#atlas"
         },
         "south": {
           "uv": [
-            9.875,
-            9.5,
-            10.0,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            10.0,
-            9.5,
-            10.125,
-            10.0
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
           ],
           "texture": "#atlas"
         },
         "west": {
           "uv": [
-            10.125,
-            9.5,
-            10.25,
-            10.0
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
           ],
           "texture": "#atlas"
         },
         "up": {
           "uv": [
-            10.25,
-            9.5,
-            10.375,
-            10.0
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
           ],
           "texture": "#atlas"
         },
         "down": {
           "uv": [
-            10.375,
-            9.5,
-            10.5,
-            10.0
+            7.140625,
+            6.28125,
+            7.234375,
+            6.46875
           ],
           "texture": "#atlas"
         }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
       }
     }
   ]

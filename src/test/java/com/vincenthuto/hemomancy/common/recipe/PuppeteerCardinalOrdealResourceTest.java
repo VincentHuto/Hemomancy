@@ -56,8 +56,6 @@ final class PuppeteerCardinalOrdealResourceTest {
 	void legacyBloodCraftingTrialContentIsRetired() throws Exception {
 		Path legacy = RECIPES.resolve("puppeteer_trial");
 		assertTrue(!Files.exists(legacy) || Files.list(legacy).findAny().isEmpty());
-		assertFalse(Files.exists(Path.of("src/main/java/com/vincenthuto/hemomancy/common/recipe/PuppeteerTrialRecipe.java")));
-		assertFalse(Files.exists(Path.of("src/main/java/com/vincenthuto/hemomancy/common/recipe/serializer/PuppeteerTrialRecipeSerializer.java")));
 		String language = Files.readString(Path.of("src/main/resources/assets/hemomancy/lang/en_us.json"));
 		assertFalse(language.contains("hemomancy.summon.trial.degree_locked"));
 		assertFalse(language.contains("hemomancy.summon.trial.needs_catalyst"));

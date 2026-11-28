@@ -58,6 +58,7 @@ public final class CoreLoopClosingGameTests {
 		known.getKnownManips().put(registered, new ManipLevel(1, 0));
 		known.setEquippedManipNames(new ArrayList<>(List.of(manipulation)));
 		known.setSelectedManip(registered);
+		MovesetFixtures.selectFor(player, manipulation);
 		var temperament = HemoCapabilityAccess.getBloodTemperament(player);
 		if (temperament.getAlignmentByTemper(registered.getTend()) < registered.getAlignLevel()) {
 			temperament.setTemperAlignment(registered.getTend(), (float) registered.getAlignLevel() + 1.0F);

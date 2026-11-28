@@ -119,11 +119,11 @@ public class UnclosingEyeManip extends BloodManipulation {
 	}
 
 	private static boolean charging(ServerPlayer caster) {
-		var selected = com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getKnownManipulations(caster)
-				.getSelectedManip();
+		var known = com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getKnownManipulations(caster);
+		var selected = known.getSelectedManip();
 		BloodManipulation eye = ManipulationInit.unclosing_eye.get();
-		return selected != null && eye.getName().equals(selected.getName())
-				&& com.vincenthuto.hemomancy.common.manipulation.ManipulationChargeClock.hasStart(caster, eye);
+		boolean held = selected != null && eye.getName().equals(selected.getName());
+		return held && com.vincenthuto.hemomancy.common.manipulation.ManipulationChargeClock.hasStart(caster, eye);
 	}
 
 	private static void tickBeam(ServerPlayer caster, ServerLevel level, CanonGiftState.EyeBeam beam, long now) {

@@ -1,9 +1,15 @@
 package com.vincenthuto.hemomancy.client.render.tile.harbinger.functional;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
@@ -11,28 +17,44 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 class DendriticDistributorSelectorSourceTest {
 	@Test
 	void selectorIsSyncedAndRenderedFromTheBlockEntity() throws IOException {
-		String entity = read("src/main/java/com/vincenthuto/hemomancy/common/tile/harbinger/functional/DendriticDistributorBlockEntity.java");
-		String packet = read("src/main/java/com/vincenthuto/hemomancy/common/network/capa/harbinger/manips/SynapticLoadoutActionPacket.java");
-		String renderer = read("src/main/java/com/vincenthuto/hemomancy/client/render/tile/harbinger/functional/DendriticDistributorRenderer.java");
-		String events = read("src/main/java/com/vincenthuto/hemomancy/client/registry/ModelRegistrar.java");
-		String screen = read("src/main/java/com/vincenthuto/hemomancy/client/screen/tile/functional/SynapticLoadoutScreen.java");
 		String block = read("src/main/resources/assets/hemomancy/models/block/dendritic_distributor.json");
 
-		assertTrue(entity.contains("tag.putInt(SELECTED_SLOT_TAG, selectedSlot)"), "selected slot persists");
-		assertTrue(entity.contains("extends HemoBlockEntity"), "selected slot reaches clients");
-		assertTrue(entity.contains("te.tickSelector();"), "client tick animates the selector every tick");
-		assertTrue(packet.contains("if (apply(player, known, msg.slotIndex)) markSelected(player, msg);"),
-				"only a successful Apply moves the selector");
-		assertTrue(packet.contains("if (saveOrOverwrite(player, known, volume, msg.slotIndex, msg.name)) markSelected(player, msg);"),
-				"only a successful Save moves the selector");
-		assertTrue(packet.contains("case RENAME -> rename(player, known, msg.slotIndex, msg.name);"),
-				"Rename leaves the selector alone");
-		assertTrue(renderer.contains("te.selectorDegrees(partialTicks)"), "selector turns with interpolation");
-		assertTrue(renderer.contains("if (te.selectorSettled())"), "bouton lights only after the sweep lands");
-		assertTrue(renderer.contains("LightTexture.FULL_BRIGHT"), "lit bouton and impulse are full-bright");
-		assertTrue(events.contains("DendriticDistributorRenderer.PART_MODELS"), "part models are registered");
-		assertTrue(screen.contains("distributor.getSelectedSlot()"), "screen opens on the selected pattern");
+		assertTrue(block.contains("neoforge:obj"), "the nerve tree preserves the Blockbench branch angles");
 		assertFalse(block.contains("bouton_lit") || block.contains("selector_"),
 				"the static block model must not bake a selection");
+	}
+
+	@Test
+	void eachPulseLeavesTheGanglionAndReachesTheMatchingBlockbenchBud() throws IOException {
+		JsonObject project = JsonParser.parseString(read(
+				"src/main/resources/assets/hemomancy/models/block/bbmodel/dendritic_distributor.bbmodel")).getAsJsonObject();
+		Map<String, JsonObject> cubes = new HashMap<>();
+		project.getAsJsonArray("elements").forEach(value -> {
+			JsonObject cube = value.getAsJsonObject();
+			cubes.put(cube.get("uuid").getAsString(), cube);
+		});
+		int count = 0;
+		for (var node : project.getAsJsonArray("outliner")) {
+			JsonObject group = node.getAsJsonObject();
+			String name = group.get("name").getAsString();
+			if (!name.startsWith("Socket ")) continue;
+			int slot = Integer.parseInt(name.substring("Socket ".length())) - 1;
+			JsonObject bud = group.getAsJsonArray("children").asList().stream()
+					.map(child -> cubes.get(child.getAsString()))
+					.filter(cube -> cube.get("name").getAsString().equals("Mnemonic Ambergris"))
+					.findFirst().orElseThrow();
+			var lower = bud.getAsJsonArray("from");
+			Vec3 origin = new Vec3(lower.get(0).getAsDouble(), lower.get(1).getAsDouble(),
+					lower.get(2).getAsDouble()).scale(1 / 16.0);
+			var branch = DendriticBranchPaths.forSlot(slot);
+			assertEquals(origin, branch.budOrigin(), name);
+			assertEquals(new Vec3(8, 8.5, 5.25).scale(1 / 16.0), branch.pulseAt(0));
+			assertEquals(origin.x + 1 / 16.0, branch.pulseAt(1).x, 1e-9, name);
+			assertEquals(origin.y + 1 / 16.0, branch.pulseAt(1).y, 1e-9, name);
+			assertTrue(branch.pulseAt(1).z < origin.z, "pulse lands on the visible face");
+			assertTrue(branch.pulseAt(.5F).y > branch.pulseAt(0).y, "pulse moves up the tree");
+			count++;
+		}
+		assertEquals(7, count);
 	}
 }

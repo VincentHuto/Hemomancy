@@ -21,6 +21,7 @@ public final class FirstBloodcraftAssignment {
 	private static final String STRUCTURE = "hemomancy:first_bloodcraft_structure";
 	public static final ResourceLocation ADV_REWARD_CLAIMED =
 			Hemomancy.rloc("hemomancy/first_bloodcraft_reward_claimed");
+	public static final int PROOF_ML = FirstBloodcraftLedgerProgress.ABSORPTION_PROOF_ML;
 
 	private FirstBloodcraftAssignment() {
 	}
@@ -31,7 +32,7 @@ public final class FirstBloodcraftAssignment {
 
 	public static FirstBloodcraftLedgerProgress progress(ServerPlayer player) {
 		if (ProgressionGates.hasDegree(player, 2))
-			return new FirstBloodcraftLedgerProgress(500, true, true, true, true);
+			return new FirstBloodcraftLedgerProgress(PROOF_ML, true, true, true, true);
 		CompoundTag data = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
 		return new FirstBloodcraftLedgerProgress(data.getDouble(ABSORBED), data.getBoolean(FORMATION),
 				data.getBoolean(VENOUS_STONE), data.getBoolean(STRUCTURE),
@@ -41,7 +42,7 @@ public final class FirstBloodcraftAssignment {
 	public static void recordAbsorption(ServerPlayer player, double gained) {
 		if (!ProgressionGates.isDegree(player, 1) || gained <= 0) return;
 		CompoundTag data = durableData(player);
-		data.putDouble(ABSORBED, Math.min(500, data.getDouble(ABSORBED) + gained));
+		data.putDouble(ABSORBED, Math.min(PROOF_ML, data.getDouble(ABSORBED) + gained));
 	}
 
 	public static void recordFormation(ServerPlayer player) { mark(player, FORMATION); }

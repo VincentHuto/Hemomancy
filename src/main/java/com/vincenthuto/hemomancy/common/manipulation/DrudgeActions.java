@@ -163,7 +163,7 @@ public final class DrudgeActions {
 		AABB area = new AABB(centre).inflate(Math.min(radius, 14.0D));
 		Monster target = nearestMonster(drudge, world, area);
 		if (target == null) return false;
-		SchoolHitHelper.markConductive(target, ManipulationStatusRules.CONDUCTIVE_MARK_TICKS);
+		SchoolHitHelper.charge(drudge, target, com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.MARK_LEVELS);
 		DuctilisLightningEffects.conductiveMark(drudge, target);
 		return true;
 	}

@@ -1,9 +1,11 @@
 package com.vincenthuto.hemomancy.common.capability.player.harbinger.manip;
 
 import com.vincenthuto.hemomancy.common.capability.block.vein.VeinLocation;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -14,6 +16,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class KnownManipulations implements IKnownManipulations, INBTSerializable<ListTag> {
@@ -25,6 +28,13 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 	VeinLocation selectedVein = VeinLocation.BLANK;
 	String activeAvatarForm = "";
 	Verb activeVerb = Verb.PROJECT;
+	StaffGrip staffGrip = StaffGrip.DEFAULT;
+	/** The Staff's active Temper, set at the Staff Cradle; null for plain blood (2026-11-27 correction). */
+	EnumBloodTemper movesetTemper = null;
+	/** The heavy family chosen at the Staff Cradle for each Temper, as a registry name. */
+	Map<EnumBloodTemper, String> movesetHeavies = new java.util.EnumMap<>(EnumBloodTemper.class);
+	/** The chosen form of each mastery family, baseline to form (blood moveset, stage 3). */
+	Map<String, String> familyVariants = new LinkedHashMap<>();
 	List<String> equippedManipNames = new ArrayList<>();
 	List<String> activePassiveNames = new ArrayList<>();
 	List<ManipulationLoadout> loadouts = new ArrayList<>();
@@ -195,6 +205,69 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 	}
 
 	@Override
+	public StaffGrip getStaffGrip() {
+		return staffGrip;
+	}
+
+	@Override
+	public void setStaffGrip(StaffGrip grip) {
+		StaffGrip next = grip != null ? grip : StaffGrip.DEFAULT;
+		if (next != staffGrip) markSyncDirty();
+		this.staffGrip = next;
+	}
+
+	@Override
+	public EnumBloodTemper getMovesetTemper() {
+		return movesetTemper;
+	}
+
+	@Override
+	public void setMovesetTemper(EnumBloodTemper temper) {
+		if (temper != movesetTemper) markSyncDirty();
+		movesetTemper = temper;
+	}
+
+	@Override
+	public String getMovesetHeavy(EnumBloodTemper temper) {
+		return temper == null ? "" : movesetHeavies.getOrDefault(temper, "");
+	}
+
+	@Override
+	public void setMovesetHeavy(EnumBloodTemper temper, String familyId) {
+		if (temper == null) return;
+		String next = familyId == null ? "" : familyId;
+		if (next.equals(getMovesetHeavy(temper))) return;
+		if (next.isBlank()) movesetHeavies.remove(temper);
+		else movesetHeavies.put(temper, next);
+		markSyncDirty();
+	}
+
+	@Override
+	public Map<EnumBloodTemper, String> getMovesetHeavies() {
+		return java.util.Collections.unmodifiableMap(movesetHeavies);
+	}
+
+	@Override
+	public String getFamilyVariant(String baselineId) {
+		return baselineId == null ? "" : familyVariants.getOrDefault(baselineId, "");
+	}
+
+	@Override
+	public void setFamilyVariant(String baselineId, String formId) {
+		if (baselineId == null || baselineId.isBlank()) return;
+		String next = formId == null ? "" : formId;
+		if (next.equals(getFamilyVariant(baselineId))) return;
+		if (next.isBlank()) familyVariants.remove(baselineId);
+		else familyVariants.put(baselineId, next);
+		markSyncDirty();
+	}
+
+	@Override
+	public Map<String, String> getFamilyVariants() {
+		return java.util.Collections.unmodifiableMap(familyVariants);
+	}
+
+	@Override
 	public void setKnownManips(LinkedHashMap<BloodManipulation, ManipLevel> knownManips) {
 		this.knownManips = knownManips != null ? knownManips : new LinkedHashMap<>();
 		ManipulationFamilyRegistry.normalizeKnown(this.knownManips);
@@ -218,6 +291,10 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 		String memoryKey = this.selectedMemoryKey;
 		if (selectedManip != null && selectedManip != BloodManipulation.BLANK) {
 			memoryKey = MemorySlotRef.manipulation(selectedManip.getName()).storageKey();
+		} else if (memoryKey != null && !memoryKey.isBlank()
+				&& MemorySlotRef.fromStorageKey(memoryKey).kind() == MemoryEntryKind.MANIPULATION) {
+			// Putting a manipulation down clears its key too, or the owner's client resolves the key back to it.
+			memoryKey = "";
 		}
 		if (selectedManip != this.selectedManip || !java.util.Objects.equals(memoryKey, this.selectedMemoryKey)) {
 			markSyncDirty();
@@ -256,6 +333,11 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 		this.veinList = old.getVeinList();
 		this.activeAvatarForm = old.getActiveAvatarForm();
 		this.activeVerb = old.getActiveVerb();
+		this.staffGrip = old.getStaffGrip();
+		this.movesetTemper = old.getMovesetTemper();
+		this.movesetHeavies = new java.util.EnumMap<>(EnumBloodTemper.class);
+		this.movesetHeavies.putAll(old.getMovesetHeavies());
+		this.familyVariants = new LinkedHashMap<>(old.getFamilyVariants());
 		this.equippedManipNames = new ArrayList<>(old.getEquippedManipNames());
 		this.activePassiveNames = new ArrayList<>(old.getEquippedManipNames().stream()
 				.filter(old::isPassiveActive).toList());
@@ -490,6 +572,17 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 		familyMemoryState.put("grandfatheredFamilyForms", grandfathered);
 		list.add(familyMemoryState);
 
+		CompoundTag movesetState = new CompoundTag();
+		movesetState.putString("staffGrip", staffGrip.name());
+		movesetState.putString("movesetTemper", movesetTemper == null ? "" : movesetTemper.name());
+		CompoundTag heavies = new CompoundTag();
+		movesetHeavies.forEach((temper, family) -> heavies.putString(temper.name(), family));
+		movesetState.put("movesetHeavies", heavies);
+		CompoundTag variants = new CompoundTag();
+		familyVariants.forEach(variants::putString);
+		movesetState.put("familyVariants", variants);
+		list.add(movesetState);
+
 		return list;
 	}
 
@@ -566,6 +659,17 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 					}
 					setLoadouts(parsedLoadouts);
 				}
+				if (parsedNbt.contains("staffGrip", Tag.TAG_STRING)) {
+					setStaffGrip(StaffGrip.byName(parsedNbt.getString("staffGrip")));
+					// An older save's pins and tool-ring selection ("auxiliaryPins", "selectedTool") are ignored.
+					setMovesetTemper(temperByName(parsedNbt.getString("movesetTemper")));
+					movesetHeavies.clear();
+					CompoundTag heavies = parsedNbt.getCompound("movesetHeavies");
+					for (String temper : heavies.getAllKeys()) setMovesetHeavy(temperByName(temper), heavies.getString(temper));
+					familyVariants.clear();
+					CompoundTag variants = parsedNbt.getCompound("familyVariants");
+					for (String baseline : variants.getAllKeys()) setFamilyVariant(baseline, variants.getString(baseline));
+				}
 				if (parsedNbt.contains("familyMemoryVersion")) {
 					familyMemoryVersion = parsedNbt.getInt("familyMemoryVersion");
 					ListTag forms = parsedNbt.getList("grandfatheredFamilyForms", Tag.TAG_STRING);
@@ -586,6 +690,15 @@ public class KnownManipulations implements IKnownManipulations, INBTSerializable
 		setVeinList(veinList);
 		String restoredAvatar = !savedAvatarForm.isBlank() ? savedAvatarForm : "";
 		setActiveAvatarForm(canRestoreAvatarForm(restoredAvatar) ? restoredAvatar : "");
+	}
+
+	/** The Temper named {@code name}, or null for a blank or unknown name. */
+	private static EnumBloodTemper temperByName(String name) {
+		if (name == null || name.isBlank()) return null;
+		for (EnumBloodTemper temper : EnumBloodTemper.values()) {
+			if (temper.name().equals(name)) return temper;
+		}
+		return null;
 	}
 
 	/**

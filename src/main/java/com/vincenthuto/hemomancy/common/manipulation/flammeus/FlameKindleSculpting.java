@@ -60,6 +60,17 @@ public final class FlameKindleSculpting implements VerbSculpting {
 		return state.is(Blocks.TNT) || !kindlable(player.level(), block.pos(), 1).isEmpty();
 	}
 
+	/**
+	 * Unasked, only on the light itself: the aimed block is an unlit campfire, candle or candle cake, or TNT. A block
+	 * merely near a light is left to the plain pour; selected, the kindling takes it as before. Once it answers it works
+	 * as selected, so the lights within {@link #RADIUS} of the struck one take fire too.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		if (!(target instanceof VerbTarget.Block block) || !claims(player, target)) return false;
+		return block.state().is(Blocks.TNT) || SwitchableLights.kindled(block.state()).isPresent();
+	}
+
 	/** Up to {@code wanted} unlit lights within {@link #RADIUS} of {@code around}, nearest first. */
 	static List<BlockPos> kindlable(Level level, BlockPos around, int wanted) {
 		List<BlockPos> found = new ArrayList<>();

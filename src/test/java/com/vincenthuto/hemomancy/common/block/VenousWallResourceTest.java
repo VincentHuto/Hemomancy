@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class VenousWallResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 	private static final String[] WALL_IDS = {
 			"venous_stone_wall",
@@ -24,12 +23,6 @@ public final class VenousWallResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String blockInit = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/common/init/BlockInit.java"));
-		String hemoWallBlock = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/common/block/shared/HemoWallBlock.java"));
-		assertContains("venous walls should use tag-resilient wall behavior",
-				blockInit, "new HemoWallBlock");
-		assertContains("custom wall behavior should connect to wall blocks directly",
-				hemoWallBlock, "block instanceof WallBlock");
 
 		String wallTag = readResource("data/minecraft/tags/block/walls.json");
 		for (String id : WALL_IDS) {

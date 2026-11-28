@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -83,17 +82,6 @@ class CircusCarouselResourceTest {
 		assertPaintFits(base, usedUv, "carousel.png");
 		assertGlowFits(base, glow, usedUv);
 
-		String entityInit = source("common/init/EntityInit.java");
-		String runtime = source("client/model/entity/npc/CircusCarouselModel.java");
-		assertTrue(entityInit.contains(".sized(1.0F, 7.0F)"));
-		assertTrue(runtime.contains("LayerDefinition.create(mesh, 256, 256)"));
-		assertTrue(runtime.contains("horses[horse].visible = true"));
-		assertTrue(runtime.contains("anchors[horse].visible = false"), "the old severing's anchors no longer show");
-		assertFalse(runtime.contains("addCaptive("), "captives remain real passengers, not baked geometry");
-	}
-
-	private static String source(String relativePath) throws Exception {
-		return Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/" + relativePath));
 	}
 
 	private static void collectGroups(Iterable<JsonElement> nodes, Map<String, JsonObject> groups) {

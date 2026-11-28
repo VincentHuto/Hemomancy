@@ -61,7 +61,7 @@ public class VeinMinerHelper {
 			return InteractionResult.PASS;
 		}
 		BlockState target = level.getBlockState(pos);
-		// The player's own break must harvest the ore (the HarvestCheck event included): a dry Living pickaxe, which
+		// The player's own break must harvest the ore (the HarvestCheck event included): a dry Living Axe, which
 		// digs like a bare hand, opens no vein.
 		if (!OreVeins.isOre(target) || !canHarvest(target, tool) || !target.canHarvestBlock(level, pos, server)) {
 			return InteractionResult.PASS;

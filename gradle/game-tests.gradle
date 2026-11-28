@@ -83,13 +83,16 @@ def templateNamespaces = ['minecraft']
 def namespaceProperty = 'neoforge.enabledGameTestNamespaces'
 def alphaNamespaces = gameTestSuites.findAll { namespace, suite -> suite.alpha == true }.keySet().toList() + templateNamespaces
 // Test grids (not the seeded-world generators) run with the isolation mixins: wide gaps between tests, forced margin
-// chunks and a chunk-aligned origin. -PgameTestOrigin=x,z places the grid exactly; see docs/TESTING.md.
+// chunks, a chunk-aligned origin and the Chamber of Will dimension. -PgameTestOrigin=x,z places the grid exactly; see docs/TESTING.md.
 def isolateTestGrid = { run ->
     run.programArguments.addAll '--mixin', 'gametest-isolation.mixins.json'
     def origin = providers.gradleProperty('gameTestOrigin').getOrElse('')
     if (origin) run.systemProperty 'hemomancy.gametest.origin', origin
     def margin = providers.gradleProperty('gameTestMarginChunks').getOrElse('')
     if (margin) run.systemProperty 'hemomancy.gametest.marginChunks', margin
+    // Datapack dimensions the grid loads (GameTestIsolation.DIMENSIONS); the Chamber of Will unless overridden.
+    def dimensions = providers.gradleProperty('gameTestDimensions')
+    if (dimensions.isPresent()) run.systemProperty 'hemomancy.gametest.dimensions', dimensions.get()
 }
 
 gameTestSuites.each { namespace, suite ->

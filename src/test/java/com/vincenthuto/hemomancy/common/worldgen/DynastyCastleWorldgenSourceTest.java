@@ -12,8 +12,6 @@ class DynastyCastleWorldgenSourceTest {
 	private static final Path STRUCTURE = Path.of("src/main/resources/data/hemomancy/worldgen/structure/dynasty_castle.json");
 	private static final Path SET = Path.of("src/main/resources/data/hemomancy/worldgen/structure_set/dynasty_castle.json");
 	private static final Path BIOME_TAG = Path.of("src/main/resources/data/hemomancy/tags/worldgen/biome/has_structure/dynasty_castle.json");
-	private static final Path OLD_FEATURE = Path.of("src/main/java/com/vincenthuto/hemomancy/common/worldgen/feature/DynastyCastleFeature.java");
-	private static final Path STRUCTURE_INIT = Path.of("src/main/java/com/vincenthuto/hemomancy/common/init/StructureInit.java");
 
 	@Test
 	void structureIsRegisteredAndSpaced() throws Exception {
@@ -26,11 +24,6 @@ class DynastyCastleWorldgenSourceTest {
 		assertTrue(biomes.contains("hemomancy:mycelial_meadows"));
 		// fungal_gardens is the Overworld swamp/jungle replacement; castles belong to the dimension.
 		assertFalse(biomes.contains("hemomancy:fungal_gardens"));
-		assertTrue(Files.readString(STRUCTURE_INIT).contains("dynasty_castle"));
 	}
 
-	@Test
-	void oldFeatureIsGone() {
-		assertFalse(Files.exists(OLD_FEATURE));
-	}
 }

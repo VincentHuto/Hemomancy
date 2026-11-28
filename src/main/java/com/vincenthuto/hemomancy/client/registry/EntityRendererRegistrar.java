@@ -115,6 +115,9 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.unsettled_ichor.get(), UnsettledIchorRenderer::new);
         event.registerEntityRenderer(EntityInit.living_land_strike.get(),
                 com.vincenthuto.hemomancy.client.render.entity.misc.LivingLandStrikeRenderer::new);
+        // The tide and the slab are drawn by the world-effect pass (blood moveset, stage 3); the entities draw nothing.
+        event.registerEntityRenderer(EntityInit.hematic_tide.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(EntityInit.hematic_slab.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(EntityInit.awakened_ichorian_sigil.get(),
                 AwakenedIchorianSigilRenderer::new);
         event.registerEntityRenderer(EntityInit.daemon.get(), HumanitySpriteRenderer::new);
@@ -370,6 +373,8 @@ public final class EntityRendererRegistrar {
                 SomaticLoomRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.earthen_vein.get(), EarthenVeinRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.mnemonic_reliquary.get(), MnemonicReliquaryRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityInit.staff_cradle.get(),
+                com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.StaffCradleRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.antecedent_vessel.get(), com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.AntecedentVesselRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.clairaudiograph.get(), com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.ClairaudiographRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.phlebotomists_cabinet.get(), PhlebotomistsCabinetRenderer::new);

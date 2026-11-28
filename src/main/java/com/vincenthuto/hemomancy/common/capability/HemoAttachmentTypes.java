@@ -263,6 +263,14 @@ public final class HemoAttachmentTypes {
                     com.vincenthuto.hemomancy.common.capability.player.shared.cooldown.PlayerCooldowns::new)
                     .copyHandler((cooldowns, holder, provider) -> null).build());
 
+    /**
+     * What a Dead Pledge left owed at the player's last logout (blood moveset, stage 3; BM-89): saved with the player,
+     * taken back and cleared at login, never copied to a clone (a death clears the pledge). 0 with nothing owed.
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> DEAD_PLEDGE_OWED =
+            ATTACHMENT_TYPES.register("dead_pledge_owed",
+                    () -> AttachmentType.builder(() -> 0.0F).serialize(com.mojang.serialization.Codec.FLOAT).build());
+
     // ── Block-entity attachments (no copyOnDeath) ──
     /** A block's blood: fresh fuel, clot and the feeding stamp (Track 3, living blood). Read via ReservoirBlood. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.tile.BlockBloodVolume>> BLOCK_BLOOD_VOLUME =

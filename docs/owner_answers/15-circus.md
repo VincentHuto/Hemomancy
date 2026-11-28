@@ -8,7 +8,7 @@ Review pass 2026-11-13. Nothing here is built. Source: `docs/Open Questions.md`.
 | --- | --- |
 | T1 | Built (P15). |
 | T2 | Built (P15, B27): the lesson's Degree is checked before the Peaceful refusal since 2026-11-15. |
-| T3 | Built (B27, 2026-11-15): `CircusRouteRules.pactGate`, D4 and any one report, an Unstained Liberator on The Missing Understudy and no Degree, checked at the pact and the finale; five gate lines. |
+| T3 | Built (B27, 2026-11-15): `CircusRouteRules.pactGate`, D4 and any one report, an Unstained Liberator on The Missing Understudy and no Degree, checked at the pact and the finale; five gate lines. D-31 (faculty), ruled B on 2026-11-25 and built the same day: every professor refuses an Unstained pupil with a line of their own and offers no schooling; Liberation stays open. |
 | T4 | Built (P15, B27): the Waybill's `attuned` and `not_found` lines name what it seeks since 2026-11-15. |
 | T5 | Built (P15, B04, B27): D-34, D-35's Vesper rule, the vacant site; Thread Ripper costs 300 mL (B04); the bystander line shows once per act (B27). |
 | T6 | Built (P15, B27): FX-25 to FX-28; the arrow and follow-slot tests, the follow query on the 10-tick beat, the arrow fix for every blood needle, and the audit E leftovers (Acrobat tuck, carousel motes) since 2026-11-15. Left: the owner's look (PR-10). |

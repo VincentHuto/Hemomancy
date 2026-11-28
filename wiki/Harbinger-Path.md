@@ -33,7 +33,7 @@ The Hematic Order publicly recognizes seven degrees. The eighth is hidden and sp
 - **Rite:** Formal Vicar initiation
 - **Theme:** Crimson Veil; blood becomes a deliberate living resource
 - **Core progression:** Blood Absorption, Blood Projection, first structures, early temper awareness
-- The Vicar asks for four proofs in any order: absorb 500 ml with Blood Absorption, fill an empty cauldron with Blood Projection and collect the Sanguine Formation it condenses, project Venous Stone into ordinary stone, and craft either a Liber Sanguinium or Hematic Iron Block using a blood formation. Ask for hints and recipe blueprints while the work is active.
+- The Vicar asks for four proofs in any order: absorb 150 ml from living creatures with Blood Absorption (blood you poured into a tank yourself does not count), fill an empty cauldron with Blood Projection and collect the Sanguine Formation it condenses, project Venous Stone into ordinary stone, and craft either a Liber Sanguinium or Hematic Iron Block using a blood formation. Ask for hints and recipe blueprints while the work is active.
 - The first Vicar contacted grants or replaces the Assignment Ledger. Return after the four First Bloodcraft proofs for Degree 2. **The Hermit Road** remains an optional Side assignment.
 
 ### Degree 2: Votary
@@ -149,7 +149,7 @@ Besides degree advancement, the Cardinal Altar enables **utility rites** for pra
 
 Once the floor is complete, a living membrane spreads from the Focus across it and tears a round gash just inside its edge. A rite answers any lit brazier inside the cube its floor is the base of (a 7×7 floor reaches six blocks up): stand braziers on the floor, mount them on a wall or hang them from a ceiling. Only the column over the Focus and the few floor spots where an anchor sore opens stay clear. A standing brazier sits in a mound of flesh, and the gash swings out around the back of any on it like a moat. A sconce or hanging brazier falls, spilling its offering, if its wall or ceiling is broken. A broken floor withers. Keep a craft's braziers off the side its structure stands on.
 
-The Artificer teaches Living Staff construction at D2, while its formation remains craftable at D1. Forming it earns the bond: select **Conjure Staff** with an empty hand to recall it. Hold the Staff to channel your active verb, **Blood Absorption** or **Blood Projection**; the verb key (`Y` default) switches it, and no selection changes it. A quick tap that moves no blood calls your Primal Morphling instead. Staff ownership does not raise your degree; positive-degree Harbinger rites require active blood before the server plants or escrows it. Planting the Staff in a Cardinal Focus leaves a Blood Projection hand in its place with Projection as the active verb, ready to feed the anchors. When the rite ends, the Staff returns to that hand.
+The Artificer teaches Living Staff construction at D2, while its formation remains craftable at D1. Forming it earns the bond: select **Conjure Staff** with an empty hand to recall it. Hold the Staff to channel your active verb, **Blood Absorption** or **Blood Projection**; pick the other verb on the wheel's inner ring to switch it (the verb key is gone since 2026-11-28), and no selection changes it. A quick tap that moves no blood calls your Primal Morphling instead. Staff ownership does not raise your degree; positive-degree Harbinger rites require active blood before the server plants or escrows it. Planting the Staff in a Cardinal Focus leaves a Blood Projection hand in its place with Projection as the active verb, ready to feed the anchors. When the rite ends, the Staff returns to that hand.
 
 As a Cardinal Rite deepens, the world around it changes with each filled ring, the seal, the procession and culmination: blood-coloured fog, a filling trench, membrane creeping over the ground, a vortex gathering in the sky, blood rain, and a red eye opening overhead at the end. Strain shows as closing fog, guttering braziers and a bruised, receding creep. The top-of-screen rite panel is off by default; set `cardinalRiteHud` to `FULL` in the client config to bring it back.
 
@@ -235,6 +235,7 @@ Carry the gourd or equip it in the Scarlet Vanity's gourd slot. Use a carried go
 
 ### Covenant Vigil
 - **Purpose:** Prove the first required helper ceremony
+- **Helper:** another member of your line, or a successor raised by Hematic Succession. Outpost Harbingers stay at their outposts, even pledged ones, so a solo player raises a successor at Degree 5 first. The Rite of the Hematic Order also needs one helper, and Ancestral Communion three
 - **Effect:** Every assigned survivor gains ten minutes of Resistance and Regeneration
 
 ### Hematic Unbinding
@@ -265,7 +266,8 @@ At Degree 5 (Illuminatus) and higher, you can found and manage a **bloodline**, 
   either of you is away, the answer reaches them at their next login
 - **NPCs:** Current recruitable outpost teachers are the Vicar, Alchemist, and Mnemonist. A bloodline can recruit one of each entity type across all outposts, and only one NPC from each outpost.
 - An ordinary recruit's death frees its profession and outpost slots and removes its shared-pool capacity. Temporary absence does not. A replacement still needs normal recruitment; Succession residents follow their separate remnant recovery route.
-- Recruited NPCs can aid in defense, provide unique dialogue, participate in rituals, and offer services based on their calling.
+- A pledged outpost NPC is a pool bond: it adds shared-pool capacity and a rite reserve, but it stays at its outpost. The ledger never calls it and it never holds a rite station. Two lines may pledge the same NPC.
+- The ledger's **Call Successors** brings your line's successors to you inside the Fane. Successors are the only NPCs that stand at rite stations; a solo player needs one for the Covenant Vigil and the Rite of the Hematic Order, and three for Ancestral Communion.
 
 ### NPC Callings
 A recruited outpost NPC keeps its own profession. The five Succession professions (`data/hemomancy/succession_profession/`) are the Alchemist, Artificer, Cicatrix Anchorite, Mnemonist and Vicar; see [Hematic Succession](Hematic-Succession.md).
@@ -321,11 +323,11 @@ An interrupted weave retains its paid blood, selected recipe, inputs and engram 
 ### Memory Selection and Saved Patterns
 The selected Thelemic memory toggles on or off with the normal manipulation-use key. Holding that key does not charge or channel the Noetic power you selected earlier. Changing selection interrupts that earlier Noetic channel or charge.
 
-The **Mnemonic Reliquary** becomes available at Degree 3. Known Noetic manipulations and prepared Thelemic tinctures share the same memory capacity. Drag a Noetic memory from its Temper drawer onto the relic, then click its cortical socket when you want to remove it. Prepared tinctures sit beside their body regions on the vascular plate. Drag a tincture to its highlighted socket or onto the relic to equip it. Click a vascular socket to cycle prepared memories for that region. A new tincture for an occupied section replaces that section's selection rather than taking another slot.
+The **Mnemonic Reliquary** becomes available at Degree 3. Known Noetic manipulations and prepared Thelemic tinctures share the same memory capacity. Drag a Noetic memory from its Temper drawer onto the relic to put it on your radial, then click its cortical socket when you want to remove it. Select one memory on the radial (or step to it with the cycle key) and press R to cast it; the radial's centre clears the selection, and no key is bound to any one memory. The Living Staff's moveset is not set here: it is set at a **Staff Cradle** (the same Degree and the same lesson from the Mnemonist), where you choose the Temper your Staff fights with, that Temper's family for its heavy strike and each family's variant, and it stays that way until you change it there. A family can still be put on the radial here for its own R cast, and it takes a Reliquary slot. The Cradle is also where you fit a Living Staff Fitting to the Staff's head; the Scarlet Vanity no longer takes one. Prepared tinctures sit beside their body regions on the vascular plate. Drag a tincture to its highlighted socket or onto the relic to equip it. Click a vascular socket to cycle prepared memories for that region. A new tincture for an occupied section replaces that section's selection rather than taking another slot.
 
 At Degree 5, the **Dendritic Distributor** stores named patterns of your equipped memories. Choose a numbered dendrite socket to compare its saved pattern with your equipped memories. Use Save Current to fill an empty socket, Rename to change a saved pattern's name, or Apply to restore its memories and preferred selection. Overwrite requires a second confirmation click. Save and confirmed overwrite each cost **100 mL blood and 25 raw XP**, not 25 levels; Apply and Rename are free. You start with three pattern slots, with Synaptic Memory increasing storage to seven.
 
-Conjure Staff is not stored in patterns and remains available through equip normalization; Blood Absorption and Blood Projection are verbs, chosen with the verb key, and never sit in a pattern. Applying a pattern turns off running Thelemic memories omitted from it without consuming their remaining reserve. Saved patterns must still fit your current capacity and contain memories you know.
+Conjure Staff is not stored in patterns and remains available through equip normalization; Blood Absorption and Blood Projection are verbs, chosen on the wheel's inner ring, and never sit in a pattern. Applying a pattern turns off running Thelemic memories omitted from it without consuming their remaining reserve. Saved patterns must still fit your current capacity and contain memories you know.
 
 Save and overwrite remember only learned Noetic and Thelemic memories. If none of the equipped custom memories are learned, neither operation changes the old pattern or spends blood or XP.
 
@@ -449,7 +451,7 @@ Armour is raised at the **Hematic Armature**, worn piece by piece (see the refer
 
 ### Weapons
 
-**Living Staff weapon forms**
+**Living Staff weapon forms** (G flicks the form of the Temper set at the Staff Cradle out of the Staff and back)
 
 - **Spear:** stores up to 30 damage dealt in bright light or against Illuminated targets. Its white glow strengthens with charge; the next fully cooled hit releases an eight-damage sphere of Lux light across five blocks and Illuminates enemies for ten seconds.
 - **Axe:** a Ferric weapon with a slower overhead swing; its hits apply Lodestone. A jumping critical magnetises the ground beneath its victim into a six-second Lodestone field. Each second, the field deals one damage, applies Lodestone and drags nearby enemies toward its centre. Your overlapping fields merge.

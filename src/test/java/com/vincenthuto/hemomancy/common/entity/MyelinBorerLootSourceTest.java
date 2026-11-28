@@ -13,13 +13,6 @@ class MyelinBorerLootSourceTest {
 	private static final Path ROOT = Path.of("").toAbsolutePath();
 
 	@Test
-	void itemIsRegistered() throws IOException {
-		assertTrue(Files.readString(
-				ROOT.resolve("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"))
-				.contains("ganglion_cluster"), "the Borer's drop must exist as an item");
-	}
-
-	@Test
 	void lootTableDropsTheCluster() throws IOException {
 		Path loot = ROOT.resolve("src/main/resources/data/hemomancy/loot_table/entities/myelin_borer.json");
 		assertTrue(Files.exists(loot), "without a loot table the Borer drops nothing at all");

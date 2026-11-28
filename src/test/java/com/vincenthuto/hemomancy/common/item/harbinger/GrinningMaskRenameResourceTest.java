@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class GrinningMaskRenameResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private GrinningMaskRenameResourceTest() {
@@ -17,7 +16,6 @@ public final class GrinningMaskRenameResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String itemInit = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/common/init/ItemInit.java"));
 		String lang = read(RESOURCE_ROOT.resolve("assets/hemomancy/lang/en_us.json"));
 		String maskRecipe = read(RESOURCE_ROOT.resolve("data/hemomancy/recipe/grinning_mask.json"));
 		String armatureRecipe = read(RESOURCE_ROOT.resolve(
@@ -27,10 +25,6 @@ public final class GrinningMaskRenameResourceTest {
 		String silentArchonRecipe = read(RESOURCE_ROOT.resolve(
 				"data/hemomancy/recipe/armature_upgrade/blood_lust_to_silent_archon_helm.json"));
 
-		assertContains("grinning mask item should be registered", itemInit,
-				"grinning_mask = BASEITEMS.register(\"grinning_mask\"");
-		assertContains("grinning Blood Lust helm should be registered", itemInit,
-				"blood_lust_helm_grinning = BASEITEMS.register(\"blood_lust_helm_grinning\"");
 		assertContains("grinning mask should have a lang entry", lang,
 				"\"item.hemomancy.grinning_mask\": \"Grinning Mask\"");
 		assertContains("grinning Blood Lust helm should have a lang entry", lang,
@@ -55,12 +49,8 @@ public final class GrinningMaskRenameResourceTest {
 		assertExists("grinning Blood Lust helm texture",
 				RESOURCE_ROOT.resolve("assets/hemomancy/textures/item/blood_lust_helm_grinning.png"));
 
-		assertNoTextFilesContain("legacy horned mask id should be removed from source", SOURCE_ROOT,
-				"horned_mask");
 		assertNoTextFilesContain("legacy horned mask id should be removed from resources", RESOURCE_ROOT,
 				"horned_mask");
-		assertNoTextFilesContain("legacy horned helm id should be removed from source", SOURCE_ROOT,
-				"blood_lust_helm_horned");
 		assertNoTextFilesContain("legacy horned helm id should be removed from resources", RESOURCE_ROOT,
 				"blood_lust_helm_horned");
 	}

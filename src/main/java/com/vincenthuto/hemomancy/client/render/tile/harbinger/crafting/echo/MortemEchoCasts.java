@@ -2,7 +2,10 @@ package com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.echo;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
+import com.vincenthuto.hemomancy.common.manipulation.mortem.DeadPledgeRules;
 import com.vincenthuto.hemomancy.common.manipulation.mortem.FruitingContagionRules;
+import com.vincenthuto.hemomancy.common.manipulation.mortem.GravewalkPassages;
+import com.vincenthuto.hemomancy.common.manipulation.mortem.GravewalkRules;
 import com.vincenthuto.hemomancy.common.network.particle.BloodFlowPacket;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,7 +17,6 @@ final class MortemEchoCasts {
 	static void registerAll() {
 		EchoCasts.register("conjure_axe", ctx -> AnimusEchoCasts.conjure(ctx, Form.MORTEM_CONJURE));
 		EchoCasts.register("conjure_sickle", ctx -> AnimusEchoCasts.conjure(ctx, Form.MORTEM_CONJURE));
-		EchoCasts.register("conjure_pickaxe", ctx -> AnimusEchoCasts.conjure(ctx, Form.MORTEM_CONJURE));
 		EchoCasts.register("hemorrhage", MortemEchoCasts::hemorrhage);
 		EchoCasts.register("lignum_mortis", ctx -> lignum(ctx, 3, 0.0));
 		EchoCasts.register("canopy_mortis", ctx -> lignum(ctx, 4, 1.4));
@@ -28,6 +30,8 @@ final class MortemEchoCasts {
 		EchoCasts.register("fruiting_contagion", MortemEchoCasts::contagion);
 		EchoCasts.register("crimson_tithe", MortemEchoCasts::tithe);
 		EchoCasts.register("bloom_of_rot", MortemEchoCasts::bloomOfRot);
+		EchoCasts.register("dead_pledge", MortemEchoCasts::deadPledge);
+		EchoCasts.register("gravewalk", MortemEchoCasts::gravewalk);
 	}
 
 	private static void hemorrhage(EchoCast.EchoContext ctx) {
@@ -117,6 +121,29 @@ final class MortemEchoCasts {
 			EchoFx.cue(Form.CONTAGION, carrier, neighbour, ctx.scaled(1.8), FruitingContagionRules.VISUAL_TICKS, FruitingContagionRules.SPREADING);
 			EchoFx.burst(Form.ROT_INFECTION, neighbour, ctx.scaled(1.0), 30);
 		});
+	}
+
+	/**
+	 * The pledge raised against a blow: a knot forms where the target strikes and is drawn to the echo, sinks into its
+	 * chest as it falls due, and one more lifts away to the target as it is redeemed.
+	 */
+	private static void deadPledge(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 target = ctx.target();
+		EchoFx.cue(Form.PLEDGE, target, ctx.chest(), 4.0, DeadPledgeRules.KNOT_TICKS, 2);
+		EchoScheduler.later(DeadPledgeRules.KNOT_TICKS + 2, () -> EchoFx.cue(Form.PLEDGE_OWED, ctx.chest(), ctx.chest(), 2.0,
+				DeadPledgeRules.SINK_TICKS, 1));
+		EchoScheduler.later(DeadPledgeRules.KNOT_TICKS + DeadPledgeRules.SINK_TICKS + 4, () -> EchoFx.cue(Form.PLEDGE_OWED, ctx.chest(),
+				target, 2.0, DeadPledgeRules.REDEEM_TICKS, 2));
+	}
+
+	/** The echo sinks into the floor where it stands, the mound beating under it, and the grave opens ahead as it rises. */
+	private static void gravewalk(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 feet = ctx.feet();
+		EchoFx.cue(Form.GRAVEWALK, feet, feet.add(ctx.forward()), ctx.scaled(1.0), GravewalkRules.PASSAGE_END, GravewalkPassages.CUE_UNDER);
+		EchoScheduler.later(GravewalkRules.PASSAGE_END, () -> EchoFx.cue(Form.GRAVE_RISE, feet, feet.add(ctx.forward()),
+				GravewalkRules.RISE_REACH, GravewalkPassages.RISE_CUE_TICKS, 10));
 	}
 
 	/** Blood borrowed against the body, then the debt collected. */

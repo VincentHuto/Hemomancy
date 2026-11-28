@@ -188,7 +188,7 @@ public final class CrimsonTroupePavilionGameTests {
 				.then(() -> {
 					p.moveTo(ring.stand());
 					p.talkTo(rm);
-					// ARRANGE: the site owned with no finale in his Chamber to settle it (the GameTest world has no Chamber).
+					// ARRANGE: the site owned with no finale in his Chamber to settle it (the finale is CircusRingmasterGameTests').
 					CircusPavilionSavedData.get(helper.getLevel()).begin(helper.getLevel(), ring.carousel().encounterOrigin(),
 							p.uuid(), CircusRouteRules.Route.NEUTRAL);
 					helper.assertTrue(p.uuid().equals(PlaythroughCrimsonTroupeGameTests.site(ring.carousel()).activeOwner()),

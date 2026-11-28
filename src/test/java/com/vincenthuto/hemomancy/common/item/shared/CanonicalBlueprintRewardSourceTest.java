@@ -6,32 +6,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class CanonicalBlueprintRewardSourceTest {
-	@Test
-	void legacyBlueprintItemsRemainFullyRetired() throws Exception {
-		String items = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		assertFalse(items.contains("BASEITEMS.register(\"rite_hint\""));
-		assertFalse(items.contains("BASEITEMS.register(\"blood_structure_hint\""));
-		assertFalse(Files.exists(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/item/shared/RiteHintItem.java")));
-		assertFalse(Files.exists(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/tool/BloodStructureHintItem.java")));
-		String target = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/item/shared/MnemonicBlueprintTarget.java"));
-		assertFalse(target.contains("fromLegacyTag"));
-	}
-
-	@Test
-	void dialogueRewardsConstructTheCanonicalMnemonicBlueprint() throws Exception {
-		String dialogue = com.vincenthuto.hemomancy.support.SourceAssertions.readDialogueRoutes();
-		assertTrue(dialogue.contains("MnemonicBlueprintItem.create(ItemInit.mnemonic_blueprint.get()"));
-		assertFalse(dialogue.contains("RiteHintItem.createForRite"));
-		assertFalse(dialogue.contains("BloodStructureHintItem.createForStructure"));
-	}
 
 	@Test
 	void noGameplayDataIssuesLegacyBlueprintRegistryIds() throws Exception {

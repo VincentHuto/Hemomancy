@@ -48,26 +48,28 @@ public final class ManipulationBalancePass2EconomyGameTests {
         boolean handedOff = false;
         try {
             var shot = ManipulationInit.blood_shot.get();
-            var hemorrhage = ManipulationInit.hemorrhage.get();
+            // An R-only memory a pattern equips for its cast. Prismatic Reproof since the moveset's stage 3: Hemorrhage is
+            // Mortem's school light now, which a pattern does not save, so it is put down.
+            var reproof = ManipulationInit.prismatic_reproof.get();
             var rush = ManipulationInit.blood_rush.get();
             var avatar = ManipulationInit.summon_avatar.get();
             var known = HemoCapabilityAccess.getKnownManipulations(p);
-            for (BloodManipulation m : List.of(shot, hemorrhage, rush, avatar)) know(p, m, 0);
+            for (BloodManipulation m : List.of(shot, reproof, rush, avatar)) know(p, m, 0);
             known.setEquippedManipNames(List.of(shot.getName()));
             known.setSelectedManip(shot);
-            known.setLoadout(0, ManipulationLoadout.of("Lockout A", hemorrhage.getName(),
-                    List.of(shot.getName(), hemorrhage.getName(), avatar.getName()), 0));
+            known.setLoadout(0, ManipulationLoadout.of("Lockout A", reproof.getName(),
+                    List.of(shot.getName(), reproof.getName(), avatar.getName()), 0));
             known.setLoadout(1, ManipulationLoadout.of("Lockout B", rush.getName(), List.of(rush.getName()), 1));
 
             staleLockout(p, h.getLevel().getGameTime() + 1_000_000L);
             h.assertTrue(SynapticLoadoutActionPacket.applyLockoutRemaining(p) == 0L,
                     "A lockout stamped on another world's clock still binds");
             h.assertTrue(SynapticLoadoutActionPacket.applyLoadout(p, 0), "The first pattern apply was refused");
-            h.assertTrue(known.getEquippedManipNames().contains(hemorrhage.getName()), "Pattern A did not equip Hemorrhage");
-            long fresh = hemorrhage.getRemainingCooldownTicks(p);
+            h.assertTrue(known.getEquippedManipNames().contains(reproof.getName()), "Pattern A did not equip Prismatic Reproof");
+            long fresh = reproof.getRemainingCooldownTicks(p);
             h.assertTrue(fresh > 0 && fresh <= SynapticLoadoutActionPacket.NEWLY_EQUIPPED_COOLDOWN_TICKS,
-                    "Newly equipped Hemorrhage cooldown was " + fresh);
-            h.assertTrue(hemorrhage.isOnCooldown(p), "Newly equipped Hemorrhage is castable");
+                    "Newly equipped Prismatic Reproof cooldown was " + fresh);
+            h.assertTrue(reproof.isOnCooldown(p), "Newly equipped Prismatic Reproof is castable");
             h.assertTrue(shot.getRemainingCooldownTicks(p) == 0L, "Already-equipped Blood Shot was put on cooldown");
             h.assertTrue(known.getEquippedManipNames().contains(avatar.getName()), "Pattern A did not equip the avatar");
             h.assertTrue(avatar.getRemainingCooldownTicks(p) == 0L,

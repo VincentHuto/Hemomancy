@@ -50,6 +50,36 @@ class ClientSessionCacheTest {
 		assertEquals(List.of(), new ArrayList<>(stale), "stale exemptions");
 	}
 
+	/** A common manipulation class's client copy cleared by a client class's own clear, not by name in the session events. */
+	private static final Map<String, String> CLEARED_THROUGH = Map.of(
+			"GravewalkPassages", "GravewalkClientState.clear() clears its client mirror",
+			"VeilSlip", "ShadeMirror.clear() clears its client copy");
+
+	/**
+	 * Blood moveset, stage 3 (closing): a common move's client statics (a cooldown guess against the level clock, the
+	 * local player kept for the next press) are cleared when the player joins or leaves a world, through the session
+	 * events, so a new world's earlier clock or new player never inherits them.
+	 */
+	@Test
+	void everyCommonClientCopyIsClearedOnLoginAndLogout() throws Exception {
+		String events = SourceAssertions.readMainJava("client/event/ClientSessionEvents.java");
+		String login = SourceAssertions.methodBody(events, "void onClientPlayerLogin(");
+		String logout = SourceAssertions.methodBody(events, "void onClientPlayerLogout(");
+		TreeSet<String> uncleared = new TreeSet<>();
+		List<Path> common;
+		try (Stream<Path> files = Files.walk(RepoPaths.MAIN_JAVA.resolve("common/manipulation"))) {
+			common = files.filter(path -> path.toString().endsWith(".java")).sorted().toList();
+		}
+		for (Path file : common) {
+			if (!SourceAssertions.read(file).contains("public static void clearClient()")) continue;
+			String name = file.getFileName().toString().replace(".java", "");
+			if (CLEARED_THROUGH.containsKey(name)) continue;
+			Pattern call = Pattern.compile("\\b" + name + "\\.clearClient\\(\\)");
+			if (!call.matcher(login).find() || !call.matcher(logout).find()) uncleared.add(name);
+		}
+		assertEquals(List.of(), new ArrayList<>(uncleared), "common client copies not cleared on login and logout");
+	}
+
 	private static List<Path> clientFiles() throws Exception {
 		try (Stream<Path> files = Files.walk(RepoPaths.MAIN_JAVA.resolve("client"))) {
 			return files.filter(path -> path.toString().endsWith(".java")).sorted().toList();

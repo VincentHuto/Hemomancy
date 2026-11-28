@@ -50,6 +50,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.List;
 import java.util.UUID;
 
 @GameTestHolder(Hemomancy.MOD_ID)
@@ -313,20 +314,29 @@ public final class PuppeteeringGameTests {
 
 	@GameTest(templateNamespace = "minecraft", template = EMPTY_TEMPLATE, timeoutTicks = 40)
 	public static void ninePomesPreventPuppeteerTrialBeforeManifestation(GameTestHelper helper) {
-		ServerPlayer caster = testPlayer(helper);
+		List<Component> said = new java.util.ArrayList<>();
+		ServerPlayer caster = testPlayer(helper, said);
 		try {
 			ItemStack crossbar = attunedCrossbar(caster, 0);
 			var degree = HemoCapabilityAccess.getInitiatoryDegree(caster);
 			degree.setDegreeNumber(4);
             com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusApprenticeshipProgress.state(caster).putBoolean("taught.scarlet_mummer", true);
+			String voidKey = "message.hemomancy.puppeteer_trial_rite_controller.the_void_has_claimed_your_will";
+			java.util.function.Predicate<List<Component>> voided = lines -> lines.stream().anyMatch(line ->
+					line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+							&& t.getKey().equals(voidKey));
 			degree.syncTotalPomesConsumed(8);
-			helper.assertTrue(PuppeteerTrialRiteController.canBegin(caster, crossbar,
-					PuppeteerSummonDefinitions.SCARLET_MUMMER, 0.0D, false),
-					"Eight pomes must not block the ordeal preflight");
+			// The Mummer's ordeal is held on a professor's stage in the Chamber, which the test grid loads.
+			ChamberFixtures.require(helper);
+			boolean eight = PuppeteerTrialRiteController.canBegin(caster, crossbar,
+					PuppeteerSummonDefinitions.SCARLET_MUMMER, 0.0D, true);
+			helper.assertTrue(!voided.test(said) && eight,
+					"Eight pomes must not block the ordeal preflight: " + said);
+			said.clear();
 			degree.syncTotalPomesConsumed(9);
 			helper.assertTrue(!PuppeteerTrialRiteController.canBegin(caster, crossbar,
-					PuppeteerSummonDefinitions.SCARLET_MUMMER, 0.0D, false),
-					"Nine pomes must reject the ordeal before its puppet manifests");
+					PuppeteerSummonDefinitions.SCARLET_MUMMER, 0.0D, true) && voided.test(said),
+					"Nine pomes must reject the ordeal before its puppet manifests: " + said);
 			helper.succeed();
 		} finally {
 			removePlayer(caster);
@@ -930,6 +940,11 @@ public final class PuppeteeringGameTests {
 	}
 
 	private static ServerPlayer testPlayer(GameTestHelper helper) {
+		return testPlayer(helper, new java.util.ArrayList<>());
+	}
+
+	/** A detached player whose messages land in {@code said} instead of a client. */
+	private static ServerPlayer testPlayer(GameTestHelper helper, List<Component> said) {
 		ServerPlayer player = new ServerPlayer(
 				helper.getLevel().getServer(),
 				helper.getLevel(),
@@ -944,6 +959,7 @@ public final class PuppeteeringGameTests {
 			@Override
 			public void displayClientMessage(Component message, boolean overlay) {
 				// Detached GameTest players have no negotiated client connection.
+				said.add(message);
 			}
 		};
 		BlockPos position = helper.absolutePos(new BlockPos(1, 2, 1));

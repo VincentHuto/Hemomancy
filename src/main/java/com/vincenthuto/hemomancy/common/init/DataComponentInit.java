@@ -60,6 +60,14 @@ public class DataComponentInit {
 			.registerComponentType("staff_rings", builder -> builder
 					.persistent(Codec.INT)
 					.networkSynchronized(ByteBufCodecs.VAR_INT));
+	/**
+	 * The Living Staff Fitting seated on a Staff's head at the Staff Cradle, carried by the Staff and every form it takes,
+	 * so its look follows the Staff through weapon forms, rites and the conjured Staff. Cosmetic only.
+	 */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.Holder<net.minecraft.world.item.Item>>> STAFF_FITTING = COMPONENTS
+			.registerComponentType("staff_fitting", builder -> builder
+					.persistent(net.minecraft.core.registries.BuiltInRegistries.ITEM.holderByNameCodec())
+					.networkSynchronized(ByteBufCodecs.holderRegistry(Registries.ITEM)));
 	/** The blood paid for the cast that conjured this Staff or cell hand; dispelling returns 90% of it (NQ-04-15). */
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> CONJURE_PAID = COMPONENTS
 			.registerComponentType("conjure_paid", builder -> builder

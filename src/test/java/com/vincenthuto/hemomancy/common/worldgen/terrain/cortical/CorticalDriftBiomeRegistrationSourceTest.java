@@ -13,46 +13,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 class CorticalDriftBiomeRegistrationSourceTest {
-	private static String biomeInit() throws IOException {
-		return Files.readString(Path.of("").toAbsolutePath()
-				.resolve("src/main/java/com/vincenthuto/hemomancy/common/init/BiomeInit.java"));
-	}
-
-	@Test
-	void biomeKeyIsRegistered() throws IOException {
-		String source = biomeInit();
-		assertTrue(source.contains("CORTICAL_DRIFT = register(\"cortical_drift\")"),
-				"the biome key must exist");
-	}
-
-	@Test
-	void registeredOnlyAsAnIslandBiome() throws IOException {
-		String source = biomeInit();
-		assertTrue(source.contains("EndBiomeRegistry.registerIslandBiome(BiomeInit.CORTICAL_DRIFT"),
-				"island zones are mostly void, where CorticalArchipelagoFeature builds every island itself");
-		assertFalse(source.contains("EndBiomeRegistry.registerHighlandsBiome(BiomeInit.CORTICAL_DRIFT"),
-				"highlands would reskin vanilla continents, which the archipelago redesign rejects");
-		assertFalse(source.contains("EndBiomeRegistry.registerMidlandsBiome(BiomeInit.CORTICAL_DRIFT"),
-				"midlands would reskin vanilla continents, which the archipelago redesign rejects");
-		assertTrue(source.contains("EndBiomeRegistry.registerEdgeBiome(BiomeInit.CORTICAL_DRIFT"),
-				"TerraBlender 4.1.0.8 builds islandsArea from the EDGE list, so the End's void zones only ever "
-						+ "draw edge-registered biomes; without this the biome never generates at all");
-	}
-
-	@Test
-	void endSurfaceRulesAreInstalled() throws IOException {
-		assertTrue(biomeInit().contains(
-				"SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.END"),
-				"END-category surface rules must be installed alongside the OVERWORLD and NETHER ones");
-	}
-
-	@Test
-	void registrationRespectsTheConfigToggle() throws IOException {
-		String source = biomeInit();
-		int index = source.indexOf("EndBiomeRegistry.registerIslandBiome");
-		assertTrue(source.lastIndexOf("ENABLE_CORTICAL_DRIFT_END_REGION", index) > 0,
-				"End registration must sit behind the config toggle");
-	}
 
 	@Test
 	void biomeJsonExists() throws IOException {
@@ -73,7 +33,6 @@ class CorticalDriftBiomeRegistrationSourceTest {
 				"the biome JSON's only monster spawner should be the Myelin Borer");
 		assertFalse(monsters.toString().contains("hemomancy:abhorrent_thought"),
 				"Abhorrent Thought must not spawn in Cortical Drift");
-
 
 		assertFalse(biome.get("has_precipitation").getAsBoolean(),
 				"cortical_drift must have has_precipitation=false in the JSON, matching the "

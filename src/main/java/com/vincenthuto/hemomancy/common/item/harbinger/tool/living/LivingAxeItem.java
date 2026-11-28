@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -38,6 +39,11 @@ public class LivingAxeItem extends LivingToolItem {
 
 	public LivingAxeItem(float speedIn, float attackDamageIn, Tier tier, Properties builderIn) {
 		super(speedIn, attackDamageIn, -3.0f, EnumBloodTemper.FERRIC, BlockTags.MINEABLE_WITH_AXE, tier, builderIn);
+	}
+
+	/** Whether the axe is unleashed (its heavy, the use, toggles it): its swings then rip needles out (the finisher). */
+	public static boolean isUnleashed(ItemStack stack) {
+		return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_STATE);
 	}
 
 	/** The axe digs: it follows the Staff's ring tier and pays blood per block (Track 8). */
@@ -122,6 +128,8 @@ public class LivingAxeItem extends LivingToolItem {
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
+		if (guard != null) return guard;
 		ItemStack stack = playerIn.getMainHandItem();
 		if (stack.getItem() instanceof LivingAxeItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();

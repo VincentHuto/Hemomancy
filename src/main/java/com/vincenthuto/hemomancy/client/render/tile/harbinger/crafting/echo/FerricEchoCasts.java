@@ -1,7 +1,9 @@
 package com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.echo;
 
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
+import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRecoilRules;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.LodestoneCollapseRules;
+import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 
 /** Ferric memories: forged needles, iron in and around the body, constructs, the choir and the lodestone. */
@@ -27,6 +29,7 @@ final class FerricEchoCasts {
 		EchoCasts.register("lodestone_collapse", FerricEchoCasts::lodestone);
 		EchoCasts.register("lode_draw", FerricEchoCasts::lodeDraw);
 		EchoCasts.register("hematic_hewing", FerricEchoCasts::hewing);
+		EchoCasts.register("ferric_recoil", FerricEchoCasts::recoil);
 	}
 
 	/** A lode lights in the floor block by block, then breaks loose under an iron blow (Lode Draw). */
@@ -84,6 +87,19 @@ final class FerricEchoCasts {
 			Vec3 vein = ctx.targetFeet().add(ctx.side().scale(ctx.scaled(i * 1.1))).subtract(0, ctx.scaled(0.6), 0);
 			EchoFx.keyed(Form.ORE, vein, vein, ctx.scaled(0.5), 25, 1);
 		}
+	}
+
+	/**
+	 * Ferric Recoil: the echo banks off a face before it, as the live press shows it: the iron print on the face, the
+	 * blood ribbon to its soles stretching as they part, and the print cracking away.
+	 */
+	private static void recoil(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 face = ctx.feet().add(ctx.forward().scale(ctx.scaled(1.2))).add(0, ctx.scaled(0.4), 0);
+		// The face looks back at the echo: its outward normal is the nearest axis against the echo's forward.
+		Direction facing = Direction.getNearest(-ctx.forward().x, 0, -ctx.forward().z);
+		EchoFx.cue(Form.FERRIC_RECOIL, face, ctx.feet(), FerricRecoilRules.Kind.WALL.ordinal(), FerricRecoilRules.FRAY_END,
+				facing.get3DDataValue());
 	}
 
 	private static void retort(EchoCast.EchoContext ctx) {

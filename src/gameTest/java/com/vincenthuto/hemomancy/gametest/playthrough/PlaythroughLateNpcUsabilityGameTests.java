@@ -1582,12 +1582,15 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 				player.offline();
 			}
 		}
-		// PT-86: the Vigil line names every helper the Vigil accepts, not only a recruited Vicar.
+		// PT-86, NQ-10-5 A (2026-11-25): the Vigil line names the helpers the Vigil accepts (a member of the line or a
+		// successor) and promises no outpost Harbinger.
 		String vigil = english(COVENANT + "complete_vigil");
-		boolean namesOthers = words("alchemist|mnemonist|member|any recruit|recruited harbinger").matcher(vigil).find();
-		PlaythroughLog.note(helper, scenario, "complete_vigil reads: " + vigil + " (names a helper other than a Vicar: "
-				+ namesOthers + ")");
-		if (!namesOthers) findings.add("complete_vigil names only a Vicar: " + vigil);
+		boolean namesHelpers = words("member").matcher(vigil).find() && words("successor").matcher(vigil).find();
+		boolean promisesOutpost = words("summon|recruited|ancestral ledger").matcher(vigil).find();
+		PlaythroughLog.note(helper, scenario, "complete_vigil reads: " + vigil + " (names a member and a successor: "
+				+ namesHelpers + "; promises a summoned outpost Harbinger: " + promisesOutpost + ")");
+		if (!namesHelpers) findings.add("complete_vigil does not name a member and a successor: " + vigil);
+		if (promisesOutpost) findings.add("complete_vigil promises a summoned outpost Harbinger: " + vigil);
 		helper.assertTrue(findings.isEmpty(), "PT-86: " + String.join(" | ", findings));
 		helper.succeed();
 	}
@@ -1671,18 +1674,18 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 	}
 
 	// =================================================================================================================
-	// summonStripsTheOutpost (D NPC-1)
+	// summonLeavesTheVicarAtTheOutpost (RULING NQ-10-5 A, was DECISION NPC-1 summonStripsTheOutpost)
 	// =================================================================================================================
 
 	/**
-	 * DECISION NPC-1: a ledger summon moves a shared outpost NPC away for good, and several lines can recruit one NPC.
-	 * Options: send home after use / successors only / one line per original / keep. Two D5 leaders pledge the same
-	 * outpost Vicar through his dialogue; the first, inside her Fane, summons him with the ledger; 200 ticks later a D0
-	 * newcomer arrives at the outpost. Expects one line per original and a Vicar at the outpost for the newcomer.
+	 * RULING NQ-10-5 A (2026-11-25): only successors are summoned, so a vacancy can't open at an outpost. Two D5
+	 * leaders pledge the same outpost Vicar through his dialogue (a pledge is a pool bond and moves nothing, so sharing
+	 * does no harm); the first, inside her Fane, uses the ledger's summon and is told her line has no successors to
+	 * call; the Vicar stays; 200 ticks later a D0 newcomer arrives at the outpost and finds him there.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 600, batch = BATCH, required = false)
-	public static void summonStripsTheOutpost(GameTestHelper helper) {
-		String scenario = "summonStripsTheOutpost";
+	@GameTest(template = EMPTY, timeoutTicks = 600, batch = BATCH)
+	public static void summonLeavesTheVicarAtTheOutpost(GameTestHelper helper) {
+		String scenario = "summonLeavesTheVicarAtTheOutpost";
 		BlockPos post = PlaythroughSites.stand(helper, 28, 20);
 		HarbingerVicarEntity vicar = PlaythroughNpcs.vicar(helper, post);
 		PlaythroughPlayer first = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
@@ -1691,19 +1694,21 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 		PlaythroughStates.foundedLineD5(second); // ARRANGE: a second founder
 		Speaker speaker = new Speaker("vicar", vicar, null);
 		List<String> findings = new ArrayList<>();
-		boolean[] state = new boolean[3]; // first recruited, second recruited, summoned away
 		PlaythroughClock.start(helper)
 				.then(() -> {
-					state[0] = pledge(first, speaker);
-					state[1] = pledge(second, speaker);
-					PlaythroughLog.note(helper, scenario, "recruited into the first line " + state[0] + ", into the second "
-							+ state[1]);
-					if (state[0] && state[1]) findings.add("two lines recruited the same outpost Vicar");
+					boolean firstPledged = pledge(first, speaker);
+					boolean secondPledged = pledge(second, speaker);
+					PlaythroughLog.note(helper, scenario, "pledged into the first line " + firstPledged + ", into the second "
+							+ secondPledged);
+					if (!firstPledged || !secondPledged) findings.add("two lines could not both pledge the outpost Vicar");
 					first.moveTo(PlaythroughSites.stand(helper, 4, 4));
 					Outcome summon = first.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
-					state[2] = vicar.distanceTo(first.player()) < 6.0F;
 					PlaythroughLog.note(helper, scenario, "summon: " + summon.saidKeys() + "; the Vicar is now "
 							+ String.format(Locale.ROOT, "%.1f", vicar.position().distanceTo(post.getCenter())) + " blocks from the outpost");
+					if (!summon.saidKeys().contains("hemomancy.ledger.summon.no_npcs")) {
+						findings.add("the summon did not say the line has no successors to call: " + summon.saidKeys());
+					}
+					if (vicar.distanceTo(first.player()) < 6.0F) findings.add("the summon carried the outpost Vicar to the founder");
 				})
 				.idle(200)
 				.then(() -> {
@@ -1716,10 +1721,8 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 					PlaythroughLog.note(helper, scenario, "200 ticks after the summon: the Vicar is "
 							+ String.format(Locale.ROOT, "%.1f", vicar.position().distanceTo(post.getCenter()))
 							+ " blocks from the outpost; the newcomer finds: " + served);
-					if (state[2] && atPost.isEmpty()) findings.add("the summoned Vicar left the outpost with no Vicar for a D0 newcomer");
-					if (!state[2]) PlaythroughLog.note(helper, scenario, "the summon did not move the Vicar to the founder");
-					for (String finding : findings) PlaythroughLog.note(helper, scenario, "DECISION NPC-1 " + finding);
-					helper.assertTrue(findings.isEmpty(), "DECISION NPC-1: " + String.join(" | ", findings));
+					if (atPost.isEmpty()) findings.add("no Vicar at the outpost for a D0 newcomer after the summon");
+					helper.assertTrue(findings.isEmpty(), "NQ-10-5 A: " + String.join(" | ", findings));
 				})
 				.run();
 	}
@@ -2060,8 +2063,8 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 	 * <li>the Artificer killed at D7 after the Weight of the Frame brief: expects another outpost's Artificer to carry
 	 * the chain on (a Weight of the Frame step or card);</li>
 	 * <li>a recruited Vicar killed: expects the slot freed in the leader's line, another outpost's Vicar recruitable in
-	 * his place, and the ledger summon to bring the new one. (The death mid-Vigil itself is played by the D6 band's
-	 * {@code vigilHelperLost}; here the line's recovery after it.)</li>
+	 * his place, and the ledger's summon to leave the new one at his outpost (NQ-10-5 A, 2026-11-25: only successors
+	 * answer the ledger). (A helper's death mid-Vigil is played by the D6 band's {@code vigilHelperLost}.)</li>
 	 * </ol>
 	 * Each NPC is killed by ARRANGE ({@code PlaythroughNpcs.kill}); everything after is played.
 	 */
@@ -2146,10 +2149,10 @@ public final class PlaythroughLateNpcUsabilityGameTests {
 					Outcome summon = founder.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
 					boolean summoned = replacement.entity().distanceTo(founder.player()) < 6.0F;
 					PlaythroughLog.note(helper, scenario, "after the recruit fell: slot freed " + freed + ", replacement recruited "
-							+ replaced + ", summoned " + summoned + " (" + summon.saidKeys() + ")");
+							+ replaced + ", carried to the founder " + summoned + " (" + summon.saidKeys() + ")");
 					if (!freed) findings.add("the killed recruit still holds a place in the line");
 					if (!replaced) findings.add("another outpost's Vicar cannot be recruited after the recruit fell");
-					if (replaced && !summoned) findings.add("the ledger summon does not bring the replacement Vicar");
+					if (summoned) findings.add("the ledger summon carried the replacement Vicar off his outpost");
 					for (String finding : findings) PlaythroughLog.note(helper, scenario, "DECISION D-10 " + finding);
 					helper.assertTrue(findings.isEmpty(), "DECISION D-10 (late): " + String.join(" | ", findings));
 				})

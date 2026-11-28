@@ -12,7 +12,44 @@ public final class LivingTorchBreathRules {
 
 	private static final double CONE_DOT_THRESHOLD = Math.cos(Math.toRadians(HALF_ANGLE_DEGREES));
 
+	/**
+	 * The breath's finisher (weapon forms, 2026-11-28): the ability a pulse carries on a body that flares. A body already
+	 * Searing when one breath first reaches it flares once, taking this much a second of the burn it had left, counted to
+	 * {@link #FLARE_MAX_SECONDS}; the flare spends the Searing. A body the breath itself set burning never flares in that
+	 * breath, so the breath cannot feed its own finisher.
+	 */
+	public static final String FLARE_ABILITY = "living_torch_flare";
+	public static final float FLARE_PER_SECOND = 2.0F;
+	public static final int FLARE_MAX_SECONDS = 5;
+	/** The flare's cue: its burst grows this much a second spent, from this base, and lasts this long. */
+	public static final double FLARE_RADIUS_BASE = 1.0D, FLARE_RADIUS_PER_SECOND = 0.3D;
+	public static final int FLARE_VISUAL_TICKS = 18;
+
 	private LivingTorchBreathRules() { }
+
+	/** Whole seconds of Searing a flare counts from {@code ticksLeft}, a part second counting whole, to the cap. */
+	public static int flareSeconds(long ticksLeft) {
+		if (ticksLeft <= 0) return 0;
+		return (int) Math.min(FLARE_MAX_SECONDS, (ticksLeft + 19) / 20);
+	}
+
+	/** The flare's burst for {@code seconds} of Searing left. */
+	public static float flareDamage(int seconds) {
+		return FLARE_PER_SECOND * Math.max(0, Math.min(FLARE_MAX_SECONDS, seconds));
+	}
+
+	/** The flare cue's reach for {@code seconds} spent. */
+	public static double flareRadius(int seconds) {
+		return FLARE_RADIUS_BASE + FLARE_RADIUS_PER_SECOND * Math.max(0, Math.min(FLARE_MAX_SECONDS, seconds));
+	}
+
+	/**
+	 * Whether a pulse flares a body: only the first pulse of a breath to reach it ({@code firstReach}), and only when it
+	 * already carries Searing then.
+	 */
+	public static boolean flares(boolean firstReach, boolean searing) {
+		return firstReach && searing;
+	}
 
 	public static boolean shouldDrainBlood(int elapsedTicks) {
 		return elapsedTicks >= WINDUP_TICKS;

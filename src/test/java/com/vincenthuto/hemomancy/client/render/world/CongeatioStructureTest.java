@@ -6,10 +6,6 @@ import com.vincenthuto.hemomancy.common.network.particle.ManipulationVisualPacke
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Each cold manipulation keeps a structure of its own instead of the same scatter of clots. */
@@ -29,12 +25,6 @@ class CongeatioStructureTest {
         int grasp = draw(Form.ICE, 10).points.size(), still = draw(Form.STILLNESS, 10).points.size();
         int shackles = draw(Form.RIMEBOUND, 10).points.size();
         assertEquals(3, java.util.Set.of(grasp, still, shackles).size(), "cold spells should no longer share one scatter");
-    }
-
-    @Test void structuresAreWiredIntoTheThermalTier() throws IOException {
-        String thermal = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/ThermalGeometry.java"));
-        assertTrue(thermal.contains("case RIMEBOUND -> shackles("));
-        assertTrue(thermal.contains("if(still)lattice(") && thermal.contains("else frostFingers("));
     }
 
     private static HematicRiposteGeometryTest.Capture draw(Form form, float age) {

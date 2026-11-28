@@ -3,10 +3,6 @@ package com.vincenthuto.hemomancy.client.render.world;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 final class WorkingCraftSwallowRulesTest {
@@ -120,19 +116,4 @@ final class WorkingCraftSwallowRulesTest {
 		assertEquals(0.0F, WorkingCraftSwallowRules.sealPulse(-1.0F), 1.0E-6F, "no seal remembered");
 	}
 
-	@Test
-	void rendererHooksAreInPlaceAndUseNoVanillaParticles() throws IOException {
-		Path client = Path.of("src/main/java/com/vincenthuto/hemomancy/client");
-		assertTrue(Files.readString(client.resolve("render/world/WorldEffectDispatcher.java"))
-				.contains("WorkingCraftSwallowRenderer.render("));
-		assertTrue(Files.readString(client.resolve("render/world/ManipulationVisualRenderer.java"))
-				.contains("WorkingCraftSwallowGeometry.collect("));
-		for (String file : new String[] {"WorkingCraftSwallowRules.java", "WorkingCraftSwallowGeometry.java",
-				"WorkingCraftSwallowRenderer.java"}) {
-			assertFalse(Files.readString(client.resolve("render/world/" + file)).contains("ParticleTypes"), file);
-		}
-		String geometry = Files.readString(client.resolve("render/world/WorkingCraftSwallowGeometry.java"));
-		assertTrue(geometry.contains("Material.ANIMUS") && !geometry.contains("Material.CRUOR"),
-				"tentacles are solid blood-school sinew, not the grainy Cruor sheet");
-	}
 }

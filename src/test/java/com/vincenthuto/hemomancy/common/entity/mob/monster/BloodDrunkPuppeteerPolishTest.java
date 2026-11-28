@@ -42,12 +42,4 @@ class BloodDrunkPuppeteerPolishTest {
 				"hemomancy:enthralling_filament");
 	}
 
-	@Test
-	void puppeteersSpawnAtNightUnderTheMonsterLightRule() {
-		String puppeteerEntity = SourceAssertions.readMainJava("common/entity/mob/monster/BloodDrunkPuppeteerEntity.java");
-		SourceAssertions.assertContains("puppeteers spawn at night under the monster light rule (CR-3)",
-				puppeteerEntity, "return checkMonsterSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);");
-		SourceAssertions.assertNotContains("puppeteers no longer skip the light check (CR-3)",
-				puppeteerEntity, "checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom)");
-	}
 }

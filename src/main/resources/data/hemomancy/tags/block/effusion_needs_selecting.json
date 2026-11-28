@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:moss_block",
+    "minecraft:crimson_nylium",
+    "minecraft:warped_nylium",
+    "minecraft:netherrack",
+    "minecraft:rooted_dirt",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:seagrass",
+    "minecraft:glow_lichen"
+  ]
+}

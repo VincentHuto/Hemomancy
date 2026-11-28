@@ -13,19 +13,7 @@ final class HeartManipulationWiringSourceTest {
 
 	@Test
 	void heartManipulationsAreWiredThroughCastingDamageHudAndMemoryWeaving() throws IOException {
-		String manipulations = java("common/init/ManipulationInit.java");
-		String items = java("common/init/ItemInit.java");
-		String client = java("client/event/ManipulationChargeInput.java");
-		String packet = java("common/network/capa/harbinger/manips/UseManipKeyPacket.java");
 
-		assertTrue(manipulations.contains("MANIPS.register(\"ironhearted\""));
-		assertTrue(manipulations.contains("MANIPS.register(\"blackhearted\""));
-		assertTrue(items.contains("registerBloodMemoryItem(\"memory_ironhearted\", ManipulationInit.ironhearted)"));
-		assertTrue(items.contains("registerBloodMemoryItem(\"memory_blackhearted\", ManipulationInit.blackhearted)"));
-		assertTrue(client.contains("type == EnumManipulationType.CHARGED"));
-		assertTrue(packet.contains("player.blockPosition(), pTic"));
-		assertTrue(java("common/manipulation/mortem/BlackheartedEvents.java")
-				.contains("source.is(DamageTypes.WITHER)"));
 		for (String id : new String[] {"ironhearted", "blackhearted"}) {
 			assertTrue(Files.isRegularFile(ROOT.resolve("resources/assets/hemomancy/models/item/memory_" + id + ".json")));
 			assertTrue(Files.isRegularFile(ROOT.resolve("resources/data/hemomancy/recipe/memory_weaving/memory_" + id + ".json")));

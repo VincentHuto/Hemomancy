@@ -29,7 +29,7 @@ public final class Paralysis {
     }
 
     public static boolean blocksActions(LivingEntity entity) {
-        return isParalyzed(entity) || entity.isAlive() && entity.hasEffect(EffectInit.disrupted)
+        return isParalyzed(entity) || com.vincenthuto.hemomancy.common.damage.SchoolStates.interrupted(entity)
                 || entity instanceof Player player && com.vincenthuto.hemomancy.common.util.HeldTraveller.isHeld(player)
                 || com.vincenthuto.hemomancy.common.item.harbinger.morphlings.MorphlingLock.blocksActions(entity);
     }
@@ -43,7 +43,8 @@ public final class Paralysis {
     public static boolean apply(LivingEntity target, int ticks) {
         if (target.level().isClientSide || !target.isAlive()) return false;
         if (HemoEntityPredicates.isBoss(target)) {
-            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(target, 160);
+            // A boss is never paralysed; it takes a level of charge instead, and conducts the arc.
+            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, target, 1);
             return false;
         }
         return target.addEffect(new MobEffectInstance(EffectInit.paralysis,

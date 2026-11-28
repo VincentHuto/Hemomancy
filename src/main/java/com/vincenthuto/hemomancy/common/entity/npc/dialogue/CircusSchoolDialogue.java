@@ -11,15 +11,25 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.Circu
 import com.vincenthuto.hemomancy.common.mission.circus.CircusPracticalController;
 import com.vincenthuto.hemomancy.common.mission.circus.CircusSchoolQuests;
 import com.vincenthuto.hemomancy.common.mission.circus.CircusSchoolRules;
+import com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.ArrayList;
 import java.util.List;
 
 public final class CircusSchoolDialogue {
+    /**
+     * The events a professor schools a pupil with ({@code CircusTroupeRules.Service.SCHOOLING}); refused to an Unstained
+     * pupil (D-31, faculty, 2026-11-25).
+     */
+    public static final java.util.Set<String> SCHOOLING = java.util.Set.of(
+            "circus_school_teach", "circus_school_key", "circus_school_practical", "circus_school_guest");
+
     private CircusSchoolDialogue() {}
     public static DialogueTree tree(CircusPerformerEntity teacher, ServerPlayer player, boolean firstVisit) {
         String role = teacher.facultyRoleId();
+        // D-31 widened (2026-11-25, option C): the troupe turns an Unstained player away and keeps only Liberation's steps.
+        if (CircusTroupeRules.turnsAway(player)) return turnedAway(teacher, role);
         String root = "hemomancy.circus.school.";
         var options = new ArrayList<DialogueOption>();
         options.add(new DialogueOption(root + "ask_history", "history", null).withLore());
@@ -41,9 +51,7 @@ public final class CircusSchoolDialogue {
             options.add(new DialogueOption(root + "claim", null, "circus_school_claim").withQuest());
         }
         options.add(new DialogueOption("hemomancy.dialogue.circus_performer.leave", null, null));
-        var builder = DialogueTree.builder(teacher.getType().getDescriptionId(),
-                Hemomancy.rloc("textures/entity/npc/harbinger/circus/" + (teacher instanceof com.vincenthuto.hemomancy.common.entity.npc.circus.CircusFacultyEntity ? role : role.replace("circus_", "")) + "_0.png"), teacher.getId())
-                .theme(DialogueTheme.CIRCUS);
+        var builder = builder(teacher, role);
         var greeting = new ArrayList<String>();
         if (firstVisit) greeting.add("hemomancy.dialogue.circus_performer.welcome");
         greeting.add(root + role + ".welcome");
@@ -55,6 +63,33 @@ public final class CircusSchoolDialogue {
                     ? List.of(key, aftermathKey(role, CircusPlayerProgress.route(player))) : List.of(key),
                     List.of(new DialogueOption(root + "back", "greeting", null))));
         }
+        return builder.build();
+    }
+
+    private static DialogueTree.Builder builder(CircusPerformerEntity teacher, String role) {
+        return DialogueTree.builder(teacher.getType().getDescriptionId(),
+                Hemomancy.rloc("textures/entity/npc/harbinger/circus/" + (teacher instanceof com.vincenthuto.hemomancy.common.entity.npc.circus.CircusFacultyEntity ? role : role.replace("circus_", "")) + "_0.png"), teacher.getId())
+                .theme(DialogueTheme.CIRCUS);
+    }
+
+    /**
+     * An Unstained visitor's tree: the speaker's one line turning them away, and under it only the Liberation step this
+     * speaker keeps (the Retired Understudy's testimony, the Threadkeeper's report), then the way out.
+     */
+    private static DialogueTree turnedAway(CircusPerformerEntity teacher, String role) {
+        String root = "hemomancy.circus.school.";
+        var options = new ArrayList<DialogueOption>();
+        boolean testimony = CircusTroupeRules.isLiberationStep(role, CircusTroupeRules.Service.TESTIMONY);
+        if (testimony)
+            options.add(new DialogueOption(root + "testimony", "testimony", "circus_school_testimony").withQuest());
+        if (CircusTroupeRules.isLiberationStep(role, CircusTroupeRules.Service.REPORT))
+            options.add(new DialogueOption(root + "report", null, "circus_school_report").withQuest());
+        options.add(new DialogueOption("hemomancy.dialogue.circus_performer.leave", null, null));
+        // The greeting goes in first: the builder starts at the first node added.
+        var builder = builder(teacher, role)
+                .addNode(new DialogueNode("greeting", List.of(CircusTroupeRules.rejectionKey(role)), options));
+        if (testimony) builder.addNode(new DialogueNode("testimony", List.of(root + role + ".testimony"),
+                List.of(new DialogueOption(root + "back", "greeting", null))));
         return builder.build();
     }
 
@@ -142,12 +177,18 @@ public final class CircusSchoolDialogue {
         }
         String role = teacher.facultyRoleId();
         var lesson = CircusCurriculum.forTeacher(role).orElse(null);
+        var service = CircusTroupeRules.service(event.getEventId());
+        if (service.isPresent() && !CircusTroupeRules.serves(player, role, service.get())) {
+            // D-31 widened: the dialogue offers an Unstained visitor only Liberation's steps, so this refuses a forged event.
+            player.displayClientMessage(Component.translatable(CircusTroupeRules.rejectionKey(role)), false);
+            return false;
+        }
         switch (event.getEventId()) {
             case "circus_school_teach" -> {
                 if (lesson == null || !CircusSchoolRules.canTeach(role, lesson.summon(),
                         HemoCapabilityAccess.getPlayerDegreeNumber(player),
                         HemoCapabilityAccess.getBloodVolume(player).isActive(),
-                        player.isAlive(), player.isSpectator())) {
+                        player.isAlive(), player.isSpectator(), CircusApprenticeshipProgress.refusedPupil(player, role))) {
                     player.displayClientMessage(Component.translatable("hemomancy.circus.school.not_ready"), false);
                     return false;
                 }

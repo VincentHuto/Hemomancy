@@ -15,22 +15,14 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-/**
- * Turns the selector axon to the distributor's selected pattern and lights that bouton, with an impulse
- * running out along its dendrite. Part models are authored for the centre slot (pointing -z) in
- * tools/model_export/dendritic_distributor.py; HUB and the impulse run mirror that script.
- */
+/** Draws the full-bright ambergris bud and pulse for the synchronized loadout slot. */
 public class DendriticDistributorRenderer implements BlockEntityRenderer<DendriticDistributorBlockEntity> {
-	public static final String[] PART_MODELS = { "selector", "bouton_lit", "impulse" };
-	private static final ModelResourceLocation SELECTOR = part("selector");
+	public static final String[] PART_MODELS = { "bouton_lit", "impulse" };
 	private static final ModelResourceLocation BOUTON_LIT = part("bouton_lit");
 	private static final ModelResourceLocation IMPULSE = part("impulse");
-	private static final float PX = 1 / 16F;
-	private static final float HUB_X = 8 * PX;
-	private static final float HUB_Z = 9 * PX;
-	/** IMPULSE_END - IMPULSE_START in the authoring script. */
-	private static final float IMPULSE_RUN = 3 * PX;
 
 	public DendriticDistributorRenderer(BlockEntityRendererProvider.Context context) {
 	}
@@ -42,7 +34,8 @@ public class DendriticDistributorRenderer implements BlockEntityRenderer<Dendrit
 	@Override
 	public void render(DendriticDistributorBlockEntity te, float partialTicks, PoseStack pose,
 			MultiBufferSource buffers, int light, int overlay) {
-		long time = te.getLevel() != null ? te.getLevel().getGameTime() : 0L;
+		long time = te.selectionAnimationTime();
+		DendriticBranchPaths.Branch branch = DendriticBranchPaths.forSlot(te.getSelectedSlot());
 		pose.pushPose();
 		pose.translate(0.5D, 0.0D, 0.5D);
 		// Matches the blockstate's y rotation of the north-facing model.
@@ -52,34 +45,30 @@ public class DendriticDistributorRenderer implements BlockEntityRenderer<Dendrit
 			case WEST -> 90;
 			default -> 0;
 		}));
-		pose.translate(HUB_X - 0.5D, 0.0D, HUB_Z - 0.5D);
-
-		pose.pushPose();
-		pose.mulPose(Axis.YP.rotationDegrees(te.selectorDegrees(partialTicks)));
-		pose.translate(-HUB_X, 0.0D, -HUB_Z);
-		draw(pose, buffers, SELECTOR, 1.0F, light, overlay);
-		pose.popPose();
-
-		// The bouton only wakes once the axon has synapsed on it, so a sweep never lights the wrong lobe.
-		if (te.selectorSettled()) {
-			pose.mulPose(Axis.YP.rotationDegrees(te.targetSelectorDegrees()));
-			pose.translate(-HUB_X, 0.0D, -HUB_Z);
-			draw(pose, buffers, BOUTON_LIT, DendriticSelectorRules.glow(time, partialTicks), LightTexture.FULL_BRIGHT,
-					overlay);
-			float travel = DendriticSelectorRules.impulseProgress(time, partialTicks);
-			if (travel >= 0.0F) {
-				pose.translate(0.0D, 0.0D, -travel * IMPULSE_RUN);
-				draw(pose, buffers, IMPULSE, 1.0F, LightTexture.FULL_BRIGHT, overlay);
-			}
+		pose.translate(-0.5D, 0.0D, -0.5D);
+		if (time + partialTicks >= DendriticSelectorRules.IMPULSE_TRAVEL_TICKS) {
+			drawAt(pose, buffers, BOUTON_LIT, branch.budOrigin(), DendriticSelectorRules.glow(time, partialTicks), overlay);
+		}
+		float travel = DendriticSelectorRules.impulseProgress(time, partialTicks);
+		if (travel >= 0.0F) {
+			drawAt(pose, buffers, IMPULSE, branch.pulseAt(travel), 1.0F, overlay);
 		}
 		pose.popPose();
 	}
 
-	private static void draw(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation location, float tint,
-			int light, int overlay) {
+	@Override
+	public AABB getRenderBoundingBox(DendriticDistributorBlockEntity te) {
+		return new AABB(te.getBlockPos()).inflate(0.125D, 0.0D, 0.125D).expandTowards(0.0D, 0.375D, 0.0D);
+	}
+
+	private static void drawAt(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation location, Vec3 origin,
+			float tint, int overlay) {
+		pose.pushPose();
+		pose.translate(origin.x, origin.y, origin.z);
 		Minecraft mc = Minecraft.getInstance();
 		mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(),
 				buffers.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS)), null,
-				mc.getModelManager().getModel(location), tint, tint, tint, light, overlay);
+				mc.getModelManager().getModel(location), tint, tint, tint, LightTexture.FULL_BRIGHT, overlay);
+		pose.popPose();
 	}
 }

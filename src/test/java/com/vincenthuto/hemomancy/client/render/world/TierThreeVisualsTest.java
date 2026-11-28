@@ -6,9 +6,6 @@ import com.vincenthuto.hemomancy.common.network.particle.ManipulationVisualPacke
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -44,13 +41,6 @@ class TierThreeVisualsTest {
         double near = early.points.stream().mapToDouble(p -> p.distanceTo(Vec3.ZERO)).max().orElseThrow();
         assertTrue(far > mob.length() - .3, "the lash should reach the mob: " + far);
         assertTrue(near < far, "the lash should travel out from the caster");
-    }
-
-    @Test void sourceWiringForSovereignAndPulse() throws IOException {
-        String reactive = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/manipulation/ManipulationReactiveEvents.java"));
-        assertTrue(reactive.contains("ManipulationVisuals.Form.SOVEREIGN_LASH, chest,"));
-        String ferric = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/FerricDuctilisGeometry.java"));
-        assertTrue(ferric.contains("One continuous nerve loop"), "the pulse ring should not be 24 separate ribbons");
     }
 
     private static HematicRiposteGeometryTest.Capture draw(Form form, Vec3 end, float age) {

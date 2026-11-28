@@ -721,11 +721,12 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 	}
 
 	private void renderFirstBloodcraft(GuiGraphics gfx, int x, int y, int w, int mouseX, int mouseY) {
-		int progress = Math.min(500, (int) firstBloodcraft.absorbedMl());
+		int goal = FirstBloodcraftLedgerProgress.ABSORPTION_PROOF_ML;
+		int progress = Math.min(goal, (int) firstBloodcraft.absorbedMl());
 		if (renderCollapsedAssignmentIfNeeded(gfx, AssignmentSection.FIRST_BLOODCRAFT, x, y, w, VICAR_PORTRAIT,
 				"screen.hemomancy.harbinger_assignment_ledger.first_bloodcraft.title",
 				"screen.hemomancy.harbinger_assignment_ledger.first_bloodcraft.progress",
-				progress, 500, progress == 500)) {
+				progress, goal, progress == goal)) {
 			return;
 		}
 		gfx.fill(x, y, x + w, y + FIRST_BLOODCRAFT_HEIGHT, PANEL_DARK);
@@ -733,12 +734,13 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 		renderGroupHeader(gfx, AssignmentSection.FIRST_BLOODCRAFT, x + 8, y + 6, w - 16,
 				"screen.hemomancy.harbinger_assignment_ledger.first_bloodcraft.title",
 				"screen.hemomancy.harbinger_assignment_ledger.first_bloodcraft.progress",
-				progress, 500, progress == 500);
-		drawProgressBar(gfx, x + 8, y + 31, w - 16, 7, progress, 500);
+				progress, goal, progress == goal);
+		drawProgressBar(gfx, x + 8, y + 31, w - 16, 7, progress, goal);
 		int rowY = y + 42;
-		renderAssignmentCard(gfx, x + 8, rowY, w - 16, ASSIGNMENT_CARD_HEIGHT, firstBloodcraft.absorbedMl() >= 500, VICAR_PORTRAIT,
-				"screen.hemomancy.harbinger_assignment_ledger.step.fill_vessel",
-				"screen.hemomancy.harbinger_assignment_ledger.step.fill_vessel.desc", mouseX, mouseY);
+		renderAssignmentCard(gfx, x + 8, rowY, w - 16, ASSIGNMENT_CARD_HEIGHT, firstBloodcraft.absorptionDone(), VICAR_PORTRAIT,
+				Component.translatable("screen.hemomancy.harbinger_assignment_ledger.step.fill_vessel", goal),
+				Component.translatable("screen.hemomancy.harbinger_assignment_ledger.step.fill_vessel.desc", goal),
+				mouseX, mouseY);
 	}
 
 	private void renderFirstProjection(GuiGraphics gfx, int x, int y, int w, int mouseX, int mouseY) {
@@ -1811,7 +1813,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 
 	private boolean isAssignmentComplete(AssignmentSection section) {
 		return switch (section) {
-			case FIRST_BLOODCRAFT -> firstBloodcraft.absorbedMl() >= 500;
+			case FIRST_BLOODCRAFT -> firstBloodcraft.absorptionDone();
 			case FIRST_PROJECTION -> firstBloodcraft.formationProjected() && firstBloodcraft.venousStoneProjected();
 			case FIRST_FORMATION_CRAFT -> firstBloodcraft.votaryReached();
 			case FIRST_SEPARATION -> firstSeparation.complete();

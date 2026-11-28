@@ -154,6 +154,26 @@ public final class PlaythroughNpcs {
 		return npc;
 	}
 
+	/**
+	 * ARRANGE: the rite helper a line has under NQ-10-5 A (2026-11-25: only successors hold rite stations, an outpost's
+	 * own Harbinger never does). A successor Alchemist of {@code officiant}'s line, rooted at a Vial Centrifuge laid at
+	 * {@code workplace} inside the line's Fane and standing beside it, with the officiant's line refreshed so the
+	 * ledger sees it. The Hematic Succession rite that makes one is the succession suite's.
+	 */
+	public static ProfessionalHarbingerEntity riteHelper(GameTestHelper helper, BlockPos workplace, PlaythroughPlayer officiant) {
+		var level = helper.getLevel();
+		var line = PlaythroughStates.lineOf(officiant);
+		helper.assertTrue(line != null, "a rite helper needs the officiant's line");
+		Entity entity = spawn(helper, Role.ALCHEMIST, workplace.east());
+		ProfessionalHarbingerEntity npc = (ProfessionalHarbingerEntity) entity;
+		SuccessionTestFixtures.riteHelper(level, line, npc, workplace);
+		helper.assertTrue(npc.isSuccessor() && line.hasNpcMember(npc.getUUID()), "the rite helper is a successor of the line");
+		var volume = com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodVolume(officiant.player());
+		volume.setBloodLine(line);
+		com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents.syncVolume(officiant.player(), volume);
+		return npc;
+	}
+
 	// --- Late speakers -------------------------------------------------------------------------------------------------
 
 	/** The Crimson Troupe's speakers and pieces, by the entity type each is. */

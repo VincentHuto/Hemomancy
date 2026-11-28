@@ -35,6 +35,17 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.data.StrandClientState.clear();
         com.vincenthuto.hemomancy.client.player.LashCamera.reset();
         com.vincenthuto.hemomancy.client.data.OnlookerVerbState.clear();
+        com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.clearClient();
+        com.vincenthuto.hemomancy.client.player.ShadeMirror.clear();
+        com.vincenthuto.hemomancy.client.player.TenebrisMovesetPoseState.clear();
+        com.vincenthuto.hemomancy.common.manipulation.flammeus.UpdraftMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.ductilis.SaltatoryRun.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRecoilMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.congeatio.GlacialCourseMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.mortem.GravewalkStrike.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.mortem.DeadPledgeTally.clearClient();
+        com.vincenthuto.hemomancy.client.event.MovesetMoveInput.clear();
+        com.vincenthuto.hemomancy.client.event.MovesetFlickInput.clear();
         com.vincenthuto.hemomancy.client.data.VerbRefusalClientState.clear();
     }
 
@@ -43,6 +54,7 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.common.item.harbinger.BloodInjectionData.clearClient();
         com.vincenthuto.hemomancy.common.item.harbinger.BloodProfileData.clearClient();
         ClientManipulationCooldowns.clear();
+        com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge.clearClientState();
         PossessionClientEvents.clear();
         com.vincenthuto.hemomancy.client.data.PossessionSceneClientState.clear();
         NaeglerophaeonCaptureOverlay.clear();
@@ -51,6 +63,31 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.data.StrandClientState.clear();
         com.vincenthuto.hemomancy.client.player.LashCamera.reset();
         com.vincenthuto.hemomancy.client.data.OnlookerVerbState.clear();
+        com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.clearClient();
+        com.vincenthuto.hemomancy.client.player.ShadeMirror.clear();
+        com.vincenthuto.hemomancy.client.player.TenebrisMovesetPoseState.clear();
+        com.vincenthuto.hemomancy.common.manipulation.flammeus.UpdraftMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.ductilis.SaltatoryRun.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRecoilMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.congeatio.GlacialCourseMove.clearClient();
+        com.vincenthuto.hemomancy.client.event.MovesetMoveInput.clear();
+        com.vincenthuto.hemomancy.client.event.MovesetFlickInput.clear();
+        com.vincenthuto.hemomancy.client.render.world.BloodGuardGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.IronRetortGuardGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.IronForkGeometry.clear();
+        com.vincenthuto.hemomancy.client.player.FerricMovesetPoseState.clear();
+        com.vincenthuto.hemomancy.client.render.world.SaltatoryStepGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.SynapticCurrentGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.MarionetteTetherGeometry.clear();
+        com.vincenthuto.hemomancy.client.player.DuctilisMovesetPoseState.clear();
+        com.vincenthuto.hemomancy.client.render.world.ReapingCutGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.HungerDrawGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.DeadPledgeGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.GravewalkGeometry.clear();
+        com.vincenthuto.hemomancy.client.player.AnimusMovesetPlayerPose.clear();
+        com.vincenthuto.hemomancy.client.render.world.BloodBindingHeaveGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.BloodCloudCondenseGeometry.clear();
+        com.vincenthuto.hemomancy.client.render.world.HematicTideGeometry.clear();
         com.vincenthuto.hemomancy.client.data.VerbRefusalClientState.clear();
         // HutosLib now retains read tracker state across disconnect/reload.
         FaneBoundaryClientData.clear();
@@ -84,6 +121,8 @@ public final class ClientSessionEvents {
         QliphothBloomRenderer.clearCaches();
         FaneBoundaryRenderer.clearCaches();
         if (BloodVolumeOverlay.instance != null) BloodVolumeOverlay.instance.clearCaches();
+        com.vincenthuto.hemomancy.client.screen.overlay.MovesetOverlay.clearCaches();
+        com.vincenthuto.hemomancy.client.screen.skilltree.util.MemoryIconFrames.clearCaches();
         QliphothBloomClientData.clear();
         NpcProgressionMarkerClientState.clear();
         CardinalRiteImpactClientEvents.clear();
@@ -102,6 +141,11 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.render.item.QliphothSeedTendrilEffects.clear();
         com.vincenthuto.hemomancy.client.render.layer.MonolithicDislocationShellLayer.clear();
         BloodProjectileEffects.clear();
+        com.vincenthuto.hemomancy.client.data.GlacialCourseClientState.clear();
+        com.vincenthuto.hemomancy.client.data.SpecularPaneClientState.clear();
+        com.vincenthuto.hemomancy.client.data.GravewalkClientState.clear();
+        com.vincenthuto.hemomancy.common.manipulation.mortem.GravewalkStrike.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.mortem.DeadPledgeTally.clearClient();
         CinderBreathFlames.clear();
         PuppetStringStates.clear();
         com.vincenthuto.hemomancy.client.model.entity.boss.seraphae.SeraphaeAnimState.clear();
@@ -146,5 +190,9 @@ public final class ClientSessionEvents {
         ChamberOfWillClientData.clear();
         com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.engram.EngramClientState.clearAll();
         FungalWhisperVignetteOverlay.clear();
+        // A new world's clock and entity ids: the moveset's client guesses and the walks heard start again.
+        com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRecoilMove.clearClient();
+        com.vincenthuto.hemomancy.common.manipulation.congeatio.GlacialCourseMove.clearClient();
+        com.vincenthuto.hemomancy.client.data.GravewalkClientState.clear();
     }
 }

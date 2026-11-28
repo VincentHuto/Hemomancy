@@ -1,20 +1,17 @@
 package com.vincenthuto.hemomancy.common.manipulation.verb.strand;
 
-import com.vincenthuto.hemomancy.common.block.harbinger.BlockBloodInteractions;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
+import com.vincenthuto.hemomancy.common.manipulation.verb.ReceivesBlood;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
-import com.vincenthuto.hemomancy.common.tile.ProjectedBloodSink;
-import com.vincenthuto.hemomancy.common.world.ground.GroundNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.OptionalDouble;
@@ -60,20 +57,16 @@ public final class StrandSculpting implements VerbSculpting {
 	}
 
 	/**
-	 * Whether projected blood has somewhere to go at this struck face: {@link #takesBlood(Level, BlockPos, BlockState)},
-	 * or the ground network's own marks (an unlit ash trail, a vein node, a gouge run). Decidable on both sides.
+	 * Whether projected blood has somewhere to go at this struck face, the ground network's own marks included:
+	 * {@link ReceivesBlood}, the one rule. Decidable on both sides.
 	 */
 	public static boolean takesBlood(Level level, VerbTarget.Block block) {
-		return takesBlood(level, block.pos(), block.state()) || GroundNetwork.takesProjection(level, block.hit());
+		return ReceivesBlood.test(level, block, null);
 	}
 
-	/**
-	 * Whether projected blood has somewhere to go in this block: a blood endpoint, a reservoir, a projected-blood
-	 * sink, or a cauldron that becomes a Condenser. Decidable on both sides.
-	 */
+	/** Whether projected blood has somewhere to go in this block: {@link ReceivesBlood}, the one rule. */
 	public static boolean takesBlood(Level level, BlockPos pos, BlockState state) {
-		if (state.is(Blocks.CAULDRON) || level.getBlockEntity(pos) instanceof ProjectedBloodSink) return true;
-		return BlockBloodInteractions.isBloodInteractionBlock(level, pos);
+		return ReceivesBlood.test(level, pos, null);
 	}
 
 	@Override

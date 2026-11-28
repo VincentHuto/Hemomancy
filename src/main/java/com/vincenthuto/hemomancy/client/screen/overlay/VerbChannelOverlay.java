@@ -18,9 +18,12 @@ import net.minecraft.world.entity.player.Player;
 import java.util.Optional;
 
 /**
- * A thin readout beside the crosshair while the player channels a verb: the verb, and when a Sculpting is selected its
+ * A thin readout beside the crosshair while the player channels a verb: the verb, and when a Sculpting answers its
  * memory icon, name and price per second, with four ticks round the crosshair that brighten when the Sculpting will
- * claim what the player aims at. When the server refuses the claim's pulse (protected ground, nothing to burn, too many
+ * claim what the player aims at. The Sculpting named is the one that claims the aim: the selected tool memory's, or with
+ * nothing selected the memory that answered unasked (blood moveset, stage 2), so a hold always names what is working;
+ * with nothing selected and nothing answering, only the verb is named. {@code VerbPreviewOverlay} gives way to this
+ * readout while anything is held. When the server refuses the claim's pulse (protected ground, nothing to burn, too many
  * walls) the ticks are barred in bone and the price line reads "Refused" until a pulse is paid again. Nothing is drawn
  * while no verb is channelled.
  */
@@ -49,10 +52,14 @@ public final class VerbChannelOverlay {
 		Verb verb = channelled.get();
 		int cx = width / 2;
 		int cy = height / 2;
-		// The price shown is the Sculpting that claims the aim (a narrow one ahead of the main), else the default one.
+		// The price shown is the Sculpting that claims the aim (a narrow one ahead of the main, or the memory that answered
+		// unasked), else the selected tool memory's default one.
 		Optional<SculptingDispatcher.Claim> claim = SculptingDispatcher.currentClaim(player, verb);
+		// While the plain block stands in for a guard move that cannot answer, the readout is the plain block's, as with no
+		// guard move at all: never the school guard's name and price (the owner's decision, 2026-11-27).
+		boolean plainBlock = com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService.guarding(player);
 		Optional<SculptingDispatcher.Selected> selected = claim.map(SculptingDispatcher.Claim::selected)
-				.or(() -> SculptingDispatcher.selected(player, verb));
+				.or(() -> plainBlock ? Optional.empty() : SculptingDispatcher.selected(player, verb));
 		boolean claimed = claim.isPresent();
 		// A claim the server refused (protected ground, nothing to burn): a barred mark in bone, not the claimed red.
 		boolean refused = claimed && VerbRefusalClientState.isRefused(player.level().getGameTime());
@@ -74,7 +81,11 @@ public final class VerbChannelOverlay {
 		graphics.pose().pushPose();
 		graphics.pose().translate(x, y, 0.0F);
 		graphics.pose().scale(TEXT_SCALE, TEXT_SCALE, 1.0F);
-		graphics.drawString(font, Component.translatable(verb.langKey()), 0, 0, VERB_TEXT, true);
+		// In the weapon grip the readout names the held slot (heavy strike, guard), not the verb (blood moveset, stage 1).
+		Component label = com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.weaponGrip(player)
+				? Component.translatable(com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.held(player).langKey())
+				: Component.translatable(verb.langKey());
+		graphics.drawString(font, label, 0, 0, VERB_TEXT, true);
 		if (refused) {
 			graphics.drawString(font, Component.translatable("hud.hemomancy.verb_channel.refused"), 0, font.lineHeight + 1,
 					REFUSED, true);

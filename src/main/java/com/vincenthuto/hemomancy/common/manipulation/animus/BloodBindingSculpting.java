@@ -7,6 +7,8 @@ import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
+import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
@@ -32,6 +34,10 @@ import java.util.Set;
  * creatures the R cast would reach. {@link ManipulationCombatHelper#canHarm(Player, LivingEntity)} decides who may be
  * bound, as for any cast. A surrogate on a Qliphoth grand floor is held without end, as the R cast holds it. Every
  * creature the binding holds also carries the binder's Animus brand (core-loop round two P5).
+ *
+ * <p>In the Staff's weapon grip (blood moveset, stage 3) the attack button during the hold is the heave
+ * ({@link BloodBindingHeaves}): every bound body is torn loose and reeled in to the caster's feet. After a heave the bind
+ * holds nothing more until the heavy is let go.
  */
 public final class BloodBindingSculpting implements VerbSculpting {
 	/** The hold outlasts its pulse by this much, so a held bind never flickers between pulses. */
@@ -54,9 +60,34 @@ public final class BloodBindingSculpting implements VerbSculpting {
 				&& ManipulationCombatHelper.canHarm(player, creature.living());
 	}
 
+	/** After a heave the claim is still held, so nothing else answers, but nothing is paid and no body is bound again. */
+	@Override
+	public boolean admits(ServerPlayer player, VerbTarget target) {
+		return BloodBindingHeaves.holds(player);
+	}
+
 	@Override
 	public double bloodPerPulse() {
 		return bloodPerPulse(mode);
+	}
+
+	@Override
+	public boolean takesAccent() {
+		return true;
+	}
+
+	/** The heave, paid through the form whose hold is open. */
+	@Override
+	public boolean accent(ServerPlayer player) {
+		SculptingSessions.Session session = SculptingSessions.current(player);
+		if (session == null || session.sculpting() != this) return false;
+		return BloodBindingHeaves.heave(player, ManipulationInit.getByName(session.manipulation()), bloodPerPulse(mode),
+				cadence());
+	}
+
+	@Override
+	public void end(ServerPlayer player, boolean released) {
+		BloodBindingHeaves.ended(player, released);
 	}
 
 	/** Blood one pulse costs before the cost ledger: the wider the binding, the dearer the flow. */
@@ -90,6 +121,7 @@ public final class BloodBindingSculpting implements VerbSculpting {
 		LivingEntity aimed = creature.living();
 		List<LivingEntity> bound = BloodBindingManip.reach(player, player.level(), aimed, mode,
 				candidate -> ManipulationCombatHelper.canHarm(player, candidate));
+		List<LivingEntity> held = new java.util.ArrayList<>();
 		LivingEntity previous = player;
 		boolean any = false;
 		for (LivingEntity current : bound) {
@@ -98,7 +130,12 @@ public final class BloodBindingSculpting implements VerbSculpting {
 			boolean boss = HemoEntityPredicates.isBoss(current);
 			// A boss is held one boss-length hold at a time (NQ-04-1): it is not renewed while it lasts, and a held form
 			// that slipped waits before trying that boss again (NQ-04-3).
-			if (boss && (current.hasEffect(EffectInit.blood_binding) || BossBindings.waiting(player, current))) continue;
+			if (boss && current.hasEffect(EffectInit.blood_binding)) {
+				// Still held by its one hold: the heave may take it.
+				held.add(current);
+				continue;
+			}
+			if (boss && BossBindings.waiting(player, current)) continue;
 			int holdTicks = boss ? bossHoldTicks(mode) : cadence() + HOLD_OVERLAP_TICKS;
 			MobEffectInstance hold = SurrogateTethers.binding(current, new MobEffectInstance(EffectInit.blood_binding,
 					holdTicks, 0, false, false, true));
@@ -120,7 +157,10 @@ public final class BloodBindingSculpting implements VerbSculpting {
 					((long) caster.getId() << 32) ^ current.getId());
 			previous = current;
 			any = true;
+			held.add(current);
 		}
+		// What the heave would take: the bodies this pulse holds.
+		BloodBindingHeaves.bound(player, held);
 		if (any && pulse.index() == 0) {
 			player.level().playSound(null, aimed.blockPosition(), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.PLAYERS,
 					0.6F, 0.8F);

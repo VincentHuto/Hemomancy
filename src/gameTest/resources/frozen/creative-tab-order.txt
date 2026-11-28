@@ -54,6 +54,7 @@ hemomancy:somatic_loom
 hemomancy:ganglionic_harness
 hemomancy:cortical_crown
 hemomancy:mnemonic_reliquary
+hemomancy:staff_cradle
 hemomancy:clairaudiograph
 hemomancy:antecedent_vessel
 hemomancy:scar_station
@@ -150,6 +151,8 @@ hemomancy:memory_conductive_mark
 hemomancy:memory_summon_avatar
 hemomancy:memory_iron_retort
 hemomancy:memory_lode_draw
+hemomancy:memory_ferric_recoil
+hemomancy:memory_hematic_hewing
 hemomancy:memory_umbral_step
 hemomancy:memory_hematic_rebuke
 hemomancy:memory_hematic_riposte
@@ -172,24 +175,30 @@ hemomancy:memory_suspended_updraft
 hemomancy:memory_expulsive_updraft
 hemomancy:memory_worked_lignum
 hemomancy:memory_summon_avatar_arms
+hemomancy:memory_hematic_slab
 hemomancy:memory_blood_aneurysm
 hemomancy:memory_blood_cloud
 hemomancy:memory_sanguine_magnetism
-hemomancy:memory_hematic_hewing
 hemomancy:memory_ferric_rampart
 hemomancy:memory_ferric_spikes
 hemomancy:memory_umbral_rend
+hemomancy:memory_radiant_wake
+hemomancy:memory_specular_pane
 hemomancy:memory_fruiting_contagion
 hemomancy:memory_hematic_impressment
 hemomancy:memory_osseous_bloom
+hemomancy:memory_glacial_course
+hemomancy:memory_saltatory_conduction
 hemomancy:memory_vitric_combustion
+hemomancy:memory_dead_pledge
+hemomancy:memory_gravewalk
 hemomancy:memory_expansive_blood_cloud
 hemomancy:memory_pursuing_blood_cloud
 hemomancy:memory_summon_avatar_armor
 hemomancy:memory_summon_avatar_legs
 hemomancy:memory_thread_ripper
+hemomancy:memory_hematic_tide
 hemomancy:memory_ironhearted
-hemomancy:memory_radiant_wake
 hemomancy:memory_blackhearted
 hemomancy:memory_sovereign_instinct
 hemomancy:memory_living_circuit
@@ -306,7 +315,6 @@ hemomancy:living_weapon_graft *
 hemomancy:living_weapon_graft *
 hemomancy:living_blade
 hemomancy:living_axe
-hemomancy:living_pickaxe
 hemomancy:living_spear
 hemomancy:living_baghnakh
 hemomancy:living_crossbow

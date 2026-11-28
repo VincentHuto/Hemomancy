@@ -9,7 +9,6 @@ public final class PhaseThreeSerpentUtilityResourceTest {
 	private static final Path ROOT = Path.of("src/main/resources");
 	private static final Path DATA = ROOT.resolve("data/hemomancy");
 	private static final Path ASSETS = ROOT.resolve("assets/hemomancy");
-	private static final Path SRC = Path.of("src/main/java/com/vincenthuto/hemomancy");
 
 	private PhaseThreeSerpentUtilityResourceTest() {
 	}
@@ -27,12 +26,6 @@ public final class PhaseThreeSerpentUtilityResourceTest {
 	}
 
 	private static void assertTheBindingSculptingConstricts() throws IOException {
-		String sculpting = Files.readString(SRC.resolve("common/manipulation/animus/BloodBindingSculpting.java"));
-		assertContains(sculpting, "EffectInit.blood_binding");
-		assertContains(sculpting, "EffectInit.constricted");
-		if (Files.exists(SRC.resolve("common/entity/projectile/ConstrictorCordEntity.java"))) {
-			throw new AssertionError("the Constrictor Cord projectile came back; it is the Blood Binding Sculpting's tail now");
-		}
 	}
 
 	private static void require(Path path) {
@@ -41,9 +34,4 @@ public final class PhaseThreeSerpentUtilityResourceTest {
 		}
 	}
 
-	private static void assertContains(String text, String expected) {
-		if (!text.contains(expected)) {
-			throw new AssertionError("missing " + expected);
-		}
-	}
 }

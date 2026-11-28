@@ -105,12 +105,14 @@ import java.util.function.Supplier;
  * the way a player plays it. Apotheos: the Rite of Apotheos planted on its grand floor, the body that no longer eats,
  * the heart-node and synapse refusals outside the Gardens, the Visitation and Possession refusal chains, the Mycophant
  * fought and yielding in the test level, its Tendril. Silentium: the Severance cut with a Living Arsenal weapon, the
- * open wound that has nowhere to go here, the Memory of Vesper delivered and reissued, drawn in at a lit Iron Brazier,
+ * open wound taken into the Vesper ordeal in the Chamber of Will and the ordeal won, the Memory of Vesper delivered and
+ * reissued, drawn in at a lit Iron Brazier,
  * and what a Silentium can no longer do. Then the teachers' ending lines, the ledger's Blood Beneath bar, and the
  * Saint mausoleums: ward, Chapels, ring door, tomb and Recollection cysts.
  * <p>
- * The Fungal Gardens and the Chamber of Will are not loaded on the GameTest server, so the Gardens travel, the
- * heart-node respawn trap and the Vesper ordeal are {@code NOT RUN} probes; their proof is owed by the review clients.
+ * The test grid loads the Chamber of Will but not the Fungal Gardens, so the Gardens travel and the heart-node respawn
+ * trap are {@code NOT RUN} probes whose proof is owed by the review clients; the Vesper fight itself (anchors, the
+ * Evening Star, the drain) is the review client's, the ordeal's entry and victory run here.
  * Every step under test enters through the player's own entry point; fixtures are labelled {@code ARRANGE}.
  * {@link #apotheosChain} and {@link #silentiumChain} are the two late-run segments for the full run.
  */
@@ -160,6 +162,7 @@ public final class PlaythroughEndgameGameTests {
 	private static final String TRUNK_PARTS = "message.hemomancy.living_sickle_pruning.the_living_edge_parts_the_trunk";
 	private static final String SICKLE_REFUSES = "message.hemomancy.living_sickle_pruning.the_sickle_refuses_a_wound_outside";
 	private static final String NO_PLACE_TO_OPEN = "message.hemomancy.vesper_ordeal_manager.the_refusal_has_no_place_to";
+	private static final String STRIKE_THE_ANCHORS = "message.hemomancy.vesper_ordeal_manager.strike_the_exposed_throne_anchors_when";
 	private static final String WOUND_NO_MEMORY = "message.hemomancy.qliphoth_bloom_block.the_wound_has_no_memory_of";
 	private static final String WOUND_REJECTS_PATH = "message.hemomancy.qliphoth_bloom_block.the_wound_rejects_the_path_you";
 	private static final String SCAR_GIVES_BACK = "message.hemomancy.qliphoth_bloom_block.the_scar_gives_back_his_memory";
@@ -233,9 +236,10 @@ public final class PlaythroughEndgameGameTests {
 	/**
 	 * The Silentium road from the revelation choice, as steps on {@code clock}: the Spine's whisper and the choice of
 	 * silence, the Severance by two cuts on the player's own Bloom at {@code bloomRoot} (a Living Arsenal blade is
-	 * ARRANGE), the open wound refused here, then the Vesper victory by ARRANGE (NOT RUN: the ordeal is in the Chamber
-	 * of Will), the Memory delivered by a real delivery tick and drawn in with the Living Staff at a lit Iron Brazier
-	 * set at {@code brazierPos}. {@code p} must be at {@code CHOICE_PENDING_D7}, owning the Bloom, carrying the Spine.
+	 * ARRANGE), the open wound entered and the Vesper ordeal won in the Chamber of Will ({@link #vesperOrdealWon}: the
+	 * fight itself is the review client's), the Memory delivered at the victory and drawn in with the Living Staff at a
+	 * lit Iron Brazier set at {@code brazierPos}. {@code p} must be at {@code CHOICE_PENDING_D7}, owning the Bloom,
+	 * carrying the Spine.
 	 */
 	public static void silentiumChain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock, BlockPos bloomRoot,
 			BlockPos brazierPos) {
@@ -249,13 +253,11 @@ public final class PlaythroughEndgameGameTests {
 			cut(p, bloomRoot).said(SICKLE_SHAPED);
 			cut(p, bloomRoot).said(TRUNK_PARTS);
 			helper.assertTrue(blooms(p).getState(bloom) == SeveredQliphothState.OPEN, "two cuts open the wound");
-			PlaythroughRites.emptyHand(p);
-			p.useOn(bloomRoot).said(NO_PLACE_TO_OPEN);
-			PlaythroughLog.note(helper, "NOT RUN (ARRANGE stands in): the Vesper ordeal; proof owed: "
-					+ PlaythroughNotRun.VESPER + ", " + PlaythroughNotRun.CHAMBER);
-			PlaythroughStates.vesperBeatenD7(p); // ARRANGE (NOT RUN: Vesper ordeal)
+		});
+		vesperOrdealWon(helper, p, clock, bloomRoot);
+		clock.then(() -> {
 			p.tickOnce();
-			helper.assertTrue(p.count(ItemInit.memory_of_vesper.get()) == 1, "the Memory is delivered on the delivery tick");
+			helper.assertTrue(p.count(ItemInit.memory_of_vesper.get()) == 1, "the Memory is delivered once");
 			bond(p); // ARRANGE: the Staff bond earned at the Staff's own craft
 			tools(p);
 			fillBlood(p);
@@ -264,7 +266,10 @@ public final class PlaythroughEndgameGameTests {
 			PlaythroughRites.insertOffering(p, brazierPos, stack -> stack.is(ItemInit.memory_of_vesper.get()), "the Memory of Vesper");
 		})
 				.step(() -> PlaythroughRites.lightBrazier(p, brazierPos))
-				.then(() -> p.select(ManipulationInit.blood_absorption.get().getName()))
+				.then(() -> {
+					p.openGrip(); // the verbs are the open grip's (blood moveset); the weapon grip's hold is the heavy
+					p.select(ManipulationInit.blood_absorption.get().getName());
+				})
 				.step(() -> p.holdUntil(ItemInit.living_staff.get(), 300, () -> PlaythroughRites.bowl(brazierPos),
 						() -> p.degree() == 8))
 				.then(() -> {
@@ -716,25 +721,25 @@ public final class PlaythroughEndgameGameTests {
 	}
 
 	/**
-	 * The Rite of Ancestral Communion by a solo D7 Archon, the late game's hardest helper requirement: three recruits,
-	 * one NPC per type and per outpost, so a Vicar, an Alchemist and a Mnemonist from three different outposts are
-	 * pledged by their own dialogue option. The ledger's summon is used, then at INSCRIPTION two are assigned by a
-	 * right-click; the seal is refused while the third station is empty (the helpers line), then the third is assigned
-	 * and the rite completes. The fungal voice opens (its tree has English, no dead end and a closing option), the
-	 * communion is counted once and {@code voices_in_the_vein} is earned. The wave deck is pinned without the draining waves (ARRANGE,
-	 * CHAIN-1); a recruit who has not reached his station 200 ticks after his assignment is set on it (ARRANGE: the walk).
+	 * The Rite of Ancestral Communion by a solo D7 Archon, the late game's hardest helper requirement: three helpers.
+	 * Only successors hold rite stations (NQ-10-5 A, 2026-11-25), so a solo line needs three; an outpost's own Harbinger
+	 * never comes. Two successors work in the Fane (ARRANGE: the succession suite plays the Hematic Succession rite).
+	 * The ledger calls them, the rite gathers them to two stations, and the seal is refused while the third station is
+	 * empty (the helpers line, counting two of three); then a third successor is raised (ARRANGE) and the rite
+	 * completes. The fungal voice opens (its tree has English, no dead end and a closing option), the communion is
+	 * counted once and {@code voices_in_the_vein} is earned. The wave deck is pinned without the draining waves (ARRANGE,
+	 * CHAIN-1); a helper who has not reached its station 200 ticks after its assignment is set on it (ARRANGE: the walk).
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = GRAND_TIMEOUT, batch = "playthrough_d8_ancestral")
-	public static void ancestralCommunionWithThreeRecruits(GameTestHelper helper) {
+	public static void ancestralCommunionWithThreeSuccessors(GameTestHelper helper) {
 		PlaythroughPlayer p = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 2, 22));
 		PlaythroughStates.archonD7(p); // ARRANGE: a line, its Fane and D7
 		tools(p);
 		armed(helper, p);
 		fillBlood(p);
-		List<Entity> recruits = new ArrayList<>();
-		recruits.add(PlaythroughNpcs.stampOutpost(helper, PlaythroughNpcs.vicar(helper, PlaythroughSites.stand(helper, 4, 2)), 1));
-		recruits.add(PlaythroughNpcs.stampOutpost(helper, PlaythroughNpcs.alchemist(helper, PlaythroughSites.stand(helper, 8, 2)), 2));
-		recruits.add(PlaythroughNpcs.stampOutpost(helper, PlaythroughNpcs.mnemonist(helper, PlaythroughSites.stand(helper, 12, 2)), 3));
+		List<Entity> successors = new ArrayList<>();
+		successors.add(PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 4, 2), p)); // ARRANGE
+		successors.add(PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 8, 2), p)); // ARRANGE
 		PlaythroughSites.RiteFloor floor = PlaythroughSites.riteFloor(p, helper.absolutePos(GRAND_ORIGIN), "ancestral_communion");
 		String helpersRefused = "message.hemomancy.cardinal_rite_interaction_handler.required_bloodline_helpers_must_take_their";
 		int[] mark = new int[1];
@@ -742,26 +747,15 @@ public final class PlaythroughEndgameGameTests {
 		int[] communionsBefore = {HemoCapabilityAccess.getInitiatoryDegree(p.player()).getAncestralCommunions()};
 		PlaythroughClock clock = PlaythroughClock.start(helper);
 		clock.then(() -> {
-			for (Entity npc : recruits) {
-				DialogueView view = p.approach(npc).talkTo(npc);
-				if (view.offers("recruit_harbinger")) {
-					Outcome pledged = p.choose(npc, "recruit_harbinger");
-					PlaythroughLog.note(helper, "ancestral: pledge " + PlaythroughPlayer.describe(npc) + ": " + pledged.describe());
-				} else {
-					PlaythroughLog.note(helper, "ancestral: " + PlaythroughPlayer.describe(npc) + " offers no pledge at D7: "
-							+ view.describe() + "; ARRANGE records the pledge");
-					PlaythroughStates.recruited(p, npc); // ARRANGE
-				}
-			}
 			var line = PlaythroughStates.lineOf(p);
-			helper.assertTrue(line != null && line.getNpcMemberCount() == 3, "three recruits from three outposts: "
+			helper.assertTrue(line != null && line.getNpcMemberCount() == 2, "two successors in the line: "
 					+ (line == null ? "no line" : line.getNpcMemberCount()));
 		});
 		PlaythroughRites.prepare(clock, p, floor);
 		clock.then(() -> {
 			p.moveTo(PlaythroughRites.riteStand(floor));
 			Outcome summon = p.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
-			PlaythroughLog.note(helper, "ancestral: the ledger's summon: " + summon.describe());
+			PlaythroughLog.note(helper, "ancestral: the ledger's call: " + summon.describe());
 			fillBlood(p);
 			mark[0] = p.mark();
 			p.wield(ItemInit.living_staff.get());
@@ -769,9 +763,11 @@ public final class PlaythroughEndgameGameTests {
 			BiConsumer<ActiveCardinalRite, Integer> assign = (rite, ticks) -> {
 				if (p.blood() < 1500.0D) fillBlood(p); // ARRANGE: a rested pool between strokes
 				refusedWithTwo[0] |= saidSince(p, mark[0], helpersRefused);
-				// Two at once; the third only after the seal has been refused for want of him.
-				int wanted = refusedWithTwo[0] ? 3 : 2;
-				for (int i = 0; i < wanted; i++) assignAndPlace(p, floor, recruits.get(i), rite, ticks);
+				// Two at once; the third is raised only after the seal has been refused for want of it.
+				if (refusedWithTwo[0] && successors.size() == 2) {
+					successors.add(PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 12, 2), p)); // ARRANGE
+				}
+				for (Entity successor : successors) assignAndPlace(p, floor, successor, rite, ticks);
 			};
 			RitePlan plan = refilling(RitePlan.standard().fightThreats().releaseOnStill().weapon(Items.NETHERITE_SWORD)
 					.extraAim(PlaythroughArchonGameTests.sigilsAndTraces(p)).traceFirst(), p, new int[1])
@@ -779,9 +775,9 @@ public final class PlaythroughEndgameGameTests {
 			return PlaythroughClock.rite(p, floor.focus(), PlaythroughRites.withoutDrainingWaves(plan, p));
 		}).then(() -> {
 			Outcome rite = p.last();
-			PlaythroughLog.note(helper, "ancestral: the rite with three recruits: " + rite.describe() + "; seal refused with two: "
+			PlaythroughLog.note(helper, "ancestral: the rite with three successors: " + rite.describe() + "; seal refused with two: "
 					+ refusedWithTwo[0]);
-			helper.assertTrue(refusedWithTwo[0], "with two recruits the seal is refused with the helpers line");
+			helper.assertTrue(refusedWithTwo[0], "with two successors the seal is refused with the helpers line");
 			helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VOICES_IN_THE_VEIN)), "the communion earns voices_in_the_vein; "
 					+ rite);
 			var opened = p.sent(com.vincenthuto.hemomancy.common.network.dialogue.OpenDialoguePacket.class);
@@ -1075,8 +1071,9 @@ public final class PlaythroughEndgameGameTests {
 	}
 
 	/**
-	 * The open wound refused here: its owner, a Silence, is told the refusal has no place to open (the Chamber of
-	 * Will is not loaded) and the wound stays open; a stranger is told the wound has no memory of them; the owner on
+	 * The open wound refused: its owner, a Silence, on a server with no Chamber of Will (the grid's is taken out for the
+	 * click), is told the refusal has no place to open and the wound stays open; a stranger is told the wound has no
+	 * memory of them; the owner on
 	 * the wrong path is turned away.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 200, batch = "playthrough_d8_bloom_wound")
@@ -1096,7 +1093,8 @@ public final class PlaythroughEndgameGameTests {
 		helper.assertTrue(blooms(owner).getState(bloom) == SeveredQliphothState.OPEN, "the wound is open");
 
 		PlaythroughRites.emptyHand(owner);
-		Outcome refused = owner.useOn(root);
+		Outcome refused = com.vincenthuto.hemomancy.gametest.ChamberFixtures.withoutChamber(helper.getLevel().getServer(),
+				() -> owner.useOn(root));
 		refused.said(NO_PLACE_TO_OPEN);
 		helper.assertTrue(blooms(owner).getState(bloom) == SeveredQliphothState.OPEN && !VesperOrdealManager.isActive(owner.player())
 				&& path(owner) == EnumArchonPath.SILENT_PENDING, "the wound is kept for when the Chamber can open; " + refused);
@@ -1111,13 +1109,78 @@ public final class PlaythroughEndgameGameTests {
 		helper.succeed();
 	}
 
-	/** The Vesper ordeal itself runs in the Chamber of Will, which this server does not load: NOT RUN. */
-	@GameTest(template = EMPTY, timeoutTicks = 20, batch = BATCH, required = false)
+	/**
+	 * The Vesper ordeal from the owner's open wound: an empty-handed use takes a Silence into the arena in the Chamber
+	 * of Will, where the Crowned Refusal stands; the ordeal is won ({@link #vesperOrdealWon}). The fight between (the
+	 * throne anchors, the Evening Star, the drain on the downed body) is the review client's to play.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 400, batch = "playthrough_d8_vesper_ordeal")
 	public static void vesperOrdeal(GameTestHelper helper) {
-		PlaythroughNotRun.require(helper, ChamberOfWillManager.CHAMBER_OF_WILL, "the Vesper ordeal (throne anchors, the "
-				+ "Evening Star, the drain on the downed body)", PlaythroughNotRun.VESPER, PlaythroughNotRun.CHAMBER);
-		PlaythroughNotRun.notRun(helper, "the ordeal needs its arena and boss; play it in the review client",
-				PlaythroughNotRun.VESPER);
+		PlaythroughNotRun.require(helper, ChamberOfWillManager.CHAMBER_OF_WILL, "the Vesper ordeal", PlaythroughNotRun.VESPER);
+		BlockPos root = PlaythroughSites.stand(helper, 16, 12);
+		PlaythroughPlayer owner = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
+		PlaythroughStates.communedD7(owner, root); // ARRANGE
+		PlaythroughStates.silentPendingD7(owner); // ARRANGE
+		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> {
+			QliphothBloomSavedData.BloomEntry bloom = bloomAt(helper, owner, root);
+			owner.moveTo(root.south(2));
+			owner.player().setItemInHand(InteractionHand.MAIN_HAND, livingBlade()); // ARRANGE
+			cut(owner, root).said(SICKLE_SHAPED);
+			cut(owner, root).said(TRUNK_PARTS);
+			helper.assertTrue(blooms(owner).getState(bloom) == SeveredQliphothState.OPEN, "the wound is open");
+		});
+		vesperOrdealWon(helper, owner, clock, root);
+		clock.run();
+	}
+
+	/**
+	 * The open wound at {@code root} entered and the Vesper ordeal won, as steps on {@code clock}: an empty-handed use
+	 * takes {@code p} into the arena in the Chamber of Will; once the Crowned Refusal stands there, the Evening Star that
+	 * follows it is raised and beaten (its absorption's end is {@code VesperOrdealManager.completeVictory}, called as
+	 * {@code completeBloodAbsorption} calls it). The victory brings {@code p} home with its 180 experience, the Bloom
+	 * sealed, {@code vesper_defeated} and the first victory's Memory. {@code p} must be a D7 Silence whose Bloom is open.
+	 */
+	static void vesperOrdealWon(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock, BlockPos root) {
+		int[] experience = new int[1];
+		com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperTheCrownedRefusalEntity[] crowned =
+				new com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperTheCrownedRefusalEntity[1];
+		PlaythroughCleanup.onEnd(helper, () -> {
+			VesperOrdealManager.abandonAttempt(p.player());
+			if (PlaythroughChamber.inChamber(p)) ChamberOfWillManager.get(helper.getLevel().getServer()).exitChamber(p.player());
+		});
+		clock.then(() -> {
+			PlaythroughRites.emptyHand(p);
+			Outcome entered = p.useOn(root);
+			entered.said(STRIKE_THE_ANCHORS);
+			helper.assertTrue(PlaythroughChamber.inChamber(p) && VesperOrdealManager.isActive(p.player()),
+					"the open wound takes its owner into the arena; " + entered);
+			experience[0] = p.player().totalExperience;
+		}).until(200, () -> {
+			// The arena's chunk shows its entities a few ticks after the owner arrives.
+			crowned[0] = p.player().serverLevel().getEntitiesOfClass(
+					com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperTheCrownedRefusalEntity.class,
+					p.player().getBoundingBox().inflate(48.0D), boss -> p.uuid().equals(boss.getOrdealOwner()))
+					.stream().findFirst().orElse(null);
+			return crowned[0] != null;
+		}, "the Crowned Refusal stands in the arena").then(() -> {
+			var arena = p.player().serverLevel();
+			var evening = com.vincenthuto.hemomancy.common.init.EntityInit.vesper_evening_star.get().create(arena);
+			VesperOrdealManager.copyOrdeal(crowned[0], evening);
+			evening.moveTo(crowned[0].getX(), crowned[0].getY(), crowned[0].getZ());
+			arena.addFreshEntity(evening);
+			crowned[0].discard();
+			VesperOrdealManager.completeVictory(evening);
+			evening.discard();
+			PlaythroughLog.note(helper, "vesperOrdeal", "the victory: xp +" + (p.player().totalExperience - experience[0])
+					+ ", home=" + !PlaythroughChamber.inChamber(p));
+			helper.assertTrue(p.player().level() == helper.getLevel(), "the victory brings the owner home");
+			helper.assertTrue(p.player().totalExperience == experience[0] + VesperOrdealManager.VICTORY_XP,
+					"the victory gives its experience: +" + (p.player().totalExperience - experience[0]));
+			helper.assertTrue(blooms(p).getState(bloomAt(helper, p, root)) == SeveredQliphothState.SEALED, "the Bloom is sealed");
+			helper.assertTrue(p.has(HarbingerAdvancementGranter.ADV_VESPER_DEFEATED.getPath()), "vesper_defeated is earned");
+			helper.assertTrue(!VesperOrdealManager.isActive(p.player()), "the ordeal is over");
+			helper.assertTrue(p.count(ItemInit.memory_of_vesper.get()) == 1, "the first victory's Memory of Vesper is delivered");
+		});
 	}
 
 	/**
@@ -1182,7 +1245,7 @@ public final class PlaythroughEndgameGameTests {
 		BlockPos root = PlaythroughSites.stand(helper, 16, 12);
 		PlaythroughPlayer p = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
 		PlaythroughStates.communedD7(p, root); // ARRANGE
-		PlaythroughStates.vesperBeatenD7(p); // ARRANGE (NOT RUN: Vesper ordeal); the Bloom severed and sealed
+		PlaythroughStates.vesperBeatenD7(p); // ARRANGE (the ordeal is played by vesperOrdeal); the Bloom severed and sealed
 		QliphothBloomSavedData.BloomEntry bloom = bloomAt(helper, p, root);
 		helper.assertTrue(blooms(p).getState(bloom).isSealedTrophy(), "the Bloom is a sealed scar after the victory");
 		p.tickOnce();
@@ -1249,7 +1312,7 @@ public final class PlaythroughEndgameGameTests {
 	public static void silentiumAbsorption(GameTestHelper helper) {
 		Item memory = ItemInit.memory_of_vesper.get();
 		PlaythroughPlayer silent = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
-		PlaythroughStates.vesperBeatenD7(silent); // ARRANGE (NOT RUN: Vesper ordeal)
+		PlaythroughStates.vesperBeatenD7(silent); // ARRANGE (the ordeal is played by vesperOrdeal)
 		silent.tickOnce();
 		helper.assertTrue(silent.count(memory) == 1, "the Memory is delivered");
 		bond(silent); // ARRANGE: the Staff bond from the Staff's own craft
@@ -1269,6 +1332,7 @@ public final class PlaythroughEndgameGameTests {
 				.then(() -> {
 					silent.moveTo(brazier.south(2));
 					PlaythroughRites.insertOffering(silent, brazier, stack -> stack.is(memory), "the Memory of Vesper");
+					silent.openGrip(); // the verbs are the open grip's (blood moveset); the weapon grip's hold is the heavy
 					silent.select(absorption);
 					mark[0] = silent.mark();
 				})
@@ -1309,6 +1373,7 @@ public final class PlaythroughEndgameGameTests {
 				})
 				.step(() -> PlaythroughRites.lightBrazier(other, otherBrazier))
 				.then(() -> {
+					other.openGrip();
 					other.select(absorption);
 					mark[0] = other.mark();
 				})
@@ -1860,6 +1925,8 @@ public final class PlaythroughEndgameGameTests {
 		clock.then(() -> {
 					fillBlood(p);
 					p.wield(ItemInit.living_staff.get());
+					PlaythroughLog.note(helper, "the Rite of Apotheos begins: health " + p.player().getHealth() + ", armour "
+							+ p.player().getArmorValue() + ", tickCount " + p.player().tickCount + ", at " + p.player().position());
 				})
 				.step(() -> PlaythroughClock.rite(p, floor.focus(),
 						refilling(RitePlan.standard().fightThreats().releaseOnStill()
@@ -1870,11 +1937,29 @@ public final class PlaythroughEndgameGameTests {
 		return floor;
 	}
 
-	/** Each phase tops the player's pool back up when it runs low (ARRANGE: a rested pool between anchors). */
+	/**
+	 * Each phase tops the player's pool back up when it runs low (ARRANGE: a rested pool between anchors). Every drop in
+	 * the player's health is logged with its wave, source and the hurt grace left: the numbers the Rogue Will wave's
+	 * play-and-tune row reads.
+	 */
 	private static RitePlan refilling(RitePlan plan, PlaythroughPlayer p, int[] refills) {
 		RitePlan out = plan;
+		float[] health = {p.player().getHealth()};
 		for (CardinalRitePhase phase : CardinalRitePhase.values()) {
 			out = out.onPhase(phase, (rite, ticks) -> {
+				float now = p.player().getHealth();
+				if (now < health[0]) {
+					var source = p.player().getLastDamageSource();
+					String wave = rite.getCurrentWave() < rite.getWaveDeck().size() ? rite.getWaveDeck().get(rite.getCurrentWave()) : "-";
+					PlaythroughLog.note(p.helper(), "hurt in " + rite.getPhase() + " +" + ticks + " wave " + rite.getCurrentWave()
+							+ " " + wave + ": " + health[0] + " -> " + now + " by " + (source == null ? "?" : source.getMsgId() + " from "
+							+ (source.getEntity() == null ? "-" : PlaythroughPlayer.describe(source.getEntity())))
+							+ "; grace " + p.player().invulnerableTime + ", armour " + p.player().getArmorValue() + "; player at "
+							+ offset(p.player(), rite) + ", threats " + rite.getRiteThreats().stream()
+									.map(id -> p.player().serverLevel().getEntity(id)).filter(java.util.Objects::nonNull)
+									.map(threat -> offset(threat, rite)).toList());
+				}
+				health[0] = now;
 				if (ticks % 600 == 300) {
 					var recipe = com.vincenthuto.hemomancy.common.recipe.CardinalRiteRecipe.getRiteByLocation(p.player().level(),
 							rite.getRecipeId());
@@ -1899,6 +1984,12 @@ public final class PlaythroughEndgameGameTests {
 			});
 		}
 		return out;
+	}
+
+	/** Where {@code entity} stands from the rite's centre, to a tenth of a block (hurt diagnostics). */
+	private static String offset(Entity entity, com.vincenthuto.hemomancy.common.rite.ActiveCardinalRite rite) {
+		Vec3 at = entity.position().subtract(Vec3.atBottomCenterOf(rite.getCenterPos()));
+		return String.format(java.util.Locale.ROOT, "(%.1f, %.1f, %.1f)", at.x, at.y, at.z);
 	}
 
 	/** The Spine used while the revelation choice is pending opens the core-witness whisper; the player chooses. */

@@ -6,7 +6,6 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnownManipulations;
 import com.vincenthuto.hemomancy.common.entity.manipulation.LivingLandStrikeEntity;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodProjectionItem;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.animus.LivingLandSculpting;
@@ -51,8 +50,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Core-loop Track 9: Living Land with a real survival player through the real Projection chain. Each mode strikes an
- * enemy in front of its patch with the patch's own ground; a patch with nothing near rises and settles on release; no
+ * Core-loop Track 9: Living Land with a real survival player through the Staff's weapon-grip heavy (blood moveset,
+ * stage 1: the patch left the Projection chain). Each mode strikes an enemy in front of its patch with the patch's own ground; a patch with nothing near rises and settles on release; no
  * block is gained or lost when the strike lands and returns, unloads, is killed, loses its caster, or finds its cell
  * taken; ground the player may not alter and a rite space refuse it before any blood is paid; with lifting turned off
  * the strike is conjured and the world is untouched.
@@ -95,7 +94,10 @@ public final class LivingLandGameTests {
 		return counts;
 	}
 
-	/** Active blood, Living Land known, equipped and selected, Temper carried (unless {@code dry}). */
+	/**
+	 * Active blood, Living Land known, equipped and selected, Temper carried (unless {@code dry}), the Living Staff in the
+	 * main hand in the weapon grip: the waking patch is the grip's heavy (blood moveset, stage 1).
+	 */
 	private static void prepare(ServerPlayer player, double blood, boolean dry) {
 		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
 		volume.setActive(true);
@@ -107,8 +109,11 @@ public final class LivingLandGameTests {
 		known.getKnownManips().put(landed, new ManipLevel(1, 0));
 		known.setEquippedManipNames(new ArrayList<>(List.of("living_land")));
 		known.setSelectedManip(landed);
+		MovesetFixtures.selectTool(player, "living_land");
+		MovesetFixtures.moveset(player, "living_land");
 		HemoCapabilityAccess.getBloodTemperament(player).setTemperAlignment(landed.getTend(), (float) landed.getAlignLevel() + 1.0F);
 		if (!dry) TemperFixtures.carry(player);
+		MovesetFixtures.holdStaff(player);
 	}
 
 	private static void aim(ServerPlayer player, Vec3 feet, Vec3 at) {
@@ -118,8 +123,9 @@ public final class LivingLandGameTests {
 		player.yHeadRotO = player.getYHeadRot();
 	}
 
-	private static void project(ServerPlayer player) {
-		BloodProjectionItem.projectFromEntity(player.level(), player, 5.0D, 100.0D);
+	/** One tick of the Staff's held heavy, which runs Living Land's patch and nothing of the Projection chain. */
+	private static void heavy(ServerPlayer player) {
+		MovesetFixtures.heavy(player);
 	}
 
 	private static double blood(ServerPlayer player) {
@@ -148,7 +154,7 @@ public final class LivingLandGameTests {
 	}
 
 	/**
-	 * Holds Projection on {@code patch} for {@code holdTicks}, then lets go; {@code during} runs at {@code duringTick}
+	 * Holds the Staff's heavy on {@code patch} for {@code holdTicks}, then lets go; {@code during} runs at {@code duringTick}
 	 * while the channel is open, and {@code after} once the strikes have had time to come home.
 	 */
 	private static void hold(GameTestHelper helper, CapturedPlayer captured, Vec3 patch, int holdTicks, int duringTick,
@@ -160,7 +166,7 @@ public final class LivingLandGameTests {
 			if (now < holdTicks) {
 				player.lookAt(EntityAnchorArgument.Anchor.EYES, patch);
 				player.setOldPosAndRot();
-				project(player);
+				heavy(player);
 			}
 			if (now == duringTick && during != null) during.accept(player);
 			if (now == holdTicks) SculptingSessions.end(player, true);
@@ -277,8 +283,15 @@ public final class LivingLandGameTests {
 		prepare(player, 3000.0D, true);
 		Vec3 patch = at(helper, 6.5, GROUND + 1.0, 8.5);
 		aim(player, at(helper, 3.5, GROUND + 1, 8.5), patch);
-		hold(helper, captured, patch, 80, 75, held -> helper.assertTrue(LivingLandSculpting.raised(held) == 2,
-				"a dry raise stood " + LivingLandSculpting.raised(held) + " high, not two"), 5, held -> {});
+		// Since the patch is the Staff's heavy (blood moveset, stage 1) it carries the Staff's work scale: a dry raise is
+		// the Staff's work times Temper's dry strength, and a bare hand's dry two is no longer what it stands at.
+		double staff = com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher.workScale(
+				com.vincenthuto.hemomancy.common.manipulation.verb.VerbReach.staffFocus(player),
+				com.vincenthuto.hemomancy.common.manipulation.verb.Verb.PROJECT);
+		int dry = com.vincenthuto.hemomancy.common.manipulation.animus.LivingLandTerrainRules.maxRaise(
+				staff * com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperRules.Kind.SCULPTING.dryStrength());
+		hold(helper, captured, patch, 80, 75, held -> helper.assertTrue(LivingLandSculpting.raised(held) == dry,
+				"a dry raise stood " + LivingLandSculpting.raised(held) + " high, not " + dry), 5, held -> {});
 	}
 
 	// ── No loss, no gain ──
@@ -317,7 +330,7 @@ public final class LivingLandGameTests {
 			if (now < 60) {
 				player.lookAt(EntityAnchorArgument.Anchor.EYES, patch);
 				player.setOldPosAndRot();
-				project(player);
+				heavy(player);
 			} else {
 				captured.close();
 				helper.fail("no strike ever left the patch");

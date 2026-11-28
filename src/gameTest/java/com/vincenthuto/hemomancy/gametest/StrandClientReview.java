@@ -155,9 +155,9 @@ public final class StrandClientReview {
 					new int[]{34, 50, 53, 54, 55}, StrandClientReview::jetScene),
 			new Shot("javelin-stuck", "cruor_javelin", new Vec3(5.5, 0, 1.5), new Vec3(8.5, -0.5, 6.0), 0, 0, 40, -1, true,
 					new int[]{44, 50, 70}, StrandClientReview::jetScene),
-			new Shot("needle-volley", "blood_needle_lance", new Vec3(5.5, 0, 1.5), JET_FIRST.add(0, 1.0, 0), 0, 0, 80, 50, false,
+			new Shot("needle-volley", "blood_needle", new Vec3(5.5, 0, 1.5), JET_FIRST.add(0, 1.0, 0), 0, 0, 80, 50, false,
 					new int[]{30, 48, 52, 78, 81, 82}, StrandClientReview::jetScene),
-			new Shot("needle-volley-third-person", "blood_needle_lance", new Vec3(5.5, 0, 1.5), JET_FIRST.add(0, 1.0, 0), 0, 0, 80, -1, true,
+			new Shot("needle-volley-third-person", "blood_needle", new Vec3(5.5, 0, 1.5), JET_FIRST.add(0, 1.0, 0), 0, 0, 80, -1, true,
 					new int[]{40, 78, 81, 82}, StrandClientReview::jetScene),
 			new Shot("jolt-creature", "synaptic_jolt", new Vec3(-5.5, 0, 1.0), SPRAY_CENTRE.add(0, 0.8, 0), 0, 0, 70, -1, false,
 					new int[]{24, 34}, StrandClientReview::sprayScene),
@@ -167,9 +167,9 @@ public final class StrandClientReview {
 					new int[]{24, 40, 51, 54}, StrandClientReview::plantScene),
 			new Shot("flame-paint-third-person", "crimson_flame_conjuration", new Vec3(10.5, 0, 1.5), PLANT_POINT.add(-2.0, 0, 0), 4, 1, 60, 50, true,
 					new int[]{40, 51, 54, 58}, StrandClientReview::plantScene),
-			new Shot("blade-run", "ferric_spikes", new Vec3(10.5, 0, 1.5), PLANT_POINT.add(0, 0, 4.0), 0, 0, 80, 62, false,
+			new Shot("blade-run", "sanguine_magnetism", new Vec3(10.5, 0, 1.5), PLANT_POINT.add(0, 0, 4.0), 0, 0, 80, 62, false,
 					new int[]{20, 30, 40, 63, 66, 76}, StrandClientReview::plantScene),
-			new Shot("blade-run-third-person", "ferric_spikes", new Vec3(10.5, 0, 1.5), PLANT_POINT.add(0, 0, 4.0), 0, 0, 80, 62, true,
+			new Shot("blade-run-third-person", "sanguine_magnetism", new Vec3(10.5, 0, 1.5), PLANT_POINT.add(0, 0, 4.0), 0, 0, 80, 62, true,
 					new int[]{20, 30, 40, 64, 76}, StrandClientReview::plantScene),
 			// A twin lash from a free off hand (Second Strand), from the eyes and from the side.
 			new Shot("twin-lash", "searing_lash", new Vec3(0.5, 0, 1.5), LASH_HUSK.add(0, 1.2, 0), 32, 16, 70, -1, false,
@@ -368,7 +368,7 @@ public final class StrandClientReview {
 		known.getKnownManips().put(ManipulationInit.blood_absorption.get(), new ManipLevel(1, 0));
 		List<String> strands = List.of("searing_lash", "blood_lash", "hematic_flare", "blood_eclipse", "glacial_grasp",
 				"gloam_laceration", "cruor_javelin", "blood_needle_lance", "synaptic_jolt",
-				"crimson_flame_conjuration", "ferric_spikes");
+				"crimson_flame_conjuration", "ferric_spikes", "blood_needle", "sanguine_magnetism");
 		for (String name : strands) {
 			known.getKnownManips().put(ManipulationInit.getByName(name), new ManipLevel(1, 0));
 			// A family form opens once its baseline is known to the form's level.

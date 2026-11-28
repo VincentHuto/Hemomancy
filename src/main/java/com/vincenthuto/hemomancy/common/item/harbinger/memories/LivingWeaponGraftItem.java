@@ -32,8 +32,8 @@ public class LivingWeaponGraftItem extends Item {
 				.withStyle(ChatFormatting.DARK_RED));
 		tooltip.add(Component.translatable("tooltip.hemomancy.living_weapon_graft.hold_the_living_staff_and_channel")
 				.withStyle(ChatFormatting.GRAY));
-		tooltip.add(HemoText.translatable("tooltip.hemomancy.living_weapon_graft.base_switch_ml_weapons_master_reduces",
-				(int) com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.BASE_HOT_SWAP_COST_ML).withStyle(ChatFormatting.DARK_RED));
+		tooltip.add(HemoText.translatable("tooltip.hemomancy.living_weapon_graft.flick_ml_weapons_master_lowers",
+				(int) com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules.FLICK_ML).withStyle(ChatFormatting.DARK_RED));
 	}
 
 	public static List<ItemStack> creativeStacks() {

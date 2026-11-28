@@ -1,14 +1,16 @@
-# Core-loop round two P11: how another player sees a caster (gametest OnlookerClientReview).
+# How another player sees a caster (gametest OnlookerClientReview): since closing pass C7 the host runs the blood
+# moveset tuning client's own shots (MovesetTuningClient) and the observer takes a still from the host's side camera each
+# time the host takes one.
 #
 # One Gradle call prepares both runs and exits (--no-daemon); then the host and the observer start as bare java
 # processes, so no Gradle is alive while the two clients run. The host opens a disposable world (an operator op file
 # dropped after its startup line), publishes it on port 25581 and logs ONLOOKER_SERVER_READY; the observer then joins
 # and grabs a frame each time the host tells it to. Screenshots land in build/onlooker-observer/screenshots (what the
-# onlooker sees) and build/onlooker-host/screenshots (unused unless F2 is pressed).
+# onlooker sees) and build/onlooker-host/screenshots (the caster's own client from the same camera, same moment).
 #
-#   pwsh -NoProfile -File tools/review/review-onlooker.ps1 [-Only <scene prefix>] [-Java <path to java.exe>]
+#   pwsh -NoProfile -File tools/review/review-onlooker.ps1 [-Only <shot prefix>[,<prefix>...]] [-Java <path to java.exe>]
 param(
-    [ValidatePattern('^[a-z0-9-]*$')][string]$Only = '',
+    [ValidatePattern('^[a-z0-9,-]*$')][string]$Only = '',
     [string]$Java = ''
 )
 
@@ -20,7 +22,7 @@ $moddev = Join-Path $root 'build\moddev'
 
 function Stop-Onlookers {
     Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object {
-        $_.CommandLine -and ($_.CommandLine -match 'onlooker-host|onlooker-observer|OnlookHost|OnlookWatch')
+        $_.CommandLine -and ($_.CommandLine -match 'onlooker-host|onlooker-observer|OnlookHost|OnlookWatch|onlookerReviewClient|onlookerObserverClient')
     } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
@@ -38,6 +40,11 @@ function Start-Client([string]$run, [string]$dir) {
     # A first launch shows the accessibility onboarding screen, which would hold up the observer's quick-play join.
     $options = Join-Path $dir 'options.txt'
     if (-not (Test-Path $options)) { Set-Content -Path $options -Value 'onboardAccessibility:false' -Encoding ascii }
+    # The One Probe's look-at tooltip off, as the Gradle run task sets it, so it never sits over a still.
+    $probe = Join-Path $dir 'config/theoneprobe-common.toml'
+    New-Item -ItemType Directory -Force (Split-Path $probe) | Out-Null
+    $lines = if (Test-Path $probe) { @(Get-Content $probe | Where-Object { $_ -notmatch '^needsProbe' }) } else { @() }
+    Set-Content -Path $probe -Value ($lines + 'needsProbe = 2') -Encoding ascii
     # Start-Process joins its arguments with spaces, so each argument file (the path has spaces) is quoted here.
     $arguments = @("`"@$moddev\${run}RunVmArgs.txt`"", "`"@$moddev\${run}RunClasspath.txt`"", 'net.neoforged.devlaunch.Main',
         "`"@$moddev\${run}RunProgramArgs.txt`"")
@@ -69,6 +76,7 @@ try {
     $journal = Join-Path $hostDir 'operator\journal.jsonl'
     $startups = if (Test-Path $journal) { @(Select-String -Path $journal -Pattern '"kind":"startup"').Count } else { 0 }
     Remove-Item -Recurse -Force (Join-Path $observerDir 'screenshots') -ErrorAction SilentlyContinue
+    Remove-Item -Recurse -Force (Join-Path $hostDir 'screenshots') -ErrorAction SilentlyContinue
     $hostProcess = Start-Client 'onlookerReviewClient' $hostDir
 
     # 4. Its startup line, then one op file: open the save if it exists, else create it.
@@ -86,7 +94,7 @@ try {
     # 6. Both exit; print what each said and the observer's frames.
     $hostProcess.WaitForExit()
     if (-not $observerProcess.WaitForExit(120000)) { Stop-Process -Id $observerProcess.Id -Force }
-    Select-String -Path $hostLog -Pattern 'ONLOOKER_REVIEW' | ForEach-Object { $_.Line }
+    Select-String -Path $hostLog -Pattern 'ONLOOKER_REVIEW|MOVESET_REVIEW .*(never ready|posed without|no shot|captured)' | ForEach-Object { $_.Line }
     $observerLog = Join-Path $observerDir 'logs\latest.log'
     if (Test-Path $observerLog) { Select-String -Path $observerLog -Pattern 'ONLOOKER_REVIEW' | ForEach-Object { $_.Line } }
     Get-ChildItem (Join-Path $observerDir 'screenshots') -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }

@@ -61,8 +61,7 @@ class AnimationTimeGuardrailTest {
 			"client/screen/skilltree/shared/CraftingTabView.java",
 			"client/screen/skilltree/shared/MaterialsTabView.java",
 			"client/screen/skilltree/shared/RitesTabView.java",
-			"client/screen/tile/crafting/MorphlingIncubatorScreen.java",
-			"client/screen/tile/functional/MnemonicReliquaryScreen.java");
+			"client/screen/tile/crafting/MorphlingIncubatorScreen.java");
 
 	/** A-4: a rite's client clocks (beat ages, boundary growth, the escalation weather, its heartbeat) stop with the world. */
 	@Test

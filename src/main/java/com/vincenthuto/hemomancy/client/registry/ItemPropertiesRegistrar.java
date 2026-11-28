@@ -103,7 +103,7 @@ public final class ItemPropertiesRegistrar {
                             stack != null && LivingCrossbowItem.isCharged(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ItemInit.living_crossbow.get(), ResourceLocation.withDefaultNamespace("firework"),
                     (ItemStack stack, ClientLevel world, LivingEntity ent, int seed) ->
-                            ent != null && LivingCrossbowItem.isCharged(stack)
+                            LivingCrossbowItem.isCharged(stack)
                                     && LivingCrossbowItem.hasChargedProjectile(stack, Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
 
             ItemProperties.register(ItemInit.curved_horn.get(), Hemomancy.rloc("open"),
@@ -126,11 +126,20 @@ public final class ItemPropertiesRegistrar {
             ItemProperties.register(ItemInit.drudge_electrode.get(), Hemomancy.rloc("mode"),
                     HemoItemProperties.booleanTag(DrudgeElectrodeItem.TAG_MODE));
 
+            // A weapon form carries the Staff's fitting (the staff_fitting component); the baghnakh's and the crossbow's
+            // item models pick their fitted model on it (tools/model_export/living_form_fittings.py), and the
+            // renderer-drawn forms read the same component in FormFittingRenderer.
+            for (net.minecraft.world.item.Item form : java.util.List.of(ItemInit.living_axe.get(), ItemInit.living_spear.get(),
+                    ItemInit.living_baghnakh.get(), ItemInit.living_crossbow.get(), ItemInit.living_torch.get(),
+                    ItemInit.living_flail.get(), ItemInit.living_sickle.get(), ItemInit.living_blade.get())) {
+                ItemProperties.register(form, Hemomancy.rloc("staff_fitting"),
+                        (stack, world, entity, seed) -> LivingStaffFittingHelper.staffVisualFor(stack));
+            }
             ItemProperties.register(ItemInit.living_staff.get(), Hemomancy.rloc("staff_visual"), new ItemPropertyFunction() {
                 @Override
                 public float call(ItemStack stack, ClientLevel world, LivingEntity ent, int seed) {
-                    Player player = ent instanceof Player livingPlayer ? livingPlayer : Minecraft.getInstance().player;
-                    int fittingVisual = LivingStaffFittingHelper.staffVisualFor(player);
+                    // The fitting is stored on the Staff itself (the Staff Cradle), so every viewer reads the same look.
+                    int fittingVisual = LivingStaffFittingHelper.staffVisualFor(stack);
                     if (fittingVisual > 0) {
                         return fittingVisual;
                     }

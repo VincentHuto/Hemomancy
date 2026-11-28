@@ -50,8 +50,8 @@ import java.util.function.Supplier;
 /**
  * With hemomancy.staffMiningReview, stages core-loop Track 8 in a disposable world, captures it into
  * build/staff-mining-client-review/screenshots and stops. A real survival player: six Living Staffs in item frames,
- * from no rings to five; the held Staff young and old, from the side; the pickaxe form in first person digging and
- * from the side; the Staff morphing into the pickaxe; Lode Draw crawling an iron lode in a wall and the lode broken on
+ * from no rings to five; the held Staff young and old, from the side; the Axe form from the side; the Staff
+ * morphing into the Axe (the pickaxe was retired 2026-11-28); Lode Draw crawling an iron lode in a wall and the lode broken on
  * release; Hematic Hewing cutting a tunnel and, sneaking, a face round a chest it leaves standing. Run with
  * staffMiningReviewClient and drop {"op":"create","name":"StaffMining","seed":"1"} into operator/inbox after startup.
  * Excluded from release jars.
@@ -85,7 +85,6 @@ public final class StaffMiningClientReview {
 	private static final Vec3 FRAMES = new Vec3(-1.0, 1.5, 7.9);
 	private static final Vec3 LODE_FACE = new Vec3(-8.05, 1.5, 4.5);
 	private static final Vec3 HEW_FACE = new Vec3(9.95, 1.5, 4.5);
-	private static final Vec3 DIG_FACE = new Vec3(4.5, 0.9, 9.95);
 
 	private static final List<Shot> SHOTS = List.of(
 			new Shot("rings-in-frames", new Vec3(-1.0, 0, 2.2), FRAMES, null, 0, null, Key.NONE, 0, false, false,
@@ -94,11 +93,9 @@ public final class StaffMiningClientReview {
 					null, Key.NONE, 0, false, true, new int[]{34}, null),
 			new Shot("staff-five-rings-side", new Vec3(4.5, 0, 2.5), new Vec3(4.5, 1.2, 7.5), ItemInit.living_staff::get,
 					800_000, null, Key.NONE, 0, false, true, new int[]{34}, null),
-			new Shot("pickaxe-digging", new Vec3(4.5, 0, 7.5), DIG_FACE, ItemInit.living_pickaxe::get, 30_000, null,
-					Key.ATTACK, 70, false, false, new int[]{20, 46}, StaffMiningClientReview::digWall),
-			new Shot("pickaxe-side", new Vec3(4.5, 0, 2.5), new Vec3(4.5, 1.2, 7.5), ItemInit.living_pickaxe::get,
+			new Shot("axe-side", new Vec3(4.5, 0, 2.5), new Vec3(4.5, 1.2, 7.5), ItemInit.living_axe::get,
 					30_000, null, Key.NONE, 0, false, true, new int[]{34}, null),
-			new Shot("staff-morphs-to-pickaxe", new Vec3(4.5, 0, 2.5), new Vec3(4.5, 1.2, 7.5), ItemInit.living_staff::get,
+			new Shot("staff-morphs-to-axe", new Vec3(4.5, 0, 2.5), new Vec3(4.5, 1.2, 7.5), ItemInit.living_staff::get,
 					30_000, null, Key.NONE, 0, false, true, new int[]{27, 33, 44}, null),
 			new Shot("lode-draw-held", new Vec3(-5.5, 0, 4.5), LODE_FACE, ItemInit.living_staff::get, 0, "lode_draw",
 					Key.USE, 64, false, false, new int[]{36, 56}, StaffMiningClientReview::lodeWall),
@@ -153,9 +150,9 @@ public final class StaffMiningClientReview {
 			KeyMapping.set(held.getKey(), true);
 		}
 		if (local == current.release() && held != null) KeyMapping.set(held.getKey(), false);
-		if (local == 20 && current.name().equals("staff-morphs-to-pickaxe")) {
-			server.execute(() -> LivingStaffWeaponFormHelper.applySelection(server.getPlayerList().getPlayer(uuid),
-					ManipulationInit.conjure_pickaxe.get()));
+		if (local == 20 && current.name().equals("staff-morphs-to-axe")) {
+			server.execute(() -> LivingStaffWeaponFormHelper.takeForm(server.getPlayerList().getPlayer(uuid),
+					ManipulationInit.conjure_axe.get()));
 		}
 		for (int at : current.captures()) {
 			if (local != at) continue;
@@ -202,8 +199,10 @@ public final class StaffMiningClientReview {
 		var known = HemoCapabilityAccess.getKnownManipulations(player);
 		known.getKnownManips().put(ManipulationInit.blood_projection.get(), new ManipLevel(1, 0));
 		known.getKnownManips().put(ManipulationInit.blood_absorption.get(), new ManipLevel(1, 0));
-		List<String> equipped = List.of("lode_draw", "hematic_hewing", "conjure_pickaxe", "conjure_staff");
+		List<String> equipped = List.of("lode_draw", "hematic_hewing", "conjure_staff");
 		for (String name : equipped) known.getKnownManips().put(ManipulationInit.getByName(name), new ManipLevel(1, 0));
+		// A weapon form is known, never equipped (2026-11-28): G flicks it.
+		known.getKnownManips().put(ManipulationInit.conjure_axe.get(), new ManipLevel(1, 0));
 		known.setEquippedManipNames(new ArrayList<>(equipped));
 		KnownManipulationEvents.syncPlayerEvent(player);
 		Hemomancy.LOGGER.info("STAFF_MINING_REVIEW staged at {}", row);
@@ -279,14 +278,6 @@ public final class StaffMiningClientReview {
 			level.addFreshEntity(frame);
 		}
 		Hemomancy.LOGGER.info("STAFF_MINING_REVIEW frames rings 0..{}", LivingStaffGrowthRules.MAX_RING);
-	}
-
-	/** A low stone face to dig into with the pickaxe form. */
-	private static void digWall(ServerLevel level, ServerPlayer player) {
-		BlockPos face = BlockPos.containing(at(DIG_FACE)).atY(row.getY());
-		for (BlockPos pos : BlockPos.betweenClosed(face.offset(-2, 0, 0), face.offset(2, 2, 1)))
-			level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
-		level.setBlock(face, Blocks.IRON_ORE.defaultBlockState(), 3);
 	}
 
 	/** A stone wall with an iron lode running up through it, deepslate iron at its foot. */

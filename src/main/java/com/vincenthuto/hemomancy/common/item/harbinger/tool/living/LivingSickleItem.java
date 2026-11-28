@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.KeepsItsSneakUse;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.entity.projectile.LivingSickleHookEntity;
 import com.vincenthuto.hemomancy.common.manipulation.HemomancyTendrilEffects;
@@ -31,7 +32,8 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class LivingSickleItem extends LivingToolItem {
+/** Sneak and use cycles the sickle's mode, so its sneak-use stays its own and never raises a guard (blood moveset, stage 3). */
+public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse {
 	public static final String MODE_KEY = "HemomancySickleMode";
 	private static final ParticleColor SICKLE_BLOOD = new ParticleColor(220, 0, 20);
 

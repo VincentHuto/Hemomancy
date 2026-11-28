@@ -120,6 +120,8 @@ public final class WorldEffectDispatcher {
             ClingVeinRenderer.render(event.getPoseStack(), partialTick);
             VeinSpiderCourierRenderer.render(event.getPoseStack(), partialTick);
             com.vincenthuto.hemomancy.client.render.entity.npc.SuccessionBrazierLabels.renderWorld(event.getPoseStack());
+            // Over everything that clings to a body: the row of school-state icons above its head.
+            SchoolStateIcons.render(event.getPoseStack(), partialTick);
         }
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_WEATHER) {

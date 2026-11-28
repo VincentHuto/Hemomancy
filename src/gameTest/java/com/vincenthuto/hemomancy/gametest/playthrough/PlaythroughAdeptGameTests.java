@@ -23,6 +23,9 @@ import com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerVicarEntity;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.event.MachineAccessEvents;
+import com.vincenthuto.hemomancy.common.network.trade.NpcTradeResultPacket;
+import com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeService;
+import com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeCard;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
@@ -98,6 +101,7 @@ import java.util.regex.Pattern;
 @GameTestHolder("playthrough_validation")
 @PrefixGameTestTemplate(false)
 public final class PlaythroughAdeptGameTests {
+	private static final ResourceLocation SCAR_BLANK_REISSUE = Hemomancy.rloc("cicatrix_anchorite/scar_blank");
 	private static final String EMPTY = "empty";
 	private static final String BATCH = "playthrough_d4_adept";
 	private static final String RITES = "playthrough_d4_adept_rites";
@@ -1534,24 +1538,37 @@ public final class PlaythroughAdeptGameTests {
 		helper.succeed();
 	}
 
-	/** The scar blank lost before the first carve: the Anchorite replaces only the pattern. */
-	// DECISION: D-30 a lost scar_blank before the first carve cannot be replaced (loot only).
-	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH, required = false)
+	/** The scar blank lost before the first carve: the Vein-Mason's reissue card trades another (PT-30). */
+	// DECISION: PT-30 (2026-11-25) a lost scar_blank is bought back from the Anchorite for 4 bone blocks, once a week.
+	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
 	public static void lostBlankBeforeCarve(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		takeFirstLesson(p, respite);
 		removeAll(p, ItemInit.scar_blank.get()); // ARRANGE: the blank is lost
+		p.give(new ItemStack(Items.BONE_BLOCK, 8)); // ARRANGE: the goods the card asks for, twice over
+		p.approach(respite.anchorite());
 		DialogueView view = p.talkTo(respite.anchorite());
-		List<String> offered = view.reachableEvents();
-		for (String event : offered) {
-			if (event.startsWith("vein_mason_replace")) p.choose(respite.anchorite(), event);
-		}
-		p.pickUpNear(respite.anchorite().blockPosition(), ItemInit.scar_blank.get());
-		PlaythroughLog.note(helper, "D-30 lost blank: the Anchorite offers " + offered + "; blanks now "
+		helper.assertTrue(view.tradeCard(SCAR_BLANK_REISSUE).map(card -> card.state() != NpcTradeCard.State.LOCKED).orElse(false),
+				"at D4 the Vein-Mason shows an open scar blank card: " + view.tradeCards());
+		NpcTradeResultPacket bought = p.trade(respite.anchorite(), SCAR_BLANK_REISSUE, slotOf(p, Items.BONE_BLOCK));
+		helper.assertTrue(bought != null && bought.outcome() != NpcTradeService.Outcome.REFUSED,
+				"the Vein-Mason trades a lost blank: " + bought + "; " + p.last().describe());
+		p.last().gave(ItemInit.scar_blank.get(), 1).gave(Items.BONE_BLOCK, -4);
+		NpcTradeResultPacket again = p.trade(respite.anchorite(), SCAR_BLANK_REISSUE, slotOf(p, Items.BONE_BLOCK));
+		helper.assertTrue(again == null || again.outcome() == NpcTradeService.Outcome.REFUSED,
+				"one blank a week: the second is refused; " + again);
+		PlaythroughLog.note(helper, "PT-30 lost blank: bought " + bought + "; again " + again + "; blanks now "
 				+ p.count(ItemInit.scar_blank.get()));
-		helper.assertTrue(p.count(ItemInit.scar_blank.get()) >= 1, "D-30 expected: a lost blank can be replaced");
+		helper.assertTrue(p.count(ItemInit.scar_blank.get()) == 1, "exactly one blank was reissued");
 		helper.succeed();
+	}
+
+	private static int slotOf(PlaythroughPlayer p, ItemLike item) {
+		var inventory = p.player().getInventory();
+		for (int slot = 0; slot < inventory.items.size(); slot++) if (inventory.items.get(slot).is(item.asItem())) return slot;
+		p.helper().fail("the player carries no " + item.asItem());
+		return -1;
 	}
 
 	private static String adv(ResourceLocation id) {

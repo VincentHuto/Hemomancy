@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wind_charge",
+    "minecraft:breeze_wind_charge",
+    "minecraft:wither_skull",
+    "minecraft:dragon_fireball",
+    "hemomancy:infected_bolt",
+    "hemomancy:stained_lance",
+    "hemomancy:mycophant_glob",
+    "hemomancy:coagulum_projectile",
+    "hemomancy:vesper_scute_projectile"
+  ]
+}

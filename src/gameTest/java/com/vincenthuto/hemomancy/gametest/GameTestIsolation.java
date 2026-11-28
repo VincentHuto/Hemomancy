@@ -1,6 +1,16 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.mojang.serialization.Lifecycle;
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.RegistrationInfo;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
@@ -43,5 +53,27 @@ public final class GameTestIsolation {
 	public static BoundingBox withMargin(BoundingBox box) {
 		int blocks = MARGIN_CHUNKS * 16;
 		return box.inflatedBy(blocks, 0, blocks);
+	}
+
+	/**
+	 * Datapack dimensions the test grid loads beside the flat preset's three, as comma-separated ids
+	 * ({@code -Dhemomancy.gametest.dimensions}, Gradle {@code -PgameTestDimensions}). The Chamber of Will is empty void
+	 * until a test enters it, so it costs nothing to keep; a noise dimension such as {@code hemomancy:fungal_gardens}
+	 * generates terrain wherever a test loads chunks, so it is left out by default. An empty value loads none.
+	 */
+	public static final List<ResourceLocation> DIMENSIONS = Arrays.stream(
+					System.getProperty("hemomancy.gametest.dimensions", "hemomancy:chamber_of_will").split(","))
+			.map(String::trim).filter(id -> !id.isEmpty()).map(ResourceLocation::parse).toList();
+
+	/** The level stems of {@link #DIMENSIONS}, taken from the datapack's own registry. */
+	public static Registry<LevelStem> datapackStems(Registry<LevelStem> datapack) {
+		MappedRegistry<LevelStem> stems = new MappedRegistry<>(Registries.LEVEL_STEM, Lifecycle.stable());
+		for (ResourceLocation id : DIMENSIONS) {
+			ResourceKey<LevelStem> key = ResourceKey.create(Registries.LEVEL_STEM, id);
+			LevelStem stem = datapack.get(key);
+			if (stem == null) throw new IllegalStateException("GameTest dimension " + id + " is not in any loaded datapack");
+			stems.register(key, stem, RegistrationInfo.BUILT_IN);
+		}
+		return stems.freeze();
 	}
 }

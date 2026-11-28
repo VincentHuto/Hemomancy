@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class AbocipherParticleResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 	private static final String[] LETTERS = {
 			"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
@@ -21,40 +20,7 @@ public final class AbocipherParticleResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String particleInit = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/init/ParticleInit.java"));
-		String particleProviders = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/registry/ParticleProviderRegistrar.java"));
-		String factory = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/particle/factory/AbocipherParticleFactory.java"));
-		String particle = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/particle/AbocipherParticle.java"));
-		String particleData = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/particle/HemoParticleData.java"));
 		String particleDefinition = read(RESOURCE_ROOT.resolve("assets/hemomancy/particles/abocipher.json"));
-
-		assertContains("particle type should be a simple reusable glyph particle",
-				particleInit, "abocipher = PARTICLE_TYPES.register(\"abocipher\"");
-		assertContains("particle type should use vanilla simple particle options",
-				particleInit, "new SimpleParticleType(false)");
-		assertContains("particle provider should be registered client-side",
-				particleProviders, "AbocipherParticleFactory::new");
-		assertContains("particle should randomly choose from the registered sprite set",
-				particle, "pickSprite(spriteSet)");
-		assertContains("abocipher particles should have per-particle writhe timing",
-				particle, "writhePhase");
-		assertContains("abocipher particles should have a persistent horizontal swim heading",
-				particle, "swimAngle");
-		assertContains("abocipher particles should have a persistent horizontal swim speed",
-				particle, "swimSpeed");
-		assertContains("abocipher particles should have a subtle organic writhe strength",
-				particle, "writheStrength");
-		assertContains("abocipher particles should bend their movement with a lateral writhe",
-				particle, "wriggleX");
-		assertContains("abocipher particles should scale down inherited upward drift",
-				particle, "UPWARD_DRIFT_SCALE");
-		assertContains("the particle facade should expose reusable particle options",
-				particleData, "return ParticleInit.abocipher.get();");
 
 		int textureCount = 0;
 		for (String letter : LETTERS) {

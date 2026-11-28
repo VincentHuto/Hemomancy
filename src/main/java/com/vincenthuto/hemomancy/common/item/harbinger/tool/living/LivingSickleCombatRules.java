@@ -10,8 +10,27 @@ public final class LivingSickleCombatRules {
 	public static final double HOOK_PULL_STRENGTH = 1.2D;
 	public static final int SPIN_COOLDOWN_TICKS = 80;
 	public static final int HOOK_COOLDOWN_TICKS = 20;
+	/**
+	 * The Blood Hook's finisher (weapon forms in the moveset, 2026-11-28): a hooked body already Necrotic is drained, its
+	 * banked Necrosis spent to heal the caster by this share of it.
+	 */
+	public static final float DRAIN_SHARE = 1.0F;
+	/** The most one drain heals: the deepest a Necrosis debt banks ({@code SchoolStateRules.necrosisDebt}). */
+	public static final float DRAIN_HEAL_CAP = 6.0F;
+	public static final int DRAIN_CUE_TICKS = 22;
 
 	private LivingSickleCombatRules() {
+	}
+
+	/** What draining a body whose Necrosis banked {@code banked} heals the caster. */
+	public static float drainHeal(float banked) {
+		if (!(banked > 0.0F)) return 0.0F;
+		return Math.min(DRAIN_HEAL_CAP, banked * DRAIN_SHARE);
+	}
+
+	/** The drained body's burst: it grows with what the drain took, to a body's width at the cap. */
+	public static double drainCueRadius(float healed) {
+		return 0.7D + 0.8D * Math.min(1.0D, Math.max(0.0D, healed) / DRAIN_HEAL_CAP);
 	}
 
 	public static float executionBonus(float health, float maxHealth) {

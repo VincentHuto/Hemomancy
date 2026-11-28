@@ -270,12 +270,15 @@ public final class PlaythroughSmokeGameTests {
 				.run();
 	}
 
-	/** {@code PlaythroughNotRun.require} for the Chamber of Will: here it is not loaded, so the test says NOT RUN. */
-	@GameTest(template = EMPTY, timeoutTicks = 20, batch = "playthrough_smoke", required = false)
-	public static void notRunNamesTheMissingChamber(GameTestHelper helper) {
-		PlaythroughNotRun.require(helper, com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL,
+	/**
+	 * {@code PlaythroughNotRun.require} for the Chamber of Will, which the test grid loads (GameTestIsolation.DIMENSIONS):
+	 * it hands back the level, so a Chamber scenario here runs for real instead of saying NOT RUN.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 20, batch = "playthrough_smoke")
+	public static void chamberOfWillIsLoaded(GameTestHelper helper) {
+		var chamber = PlaythroughNotRun.require(helper, com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL,
 				"the Chamber of Will", PlaythroughNotRun.CHAMBER);
-		PlaythroughLog.note(helper, "smoke", "the Chamber of Will is loaded on this server");
+		helper.assertTrue(chamber != null, "the Chamber of Will is loaded on this server");
 		helper.succeed();
 	}
 

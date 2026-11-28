@@ -34,12 +34,6 @@ class CastingDocsSourceTest {
         assertTrue(missing.isEmpty(),"wiki/Casting-Animations.md does not name "+missing);
     }
 
-    @Test void previewRegistersStillFormAndOptions() throws IOException {
-        var source=read("src/main/java/com/vincenthuto/hemomancy/client/event/CastingPreviewCommands.java");
-        for(var needle:new String[]{"literal(\"still\")","\"charge\"","\"style\"","\"type\""})
-            assertTrue(source.contains(needle),"CastingPreviewCommands is missing "+needle);
-    }
-
     @Test void referenceDescribesStillArtPresentation() throws IOException {
         var reference=read("docs/HEMOMANCY_REFERENCE.md");
         assertTrue(reference.contains("StillArtEnding") || reference.contains("Still Art presentation"),

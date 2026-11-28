@@ -184,9 +184,15 @@ public class EffectInit {
     public static final DeferredHolder<MobEffect, MobEffect> searing = schoolState("searing", 0xEF432A);
     public static final DeferredHolder<MobEffect, MobEffect> rime = EFFECTS.register("rime",
             () -> new ManipulationStatusEffect("rime", MobEffectCategory.HARMFUL, 0x79BFD9)
+                    .modifiersStopAt(com.vincenthuto.hemomancy.common.damage.SchoolStateRules.RIME_SLOW_LEVELS)
                     .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED,
                             Hemomancy.rloc("rime"), -0.15, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-    public static final DeferredHolder<MobEffect, MobEffect> disrupted = schoolState("disrupted", 0xEACA61);
+    /** Ductilis's charge (2026-11-27): each level slows the body's attacks by 15 percent; casts are slowed where priced. */
+    public static final DeferredHolder<MobEffect, MobEffect> disrupted = EFFECTS.register("disrupted",
+            () -> new ManipulationStatusEffect("disrupted", MobEffectCategory.HARMFUL, 0xEACA61)
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, Hemomancy.rloc("disrupted"),
+                            -com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.SLOW_PER_LEVEL,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     public static final DeferredHolder<MobEffect, MobEffect> illuminated = schoolState("illuminated", 0xFFF5C9);
     public static final DeferredHolder<MobEffect, MobEffect> obscured = schoolState("obscured", 0x423157);
     public static final DeferredHolder<MobEffect, MobEffect> veiled = EFFECTS.register("veiled",
@@ -196,8 +202,12 @@ public class EffectInit {
         return EFFECTS.register(name, () -> new ManipulationStatusEffect(name, MobEffectCategory.HARMFUL, color));
     }
 
-    public static final DeferredHolder<MobEffect, MobEffect> conductive_mark = EFFECTS.register("conductive_mark",
-            () -> new ManipulationStatusEffect("conductive_mark", MobEffectCategory.HARMFUL, 0xE8D84A));
+    /** What a Congeatio charge buys a Sheolic wearer (SS-12): feet that do not give. */
+    public static final DeferredHolder<MobEffect, MobEffect> clotted_footing = EFFECTS.register("clotted_footing",
+            () -> new ManipulationStatusEffect("clotted_footing", MobEffectCategory.BENEFICIAL, 0x8FC4D8)
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE,
+                            Hemomancy.rloc("clotted_footing"), 0.5D,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
 
     public static final DeferredHolder<MobEffect, MobEffect> insatiable_hunger = EFFECTS.register("insatiable_hunger",
             () -> new ManipulationStatusEffect("insatiable_hunger", MobEffectCategory.HARMFUL, 0x35651F));

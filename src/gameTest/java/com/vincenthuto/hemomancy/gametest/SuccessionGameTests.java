@@ -466,6 +466,41 @@ public final class SuccessionGameTests {
         cleanup(f); h.succeed();
     }
 
+    /**
+     * NQ-10-5 A (2026-11-25): an outpost's own Harbinger always goes home. The check is not one-shot: an original found
+     * at its outpost once is still sent back after it is later carried away, every time, and one that only wanders a
+     * little past the outpost's edge is left alone.
+     */
+    @GameTest(template = "empty")
+    public static void originalAlwaysGoesHomeToItsOutpost(GameTestHelper h) {
+        var level = h.getLevel();
+        BlockPos min = h.absolutePos(new BlockPos(1, 1, 1)), max = h.absolutePos(new BlockPos(4, 1, 4));
+        for (int x = min.getX(); x <= max.getX(); x++) for (int z = min.getZ(); z <= max.getZ(); z++)
+            level.setBlock(new BlockPos(x, min.getY(), z), Blocks.STONE.defaultBlockState(), 3);
+        var npc = EntityInit.harbinger_alchemist.get().create(level);
+        npc.setPos(min.getX() + 1.5, min.getY() + 1, min.getZ() + 1.5); npc.setNoAi(true); npc.setNoGravity(true);
+        com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerRecruitmentRules.markOutpostOrigin(npc, level.dimension().location(),
+                new net.minecraft.world.level.levelgen.structure.BoundingBox(min.getX(), min.getY(), min.getZ(), max.getX(), min.getY() + 4, max.getZ()));
+        h.assertTrue(level.addFreshEntity(npc), "Original could not be spawned");
+        try {
+            SuccessionResidents.tick(level, npc);
+            h.assertTrue(npc.getX() < max.getX() + 1 && npc.getX() >= min.getX(), "An original at home was moved");
+            for (int trip = 1; trip <= 2; trip++) {
+                npc.teleportTo(max.getX() + 26.5, min.getY() + 1, min.getZ() + 1.5);
+                SuccessionResidents.tick(level, npc);
+                h.assertTrue(npc.getX() >= min.getX() && npc.getX() <= max.getX() + 1
+                                && npc.getZ() >= min.getZ() && npc.getZ() <= max.getZ() + 1,
+                        "An original carried off its outpost was not sent home on trip " + trip + ": " + npc.position());
+            }
+            npc.teleportTo(max.getX() + 6.5, min.getY() + 1, min.getZ() + 1.5);
+            SuccessionResidents.tick(level, npc);
+            h.assertTrue(npc.getX() > max.getX() + 6, "An original a few blocks past its outpost's edge was moved");
+        } finally {
+            npc.discard();
+        }
+        h.succeed();
+    }
+
     record Fixture(ServerPlayer player, Bloodline line, BlockPos center, BlockPos heart, BlockPos work) {}
     private static Fixture fixture(GameTestHelper h) {
         var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "succession-test"), false);

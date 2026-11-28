@@ -532,7 +532,7 @@
   "tone": "curious"
  },
  "hemomancy.dialogue.mnemonist.option.craft.sculptings.first": {
-  "about": "asking the Mnemonist what happens when a memory has more than one Sculpting",
+  "about": "asking the Mnemonist what happens when more than one Sculpting could take the aim",
   "tone": "curious"
  },
  "hemomancy.dialogue.mnemonist.option.craft.sculptings.mend": {
@@ -732,7 +732,7 @@
   "tone": "gentle, firm"
  },
  "hemomancy.mnemonist.craft.land.dark.line1": {
-  "about": "the Mnemonist explaining Blood Eclipse under Absorption draws in and puts out candles, campfires, Lux traces and lit gouge runs, leaving a field of dark",
+  "about": "the Mnemonist explaining Blood Eclipse under Absorption puts out a lit candle or campfire it is held on, and Lux traces and lit gouge runs too when selected, leaving a field of dark",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.land.dark.line2": {
@@ -740,7 +740,7 @@
   "tone": "clipped"
  },
  "hemomancy.mnemonist.craft.land.light.line1": {
-  "about": "the Mnemonist explaining Hematic Beacon's held Projection spreads forking lines of real light from the aim a few cells a pulse",
+  "about": "the Mnemonist explaining Hematic Beacon, selected on the wheel, spreads forking lines of real light from the aim a few cells a pulse under held Projection",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.land.light.line2": {
@@ -748,7 +748,7 @@
   "tone": "clipped"
  },
  "hemomancy.mnemonist.craft.land.line1": {
-  "about": "the Mnemonist stating three memories work the ground under a held verb: Living Land, which has no cast, and Blood Eclipse and Hematic Beacon, which still cast on R",
+  "about": "the Mnemonist stating three memories work the ground: Living Land, which has no cast and wakes the ground as the Staff's heavy strike when chosen at a Staff Cradle, and Blood Eclipse and Hematic Beacon, which still cast on R and work the ground under a held verb",
   "tone": "formal"
  },
  "hemomancy.mnemonist.craft.land.line2": {
@@ -756,7 +756,7 @@
   "tone": "clipped"
  },
  "hemomancy.mnemonist.craft.land.strike.line1": {
-  "about": "the Mnemonist explaining Living Land: held Projection wakes a floor, wall or ceiling, which after a second drives a stone column into the nearest enemy in front",
+  "about": "the Mnemonist explaining Living Land: the Staff's held heavy strike in the weapon grip wakes a floor, wall or ceiling, which after a second drives a stone column into the nearest enemy in front",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.land.strike.line2": {
@@ -764,7 +764,7 @@
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.sculptings.draw.line1": {
-  "about": "the Mnemonist explaining Carrion Communion draws Mortem Temper and a little health from remains, never blood, because the dead hold none",
+  "about": "the Mnemonist explaining Carrion Communion draws Mortem Temper and a little health from remains, never blood, because the dead hold none, and that dropped flesh and bones go to it before Sanguine Magnetism",
   "tone": "flat, exact"
  },
  "hemomancy.mnemonist.craft.sculptings.draw.line2": {
@@ -776,23 +776,23 @@
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.sculptings.first.line2": {
-  "about": "the Mnemonist explaining an open channel keeps its claim until released, so release and re-aim if the wrong Sculpting took it",
+  "about": "the Mnemonist explaining an open channel keeps its claim until released, that where two memories would answer one aim the first in their order does and the crosshair mark names it, and that selecting the other on the wheel gets it",
   "tone": "procedural"
  },
  "hemomancy.mnemonist.craft.sculptings.line1": {
-  "about": "the Mnemonist stating that many memories now have two uses, cast on R or held under a verb to sculpt it, with Lignum Mortis turning Projection on a log into rot as the example",
+  "about": "the Mnemonist stating that many memories now have two uses: equipped at the Reliquary and selected on the radial, cast with R, or, once known, sculpting a held verb by what is aimed at with no slot and nothing selected, with Lignum Mortis turning Projection on a log into rot as the example",
   "tone": "formal, exact"
  },
  "hemomancy.mnemonist.craft.sculptings.line2": {
-  "about": "the Mnemonist stating the claim order: a rite, Saint's trial or faltering Will before any Sculpting, a Sculpting before the plain verb",
+  "about": "the Mnemonist stating the claim order: a rite, Saint's trial or faltering Will before any Sculpting, a Sculpting before the plain verb but never at a tank, a machine or a frame waiting to be fed, and that sneaking with nothing selected pours the plain verb",
   "tone": "clipped"
  },
  "hemomancy.mnemonist.craft.sculptings.mend.line1": {
-  "about": "the Mnemonist explaining Sanguine Mending restores a dropped tool or armor and beats a worn anvil back a stage after eight pulses",
+  "about": "the Mnemonist explaining Sanguine Mending restores a dropped tool or armor and beats a worn anvil back a stage after eight pulses, and that a damaged tool goes to it before Pyretic Forge",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.sculptings.mend.line2": {
-  "about": "the Mnemonist explaining Crimson Flame Conjuration kindles campfires and candles two a pulse, and Furnace Veins fuels a bank of furnaces with blood, storing none",
+  "about": "the Mnemonist explaining Crimson Flame Conjuration kindles an aimed unlit campfire or candle and those near it two a pulse, near any aim when selected, and Furnace Veins fuels a bank of furnaces with blood, storing none",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.sculptings.work.line1": {
@@ -800,7 +800,7 @@
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.sculptings.work.line2": {
-  "about": "the Mnemonist explaining Pyretic Forge smelts dropped items and fires blocks in place, and that a lit Iron Brazier transmutes offerings under Absorption with three named memories",
+  "about": "the Mnemonist explaining Pyretic Forge smelts dropped items and fires blocks in place, and that a lit Iron Brazier always takes the plain verb, so it transmutes offerings under Absorption only with one of three named memories selected",
   "tone": "procedural"
  },
  "hemomancy.mnemonist.craft.strands.brand.line1": {
@@ -812,19 +812,19 @@
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.strands.forms.line1": {
-  "about": "the Mnemonist listing three of the five strand forms: a lash that hurts only moving and cracks on reversal, a jet that pierces, a spray in a cone",
+  "about": "the Mnemonist stating only the lashes are strands, which gather in the hand, are thrown by a flick and hurt only while moving, and that Blood Lash is plain blood's lash and stirs only once the player has a Staff",
   "tone": "clipped, exact"
  },
  "hemomancy.mnemonist.craft.strands.forms.line2": {
-  "about": "the Mnemonist finishing the forms (a plant that erupts on release, a brand that marks) and naming the five first holders, with eleven more memories holding strands",
+  "about": "the Mnemonist stating every other family fills the heavy strike with its own mechanic (dome, hand, thrown shaft, beam, volley, line of fire) and the two Ramparts fill the guard, and to read each memory's own text",
   "tone": "exact"
  },
  "hemomancy.mnemonist.craft.strands.line1": {
-  "about": "the Mnemonist stating some combat memories put out a strand under held Projection, which stays out until released or the blood runs short and acts by how it is moved",
+  "about": "the Mnemonist stating that combat has left the verbs: with the Living Staff in the weapon grip a held use is the heavy strike, the move of the family chosen at the Staff Cradle or plain blood's lash",
   "tone": "formal"
  },
  "hemomancy.mnemonist.craft.strands.line2": {
-  "about": "the Mnemonist stating that a click with nothing held taps, a click on a gathered or swinging lash cracks it at the first body in sight, and a strand never takes blood a machine, rite or Will could take",
+  "about": "the Mnemonist stating that a click with nothing held taps, a click on a gathered or swinging lash cracks it at the first body in sight, and the weapon grip pours nothing: no machine, rite or Will takes from it and it leaves no stain",
   "tone": "procedural"
  },
  "hemomancy.mnemonist.craft.strands.stain.line1": {
@@ -1028,7 +1028,7 @@
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_blood_eclipse.line2": {
-  "about": "the Mnemonist explaining held Projection grows a dark dome a click ends in a flash, and held Absorption snuffs lights",
+  "about": "the Mnemonist explaining that, chosen as the heavy strike at the Staff Cradle, a tap throws it in a cone and a hold grows a dark dome a click ends in a flash, and held Absorption on a lit candle or campfire snuffs it",
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_blood_lattice.line1": {
@@ -1052,7 +1052,7 @@
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_blood_needle_fan.line2": {
-  "about": "the Mnemonist stating the fan is a charged cast only, with nothing held",
+  "about": "the Mnemonist stating the fan, chosen at the Staff Cradle for the needle family, takes the tap and throws seven needles across a crowd on a quick release in place of the burst",
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_blood_needle_lance.line1": {
@@ -1120,11 +1120,11 @@
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_conductive_mark.line1": {
-  "about": "the Mnemonist identifying Conductive Mark as a patient sign, bright enough for allied blood-work to find",
+  "about": "the Mnemonist identifying Conductive Mark as two levels of charge laid at once, bright enough for the rest of the blood-work to find",
   "tone": "quiet, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_conductive_mark.line2": {
-  "about": "the Mnemonist explaining that Ductilis, Lux and Ferric blows can catch the mark and leap from it into nearby enemies",
+  "about": "the Mnemonist explaining that the next Ductilis blow on that body sends the charge leaping into the enemies round it",
   "tone": "clear, factual"
  },
  "hemomancy.mnemonist.item_inquiry.memory_crimson_coronation.line1": {
@@ -1136,7 +1136,7 @@
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_crimson_flame_conjuration.line1": {
-  "about": "the Mnemonist describing Crimson Flame Conjuration and its held Projection kindling of unlit campfires and candles",
+  "about": "the Mnemonist describing Crimson Flame Conjuration and its held Projection kindling of an aimed unlit campfire or candle and the lights beside it",
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_crimson_flame_conjuration.line2": {
@@ -1344,7 +1344,7 @@
   "tone": "dry, cautionary"
  },
  "hemomancy.mnemonist.item_inquiry.memory_hemolymphal_pulse.line1": {
-  "about": "the Mnemonist describing Hemolymphal Pulse: a sensory impulse that reveals nearby harmable bodies and marks the wounded",
+  "about": "the Mnemonist describing Hemolymphal Pulse: a sensory impulse that reveals nearby harmable bodies and Disrupts the wounded",
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_hemolymphal_pulse.line2": {
@@ -1408,7 +1408,7 @@
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_living_circuit.line1": {
-  "about": "the Mnemonist describing Living Circuit: up to three teammates linked for speed and haste, their next hostile strike armed with Conductive Mark",
+  "about": "the Mnemonist describing Living Circuit: up to three teammates linked for speed and haste, their next hostile strike armed to Disrupt",
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_living_circuit.line2": {
@@ -1656,7 +1656,7 @@
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_tendon_line.line1": {
-  "about": "the Mnemonist explaining Tendon Line has no cast: held Projection throws a line of living sinew and roots it in a solid face",
+  "about": "the Mnemonist explaining Tendon Line has no cast: held Projection throws a line of living sinew and roots it in a far wall, ceiling or ledge above, never walkable floor",
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_tendon_line.line2": {
@@ -1708,7 +1708,7 @@
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_vascular_dowsing.line2": {
-  "about": "the Mnemonist explaining held Projection cuts lasting gouges that wake when blood is projected into them",
+  "about": "the Mnemonist explaining that, selected on the wheel, held Projection cuts lasting gouges that wake when blood is projected into them",
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_vital_effusion.line1": {
@@ -1716,7 +1716,7 @@
   "tone": "clipped, appraising"
  },
  "hemomancy.mnemonist.item_inquiry.memory_vital_effusion.line2": {
-  "about": "the Mnemonist explaining held Projection on a plant soaks its soil and grows it a step a second like bone meal",
+  "about": "the Mnemonist explaining held Projection on a crop or sapling soaks its soil and grows it a step a second like bone meal, and that grass and moss need the memory selected",
   "tone": "plain instructional"
  },
  "hemomancy.mnemonist.item_inquiry.memory_vitric_combustion.line1": {
@@ -1772,7 +1772,7 @@
   "tone": "formal, measured"
  },
  "hemomancy.mnemonist.item_inquiry.mnemonic_reliquary.line1": {
-  "about": "the Mnemonist explaining the Mnemonic Reliquary arranges Thelemic and Noetic Memories within one active loadout",
+  "about": "the Mnemonist explaining the Mnemonic Reliquary sets which Noetic and Thelemic Memories stand on the radial within one active loadout, that R casts the one selected there, and that the Staff's moveset is set at a Staff Cradle instead",
   "tone": "clear, factual"
  },
  "hemomancy.mnemonist.item_inquiry.mnemonic_reliquary.line2": {
@@ -1838,6 +1838,14 @@
  "hemomancy.mnemonist.item_inquiry.somatic_loom.locked": {
   "about": "the Mnemonist saying the Somatic Loom stays closed before the third Degree and scraped echoes must carry the player a little longer",
   "tone": "patient, firm"
+ },
+ "hemomancy.mnemonist.item_inquiry.staff_cradle.line1": {
+  "about": "the Mnemonist explaining the Staff's moveset is set at the Staff Cradle, the Temper the player fights with and the family that takes the heavy strike, and that it lays out each family's moves by the slot that answers them",
+  "tone": "clear, factual"
+ },
+ "hemomancy.mnemonist.item_inquiry.staff_cradle.line2": {
+  "about": "the Mnemonist noting a family with real variants is set to one there, that what is set holds until changed there again, that a family can still be equipped at the Reliquary for its own cast at the cost of a slot, and that the Cradle teaches nothing new",
+  "tone": "calm, explanatory"
  },
  "hemomancy.mnemonist.item_inquiry.unknown": {
   "about": "the Mnemonist saying they hear no lesson in the held item, unless it is clever enough to keep quiet",
@@ -1956,7 +1964,7 @@
   "tone": "calm, explanatory"
  },
  "hemomancy.mnemonist.reliquary.line2": {
-  "about": "the Mnemonist explaining the Reliquary arranges Noetic and Thelemic Memories into one active loadout, changing what sits near the surface while the deeper library stays in the player",
+  "about": "the Mnemonist explaining the Reliquary puts Noetic and Thelemic Memories on the radial within one loadout and R casts the one selected, that what the Staff fights with is set at a Staff Cradle, and that the deeper library stays in the player",
   "tone": "calm, explanatory"
  },
  "hemomancy.mnemonist.scriptorium.eightfold": {

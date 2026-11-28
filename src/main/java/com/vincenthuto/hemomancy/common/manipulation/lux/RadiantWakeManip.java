@@ -10,24 +10,34 @@ import com.vincenthuto.hemomancy.common.damage.SchoolStates;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
+import com.vincenthuto.hemomancy.common.manipulation.ManipulationChannelManager;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationParticles;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
- * Radiant Wake — Lux Magister. Blood stretched into open radiance holds the caster aloft: while channelled,
- * a falling caster glides along their gaze instead of dropping. Each pulse mends nearby allies (the caster
- * included), burns hostile bodies the light already holds, and leaves them Illuminated for Prismatic Reproof
- * and White Verdict to answer.
+ * Radiant Wake — Lux Summa (re-ranked from Magister in the blood moveset's stage 3, so Lux's movement is learnable at
+ * Degree 3). Its home is the school's movement key, the glide ({@link WakeGlideMove}); pinned, its R channel is the
+ * Wake itself. Blood stretched into open radiance holds the caster aloft: while channelled, a falling caster glides along
+ * their gaze instead of dropping. Each pulse mends nearby allies (the caster included), burns hostile bodies the light
+ * already holds, and leaves them Illuminated for Prismatic Reproof and White Verdict to answer. Starting the channel ends
+ * a running school glide: the channel glides on its own terms, and the two never stack.
  */
 public class RadiantWakeManip extends BloodManipulation {
+	/** Who channels the Wake now; read with the channel manager, so a stale entry never answers. */
+	private static final Set<UUID> CHANNELLING = ConcurrentHashMap.newKeySet();
 	public static final double RADIUS = 7.0D;
 	public static final float PULSE_HEAL = 1.0F;
 	/** Lux damage each pulse deals to an enemy that is already Illuminated, before Crimson Mastery. */
@@ -47,6 +57,9 @@ public class RadiantWakeManip extends BloodManipulation {
 	public void getAction(Player player, Level world, ItemStack heldItemMainhand, BlockPos position, float heldTicks) {
 		try (var schoolCast = SchoolDamage.cast(this, player, 1)) {
 			if (!(world instanceof ServerLevel level)) return;
+			// The channel glides on its own terms: a school glide running when it starts ends here.
+			CHANNELLING.add(player.getUUID());
+			if (player instanceof ServerPlayer caster) WakeGlideMove.end(caster);
 			ManipulationVisuals.attached(player, ManipulationVisuals.Form.RADIANT_WAKE, 1, RadiantWakeRules.CUE_TICKS,
 					RadiantWakeRules.encode(gliding(player)));
 			mend(player);
@@ -68,6 +81,32 @@ public class RadiantWakeManip extends BloodManipulation {
 						target.getEyePosition(), .6, 14);
 			}
 		}
+	}
+
+	/** Whether {@code player} channels the Wake's R cast now: the school glide declines while it runs. */
+	public static boolean channelling(Player player) {
+		return player != null && CHANNELLING.contains(player.getUUID()) && ManipulationChannelManager.isChanneling(player.getUUID());
+	}
+
+	@Override
+	public void finishContinuousAction(Player player, boolean released) {
+		CHANNELLING.remove(player.getUUID());
+		super.finishContinuousAction(player, released);
+	}
+
+	@Override
+	public void clearContinuousSession(UUID playerId) {
+		CHANNELLING.remove(playerId);
+	}
+
+	// ── Session state (TransientServerStateEvents; named apart from BloodManipulation's static clearSessionState) ──
+
+	public static void clearChannelling() {
+		CHANNELLING.clear();
+	}
+
+	public static void forgetChannelling(Player player) {
+		CHANNELLING.remove(player.getUUID());
 	}
 
 	private static boolean gliding(Player player) {

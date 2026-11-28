@@ -130,6 +130,25 @@ public final class DarkFields {
 		return own != null && DarkFieldRules.inside(body.position().distanceTo(own.centre()), own.radius(now));
 	}
 
+	/**
+	 * Whether {@code pos} lies inside any carried dome or any hung field of dark (blood moveset, stage 3): Tenebris's
+	 * shade rule ({@code TenebrisShade}) counts both as synthetic dark. Server side; returns at once while none stands.
+	 */
+	public static boolean shades(Level level, net.minecraft.core.BlockPos pos) {
+		if (FIELDS.isEmpty() && CARRIED.isEmpty() || level.isClientSide()) return false;
+		long now = level.getGameTime();
+		Vec3 at = Vec3.atCenterOf(pos);
+		for (Carried dome : CARRIED.values()) {
+			if (dome.dimension() == level.dimension() && dome.until() > now
+					&& DarkFieldRules.inside(at.distanceTo(dome.centre()), dome.radius())) return true;
+		}
+		for (Field field : FIELDS.values()) {
+			if (field.dimension() == level.dimension() && field.until() > now
+					&& DarkFieldRules.inside(at.distanceTo(field.centre()), field.radius(now))) return true;
+		}
+		return false;
+	}
+
 	/** A level's work tick: lift what has run out, dim the creatures inside the rest, and resend their cues. */
 	public static void tick(ServerLevel level) {
 		if (FIELDS.isEmpty()) return;

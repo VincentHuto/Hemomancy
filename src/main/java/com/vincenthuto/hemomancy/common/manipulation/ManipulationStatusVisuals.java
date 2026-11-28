@@ -32,7 +32,8 @@ public final class ManipulationStatusVisuals {
     private static void queue(LivingEntity entity,Holder<MobEffect> effect) {
         if(!(entity.level() instanceof ServerLevel))return;
         var value=effect.value();
-        ManipulationVisuals.Form form=value==EffectInit.conductive_mark.get()?ManipulationVisuals.Form.MARK:
+        // A charge's end takes down the Mark's aura with it; the levels themselves are drawn by the school-state icons.
+        ManipulationVisuals.Form form=value==EffectInit.disrupted.get()?ManipulationVisuals.Form.MARK:
                 value==EffectInit.paralysis.get()?ManipulationVisuals.Form.PARALYSIS:
                 value==EffectInit.iron_retort.get()?ManipulationVisuals.Form.RETORT:
                 value==EffectInit.insatiable_hunger.get()?ManipulationVisuals.Form.HUNGER:

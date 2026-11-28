@@ -252,7 +252,7 @@
     "tone": "exact"
   },
   "hemomancy.alchemist.craft.fed.effusion.line1": {
-    "about": "the Alchemist explaining Vital Effusion with held Projection grows a bone-mealable plant a step a second by soaking its soil",
+    "about": "the Alchemist explaining that once Vital Effusion is known, held Projection on a crop or sapling grows it a step a second by soaking its soil, and grass and moss take it only when the memory is selected",
     "tone": "procedural"
   },
   "hemomancy.alchemist.craft.fed.effusion.line2": {
@@ -268,7 +268,7 @@
     "tone": "procedural"
   },
   "hemomancy.alchemist.craft.humours.dose.line1": {
-    "about": "the Alchemist explaining plain Projection into a passive animal doses it into season, at the cost of tainted meat that feeds the player and sickens others",
+    "about": "the Alchemist explaining plain Projection into a passive animal doses it into season (sneak if the Tendon Line is known, or the line takes the animal), at the cost of tainted meat that feeds the player and sickens others",
     "tone": "clinical"
   },
   "hemomancy.alchemist.craft.humours.dose.line2": {

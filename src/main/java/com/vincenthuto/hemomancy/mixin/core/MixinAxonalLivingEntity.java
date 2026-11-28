@@ -15,4 +15,11 @@ public abstract class MixinAxonalLivingEntity {
         if ((Object)this instanceof Player player && HeldTraveller.isHeld(player))
             cir.setReturnValue(false);
     }
+
+    @Inject(method = "isPushable", at = @At("HEAD"), cancellable = true, remap = false)
+    private void hemomancy$walkerUnderTheGroundIsNotPushed(CallbackInfoReturnable<Boolean> cir) {
+        if ((Object) this instanceof Player player
+                && com.vincenthuto.hemomancy.common.manipulation.mortem.GravewalkPassages.under(player))
+            cir.setReturnValue(false);
+    }
 }

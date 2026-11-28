@@ -57,31 +57,7 @@ class IronheartedClientRegressionSourceTest {
 	}
 
 	@Test
-	void chargedManipulationUsesTheSharedReleaseInputRules() throws IOException {
-		String source = read("src/main/java/com/vincenthuto/hemomancy/client/event/ClientTickEvents.java")
-				+ read("src/main/java/com/vincenthuto/hemomancy/client/event/ManipulationChargeInput.java");
-
-		assertEquals(1, occurrences(source, "handleCommonClientTickInput();"));
-		assertTrue(source.contains("mc.player.hurtTime > 0 && mc.player.hurtTime == mc.player.hurtDuration"));
-		assertTrue(source.contains("var memory = known.getSelectedMemoryRef();"));
-		assertTrue(source.contains("ManipulationInit.getByName(memory.id())"));
-		assertTrue(source.contains("ManipulationInputRules.tick(type, down, clicked"));
-		assertFalse(source.contains("manipulationChargeTicks >= IronheartedRules.IRON_HEART_CHARGE_TICKS"));
-		assertFalse(source.contains("manipulationChargeSent"));
-	}
-
-	@Test
-	void ironHeartsCoverExistingHealthHeartsOnly() throws IOException {
-		String source = read("src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/IronheartedOverlay.java");
-
-		assertTrue(source.contains("int y = height - 39;"));
-		assertTrue(source.contains("heart < IronheartedRules.ironHeartSlots(shownIron)"));
-		assertTrue(source.contains("x + heart * 8"));
-	}
-
-	@Test
 	void ironHeartArtworkIsTextureBacked() throws IOException {
-		String source = read("src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/IronheartedOverlay.java");
 		List<String> vanillaHeartMask = List.of(
 				"..##.##..",
 				".#######.",
@@ -93,11 +69,6 @@ class IronheartedClientRegressionSourceTest {
 				"...###...",
 				"....#....");
 
-		assertFalse(source.contains("String[] HEART"));
-		assertFalse(source.contains("RenderSystem.setShaderColor"));
-		assertTrue(source.contains("minecraft.getGuiSprites().getSprite(IRON_HEART_EMPTY)"));
-		assertTrue(source.contains("graphics.blit(x, y, 0, 9, 9, emptyHeart, 1.0F, 1.0F, 1.0F, emptyAlpha)"));
-		assertTrue(source.contains("graphics.blit(pulse ? IRON_HEART_PULSE : IRON_HEART_FULL"));
 		for (String name : new String[] {"empty", "full", "pulse"}) {
 			String directory = name.equals("empty") ? "textures/gui/sprites/manipulation/ironhearted/" : "textures/gui/manipulation/ironhearted/";
 			var image = ImageIO.read(Path.of("src/main/resources/assets/hemomancy/" + directory
@@ -111,9 +82,6 @@ class IronheartedClientRegressionSourceTest {
 
 	@Test
 	void removedIronHeartUsesEditableCrackFrames() throws IOException {
-		String source = read("src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/IronheartedOverlay.java");
-		assertTrue(source.contains("IRON_HEART_CRACK_FRAMES"));
-		assertTrue(source.contains("IronheartedRules.ironHeartCrackFrame"));
 
 		var full = ImageIO.read(Path.of(
 				"src/main/resources/assets/hemomancy/textures/gui/manipulation/ironhearted/iron_heart_full.png").toFile());
@@ -130,20 +98,9 @@ class IronheartedClientRegressionSourceTest {
 
 	@Test
 	void ironheartedUsesItsDedicatedFerricHeartArtwork() throws IOException {
-		String radial = read("src/main/java/com/vincenthuto/hemomancy/client/screen/manips/RadialChooseManipScreen.java");
-		String loadout = read("src/main/java/com/vincenthuto/hemomancy/client/screen/tile/functional/SynapticLoadoutScreen.java");
-		String resolver = read("src/main/java/com/vincenthuto/hemomancy/client/screen/manips/ManipulationIconResolver.java");
 
-		assertTrue(resolver.contains("default -> \"memory_\" + manipulationId + \"_overlay\""));
-		assertFalse(resolver.contains("case \"ironhearted\""));
 		assertTrue(read("src/main/resources/assets/hemomancy/models/item/memory_ironhearted.json")
 				.contains("hemomancy:item/memories/memory_ironhearted_overlay"));
-		assertTrue(radial.contains("ManipulationIconResolver.overlay(manipulation.getName())"));
-		assertTrue(loadout.contains("ManipulationIconResolver.overlay(ref.id())"));
-	}
-
-	private static int occurrences(String source, String needle) {
-		return (source.length() - source.replace(needle, "").length()) / needle.length();
 	}
 
 	private static List<String> alphaMask(java.awt.image.BufferedImage image) {

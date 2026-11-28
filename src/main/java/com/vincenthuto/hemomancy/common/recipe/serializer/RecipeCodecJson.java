@@ -9,6 +9,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
 import com.vincenthuto.hemomancy.Hemomancy;
+import net.minecraft.resources.DelegatingOps;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 
@@ -63,8 +64,35 @@ final class RecipeCodecJson {
         };
     }
 
+    /**
+     * The JSON view a recipe is read through, keeping the caller's registry lookup. It reads booleans by the rules of
+     * the format the recipe came from: NBT has no booleans, so a recipe decoded from NBT reaches its nested codecs
+     * (ingredients, result stacks, mediums) with {@code 1}/{@code 0} where its JSON had {@code true}/{@code false},
+     * and a nested {@code Codec.BOOL} (a {@code neoforge:components} ingredient's {@code strict}) must still read them.
+     * From JSON the reading is unchanged.
+     */
     static DynamicOps<JsonElement> jsonOps(DynamicOps<?> ops) {
-        return ops instanceof RegistryOps<?> registries ? registries.withParent(JsonOps.INSTANCE) : JsonOps.INSTANCE;
+        DynamicOps<JsonElement> json = new SourceBooleans<>(ops);
+        return ops instanceof RegistryOps<?> registries ? registries.withParent(json) : json;
+    }
+
+    /** JSON whose booleans are read the way the source format reads them: converted back, then asked there. */
+    private static final class SourceBooleans<S> extends DelegatingOps<JsonElement> {
+        private final DynamicOps<S> source;
+
+        @SuppressWarnings("unchecked")
+        SourceBooleans(DynamicOps<?> source) {
+            super(JsonOps.INSTANCE);
+            this.source = (DynamicOps<S>) source;
+        }
+
+        @Override
+        public DataResult<Boolean> getBooleanValue(JsonElement input) {
+            DataResult<Boolean> read = super.getBooleanValue(input);
+            if (read.isSuccess()) return read;
+            DataResult<Boolean> asSource = source.getBooleanValue(JsonOps.INSTANCE.convertTo(source, input));
+            return asSource.isSuccess() ? asSource : read;
+        }
     }
 
     /**

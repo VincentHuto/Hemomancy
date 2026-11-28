@@ -792,11 +792,11 @@
     "tone": "quiet, plain"
   },
   "hemomancy.hermit.craft.verbs.line2": {
-    "about": "the Hermit explaining the verb key: with an empty hand it forms the hand of the set verb, pressing again turns it, sneaking and pressing lets it go",
+    "about": "the Hermit explaining the wheel's inner ring: with an empty hand a verb picked there forms that verb's hand, the other verb turns it, the same verb again lets it go",
     "tone": "plain, instructive"
   },
   "hemomancy.hermit.craft.verbs.out.line1": {
-    "about": "the Hermit describing Projection at three targets: stone drinks it and stains, an empty cauldron holds it until it sets, open air lets it fall where aimed",
+    "about": "the Hermit describing Projection at three targets: stone drinks it and stains, an empty cauldron holds it until it sets, open air lets it fall where aimed; and that a known trick (memory) for the target does that trick instead, unless he sneaks, when the blood only pours",
     "tone": "plain, exact"
   },
   "hemomancy.hermit.craft.verbs.out.line2": {

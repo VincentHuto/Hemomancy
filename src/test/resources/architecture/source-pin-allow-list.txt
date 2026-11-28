@@ -1,0 +1,25 @@
+# Test files outside architecture/ and support/ that still read mod source: count, file, reason.
+# Source-text checks belong to the architecture guardrails; behaviour belongs in unit, data or GameTests. The
+# 2026-11-28 source-pin audit (docs/audits/2026-11-28-source-pin-tests) cut the rest; each row left is a coverage
+# rule or a folder scan. SourcePinRatchetTest needs each count to match exactly: lower it when a read leaves a file,
+# and never add a file or raise a count.
+2	src/test/java/com/vincenthuto/hemomancy/client/render/cinematic/BossPresentationLangTest.java	coverage: every boss card in source has its lines
+3	src/test/java/com/vincenthuto/hemomancy/client/render/tile/harbinger/crafting/HematicArmatureModelSourceTest.java	coverage: rendered sections are exported, registered and offset as generated
+3	src/test/java/com/vincenthuto/hemomancy/client/render/tile/harbinger/crafting/VialCentrifugeModelSourceTest.java	coverage: rendered parts are exported, registered and pivoted as authored
+6	src/test/java/com/vincenthuto/hemomancy/client/render/tile/harbinger/crafting/echo/EchoCastCoverageTest.java	coverage: every manipulation has an echo cast or is listed pending
+3	src/test/java/com/vincenthuto/hemomancy/client/render/tile/harbinger/functional/MnemonicReliquaryModelSourceTest.java	coverage: rendered parts are exported, registered and anchored as authored
+3	src/test/java/com/vincenthuto/hemomancy/client/screen/skilltree/harbinger/ManipulationTreeCoverageSourceTest.java	coverage: every manipulation has one tree node, no duplicates
+5	src/test/java/com/vincenthuto/hemomancy/common/data/DataCoverageResourceTest.java	coverage: every structure tag the code looks up exists
+1	src/test/java/com/vincenthuto/hemomancy/common/effect/MobEffectIconCoverageResourceTest.java	coverage: every registered effect has an icon
+4	src/test/java/com/vincenthuto/hemomancy/common/entity/MyelinBorerRegistrationSourceTest.java	crash guard: the Borer is registered with attributes, renderer and layer
+2	src/test/java/com/vincenthuto/hemomancy/common/entity/boss/annetta/AnnettaDialogueSourceTest.java	coverage: every Annetta line in source has English text
+2	src/test/java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperManipulationCoverageTest.java	coverage: Vesper's table covers every registered manipulation
+2	src/test/java/com/vincenthuto/hemomancy/common/item/armor/ArmorItemStackSizeSourceTest.java	scan: armour items stack to one
+1	src/test/java/com/vincenthuto/hemomancy/common/item/harbinger/GrinningMaskRenameResourceTest.java	scan: the retired mask name stays out of code and data
+1	src/test/java/com/vincenthuto/hemomancy/common/item/harbinger/HarbingerArmorTextureResourceTest.java	scan: retired armour texture names stay out of code and data
+3	src/test/java/com/vincenthuto/hemomancy/common/item/harbinger/memories/MemoryOverlayResourceTest.java	coverage: every manipulation has a memory sprite and an icon mapping
+2	src/test/java/com/vincenthuto/hemomancy/common/item/harbinger/morphlings/MorphlingSelfEffectVisibilitySourceTest.java	scan: Morphling effects on the player hide potion particles
+2	src/test/java/com/vincenthuto/hemomancy/common/lang/LangCoverageTest.java	coverage: every manipulation has a name and a description
+11	src/test/java/com/vincenthuto/hemomancy/common/manipulation/moveset/MovesetLoomCoverageTest.java	coverage: every moveset owner is woven at a Loom stage its Degree opens
+4	src/test/java/com/vincenthuto/hemomancy/common/recipe/ProgressionResourceIntegrityTest.java	coverage: Liber rite mappings name shipped recipes; recipe decoders keep no cross-reload cache; Effigy socket layout
+2	src/test/java/com/vincenthuto/hemomancy/common/resource/EnglishLocalizationEncodingTest.java	scan: dialogue action prompts in source have English text

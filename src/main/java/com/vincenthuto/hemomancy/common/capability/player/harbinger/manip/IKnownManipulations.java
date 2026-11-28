@@ -1,14 +1,18 @@
 package com.vincenthuto.hemomancy.common.capability.player.harbinger.manip;
 
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+
 import com.vincenthuto.hemomancy.common.capability.block.vein.VeinLocation;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import net.minecraft.core.BlockPos;
 
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public interface IKnownManipulations {
@@ -62,10 +66,49 @@ public interface IKnownManipulations {
 		setActiveAvatarForm(avatarActive ? "summon_avatar" : "");
 	}
 
-	/** The verb the Living Staff channels and the verb key conjures; its own state, never a selection (CL-2). */
+	/** The verb the Living Staff channels and whose cell hand the inner ring conjures; its own state, never a selection (CL-2). */
 	public Verb getActiveVerb();
 
 	public void setActiveVerb(Verb verb);
+
+	/** How the Living Staff is held: the weapon grip's moveset or the open grip's two verbs (blood moveset, stage 1). */
+	public StaffGrip getStaffGrip();
+
+	public void setStaffGrip(StaffGrip grip);
+
+	/**
+	 * The Temper whose moveset the Living Staff plays, set at the Staff Cradle with the Staff seated (the owner's
+	 * correction, 2026-11-27); {@code null} for none, when every slot is plain blood. Never set by the radial.
+	 */
+	public EnumBloodTemper getMovesetTemper();
+
+	/** Sets the Staff's active Temper; {@code null} for plain blood. Only {@code CradleMoveset} calls this in play. */
+	public void setMovesetTemper(EnumBloodTemper temper);
+
+	/**
+	 * The heavy family chosen at the Staff Cradle for {@code temper}, as a registry name; {@code ""} when none is
+	 * chosen. Read through {@code Moveset.activeFamily}, which falls back when the choice is no longer known.
+	 */
+	public String getMovesetHeavy(EnumBloodTemper temper);
+
+	/** Chooses {@code familyId} as {@code temper}'s heavy family; blank or {@code null} clears the choice. */
+	public void setMovesetHeavy(EnumBloodTemper temper, String familyId);
+
+	/** Every chosen heavy family, Temper to registry name, unmodifiable: for saving, the death copy and the owner sync. */
+	public Map<EnumBloodTemper, String> getMovesetHeavies();
+
+	/**
+	 * The form chosen to answer for the mastery family {@code baselineId} (blood moveset, stage 3), as a registry name;
+	 * {@code ""} when none is chosen. Read through {@code Moveset.variant}, which falls back to the baseline when the
+	 * chosen form is not (or no longer) unlocked.
+	 */
+	public String getFamilyVariant(String baselineId);
+
+	/** Chooses {@code formId} for the family {@code baselineId}; blank or {@code null} clears the choice. */
+	public void setFamilyVariant(String baselineId, String formId);
+
+	/** Every chosen family variant, baseline to form, unmodifiable: for saving, the death copy and the owner sync. */
+	public Map<String, String> getFamilyVariants();
 
 	public void setKnownManips(LinkedHashMap<BloodManipulation, ManipLevel> knownManips);
 

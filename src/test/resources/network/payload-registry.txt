@@ -1,6 +1,6 @@
 # Registered Hemomancy payloads for this PROTOCOL_VERSION, checked by PayloadProtocolVersionTest.
 # When the set changes, bump PacketHandler.PROTOCOL_VERSION and rewrite this file.
-version 58
+version 69
 playToServer ActivateArmorSetAbilityC2SPacket
 playBidirectional AntecedentEffectPacket
 playToServer ArborFruitInteractPacket
@@ -11,7 +11,6 @@ playToClient BloodFlowPacket
 playToServer BloodFormationKeyPressPacket
 playToClient BloodTemperamentServerPacket
 playToServer BloodVerbChoicePacket
-playToServer BloodVerbKeyPacket
 playToServer BloodVolumeClientPacket
 playToClient BloodVolumeServerPacket
 playToClient BossBarFramePacket
@@ -23,12 +22,15 @@ playToClient CardinalRiteImpactPacket
 playToClient CastingAnimationPacket
 playToServer CastingChargePacket
 playToServer ChangeSelectedManipPacket
+playToServer ChooseFamilyVariantPacket
 playToServer ClairaudiographActionPacket
 playToClient ClairaudiographChoicesPacket
 playToClient ClairaudiographSoundPacket
 playToServer ClosePendingWhisperPacket
 playToClient ConductionPathPacket
+playToServer CradleMovesetPacket
 playToClient DatapackSyncPacket
+playToClient DeadPledgeSyncPacket
 playToServer DialogueOptionPacket
 playToServer DialogueRewardChoicePacket
 playToClient DialogueRewardResultPacket
@@ -37,6 +39,8 @@ playToClient EarthenVeinTravelVisualPacket
 playToClient EntityVisualPacket
 playToServer EquipManipulationPacket
 playToClient FinaleCrossingPacket
+playToServer FormFlickPacket
+playToClient GravewalkPacket
 playToClient HeartNodeEnvelopePacket
 playToServer HeartNodeLeavePacket
 playToClient HeartNodeMomentPacket
@@ -61,6 +65,8 @@ playToClient ManipulationFlowPacket
 playToClient ManipulationInterruptedPacket
 playToClient ManipulationVisualPacket
 playToServer MoltRequestPacket
+playToClient MovePressDeclinedPacket
+playToServer MovesetMovePacket
 playToClient NerveLinkPacket
 playToServer NpcTradeRequestPacket
 playToClient NpcTradeResultPacket
@@ -127,6 +133,7 @@ playToClient PacketSyncManipulationCostDiagnostics
 playToClient PacketSyncManipulationHearts
 playToClient PacketSyncManipulationSlotDiagnostics
 playToClient PacketSyncMaxBloodDiagnostics
+playToClient PacketSyncMenagerieLeash
 playToClient PacketSyncMycophantFightScene
 playToClient PacketSyncNpcProgressionMarkers
 playToClient PacketSyncPlayerAnimation
@@ -137,6 +144,7 @@ playToClient PacketSyncScarsState
 playToClient PacketSyncSkills
 playToClient PacketSyncSpecimenBestiary
 playToClient PacketSyncSporeLoad
+playToClient PacketSyncStaffGrip
 playToClient PacketSyncStationUpgrades
 playToClient PacketSyncSutureLinks
 playToClient PacketSyncTendonAnchor
@@ -167,6 +175,7 @@ playToClient SpawnBlackVeilPacket
 playToClient SpawnBrazierItemAbsorptionParticlesPacket
 playToClient SpawnClawSlashPacket
 playToClient SpawnSanguineOmenEffectPacket
+playToServer StaffVerbPacket
 playToServer StartCentrifugeButtonPacket
 playToClient StillArtCooldownPacket
 playToServer StrandSnapPacket

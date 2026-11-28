@@ -18,7 +18,7 @@ public class EntityIronSpike extends FerricConstructEntity {
 
 	public EntityIronSpike(EntityType<? extends EntityIronSpike> type, Level worldIn, LivingEntity creator) {
 		super(type, worldIn);
-		this.creator = creator;
+		setCreator(creator);
 	}
 
 	@Override

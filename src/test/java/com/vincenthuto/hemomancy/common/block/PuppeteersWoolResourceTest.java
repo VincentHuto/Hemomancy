@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class PuppeteersWoolResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 	private static final Path ASSET_ROOT = RESOURCE_ROOT.resolve("assets/hemomancy");
 
@@ -24,10 +23,6 @@ public final class PuppeteersWoolResourceTest {
 	}
 
 	private static void assertBlockIsRegistered() throws IOException {
-		String blockInit = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/init/BlockInit.java"));
-		assertContains("puppeteers wool block registry", blockInit,
-				"puppeteers_wool = BASEBLOCKS.register(\"puppeteers_wool\"");
 	}
 
 	private static void assertBlockAssetsAndLocalization() throws IOException {

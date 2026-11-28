@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,9 +39,11 @@ import java.util.UUID;
  * their Fane's heart and their pledged recruit.
  *
  * <p>ARRANGE lines are labelled: blood top-ups, tools, the outpost residents, the pome ripening and the steps the
- * GameTest server cannot host (the Chamber of Will return, the Vesper ordeal, Gardens travel), each logged as proof
- * owed. The Bloom of the Qliphoth is level-global, so each road runs in a batch of its own. Required = false until
- * the run has been stable for a few runs.
+ * GameTest server cannot host (Gardens travel, the Vesper fight itself), each logged as proof owed. The Chamber of
+ * Will rite's visit and its paired-chair return and the Vesper ordeal's entry and victory are played for real; after
+ * that round trip the player is in the level's entity storage, as a real player is, no longer the harness's
+ * out-of-level player. The Bloom of the Qliphoth is level-global, so each road runs in a batch of its own.
+ * Required = false until the run has been stable for a few runs.
  */
 @GameTestHolder("playthrough_validation")
 @PrefixGameTestTemplate(false)
@@ -75,7 +78,8 @@ public final class PlaythroughLateRunGameTests {
 
 	/**
 	 * D5 to D8 Silentium: as the Apotheos road to the choice, then silence chosen, the Severance cut, the Vesper
-	 * victory (ARRANGE: the ordeal is in the Chamber of Will), the Memory delivered and drawn in, and a Saint
+	 * ordeal entered in the Chamber of Will and won (the fight itself is the review client's), the Memory delivered and
+	 * drawn in, and a Saint
 	 * mausoleum's ward crossed.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = LATE_TICKS, batch = SILENT_BATCH, required = false)
@@ -107,6 +111,11 @@ public final class PlaythroughLateRunGameTests {
 			if (p.count(tool) == 0) p.give(new ItemStack(tool)); // ARRANGE: the D0-D5 run carries both
 		}
 		PlaythroughStates.blood(p, 1.0E7D); // ARRANGE: a rested pool
+		// ARRANGE: the Blood Lust set a D5 wears (the Crimson Vestment chain, crimsonVestmentAndAssumedLimb, ends in it).
+		p.wear(EquipmentSlot.HEAD, new ItemStack(ItemInit.blood_lust_helm.get()))
+				.wear(EquipmentSlot.CHEST, new ItemStack(ItemInit.blood_lust_chest.get()))
+				.wear(EquipmentSlot.LEGS, new ItemStack(ItemInit.blood_lust_legs.get()))
+				.wear(EquipmentSlot.FEET, new ItemStack(ItemInit.blood_lust_boots.get()));
 		// ARRANGE: a netherite sword for the rite ordeals' puppeteers (the harness's attack applies its damage).
 		if (p.count(Items.NETHERITE_SWORD) == 0) p.give(new ItemStack(Items.NETHERITE_SWORD));
 		return p;
@@ -122,7 +131,7 @@ public final class PlaythroughLateRunGameTests {
 		clock.then(() -> talkRound(helper, p, "D5 start"))
 				.segment("D5 line and Fane", c -> PlaythroughIlluminatusGameTests.chain(helper, p, c))
 				.then(() -> {
-					recruit[0] = recruit(helper, p);
+					recruit[0] = riteHelper(helper, p);
 					boundary(helper, p, PlaythroughStates.Checkpoint.COVENANT_D5);
 				})
 				.segment("D5 to D6", c -> PlaythroughSanctifiedGameTests.chain(helper, p, c))
@@ -134,15 +143,19 @@ public final class PlaythroughLateRunGameTests {
 				.then(() -> boundary(helper, p, PlaythroughStates.Checkpoint.CHOICE_PENDING_D7));
 	}
 
-	/** The line's pledged recruit, summoned into the Fane by the D5 chain: the one Vicar it pledged. */
-	private static Entity recruit(GameTestHelper helper, PlaythroughPlayer p) {
+	/**
+	 * The line's rite helper for the Vigil and the Archon rite: a successor working in the Fane (ARRANGE: the Hematic
+	 * Succession rite that makes one is the succession suite's). The Vicar the D5 chain pledged stays at his outpost
+	 * and never holds a station (NQ-10-5 A, 2026-11-25), so a solo line needs one.
+	 */
+	private static Entity riteHelper(GameTestHelper helper, PlaythroughPlayer p) {
 		Bloodline line = PlaythroughStates.lineOf(p);
 		helper.assertTrue(line != null, "the D5 chain leaves a line");
-		List<Entity> pledged = helper.getLevel().getEntities((Entity) null, helper.getBounds().inflate(16.0D),
-				entity -> line.hasNpcMember(entity.getUUID()));
-		helper.assertTrue(pledged.size() == 1, "the line has one pledged recruit in the Fane, found " + pledged.size());
-		PlaythroughLog.note(helper, "late run", "the pledged recruit is " + PlaythroughPlayer.describe(pledged.get(0)));
-		return pledged.get(0);
+		helper.assertTrue(line.getNpcMemberCount() == 1, "the D5 chain pledged one outpost Vicar, found "
+				+ line.getNpcMemberCount());
+		Entity successor = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 2, 22), p);
+		PlaythroughLog.note(helper, "late run", "the line's rite helper is " + PlaythroughPlayer.describe(successor));
+		return successor;
 	}
 
 	// =================================================================================================================
@@ -152,8 +165,8 @@ public final class PlaythroughLateRunGameTests {
 	/** Between bands: the checkpoint, the pack and pool, the teachers talked to, then the floor cleared. */
 	private static void boundary(GameTestHelper helper, PlaythroughPlayer p, PlaythroughStates.Checkpoint checkpoint) {
 		PlaythroughStates.assertAt(helper, p, checkpoint);
-		PlaythroughLog.note(helper, "late run", checkpoint + " reached; blood " + Math.round(p.blood()) + " mL; carried "
-				+ carried(p));
+		PlaythroughLog.note(helper, "late run", checkpoint + " reached; blood " + Math.round(p.blood()) + " mL; health "
+				+ p.player().getHealth() + "; carried " + carried(p));
 		talkRound(helper, p, checkpoint.toString());
 		clear(helper, p);
 	}
@@ -197,6 +210,10 @@ public final class PlaythroughLateRunGameTests {
 		Set<UUID> keepEntities = new HashSet<>();
 		Bloodline line = PlaythroughStates.lineOf(p);
 		if (line != null) {
+			for (var resident : com.vincenthuto.hemomancy.common.entity.npc.harbinger.succession.SuccessionSavedData
+					.get(level).residents.values()) {
+				if (resident.bloodline.equals(line.getBloodlineUUID())) keepBlocks.add(BlockPos.of(resident.workplace));
+			}
 			for (Entity entity : level.getEntities((Entity) null, helper.getBounds().inflate(8.0D),
 					entity -> line.hasNpcMember(entity.getUUID()))) {
 				keepEntities.add(entity.getUUID());

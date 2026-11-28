@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.client.screen.overlay.bloodhud;
 
+import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.Rect;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -50,6 +52,17 @@ public final class HudBinding {
         binding.backTrappedSky(silhouette);
         binding.measureHeights();
         return binding;
+    }
+
+    /**
+     * A binding grown round {@code seats} on a {@code width} by {@code height} art grid: each seat is grafted with
+     * lattice, so the band rings them as it rings the HUD's parts and the lattice shows wherever the seats' own art
+     * does not cover it (the moveset panel's cells sit in it).
+     */
+    public static HudBinding seated(int width, int height, List<Rect> seats, BindingArt art) {
+        HudSilhouette silhouette = HudSilhouette.of(width, height);
+        for (Rect seat : seats) silhouette.fillRect(seat.x(), seat.y(), seat.w(), seat.h());
+        return build(silhouette, art);
     }
 
     /**

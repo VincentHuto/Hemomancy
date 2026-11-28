@@ -47,6 +47,12 @@ public class ConjurationManip extends BloodManipulation {
 			player.displayClientMessage(Component.translatable("message.hemomancy.conjuration_manip.your_living_staff_is_planted_in").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
 			return;
 		}
+		// Seated in a Staff Cradle, the Staff is on the bench: no second Staff, no moveset (2026-11-27).
+		if (item.get() == ItemInit.living_staff.get() && player instanceof ServerPlayer seatedBy
+				&& com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffCustody.seated(seatedBy)) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.staff_cradle.staff_seated").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+			return;
+		}
 		if (heldItemMainhand.isEmpty()) {
 			if (item.get() == ItemInit.living_staff.get()
 					&& LivingArsenalInventoryGuard.summonOrRecoverStaff(player, heldItemMainhand)) {

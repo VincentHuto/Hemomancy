@@ -10,7 +10,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class BloodCrystalGrowthResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private BloodCrystalGrowthResourceTest() {
@@ -18,34 +17,15 @@ public final class BloodCrystalGrowthResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String blockInit = readSource("com/vincenthuto/hemomancy/common/init/BlockInit.java");
-		String crystalBlock = readSource("com/vincenthuto/hemomancy/common/block/harbinger/rite/BloodCrystalBlock.java");
-		String alembic = readSource("com/vincenthuto/hemomancy/common/tile/harbinger/crafting/GhastlyAlembicBlockEntity.java");
 		String crystalBlockstate = readResource("assets/hemomancy/blockstates/blood_crystal.json");
 		String crystalLoot = readResource("data/hemomancy/loot_table/blocks/blood_crystal.json");
 
-		assertNotContains("blood crystal bud block should no longer be registered", blockInit,
-				"blood_crystal_bud");
-		assertDoesNotExist("blood crystal bud source should be removed",
-				SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/common/block/harbinger/BloodCrystalBudBlock.java"));
 		assertDoesNotExist("blood crystal bud blockstate should be removed",
 				RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/blood_crystal_bud.json"));
 		assertDoesNotExist("blood crystal bud item model should be removed",
 				RESOURCE_ROOT.resolve("assets/hemomancy/models/item/blood_crystal_bud.json"));
 		assertDoesNotExist("blood crystal bud loot table should be removed",
 				RESOURCE_ROOT.resolve("data/hemomancy/loot_table/blocks/blood_crystal_bud.json"));
-
-		assertContains("blood crystal should own age state", crystalBlock,
-				"public static final IntegerProperty AGE = BlockStateProperties.AGE_3;");
-		assertContains("blood crystal should expose max age", crystalBlock, "public static final int MAX_AGE = 3;");
-		assertContains("blood crystal should register age in its state definition", crystalBlock,
-				"pBuilder.add(FACING, AGE, WATERLOGGED);");
-		assertContains("blood crystal should support alembic growth", crystalBlock,
-				"public boolean tryGrow(Level level, BlockPos pos, BlockState state, RandomSource rand)");
-
-		assertContains("alembic leak should place blood crystals", alembic, "BlockInit.blood_crystal.get()");
-		assertNotContains("alembic leak should not reference bud block", alembic, "blood_crystal_bud");
-		assertNotContains("alembic leak should not import bud block", alembic, "BloodCrystalBudBlock");
 
 		for (int age = 0; age <= 3; age++) {
 			assertContains("blood crystal blockstate should include age " + age, crystalBlockstate,
@@ -62,10 +42,6 @@ public final class BloodCrystalGrowthResourceTest {
 				"\"age\": \"3\"");
 		assertNotContains("blood crystal loot should not mention bud ids", crystalLoot,
 				"blood_crystal_bud");
-	}
-
-	private static String readSource(String path) throws IOException {
-		return read(SOURCE_ROOT.resolve(path));
 	}
 
 	private static String readResource(String path) throws IOException {

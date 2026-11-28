@@ -25,6 +25,8 @@ public final class ClientReloadListenerRegistrar {
             QliphothBloomRenderer.clearCaches();
             FaneBoundaryRenderer.clearCaches();
             if (BloodVolumeOverlay.instance != null) BloodVolumeOverlay.instance.clearCaches();
+            com.vincenthuto.hemomancy.client.screen.overlay.MovesetOverlay.clearCaches();
+            com.vincenthuto.hemomancy.client.screen.skilltree.util.MemoryIconFrames.clearCaches();
         });
         event.registerReloadListener(com.vincenthuto.hemomancy.client.screen.dialogue.DialogueBriefs.INSTANCE);
     }

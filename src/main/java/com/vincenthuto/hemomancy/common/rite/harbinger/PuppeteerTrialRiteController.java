@@ -66,6 +66,15 @@ public final class PuppeteerTrialRiteController {
 			if (notify) caster.displayClientMessage(Component.translatable("hemomancy.summon.trial.already_known"), true);
 			return false;
 		}
+		// D-31 widened (2026-11-25): a professor holds no ordeal for a player the troupe turns away, whatever key they
+		// carry from before; the professor's own line says so.
+		var ordealOf = com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealProfessor.forSummon(summonName);
+		if (ordealOf.isPresent() && !com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.serves(caster,
+				ordealOf.get().role(), com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.Service.ORDEAL)) {
+			if (notify) caster.displayClientMessage(Component.translatable(
+					com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.rejectionKey(ordealOf.get().role())), false);
+			return false;
+		}
 		if (!com.vincenthuto.hemomancy.common.mission.circus.CircusCurriculum.mayBeginOrdeal(summonName,
 				HemoCapabilityAccess.getPlayerDegreeNumber(caster),
 				com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusApprenticeshipProgress.instructionSatisfied(caster, summonName), known)) {

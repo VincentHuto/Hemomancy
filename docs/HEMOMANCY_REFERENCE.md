@@ -1,5 +1,1153 @@
 # Hemomancy - Developer Reference
 
+## Weapon forms in the moveset, grips on the radial (2026-11-28, the owner's design)
+
+Approved and built the same day (`docs/superpowers/specs/2026-11-28-weapon-forms-in-the-moveset-design.md`; builders'
+calls in `.superpowers/sdd/2026-11-28-weapon-forms/ledger/`). A Living weapon form is the Temper's weapon, a second stance
+of the Temper set at the Staff Cradle. Protocol 69 (`FormFlickPacket` in, `BloodVerbKeyPacket` out).
+
+- **The table** (`FormFlickRules.formFor`). Animus `conjure_blade`, Flammeus `conjure_torch`, Congeatio `conjure_flail`,
+  Ferric `conjure_axe`, Ductilis `conjure_crossbow`, Lux `conjure_spear`, Tenebris `conjure_claws` (each a graft, Degree
+  1), Mortem `conjure_sickle` (Vesper's memory, Degree 7 to 8: kept endgame by the owner, "to feel special"); plain blood
+  none. Before Vesper a Mortem moveset has "no form yet" (`flick_form_veiled`) and nothing draws or names the Sickle.
+- **G** (`KeyMappings.movesetFlick`, `key.hemomancy.moveset_flick.desc`, read in `MovesetFlickInput`; `FormFlickPacket`,
+  unit codec, `ServerboundGuards.activePlayer`, `ServerboundRateLimiter` 2 ticks; `FormFlick.press`). Out: 20 mL
+  (`FLICK_ML`; Weapons Master `WEAPONS_MASTER_STEP_ML` 4 less a level to `FLOOR_ML` 4; the fifth ring
+  `RING_FIVE_DISCOUNT_ML` 2 less to `RING_FIVE_FLOOR_ML` 2; `SkillPointHelper.getLivingStaffFlickCost`) through
+  `BloodAccounting.pay` (`living_staff_flick`, TOOL) and 1 Temper of the school (`FLICK_TEMPER`) through
+  `TemperCharge.plan(..., CAST, 1)` / `commit`; dry, the price takes the cast's cost multiplier, never refused. Short of
+  the price it refuses ("not enough blood to reshape"). Back: free (`LivingStaffWeaponFormHelper.restoreMainHand`).
+  `LOCKOUT_TICKS` 10 between any two flicks (server session map `LAST_FLICK` cleared through
+  `TransientServerStateEvents`; the client's guess `FormFlick.predictPress`). Order of refusals: planted, seated, no
+  Staff, locked, (form out: back), no Temper, no form, not learned (`flick_graft_<form>`). The flick sets the weapon
+  grip. The HUD's form cell (`MovesetHudLayout.form`, under the movement slot) shows the form, its reason or lockout
+  (`FormFlick.readiness`), and while it is out the heavy cell names its finisher (`hud.hemomancy.moveset.finisher.*`).
+- **The stance.** `Moveset.activeTemper` is the Cradle's Temper always (`cradleTemper`); with a form out
+  (`Moveset.formOut`) `activeFamily` is empty, so the Cradle's heavy family steps aside and returns on the flick back.
+  Light and heavy are the item's own; guard and movement are the school's (`FormGuard`; the Sickle `KeepsItsSneakUse`).
+  Every Staff-return path is unchanged.
+- **Finishers** (no blood; damage through the school prepare and commit and the damage stages):
+  - Blade: `living_blade` at full charge on 3 Pressure ruptures, `SchoolStateRules.ruptureDamage` (2 a level), only
+    while the Blade is unleashed (`LivingBladeItem.wieldsUnleashed`; BM-151, the owner's ruling of 2026-11-28); a tame
+    hit lays Pressure and never ruptures.
+  - Torch (`LivingTorchItem.damageCone`, `LivingTorchBreathRules`): a body already Searing on the first pulse of a breath
+    to reach it takes a flare (`living_torch_flare`, EXPLOIT_STATE): 2 a second of Searing left, counted to 5 seconds;
+    the Searing is spent and none laid by that pulse; a body lit by the same breath never flares in it (`REACHED`,
+    cleared and logged out through the hub).
+  - Flail (`LivingFlailRules.shatterDamage`): the thrown head on 3 Rime or more: 5 + 4 x charge + 1.5 a level past three
+    (to five); Rime spent, none laid.
+  - Axe (`LivingAxeRipRules.ripDamage`, `LivingAxeItem.isUnleashed`): an unleashed swing (main hit and sweep) on a
+    needled body, 3 a needle, `LodgedNeedles.spendAll`; Lodestone stays.
+  - Crossbow (`LivingCrossbowChain.run`, `LivingCrossbowChainRules`): the struck body's Disrupted before the bolt
+    (`LivingCrossbowCombatEvents.readCharge`) and every Disrupted body reached are spent for one hop a level
+    (`HOPS_PER_DISRUPTED_LEVEL`), to `MAX_CHAIN_HOPS` 8; a Disrupted body is taken before a plain one; hops past the plain
+    three land only on Disrupted bodies, at no less than `CONDUCTED_HOP_MULTIPLIER` 0.5 of the bolt, laying no level. The
+    plain chain is three hops at 75, 50 and 25 percent.
+  - Spear (`LivingSpearLunge`, `LivingSpearLuxRules`; a `@WrapOperation` in `MixinLivingEntity.checkAutoSpinAttack`, both
+    sides): the lunge passes up to `LUNGE_MAX_PASSES` 4 Illuminated bodies, each struck once for the spear's damage +
+    `LUNGE_LIGHT_STRIKE` 6 (`living_spear_lunge`) and its light spent; a plain body stops it. A player's lunge is moved
+    by their client between server ticks, so the server also sweeps from where the lunge stood last tick to where it
+    stands now (`SERVER_LAST`, set in `begin`, cleared with the session and at logout) and strikes the lit bodies on
+    that path, nearest first (`theServerStrikesALitBodyOnThePathTheClientMovedTheLungeAlong`).
+  - Sickle (`LivingSickleDrainEvents`, `LivingSickleCombatRules.drainHeal`): a player's Blood Hook on a body already
+    Necrotic drains its banked Necrosis (the catch's share included, at most 6), spent with no release, and heals the
+    caster as much through `Player.heal` (the heal stage).
+  - Claws (`LivingClawsCombatEvents`, `LivingClawsRules`): with the Claws in hand, a rake on an Obscured, harmable body
+    from within 60 degrees of its back is a vanilla critical (`CriticalHitEvent`, x1.5 or better) and spends the
+    Obscured once it lands.
+  The first four go through one hook, `LivingFormFinishers.prepare` / `landed`, the last branch of
+  `SchoolCombatEvents.prepare`'s payoff chain (it claims the root; no reaction or Ferric shatter on that hit). Cues are
+  existing toolkit forms; after the client stills the Axe's rip was made bolder (`LivingAxeRipRules` radius 1.0 + 0.35 a
+  needle over 20 ticks, a blood splash thrown back toward the wielder) and the Crossbow's conducted hops draw a heavier
+  12-tick bolt with a fork (`DuctilisLightningEffects.conductedArc`). At the owner's request (2026-11-28) the Crossbow
+  and the Claws were made louder: each chain hop's cue is shown `LivingCrossbowChainRules.HOP_CUE_TICKS` (3) after the
+  one before (the hops still strike at once, `DuctilisLightningEffects.later`), a conducting body takes a twin-stranded
+  bolt, a bolt struck down onto it and a star of bolts out of it (`DuctilisLightningEffects.discharge`), Ductilis's
+  `CAST_IMPACT` at weight 2, a nerve burst and ring, and the `saltatory_conduction` cast event pitched up a step a hop;
+  the blindside draws two crossing `UMBRA_SLASH` rakes on the back, Tenebris's `CAST_IMPACT` (melee, weight 2), an
+  `UMBRA_MIST` puff and the Umbral Rend tear, and sounds the `umbral_rend` cast event low over the bite. No new sound
+  file was sourced.
+- **The owner's rulings (2026-11-28).** The form is the Temper's stance on G; Y is removed and grips and cell hands
+  change on the inner ring; Ferric's form is the Axe, the pickaxe retired and Hewing at Degree 1; Mortem's form stays
+  endgame (the Sickle is Vesper's reward, "to feel special" and "a bit of fun mystery"); the finisher table approved as
+  written. They supersede CL-2's verb key, RV-29 (the key conjures and dispels the hand) and CB-25's swap toll (the
+  250 mL hot swap). Recorded under "Rulings that bind" in `MANIPULATIONS_AND_CASTING.md`.
+- **Off the radial and the Reliquary.** `ReliquaryPool.kind` is `NONE` for a form (`Kind.WEAPON_FORM` removed), so
+  `EntryEquip` refuses it, the cycle key and `RadialSelection.choose` skip it, learning never equips it and
+  `KnownManipulationUpkeep.putDownUnequippable` puts an old save's equipped form down at login (still known).
+  `StaffWeaponFormManip` casts nothing. Removed: the 250 mL hot swap (`applySelection`, `toggleSelectedForm`,
+  `chargeHotSwapCost`, the `living_staff_hot_swap` Source and its rules constants).
+- **The inner ring** (the verb key Y, `BloodVerbKeyPacket`, `VerbSelection.press` and `toggle` removed;
+  `VerbSelection.choose` and `pickStaff`, tooltips from `InnerRingHint`). With the Staff in hand: a verb opens the grip
+  (a form out goes back first); the Living Staff slice takes the weapon grip from the open grip, dismisses the Staff
+  from the weapon grip (`ConjurationManip.dispelHeld`, 90% back) and brings a form back in the weapon grip; with no
+  Staff the slice conjures it (a cell hand in hand is let go first). Without the Staff: a verb with an empty hand
+  conjures its hand, the other verb turns it, the same verb lets it go.
+- **The pickaxe retired.** The Living Pickaxe, `conjure_pickaxe` and their assets went to
+  `removed_assets/2026-11-28-weapon-forms/living-pickaxe/`; `LivingStaffBondHelper.ensureConjurePickaxeKnown` is gone.
+  Hematic Hewing is Mediocritas (Degree 1, align level 10), its ring tiers and price by hardness unchanged; it hangs
+  from Conjure Staff on the tree and Lode Draw from it. 122 manipulations are registered.
+
+## Every moveset fallback is visible (2026-11-27, the owner's decision)
+
+A slot still resolves the Cradle family's move, then the active Temper's school move, then plain blood, and a school
+move that cannot answer still declines to plain blood. Now that is shown. `Moveset.readiness(player, slot)` asks the
+answering move (movement: `MoveStrike.readiness`; guard: its Sculpting's `HeldReadiness` plus whether it claims the aim)
+on both sides, by its own press or claim rule; nothing about how a move plays changed.
+
+- **HUD.** A not-ready cell keeps the school icon at 0.4 alpha with a rest swept on it, the plain move that will answer
+  small in its top-right corner, and its reason in a new row under the slots (since BM-154, 2026-11-28, two label lines, 12 GUI pixels: the reasons stand side by
+  side when they fit, else smaller, else stacked, else in their `.short` lines, so each reads in full at GUI scales 2 to
+  4; the panel frame is 79 GUI pixels high). Reasons: needs shade (Umbral Step, Void Shroud), re-forming (a spent slip, 60 ticks),
+  in the air (Updraft, Glacial Course), in water (Glacial Course, Gravewalk), no ground (Gravewalk), hold in the air
+  (Radiant Wake, whose press is always the rush), aim at a block (Glacial Rampart), no floor near (Hematic Slab), no foe
+  near (Iron Retort, 6 blocks), nothing to push (Ferric Recoil, 4 blocks), no charged body and can't run now (Saltatory
+  Conduction), pledge resting (Dead Pledge's 40-tick re-raise wait), low blood (a press short of its price), cooling.
+- **Look.** A fallback press plays plain blood's rush (its cue and Blood Rush's sound); a client draws a not-ready guard's
+  hold as the plain block (pose, pace, shield, no school reticle or stream). One action-bar line names the move and the
+  reason ("Umbral Step: needs shade"), at most once every 80 ticks a slot, never for the Wake's plain press.
+- **Tests.** `MoveReadinessTest`, `MovesetHudLayoutTest`, `MovesetReadinessGameTests` (strand suite). Design and calls:
+  `docs/MANIPULATIONS_AND_CASTING.md` "Readiness: every fallback is visible"; play row PR-44.
+
+## Ductilis's one charge: a stacking Disrupted that arcs (2026-11-27, the owner's ruling)
+
+The owner made Ductilis's two overlapping ideas one (records `.superpowers/sdd/2026-11-27-ductilis-charge/progress.md`).
+Uncommitted. Protocol unchanged (68): the school-state compound only lost its `conductiveUntil` key. Every number is in
+the pure `common/manipulation/ductilis/DuctilisChargeRules` and is a first value (play-and-tune rows DU-1 to DU-6 in
+[OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)). Summary and ruling: [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md)
+"Rulings that bind", "Ductilis's one charge".
+
+- **Disrupted stacks.** Levels 1 to 3, 5 for a caster in a full Edacious set (`SchoolStateRules.cap`, `stacks`), lasting
+  120 ticks (`DURATION_TICKS`, `SchoolState.DISRUPTED.duration`), refreshed by every landed level and by a hit on a full
+  stack. A new level stamps the entry's `lastBuild`; the 10 ticks after it are the interrupt (`SchoolStates.interrupted`,
+  read by `Paralysis.blocksActions` and the per-tick hold in `SchoolCombatEvents.tick`), so the rest of the state only
+  slows. Callers' old 10-tick Disrupted durations are ignored: the state always holds its own span. Depth reads its
+  levels (`SchoolStateRules.depth`), so Gorge and the Sheolic charges count them.
+- **The slow.** Each level takes 15 percent off the body's pace (`pace`): a player's attack speed through the effect's
+  `ATTACK_SPEED` modifier (scaled by level), a player's cast cooldowns stretched by `stretchCooldown` in
+  `BloodManipulation.startCooldown`, and a mob's melee swings, a share of which are lost through a debt on the state's
+  meter (`SchoolStates.losesSwing` from `MixinParalysisMobAttack`; `Swing`). Held channel pulses and entity casts are not
+  slowed.
+- **The arc** (`SchoolHitHelper.tryTriggerConductiveArc`, `arc`). A direct hit carrying Ductilis (primary or secondary;
+  `arcsFrom`) on a body that was charged before the hit (any level of Disrupted, or Ferric's Lodestone, Ductilis's
+  reaction) strikes up to 3 other bodies within 5 that the caster may harm (`ManipulationCombatHelper.canHarmFor`, so
+  never their allies, pets or puppets) and that the struck body can see, nearest first, for 2 reaction damage (3 for a
+  full Phantasmal set), and lays one level of Disrupted on each. A body at a full stack for the caster's cap is a full
+  conductor and reaches 4. Arc hits are reactions and never arc again. One body arcs no sooner than 15 ticks after its
+  last (`SchoolCombatState.lastArc`, not saved). The jumps are drawn as one charge travelling body to body, nearest
+  first. The arc spends nothing; the signal run no longer spends a mark.
+- **Full stack.** Reaching a full stack from below it paralyses the body for 30 ticks (20 on a player) through
+  `Paralysis.apply`, at most once in 100 ticks a body (`fullStackParalysedAt`, not saved). A boss carries the levels and
+  conducts, but is never interrupted, slowed or paralysed; a Paralysis aimed at a boss lays a level instead.
+- **The Conductive Mark.** The `conductive_mark` effect, `ConductiveMarkMirror` and `SchoolCombatState.conductiveUntil`
+  are removed (to `removed_assets/2026-11-27-ductilis-charge/`, with the effect icon and the dead lang key). The memory
+  stays an R cast (and its Drudge and entity cast): two levels at once (`MARK_LEVELS`) and a stronger arc from them, 4 a
+  body (`SchoolHitHelper.markArc`). What laid the mark now lays levels: the arc tap's closed circuit one more
+  (`SynapticArcRules.CIRCUIT_CHARGE_LEVELS`), the sheath's striker one (`SanguineSheathRules.STRIKER_CHARGE_LEVELS`),
+  Hemolymphal Pulse one on the wounded, a Command puppet's victim one (`NerveCommandGestures.PUPPET_CHARGE_LEVELS`), a
+  Living Circuit strike one, and Ductilis living-weapon and Will melee hits their ordinary level.
+- **Charge** is any level of Disrupted (`SchoolStates.charged`), read by the signal run (both sides, from the synced
+  state), the Current, `ConductionManager.conductive` and the Sheolic charges.
+- **Lux and Ferric hits no longer fire the arc.** Ferric's opposite-school row stays `Kind.ARC` in `SchoolReactionRules`
+  (the reaction is left to the arc), so a plain Ferric hit on a Disrupted body reacts with nothing; a Ferric hit that
+  carries Ductilis as its secondary (Ferric Spikes' forks) still arcs. A Current pulse's hit on a link that is already
+  charged is a Ductilis hit on a charged body and arcs too, inside the body's 15-tick pace.
+- Tests: `DuctilisChargeRulesTest`; `DuctilisChargeGameTests` (`strand_validation`); in `SchoolCombatGameTests`,
+  `theConductiveArcIsDuctilissOwnAndBitesHarderInTheSet` and `luxAndFerricHitsFireNoArc`.
+
+## The moveset at the Staff Cradle, the radial for R (2026-11-27, the owner's correction)
+
+The owner corrected the Staff Cradle the day it was built (design
+[`superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md`](superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md),
+which supersedes the ring, the four pins and every radial or key path that changed the moveset; records
+`.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/` `model`, `cradle-screen`, `radial`, `teaching`,
+`integration`). Uncommitted. Protocol 68 (`CradleMovesetPacket` added; `StaffRingPacket` and `PinAuxiliaryPacket`
+removed). His lines: the Staff Cradle sets what the Staff does by default, the moveset chosen by Temper with its unlocked
+variations tweaked (Blood Needle against Blood Needle Fan), taking no slots on the radial; the Mnemonic Reliquary sets the
+manipulations usable by selecting them on the radial and tapping R; the radial is tied to no key; nothing set at the
+Reliquary or selected on the radial changes the moveset, which changes only at the Cradle ("Cradle only"). Summary:
+[MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "The moveset is set at the Staff Cradle; the radial is for R".
+
+- **State.** On `IKnownManipulations`, beside the family variants: `movesetTemper` (null = plain blood, the default) and
+  `movesetHeavies` (Temper to family id), saved in the `movesetState` compound, copied on death (`setCapa`), synced in
+  `KnownManipulationServerPacket`. An unknown Temper name reads as none; old `auxiliaryPins` and `selectedTool` keys are
+  ignored. The one radial selection is `getSelectedMemoryRef` (blank is "No Selected").
+- **Resolution** (`Moveset`, `CradleMoveset`, pure `CradleMovesetRules`). `activeTemper`: the Cradle's (since 2026-11-28 also
+  while a weapon form is out, when `activeFamily` is empty); empty for an onlooker. `activeFamily`: the chosen heavy if it is a known heavy family of
+  that Temper (`Moveset.heavyFamily`: registered, not a form, not a weapon form, not a plain-blood or movement-part
+  owner, its kit or a form's fills `HEAVY`); else the first known heavy family of that Temper the player learned (learning
+  order, so learning another away from the Cradle never changes the heavy); else plain blood's whip. The whip is chosen by storing
+  `blood_lash`, and only Animus may (`Moveset.choosesPlainWhip`). A slot asks the family's kit (through its variant),
+  then the Temper's known school moves, then plain blood, as before.
+- **Payload.** `CradleMovesetPacket` (`cradle_moveset`): an active player, the Cradle menu open with their Staff seated,
+  once a tick, then `CradleMoveset.request` with `TEMPER`, `HEAVY` or `ACTIVATE` (both at once). Choosing a heavy does not
+  change the Temper; any Temper may be made active. Refusals are lang keys
+  (`message.hemomancy.moveset.cradle.*`). `ChooseFamilyVariantPacket` keeps its seated-Cradle gate.
+- **The radial and R.** The Reliquary equips into the radial's pool what `ReliquaryPool` allows (`CASTS`,
+  `TOOL` for a tool memory that answers only when selected, `UnaskedSculptings.selectedOnly`; `NONE` is never
+  equipped) through `EntryEquip.request(player, key, equip)` against `ManipSlotHelper.getMaxSlots` (3, plus half the
+  Degree, plus the slot skill, at most 9); unequipping the selected entry clears the selection; a learned equippable
+  memory auto-equips when there is room. `RadialSelection.choose(index)` / `NOTHING`; `cycle` steps every equipped
+  entry, Thelemic ones too, and wraps. `SelectedCasts.use` casts the one selection if it is equipped and casts on R:
+  quick, charged, continuous, passive, the Avatar and Thelemic memories (sneak and R arms overexertion); since 2026-11-28 a
+  weapon form is never equipped, and G flicks it (the section at the top). `UseManipKeyPacket` is `(action, charge)`, `EquipManipulationPacket`
+  `(name, equip)`; the G key's mapping is unregistered. `SculptingDispatcher.selectedTool` is the selection when it has a
+  verb Sculpting; `VerbSelection.choose` puts the selection down. Upkeep puts down only equipped entries the Reliquary
+  could not equip now.
+- **Screens.** The Cradle (`StaffCradleScreen`, pure `StaffCradleLayout`, panel 420 by 236): nine Temper cells (18 px,
+  three a row, 22 / 19 pitch, `TEMPER_NAME_Y` 77), the heavy families four a row from `HEAVY` header 90 (up to three
+  rows), variant cells four a row (up to two rows), status lines to the column's foot; right, "What your Staff does"
+  over the controls map (`MAP_TOP` 52) from `MovesetPreview.of(player, temper, heavy)` and a three-line note. The radial
+  (`RadialChooseManipScreen`) lists the equipped Noetic memories in `ManipulationWheelOrder`, then each vascular
+  section's equipped Thelemic memory; its idle centre reads "<R's key> casts <name>" (with its cooldown) or "Nothing
+  selected". The Reliquary counter reads "On the radial n / max". The moveset HUD (`MovesetHudLayout`) has one selected
+  cell under the first slot and a name well beside it, R's bound key in the cell's corner.
+- **Removed** to `removed_assets/2026-11-27-moveset-at-the-cradle/`: `StaffRing`, `StaffRingRules`, `StaffRingPacket`,
+  `AuxiliaryPin`, `AuxiliaryPins`, `PinAuxiliaryPacket`, `ToolRing`, `AuxiliaryPinsTest`, `StaffRingRulesTest`,
+  `MovesetPinGameTests`, `MovesetToolRingGameTests`, the interim Cradle screen and its ring layout, and the dead lang keys
+  (`integration/removed-lang-keys.json`). `StaffCradleMenu` data is only `DATA_SEATED`.
+- **Tests.** JUnit `CradleMovesetStateTest`, `CradleMovesetRulesTest`, `ReliquaryPoolTest`, `StaffCradleLayoutTest`,
+  `MovesetHudLayoutTest`; GameTests `MovesetCradleGameTests` and `MovesetRadialGameTests` (`strand_validation`),
+  `StaffCradleGameTests` (`theMovesetIsSetOnlyWithTheStaffSeated`,
+  `theReliquaryEquipsAFamilyForItsRCastWithoutTouchingTheMoveset`). Runs: `test` 6,921; `runStrandGameTestServer` 449 of 449 required; `runGameTestServer` 2,446 of 2,446 required; the playthrough suite 439 of 439 required with the same 10 optional failures.
+
+## The Staff Cradle (2026-11-27)
+
+Ruled by the owner on 2026-11-27 and built the same day (design
+[`superpowers/specs/2026-11-27-staff-cradle-design.md`](superpowers/specs/2026-11-27-staff-cradle-design.md); record
+`.superpowers/sdd/2026-11-27-staff-cradle/progress.md`, task ledgers `ledger/mechanics`, `reliquary`, `cradle-screen`,
+`teaching`, `integration`, `client`). Uncommitted. Protocol 67 (`StaffRingPacket` added). The owner's lines: the
+Mnemonic Reliquary does Thelemic memories and single Noetic memories on their keys; a new Staff station does the
+moveset and takes the Living Staff's fitting, which leaves the Scarlet Vanity; a family's variant is picked there and
+nothing more; it unlocks about when the Reliquary does; the ring of families has its own count. The rest is the design
+writer's (accepted as a whole) and the builders' (BM-126 to BM-134 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); BM-126,
+BM-129, BM-130 and BM-134 went with the correction). Summary:
+[MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "The moveset is set at the Staff Cradle; the radial is for R".
+
+> Superseded in part on 2026-11-27 by the owner's correction (section above): "single Noetic memories on their keys"
+> and "the ring of families has its own count" are no longer his rulings. The ring, its count and payload, the pins, the
+> Reliquary's refusal of a family off the ring and the screen's ring and known list are gone; the Cradle now sets the
+> Staff's Temper, each Temper's heavy family and each family's variant, and the Reliquary fills the radial for R. The
+> station, the seating and hand-back, the craft, the fitting, the Vanity and the teaching below stand.
+
+- **The craft.** `cardinal_rite/working/staff_cradle` (`making`): Degree 3, `working_greater`, medium Sanguine
+  Formation, braziers 2 Bones, subject a bone block on a hematic iron block over dark lacquer planks (`" K "`, `" T "`,
+  `"LTL"`), feed 100 mL, ceremony `simple` with the Living Staff as focus. `RecipeDegreeGates.needsReliquaryLesson`
+  holds it, like the Reliquary's, for the Mnemonist's Degree 3 lesson. No upgrade tiers. Machine access is the crafted
+  stat (`MachineAccessEvents`). Block `hemomancy:staff_cradle` (pickaxe, stone tool), creative tab Stations after the
+  Reliquary; model from `tools/model_export/staff_cradle.py` (66 elements: dark lacquer plinth on hematic iron cleats,
+  iron bed, bone sill, an iron foot socket and collar on bone uprights, three bone ribs behind; no copper).
+- **Seating.** Using the block seats the user's Living Staff (main hand, else a weapon form in hand back to its Staff,
+  else the first Staff in the pack) and opens `StaffCradleMenu`; no Staff, no menu; one Staff per Cradle. The Staff sits
+  in `StaffCradleBlockEntity` only while its owner has that Cradle's menu open. `handBack()` runs on menu `removed`,
+  block `onRemove`, `setRemoved`, `onChunkUnloaded`, the block entity's tick (owner gone, dead, removed or out of the
+  menu) and logout (`StaffCradleEvents`, before the player saves). It owes the Staff in `SeatedStaffReturns` (SavedData
+  by UUID), delivered by the `PendingDelivery` claim `SeatedStaffReturns.CLAIM` (living player, insertion confirmed,
+  never dropped, login, respawn and 20-tick retries; offline owners at login). Each seating has an id: a return during a
+  chunk unload is remembered until that Cradle loads again, others for `RETURN_MEMORY_TICKS` 12,000, so a stale saved
+  copy is cleared on its next tick and never returned twice. An empty Cradle's update tag still writes `Synced`, so no
+  viewer keeps a ghost Staff. While seated, `LivingStaffCustody.seated` refuses Conjure Staff and weapon forms
+  (`message.hemomancy.staff_cradle.staff_seated`); `LivingStaffCustody.away` is planted or seated.
+- **The ring** (removed the same day by the owner's correction, section above; as first built) (`StaffRingRules`, pure): `BASE_SOCKETS` 2, the third at `THIRD_SOCKET_DEGREE` 4, the fourth at
+  `FOURTH_SOCKET_DEGREE` 6 (`MAX_SOCKETS` 4). Ring entries are `AuxiliaryPins.onRing` (role `RING` and not a family's
+  form: families and weapon forms; not Conjure Staff or other cap-exempt entries). `StaffRingRules.count` over the one
+  carried list: a ring entry takes a socket and, while pinned, a Reliquary slot; anything else not exempt takes a
+  Reliquary slot. `StaffRing` (in `moveset`, names no manipulation) carries ring entries only through `carry` / `drop`
+  / `request` (a form's id carries its family); every other add to the carried list takes its cap from
+  `StaffRing.capFor` (`EntryEquip`, grants, the pickaxe and sickle bonds, the Crude Memory Shard, a Thelemic tincture,
+  `/hemo slots`), and Synaptic patterns check both counts. `StaffRing.settle` runs in the one owner sync
+  (`KnownManipulationEvents.syncPlayerEvent`): `StaffRingRules.overflow` puts down unpinned ring extras, last carried
+  first, never a pinned one. `MnemonicReliquaryProgression.onCapacityChanged` counts the Reliquary only.
+- **The Reliquary's pool** (as first built; since the correction it is the radial's pool, section above) (3, plus half the Degree, plus the slot skill, up to 9, unchanged) now counts pinned Noetic
+  memories, Thelemic memories and ring entries pinned there. `EntryEquip` refuses a ring entry (or a form with no pin
+  asked) not already on the ring (`message.hemomancy.staff_ring.carry_at_cradle`); one on the ring is pinned (the pin
+  asked for, else the first free); unequipping it there only takes its pin. `AuxiliaryPins.pin` refuses pinning an
+  unpinned ring entry with no Reliquary slot free.
+- **Payloads** (as first built; `StaffRingPacket` removed by the correction, protocol 68). `StaffRingPacket(entryId, carry)`: an active player, the Cradle menu open with their Staff seated, once
+  a tick, then `StaffRing.request`. `ChooseFamilyVariantPacket` now needs the same open, seated Cradle and is paced once
+  a tick. Protocol 66 to 67.
+- **The screen** (as first built; the left column was redrawn by the correction, section above) (`StaffCradleScreen`, layout in pure `StaffCradleLayout`): panel 420 by 236, columns 86 / 166 / 150
+  (gutters 3; follow-up 2026-11-27, was 100 / 166 / 134); the seated stack's own model (fitting and growth rings) drawn
+  large down the middle, turned 32 degrees and tilted 8, lit flat, its fitting slot beside the head (menu slot 0 at 208,
+  26; inventory from 97, 152); the ring's sockets from
+  menu data (`DATA_SOCKETS`, `DATA_RING_USED`, `DATA_SEATED`), shut ones barred with their Degree; the known ring entries
+  grouped by Temper, four a row ("Families known"), weapon forms last under "Staff forms", by rank; ring sockets 18 px
+  on a 20 px pitch. The highlighted family's moveset from `MovesetPreview` and `GestureLines` is laid out as the controls
+  (`StaffCradleLayout.slotCell`, from `MAP_TOP` 52): light and heavy side by side as the mouse's buttons (73 by 61 each,
+  a 4 px seam with the wheel between, outer top corners rounded, the heavy's glyph marking an accent), the guard under
+  the heavy with the sneak key's cap (its bound key, "Sneak") under the light and a lead into the guard, the movement
+  along the bottom (150 by 46) on a cap with the movement key's bound name. Each cell: input glyph and short slot name
+  (`screen.hemomancy.staff_cradle.map.*`), the memory's icon in the top right, its name in up to two lines and its
+  gestures in the rest (four lines in a tall cell, three in the movement's), the last cut with an ellipsis and the full
+  lines on hover; dim with the Degree when unlearned. Every memory name fits two lines of 69 px
+  (`StaffCradleLayoutTest`); its real variants
+  (`Moveset.isChoice`) above, locked ones dim with Degree and mastery. Icons are the HUD's, framed by
+  `MemoryIconFrames`. The world renderer `StaffCradleRenderer` stands the seated Staff upright in the socket at 0.8
+  scale.
+- **The fitting** is the `hemomancy:staff_fitting` data component (`Holder<Item>`, persistent and synced) on the Staff.
+  `LivingStaffFittingHelper` (`staffVisualFor(ItemStack)`, 0 none, 9 to 15 the seven fittings; `fittingItem`,
+  `fittingOf`, `fit`, `unfit`, `carry`, `isFitting`, `carriesFitted`). The `staff_visual` item property reads the stack;
+  weapon forms copy the component and keep the Staff inside them (`createWeaponFormStack`); a planted Staff draws the
+  escrowed Staff's own component, sent with the rite (`ActiveRiteData.RiteEntry.withStaffVisual`,
+  `CardinalRiteSync.plantedStaffVisual`, `ActiveCardinalRite.escrowedStaffVisual`); Conjure Staff's recovery keeps the
+  exact stack, and a Staff conjured from nothing is bare. A fitting is cosmetic. Since the follow-up (2026-11-27) every
+  weapon form shows it: `tools/model_export/living_form_fittings.py` works each fitting's motif small onto a collar under
+  the form's head or guard and a pommel cap, painted from the fitting's own Staff sheet
+  (`textures/item/living_staff_<fitting>.png`, one texel a model unit). The axe, spear, blade, sickle, torch
+  and flail (and the pickaxe until its retirement on 2026-11-28) draw `models/item/form_fitting/<form>_<fitting>` (registered standalone) from their renderers through
+  `FormFittingRenderer`, in their model's pose; the baghnakh (a crest on the knuckle band) and the crossbow (grip collar
+  and cap, butt cap; every draw state) carry overrides on the `hemomancy:staff_fitting` item property (registered on all
+  nine forms, `staffVisualFor`). 98 generated models; `LivingFormFittingResourceTest`.
+- **The Reliquary's drawers** (follow-up 2026-11-27, the owner's "super crowded"): by default only the key-only
+  memories. The plinth's toggle "Families and moves" (`MnemonicReliquaryScreen.showMovesetMemories` since the correction, off by default, a
+  static kept for the session) lists the families, forms, base-kit and school moves too, shaded dimmer on rows of their
+  own under a dotted line; its tooltip counts what it hides. Every memory on the radial always shows on the relic.
+- **JEI beside the wide screens** (follow-up): JEI places its bookmark and history buttons in the strip left of a
+  screen's panel whatever exclusion areas it declares, so on the Cradle at 1280 by 720, GUI scale 3, they sat on the
+  known list. `compat/jei/WideScreenJeiRoom` (registered in `JEIPlugin.registerGuiHandlers`) gives the Staff Cradle, the
+  Mnemonic Reliquary and the Scrying Diagnostics their own screen handlers: the panel's own properties while the strip
+  left of it holds the buttons (`BUTTONS_STRIP` 54 px), and none (no JEI overlay on that screen) while it does not.
+- **The Scarlet Vanity.** `HarbingerEquipmentType.FITTING` is gone and `LivingStaffFittingItem` is a plain item. The
+  menu lost its fitting slot (`INVENTORY_MENU_START` 7, `OFFHAND_MENU_SLOT` 43, `TALISMAN_MENU_SLOT` 44,
+  `BANDOLIER_MENU_SLOT` 45); the equipment handler keeps 10 slots with index 8 retired
+  (`LivingStaffFittingHelper.OLD_VANITY_SLOT`). A fitting found there is handed back by the `PendingDelivery` claim
+  `LivingStaffFittingHelper.VANITY_RETURN`, which empties the slot only once it lands. No other migration.
+- **Teaching.** Liber: the craft page `the_hematic_order/pages/staff_cradle` (`CRAFT_PAGES`, D3) and the Blood
+  Manipulation page `manipulations/pages/the_staff_cradle` (`LiberEntryDefinitions.THE_STAFF_CRADLE`, Degree 3, opened
+  also by picking up the Cradle or any fitting, the craft's completion and using the block); the Reliquary, Vanity,
+  bloodwork stations, overview, strand forms and five school pages rewritten to name the Cradle. The Artificer's Vanity
+  question became "Where do my fittings go?"; he answers item inquiries on the Cradle and every fitting, the Mnemonist on
+  the Cradle; the Mnemonist's lesson message names both stations. Material atlas entry beside the Reliquary.
+- **Tests.** JUnit `StaffRingRulesTest`, `StaffCradleLayoutTest`, `MnemonicReliquaryConjurationIconSourceTest`
+  (`theReliquaryKeepsOnlyItsOneJob`) and the updated Working-craft, recipe-gate, map, Liber and fitting tests;
+  GameTests `StaffCradleGameTests` (8, `strand_validation`: always handed back, a stale seating not returned twice, the
+  ring by Degree, an old save settled without losing a pin, a variant chosen at the Cradle plays, a fitting survives a
+  form, a rite and the conjure, the old Vanity slot's fitting comes back, the Reliquary refuses a family off the ring
+  and still pins one) and `ReliquaryDrawerGameTests`; `WorkingCraftGameTests` count nineteen crafts. Runs: `test`
+  6,909, `runStrandGameTestServer` 449, `runGameTestServer` 2,446, the playthrough suite 439 required (the same 10
+  optional failures). Stills: `build/moveset-stage3-stills/staff-cradle/` (12).
+- **Closed after review** (BM-136, BM-137): the Cradle lists a key-only family with real variants (Summon Avatar) for
+  its choice alone, never on the ring, so the Avatar's stage is chosen there; and the Artificer counts a fitting seated
+  on the Staff as owned wherever the Staff is (pack, held form, seated, owed back, planted), so he no longer reissues it.
+
+## The blood moveset, stage 3: the whole moveset and the closing pass (2026-11-26)
+
+> Superseded in part on 2026-11-27 ("The moveset at the Staff Cradle, the radial for R"): the fan, the pins, a
+> Synaptic pattern's free pins (BM-119) and the Reliquary's moveset rows are gone; the gesture tables and real variants
+> stand, read at the Staff Cradle.
+
+Built 2026-11-26 after batch B, on the owner's standing instruction of that day ("all eight Tempers have their complete
+loadouts for their movesets, integrated properly into the Mnemonic Reliquary, and the moves unlock properly by using
+the Somatic Loom at the appropriate Degree"), with no approval gate: every call is a builder's call, BM-116 to BM-123
+in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Record `.superpowers/sdd/2026-11-26-moveset-stage3/progress.md`, task
+ledgers `closing/ledger/c1` to `c8`. Uncommitted. Protocol 66 (no payload added or re-laid in the closing pass).
+Summary: [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Every Temper's moveset". The three sections
+below this one hold each school's numbers.
+
+A slot asks the active family's kit, then the active Temper's school move once known, then plain blood; `HEAVY` is
+always the family. Degree by rank: Humilis 0, Mediocritas 1, Summa 3, Magister 5, Perfectus 6; a form also needs its
+baseline at the mastery level shown.
+
+| Temper | `LIGHT` | `GUARD` | `MOVE` | `HEAVY` families (forms by gesture) |
+| --- | --- | --- | --- | --- |
+| Animus | Blood Lash's tap (plain, D0) | Hematic Slab at a floor (D3); else the plain block and Hematic Riposte (D1) | Blood Rush, Venous Cling, the Tendon Line (plain, D0) | Blood Lash (D0); Blood Shot (D0; Guided L1, Mortar L3, Halo L4); Blood Binding (D0; Lingering L1, Chain L2, Lattice L4 as variants; the heave); Living Land (D1); Hematic Tide (D5); Blood Cloud (D3; Pursuing L2, Expansive L1, Tempest L4) |
+| Flammeus | Searing Lash's sear (D1) | Cautery, Cauterizing Rebuke (D1) | the Updraft, Scalding Updraft (D0; Soaring L1, Expulsive L3, Suspended L2) | Searing Lash (D1); Crimson Flame Conjuration (D0); Vitric Combustion (D3) |
+| Congeatio | Cruor Javelin's rime string (D1) | Glacial Rampart (D1) | Glacial Course (D3) | Glacial Grasp (D0; Cryogenic Pulse L1, Rimebound Sentence L4); Cruor Javelin (D1) |
+| Ferric | Blood Needle's flick (D0) | Iron Retort (D1) | Ferric Recoil (D1) | Blood Needle (D0; Fan L1 as variant, Lance L2); Sanguine Magnetism (D3; Ferric Spikes L2) |
+| Ductilis | Synaptic Jolt's arc tap (D0) | Sanguine Ward's sheath (D1) | Saltatory Conduction's signal run (D3) | Synaptic Jolt (D0; Activation Potential L2, Synaptic Storm L4); Hematic Rebuke (D1; Sanguine Marionette L2, Hematic Impressment L3); Deadly Gaze (D0) |
+| Lux | Hematic Flare's glint (D0) | Specular Pane (D3) | Radiant Wake's glide (D3) | Hematic Flare (D0; White Verdict L4) |
+| Mortem | Hemorrhage's reaping cut (D0) | Dead Pledge (D3) | Gravewalk (D3) | Insatiable Hunger (D0; Exsanguinate L2, Fruiting Contagion on the open accent, Carrion Communion as a kit offer) |
+| Tenebris | Gloam Laceration's tap (D0) | Void Shroud's slip (D0) | Umbral Step's shade step (D1; Umbral Reversal L2) | Gloam Laceration (D0); Blood Eclipse (D1); Umbral Rend (D3; Eclipse Well L3) |
+
+Counts: 123 manipulations, 22 school moves, 40 kits each with a gesture table, 15 families and 32 forms; real
+variants in four families (Blood Binding, the needles, Summon Avatar, Insatiable Hunger).
+
+- **Gestures** (`moveset/MovesetGesture`, `common/init/MovesetGestureInit`, `moveset/GestureLines`). A gesture is a
+  slot, an input (`TAP`, `TAP_AGAIN`, `QUICK_RELEASE`, `HOLD`, `RELEASE`, `FULL_CHARGE`, `ACCENT`, `PRESS`,
+  `PRESS_UP`, `PRESS_SNEAKING`, `PRESS_BACK`, `PRESS_AGAIN`, `KEY_HOLD`; the input must fit the slot), the memory that
+  answers it and one lang line, `moveset.hemomancy.gesture_line.<kit>.<input>[.<owner>]`. Every `setKit` carries
+  `.gestures(MovesetGestureInit.of("<id>"))` (a lash kit its id's table); plain blood's guard (the block and Riposte)
+  and movement (rush, cling, tendon) are `PLAIN_GUARD` and `PLAIN_MOVE`, registered with
+  `Moveset.registerPlainGestures`. The Grasp's and the Updraft's rows read the same constants their moves pay through
+  (`GlacialGraspGestures.PULSE_OWNER` / `SENTENCE_OWNER`, `UpdraftMoveRules.Form.*.owner`, `HANG_OWNER`). A row is lit
+  when its memory is known and unlocked, else dim with "Degree N" or "Degree N, mastery M"; two memories on one input
+  are two rows, the second an "or" row.
+- **Real variants.** `Moveset.isChoice(baseline, member)`: an offer of the kit (`MovesetKit.offers`), a form with a
+  kit of its own, or a form registered with `chosen(...)` in `ManipulationInit` (the four Avatar stages, the needle
+  Fan). `ChooseFamilyVariantPacket` refuses any other form (`message.hemomancy.moveset.variant.no_choice`); a stored
+  stale choice is left. `FamilyEntries.fanRelease` is the fan's one rule: a release on a choice chooses it, on a
+  gesture form pins it on a free pin, on the baseline of a gesture family does nothing.
+- **The Reliquary** (moved to the Staff Cradle on 2026-11-27, section above; the Reliquary's tooltip is now short). A family's tooltip expands each slot it plays itself into its gesture rows (through the chosen
+  variant's kit), one line for a slot left to the school or plain blood, then its real variants or the forms no gesture
+  plays ("On a pin only"); no form is named twice. A school socket lists its move's gestures (plain blood's for
+  Animus's plain slots). Tooltips wrap at a third of the screen, then a half, two thirds and the screen less 16 until
+  they fit the screen's height; a drawer's label shrinks to its strip. The weapon ring's slice tooltip adds the
+  gesture rows under each slot the entry plays itself; the HUD's rush pip is drawn in bone while a school move whose
+  gestures take the press answers.
+- **Icon frames** (C14; since 2026-11-27 on the Staff Cradle, the radial and the panel, the Reliquary keeping only the key-only rim and tab). Every moveset icon (Reliquary drawers and relic sockets, the radial's weapon ring, the
+  moveset panel) wears a code-drawn frame by its `AuxiliaryPins` role: a ring entry a bone corner bracket with a pale
+  notch per slot its kit fills (`LIGHT` top, `HEAVY` right, `GUARD` bottom, `MOVE` left) and a Temper pip; a `PIN_ONLY`
+  memory a round rim with a key tab carrying its pin badge; a school or base move its slot letter (`L`, `G`, `M`; the
+  moveset rows put it beside each socket); a tool its bone frame. A bone cross on iron marks forms to choose (it
+  replaced the "+"). Rules in `MemoryFrameLayout` (JUnit `MemoryFrameLayoutTest`), drawing in `MemoryIconFrames`. A
+  family's optional crest: `textures/gui/moveset_crest/<id>.png`, 16 by 16. Fixed with it: `FamilyEntries.fanMembers`
+  looked the known map up by the registered entry, which the client's synced copies never are, so the Reliquary's fan
+  and forms mark were empty on the client since C13; it now asks `isManipulationAvailable` (by name).
+- **The plain tap's Pressure** (BM-117). Blood Lash's tap lays one Pressure level for 120 ticks
+  (`HematicRiposteRules.TAP_PRESSURE_TICKS`, the parry's) on what it strikes, while an Animus family or nothing is
+  active (`plainLaysPressure`, the parry's rule), asked through the lash trait `LashStyle.primes` when a stateless tap
+  lands (`StrandService.tap`). Whipcrack lengthens it.
+- **Dead Pledge across a logout** (BM-118): the `hemomancy:dead_pledge_owed` attachment (a float, not copied on death),
+  read through `HemoCapabilityAccess.getDeadPledgeOwed` / `setDeadPledgeOwed`.
+- **Synaptic patterns** (BM-119): `AuxiliaryPins.settle(known, true)` gives an unpinned school memory a free pin, else a
+  ring entry's; with none it is left off and the apply says how many in chat
+  (`message.hemomancy.synaptic_loadout_action_packet.left_off_no_free_pin`).
+- **A form's guard** (BM-120): `FormGuard.channelling(Player)` is the Projection channel (`VerbChannel.verbOf`), so the
+  guard walks at its pace and `VerbPresence` sends its owner; `SculptingDispatcher.weaponChannel` answers its held slot.
+- **Openings** (BM-121): `VerbSculpting.opensAtOnce` on the Hematic Slab (none of the caster's standing), the Hematic
+  Tide (no gather waiting), the sheath, the Iron Retort and the Glacial Rampart; the Grasp keeps its quick-window
+  opening. A session that takes over one of the same channel is `SculptingSessions.Session.retargeted` and never a free
+  opening, so a swept Rampart keeps its cadence.
+- **Fixed in the closing pass.** A needled body drawn within 1.3 of a pillar's axis across the ground is pinned
+  (`EntityIronPillar.pullTowardPillar`; it read the distance to the pull's raised anchor and never fired). A dry
+  Gravewalk walks 5 blocks, not 5.6 (`GravewalkRules.stepLength` cuts the last stride). Marker armour stands are
+  refused by `ManipulationCombatHelper.canHarm` and `canHarmFor`. On a watcher's client `LivingStaffItem.onUseTick`
+  leaves another player's use to their server and `FormGuard.tick` answers an onlooker from what their server sent
+  (`Moveset.onlooker`), so every held weapon-grip move and form guard is drawn in its pose. The Memory of Vesper's
+  brazier lines name Blood Absorption through the Staff in the open grip.
+- **Tidied.** The per-body lockout maps of the Stare, the arc tap, the Current, the Retort, Cautery and the pane drop
+  spent entries when they record. `MoveService.place` is the one way a school movement puts the body somewhere (the
+  shade step, Reversal's back press, Gravewalk's put-back); `MoveService.plainLatchSeen` is the latch on either side.
+  `SovereignInstinctManip` and `SanguineMarionetteRules` live in `ductilis/`; the Current, the Command and the Stare
+  take a `Forms` record from `ManipulationInit`.
+- **Proof.** `MovesetLoomCoverageTest` (every moveset owner woven into its own memory on a Loom stage that opens by its
+  Degree, each school move at its design's Degree, every Temper's `LIGHT` by D1 and `GUARD` and `MOVE` by D3);
+  `MovesetUnlockGameTests` (one walk per Temper with a real player: refused a Degree short, a form refused below its
+  mastery, the slot plain or the baseline's until the grant; three weaves at the base, Ganglionic and Cortical Looms
+  burned at the Brazier); `MovesetGestureGuardrailTest`, `MovesetGestureInitTest`, `MovesetGestureGameTests`; the
+  school GameTests assert the designs' prices, damage (through the caster's Temper affinity), durations and cooldowns
+  (`MovesetFixtures.expectedHit`, `cooldownOf`, `pulseCost`, `castCost`). Final runs: `test` 6,877,
+  `runStrandGameTestServer` 436, `runGameTestServer` 2,433 at three origins, `alphaCheck` green. Stills:
+  `build/moveset-stage3-stills/closing/` (106) and `onlooker/` (78 pairs).
+
+## The blood moveset, stage 3: batch B, Ductilis, Lux, Mortem and Tenebris (2026-11-26)
+
+> Superseded in part on 2026-11-27 (the owner's correction): where this section says a memory "is a pin" or "stays a pin", read an R cast equipped at the Reliquary and selected on the radial; a "ring family" is a heavy family chosen at the Staff Cradle; a choice "in the fan" is made at the Cradle. The moves and numbers stand.
+
+Built 2026-11-26 to the four school designs (`superpowers/specs/2026-11-26-blood-moveset-stage3-ductilis.md`,
+`-lux.md`, `-mortem.md`, `-tenebris.md`) on the shared hooks (`.superpowers/sdd/2026-11-26-moveset-stage3/framework/HOOKS.md`).
+No approval gate, so every call is a builder's call: BM-96 to BM-115 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), with
+two owner questions (BM-89, BM-90; built to their recommendations in the closing pass as BM-118 and BM-119, builder's
+calls) and the four play sittings PR-38 to PR-41. Build record
+`.superpowers/sdd/2026-11-26-moveset-stage3/batch-b/progress.md`. Uncommitted. Protocol 66 (two payloads added,
+`DeadPledgeSyncPacket` and `GravewalkPacket`; sixteen new `ManipulationVisuals.Form` constants travel by ordinal).
+Summary: [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch B: Ductilis, Lux, Mortem, Tenebris". Every
+number is a first value and lives in the rules class named.
+
+| Temper | `LIGHT` | `GUARD` | `MOVE` | Heavy families |
+| --- | --- | --- | --- | --- |
+| Ductilis | the arc tap, Synaptic Jolt (Humilis, D0) | the sheath, Sanguine Ward (Mediocritas, D1) | the signal run, Saltatory Conduction (new, Summa, D3) | Synaptic Jolt (the Current; Activation Potential on the accent, Synaptic Storm on a long release), Hematic Rebuke (the Command; Sanguine Marionette held, Hematic Impressment on the accent), Deadly Gaze (the Stare, a family of one) |
+| Lux | the glint, Hematic Flare (Humilis, D0) | Specular Pane (new, Summa, D3) | the Wake glide, Radiant Wake (re-ranked Magister to Summa, D3) | Hematic Flare (the searchlight and its flash; White Verdict, now its form at level 4, looses on the release of a full hold) |
+| Mortem | the reaping cut, Hemorrhage (Humilis, D0) | Dead Pledge (new, Summa, D3) | Gravewalk (new, Summa, D3) | Insatiable Hunger (the bite and the draw; Exsanguinate, now its form at level 2, on the latched accent; Fruiting Contagion on the open accent; Carrion Communion as a chosen variant of the draw) |
+| Tenebris | Gloam Laceration's tap, now reading shade (Humilis, D0) | the slip, Void Shroud (Humilis, D0) | the shade step, Umbral Step (Mediocritas, D1; Umbral Reversal on the back press) | Gloam Laceration; Blood Eclipse (the cone on a quick release, the dome held, the flash); Umbral Rend (the Rend, the seam; Eclipse Well, now its form at level 3, on a long charge; the accent lapses one's own well) |
+
+Roles changed: Sanguine Ward, Saltatory Conduction, Specular Pane, Radiant Wake, Hemorrhage, Dead Pledge, Gravewalk,
+Void Shroud and Umbral Step are `SCHOOL`; Synaptic Jolt, Hematic Rebuke, Deadly Gaze, Hematic Flare, Insatiable Hunger
+and Umbral Rend are ring families. Merged as forms: White Verdict (Hematic Flare, level 4), Exsanguinate (Insatiable
+Hunger, level 2) and Eclipse Well (Umbral Rend, level 3); each keeps its rank, recipe and item, loses its tree node,
+and casts on R only once its family stands at that level (`passesFormGate`). The family registry holds 15 families and
+32 forms. Re-ranked: Radiant Wake, Magister to Summa (align 55 to 20; Loom: feather, Lux 3, 300 blood, on the base
+Loom). Four manipulations were registered (123 in all, 81 of them `QUICK`); nothing was retired.
+
+### Ductilis
+
+Charge is the school's state: a body is charged while it holds any level of Disrupted (since 2026-11-27, the top section
+"Ductilis's one charge"; the Conductive Mark's tag and its mirror are gone, and the levels below are Disrupted levels).
+
+- **The arc tap** (`LIGHT`, Synaptic Jolt, D0; `SynapticArcLight`, `SynapticArcRules`). A click strikes the nearest body
+  the caster may harm and see in a cone of 7 x Sanguine Reach at dot 0.72: 1.5 x Crimson Mastery as a Ductilis hit,
+  a level of Disrupted, the jolt's own bolt. 8 mL through Synaptic Jolt's cost ledger from its own reserve-protected source
+  `blood_source.hemomancy.synaptic_arc_tap`, no Temper and no credited use. A second tap on the same body within 20
+  ticks strikes at 2.5 x and lays one more level of Disrupted, unless this caster circuit-charged that body in the last 40.
+  12 ticks between taps. Every click is taken: cooling, short of blood, or with no body, when an aimed conductor block
+  (water counts) is energized for the same price, or with none a free bolt fizzles to the cone's end and restarts the
+  pace.
+- **The sheath** (`GUARD`, Sanguine Ward, D1; `SanguineSheathSculpting`, `SanguineSheathRules`). Sneak and hold: any
+  aim, holds the channel, a pulse every 20 ticks, pace 0.6. Each paid pulse refreshes Sanguine Ward's own pool (one pool
+  with the R cast) at the pulse's work share: 40 mL when it raises a fresh pool, else 10. While it is held, a hit from
+  any side is absorbed before armour, but only the whole points it can pay at 4 mL each (upkeep, from its own source
+  `blood_source.hemomancy.sanguine_sheath`, no Temper). The melee striker, or the owner of an absorbed projectile within
+  24, takes a level of Disrupted; a shooter is also jolted. Refused while Sanguine Ward cools; an unpaid pulse
+  stands down to the plain block for the rest of the hold; letting go restarts Ward's 20-tick stop cooldown.
+- **The signal run** (`MOVE`, Saltatory Conduction, new, Summa, D3; `SaltatoryRun`, `SaltatoryRules`,
+  `SaltatoryConductionManip`; Loom: rabbit's foot and sinew cord, Ductilis 2 + Animus 1, 250 blood). The press only. The
+  node is a charged body the caster may harm within 12 x Sanguine Reach and dot 0.94 of the look, its eye line clear,
+  not passed in this chain (best dot to a thousandth, then nearer). The leg runs chest to chest, rising 0.15 of its
+  length (at most 1.5) and on 2.5 past the node (a wall cuts the overrun), and the way is swept clear for the caster's
+  box every 0.5. The caster is carried along it, never teleported: 1.4 blocks of the curve a tick, never over 1.5 a
+  tick, fall distance reset. Contact (within 0.8): 2 x Crimson Mastery x the pulse's work as a Ductilis hit, Disrupted
+  a level, a 0.4 knock along the run; a charged node arcs on that hit and keeps its charge. Let go at 0.45 of the run's speed. A
+  press within 12 ticks of the contact rides on to the next node, three in all; a press that finds none ends the chain
+  and is the plain rush. 30 mL the first leg and 15 each later one, each one Saltatory Conduction pulse read in the
+  60 mL/s band. A leg with no contact by 14 ticks lets go unstruck. Closing the chain starts the memory's 30-tick
+  cooldown, shared with its pin. Refused (the plain rush) while riding, asleep, on an elytra, in Axonal travel, cooling,
+  with no node or a blocked way; short of blood nothing moves. The owner's client guesses the leg from the synced charge
+  and is corrected by `MovePressDeclinedPacket`. R cast: one leg, no chain.
+- **The Current** (`HEAVY` of Synaptic Jolt; `SynapticCurrentSculpting`, `SynapticCurrentRules`). Any aim, holds the
+  channel, a pulse every 10 ticks, the strand reach skills apply. The root is the nearest body in a cone of 7 x Sanguine
+  Reach x Long Strand at dot 0.94, re-picked every pulse; up to three links within 5 of it, seen from it and charged
+  (Disrupted, or live: struck by this caster's current in the last 20 ticks), nearest first. The root takes
+  (1.5 + 0.5 a link) x Crimson Mastery and each link 1 x, all Ductilis hits that Disrupt; 15 mL plus 5 a link, 10 with no
+  root. The accent at half strength or more (15 held ticks) casts Activation Potential (form, level 2) through its own
+  entry at strength charge / 30 and ends the hold; a release at 30 ticks or more casts Synaptic Storm (form, level 4) at
+  charge / 60, its first hop the last root. The open grip's conductor half is unchanged.
+- **The Command** (`HEAVY` of Hematic Rebuke; `NerveCommandSculpting`, `NerveCommandGestures`). Any aim, a pulse every 5
+  ticks, free, holds the channel, pace 0.6. The opening reads the first commandable body on a 24-block line (Rebuke's
+  rule: a mob, no boss, none bloodless or over 80 health). A quick release Rebukes it through Rebuke's own cast. Held
+  past the window with Sanguine Marionette unlocked (level 2) the body becomes the puppet (taken within 8 blocks, kept
+  within 16), Marionette paid 50 mL at the taking and every 20 ticks after, steered from the aim; a release lets it go
+  (Marionette's 120-tick stop cooldown). The accent with a puppet casts Hematic Impressment (level 3) on it and ends the
+  hold. A hit the puppet lands lays a level of Disrupted on its victim.
+- **The Stare** (`HEAVY` of Deadly Gaze, a family of one; `DeadlyGazeSculpting`, `DeadlyGazeStareRules`). Holds the
+  channel, a pulse every 10 ticks; charge 0 to 1 over 40 ticks. From half charge the first body the caster may harm on a
+  line of 12 + 20 x charge is stared: its navigation stopped, Disrupted 12 ticks each pulse, 5 mL a pulse; 60 ticks on
+  a mob and 20 on a player, then it is spared 40; a boss is never stared. A release at half charge or more casts Deadly
+  Gaze at that charge (the lift, the slam at full); sooner, nothing.
+- Conductive Mark (two levels at once and a stronger arc since 2026-11-27), Hemolymphal Pulse, Living Circuit and Thread Ripper are pins; Sovereign Instinct and
+  Axonal Transduction stay passives. The Living Crossbow takes the sheath and the signal run; its "250 hot-swap" below
+  was the Staff's reshape price, not the registry's cast cost of 0. Since 2026-11-28 the swap is gone and G flicks the
+  form out for 20 mL and 1 Temper (`FormFlickRules`, the section at the top).
+
+### Lux
+
+The focus (`LuxFocus`, `LuxFocusRules`): one body per caster, heat 0 to 1. The beam feeds it 1/50 a tick to full; the
+glint 0.12 and a returned hit 0.2, both only to 0.7; a glared melee striker always takes it at 0.35, and any other feed
+takes it only while the old focus is cold (under 0.1). 20 ticks of afterglow, then 2/50 a tick lost; lost on death,
+removal, 32 blocks or another dimension.
+
+- **The glint** (`LIGHT`, Hematic Flare, D0; `FlareGlintLight`, `FlareGlintRules`). A swept ray, radius 0.35, from the eye
+  for 12 x Sanguine Reach x Bright Eyed; a block met first banks it once off its face for 8 x the same. An unlit body
+  takes 1.5 x Crimson Mastery and Illuminated 60 (120 on a banked hit); a lit body 2.0 x, no re-apply, and the focus
+  0.12. 5 mL a strike and 2 a miss through the Flare's cost ledger from its own source `blood_source.hemomancy.flare_glint`,
+  no Temper; 12 ticks between taps; each paid tap banks 12 ticks toward a credited Flare use. A click while it cools or
+  cannot be paid is taken; a dry tap fizzles, charging nothing and starting no cooldown. A click on a block within reach
+  stays vanilla's, so the glint banks only off a face beyond reach.
+- **The searchlight and the Verdict** (`HEAVY` of Hematic Flare; `FlareBeamSculpting`, `FlareBeamRules`). The beam as
+  before (2.5 x reach, 1 wide, 20 mL a pulse, pace 0.85), now heating the focus while the focus is anywhere in it, else
+  the nearest body; the flash spends the focus. Primed (full heat, the last 10 ticks on the focus) the beam throbs. A
+  release after 20 held ticks or more, the last 10 on the focus, at full heat, with White Verdict unlocked (level 4) and
+  off its cooldown, pays 735 mL as one White Verdict pulse read at cadence 80 (so it burns the R cast's 8 Temper) and
+  looses the Verdict from the eye along the look at charge 1 x the pulse's work; its cooldown restarts and the heat is
+  spent. Any refusal keeps the heat; a quick release never looses.
+- **The Reveal** (Hematic Flare's R cast). A line of 24 x Sanguine Reach x Bright Eyed, 0.6 either side, that wounds
+  nothing: every body on it the caster may harm is Illuminated 180 (longer with Bright Eyed) and loses Invisibility,
+  bosses excepted. Refused before payment with no body in the line; 125 mL and a 30-tick cooldown as before.
+- **The Specular Pane** (`GUARD`, new, Summa, D3; `SpecularPaneManip`, `SpecularPaneSculpting`, `SpecularPaneGuard` in
+  the reduce band and the readers, `SpecularPaneEvents`, `SpecularPaneRules`; tag `#hemomancy:pane_unreflectable`; Loom:
+  tinted glass, Lux 2 + Ferric 1, 250 blood). Nothing to cast on R. Sneak and hold: any aim, holds the channel, pace 0.7,
+  2 mL at the raise and every 10 ticks. A pane 1.8 wide and 2.2 tall stands 1.1 before the eye and turns toward the look
+  at most 20 degrees a tick. Every reflectable projectile whose next move crosses it is returned at once (on impact, one
+  from the 60-degree front arc too): 5 mL as one pane pulse (unpaid, it passes untouched), aimed back at an Illuminated
+  shooter's centre (lofted for an arrow) or mirrored off the pane, keeping its speed (1.5 x in the fresh window), owned
+  by the caster and remembered 100 ticks; what it then strikes is Illuminated 120 (240 fresh) and feeds the focus 0.2.
+  Fresh: the first 6 ticks of a raise at least 12 ticks after the last lower. The pane itself takes nothing off: a
+  direct melee blow within 60 degrees is met on the plain block's terms (`GuardService.meet`, the plain share and price,
+  arc 60) and its striker glared once per 10 ticks (Blindness 30, knockback 0.4, Illuminated 120, the focus taken at
+  0.35). An unpaid blow or upkeep drops the pane, and it will not rise for 10 ticks.
+- **The Wake glide** (`MOVE`, Radiant Wake, Summa, D3; `WakeGlideMove`, `WakeGlideRules`). The hold only: the press stays
+  the plain rush. At the latch, in the air, not in water, on an elytra or creative wings, rising slower than 0.25, with
+  the Wake's R channel not running and plain blood's latch taking nothing, the first 5 mL is paid and the hold glides.
+  Each tick, after gravity and drag: a look above level with more than 0.6 speed trades 0.08 of it for 0.16 lift;
+  otherwise 0.04 of thrust along the flat look to a 0.55 cap, the fall held to 0.08 a tick; a look more than 45 degrees
+  down while falling faster than 0.2 stoops (cap 1.0, fall to 0.6). Every 10 ticks 5 mL lights the bodies in a box 4
+  out and 6 below the feet (Illuminated 60, no damage); fall distance is reset. It ends on landing, in water, on an
+  elytra, in flight, when the Wake's channel starts or on an unpaid pulse, and yields at a face plain blood would cling
+  to. It is never flight. The owner's client steps the same rules; the server ends a glide whose reported fall overruns
+  the clamp by 0.12 for 10 ticks. The R channel (30 mL/s, the heal and the lit-hostile damage) now arrives at D3.
+- The Living Spear lost its unused tame/unleashed toggle; its guard is the pane and its movement the glide. Prismatic
+  Reproof, Hematic Beacon, Lumen Suture and the Unclosing Eye (D8) are pins. Lux's ladder is now Humilis 1, Mediocritas
+  4, Summa 2, Magister 0, Perfectus 2: the Summa gap of D-26 is filled and Magister is empty.
+
+### Mortem
+
+The afflictions (`MortemAfflictions`) are Necrosis, Blood Loss, Insatiable Hunger, Grave Debt, Wither and Poison; A below
+is how many a body carries.
+
+- **The reaping cut** (`LIGHT`, Hemorrhage, D0; `ReapingCutStrike`, `ReapingCutRules`). A click under any Mortem family
+  (or with a Mortem form out and no family) cuts a crescent across the look from the Staff's head, 3.5 ahead over 70
+  degrees, radius 0.6. The first two bodies along the swing take 1.0 x Crimson Mastery as a direct Mortem hit (their
+  hurt grace reset first), 40 more ticks of Blood Loss to a cap of 200 on a blood-bearing body, and Necrosis held at
+  120 ticks or more; the third cut on one body inside 30 ticks lays Wither I for 60. One 10 mL Hemorrhage pulse at
+  cadence 8 when a body is cut; a swing at nothing is free; 8 ticks of recovery, a click inside it taken and doing
+  nothing. A dry pulse lands 0.7 and adds 25 ticks; an unpaid swing lands nothing.
+- **The Hunger** (`HEAVY` of Insatiable Hunger; `HungerDrawSculpting`, `HungerDrawRules`, `MortemAim`). A release inside
+  the quick window (6 ticks) with nothing latched is Insatiable Hunger's own R cast at the aimed body: the bite. From
+  tick 6 to 40 the hold latches the first blood-bearing body the caster may harm under the aim (10 x reach, dot 0.985);
+  every 10 ticks a 15 mL pulse drinks it: (1 + 0.5 x A) x Crimson Mastery as a lingering Mortem hit plus up to 1 of its
+  Necrosis bank at face value, Necrosis held at 80, the caster healed half the health drawn, and Necrosis's Absorption
+  rider after a pulse on a Necrotic body. Pace 0.6. The tether breaks at 14 blocks, after 20 ticks unseen, on death, on
+  a body the caster may no longer harm or on an unpaid pulse, and stays broken for that hold. The accent while latched
+  is Exsanguinate's wrench (level 2): at 30% health or less Exsanguinate's own cast executes (its price and its 60%
+  refund); above, the tear spends the whole bank at once as a lingering hit for 40 mL as one Exsanguinate pulse, 40
+  ticks between tears; either ends the tether. The accent before a latch is Fruiting Contagion's own cast, on the aimed
+  Necrotic body only. With Carrion Communion known and chosen in the Reliquary's fan (at the Staff Cradle since 2026-11-27; a kit offer, `MovesetKit.offers`;
+  it is not a form) the drink is paid 20 mL through Carrion and forks to up to three afflicted blood-bearing bodies
+  within 6 of the first ((0.5 + 0.25 x A) x Crimson Mastery, up to 0.5 of each bank), healing nothing from the forks.
+- **Dead Pledge** (`GUARD`, new, Summa, D3; `DeadPledgeSculpting`, `DeadPledgeTally` in the defer band and the readers,
+  `DeadPledgeRules`, `DeadPledgeManip`, `DeadPledgeEvents`, `DeadPledgeSave`; damage type `hemomancy:dead_pledge`; Loom:
+  soul soil, Mortem 3 + Animus 1, 250 blood). Sneak and hold: any aim, pace 0.75, every 10 ticks 4 mL plus 3 mL a point
+  pledged since the last. Last of every defender (the `DEFER` band) a blow's points are pledged instead of taken, up to
+  12 pledged and owed together (the rest lands), and a living striker within 4 (never a projectile) takes Necrosis 80.
+  The pledge closes on release, after 80 ticks or on an unpaid upkeep: what was pledged is owed, and 2.0 of it falls due
+  at once and every 10 ticks after as `dead_pledge` damage (no entity, past armour, no knockback, through the hurt
+  grace), under any later pledge too; only an instalment that lands is taken off, so one a shelter turns away
+  (Gravewalk, a nerve passage, a parry) stays owed and falls again 10 ticks on; then for 40 ticks the guard key is the
+  plain block. Harming the afflicted redeems
+  it: 0.5 a point dealt to an afflicted body and 3 for a kill, owed first. R cast (120 mL, cooldown 300): a 60-tick
+  pledge paid whole by the cast, refused while one is open or locked out. A death clears it; a dimension change keeps
+  it; a logout saves pledged and owed as owed on the `hemomancy:dead_pledge_owed` attachment (a float, not copied to a
+  clone; BM-118, the builder's default for BM-89) and a login restores it after 20 ticks of grace. The guard cell shows two fills, "Pledged" and "Owed, falling due", synced to the owner by `DeadPledgeSyncPacket`
+  from a `LastSent`. Its text says pledged, owed, falls due and redeems, never debt (`DeadPledgeWordingTest`).
+- **Gravewalk** (`MOVE`, new, Summa, D3; `GravewalkStrike`, `GravewalkPassages`, `GravewalkRules`, `GravewalkManip`; Loom:
+  podzol, Mortem 2 + Animus 1 + Tenebris 1, 225 blood). The press on sturdy ground, out of fluid and off its 60-tick
+  cooldown pays 30 mL as one Gravewalk pulse and sinks (ticks 1 to 3, a crawl), then passes under for ticks 4 to 13 at
+  0.7 a tick, steered at most 6 degrees a tick toward the look, up 1 and down 2, stopping at a wall, a deeper drop,
+  fluid or soft ground: 7 blocks, 5 when dry (the last stride is cut to end at the length, `GravewalkRules.stepLength`). Bodies within 1.0 of the path take Necrosis 80. Held on, the walker lies
+  under for up to 30 ticks (6 mL every 10; never when dry; unpaid, it rises). The rise: bodies within 2.5 take (2 + 1
+  for each 10 ticks lain, at most 5) x Crimson Mastery x the press's work as a direct Mortem hit, Necrosis 120 and a 0.3
+  lift. Damage is cancelled while sinking and passing unless it passes invulnerability, pushes do not move the walker,
+  and mobs other than bosses within 24 lose the walker and cannot take it until the rise. A press during a walk is
+  taken and does nothing; once risen a held key yields to plain blood's cling or tendon. The owner's client predicts
+  the walk; the server puts back a walker carried past 8.5. `GravewalkPacket` tells the walker and its trackers each
+  phase (the body and the hands are hidden under). Off footing, in fluid or cooling the press is the plain rush. R cast:
+  the same walk along the look, held by nothing, starting the key's cooldown.
+- Grave Debt, Funeral Bell, Blackhearted's toggle and Bloom of Rot (D8) are pins; Lignum Mortis and its two forms stay
+  tools. The Living Sickle's movement is Gravewalk; its guard stays its own mode cycle.
+
+### Tenebris
+
+Shade (`ShadeRules`, `TenebrisShade`) is raw light 7 or less, or the inside of a Black Veil, an Eclipse Well, a hung
+field of dark or a carried dome. It is one rule: `BlackVeilCovenantManager.isDarkEnough` now asks it, so Gloam's,
+Umbral Step's and Umbral Reversal's R casts, the Drudge actions and the entity casts count domes and fields too. A
+client reads the made dark from a mirror of their cues (`client/player/ShadeMirror`, kept per dimension) and works out
+the sky's darkening from the hour itself (`TenebrisShade.rawLight`), since a client level computes it only when it
+loads.
+
+- **Gloam's tap** (`LIGHT`, Gloam Laceration, D0): its ambush reads shade (`LashStyle.darkBy`; it read block light 4 or
+  less before), and the first tap out of a slip, while the slip's Veil lasts, is the tap chain's finisher
+  (`LashStyle.opensChain`). `StrandService` reads both traits and names no Tenebris class.
+- **The slip** (`GUARD`, Void Shroud, D0; `VeilSlipSculpting`, `VeilSlip` in the negate band, `VeilSlipRules`). Only in
+  shade. Sneak and hold: any aim, pace 0.6, 2 mL at the raise and every 10 ticks. The first blow from any side (never
+  an area) is taken off whole: met through `GuardService.meet` for the source and side rules, then priced as one Void
+  Shroud pulse of max(30, 4 mL a point) read at cadence 20. A dry pulse takes off its work share, never under 0.75; a
+  boss's blow is taken off by half at the whole blow's price; unpaid, the blow lands whole and the slip drops. The
+  striker (the shooter for a projectile) is Obscured 80 and cannot take the caster for 40; the caster is Veiled 40 and
+  that tick's knockback is cancelled. The slip is then spent for 60 ticks, while the plain block stands in, and a
+  striker it slipped meets the plain block's own terms for 100 ticks. In light, or on leaving shade mid-hold, the plain
+  block stands in, and the guard cell shows the plain guard (`VerbSculpting.standsNow`, a hook only the HUD reads).
+- **The shade step** (`MOVE`, Umbral Step, D1; `ShadeStepMove`, `ShadeStepRules`). The press only. It samples the line
+  every 0.5 from the eyes, 8 blocks along the look or 5 for a strafe (the walking input decides), and lands on the
+  farthest safe and dark landing at least 2 out: the block the feet would stand in, one above or up to three below,
+  inside a rise of 2.5. A body on the line is crossed: the step lands 1.5 or 2.5 behind it where that is dark and safe.
+  30 mL as one Umbral Step pulse, its own 24 ticks of rest; up to three bodies crossed are Obscured 40; it leaves the
+  landing at 0.3. A dry step reaches at least 3; unpaid, nothing moves and no rush answers. With Umbral Reversal
+  unlocked (Umbral Step level 2) a back press with a foe within 4 is Reversal (90 mL, Obscured 80, Reversal's cooldown,
+  which stamps the step's rest too). In light the press is the plain rush. The owner's client guesses the rush only
+  where the whole line is lit and no mirrored shade lies on it, never the step, and nothing in a full Phantasmal set.
+- **Blood Eclipse** (`HEAVY`): inside the quick window (6 ticks) nothing is paid or sent; a release there is the cone,
+  Blood Eclipse's own cast (its price and cooldown; at rest it says so and pays nothing). From tick 6 the dome as
+  before, its sound as it opens; the flash needs a dome.
+- **The Rend** (`HEAVY` of Umbral Rend; `UmbralRendFamilySculpting`, `UmbralRendFamilyRules`, `UmbralRendManip.castSeamed`).
+  The hold is free. A quick release is the Rend's own cast. Held from tick 6 the seam stitches, then every 6 ticks, the
+  Obscured body the caster may harm and see nearest the aim (dot 0.9 or more, within 14), up to six, pace 0.8; a
+  release casts the Rend with each stitched body taking 2 more and Blood Loss 160 (the Obscured 4 stays). With Eclipse
+  Well unlocked (Rend level 3) and off its cooldown the hold charges it from tick 40 (pace 0.7, 12 blocks along the
+  aim); a release casts Eclipse Well with the held ticks as its charge (40 to 80), so a partial well costs its share of
+  900 mL; 80 is full and collapses. The accent lapses one's own standing well and spends the hold. The family is shown
+  as "Umbral Rend".
+- Black Veil Covenant and Penumbral Drift are pins; the Living Claws take the slip and the step. No memory added.
+
+## The blood moveset, stage 3: batch A, Animus, Flammeus, Congeatio and Ferric (2026-11-26)
+
+> Superseded in part on 2026-11-27 (the owner's correction): where this section says a memory "is a pin" or "stays a pin", read an R cast equipped at the Reliquary and selected on the radial; a "ring family" is a heavy family chosen at the Staff Cradle; a choice "in the fan" is made at the Cradle. The moves and numbers stand.
+
+Built 2026-11-26 to the four school designs (`superpowers/specs/2026-11-26-blood-moveset-stage3-animus.md`,
+`-flammeus.md`, `-congeatio.md`, `-ferric.md`) on the shared hooks built the same day
+(`.superpowers/sdd/2026-11-26-moveset-stage3/framework/HOOKS.md`: `MoveStrike.predictPress` / `predictTick` / `yields`,
+`MovePressDeclinedPacket`, `MoveService.plainLatch` and `push`, `MovesetTicks`, `GuardService.meet` with `GuardTerms`,
+`PulsePrice`, the `DamageStages` guard bands, `MovesetHolds.quickRelease`, `SculptingSessions.accent`, the `LashStyle`
+traits, `ManipulationCombatHelper.untarget`, `MovesetTuningScene`). No approval gate, so every call is a builder's call:
+BM-62 to BM-85 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), with one owner question (BM-61; built to its recommendation in the closing pass as BM-117) and the four play sittings
+PR-34 to PR-37. Build record `.superpowers/sdd/2026-11-26-moveset-stage3/batch-a/progress.md`. Uncommitted. Protocol 65
+(no payload was added or re-laid-out; the new `ManipulationVisuals.Form` constants and the `SEAR` strand accent travel
+by ordinal). Summary: [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch A: Animus, Flammeus,
+Congeatio, Ferric". Every number is a first value and lives in the rules class named.
+
+| Temper | `LIGHT` | `GUARD` | `MOVE` | Heavy families |
+| --- | --- | --- | --- | --- |
+| Animus | Blood Lash's tap (base, D0) | Hematic Slab (new, Summa, D3) aimed at a floor; anywhere else the plain block and Riposte | Blood Rush, Venous Cling, the Tendon Line (base, D0) | Blood Lash, Blood Shot, Blood Binding (the heave), Blood Cloud (new kit), Living Land, Hematic Tide (new, Magister, D5) |
+| Flammeus | the sear, Searing Lash (Mediocritas, D1) | Cautery, Cauterizing Rebuke (Mediocritas, D1) | the Updraft, Scalding Updraft (Humilis, D0; Soaring D0, Suspended D1, Expulsive D1) | Searing Lash, Crimson Flame Conjuration, Vitric Combustion (the seed; new kit) |
+| Congeatio | the rime string, Cruor Javelin (Mediocritas, D1) | Glacial Rampart (Mediocritas, D1), now laying Rime | Glacial Course (new, Summa, D3) | Glacial Grasp (quick release Cryogenic Pulse, full grip the Rimebound Sentence), Cruor Javelin (pierces a Set body) |
+| Ferric | the needle flick, Blood Needle (Humilis, D0) | the Retort, Iron Retort (Mediocritas, D1) | Ferric Recoil (new, Mediocritas, D1) | Blood Needle (burst, Fan, gathered volley; Lance barbs it), Sanguine Magnetism (pillar; the run with forks once Ferric Spikes is unlocked) |
+
+Roles changed: Cauterizing Rebuke, Scalding Updraft, Iron Retort, Glacial Course, Ferric Recoil and Hematic Slab are
+`SCHOOL`; Vitric Combustion, Blood Cloud and Hematic Tide are ring families; Ferric Rampart lost its kit and is a pin
+only; Blood Needle Lance and Ferric Spikes have no kit of their own (their families' baselines carry the gestures). Four
+manipulations were registered (119 in all, 77 of them `QUICK`); nothing was re-ranked, merged or retired as a memory.
+
+### Animus
+
+Build, hold, spend: Sanguine Pressure is laid by the parry, plain blood's whip tap, the cloud's rain, the tide and the
+heave, and spent by Blood Aneurysm and the Living Blade. Since the closing pass (2026-11-26, BM-117, the builder's
+default for BM-61) a landed plain tap lays one level for 120 ticks while an Animus family or nothing is active, the
+parry's rule; under another school's family the plain tap lays nothing (`LashStyle.primes` on Blood Lash's
+registration, asking `HematicRiposteEvents.plainLaysPressure`). Mass rule (`AnimusMassRules`): a
+body the Animus moves is no taller than 2.5 and has no more than 100 max health, and is not a boss or a player.
+
+- **Hematic Tide** (`HematicTideSculpting`, `HematicTideGathers`, `HematicTideRules`, entity `HematicTideEntity`; a
+  family of one; Ganglionic Loom: Heart of the Sea, Animus 4, 450 blood). The heavy held with the feet on or within 1.5
+  of a sturdy face gathers a crest at the feet: 40 mL at the first pulse, 20 a pulse to the full crest (stage 2 at the
+  third pulse, stage 3 at the fifth), then 8 a pulse to keep, cadence 10, walk 0.5; it rolls by itself at 100 held
+  ticks. Released, it rolls along the flat look from 1 block ahead at 0.55 / 0.6 / 0.65 a tick for 8 / 12 / 16 blocks
+  (width 3 / 5 / 7), climbing 1-block steps, dropping up to 4, breaking at a 2-high face, a deeper drop, water or lava.
+  Contact 2 / 3 / 4 x Crimson Mastery as a direct Animus hit, once a body a roll. It carries up to six bodies it may
+  move for 4 blocks plus 4 a Pressure level they carried before (the whole roll at 3), and throws them off at 0.8 / 1.1
+  / 1.4 when it breaks; a stage 2 or 3 front staggers what it cannot carry (10 ticks, a boss 5) and throws it; players
+  are thrown, never held; carried into a face, riders take 3 x mastery more. Only pickable bodies ride (a marker stand
+  does not). Cooldown 60 from the release. A refused pulse stops the crest growing; the release rolls the last paid
+  stage.
+- **Openings that wait for nothing** (BM-121, closing pass 2026-11-26). A Sculpting session's first pulse normally waits
+  out the cadence since the player's last pulse of any Sculpting (`SculptingDispatcher.run`, `SculptingSessions.lastPulse`).
+  `VerbSculpting.opensAtOnce` lets an opening pay at once: the Glacial Grasp inside its quick window, the Hematic Slab
+  while none of the caster's stands, the Hematic Tide with no gather waiting, the sheath, the Iron Retort and the
+  Glacial Rampart. Later pulses keep the cadence; a heavy whose first pulse is an attack still waits. A session that
+  takes over one of the same hold on a new target (the rampart's sweep onto its next cell, a re-aim) is no opening and
+  keeps the cadence too (`SculptingSessions.Session.retargeted`, closing pass task C4): before, every cell of a sweep
+  paid and raised at once.
+- **Hematic Slab** (`HematicSlabSculpting`, `HematicSlabs`, `HematicSlabRules`, entity `HematicSlabEntity`; school
+  `GUARD`; Loom: Shield, Animus 3, 250 blood). Aimed at a sturdy top face within 6 flat blocks (pushed out to 2; the
+  pick reads 1.5 x reach) the guard raises a slab 3 wide, 2.5 high and 0.5 thick: 30 mL, then 4 mL every 10 ticks;
+  it holds the channel and walks toward the aimed floor at 0.35 a tick in 1-block steps; the caster walks at 0.6. Solid
+  to bodies and projectiles; each strike is taken whole at 6 mL a point through its own source
+  `blood_source.hemomancy.hematic_slab` (reserve protected, no Temper), from a pool of 20 points; the caster's own blows
+  and projectiles, and anyone the caster may not harm, pass. Explosions and fire on the slab are ignored; an arrow
+  counts its own damage formula, any other projectile 1 point. A spent pool or an unpaid strike bursts it. Released, at
+  200 held ticks, on an unpaid upkeep or with no floor under it, it topples (one 4 mL pulse at the release, paid or
+  not) and lands 8 ticks later on a 3 by 2 strip away from the caster: 3 x mastery as a direct Animus hit, knockback
+  0.6. Cooldown 40 after a fall or a burst. Death or logout splashes it at once. Aimed at a creature, a wall or the air
+  it claims nothing and the plain block and Riposte answer.
+- **The heave** (`BloodBindingHeaves`, `BloodBindingHeaveRules`, the accent of `BloodBindingSculpting`). The attack
+  button during a binding hold that has held a body 10 ticks or more unbinds every body the last pulse bound and reels
+  it at 0.8 a tick to a nine-point fan before the caster's feet (rows 1.5 and 2.5 out); a body arrives within 0.6, on
+  a stall under 0.1 a tick or at tick 12, and takes 1 x mastery (a Pressure level) and a 10-tick stagger. A body past
+  the mass rule is hit where it stands and tugged 0.7 (a boss 0.35). Price: three of the open form's pulses as one
+  `PulsePrice` through its entry; cooldown 40. After a heave the bind takes no pulse until the heavy is let go. Each
+  Binding form keeps its chosen variant (the Reliquary's fan; the Staff Cradle since 2026-11-27).
+- **The Blood Cloud family** (`BloodCloudCondenseSculpting`, `BloodCloudCondensers`, `BloodCloudCondenseRules`,
+  `CloudEntityBlood` `Mode.CONDENSED`). Let go inside the quick window (6 ticks): Blood Cloud's own R lob, or Pursuing
+  Blood Cloud's when it is unlocked, ready and a creature the caster may harm is within 12 in the crosshair. Held past
+  the window: the caster's own standing lob that the look crosses within 16 is taken over free, else a cloud forms 3
+  above the aimed block (16 out; 8 along the look in open air) for 100 mL through Blood Cloud. It never moves. Each 10
+  fed ticks costs 15 mL (20 through Expansive once swollen) and grows it 0.25 from 1.25 to 2.5; it rains every 30 / 20
+  / 15 ticks as it is fed longer (20 and 40 fed ticks), each drop 1.5 x mastery as a direct Animus hit on every body
+  under it the caster may harm; at 40 fed ticks with Expansive unlocked it swells to 4 over 10 ticks. It lives 100 fed
+  ticks (120 swollen); released, short of blood or spent it rains out over 20 ticks at half the interval. The accent
+  (Sanguine Tempest unlocked and ready) turns the cloud into a Tempest where it stands (radius 3, 160 ticks), paid as one
+  pulse of the Tempest. (The R cast's carrier used to be born at world z 0; fixed.)
+- **Hematic Riposte**: a landed melee parry lays one Pressure level (120 ticks) when no family is active or the active
+  Temper is Animus; a swat lays none (`HematicRiposteRules.plainLaysPressure`, which the plain tap shares).
+- **Summon Avatar** is one pin: pressed while any stage is manifest it dismisses it, otherwise it manifests the stage
+  chosen in the fan (`AvatarManifestationManager.toggle`, `Moveset.variant`); a form pinned alone manifests itself.
+- Crimson Tithe, Blood Aneurysm and Crimson Coronation stay pins with no kit. The Tithe's Liber line now teaches the
+  drink (five bodies on its chains, emptied as a star that spends their Pressure), not the old loan.
+
+### Flammeus
+
+Lay the burn, keep it deep, cash it in glass. No new memory.
+
+- **The sear** (`LIGHT`, Searing Lash, D1; `StrandService.sear`, `SearRules`, the `LashStyle.searsLength(0.5F)` trait
+  only Searing Lash carries): the tap runs the strand's whole clipped length. The body nearest the line's end takes the
+  whole tap (7), every other body on the line half (3.5), each 80 ticks of Searing; 24 mL and a 20-tick gap once for the
+  line, paid even when the line is empty; a wall cuts it. Blood Lash's and Gloam Laceration's taps are unchanged.
+- **Cautery** (`GUARD`, Cauterizing Rebuke, D1; `CauteryGuardSculpting`, `CauteryGuard` in the reduce band,
+  `CauteryRules`). Sneak and hold: 3 mL at the raise and every 20 ticks, pace 0.45. A direct hit or projectile within
+  90 degrees of the look loses 40% (3 mL a point) and banks 1 heat a point, 2 in the first 6 ticks of a raise unless the
+  last lower was under 10 ticks before. Aimed fire with a direct entity is drunk whole at 1.5 mL a point and banked
+  (never Searing, burning, fire, a hot floor, a campfire, lava or an explosion), and a projectile drunk whole puts out
+  the fire it lit. At 6 heat a melee striker within 3 blocks is scalded the next tick (1 fire x Crimson Mastery, 60
+  ticks of Searing, 1 heat, once a striker per 10 ticks); heat caps at 12 and lasts one raise. Letting go with 2 heat or
+  more throws a slug of molten blood (2 blocks a tick, to the first body, face or 6 x Sanguine Reach) that splashes
+  into a flat fan 3 deep and 50 degrees each side: (1 + 0.5 x heat) x Crimson Mastery, Searing 40 + 10 x heat (to
+  160), knockback 0.3 + 0.05 x heat; 2 mL a heat point; at 6 heat it also burns one of Poison, Wither, Necrosis or Blood
+  Loss out for 1 health. An unpaid pulse drops the guard and loses the heat.
+- **The Updraft** (`MOVE`, Scalding Updraft, D0; `UpdraftMove`, `UpdraftMoveRules`). On footing the press lights a jet
+  steered by the press's walking input and scalding the column below (1 fire x Crimson Mastery, 60 ticks of Searing,
+  once a body a press): Scalding 8 ticks to 0.9, 30 mL, cooldown 40; looking up more than 40 degrees, Soaring (D0) 12
+  ticks to 1.1, 40 mL, 50; crouching, Expulsive (D1) a 3-tick hop that throws everything within 3 blocks out 0.8 and
+  up 0.6 for 2 fire, 45 mL, 60. Off footing, clinging or cooling down the press is the plain rush. Held to the latch
+  with Suspended Updraft (D1) known and nothing for the cling or the line, the body hangs still for up to 30 ticks (6
+  mL at hang ticks 0, 10 and 20, each a stoke), then plunges at 1.4 a tick and slams: (1 + stoke) x Crimson Mastery
+  within 1.5 + 0.5 x stoke, Searing 40 + 20 x stoke. Fall distance is held at nothing above the take-off height; the
+  cooldown starts when the jet ends or the slam lands. The owner's client guesses the jet; a wrong guess is corrected by
+  `MovePressDeclinedPacket`.
+- **The vitric seed** (`HEAVY` of Vitric Combustion, D3, now a ring family; `VitricSeedSculpting`, `VitricSeeds`,
+  `VitricSeedRules`). Held, a glass seed forms at the aim (22 x Sanguine Reach, at least 2 out), follows it at 1.5 a tick
+  and swells 10 a 25 mL pulse (every 10 ticks, the first at the press) to 40, pace 0.6. Released it blows at strength
+  max(0.2, charge / 40): radius 1.5 + 2.5 x s, 12 x s x Crimson Mastery as an explosion-typed hit that breaks nothing,
+  knockback s, needing a line of sight. Every Vitric Combustion hit cashes (0.5 + 0.5 x its charge) of the combustion
+  bonus: from charge 0.75 it spends the burn, below it cuts the burn 20 ticks short and leaves it burning (the R cast too;
+  `SchoolStates.shorten`). The attack button anneals the seed: it waits 100 ticks or until a body comes within 1.5. A
+  refused pulse gutters the seed unblown; 20 ticks between blasts.
+- Furnace Veins stays a continuous pin. Painted fire and the Searing whip are unchanged.
+
+### Congeatio
+
+Set (`RimeSet`): a body is Set at 3 Rime levels or more.
+
+- **The rime string** (`LIGHT`, Cruor Javelin, D1; `CruorJavelinLight`, which replaced `CruorJavelinRecallLight`;
+  `RimeStringRules`, `RimeSplash`). A click on the caster's own stuck javelin recalls it first, as before. Otherwise
+  beats 1 and 2 each throw a flurry (`CruorJavelinEntity` `Kind.FLURRY`: 1.4 blocks a tick, no gravity, 4 ticks, its box
+  widening from 0.3 to 0.75) that bursts on the first body, a block or its life's end into a 1.75 splash: 1.0 x Crimson
+  Mastery and one Rime level (two on a wet body, 120 ticks) to every body in it the caster may harm, and water within a
+  block freezes (at most 9 cells, 60 ticks, through `TemporaryIceManager.placeFor`). Beat 3 is the fan: three flurries
+  25 degrees apart, 1.0 splashes, one struck set. Taps 10 to 18 ticks apart continue the string; under 10 is dropped.
+  4 / 4 / 8 mL through `PulsePrice` at cadence 10.
+- **Glacial Rampart** (`GUARD`): the swept ice wall as before, and every column it raises lays one Rime level (120 ticks)
+  on each body within 1.5 of it.
+- **Glacial Course** (`MOVE`, new, Summa, D3; `GlacialCourseMove`, `GlacialCourseRules`, `GlacialCourseManip`; Loom:
+  Ice, Congeatio 2 + Animus 1, 200 blood). On footing the press slides: impulse 1.05, kept 0.94 a tick, steered 6
+  degrees a tick toward the walking input, for 16 ticks; water under the path freezes; each body passed takes one Rime
+  level and a 0.5 shove once; a Set body at the toe is kicked off (2 x Crimson Mastery, push 0.8, one Rime level spent,
+  the slide back to full impulse, the key ready again). 20 mL (5 on ice); the key's cooldown is the rush's (20 ticks).
+  Held, when plain blood's latch would take nothing, it paves Frozen Cruor ahead at the feet's level over air (16 cells
+  at most) and water while its pulses are paid (6 mL every 5 ticks, free on another's Frozen Cruor when it lays
+  nothing new; one credited use every fourth pulse), keeping at least 0.4 a tick to tick 40 and falling to 0 at tick
+  100; it yields at a wall or a clingable face. The owner's client guesses the glide; a dry press (Temper short) slides
+  at the impulse times the pulse's work, so the server stops the client's guess and carries that slide itself. R cast: the rime bridge, 3 wide
+  and 12 long for 600 ticks, refused with no edge ahead.
+- **The Glacial Grasp family** (`GlacialGraspSculpting`, `GlacialGraspGestures`). Let go inside the quick window (6
+  ticks): Cryogenic Pulse through its own R cast (its price, cooldown and Temper band; nothing when locked or cooling).
+  The hand as before, formed at once on a Set body. Let go at full grip (80 held ticks) with no squeeze: the Rimebound
+  Sentence through its own full-charge R cast on the held body: 8 x Crimson Mastery, Rime set to 3 for 120 ticks and a
+  cage of Frozen Cruor round it (a boss is not caged). Window pulses are free, so the hand's first 20 mL comes at tick 10.
+- **Cruor Javelin**'s drawn javelin goes through a Set body at 0.7 of its speed, each body once.
+- **Crystalline Bloom** (`osseous_bloom`, a pin; `OsseousBloomManip`, `CrystallineBloomRules`) is the Rime spender:
+  every body within 6 the caster may harm that carries Rime takes 25% of its current health x Crimson Mastery x levels / 3
+  (levels counted to 5), at most 12 on a boss and 20 on a body over 100 max health, and its Rime is cleared. Refused
+  before payment when no body carries Rime, so a body that takes no effect (the Wither) is never a Bloom target.
+
+### Ferric
+
+Needles are the school's state. Each player needle lodges in what it hits (`LodgedNeedles`, `LodgedNeedleRules`): one a
+volley, at most 3 in a body (5 from a caster in a full Edacious set), saved and synced on Lodestone's
+`SchoolCombatState` entry (`needles`), which keeps Lodestone at one level. Any end of Lodestone takes the needles with
+it. Lodestone's state icon over the body prints the needle count (I to V) in place of its level. Needles from Wills, Drudges and Vesper never lodge.
+
+- **The needle flick** (`LIGHT`, Blood Needle, D0; `NeedleFlickStrike`, `NeedleFlickRules`): one forged needle from the
+  Staff's head at speed 5, 3 x Crimson Mastery, 8 mL as one Blood Needle pulse, 8 ticks apart. A click while it cools
+  or unpaid is taken and does nothing (it never falls to the whip).
+- **The needle family** (`HEAVY` of Blood Needle; `NeedleVolleySculpting`, `NeedleVolleyGestureRules`). Let go inside
+  the quick window: a burst of 5 needles in a 6-degree cone (50 mL through Blood Needle), or, with Blood Needle Fan the
+  chosen variant, 7 across 50 degrees (60 mL through the Fan); 40 ticks between bursts. Held past the window a needle
+  forms then and every 10 ticks, 17.5 mL each through the Lance once known (else Blood Needle), up to six, a full volley
+  held free; plain needles (0.5, speed 7) before the Lance, barbed and piercing (0.75, speed 8, pierce 3) after. Let go,
+  every needle homes on the needled body nearest the aim inside 8 degrees and 24 blocks, turning up to 6 degrees a tick
+  for 40 ticks; the accent looses one early. A full Lance volley pins a needled body Slowness III for 20 + 5 a needle
+  ticks (at most 45).
+- **The Magnetism family** (`HEAVY` of Sanguine Magnetism; `FerricRunSculpting`, `FerricRunRules`). Before Ferric Spikes
+  is unlocked the release raises the magnetic pillar (one 385 mL pulse, 140 ticks between, 120 ticks standing, 18 x
+  Sanguine Reach). With Spikes a quick release raises the pillar and a hold runs the blades (25 mL every 10 ticks through
+  Spikes); the head turns onto a needled body within 4 blocks and 60 degrees (20 degrees a tick), its bite (3 x
+  Crimson Mastery, Lodestone 120 ticks) moves nothing, and a bite on a needled body that has not forked this run sends
+  one fork a needle to the nearest other needled bodies within 6 (at most 6 a run, one needle spent a fork; a fork
+  crawls 0.6 a tick, homes 30 degrees a tick, lives 16 ticks, bites once). The accent stands the blades and one more
+  under each needled body within 6 of the head (at most 3), throwing it up 0.4 + 0.1 a needle and spending its needles;
+  then 30 ticks before a new run. A pillar pulls a needled body 0.15 harder a needle and, drawn within 1.3 of its axis across the ground, pins it
+  10 ticks a needle and spends them (the pin read the distance to the pull's anchor, 1.26 above the pillar's foot, so a
+  body on the same floor was never pinned; fixed in the closing pass, task C4). The family has no guard of its own: it guards with the Retort.
+- **The Retort** (`GUARD`, Iron Retort, D1; `IronRetortGuardSculpting`, `IronRetortGuard` in the reduce band,
+  `IronRetortGuardRules`). Sneak and hold aimed at a creature the caster may harm within 6: 2 mL every 10 ticks, pace
+  0.6. A direct melee blow from any side costs one 12 mL Iron Retort pulse and is cut 0.30 + 0.12 a needle already in
+  the striker (to 0.66), then barbs the striker one needle; a striker at the caster's cap is repelled instead (once per
+  20 ticks): the blow lands as 0, knockback 1.4, its needles burst for 1.5 x needles x Crimson Mastery. Projectiles meet
+  the plain block's terms. Aimed anywhere else, or on an unpaid pulse, the plain block stands in.
+- **Ferric Recoil** (`MOVE`, new, Mediocritas, D1; `FerricRecoilMove`, `FerricRecoilRules`, `FerricRecoilManip`; Loom:
+  Piston, Ferric 2 + Animus 1, 150 blood). The press only (a hold still clings or throws the tendon). A needled body in
+  the crosshair within 8 is shoved: the caster back 1.0 and up 0.25, the body along the look 0.5 + 0.12 a needle, one
+  needle spent, no damage. Else a sturdy face within 4 the body does not touch: a wall run at (0.15 or more into it)
+  banks off, its outward speed held to 0.7 to 1.2 times strength, plus 0.3 up; a floor brakes a fall (up 0.45 x
+  strength) only while airborne; a ceiling dives (down 0.8 x strength); strength 1 to 1.5 blocks out, 0.6 at 4. 30 mL,
+  cooldown 16, a dry press 0.8 as hard; with nothing to push off the plain rush answers. R cast: the same push.
+- **Lodestone Collapse** reaches a needled body 1 block further a needle (to 5) and spends its needles.
+- **Retired** (no memory retired): the Magnetism family's swept iron wall (`FerricRampartSculpting`, in
+  `removed_assets/2026-11-26-moveset-stage3-ferric/`); Ferric Rampart raises its whole wall on R only, and the
+  Vein-Mason's walls lesson says so. The run's drag (there was none in the code).
+
+## The blood moveset, stage 3: the framework (2026-11-26)
+
+> Superseded in part on 2026-11-27: families are no loadout entries, and `AuxiliaryPins` (roles, pins, the collapse) is
+> gone; the Cradle chooses each Temper's heavy family and `ReliquaryPool` says what the Reliquary may equip. Slot
+> resolution stands.
+
+Built 2026-11-26 to `superpowers/specs/2026-11-26-blood-moveset-stage3-families-design.md` ("The model", "The Loom and
+the Degrees", "The Reliquary") on the owner's standing instruction of that day, with no approval gate per school, so
+every call is a builder's call (BM-2, BM-53 to BM-60 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)). Build record
+`.superpowers/sdd/2026-11-26-moveset-stage3/framework/progress.md`. Uncommitted. Summary:
+[MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "School moves and families". This is the model; each
+school's own moves come with its build and are documented there. No price changed: a school move pays through its own
+owner's pulse, as a family's move does.
+
+- **Resolution** (`SlotResolution`, pure; `Moveset.layers`). Layers in order: the active family (the selected ring
+  entry, answering through `FamilyEntries.answeringEntry`, so a chosen variant with a kit answers with that kit; no
+  family layer while a weapon form is out), the school owner of `Moveset.activeTemper` for the slot (not for `HEAVY`),
+  plain blood's base owner (not for `MOVE`, whose plain parts are `MoveService`'s own). A layer whose memory is not
+  known (`Moveset.knows`: known and, for a form, unlocked) is passed over. `held` takes the first layer whose kit
+  fills the slot; `lights` lists every layer's light strike that wants the click, each once, and the dispatcher tries
+  them in turn; `move` takes the first kit `MoveStrike`. `Moveset.answering(player, slot)` names the memory that answers
+  ahead of plain blood (empty for plain blood). `activeTemper` is the selected entry's `getTend()`, or while a form is
+  out the form's (from its item's form name).
+- **Registration.** `Moveset.registerSchool(EnumBloodTemper, MovesetSlot, owner)` for `LIGHT`, `GUARD` or `MOVE`
+  (`HEAVY` throws), only from `ManipulationInit`'s `school(...)` helper. The owner's own kit supplies the move. First
+  four: Flammeus `LIGHT` `searing_lash`, Tenebris `LIGHT` `gloam_laceration`, Congeatio `GUARD` `glacial_rampart`,
+  Ferric `GUARD` `ferric_rampart`. Animus had none registered; its row and slots read plain blood's owners. Batch A
+  (section above) replaced Ferric's guard with `iron_retort` and registered the rest of its four schools' moves,
+  Animus's `GUARD` `hematic_slab` among them; batch B registered the rest of Ductilis's, Lux's, Mortem's and Tenebris's.
+- **Roles** (`AuxiliaryPins.Role`: `RING`, `PIN_ONLY`, `BASE`, `SCHOOL`, `NONE`). `SCHOOL`: registered as a school owner,
+  its kit fills that slot and has no `HEAVY`. `pinnedToCarry()` is true for `BASE` and `SCHOOL`: equipped only to pin
+  the R cast. `settle` puts down an unpinned `SCHOOL` entry. `searing_lash` and `gloam_laceration` have a heavy and stay
+  `RING`; the two Ramparts are `SCHOOL`. A family baseline counts as having a kit when any of its forms has one
+  (`blood_needle` is `RING` through its lance). A form is never `onRing`; carried on its own it needs a pin.
+- **`MOVE`** (`MoveStrike`: `press(ServerPlayer, Vec3)`, `hold(ServerPlayer)`, default `tick`, `release`,
+  `predict(Player, Vec3)`; `MovesetKit.Builder.move`). `MoveService.press` asks `Moveset.move` unless clinging; `false`
+  is the plain rush. `latch` asks `hold` (not while clinging); a hold it took sits in the session map `SCHOOL_HOLDS`,
+  ticked each server tick and released on key-up, death, loss of the key's arming, a changed `Moveset.move`, the cling
+  resync (login, respawn, dimension change), logout and `clearSessionState`. `MovesetMoveInput.rush` runs `predict` and
+  sends the press unpredicted when a school move is present.
+- **Weapon forms** (`FormGuard`, `KeepsItsSneakUse`). `Moveset.formGuards`: a form is out and its item is not
+  `KeepsItsSneakUse`. `LivingToolItem` asks `FormGuard` first in `use`, `onUseTick`, `onStopUsing` and `getUseDuration`
+  (72,000 ticks while a guard is begun), and a form that overrides one of these or `releaseUsing` asks it there too. A sneaking main-hand use begins the `GUARD` hold, run by
+  `MovesetDispatcher.runHeld` as the Staff's; with no guard move it raises the plain block. Sneak and use per form:
+  blade, axe, spear, claws, crossbow, torch and flail guard (the pickaxe did until its retirement on 2026-11-28); the
+  sickle keeps its mode cycle. While a form's
+  guard is held (`FormGuard.channelling`) it is a Projection channel as the weapon grip's is (`VerbChannel.verbOf`,
+  `SculptingDispatcher.weaponChannel`): the plain block walks at the guard's pace, a school guard at its own, and
+  `VerbPresence` sends it to onlookers (BM-120).
+- **The stand-in** (BM-2). In `runHeld` a `GUARD` move whose `SculptingDispatcher.run` result is not `claimed()` calls
+  `GuardService.standIn` (raise on the first such tick, then `tick`; a raise that fails, dry or in the 10-tick lockout,
+  stops the use); a claimed tick calls `GuardService.lower`. On a client `GuardService.guarding` counts a guard move
+  that `SculptingDispatcher.claim` says claims nothing at the aim as the plain block.
+- **A changed answer.** `MovesetHolds.answers(player, sculpting)` records the Sculpting a use-button hold first ran and
+  reports a change; `runHeld` then ends the session, lowers the guard and stops the use. Plain heavy and plain guard
+  record the same empty answer.
+- **Family variant.** `IKnownManipulations.getFamilyVariant(baselineId)` ("" for none), `setFamilyVariant` (blank or
+  null clears), `getFamilyVariants`. Saved as the `familyVariants` compound inside the moveset NBT (written empty too),
+  copied on death with the attachment, synced in `KnownManipulationServerPacket` as a var-int count and string pairs
+  after the tool key (protocol 63). `Moveset.variant` returns the choice only while it is a form of that baseline
+  (`ManipulationFamilyRegistry`) and known and unlocked, else the baseline; an onlooker reads the baseline.
+- **Family entries** (`FamilyEntries`). `EntryEquip.request` (called once by `EquipManipulationPacket`): a form asked for with no pin index carries its
+  baseline ("already carried" when it is); with a pin index the form itself on that pin, or the first free one,
+  refused when it has nothing to cast. `collapse` (in `KnownManipulationUpkeep`, before `AuxiliaryPins.settle`, on
+  both sides): each form carried without a pin is put down and its baseline takes its place in the list (or its slot is
+  freed when the baseline is already carried); a pinned form keeps its slot and pin; a form whose baseline is not
+  available stays for the pin settle; a selection on a collapsed form moves to its baseline. `choose` (from
+  `ChooseFamilyVariantPacket`, Reliquary menu open) refuses a non-family, an unknown family, another family's form or a
+  locked form with a `message.hemomancy.moveset.variant.*` line, else stores the choice and syncs.
+- **The Reliquary** (`MnemonicReliquaryScreen`; the rows, fan and moveset tooltips left it for the Staff Cradle on 2026-11-27). Moveset row under each drawer's label: sockets three quarters of the
+  drawer's icon size, never under 6 px, drawn with `ScreenDrawUtils` (a cavity well, bone bevel when known, shaded with
+  `minDegreeFor` in the tooltip when not, a vein rim when carried for its pin); owners from `Moveset.schoolOwner`, else
+  the base owner when its Temper is the drawer's (`baseOwner(LIGHT|GUARD)`, `moveOwner(RUSH)`), else an empty well
+  reading "plain blood". The wall's shrink loop counts the row; a drawer's label shrinks to its strip. The grid below:
+  ring entries, then pin-carried memories, then known tools, by rank within each; a base or school memory shown in its
+  row is not repeated. The fan (hold a family icon) opens the baseline and every unlocked form; the chosen form is
+  framed in bone. Since the closing pass a release chooses only a real variant (`Moveset.isChoice`), pins a gesture
+  form on a free pin and does nothing on a gesture family's baseline (`FamilyEntries.fanRelease`); shift and release
+  carries any form on the first free pin. Tooltips: two header lines (`memory_summary`, `memory_stats`), then each
+  slot the family plays itself as its gesture rows (`GestureLines`), one line for a slot left to the school or plain
+  blood, then the real variants or the forms no gesture plays, with Degree and mastery level (the closing section
+  above).
+- **HUD and radial.** `MovesetOverlay` reads `Moveset.answering` for every cell; the `MOVE` cell's icon is a school
+  movement's owner, its pips plain blood's three parts, the rush pip drawn in bone while a school move takes the press;
+  a form's guard cell shows the form Temper's guard (empty on the sickle). `RadialChooseManipScreen`'s weapon ring
+  tooltip: name, Temper, then one line per slot from `MovesetPreview`, with the gesture rows under each slot the entry
+  plays itself. `GenericRadialMenu` wraps the centre text by word and shrinks it to fit, floor scale 0.5 (was 0.65).
+- **The Loom.** `MovesetLoomCoverageTest` checks every registered manipulation has
+  `data/hemomancy/recipe/memory_weaving/memory_<id>.json` or is listed with its route (eight weapon forms since the pickaxe's retirement, `conjure_staff`,
+  `blood_projection`, `blood_absorption`, `thread_ripper`), that the list stays honest, and that every kit owner named in
+  a kit is registered. Since the closing pass (2026-11-26) it also holds every moveset owner (plain blood's, every
+  school move, every kit's slot owner, every gesture the Reliquary reads) to a recipe whose result is its own memory item,
+  each rank to a Loom stage that exists and opens by the memory's Degree (Ganglionic D5, Cortical D6), each school move
+  to the Degree its school's design states, and every Temper to the targets (`LIGHT` by D1, `GUARD` and `MOVE` by D3).
+  `MovesetUnlockGameTests` (`strand_validation`) walks the live registry the same way with a real player: one Degree
+  short the Brazier says `RANK_TOO_LOW`, a form is `MASTERY_TOO_LOW` until its baseline is at its level, and before the
+  grant the slot is answered by plain blood or the baseline, after it by the memory; three of its tests weave Ferric
+  Recoil (base), the Hematic Tide (Ganglionic) and White Verdict (Cortical) at a Loom of that stage and burn them at a lit
+  Iron Brazier through the real rite.
+
+## The blood moveset, stage 2: the target decides (2026-11-25)
+
+> Superseded in part on 2026-11-27: the tool ring (`ToolRing`, `getSelectedToolRef`) is gone; the one radial selection is
+> the open grip's tool when it has a verb Sculpting, and `UnaskedSculptings.ringOnly` is `selectedOnly`. The rest stands.
+
+Built 2026-11-25 to `superpowers/specs/2026-11-25-blood-moveset-stage2-tools-design.md` (owner-approved design; build
+record `.superpowers/sdd/2026-11-25-blood-moveset-stage2/progress.md`). Uncommitted. Summary and rulings:
+[CORE_LOOP.md](CORE_LOOP.md) and [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "The target decides".
+Where a section below says "with X selected, hold Projection", a known X now answers on its own target unless it is
+one of the three ring-only memories. Prices are unchanged: each Sculpting pays its own pulse through
+`tryPerformVerbPulse` with its own Temper.
+
+- **Dispatch** (`SculptingDispatcher.sculptings`, outside the weapon grip). The memory selected on the tool ring
+  (`IKnownManipulations.getSelectedToolRef`, known and unlocked) claims by its full `claims`. With nothing selected,
+  `UnaskedSculptings.candidates` lists every known and unlocked memory of the verb's registered order, each claiming
+  through `VerbSculpting.answersUnasked` (default false); the first whose claim takes the aim runs. An unasked candidate
+  whose target is a block for which `ReceivesBlood.test` is true is dropped. `poursPlainly` (sneaking with nothing
+  selected) empties the list. Picks are made once per reach and target kind a pass. A held channel already open keeps
+  the channel. An onlooker draws only what its server sent. `selected` falls back to the answering claim, so the
+  channel readout, movement and the HUD follow it. `run` returns `NONE` when nothing was selected and nothing answered.
+- **The orders** (`ManipulationInit.registerUnaskedOrders`, from `Hemomancy.commonSetup`). Projection: Sanguine Mending,
+  Pyretic Forge, Lode Draw, Canopy Mortis, Lignum Mortis, Worked Lignum, Furnace Veins, Crimson Flame Conjuration (the
+  kindling), Glacial Grasp (the freeze), Synaptic Jolt (the conductors), Vital Effusion, the Tendon Line (the lead).
+  Absorption: the Tendon Line (the haul), Carrion Communion, Sanguine Magnetism, Glacial Grasp (the thaw), Blood
+  Eclipse (the snuff). A memory with a verb Sculpting in neither order is ring-only (`UnaskedSculptings.ringOnly`):
+  Vascular Dowsing, Hematic Beacon, Hematic Hewing.
+- **Unasked claims.** Each is its `claims` except: the kindling only when the aimed block is TNT or an unlit light
+  (`SwitchableLights.kindled`; a candle cake counts, a waterlogged candle does not), then it lights within 2 as
+  selected; the snuff only when the aimed block is a lit campfire, candle or candle cake (`SwitchableLights.snuffed`);
+  Vital Effusion not on `#hemomancy:effusion_needs_selecting` (grass block, moss block, crimson and warped nylium,
+  netherrack, rooted dirt, short grass, fern, seagrass, glow lichen); Synaptic Jolt the conductor half only, never a
+  creature, refusing a conductor beyond the struck face that receives blood; the Tendon Line's lead any `Mob` the
+  player does not lead (hostile ones included; one it may not lead is refused unpaid by `admits`), its haul one they
+  lead. Every unasked claim still asks `admits` on each pulse and pays nothing when refused.
+- **What receives blood** (`ReceivesBlood.test`, both sides). A cauldron, a `ProjectedBloodSink`, any
+  `BlockBloodEndpoint` lit or not (the Iron Brazier), a reservoir (`BlockBloodInteractions.isBloodInteractionBlock`), a
+  non-Unstained Blood Structure recipe's hit block inside a placement of its pattern, a Working craft's subject frame,
+  and at a struck face the ground network's marks (`GroundNetwork.takesProjection`). Not an infusion input, water, a
+  sapling or bare ground. `StrandSculpting.takesBlood` delegates to it.
+- **Sneak.** Read every tick, so pressing or releasing it mid-hold changes the answer on the next tick. A sneaking press
+  starts the Staff's use in the open grip (after the engram cut-back check); in the weapon grip it is still the guard.
+- **The tool ring** (`ToolRing`). In hand while the Staff is held open or a cell hand is in the main hand, decided on the
+  server (`ChangeSelectedManipPacket`, `UpdateCurrentManipPacket`). The radial shows every known memory with a verb
+  Sculpting, each name once, and writes the tool selection; the cycle key steps the known ring-only memories in learned
+  order, then nothing; the radial's centre clears it. A selection ends any held channel. The selection is saved in the
+  moveset NBT (`selectedTool`), copied on death, synced to the owner as a trailing string in
+  `KnownManipulationServerPacket` (protocol 61), and cleared when its memory is forgotten. `VerbSelection.choose`
+  clears it and keeps the weapon family.
+- **Loadout** (`AuxiliaryPins.Role`). `BASE`, `RING` (a kit or a Staff weapon form), `PIN_ONLY` (something to pin), `NONE`
+  (only a verb Sculpting: Lode Draw, Hematic Hewing; never equipped; `EntryEquip` and the Reliquary refuse
+  it with `message.hemomancy.moveset.tool_takes_no_slot`). Upkeep's `settle` puts down every equipped `NONE` entry and
+  every unpinned `PIN_ONLY` entry with a tool half; a Synaptic pattern leaves `NONE` entries out and pins its tool R
+  casts and the school memories it carries (`settle(known, true)`; BM-119), saying in chat how many it left off for
+  want of a free pin. A learned tool-only memory, or a tool memory whose other use is an R cast, is not equipped at once
+  (`KnownManipulationGrantHelper.addMemory`). The Reliquary shows a known tool in a bone frame with no bed.
+- **The preview** (`VerbPreviewOverlay`, layer `hemomancy:verb_preview` after `verb_channel`; `VerbPreviewLayout`). With
+  blood active, outside the weapon grip, nothing in use and in first person: Projection's mark 2 GUI px right of
+  vanilla's 15 by 15 crosshair box and Absorption's left of it, level with its middle. A 16-pixel icon in a one-pixel
+  well (`0x800C0506` hollow, `0xC0040404` top and left, `0xC0343335` bottom and right), one screen pixel per icon pixel
+  at GUI 2 and 3, two at GUI 4. A memory's icon at full alpha when `SculptingDispatcher.preview` finds one; the plain
+  verb's icon at 0.85 alpha when the aimed block receives blood, for Projection on an animal `AnimalTaint.doseable`, and
+  for Absorption when `BloodAbsorptionItem.absorptionTargets` is not empty; else nothing. Worked out once a GUI tick.
+  The open grip's HUD panel names the tool selection or reads `hud.hemomancy.moveset.target_decides`.
+- **Onlookers.** Outside the weapon grip `VerbPresence` sends as `selected` the open session's manipulation, else the
+  selected tool, else blank.
+- **The tendon's floor rule** (owner, 2026-11-25). `MoveService.aimedFace` asks `MoveRules.tendonTakes(face, hit y, feet
+  y, tendonFloorClearance)` before the line claims: false for an upward face at or below the feet plus 0.6
+  (`MovesetTuning.tendonFloorClearance`, the eleventh value), true for every other face. The client does not predict the
+  tendon. A cling is unaffected.
+
+## The blood moveset, stage 1 (2026-11-25)
+
+> Superseded in part on 2026-11-27 ("The moveset at the Staff Cradle, the radial for R"): the four pins, the G cast and
+> the radial or cycle key choosing the active family are gone; R casts the one radial selection and the active family
+> is the Cradle's heavy. The rest stands.
+
+Built 2026-11-25 to `superpowers/specs/2026-11-25-blood-moveset-design.md` (owner-approved design; build record
+`.superpowers/sdd/2026-11-25-blood-moveset/progress.md`). Uncommitted. It changes how the sections below are entered:
+where they say a lash or a held manipulation runs on held Projection, it now runs from the Living Staff's weapon grip.
+Summary and rulings: [CORE_LOOP.md](CORE_LOOP.md) and [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md)
+"The moveset". Every number below is in `MovesetTuning.DEFAULT` unless another class is named; all are first values,
+tuned in `movesetTuningClient` (`moveset-tuning.json`).
+
+- **Two grips.** The Staff is held in the weapon grip (the default, `StaffGrip.WEAPON`) or the open grip. The grip is
+  saved on the known-manipulations attachment beside the active verb, with the four pins (`IKnownManipulations
+  .getStaffGrip`, `getAuxiliaryPins`), and synced to the owner. Y (`VerbSelection.press`) flipped the grip while the
+  Staff itself was in the main hand until 2026-11-28, when the key was removed: the inner ring sets it now (a verb
+  opens the grip, the Staff's slice takes the weapon grip; the section at the top). A grip change ends any session and
+  drops a tendon line.
+- **Weapon grip, four slots.** `MovesetSlot` `LIGHT` (left click), `HEAVY` (hold use; the attack button is its
+  accent), `GUARD` (sneak and hold use) and `MOVE` (the movement key, Left Control, shared with vanilla sprint, `key.hemomancy.moveset_move.desc`).
+  Each slot asks the selected ring entry's `MovesetKit` (attached with `setKit` in `ManipulationInit`), then plain
+  blood's base kit, through `Moveset.held` / `Moveset.light`, and only `MovesetDispatcher` runs it. The weapon grip
+  runs no rite, Saint, Will, machine, ground or stain step and pours nothing into the world; a click on a block still
+  mines. A memory a slot needs that is not known yet says `message.hemomancy.moveset.slot_unknown` once a session.
+- **The base kit** takes no loadout slot and wakes as its memories are learned: `LIGHT` and `HEAVY` Blood Lash (the
+  tap and the charged whip), `GUARD` the plain block (needs nothing) with Hematic Riposte's parry, `MOVE` Blood Rush
+  (rush), Venous Cling (cling) and the Tendon Line (tendon). Plain blood's strike needs the Staff: a cell or empty hand
+  never taps, lashes or guards, whatever the client sends.
+- **Family kits.** `HEAVY`: Blood Lash, Searing Lash and Gloam Laceration (also `LIGHT`, their taps), Glacial Grasp
+  (the ice hand), Cruor Javelin (draw and throw; its `LIGHT` is the click recall, since stage 3 batch A the rime string
+  with the recall first, `CruorJavelinLight`), Ferric
+  Spikes (the steered run), Hematic Flare (the searchlight), Blood Eclipse (the carried dome), Blood Needle Lance (the
+  volley), Synaptic Jolt (the creature jolt only), Crimson Flame Conjuration (painted fire), Blood Binding and its three
+  forms (hold and constrict; the leash still follows a three-second hold), Living Land (the waking patch) and Blood
+  Shot (below). `GUARD`: Glacial Rampart and Ferric Rampart (the swept walls). Sanguine Magnetism's one entry fills
+  `HEAVY` with Ferric Spikes' run and `GUARD` with Ferric Rampart's wall, each once that form is unlocked. (Since stage
+  3 batch A, above: the needle family's heavy and the run sit on the baselines Blood Needle and Sanguine Magnetism, the
+  swept iron wall is retired, and the Retort is every Ferric family's guard.) A kit move
+  never answers a verb. The verb halves that stay tools: Glacial Grasp's freeze and thaw, Crimson Flame's kindling,
+  Blood Eclipse's snuff, Synaptic Jolt's conductors, Sanguine Magnetism's item draw and the Tendon Line's creature lead.
+- **Blood Shot as a family** (`BloodShotVolleySculpting`, `BloodShotVolleyRules`). One entry brings every unlocked
+  form on one hold, which pays nothing while it charges (pace 0.7). A release under the Mortar's own charge (40 ticks)
+  fires the shot, Guided once that form is unlocked; a full charge lobs the Hematic Mortar when it is unlocked and off
+  cooldown, else the quick shot. The accent raises the Sanguine Halo when known. Each form is cast through its own path,
+  so price, cooldown, Temper and practice are its own. Only a real release fires: a hotbar swap or grip flip mid-charge
+  fires nothing.
+- **The guard** (`GuardService`, `GuardRules`). Sneak and hold use with no kit guard: hits and projectiles with a
+  direct attacker inside 100 degrees either side of the look (head yaw, ground plane) are halved, each point blocked
+  costs 4 mL and the guard 2 mL a second (the first second at the raise), paid through the `moveset_guard` source
+  (reserve protected, no Temper); the bearer walks at half pace. Explosions, falls, thorns, shield- and
+  invulnerability-bypassing damage and a school's area or lingering hits are not blocked. A block that cannot be paid
+  lets the hit land whole and drops the guard, which then cannot be raised for 10 ticks. The block is the first
+  defender in `DamageStages.defenders`. With Hematic Riposte known, ready, aligned and affordable, the raise opens its
+  parry window (ticks 0 to 8) and starts its cooldown; a landed parry is charged Riposte's price through Riposte's own
+  pulse and shortens the cooldown as the cast does; a raise that catches nothing costs nothing more. Drawn as a fan of
+  blood ribs over the off forearm (`BloodGuardGeometry`, pose `blood_guard`).
+- **The movement key** (`MoveService`, `MoveRules`, `MovesetMovePacket`, client `MovesetMoveInput`). Works in the
+  weapon grip or with a Living weapon form, not in the open grip. A press is a rush the way the player moves (along the
+  look when still, lift at least 0.1, impulse 0.9 times the pulse's work, so a dry rush is shorter): 25 mL through
+  Blood Rush's own pulse, a 20-tick cooldown, no lingering buff (the full Blood Rush cast stays on a pin). Still held 5
+  ticks later: touching a wall or ceiling it clings (Venous Cling's root, 6 mL, and its upkeep, unchanged); touching
+  nothing with a sturdy face in the Tendon Line's reach it throws the line (10 mL) and hauls while held (0.6 mL a
+  tick); cling wins. Since 2026-11-25 (owner, BM-40) the line never takes floor the player could run on: an upward
+  face no higher than `tendonFloorClearance` (0.6) above the feet (`MoveRules.tendonTakes`). A haul ends in a cling within 2.5 blocks of the anchor, or within 10 ticks after the line lets
+  go, while the key is held; release drops the line; jump pushes off a cling and the key leaps along the look (paid as
+  a rush). `rushOnPress` false makes the rush a short tap only. The client predicts the rush and the leap; the server
+  pays and limits all of it. Venous Cling no longer sculpts Projection, and the Tendon Line's verb Sculptings take only
+  creatures.
+- **Pins** (`AuxiliaryPins`, `PinAuxiliaryPacket`, `UseManipKeyPacket`). Four pins, `R`, `G`, sneak + `R`, sneak + `G`
+  (sneak read at key-down), each a mark on an equipped entry (a `MemorySlotRef`, Thelemic memories included), set only
+  at the Mnemonic Reliquary (right click on a carried memory cycles its pin). A pin casts quick, charged, continuous,
+  passive and Thelemic memories as R did, needs no Staff, and never reads the selection. Roles: a base-kit memory
+  (`BASE`) takes no slot and may be equipped only to be pinned for its full cast (Blood Lash, Venous Cling and the
+  Tendon Line have nothing to pin); a memory with a kit or a weapon form sits on the ring (`RING`); any other memory
+  with something to pin (`PIN_ONLY`) is equipped only with a free pin, so at most four; since stage 2 a memory with only
+  a verb Sculpting (`NONE`) is never equipped. Every equipped entry costs one slot;
+  the cap is unchanged. In the weapon grip the cycle key and the radial offer ring entries only (the open grip's tool ring
+  is stage 2's); a click on the radial's centre selects plain blood. A stale pin clears; a pinned form not yet unlocked does nothing. However a `PIN_ONLY` memory comes to
+  be carried (a Synaptic pattern applied, a memory learned and equipped at once), `AuxiliaryPins.settle` gives it the
+  first free pin, else one taken from a ring entry, else puts it down; a Synaptic pattern with more than four is
+  refused.
+- **Open grip** (`OpenGripInput`, `StaffVerbPacket`, `MixinOpenGripUse`). Hold use for Projection, hold attack for
+  Absorption; each runs today's chain (rites, Saints and Wills, then a tool Sculpting, then the plain verb; since
+  stage 2 the target decides which, see above). The attack button never mines, strikes or uses a block there. The Primal Morphling tap (20 ticks or less,
+  no blood moved) needs the open grip and Projection, so it is a use-button tap.
+- **HUD and onlookers.** The `hemomancy:moveset` layer (`MovesetOverlay`, `MovesetHudLayout`) sits beside the blood HUD
+  as one more part of it (its wells seated in the HUD's binding, its labels under it) while the Staff or a form is held and blood is active: the family, the grip, what each slot runs, and
+  the pins with a cooldown sweep; in the open grip the two verbs. The reticle readout names the held slot.
+  `PacketSyncVerbPresence` also carries the grip and the held slot, read through `ClientBridge.onlookerGrip` /
+  `onlookerHeldSlot`. An idle player's grip goes to trackers on its own (`StaffGripPresence`, `PacketSyncStaffGrip`, on
+  start-tracking and on every grip change), and `Moveset` never reads another player's attachments: with nothing sent
+  an onlooker is drawn in the default grip. The open grip has its own held pose (`StaffGripPose`, pose `staff_grip`).
+  Protocol 60.
+
 ## Ground network: dark field, vein travel, furnaces (core-loop round two P8, 2026-11-11)
 
 - **Hot runs burn furnaces.** A lit hot gouge run keeps every furnace, smoker and blast furnace beside it that has
@@ -60,7 +1208,7 @@ More Strands, The Brood and Strain Beds joined them). The first Degree opens The
 Day, The Draw and the Mark, The Ground Network, Fed Ground and Chum; the second Temper, Unread Humours and The World
 Answers; the third The Menagerie, Living Veins and Basins, The Brood and Strain Beds (`LiberKnowledgeHelper.unlockForDegree`).
 Since round two P10 an NPC lesson also opens its pages (source DIALOGUE; see 5.4a). Every page also
-opens when its item is picked up (a Sculpting's memory item, the Living Staff or pickaxe, the Specimen Vat, the barometer
+opens when its item is picked up (a Sculpting's memory item, the Living Staff (and the pickaxe until 2026-11-28), the Specimen Vat, the barometer
 and clock, the Catalyst Feeder, gourd seeds, Hematic Cleats; `LiberDiscoveryEvents`) and when its core-loop first is
 earned. `CoreLoopTeachingGuardrailTest` holds every core-loop page registered with a way to open it. The thirty
 older Liber Sanguinium pages that were hidden the same way, and ten Liber Immaculatus pages, are registered since round
@@ -131,6 +1279,8 @@ and P7, sixteen from round two P9), each `minecraft:impossible` and granted wher
 `TemperRules.fromWill(tier)` (10 per tier, 10 to 40) to the Will's school, held to the cap (`TemperCharge.fillFromWill`,
 from `WillEntity.completeAbsorption`).
 
+**Carrying a new school to a new enemy fills Temper (SS-9, built 2026-11-24).** A confirmed direct school hit on a different enemy with a different school than the caster's last such hit, within 100 ticks, fills 2 Temper of the new hit's school, held to the cap (`TemperCharge.fillFromSwitch`). Any player earns it; no set is needed. A killing blow counts, because the record is the hit that landed and not a state left behind. A new school on the same enemy, or the same school on a new enemy, is not paid. The first hit of an attack root counts and its later hits do nothing, so a volley pays once and cannot rewrite the record; a slow projectile counts when it lands. At most one reward in 20 ticks. A state laid without damage is no switch. The record is session state (`SchoolSwitches`, cleared through `TransientServerStateEvents`), never a field on the Temper attachment. A few motes of the school's colour rise at the caster. It is a builder's default, unreviewed by the owner.
+
 **NPC lessons (one speaker at a time, to `docs/NPC_VOICES.md`).** The Vicar's D1 absorption hint gains a second line
 (`hemomancy.vicar.neophyte.absorption_hint.fresh`: draw a reservoir while fresh; set blood comes out as Formations the
 ledger does not count). The Mnemonist's slots node gains `hemomancy.mnemonist.slots.sculpting` (a selected lesson can
@@ -138,7 +1288,7 @@ sculpt a verb; strands go through Projection). The Alchemist's enzyme node gains
 (catalyst worth and order). The Vein-Mason's Scar Pattern inquiry gains `hemomancy.anchorite.inquiry.pattern.temper`
 (an active scar cuts the burn a quarter per tier and refills a little), and their Iron Brazier line no longer says it
 does "two jobs". The Artificer answers a Hematic Cleats inquiry. Blood Projection's and Blood Absorption's memory
-descriptions now name them as verbs set by the verb key. Round two P10 added the full lessons: 21 lore cards across six
+descriptions now name them as verbs set by the verb key (the inner ring since 2026-11-28). Round two P10 added the full lessons: 21 lore cards across six
 outpost speakers, each opening its Liber pages (section 5.4a).
 
 **One word for each.** Projection is the verb. The Fungal Spine's trip to the Gardens is a crossing in anything a
@@ -293,7 +1443,8 @@ planted in a running rite shows its bands too (round two P11): the rite entry ca
 its owner's rings (synced in `PacketSyncActiveRites`, never saved), and `LivingStaffRingModel.withRings` lifts the
 bands 3 pixels clear of the Focus throat.
 
-The **pickaxe form** (`conjure_pickaxe`, `LivingPickaxeItem`) is the ninth form and comes with the bond: a bonded
+The **pickaxe form** (`conjure_pickaxe`, `LivingPickaxeItem`) was the ninth form and came with the bond; it was
+retired on 2026-11-28 (the section at the top), and Hematic Hewing at Degree 1 digs stone from the bond instead. It ran: a bonded
 Harbinger takes iron ore with the Staff on the first day, diamonds from the second ring, obsidian from the fourth, and
 never a netherite tool's tier or speed. The axe form follows the same tier rule (it was netherite-level from the first
 minute before). No Living form takes an enchantment by any route (`isEnchantable`, `supportsEnchantment`,
@@ -305,10 +1456,10 @@ bare hand's speed and gets a bare hand's drops (`LivingDigging`, `PlayerEvent.Br
 
 Two Ferric memories mine by held Projection (section 8.0.1), from the Staff at its reach or from the cell hand at a bare
 hand's: **Lode Draw** (Mediocritas) crawls an ore lode one block a pulse and breaks what it reached on release, and
-**Hematic Hewing** (Summa) cuts a tunnel (one wide, two tall), a three-by-three face (sneaking) or a stair's
+**Hematic Hewing** (Summa; Mediocritas, Degree 1, since 2026-11-28) cuts a tunnel (one wide, two tall), a three-by-three face (sneaking) or a stair's
 three-tall column (aimed steeply into a wall) out of the struck face each second. Both harvest at the Staff's ring
 tier with a plain tool (`LivingStaffGrowth.harvestTool`), so their drops never carry Fortune or Silk Touch, and both
-cost more blood a block than the pickaxe. A Hewing cut costs 2 mL a hardness point for each block it cuts (the pickaxe's
+cost more blood a block than the digging form. A Hewing cut costs 2 mL a hardness point for each block it cuts (the digging form's
 `LivingDigRules.bloodPerBlock`), never less than 36 mL (`StaffMiningRules.hewPrice`; CB-20, NQ-04-14). Hewing never takes
 a block with a block entity or an unbreakable one. The **Talaromyces Minus** scar's sneaking vein mine now follows a
 lode through the same crawl (`OreVeins`, a `CrawlSession`), breaking each block through `PlayerBlockEdits.breakBlock`
@@ -391,7 +1542,9 @@ without killing it. This is the renewable Temper source the pool beside Temperam
   waited for; one who is online but out of reach (another dimension or past 48 blocks) for 600 ticks, then it breaks
   free. Sneak-use with an empty hand lets it go. One leash at D3, two at D5, three at D7 (CL-13). The leash lives on the
   creature as the attachment `hemomancy:menagerie_leash` (`LeashState`); the index of loaded led creatures and the
-  holds in progress clear through `TransientServerStateEvents`. Onlookers see a thin living thread from the creature to
+  holds in progress clear through `TransientServerStateEvents`. Who leads it is mirrored to the players tracking it
+  (`PacketSyncMenagerieLeash`, protocol 62: sent on leashing, on letting go and when a player starts tracking it), so
+  the keeper's client claims the Tendon Line's unasked lead and haul as the server does. Onlookers see a thin living thread from the creature to
   its keeper's hand (the Marionette's tether form, resent every 10 ticks).
 - **Vats and jars.** New block `hemomancy:specimen_vat` (`SpecimenVatBlock`, two tall, lower half holds
   `SpecimenVatBlockEntity`; model and glass from `tools/model_export/specimen_vat.py`, the glass fired vivianite: thin
@@ -757,9 +1910,9 @@ The numbers are `TemperRules`; the one charge is `TemperCharge`.
   second (0.5 after its cut against 0.3 refilled) but no longer holds the school for ever.
 - **Death (CL-11):** the new body keeps half. A return from the End keeps it all.
 - **Exempt, by declaration:** conjurations and Staff weapon forms (`BloodManipulation.chargesTemper()` false), Drudge
-  actions, entity casts, the Crawling Choir's echo, Still Arts, Thelemic memories and weapon-form melee. A swap into a
+  actions, entity casts, the Crawling Choir's echo, Still Arts, Thelemic memories and weapon-form melee. A flick into a
   Staff weapon form is not a cast but burns 1 Temper in the form's primary school under the same rule
-  (`LivingStaffWeaponFormRules.HOT_SWAP_TEMPER`; CB-25, ruled 2026-11-13).
+  (`FormFlickRules.FLICK_TEMPER`; CB-25, ruled 2026-11-13, the swap a flick since 2026-11-28).
 - **Showing it:** one living hematic HUD (`BloodVolumeOverlay`, layer `hemomancy:bloodvolume`; geometry in
   `BloodHudLayout`, the grown binding in `client/screen/overlay/bloodhud/`, design in
   `docs/superpowers/specs/2026-11-12-living-hematic-hud-design.md`). The vessel's degree frames carry dark vial seats and trickle
@@ -779,7 +1932,7 @@ The numbers are `TemperRules`; the one charge is `TemperCharge`.
   effect row (`MorphlingEffectClientExtensions`; the inventory list keeps it). `morphlingHudMode` OFF hides the jar,
   LEGACY_ICON puts the item icon in it.
   The Vascularium Charm shows the vessel, reserve and jar. Temper shows only while a **Titration Bandolier** is fitted
-  in its own Scarlet Vanity slot (equipment slot 9, menu slot 46), with or without the charm; the Alchemist gives one
+  in its own Scarlet Vanity slot (equipment slot 9, menu slot 45 since the fitting slot left on 2026-11-27), with or without the charm; the Alchemist gives one
   bandolier, once, the first time a Second Degree player asks a branch of her Temper lesson (CQ-63 A, no further proof;
   `TitrationBandolierGift`, owed through `OwedRewards`, flagged as `bandolier_given` on the `blood_temper` attachment).
   A lost one is crafted: two leather, a Sinew Cord, three glass bottles (`recipe/titration_bandolier.json`). It shows as eight tipped medical vials (`TemperVialArt`), schools 0-3 down the outward flank and 4-7 down the
@@ -927,10 +2080,10 @@ never equipped or selected as memories (`ManipulationEquipHelper.isVerb`), but b
 inner ring beside Conjure Staff. Picking one there sets the active verb and puts the selected memory down, so it is the plain verb
 (`BloodVerbChoicePacket`, `VerbSelection.choose`); the active verb's entry carries the veined border, and an empty main
 hand takes that verb's cell hand. The player's **active verb** (`IKnownManipulations.getActiveVerb`, saved as
-`activeVerb`, synced in `KnownManipulationServerPacket`) is switched by the **verb key** (`key.hemomancy.bloodverb.desc`,
-default Y; `BloodVerbKeyPacket`, paced to one press per 4 ticks, handled by `VerbSelection.press`): with an empty main
-hand it conjures the active verb's cell hand through that verb's own conjuration (its price, 40-tick cooldown and
-gates); with a cell hand it turns the hand to the other verb; sneaking with a cell hand dispels it and returns 90% of the blood its conjure paid (`DataComponentInit.CONJURE_PAID`
+`activeVerb`, synced in `KnownManipulationServerPacket`) was switched by the **verb key** (Y, `BloodVerbKeyPacket`, `VerbSelection.press`) until 2026-11-28; the
+radial's inner ring does it now (the section at the top): a verb picked with an empty main
+hand conjures that verb's cell hand through its own conjuration (its price, 40-tick cooldown and
+gates); the other verb turns the hand; the same verb again dispels it and returns 90% of the blood its conjure paid (`DataComponentInit.CONJURE_PAID`
 on the stack; an item nobody paid to conjure returns nothing; NQ-04-15, PT-25); with anything else it switches the verb. The Living Staff channels the active verb whatever is selected; a tap
 of the Staff (20 ticks or less) that moved no blood calls the equipped Primal Morphling. Reach is one rule
 (`VerbReach.of`): 5.5 blocks bare, the Staff's focus range (6, plus 1.5 per Living Conduit and 0.75 per Hematic Focus
@@ -1062,7 +2215,7 @@ The Ash Hunter presentation uses an explicit face-UV mesh and the embedded 256×
 2. **Discover a Blood Temple** — a naturally generating structure containing the **Mortal Display** and its Harbinger Hermit keeper.
 3. **Accept the Hermit's permission and touch the Mortal Display** — attaches the Charm of Vascularium, activates Degree 0, grants The First Awakening and the outpost waybill. Return for the Hermit's farewell and dissolution. In survival the Display cannot be broken while its Hermit lives, and a Display with no Hermit link takes the nearest Hermit of its temple that no Display names. A player whose blood is already awake is told the heart cannot attach. The Hermit reads his own Display: once someone else has taken his heart he offers no blessing, and a Hermit whose heart this player did not take offers no farewell (PT-8, NQ-10-12, 2026-11-14).
 4. **Meet the Vicar** — choose removal of the unsettled charm or formal initiation. The 10-second initiation grants Degree 1, the Sanguine Conduit, core utilities, starter blood, and the assignment ledger. The conduit, the four starter flasks and the ledger are owed through the `PendingDelivery` claim `OwedRewards.CLAIM` before the one-time `initiation_blood_claimed` advancement is recorded, so a full pack or a Creative discard leaves them owed rather than lost or dropped (PT-16, 2026-11-13). A Degree 5+ player who leads a bloodline they founded may instead use Blood Projection on an active, charm-bearing Degree 0 player to perform the same ceremony. The recruit is asked first: they are told which founder offers and must kneel (sneak) to accept, and walking away declines (PT-9, NQ-10-9). Successful completion also joins the recruit to that bloodline. Damage, departure, or loss of the founder's eligibility cancels the ceremony without granting a degree or membership; an existing different bloodline is never overwritten. A Vicar receives one player at a time: a second player who asks while he officiates is told so (`hemomancy.initiation.officiant_busy`) and nothing changes. The accept and remove choices are only honoured from a Vicar; a founder receives through Blood Projection alone.
-5. **Complete the Vicar's first bloodcraft lessons** — absorb a total of 500 ml through Blood Absorption (only blood that finds room in the vessel counts, PT-2, and blood the player poured into a tank and draws back out never counts, PT-1b: each tank tallies each player's poured share and a draw takes from it first), condense a Sanguine Formation in a cauldron filled by Blood Projection, project Venous Stone, and use a blood-structure formation to craft either a Liber Sanguinium or Hematic Iron Block. Return to the Vicar for Degree 2. The lessons may be completed in any order; ask for recipe blueprints and hints during the assignment.
+5. **Complete the Vicar's first bloodcraft lessons** — absorb a total of 150 ml through Blood Absorption, from living creatures (NQ-10-1, 2026-11-25: no blood font; the proof was 500 ml) (only blood that finds room in the vessel counts, PT-2, and blood the player poured into a tank and draws back out never counts, PT-1b: each tank tallies each player's poured share and a draw takes from it first), condense a Sanguine Formation in a cauldron filled by Blood Projection, project Venous Stone, and use a blood-structure formation to craft either a Liber Sanguinium or Hematic Iron Block. Return to the Vicar for Degree 2. The lessons may be completed in any order; ask for recipe blueprints and hints during the assignment.
    The Alchemist also offers **First Draws** at Degree 1. This Side assignment gives five empty Blood Vials and records five successful samples across at least three common animal species. Undelivered vials remain an exact pending count in death-persistent player data, not an overflow drop. Living eligible players receive the remainder on login or the next one-second retry when room is available; Creative discard does not count as delivery. Old briefed saves without an explicit pending count do not receive replacement supplies. Keep the filled vials for the later Centrifuge lesson. A glass bottle and redstone dust craft a replacement Blood Vial. First Draws does not gate Degree 2.
 6. **Complete the Alchemist's First Separation** — recover the enzyme from the assigned Centrifuge spin, report back for the syringe and vial rack, then complete and personally collect an ordinary Ghastly Alembic distillation as the next step of the same assignment. Ask the Alchemist for Concentrated Blood, inject it directly, and lie in a bed for 100 ticks to reach Degree 3. A second assigned spin is refused while the first one's output is untaken, and only its player can take an assigned output; if that output is lost, the Alchemist strikes the spin on request (PT-18, NQ-10-6, NQ-10-10).
 7. **Obtain the Liber Sanguinium** ![Liber Sanguinium](../src/main/resources/assets/hemomancy/textures/item/liber_sanguinum.png) — the mod's guide book (entity model: ![](../src/main/resources/assets/hemomancy/textures/entity/book/liber_sanguinum.png)), crafted using a Degree 1 structure recipe (`blood_structure/liber_sanguinum`: a bookshelf ringed by eight Befouling Ash Trails, struck with a held Sanguine Formation ![Sanguine Formation](../src/main/resources/assets/hemomancy/textures/item/sanguine_formation.png), 100 mL of blood). (advancement: *Liber Sanguinium*).
@@ -1078,7 +2231,7 @@ Entry titles and subtitles retain their font faces and scale their render down o
 
 Entry headers (icon, chapter, title, subtitle, and rule) appear only on the entry's opening leaf. Continuation leaves start at the top text margin and use the reclaimed header space, including record overflow and notes. Different entries sharing a spread keep their own headers. Entry page numbers appear only in the footer near the fold.
 
-After reaching Degree 1, the first Harbinger Vicar contacted grants or reissues the **Harbinger Assignment Ledger**. The opening Vicar chapter records four proofs, completed in any order: gain a total of **500 ml** through Blood Absorption; condense a **Sanguine Formation** in a cauldron they filled and collect it; project into ordinary stone to produce **Venous Stone**; and complete one blood-structure craft, either a **Liber Sanguinium** or **Hematic Iron Block**. The Vicar offers hints and on-request Mnemonic Blueprints for both structure recipes. A crafter who logs out while the craft ring closes gets the structure proof, the machine craft credit and the Living Staff bond at the next login (PT-17, `OfflineCredits`). Reporting all four proofs to the Vicar grants Degree 2 and, once only, **4 Hematic Iron Scraps**, **8 Befouling Ash Trails**, and **2 Sanguine Formations**. The Hermit Road remains an optional side route.
+After reaching Degree 1, the first Harbinger Vicar contacted grants or reissues the **Harbinger Assignment Ledger**. The opening Vicar chapter records four proofs, completed in any order: gain a total of **150 ml** through Blood Absorption (`FirstBloodcraftLedgerProgress.ABSORPTION_PROOF_ML`; the Vicar sends a D1 player to living creatures, and an unowned tank still counts while fresh); condense a **Sanguine Formation** in a cauldron they filled and collect it; project into ordinary stone to produce **Venous Stone**; and complete one blood-structure craft, either a **Liber Sanguinium** or **Hematic Iron Block**. The Vicar offers hints and on-request Mnemonic Blueprints for both structure recipes. A crafter who logs out while the craft ring closes gets the structure proof, the machine craft credit and the Living Staff bond at the next login (PT-17, `OfflineCredits`). Reporting all four proofs to the Vicar grants Degree 2 and, once only, **4 Hematic Iron Scraps**, **8 Befouling Ash Trails**, and **2 Sanguine Formations**. The Hermit Road remains an optional side route.
 
 **Sanguine Condenser.** Bare blocks no longer condense formations. Blood Projection aimed at an empty vanilla cauldron (after the Cardinal rite and blood-structure handlers, before blood infusion) turns it into a stage-0 `sanguine_condenser`, the **Sanguine Cauldron**, owned by the projector, and fills it at the tile transfer rate; a full or rite-locked Condenser takes nothing ("The cauldron can hold no more."). Water, lava and powder-snow cauldrons are ignored, and ordinary stone still infuses to Venous Stone. The Condenser crystallizes formations on its own from its pool (`SanguineCondenserRules`): stage 0 holds 300 mL and 1 formation, spends 150 mL per 200 ticks and collapses 25% − 5% per owner `skill_sanguine_crystallization` level; the **Latticed** stage 1 holds 750 mL and 4, 125 mL per 120 ticks; the **Druse** stage 2 holds 1,500 mL and 8, 100 mL per 60 ticks with a 25% bonus formation. Stages 1–2 never collapse. Finished formations wait in the vessel; an empty hand (or a held formation) collects all that fit, counting only actual insertion. With no room for any, the formations stay and the action bar says so (`message.hemomancy.sanguine_condenser.no_room`). Hoppers beneath may extract them (the Condenser needs no support block); nothing can be inserted, and only projection fills it — blood routing and Thrall couriers refuse it. Absorption may drain it unless rite-locked. Personal collection records the station usage `condense` (and `condense_latticed` at stage 1+); the Vicar's D1 formation proof additionally requires that the collector projected into that Condenser. A stage-0 Condenser that is spent (no blood, formations or progress, not rite-locked) reverts to a vanilla cauldron, and breaking it drops a cauldron; stages 1–2 drop the Condenser with its stage. Stored blood is lost on breaking. Upgrades follow `docs/STATION_UPGRADES.md` (First Clotting at D3 on a Lesser Working floor, Druse Crystallization at D5 on a Greater one).
 
@@ -1376,8 +2529,8 @@ Notable packets:
 - `SyncEquippedMorphlingPacket` — Living Staff equipped-morphling sync. The server refreshes the owning client and tracking players, including on `PlayerEvent.StartTracking`, so remote players see the correct morphling hand layer and mutation render layer in multiplayer.
 - `OpenDialoguePacket` / `DialogueOptionPacket` — Full NPC dialogue system (Harbinger Hermit, Alchemist, Vicar, Mnemonist, Unstained Zealot, Acolyte, Fungal Whisper, Ancestral Communion)
 - `PlaceStructurePacket` — Debug structure spawner
-- Core loop (protocol 49 since round two P11): `BloodVerbKeyPacket` and `BloodVerbChoicePacket` (the verb key and the
-  radial's verb picks, serverbound), `StrandSnapPacket` (a strand's snap, serverbound), `LashTapPacket`, `LashAimPacket`
+- Core loop (protocol 49 since round two P11): `BloodVerbChoicePacket` (the radial's verb picks, serverbound;
+  `BloodVerbKeyPacket`, the verb key, was removed in protocol 69, and `FormFlickPacket`, G's flick, added), `StrandSnapPacket` (a strand's snap, serverbound), `LashTapPacket`, `LashAimPacket`
   and `LashAimSyncPacket` (the lash's tap, its whip aim and flick, and the aim relayed to trackers; protocol 50 since
   the 2026-11-12 lash rework), `PacketSyncVerbPresence` (a
   channelling caster's reaches, active verb and selection, to trackers), `VerbRefusalPacket` (the refused-claim mark, to
@@ -1590,7 +2743,7 @@ At Degree 7 or later, active Qliphoth Pome empowerment unsettles the Vicar's gre
 
 From the fifth Degree on (PT-43, 2026-11-13) every Vicar tree tells the Monolith rumour and offers its scrap, the blueprint for the Sanguine Monolith's Working craft (the craft opens at Degree 5 since 2026-11-15, PT-5). The rumour's last line names where Sanguine Quintessence comes from: a creature's lifeblood crystallized by the Rite of Exsanguination (PT-39). At the fifth and sixth Degree each open Living Covenant step (`CovenantProgress.steps`) is its own Quest Work card with a notice sigil until the step is done (PT-86). The D3 degree hint names the Blood Shot weave at the Loom and the D4 hint the first scar prepared at a Mason's Effigy and committed at an Iron Brazier (PT-7). The Vicar gives the scrap whenever none is carried or owed, never a second while one is held (PT-27, NQ-10-7).
 
-**Cicatrix Anchorite / Vein-Mason** (`HarbingerCicatrixAnchoriteDialogueTrees`) - found at the remote `masons_respite` hermitage rather than normal Harbinger Outposts. The Respite (15 x 15, written by `tools/worldgen/masons_respite.py`) is a walled yard before the Anchorite's stone cell: he stands under the cell's eave at the template centre, the Cerebral Scarring Station and Mason's Effigy sit in the east loggia within the station's eight-block supervision reach, the Iron Brazier stands in a ring of packed ash on the walk from the gate, and the cell holds a hearth, a bed and one Harbinger Outpost supply barrel. This NPC is an ascetic teacher for Degree 4+ scar practice. The Vicar's Adept branch grants a Masons Respite map; a directed player who carries no map and is owed none is offered the directive again and gets one more (PT-4). The Anchorite's first lesson provides a dynamic Scar Pattern stack tagged with a tier-1 template based on the player's highest blood temper, plus the blank scar/catalyst/knapper materials needed to carve the first scar at the Cerebral Scarring Station. The scar of each lesson he gives (first, continuation, D5 and D6) is stored when he gives it (`VeinMasonAssignments.recordIssuedLesson`, under `PlayerPersisted`); the supervised first carve, the replacement offer and the replacement itself read that stored lesson, so a later temper drift neither refuses the carve nor offers a free extra pattern (PT-14). A reward or replacement he will not give says why (PT-28). Follow-up branches teach ordinary offering placement, lighting with Blood Projection, and held Blood Absorption to learn the scar. The Effigy lesson names the motif recipe and 500 mL-per-scar charge; the last lesson teaches the prepared-pattern offering and 50 mL commit. Sneaking retrieves offerings instead of burning them. Every student tree from Degree 4 (not the locked or purification-refusal greeting) carries the `item_hint` node, so the Anchorite's `dialogue_inquiry/cicatrix_anchorite` answers show for carried items.
+**Cicatrix Anchorite / Vein-Mason** (`HarbingerCicatrixAnchoriteDialogueTrees`) - found at the remote `masons_respite` hermitage rather than normal Harbinger Outposts. The Respite (15 x 15, written by `tools/worldgen/masons_respite.py`) is a walled yard before the Anchorite's stone cell: he stands under the cell's eave at the template centre, the Cerebral Scarring Station and Mason's Effigy sit in the east loggia within the station's eight-block supervision reach, the Iron Brazier stands in a ring of packed ash on the walk from the gate, and the cell holds a hearth, a bed and one Harbinger Outpost supply barrel. This NPC is an ascetic teacher for Degree 4+ scar practice. The Vicar's Adept branch grants a Masons Respite map; a directed player who carries no map and is owed none is offered the directive again and gets one more (PT-4). A Scar Blank lost before the first carve is bought back on the Anchorite's Trade card for 4 bone blocks, one a week, from Degree 4 with active blood (PT-30, 2026-11-25; the Scar Blank is the one ruled exception to the `trade/never_sold` list). The Anchorite's first lesson provides a dynamic Scar Pattern stack tagged with a tier-1 template based on the player's highest blood temper, plus the blank scar/catalyst/knapper materials needed to carve the first scar at the Cerebral Scarring Station. The scar of each lesson he gives (first, continuation, D5 and D6) is stored when he gives it (`VeinMasonAssignments.recordIssuedLesson`, under `PlayerPersisted`); the supervised first carve, the replacement offer and the replacement itself read that stored lesson, so a later temper drift neither refuses the carve nor offers a free extra pattern (PT-14). A reward or replacement he will not give says why (PT-28). Follow-up branches teach ordinary offering placement, lighting with Blood Projection, and held Blood Absorption to learn the scar. The Effigy lesson names the motif recipe and 500 mL-per-scar charge; the last lesson teaches the prepared-pattern offering and 50 mL commit. Sneaking retrieves offerings instead of burning them. Every student tree from Degree 4 (not the locked or purification-refusal greeting) carries the `item_hint` node, so the Anchorite's `dialogue_inquiry/cicatrix_anchorite` answers show for carried items.
 
 An Effigy with a pending motif retains its selected scars until preparation completes. Server selection requests cannot clear or replace that paid work. Partial charge and selection survive block-entity reload; resuming pays only the remaining blood. Completion clears pending state and makes selection editable again. This is not an ownership lock or a new degree gate.
 
@@ -1607,7 +2760,7 @@ The Liber's **The First Scar** page (`the_hematic_order/pages/scar_practice`) is
 | Degree 0 / uninitiated | Explains blood-memory as inheritance, but refuses practical manipulation teaching before formal Vicar initiation |
 | Degree 1 Neophyte | Explains found crude memories, auto-equipped starter practices, and active manipulation slots; found shards remain usable |
 | Degree 2 Votary | Offers the one-time directed crude-memory choice and introduces Thelemic preparation after First Separation |
-| Degree 3 Initiate | Distinguishes Noetic and Thelemic expression, teaches the Mnemonic Reliquary as shared loadout management, and introduces the Enzymatic Scriptorium as optional equipment inscription |
+| Degree 3 Initiate | Distinguishes Noetic and Thelemic expression, teaches the Mnemonic Reliquary as shared loadout management (and, since 2026-11-27, the Staff Cradle for the Staff's moveset, on the same lesson), and introduces the Enzymatic Scriptorium as optional equipment inscription |
 | Degree 3+ Initiate and above | Explains the Somatic Loom as a move from scraped echoes to deliberate weaving and awards the blank Hematic Memory recipe when asked about the Loom or Woven Vessel |
 | Degree 4 Adept | Deepens exact Loom recipe selection and Reliquary preparation without repeating the starter reward |
 | Degree 5 Illuminatus | Teaches Dendritic Distributor named loadouts, 100 mL and 25 raw XP save/overwrite costs, and the Rite of the Eightfold Script; issues the Rubricator's Quill once the player has enchanted at a Scriptorium (see Station Upgrades) |
@@ -1673,7 +2826,7 @@ The base Alembic is a glass cucurbit in a sand-bath pan under a ghast-pale bone 
 
 **Core-loop lessons (round two P10).** Six outpost speakers each carry the lessons of the core-loop systems beside their own work, as unread lore cards in the Conversation box: the Hermit (the two verbs; what the land does with spilled blood; blood awake, Degree 0 to 4), the Vicar (the verbs, the key and who claims a held verb; the body and the day; the world's count, the Blood Moon and chum; keeping creatures and the brood), the Alchemist (living blood; fed ground; Temper; reading a creature; strain beds), the Mnemonist (Sculptings; strands; Living Land, Blood Eclipse and Hematic Beacon), the Artificer (hot gouge runs; the Staff's rings and mining; the strand skills; Venous Cling, the cleats and the Tendon Line) and the Vein-Mason from the fourth Degree (ground marks, living veins and basins; the carried crossing; ice and iron walls and scars). 21 lessons, each with three or four questions. Asking any question opens the lesson's Liber pages (source DIALOGUE) and nothing else; it is refused from the wrong speaker, out of reach, below or above the lesson's Degrees, with sleeping blood or on the Unstained path. Every one of the 29 core-loop pages is taught by some lesson. The table is `CoreLoopLessons`; see [NPC_DIALOGUE_AND_TRADE.md](NPC_DIALOGUE_AND_TRADE.md) Each lesson card shows its own summary, "How the work is done, one question at a time." (UN-10). The lines teach the lash only where they once named jets, sprays and plants, except the Mnemonist's stain branch, which waits on the stain run; `CoreLoopLessonNumbersTest` ties every number a lesson says to its constant (2026-11-15, B32).
 
-**Want cards.** Trades are data: `data/hemomancy/npc_trade/<speaker>/<offer>.json`, loaded by `NpcTradeLoader` into `NpcTradeRegistry`. 61 cards ship across 30 speakers. A card names what the NPC wants and what they give. No two cards from one speaker want the same thing, except at the Monolith, whose cards are all blood prices (`NpcTradeSides.bloodOnly`), and no speaker gives what another of its cards wants. The want kinds:
+**Want cards.** Trades are data: `data/hemomancy/npc_trade/<speaker>/<offer>.json`, loaded by `NpcTradeLoader` into `NpcTradeRegistry`. 62 cards ship across 30 speakers. A card names what the NPC wants and what they give. No two cards from one speaker want the same thing, except at the Monolith, whose cards are all blood prices (`NpcTradeSides.bloodOnly`), and no speaker gives what another of its cards wants. The want kinds:
 
 | Kind | Price | Who may ask it |
 |---|---|---|
@@ -1695,11 +2848,11 @@ A trade takes the lowest grade among the stacks it uses. POOR is refused. FINE p
 
 **One transaction.** The Trade box sends `NpcTradeRequestPacket` with the speaker entity, the offer id and the chosen main-inventory slots. The payload drops the request unless the player is alive and not a spectator, the slots are distinct and inside the main inventory, and the speaker is a living trade speaker within 8 blocks that will deal with the player. A player can send one request every 4 ticks. `NpcTradeService` then makes every check before anything changes hands: side, gates, stock, day, the price (items appraised, blood within the reserve, the custom, the act) and room for the goods in a simulated inventory. If the goods won't fit, the trade is refused and nothing is taken. Only after every check passes is the price taken and the goods inserted. Arrival is confirmed by counting the inventory, not by trusting `Inventory.add`. The reply (`NpcTradeResultPacket`) carries the outcome, the reason or the speaker's thanks, and the updated Trade box.
 
-**Sides.** `NpcTradeSides` puts each speaker on one side: Harbinger, Unstained, Court or Circus. An Unstained NPC refuses any player at Degree 1 or above (Q-2). Its Trade box shows the speaker's refusal line and no cards, and the transaction refuses a forged request the same way. Players at D0 may trade with the Unstained. Unstained NPCs also refuse stacks tagged `#hemomancy:trade/stained`. Court cards are the house customs: they give no goods and pay in standing, counted once per custom, exactly as the dialogue offering does (§29, "The Court's people"). Circus cards take curiosities (`#hemomancy:trade/curiosity`, graded by rarity), act-themed goods and banked spectacle. Each completed pavilion challenge banks one spectacle for a living, non-spectator player, up to 8.
+**Sides.** `NpcTradeSides` puts each speaker on one side: Harbinger, Unstained, Court or Circus. An Unstained NPC refuses any player at Degree 1 or above (Q-2). Its Trade box shows the speaker's refusal line and no cards, and the transaction refuses a forged request the same way. Players at D0 may trade with the Unstained. The Circus side refuses any player whose Unstained state blocks Harbinger progress the same way, with the troupe member's own refusal line (D-31 widened, 2026-11-25). Unstained NPCs also refuse stacks tagged `#hemomancy:trade/stained`. Court cards are the house customs: they give no goods and pay in standing, counted once per custom, exactly as the dialogue offering does (§29, "The Court's people"). Circus cards take curiosities (`#hemomancy:trade/curiosity`, graded by rarity), act-themed goods and banked spectacle. Each completed pavilion challenge banks one spectacle for a living, non-spectator player, up to 8.
 
 **Rapport.** Rapport is per NPC (Q-5), 0 to 100, kept in `NpcTradeLedger` (attachment `npc_trade_ledger`, copied on death). A completed trade adds the card's `rapport` (1 by default, 2 for a custom) with that speaker only. A Court custom given in dialogue pays its card's rapport too, every time (`NpcTradeService.creditCustom`, PT-56). The tiers are Stranger (0-9), Known (10-29), Trusted (30-59) and Confidant (60-100). Cards can gate on a raw `rapport_at_least`. Each speaker in `DialogueRapportLore` has a Known and a Trusted lore line in Conversation, and above the player's tier that line shows as a locked lore card with a teaser.
 
-**What a trade never does.** A trade never grants progression. It never gives a manipulation memory (`memory_*`, `crude_memory_*`, `hematic_memory`; Memory Thread is a material), a station upgrade kit or an advancement. Nothing tagged `#hemomancy:trade/never_sold` is sold either: the Fungal Spine, the Memory of Vesper, the Mycophant Tendril, the Ringmaster's Topper, the Scar Blank, Consecrated Copper, and the Saint relics, residua and recollections. A trade never changes degree, purity or path, and is never a dialogue event. The loader rejects a file that breaks these rules. `NpcTradeGuardrailTest` holds the rules in source and data. The `npc_trade_validation` GameTests (`npcTradeGameTestServer`, part of `alphaCheck`) run each kind of trade with a real player.
+**What a trade never does.** A trade never grants progression. It never gives a manipulation memory (`memory_*`, `crude_memory_*`, `hematic_memory`; Memory Thread is a material), a station upgrade kit or an advancement. Nothing tagged `#hemomancy:trade/never_sold` is sold either: the Fungal Spine, the Memory of Vesper, the Mycophant Tendril, the Ringmaster's Topper, Consecrated Copper, and the Saint relics, residua and recollections. A trade never changes degree, purity or path, and is never a dialogue event. The loader rejects a file that breaks these rules. `NpcTradeGuardrailTest` holds the rules in source and data. The `npc_trade_validation` GameTests (`npcTradeGameTestServer`, part of `alphaCheck`) run each kind of trade with a real player.
 
 ### 5.5 Fungal Whisper Events
 
@@ -1974,7 +3127,7 @@ Dream and guided visit safety rejects inventory-screen THROW and outside PICKUP/
 
 Observational snapshots also preserve the personal crafting inputs and cursor at entry. Return and outside-dimension recovery clear visit cursor/grid contents before loading the originals, preventing a restored inventory item from surviving a second time in the menu. These transient snapshots are cleared with the visit and do not transfer as earned progress on death.
 
-A guided visit completes its lesson only when it runs out or ends at the paired chair exit (PT-24, 2026-11-13). A logout, death protection, the corridor gate or an admin return brings the player back and restores everything, but leaves the lesson open to try again.
+A guided visit completes its lesson only when it runs out or ends at the paired chair exit (PT-24, 2026-11-13). A logout, death protection, the corridor gate or an admin return brings the player back and restores everything, but leaves the lesson open to try again. The paired chair's two seconds of sleep end in a forced wake (2026-11-25): it is a way out, not a night, so it gives no Well Rested, no full-night first and no Concentrated Blood settling.
 
 Earned Chamber chair binding, guided-lesson completion, and rite attunement survive death. Temporary visit mode, remaining time, seat references and observational inventory snapshots do not transfer to the replacement player. Missing attunement recovers from the actual Chamber rite attunement advancement; returning from a timed chair visit alone does not grant it.
 
@@ -2189,7 +3342,7 @@ Renderer scope note: `QliphothBloomRenderer` remains the staged custom bloom/tre
 - `FungalWhisperDialogueTrees.qliphothCommunion()` fires the nine-shell completion whisper
 - HUD pome progress is immediately synced with `PacketSyncPomeProgress`
 
-**The ninth-pome power lock** (PT-72, ruled 2026-11-13: kept as built and documented). `HarbingerPathPermissions.isChoiceUnresolved` reads the total of counted pomes over every Bloom (`getTotalPomesConsumed`), not the per-Bloom Communion count. From the ninth until the path is `APOTHEOS` or `SILENTIUM` (Degree 8), no manipulation answers except `conjure_staff` (`BloodManipulation.passBodyGates`), and no rite starts except the Rite of Apotheos (`CardinalRiteActivation`, `CardinalRiteCompletionEffects`, `PuppeteerTrialRiteController`). It holds a Silence through both Vesper phases and a player who split nine pomes over two Blooms without Communion. Living Staff weapon forms still change by selecting them on the wheel (`ChangeSelectedManipPacket` calls `LivingStaffWeaponFormHelper.applySelection` and does not pass the lock), so a Silence fights Vesper with the Living Arsenal and no manipulations. The warning reads the same total (`HarbingerPathPermissions.nextPomeLocks`): eating the eighth counted pome says `message.hemomancy.qliphoth_pome_item.the_ninth_husk_will_lock` in chat, and the owner's pomes show the same line in their tooltip until the ninth.
+**The ninth-pome power lock** (PT-72, ruled 2026-11-13: kept as built and documented). `HarbingerPathPermissions.isChoiceUnresolved` reads the total of counted pomes over every Bloom (`getTotalPomesConsumed`), not the per-Bloom Communion count. From the ninth until the path is `APOTHEOS` or `SILENTIUM` (Degree 8), no manipulation answers except `conjure_staff` (`BloodManipulation.passBodyGates`), and no rite starts except the Rite of Apotheos (`CardinalRiteActivation`, `CardinalRiteCompletionEffects`, `PuppeteerTrialRiteController`). It holds a Silence through both Vesper phases and a player who split nine pomes over two Blooms without Communion. Living Staff weapon forms still change: since 2026-11-28 G flicks the Cradle Temper's form (`FormFlick.press` checks possession, paralysis, the Unstained block and active blood, not the lock; before that a wheel selection called the retired `applySelection`), so a Silence fights Vesper with the Living Arsenal and no manipulations. The warning reads the same total (`HarbingerPathPermissions.nextPomeLocks`): eating the eighth counted pome says `message.hemomancy.qliphoth_pome_item.the_ninth_husk_will_lock` in chat, and the owner's pomes show the same line in their tooltip until the ninth.
 
 Creative-spawned / untagged pomes do not have a real bloom origin, so they use a synthetic test origin and still advance the same capability path. Their husk message is inferred from the player's current total pome count before consumption, so creative testing still displays the correct `[huskname]` message for the next pome in order.
 
@@ -2325,6 +3478,14 @@ The two new endgame bosses represent the fork after Archon revelation:
 | `blood_lash` | Excluded | - | a strand swung through held Projection; nothing to cast in a duel |
 | `living_land` | Excluded | - | a patch of ground woken by held Projection; nothing to cast in a duel |
 | `venous_cling` | Excluded | - | a root to a wall through held Projection; nothing to cast in a duel |
+| `hematic_tide` | Excluded | - | a crest gathered and rolled through the Staff's heavy; nothing to cast in a duel |
+| `hematic_slab` | Excluded | - | a slab raised by the Staff's guard at the floor; nothing to cast in a duel |
+| `ferric_recoil` | Excluded | - | a movement move that pushes off a face or a needled body; nothing to cast in a duel |
+| `glacial_course` | Excluded | - | a movement move; Vesper keeps his own burrow |
+| `saltatory_conduction` | Excluded | - | a player's movement key: a run through the player's own charge |
+| `specular_pane` | Excluded | - | a guard; Vesper's Lux stance defends with the spear |
+| `dead_pledge` | Excluded | - | a moveset guard; his Mortem stance has no deferral |
+| `gravewalk` | Excluded | - | he has his own burrow |
 | `canopy_mortis` | Excluded | - | grows a canopy; a building utility |
 | `worked_lignum` | Excluded | - | shapes wood; a building utility |
 | `exsanguinate` | Shared entity cast | Mortem |  |
@@ -2364,7 +3525,6 @@ The two new endgame bosses represent the fork after Archon revelation:
 | `summon_avatar_complete` | Excluded | - | summons a blood avatar; his summons are his puppet roster |
 | `conjure_blade` | Excluded | - | a weapon form; his own weapons already morph between these |
 | `conjure_axe` | Excluded | - | a weapon form; his own weapons already morph between these |
-| `conjure_pickaxe` | Excluded | - | a weapon form; his own weapons already morph between these |
 | `lode_draw` | Excluded | - | player-only mining: a held crawl through an ore lode |
 | `hematic_hewing` | Excluded | - | player-only mining: a held cut through stone |
 | `conjure_spear` | Excluded | - | a weapon form; his own weapons already morph between these |
@@ -2621,7 +3781,7 @@ This is why beginning purification does not erase an existing loadout, while com
 ### 8.0 The two verbs and Sculptings (core-loop Track 1)
 
 **Verbs.** Projection pushes blood into the world and Absorption draws it back. The active verb is player state, chosen
-with the verb key (see the dated note at the top). `VerbChannel` says which verb a player is channelling: a cell hand is
+on the radial's inner ring (see the dated notes at the top; the verb key was removed on 2026-11-28). `VerbChannel` says which verb a player is channelling: a cell hand is
 its verb, the Living Staff carries the active verb (never while threading an engram).
 
 **Targets.** `VerbTargeting.pick` is the one pick for the server chain and the hand's stream. A Sculpting declares the
@@ -2707,7 +3867,7 @@ says so on its tooltip (`tooltip.hemomancy.blood_memory.sculpting`, one line per
 | Hematic Hewing (Track 8) | Projection, a breakable block with no block entity that the ring tier can harvest | 20 | 36 at least; 2 a hardness point for each block cut | Cuts a tunnel one wide and two tall toward the body, a three-by-three face while sneaking, or a three-tall column when aimed 35 degrees or more into a wall (`StaffMiningRules`) |
 | Living Land (Track 9) | Projection, a solid block without contents (held channel) | 10 | 30 | Wakes the patch; after 20 ticks each pulse sends a two-to-five block column of the patch at the nearest harmable creature in front of it, or raises the patch a block (up to three) when none is near; reach 1.5 times the verb's |
 | Venous Cling (Track 9) | Projection, a wall or ceiling face the body touches | 20 | 6 | Roots the player (one pulse); upkeep then 4 mL/s on a wall, 6 under a ceiling, half with fitted Hematic Cleats turned on (`ClingRules`, CB-21, CN-10) |
-| Sanguine Mending (round two P4) | Projection, a dropped damaged tool or armour, an injured `#hemomancy:mendable_constructs` creature (iron and snow golems, the Drudge, the Ferric Rampart wall and the iron pillar) that is the caster's ally by the combat rule (its own or an ally's, a Ferric construct its maker's) or an unowned golem targeting no player (NQ-04-11, CQ-17), or a chipped or damaged anvil | 10 | 40 | Mends 10 durability a pulse by hand (times work scale), heals a construct 3 a pulse (times work scale), takes an anvil back one stage after 8 paid pulses on it (facing kept) |
+| Sanguine Mending (round two P4) | Projection, a dropped damaged tool or armour, an injured `#hemomancy:mendable_constructs` creature (iron and snow golems, the Drudge, the Ferric Rampart wall and the iron pillar) that is the caster's ally by the combat rule (its own or an ally's, a Ferric construct its maker's) or an unowned golem targeting no player (NQ-04-11, CQ-17), or a chipped or damaged anvil. Whom a golem targets is the server's to know, so any unowned golem is claimed and one hunting a player is refused in `admits`, unpaid (`message.hemomancy.sanguine_mending.fighting`); a Ferric construct's maker is read from its synced owner on both sides | 10 | 40 | Mends 10 durability a pulse by hand (times work scale), heals a construct 3 a pulse (times work scale), takes an anvil back one stage after 8 paid pulses on it (facing kept) |
 | Crimson Flame Conjuration (round two P4) | Projection, a block with an unlit campfire, candle or candle cake within 2, or TNT itself | 10 | 12 | Kindles two lights a pulse by hand (times work scale), nearest first; TNT is primed with the player as igniter; never an Iron Brazier, a furnace or a block that takes blood; reach 1.5 times |
 | Furnace Veins (round two P4) | Projection, a furnace, smoker or blast furnace | 10 | 12 a furnace fed (CQ-15, NQ-02-9: 6 mL a pulse each; the client readout shows one furnace) | Every furnace within 2 (at most 8) with something it can cook burns for 15 more ticks a pulse (less when dry; never sped by the Staff); fuel in the slot is not burned meanwhile; refused unpaid when the bank has nothing to cook |
 | Glacial Grasp, narrow (round two P4) | Projection, open water (a source with air above) or the Frozen Cruor the stream holds | 10 | 10 | Freezes five water cells a pulse by hand in a radius-1 disc, nearest first, into Frozen Cruor for 200 ticks, kept frozen while held; melts back to water; tried ahead of the plant strand; reach 1.5 times |
@@ -2843,18 +4003,18 @@ the channel.
 
 | Memory | Held Projection | Attack button | Numbers |
 | --- | --- | --- | --- |
-| Blood Eclipse (`EclipseDomeSculpting`) | A dome of dark carried on the caster: radius 2 blocks growing to 8 over 60 ticks (`EclipseDomeRules.MIN_RADIUS`, `MAX_RADIUS`). Bodies the caster may harm inside are Obscured each pulse; what stands inside is hidden from afar (`DarkFields.carry`); the caster sees through their own | Ends the dome in a flash: 3 to 8 damage by how grown it was, 100 ticks of Obscured, then 40 ticks before a new dome | 60 mL/s, pace 0.8 |
+| Blood Eclipse (`EclipseDomeSculpting`) | A dome of dark carried on the caster: radius 2 blocks growing to 8 over 60 ticks (`EclipseDomeRules.MIN_RADIUS`, `MAX_RADIUS`). Bodies the caster may harm inside are Obscured each pulse; what stands inside is hidden from afar (`DarkFields.carry`); the caster sees through their own | Ends the dome in a flash: 3 to 8 damage by how grown it was, 100 ticks of Obscured, then 40 ticks before a new dome | 60 mL/s, pace 0.8. Since stage 3 batch B nothing counts inside the heavy's quick window: a release there casts the cone (the R cast) and the dome opens at tick 6 |
 | Glacial Grasp (`GlacialGraspSculpting`) | A hand of ice on one creature: forms over 20 ticks, then holds it where it stands and drives one Rime level in each pulse; keeps its creature wherever the caster looks, out to 1.6 times reach. A boss is slowed (Slowness II), not held. Water still freezes under the narrow Sculpting | Squeezes: 4 damage rising to 14 over 60 more ticks of holding, 2 Rime levels; the hand shatters; 20 ticks before a new one | 40 mL/s, pace 0.6 |
-| Cruor Javelin (`CruorJavelinThrowSculpting`, `CruorJavelinEntity`) | Draws a javelin into the hand through three stages (15 ticks each); letting go throws it as a projectile with an arc. Speed 1.6 / 2.2 / 2.8, damage 4 / 7 / 10, Rime 1 / 2 / 3 (one more on a wet body). It breaks on a body and sticks in a block for 200 ticks. Under 5 ticks of draw nothing is thrown | None | 50 mL/s while drawing, pace 0.7. Held Absorption on the caster's own stuck javelin returns half the blood drawn into it (`CruorJavelinRecallSculpting`) |
-| Ferric Spikes (`FerricRunSculpting`) | A run of blades that travels through the ground at 0.45 blocks a tick toward where the caster looks (creatures are looked through). It climbs 1 block, drops 2, stops at a gap, a wall or 16 blocks from its caster. Bodies within 0.9 blocks take 3 damage and Lodestone, once per 10 ticks | Erupts where it is as three standing blades (the R cast's `EntityIronSpike`) for 80 ticks; 30 ticks before a new run | 50 mL/s, pace 0.7 |
+| Cruor Javelin (`CruorJavelinThrowSculpting`, `CruorJavelinEntity`) | Draws a javelin into the hand through three stages (15 ticks each); letting go throws it as a projectile with an arc. Speed 1.6 / 2.2 / 2.8, damage 4 / 7 / 10, Rime 1 / 2 / 3 (one more on a wet body). It breaks on a body and sticks in a block for 200 ticks. Under 5 ticks of draw nothing is thrown | None | 50 mL/s while drawing, pace 0.7. Since 2026-11-25 the draw is the javelin's heavy strike in the Staff's weapon grip, and a click on the caster's own stuck javelin returns half the blood drawn into it (`CruorJavelinRecallLight`, the javelin's light strike; it was held Absorption before). Since stage 3 batch A the light is `CruorJavelinLight` (the recall first, else the rime string) and a drawn javelin goes through a Set body |
+| Ferric Spikes (`FerricRunSculpting`) | A run of blades that travels through the ground at 0.45 blocks a tick toward where the caster looks (creatures are looked through). It climbs 1 block, drops 2, stops at a gap, a wall or 16 blocks from its caster. Bodies within 0.9 blocks take 3 damage and Lodestone, once per 10 ticks | Erupts where it is as three standing blades (the R cast's `EntityIronSpike`) for 80 ticks; 30 ticks before a new run | 50 mL/s, pace 0.7. Since stage 3 batch A the run is the Magnetism family's held heavy once Spikes is unlocked: it seeks needled bodies, forks through them and moves nothing it bites |
 
 Step 3 of the same pass (2026-11-12) rebuilt the four whose own hook the strand form ignored:
 
 | Memory | Held Projection | Attack button | Numbers |
 | --- | --- | --- | --- |
-| Hematic Flare (`FlareBeamSculpting`) | A beam from the hand along the look, 2.5 times the verb's reach, 1 block wide. Bodies it crosses are Illuminated (100 ticks) and outlined (Glowing, 80 ticks); the beam does not wound. Heat builds on the nearest body in it over 50 ticks and is lost twice as fast off it | A flash on the heated body: 2 to 8 damage by heat (needs 30%), Blindness 60 ticks, Illuminated 240; heat is spent; 20 ticks between flashes | 40 mL/s, pace 0.85 |
-| Synaptic Jolt (`SynapticLiveSculpting`) | Held on a conductor (water, the `ductilis_conductors` tag, through a struck face to a puddle) it feeds `ConductionManager.energizeAt` each pulse, keeping the connected run live; held on a creature it deals 2 damage and Disrupted each pulse and makes what it stands on live. Claims nothing else | None | 40 mL/s |
-| Blood Needle Lance (`NeedleVolleySculpting`) | A lance needle forms each paid pulse, up to six, hovering round the caster; a full set costs nothing to keep. Release looses them all along the look (the R cast's forged, piercing, pinning needle) | Looses one early | 35 mL/s while forming, pace 0.75 |
+| Hematic Flare (`FlareBeamSculpting`) | A beam from the hand along the look, 2.5 times the verb's reach, 1 block wide. Bodies it crosses are Illuminated (100 ticks) and outlined (Glowing, 80 ticks); the beam does not wound. Heat builds on the nearest body in it over 50 ticks and is lost twice as fast off it | A flash on the heated body: 2 to 8 damage by heat (needs 30%), Blindness 60 ticks, Illuminated 240; heat is spent; 20 ticks between flashes | 40 mL/s, pace 0.85. Since stage 3 batch B the heat is the caster's focus (`LuxFocus`, fed by the glint and the pane's returns too), and the release of a full hold looses White Verdict |
+| Synaptic Jolt (`SynapticLiveSculpting`) | Held on a conductor (water, the `ductilis_conductors` tag, through a struck face to a puddle) it feeds `ConductionManager.energizeAt` each pulse, keeping the connected run live; held on a creature it deals 2 damage and Disrupted each pulse and makes what it stands on live. Claims nothing else | None | 40 mL/s. Since stage 3 batch B the creature half is the Current in the weapon grip (`SynapticCurrentSculpting`: a root and up to three charged links each pulse, 15 mL + 5 a link; the accent Activation Potential, a long release Synaptic Storm); the conductor half is the open grip's |
+| Blood Needle Lance (`NeedleVolleySculpting`) | A lance needle forms each paid pulse, up to six, hovering round the caster; a full set costs nothing to keep. Release looses them all along the look (the R cast's forged, piercing, pinning needle) | Looses one early | 35 mL/s while forming, pace 0.75. Since stage 3 batch A the volley is the Blood Needle family's held heavy (17.5 mL a needle), plain until the Lance is unlocked, and its needles home on needled bodies |
 | Crimson Flame Conjuration (`FlamePaintSculpting`) | Held on a block it places the R cast's crimson flame in the cell against the struck face, through `PlayerBlockEdits`, one per tick the aim rests on a fresh cell with footing; each burns 100 ticks; at most 24 standing. Kindling still claims first | Flares every flame of the caster's: 5 damage and Searing to bodies in a 3-block column over each, then they are gone; 20 ticks between flares | 35 mL/s, pace 0.8 |
 
 Step 4 (2026-11-12) gave each lash a rope and a signature of its own, as a `LashStyle` on its `LashProfile`
@@ -3057,7 +4217,7 @@ Charged casts since balance pass 2 (`ManipulationCastingRules`, `ManipulationCha
 
 ### 8.2 Registered Manipulations
 
-`ManipulationInit` registers 115 blood manipulations (2026-11-10): the 108 that stood before the core loop, plus the Tendon Line, Blood Lash, Lode Draw, Hematic Hewing, Conjure Pickaxe, Living Land and Venous Cling that it added; no retired compatibility ids remain (`ManipulationCastFixGameTests.registryTypesMatchUnifiedInputSemantics` pins 115 and 75 QUICK). The catalog below tracks every entry and its developer-facing gameplay role. The Temper column lists the primary temper, then the secondary where one is assigned; the Tempers tab detail panel shows both.
+`ManipulationInit` registers 122 blood manipulations (2026-11-28): the 108 that stood before the core loop, plus the Tendon Line, Blood Lash, Lode Draw, Hematic Hewing, Living Land and Venous Cling that it added (115 with Conjure Pickaxe, retired on 2026-11-28), and the eight the moveset's stage 3 added; no retired compatibility ids remain (`ManipulationCastFixGameTests.registryTypesMatchUnifiedInputSemantics` pins 122 and 80 QUICK). The catalog below tracks every entry and its developer-facing gameplay role. The Temper column lists the primary temper, then the secondary where one is assigned; the Tempers tab detail panel shows both.
 
 Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`) share one `ManipLevel`: learning a form preserves the family's highest level and XP, while a deeper form requires the stated family-mastery stage. Forms are distinct registered manipulations and Blood Memory items, not replacements for the baseline form.
 
@@ -3076,10 +4236,16 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `tendon_line` | 0 (verbs only) | Quick | Humilis | Animus / Ductilis | Arms | none | Nothing to cast on R; sculpts both verbs: Projection throws and roots the line, Absorption hauls along it (8.0.1) |
 | `venous_cling` | 0 (verbs only) | Quick | Humilis | Animus | Legs | none | Nothing to cast on R; sculpts Projection: roots the player to a wall or ceiling they touch, for upkeep each second (8.0.1) |
 | `living_land` | 0 (verbs only) | Quick | Mediocritas | Animus / Ferric | Legs | none | Nothing to cast on R; sculpts Projection: wakes a patch of ground that strikes nearby enemies with its own blocks, or rises into a step (8.0.1) |
+| `hematic_tide` | 35 (verbs only) | Quick | Magister | Animus | Body | 60t | Nothing to cast on R; the Staff's heavy (a family of one, stage 3 batch A): gathers a crest of blood at the feet and rolls it along the ground, carrying what it may move |
 | `blood_lash` | 0 (verbs only) | Quick | Humilis | Animus | Arms | none | Nothing to cast on R; a strand: held Projection puts out a weak lash (15 mL/s) that teaches the stroke and the crack (8.0.2) |
 | `deadly_gaze` | 100 | Charged (40t) | Humilis | Ductilis / Tenebris | Head | 20t | Charge extends its aimed reach and lift; a full charge interrupts the target before a delayed bloodborne slam scaled by Crimson Mastery. Visuals: a nerve eye opens along the aim (`GAZE_CHARGE`), nerve tendrils seize and tether the target (`GAZE_GRIP`), and the slam bursts into ink (`GAZE_SLAM`) |
 | `hematic_rebuke` | 225 | Quick | Mediocritas | Ductilis / Animus | Head | 100t | Sends a command down a blood-bearing mob's nerves: it is briefly Disrupted (interrupting its current action), then drops its target and flees for 8 seconds; players, bosses, bloodless constructs, and mobs above 80 max health are immune |
 | `hematic_riposte` | 60 | Quick | Mediocritas | Animus / Ductilis | Arms | 40t (10t after a parry) | Tap to grow a clawed blood-arm from the back that sweeps over a shoulder and slaps across the front. For 9 ticks after the cast, frontal (±100° of body facing) direct melee hits are cancelled, the attacker is knocked back and paralysed (30t mobs, 12t players; bosses are only knocked back), and hostile projectiles are swatted sideways with their owner unchanged. Hits from behind, explosions, thorns, magic and invulnerability-bypassing damage are not parried. Any parry in a cast caps the remaining cooldown at 10t once; a whiff keeps the full 40t. Cancels at NORMAL priority, so Sanguine Ward and Iron Hearts are not spent |
+| `hematic_slab` | 20 (verbs only) | Quick | Summa | Animus | Arms | 40t | Nothing to cast on R; Animus's school guard (stage 3 batch A): aimed at a floor, raises a fed slab of blood that takes whole hits and topples when let go |
+| `saltatory_conduction` | 30 | Quick | Summa | Ductilis / Animus | Legs | 30t | Ductilis's school movement (stage 3 batch B): the movement key carries the caster through charged bodies, three in a chain, striking each it passes. R rides one leg |
+| `specular_pane` | 20 (verbs only) | Quick | Summa | Lux / Ferric | Arms | none | Nothing to cast on R; Lux's school guard (stage 3 batch B): a held pane that returns projectiles and glares melee strikers, met on the plain block's terms |
+| `dead_pledge` | 120 | Quick | Summa | Mortem / Animus | Heart | 300t | Mortem's school guard (stage 3 batch B): held, blows are pledged and fall due afterwards, redeemed by harming the afflicted. R opens a 60-tick pledge |
+| `gravewalk` | 30 | Quick | Summa | Mortem / Animus | Legs | 60t | Mortem's school movement (stage 3 batch B): the movement key sinks the caster for a short passage under the ground and rises in a grave. R walks along the look |
 | `hematic_impressment` | 500 | Quick | Summa | Ductilis / Animus | Head | 200t | Briefly Disrupts one eligible mob, then impresses it into defending the caster and allies for 15–30 seconds; stronger bodies shed the command sooner and replacing it releases the prior mob. The command is saved on the mob (`HematicCommandState` attachment), so a body that unloads or outlasts a restart keeps it and waits, out of its own targeting, until its caster is back or the time runs out |
 | `sanguine_marionette` | 50/s | Continuous | Humilis | Ductilis / Animus | Legs | 120t on stop | Hematic Rebuke form (mastery 2; Impressment is mastery 3). Channels a mobile blood tether on one eligible blood-bearing mob (at most 80 max health) for up to 8 seconds: aim at an enemy to order an attack, or at reachable ground to move it. Casting it on a Blood-Bound creature releases the binding and takes the body |
 | `blood_needle` | 100 | Charged (20t) | Humilis | Ferric / Animus | Head | 10t | Hardens blood into iron barbs; charge scales the volley from 1 needle to the randomized 10–20 spread, each needle dealing 2–4 (arrow base 0.4, scaled by Crimson Mastery) |
@@ -3096,18 +4262,17 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `sanguine_ward` | 40/s | Continuous | Mediocritas | Ductilis / Ferric | Body | 20t on stop | Forms a six-point damage ward; later channel pulses restore one point up to six, and the pool expires if the channel stops refreshing it. A ward recast within 100t of lapsing resumes its depleted pool (+1) instead of starting a fresh six. A direct attacker whose hit the ward absorbs is jolted and briefly stalled |
 | `hemolymphal_pulse` | 175 | Quick | Humilis | Ductilis / Animus | Head | 200t | Reveals blood-bearing bodies the caster could harm within 24 blocks (Glowing, 15 s) and primes wounded ones (at or below half health) with Conductive Mark. The caster, allies, pets and bloodless bodies are ignored |
 | `synaptic_jolt` | 150 | Quick | Humilis | Ductilis | Head | 25t | Short-range lightning nerve shock at the nearest aimed target within 7 blocks (scales with Sanguine Reach): 3 magic damage that Disrupts it (a 10-tick interruption, no movement slow), with HutosLib lightning visuals. With no target it can energize an aimed conductor |
-| `conductive_mark` | 150 | Quick | Mediocritas | Ductilis / Ferric | Head | 50t | Marks a target for 240t; later Ductilis, Lux, Ferric, or living-weapon hits from any player arc to up to 3 nearby enemies with a short per-target throttle |
-| `conjure_blade` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Animus / Ferric | Arms | — | Reshapes a held Living Staff into a Living Blade; cost reduced by Weapons Master |
-| `conjure_axe` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Ferric / Animus | Arms | — | Reshapes a held Living Staff into a Living Axe; cost reduced by Weapons Master; digs by the Staff's ring tier and pays blood per block (Track 8) |
-| `conjure_pickaxe` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Ferric / Animus | Arms | — | Reshapes a held Living Staff into a Living Pickaxe; learned with the bond; iron ore at the bond, diamonds from ring 2, obsidian from ring 4; blood per block by hardness; no enchantment (Track 8) |
+| `conductive_mark` | 150 | Quick | Mediocritas | Ductilis / Ferric | Head | 50t | Lays two levels of Disrupted on the target in its look and throws a stronger arc (4 a body) into up to 3 enemies within 5, a level each (2026-11-27; the 240t tag is gone) |
+| `conjure_blade` | 20 flick (G) | Weapon form | Mediocritas | Animus / Ferric | Arms | — | Reshapes a held Living Staff into a Living Blade; flick cheaper with Weapons Master |
+| `conjure_axe` | 20 flick (G) | Weapon form | Mediocritas | Ferric / Animus | Arms | — | Reshapes a held Living Staff into a Living Axe; flick cheaper with Weapons Master; digs by the Staff's ring tier and pays blood per block (Track 8) |
 | `lode_draw` | 0 (verbs only) | Quick | Mediocritas | Ferric / Lux | Arms | none | Nothing to cast on R; sculpts Projection: crawls an ore lode and breaks it on release (8.0.1) |
-| `hematic_hewing` | 0 (verbs only) | Quick | Summa | Ferric / Ductilis | Arms | none | Nothing to cast on R; sculpts Projection: cuts a tunnel, a face or a stair's column from the struck face (8.0.1) |
-| `conjure_spear` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Lux / Ferric | Arms | — | Reshapes a held Living Staff into a Living Spear; cost reduced by Weapons Master |
-| `conjure_claws` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Tenebris / Mortem | Arms | — | Reshapes a held Living Staff into Living Baghnakh claws; cost reduced by Weapons Master |
-| `conjure_crossbow` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Ductilis / Ferric | Arms | — | Reshapes a held Living Staff into a Living Crossbow; cost reduced by Weapons Master |
-| `conjure_torch` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Flammeus / Lux | Arms | — | Reshapes a held Living Staff into a Living Torch; ignites struck targets; cost reduced by Weapons Master |
-| `conjure_flail` | 250 hot-swap | Quick (Living Staff Form) | Mediocritas | Congeatio / Ferric | Arms | — | Reshapes a held Living Staff into a Living Flail; slows struck targets and uses a physics-rendered chain model; cost reduced by Weapons Master |
-| `conjure_sickle` | 250 hot-swap | Quick (Vesper Inheritance) | Perfectus | Mortem / Ferric | Arms | Vesper memory awakened | Reshapes the staff into the two-mode Living Sickle; fixed to the radial interior ring and does not count as one of the seven graft forms |
+| `hematic_hewing` | 0 (verbs only) | Quick | Mediocritas | Ferric / Ductilis | Arms | none | Nothing to cast on R; sculpts Projection: cuts a tunnel, a face or a stair's column from the struck face (8.0.1) |
+| `conjure_spear` | 20 flick (G) | Weapon form | Mediocritas | Lux / Ferric | Arms | — | Reshapes a held Living Staff into a Living Spear; flick cheaper with Weapons Master |
+| `conjure_claws` | 20 flick (G) | Weapon form | Mediocritas | Tenebris / Mortem | Arms | — | Reshapes a held Living Staff into Living Baghnakh claws; flick cheaper with Weapons Master |
+| `conjure_crossbow` | 20 flick (G) | Weapon form | Mediocritas | Ductilis / Ferric | Arms | — | Reshapes a held Living Staff into a Living Crossbow; flick cheaper with Weapons Master |
+| `conjure_torch` | 20 flick (G) | Weapon form | Mediocritas | Flammeus / Lux | Arms | — | Reshapes a held Living Staff into a Living Torch; ignites struck targets; flick cheaper with Weapons Master |
+| `conjure_flail` | 20 flick (G) | Weapon form | Mediocritas | Congeatio / Ferric | Arms | — | Reshapes a held Living Staff into a Living Flail; slows struck targets and uses a physics-rendered chain model; flick cheaper with Weapons Master |
+| `conjure_sickle` | 20 flick (G) | Weapon form (Vesper Inheritance) | Perfectus | Mortem / Ferric | Arms | Vesper memory awakened | Reshapes the staff into the two-mode Living Sickle; Mortem's form, never named before it is learned; does not count as one of the seven graft forms |
 | `conjure_staff` | 1000 | Quick (Conjuration) | Mediocritas | Ferric / Animus | Arms | 40t | Conjures a Living Staff into empty main hand after the first Living Staff blood-structure craft unlocks the staff bond |
 | `blood_absorption` | 1000 | Quick (Conjuration) | Mediocritas | Ferric / Animus | Arms | 40t | Conjures a Blood Absorption tool into empty main hand |
 | `blood_projection` | 1000 | Quick (Conjuration) | Mediocritas | Ferric / Animus | Arms | 40t | Conjures a Blood Projection launcher into empty main hand |
@@ -3117,7 +4282,7 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `summon_avatar_legs` | 35/s | Passive | Summa | Animus | Body | — | Blood Avatar form (mastery 3); adds movement and step height |
 | `summon_avatar_complete` | 45/s | Passive | Magister | Animus | Body | — | Blood Avatar form (mastery 4); manifests its greatest protection, strength, and speed |
 | `crimson_flame_conjuration` | 150 | Quick | Humilis | Flammeus / Animus | Arms | 15t | Places Crimson Flames on the targeted block face (range 16, scales with Sanguine Reach). Respects build permission (adventure mode, spawn protection, world border); a miss, an unreplaceable target or a forbidden block fails before payment; sculpts Projection: kindles unlit campfires and candles near the aim and primes TNT (8.0.1) |
-| `hematic_flare` | 125 | Quick | Humilis | Lux / Flammeus | Head | 30t | Single-target Lux ray at the nearest visible creature along the aim within 16 blocks: 3 magic damage and Illuminated for a reveal window extended by Bright-Eyed. Fails before payment with no target; sculpts Projection: a searchlight beam that Illuminates and outlines what it crosses and flashes on the attack button (8.0.2) |
+| `hematic_flare` | 125 | Quick | Humilis | Lux / Flammeus | Head | 30t | Single-target Lux ray at the nearest visible creature along the aim within 16 blocks: 3 magic damage and Illuminated for a reveal window extended by Bright-Eyed. Fails before payment with no target; sculpts Projection: a searchlight beam that Illuminates and outlines what it crosses and flashes on the attack button (8.0.2). Since stage 3 batch B the R cast is the Reveal, a 24-block line that wounds nothing, Illuminates every body on it for 180 ticks and strips Invisibility (bosses excepted); the memory is Lux's school light (the glint) and the Flare family's baseline |
 | `prismatic_reproof` | 325 | Quick | Mediocritas | Lux / Ferric | Head | 50t | Cone of refracted Lux: 4 magic damage, doubled to 8 against Illuminated targets (consuming the state) |
 | `hematic_beacon` | 350 | Quick | Mediocritas | Lux / Animus | Body | 160t | Creates an aimed 8-second rally zone that pulses at once and then each second: allied players heal 0.8 (CB-9) and gain brief Resistance I, and every creature or player inside that the caster may harm is Illuminated. It grants no Regeneration; sculpts Projection: spreads fading Lux traces across a surface (8.0.1) |
 | `lumen_suture` | 250 | Quick | Mediocritas | Lux / Ductilis | Arms | 120t | Supports the nearest wounded allied player within 12 blocks, falling back to the caster: heals 1 heart, grants Absorption I for 10 seconds, and clears Blindness, Wither, Necrosis and Obscured |
@@ -3132,7 +4297,8 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `glacial_grasp` | 125 | Quick | Humilis | Congeatio / Tenebris | Arms | 20t | Projects an aimed freezing route: targets in its path that are wet from water or rain gain two Rime levels and nearby source water becomes temporary Frozen Cruor (where the caster may build) that melts back to water, as the narrow freeze's does (CQ-19, 2026-11-13; every Frozen Cruor since 2026-11-15, NQ-05-13); dry targets in the path take 2 freeze damage and one Rime level; sculpts Projection: freezes open water under the stream (8.0.1), and on a creature a hand of ice that holds it and squeezes on the attack button (8.0.2); sculpts Absorption: thaws Frozen Cruor and ice (8.0.1) |
 | `cryogenic_pulse` | 150 | Quick | Humilis | Congeatio / Flammeus | Body | 30t | AoE cryo burst in 5-block radius: 3 freeze damage and Rime |
 | `glacial_rampart` | 350 | Quick | Mediocritas | Congeatio / Ferric | Arms | 50t | Projects a temporary 3-wide x 3-high Frozen Cruor wall for 12 seconds; crouch-casting instead raises the former Bastion shell around the caster for the same time. Fails before payment with no surface; respects build permission. Ice waiting to melt is saved with the level (`TemporaryIceSavedData`), so a restart never leaves it standing; ice in an unloaded chunk melts when the chunk loads; sculpts Projection: an ice wall drawn along the swept path (8.0.1) |
-| `osseous_bloom` | 600 | Quick | Summa | Congeatio / Mortem | Body | 60t | Displayed as **Crystalline Bloom** (the registry ID is unchanged). Crystallisation burst in 6-block radius: deals 25% of each target's **current** HP as freeze damage (bosses capped at 12, any other body over 100 max health at 20; CB-8) and applies Rime. Scales with Crimson Mastery. Fails before payment if no enemy is in reach. Best as an opener, not a finisher. |
+| `osseous_bloom` | 600 | Quick | Summa | Congeatio / Mortem | Body | 60t | Displayed as **Crystalline Bloom** (the registry ID is unchanged). Since stage 3 batch A it spends Rime: every body within 6 blocks carrying Rime takes 25% of its **current** HP x Crimson Mastery x levels / 3 (levels counted to 5; bosses capped at 12, any other body over 100 max health at 20; CB-8) and its Rime is cleared. Fails before payment if no body in reach carries Rime. Best after a rime string or a Grasp. |
+| `glacial_course` | 120 | Quick | Summa | Congeatio / Animus | Legs | 40t | Congeatio's school movement (stage 3 batch A): the movement key slides and, held, paves Frozen Cruor. R lays the rime bridge: 3 wide, 12 long, 600t; refused with no edge ahead |
 | `sanguine_mending` | 150/s | Continuous | Humilis | Ferric / Animus | Arms | 30t on stop | Repairs the damaged held item by 50 durability immediately and per held second; sculpts Projection: mends a dropped tool, heals an injured golem, beats a worn anvil back a stage (8.0.1) |
 | `hemorrhage` | 75 | Quick | Humilis | Mortem / Animus | Arms | 20t | Ruptures the closest living entity within 8 blocks with Blood Loss II for 12 seconds and seeds Necrosis in the wound, priming Carrion Communion and Funeral Bell. It shapes no held Projection since 2026-11-12 (8.0.2) |
 | `lignum_mortis` | 30/s | Continuous | Humilis | Mortem / Animus | Arms | 20t on stop | Threads blood through connected wood and fungus, then dismantles the marked blocks on release; sculpts Projection: held on a log, crawls while blood flows and fells on release (8.0.1); the R channel is marked for removal after review |
@@ -3141,7 +4307,7 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `insatiable_hunger` | 100 | Quick | Humilis | Mortem / Animus | Body | 70t | Bites the target for 2 magic damage (scaled by Crimson Mastery; a direct Mortem hit that seeds Necrosis), then debuffs it for 220t: healing is reduced to 25%, and affected players who finish food gain Hunger II plus exhaustion. Fails before payment with no target |
 | `grave_debt` | 325 | Quick | Mediocritas | Mortem / Animus | Heart | 75t | Marks a target for 180t; crossing 25% health causes one damaging burst (scaled by Crimson Mastery); if the caster makes the kill, 60% of the blood paid for the mark comes back (LP-7). A Drudge's or entity's mark paid nothing and returns nothing. Fails before payment with no target |
 | `blackhearted` | 0 | Passive | Magister | Mortem / Animus | Heart | — | While toggled active, converts 65% of Wither damage into half as much healing and equal Necrotic Saturation. At 12 saturation it ruptures for 6 magic damage and enters a 70-second refractory period. |
-| `exsanguinate` | 300 | Quick | Mediocritas | Mortem / Ductilis | Arms | 50t | Executes a weakened target (≤30% HP) within 10 blocks: deals 1.5× their current HP as damage and returns 60% of the blood the cast paid on a kill (LP-7). Against bosses the drain is capped at 12 × Crimson Mastery, after temper affinity, so they cannot be executed outright |
+| `exsanguinate` | 300 | Quick | Mediocritas | Mortem / Ductilis | Arms | 50t | Executes a weakened target (≤30% HP) within 10 blocks: deals 1.5× their current HP as damage and returns 60% of the blood the cast paid on a kill (LP-7). Against bosses the drain is capped at 12 × Crimson Mastery, after temper affinity, so they cannot be executed outright. Since stage 3 batch B a form of Insatiable Hunger at level 2 (its R cast waits on that level) and the Hunger's latched accent |
 | `void_shroud` | 300 | Quick | Humilis | Tenebris / Mortem | Body | 20t | **Dash-stealth** — grants Veiled, Speed II and Night Vision for 5 seconds. Pairs with `umbral_step` (shroud first, then teleport through shadow). |
 | `gloam_laceration` | 175 | Quick | Humilis | Tenebris / Mortem | Arms | 35t | Short ambush slash at the nearest target in a 7-block cone: 3.5 magic damage, +2.5 from Invisibility (including an un-Illuminated Veil) or darkness; Illumination strips the bonus. Blood Loss lands only on harmable targets actually hit. Renders a three-stroke claw ribbon rather than generic glow motes |
 | `blood_eclipse` | 300 | Quick | Mediocritas | Tenebris / Lux | Head | 45t | Forward cone attack (18 blocks, 30° half-angle): 3 shadow damage and Obscured; sets up Umbral Rend; sculpts Absorption: puts out candles, campfires, Lux traces and lit gouge runs and hangs their light as a field of dark (8.0.1); sculpts Projection: a dome of dark carried on the caster that Obscures what stands inside and ends in a flash on the attack button (8.0.2) |
@@ -3149,6 +4315,7 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `umbral_reversal` | 375 | Quick | Mediocritas | Tenebris / Animus | Legs | 100t | Slips 2–8 blocks backward into a safe dark space (natural or synthetic darkness) and Obscures harmable creatures left within 4 blocks of the origin for 4 seconds. Fails before payment with no valid point |
 | `vascular_dowsing` | 75/s | Continuous | Humilis | Ferric / Lux | Arms | 40t on stop | Scans nearby ore blocks immediately and per held second, revealing up to 24 with ore-colored markers; sculpts Projection: cuts gouges into the faces it sweeps (8.0.1) |
 | `iron_retort` | 250 | Quick | Mediocritas | Ferric / Ductilis | Body | 80t | Brief 60t guard: the first direct living attacker has damage halved and takes thorns-style metal retaliation scaled by Crimson Mastery |
+| `ferric_recoil` | 30 | Quick | Mediocritas | Ferric / Animus | Legs | 16t | Ferric's school movement (stage 3 batch A): the movement key's press shoves the caster and a needled body apart, banks off a wall, brakes off a floor or dives off a ceiling. R makes the same push; refused with nothing to push off |
 | `ironhearted` | 600 | Charged (40t) | Magister | Ferric / Animus | Heart | 40t | Requires a complete 40-tick charge before payment; adds 4 HP to the temporary Iron Heart pool, up to its current cap, and begins the next charge while held |
 | `sanguine_magnetism` | 385 | Quick | Summa | Ferric / Ductilis | Body | 140t | Summons a magnetic iron pillar for 120t; hostile mobs in range are pulled inward and pinned near the pillar. When a player's pillar expires it slams every enemy it pulled within 3 blocks for 4 damage (6 if Lodestoned), scaled by Crimson Mastery, as a direct Ferric hit that applies Lodestone and can shatter three-level Rime; sculpts Absorption: draws dropped items to the player (8.0.1) |
 | `ferric_rampart` | 350 | Quick | Summa | Ferric / Ductilis | Body | 140t | Sanguine Magnetism form (mastery 1); raises a supported cardinal wall five blocks wide, three high, and 0.375 blocks thick for 200t (10 s). It blocks bodies; the caster's and allies' projectiles pass through, and all other projectiles are destroyed; sculpts Projection: an iron wall raised a block at a time along the swept path, at most 12 standing (8.0.1) |
@@ -3162,8 +4329,8 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `sovereign_instinct` | 200/trigger | Passive | Magister | Ductilis / Animus | Head | 600t internal | When struck while targeted by at least four blood-bearing mobs, turns the commandable ones (80 max health or less, not bosses) against each other for 5 seconds; bosses instead gain Sanguine Pressure, and larger bodies are unaffected. Its tree node sits under Hematic Rebuke |
 | `synaptic_storm` | 490 | Charged (60t) | Perfectus | Ductilis | Head | 100t | Chains through 1–8 visible enemies from the previous endpoint; charge scales damage (also scaled by Crimson Mastery) and 10–60t paralysis, players cap at 20t, bosses receive reduced movement disruption, and conductive endpoints extend hops from 5 to 8 blocks |
 | `axonal_transduction` | 150/trigger | Passive | Perfectus | Ductilis | Head | — | Enabled passive: touching a connected Synaptic Node draws the player into its nerves for signal travel; see the Axonal Transduction entry in §28.5 (Cortical Drift) for the full travel rules |
-| `living_circuit` | 30/s | Continuous | Magister | Ductilis | Body | 80t on stop | Grants Speed II and Haste II to the nearest three allied players and arms their next melee hit with Conductive Mark; with no ally in reach it runs through the caster. Each pulse also arcs from every linked body (or the caster, when solo) to the nearest visible hostile within 4 blocks for 2 damage, scaled by Crimson Mastery; the arc is a reaction and applies no school state |
-| `white_verdict` | 735 | Charged (60t) | Perfectus | Lux | Head | 100t | Piercing 8–24 block beam whose width and damage scale with charge: 3 + 9 × charge (12 at full charge), scaled by Crimson Mastery. It deals ×1.5 against a target already Illuminated or concealed, consuming that Illumination without reapplying it |
+| `living_circuit` | 30/s | Continuous | Magister | Ductilis | Body | 80t on stop | Grants Speed II and Haste II to the nearest three allied players and arms their next melee hit to lay a level of Disrupted; with no ally in reach it runs through the caster. Each pulse also arcs from every linked body (or the caster, when solo) to the nearest visible hostile within 4 blocks for 2 damage, scaled by Crimson Mastery; the arc is a reaction and applies no school state |
+| `white_verdict` | 735 | Charged (60t) | Perfectus | Lux | Head | 100t | Piercing 8–24 block beam whose width and damage scale with charge: 3 + 9 × charge (12 at full charge), scaled by Crimson Mastery. It deals ×1.5 against a target already Illuminated or concealed, consuming that Illumination without reapplying it. Since stage 3 batch B a form of Hematic Flare at level 4: it casts on R only once the Flare stands there, and the Flare's held beam looses it on the release of a full hold (735 mL) |
 | `furnace_veins` | 40/s | Continuous | Magister | Flammeus | Body | 100t on stop | Five-block heat field damages enemies with Searing (tick damage scaled by Crimson Mastery), clears allied fire/freezing, and melts Frosted Ice or temporary Frozen Cruor where the caster may build; sculpts Projection: burns blood as fuel in a bank of furnaces only while held (8.0.1) |
 | `phoenix_debt` | 1200/trigger | Passive | Perfectus | Flammeus | Heart | 6000t internal + shared Last Rite | Arms `hemomancy:phoenix_debt` in the shared Last Rite system; it shows ready and triggers only while the caster holds blood at least equal to its current effective price and its Heart section is not DEAD. On a valid lethal hit it pays once, leaves 1 health, cleanses harmful effects, and erupts for 8 damage (scaled by Crimson Mastery) within 5 blocks |
 | `absolute_stillness` | 70/s | Continuous | Perfectus | Congeatio | Body | 160t on stop | Six-block stillness field: slows hostile projectiles every tick, extinguishes fire on the caster and enemies, and drives one Rime level into each enemy per pulse. Enemies already at three Rime take 1.5 freeze damage (scaled by Crimson Mastery) each pulse. Bosses receive no special treatment |
@@ -3172,13 +4339,13 @@ Twelve active families containing 29 deeper forms (`ManipulationFamilyRegistry`)
 | `funeral_bell` | 430 | Charged (80t) | Perfectus | Mortem | Heart | 160t | Sounds an expanding 4–10 block pulse for 7 damage plus 2 per Wither, Poison, Blood Loss, Insatiable Hunger or Grave Debt on the target (all scaled by charge and Crimson Mastery); all but Grave Debt are spent. Stored Necrosis debt detonates on top at face value; a partial charge cashes in only that fraction of the debt, and the rest still releases when Necrosis expires |
 | `carrion_communion` | 50/s | Continuous | Magister | Mortem | Body | 120t on stop | Drains up to four enemies bearing Necrosis, Wither, Poison, Blood Loss, Insatiable Hunger, or Grave Debt for 2 damage each pulse (scaled by Crimson Mastery) and heals half the damage drained; stops when no eligible target remains; sculpts Absorption: draws Mortem Temper and health, never blood, from rotten flesh, bones, skulls and bone blocks (8.0.1) |
 | `penumbral_drift` | 75/s | Continuous | Magister | Tenebris | Legs | 60t on stop | Refreshes Veiled and Speed II and clears nearby mob detection. Attacking ends the drift, but that first blow, melee swings included, deals 1.5× damage and leaves the victim Obscured |
-| `eclipse_well` | 900 | Charged (80t) | Perfectus | Tenebris | Head | 140t | Creates a 2–7 block darkness well for 40–200t that pulls enemies inward and keeps them Obscured; every second it deals 1.5 periodic damage (scaled by Crimson Mastery) to Obscured enemies inside. A fully charged well collapses when it ends and scatters every non-boss hostile within 2 blocks of its centre up to 8 blocks away, as a chorus fruit would |
+| `eclipse_well` | 900 | Charged (80t) | Perfectus | Tenebris | Head | 140t | Creates a 2–7 block darkness well for 40–200t that pulls enemies inward and keeps them Obscured; every second it deals 1.5 periodic damage (scaled by Crimson Mastery) to Obscured enemies inside. A fully charged well collapses when it ends and scatters every non-boss hostile within 2 blocks of its centre up to 8 blocks away, as a chorus fruit would. Since stage 3 batch B a form of Umbral Rend at level 3 (its R cast waits on that level) and the Rend family's long charge |
 | `thread_ripper` | 300 | Charged (30t) | Summa | Ductilis / Tenebris | Head | 240t | Requires a full charge (the memory is Liberation's reward; since 2026-11-18 Circus captives are freed only by the kill at the finale's kneel), unravels a weakened hostile puppet summon, or disrupts a healthier one for 25% max health and 100t of command silence. It also unravels, at any health, a Vex or a summoned or bound creature (Blood Thralls, Drudges and other Hemomancy summons) owned by someone the caster may harm; an unravelled Drudge drops its equipped Blood Memory. Tamed animals and mounts are never unravelled. Protects bosses, performers, trial summons, the caster's summons, and allies |
 | `cruor_javelin` | 160 | Quick | Mediocritas | Congeatio / Ferric | Arms | 25t | Hurls a frozen-cruor shaft at one aimed target within 16 blocks: 4 freeze damage and two Rime levels, or three against a target wet from water or rain. Fails before payment with no target |
 | `fruiting_contagion` | 290 | Quick | Summa | Mortem / Animus | Body | 80t | Every enemy within 10 blocks already carrying Necrosis takes 3 damage and Wither I (4s), and spreads Necrosis to other enemies within 4 blocks of it. Fails before payment if no carrier is in range |
 | `searing_lash` | 160 | Quick | Mediocritas | Flammeus / Animus | Arms | 30t | Whip of boiling blood against one aimed target within 12 blocks: 4 damage, six seconds of Searing (enough for Vitric Combustion's full +4 detonation) and 3 seconds of fire. Fails before payment with no target; sculpts Projection: a lash strand, swept and cracked (8.0.2) |
 | `umbral_rend` | 450 | Quick | Summa | Tenebris / Mortem | Arms | 80t | Tears every Obscured enemy in a 14-block forward cone (up to six): 5 damage plus 4 from consuming Obscured, and Blood Loss. Fails before payment if nothing ahead is Obscured |
-| `radiant_wake` | 30/s | Continuous | Magister | Lux | Legs | 80t on stop | While held, a falling caster glides along their gaze (fall capped at 0.08 blocks/tick). Each pulse heals the caster and allied players within 7 blocks by 1, deals 1 Lux damage (scaled by Crimson Mastery) to enemies within 7 blocks that are already Illuminated, then Illuminates enemies |
+| `radiant_wake` | 30/s | Continuous | Summa (Magister until stage 3 batch B, the school's movement since) | Lux | Legs | 80t on stop | While held, a falling caster glides along their gaze (fall capped at 0.08 blocks/tick). Each pulse heals the caster and allied players within 7 blocks by 1, deals 1 Lux damage (scaled by Crimson Mastery) to enemies within 7 blocks that are already Illuminated, then Illuminates enemies |
 | `lodestone_collapse` | 610 | Charged (70t) | Perfectus | Ferric | Body | 140t | Magnetises a point up to 16 blocks ahead; enemies within 3–7 blocks with a clear line from the point are dragged in and crushed for 3–10 (walls shield). Lodestone adds up to 4 (consumed), three-level Rime adds the Ferric shatter bonus, and a full charge pins with Slowness IV |
 
 #### Blood Avatar Manifestation
@@ -3228,17 +4395,17 @@ These ids are no longer registered (the mod is not live, so no save keeps them; 
 
 #### 8.2.1 Living Staff Rework Summary
 
-The Artificer's D2 lesson preserves the D1 formation recipe. Completing that formation earns the Staff bond and teaches Conjure Staff; selecting it with an empty hand recalls the Staff. Held use channels the player's active verb (core-loop Track 1, CL-2), whatever Noetic or Thelemic memory is selected; the verb key switches it. A tap of 20 ticks or less that moved no blood calls the equipped Primal Morphling instead. Other Staff interactions, including Loom strand handling and Cardinal activation, retain their own checks.
+The Artificer's D2 lesson preserves the D1 formation recipe. Completing that formation earns the Staff bond and teaches Conjure Staff; selecting it with an empty hand recalls the Staff. Held use channels the player's active verb (core-loop Track 1, CL-2), whatever Noetic or Thelemic memory is selected; a verb pick on the radial's inner ring switches it (the verb key until 2026-11-28). A tap of 20 ticks or less that moved no blood calls the equipped Primal Morphling instead. Other Staff interactions, including Loom strand handling and Cardinal activation, retain their own checks.
 
-The Living Staff is now the central living-weapon platform rather than a parallel conjured tool. The seven base `conjure_*` forms are learned through grafts. `conjure_sickle` is a separate Vesper inheritance taught only when his Memory is absorbed; selecting any form while holding a Living Staff reshapes it and stores the original staff stack in custom item data. Switching forms restores the stored staff first, then applies the new form.
+The Living Staff is now the central living-weapon platform rather than a parallel conjured tool. The seven base `conjure_*` forms are learned through grafts. `conjure_sickle` is a separate Vesper inheritance taught only when his Memory is absorbed (kept endgame by the owner on 2026-11-28). Since 2026-11-28 a form is never selected: G flicks the held Living Staff into the form of the Temper set at the Staff Cradle, which stores the original staff stack in custom item data, and G again restores it (`FormFlick`, `LivingStaffWeaponFormHelper.takeForm` / `restoreMainHand`).
 
 Each living weapon form now has its own primary gameplay temper, giving temper-specialized players a reason to favor a matching form: blade is Animus, axe is Ferric, spear is Lux, claws are Tenebris, crossbow is Ductilis, torch is Flammeus, and flail is Congeatio. Staff forms also carry the selected form manipulation's secondary temper in item custom data, so transformed-staff combat can use the same 75/25 mixed-affinity damage rule as direct manipulation damage. The Manipulations tab treats `conjure_staff` as a soft parent for these forms: each weapon appears in its own temper tree, while a soft staff connection still communicates that the form can only be used through the Living Staff.
 
-Base form acquisition now uses Living Weapon Grafts instead of normal visible Living Weapon Memory recipes. A form-aligned behavior unlocks the matching graft recipe; the player crafts one `living_weapon_graft` stack with form component data, places it in an Iron Brazier, then channels Living Staff Blood Absorption through the brazier for the Rite of the Assumed Limb. Completion consumes the graft and grants the existing `conjure_*` manipulation through the same memory grant helper used by legacy memory items. Equip, loadout, radial selection, hot-swap, and revert behavior remain unchanged. The Hematic Artificer / Redwright explains this loop once the player has a Living Staff bond; the brazier and graft code still own the actual rite.
+Base form acquisition now uses Living Weapon Grafts instead of normal visible Living Weapon Memory recipes. A form-aligned behavior unlocks the matching graft recipe; the player crafts one `living_weapon_graft` stack with form component data, places it in an Iron Brazier, then channels Living Staff Blood Absorption through the brazier for the Rite of the Assumed Limb. Completion consumes the graft and grants the existing `conjure_*` manipulation through the same memory grant helper used by legacy memory items. Since 2026-11-28 a learned form is known, never equipped, and G flicks the Cradle Temper's form (the section at the top). The Hematic Artificer / Redwright explains this loop once the player has a Living Staff bond; the brazier and graft code still own the actual rite.
 
-Hot-swapping into a staff weapon form costs 250mL by default. `Weapons Master` has 4 levels and reduces that cost by 50mL per level, down to a 50mL minimum; the Staff's fifth growth ring takes another 25 mL off, down to 25 mL (core-loop Track 8). The pickaxe form, `conjure_pickaxe`, is not grafted: the bond teaches it (`LivingStaffBondHelper.ensureConjurePickaxeKnown`, also at login, equipping it only the first time). Running out of blood while using a transformed staff weapon causes it to recoil back into the stored Living Staff instead of breaking into a separate living weapon.
+Flicking into a staff weapon form with G costs 20 mL and 1 Temper (2026-11-28; the 250 mL hot swap is gone). `Weapons Master` has 4 levels and takes 4 mL off a level, down to a 4 mL minimum; the Staff's fifth growth ring takes another 2 mL off, down to 2 mL (`FormFlickRules`). The pickaxe form was retired on 2026-11-28. Running out of blood while using a transformed staff weapon causes it to recoil back into the stored Living Staff instead of breaking into a separate living weapon.
 
-Use-manipulation key behavior is a toggle when the selected manipulation still matches the active transformed weapon. Example: selected `conjure_spear` + held Living Spear form -> tap use-manipulation key to restore the Living Staff; tap again with `conjure_spear` still selected to reshape back into the spear.
+G is the toggle (2026-11-28): with the Staff in hand it flicks out the form of the Temper set at the Staff Cradle, and with the form out it flicks back. R never touches a form.
 
 Inventory guardrails are intentional. A player may carry only one Living Staff/living weapon family item at a time, including the temporary or permanent `living_sickle`. Living arsenal items cannot be placed into container items, and server-side inventory/menu hooks remove duplicates and pull living arsenal items back out of non-player inventories. Casting `conjure_staff` with an empty hand recovers an existing staff/transformed staff from the player's inventory when possible, purging duplicates in the process.
 
@@ -3274,11 +4441,11 @@ Creative mode has an explicit testing shortcut: right-clicking a valid Blood Mem
 
 Crude memory shards (`CrudeMemoryShardItem`) are the early "scraped echo" path. They do not require the Mnemonic Reliquary: using one teaches the manipulation, auto-equips it into the first empty equipped-manipulation slot, and syncs `KnownManipulationServerPacket`. If all active slots are full, the crude memory still teaches the manipulation but never replaces the player's existing loadout.
 
-The Mnemonic Reliquary and Z-key radial both resolve normal manipulations from the saved `equippedManipNames` order. They retain the original known-list index used by selection packets, exclude fixed mechanical and retired entries from the normal ring, and no longer reorder a player's authored loadout by discovery order. The Reliquary marks known family baselines that can open a hold-to-choose variation control.
+The Mnemonic Reliquary and Z-key radial both resolve normal manipulations from the saved `equippedManipNames` order. They retain the original known-list index used by selection packets, exclude fixed mechanical and retired entries from the normal ring, and no longer reorder a player's authored loadout by discovery order. The Reliquary marks known family baselines that can open a hold-to-choose variation control. (Since 2026-11-27 it does not: families are carried on the Staff's ring and their variants chosen at the Staff Cradle.)
 
 Selected manipulations have a thin animated vein border along their radial slice, in either ring. The perimeter is a rounded, closed ribbon with shared join vertices, following the Lux strands' tangent-based joins; curved branches attach directly to it and taper to faded tips. A narrow feathered glow softens the core. Cooldown uses a red slice fill and hover countdown independently, so a selected, cooling manipulation displays both. Vein quads use the same GUI-facing winding as the radial wedges; reversing it causes back-face culling to discard the border. The optional `gradlew.bat -I src/test/radial-vein-review.init.gradle radialVeinRenderReview` check rasterizes the emitted vein mesh in a hidden OpenGL context and compares visible pixels with culling enabled and disabled.
 
-Once learned, `conjure_staff` is the radial's fixed utility. It cannot be dememorized at the Reliquary, consumes no memorized slot, survives loadout changes, and remains selectable in the radial's utility section. Learning the Living Staff bond is still required. Blood Absorption and Blood Projection are verbs, not wheel entries (core-loop Track 1): they are conjured and switched with the verb key. Conjuring the Staff or either cell hand omits the Ferric formation strands, pale/gold glow, and generic activation accent. Projection and Absorption retain their item-use visuals when transferring blood.
+Once learned, `conjure_staff` is the radial's fixed utility. It cannot be dememorized at the Reliquary, consumes no memorized slot, survives loadout changes, and remains selectable in the radial's utility section. Learning the Living Staff bond is still required. Blood Absorption and Blood Projection are verbs, not wheel entries (core-loop Track 1): they are conjured, turned and dismissed from the wheel's inner ring (the verb key until 2026-11-28). Conjuring the Staff or either cell hand omits the Ferric formation strands, pale/gold glow, and generic activation accent. Projection and Absorption retain their item-use visuals when transferring blood.
 
 Charge previews sample growth each render frame: the caster uses local held charge, observers interpolate the four-tick updates, and aim follows the interpolated caster pose with geometry clipping. Crimson Coronation grows each successive sword from zero. Sanguine Halo renders its orbit from synchronized phase and slot data around the interpolated owner; server timing still controls release and damage. Generic manipulation activation particles originate at the caster's body, and Void Shroud's veil follows the caster.
 
@@ -3321,7 +4488,7 @@ All eight Thelemic Memories share the normal radial with Noetic Memories. A full
 
 Body Answers begins after First Separation. Its briefing gives Sanguine Formation, Fervent Enzyme, and a Bloody Flask and teaches the Sanguine Fists flask formula. Drinking it completes the assignment and teaches all eight flask formulas, the Cured Clay Jug, and all eight jug formulas. Completing The Woven Vessel awards that catalogue when missing and teaches the Reliquary without teaching a Thelemic Memory or granting reserve. Recipe knowledge controls formula visibility; it does not impose per-player authorization on a shared Alembic.
 
-The Reliquary equips Noetic and Thelemic Memories through one shared capacity, shown in the open lid. The screen uses a pixel-art atlas painted by `tools/model_export/mnemonic_reliquary_gui.py` from the block model's blood-wood, hematic iron, bone, and crimson velvet materials. The Temper drawers hold Noetic memories, which can be dragged onto the central relic. Clicking an equipped cortical socket removes its memory. The casket's front plate maps all five vascular sections onto an engraved body, with prepared tinctures beside their corresponding sections. Dragging a tincture lights its section. Drop it there or on the relic to equip it, or click the section socket to cycle prepared memories. Full early capacity prompts an Alchemist referral; the Mnemonist's Degree 3 lesson, The Woven Vessel, or opening a placed Reliquary at Degree 3 records the teaching. The Dendritic Distributor stores mixed keys, mixed previews, and the selected entry at Degree 5. Applying a pattern deactivates any running Thelemic Memory omitted from it. Save/overwrite remains 100 blood plus 25 raw XP, with existing slot-capacity rules.
+The Reliquary equips Noetic and Thelemic Memories through one shared capacity, shown in the open lid (since 2026-11-27, corrected the same day, what is equipped here stands on the radial, where one selection is cast with R; the Staff's moveset is set at the Staff Cradle). The screen uses a pixel-art atlas painted by `tools/model_export/mnemonic_reliquary_gui.py` from the block model's blood-wood, hematic iron, bone, and crimson velvet materials. The Temper drawers hold Noetic memories, which can be dragged onto the central relic. Clicking an equipped cortical socket removes its memory. The casket's front plate maps all five vascular sections onto an engraved body, with prepared tinctures beside their corresponding sections. Dragging a tincture lights its section. Drop it there or on the relic to equip it, or click the section socket to cycle prepared memories. Full early capacity prompts an Alchemist referral; the Mnemonist's Degree 3 lesson, The Woven Vessel, or opening a placed Reliquary at Degree 3 records the teaching. The Dendritic Distributor stores mixed keys, mixed previews, and the selected entry at Degree 5. Applying a pattern deactivates any running Thelemic Memory omitted from it. Save/overwrite remains 100 blood plus 25 raw XP, with existing slot-capacity rules.
 
 Conductive Mark is the first dual-recognition Noetic formula. Degree 3 plus the Ductilis/Neurotic enzyme record or Degree 3 plus a completed first weave awards one shared recognition advancement and exposes the existing `memory_weaving/memory_conductive_mark` recipe. No duplicate item, recipe, currency, or power is created.
 
@@ -3339,7 +4506,7 @@ Manipulations are organized in a visual **Manipulation Tree**, displayed on the 
 
 The **Dendritic Distributor** is now the Degree 5 Synaptic Loadout station rather than the Harbinger progress-screen entry point. A blood-active Degree 5+ player within interaction range can save the currently equipped Noetic and Thelemic Memories as a named mnemonic pattern, apply a saved pattern, rename it, or overwrite it. Saving and overwriting cost **100 blood + 25 raw XP** after validation; applying and renaming are free.
 
-The station is a living neuron: a fascicle rises from a ganglion plexus into a soma ringed by a seven-lobed synaptic membrane, with one dendrite and Mnemonic Ambergris bouton per remembered-pattern slot. A myelinated selector axon leaves the soma's hematic iron clamp and rests on the bouton of the pattern last applied or saved at that block. That bouton glows yellow-white while impulses run out to it. The selection is stored on the block entity, synced to every viewer and kept across reloads. Rename and refused actions leave it in place, and the screen opens on that slot. Geometry is authored in `tools/model_export/dendritic_distributor.py`; `DendriticDistributorRenderer` turns the selector, lit bouton and impulse part models.
+The station is a living dendritic tree. A crimson ganglion rises from splayed roots in a venous-stone cradle, then forks into seven Mnemonic Ambergris buds. Saving or applying a pattern sends an impulse from the ganglion along its branch. The bud brightens on arrival and stays lit as later impulses flare through it. The selected slot is stored on the block entity and synced to every viewer. Reloading preserves it, renaming and refused actions leave it in place, and the screen opens on that slot. The editable Blockbench project is exported by `tools/model_export/dendritic_distributor.py`. `DendriticDistributorRenderer` draws the selected bud and pulse.
 
 Applying a pattern starts a 10-second apply lockout ("Synaptic patterns are still settling (X.Xs).") and puts every manipulation the pattern newly equips on a 2-second cooldown; passive toggles, Blood Avatar forms and Living Staff weapon forms are exempt from that cooldown. The lockout is session state: it clears on logout and on server restart.
 
@@ -3458,7 +4625,7 @@ Skill definitions are Java-owned. `SkillPointInit` keeps the public static field
 | Whipcrack | 77 | 3 | 3 | 5 | Strand accents hit 15% harder and lay their state 20% longer per level | Taut Line + Deep Base |
 | Deep Brand | 78 | 2 | 2 | 5 | A brand sets in 15 then 10 ticks and lasts 900 then 1200 ticks | Long Strand + Deep Base |
 | Second Strand | 79 | 1 | 4 | 6 | A twin strand from a free off hand, for half again the blood (CL-27) | Whipcrack + Free Hand + Deep Base |
-| Weapons Master | 39 | 4 | 2 | 4 | -50mL Living Staff weapon hot-swap cost per level (250mL -> 50mL) | Crimson Projection + Vascular Draw |
+| Weapons Master | 39 | 4 | 2 | 4 | -4 mL Living Staff weapon form flick cost per level (20 mL -> 4 mL) | Crimson Projection + Vascular Draw |
 | Persistent Arsenal | 50 | 1 | 3 | 3 | Toggleable. Living Weapon forms remain shaped when you leave their hotbar slot | Crimson Projection |
 | Unbound Siphon | 44 | 1 | 4 | 6 | Removes Blood Absorption movement penalties | Mobile Conduit + Deep Base |
 | Arterial Cadence | 47 | 1 | 4 | 6 | Final Blood Absorption living-target drain upgrade: each pulse draws x2.5 | Hungry Pulse + Deep Base |
@@ -3469,7 +4636,7 @@ Skill definitions are Java-owned. `SkillPointInit` keeps the public static field
 | Automatic Coagulation | 57 | 1 | 3 | 3 | Toggleable. Spend blood over time to suppress active bleeding | Hemostasis |
 | Crimson Wake | 59 | 1 | 3 | 4 | Toggleable. While badly wounded, sprinting leaves a brief slowing and revealing blood wake | Last Wind |
 | Crimson Mastery | 8 | 3 | 3 | 5 | +15% manipulation damage/effectiveness per level; lingering state damage (Searing, Blood Loss, Necrosis release) stays flat | Dynamic Use + Deep Base |
-| Quick Caster | 73 | 1 | 2 | 2 | Toggleable. Selecting a QUICK manipulation from the radial or cycle key casts it at once, including reselecting the current one. CHARGED, CONTINUOUS, PASSIVE, Thelemic memories, staff weapon forms and conjurations still wait for the cast key; a cooling, paralysed or blood-blocked selection is only selected | Dynamic Use |
+| Quick Caster | 73 | 1 | 2 | 2 | Toggleable. Selecting a QUICK manipulation from the radial or cycle key casts it at once, including reselecting the current one. CHARGED, CONTINUOUS, PASSIVE, Thelemic memories and conjurations still wait for the cast key; a cooling, paralysed or blood-blocked selection is only selected | Dynamic Use |
 | Vital Link | 9 | 3 | 4 | 6 | +10% chance to heal on dealing manipulation damage | Feeding Frenzy + Deep Base |
 | Sanguine Reach | 13 | 3 | 3 | 5 | +15% range for ranged blood manipulations | Crimson Mastery + Deep Base |
 | Scar Affinity | 15 | 3 | 3 | 3 | Opens the mind to cerebral scarring; +10% scar effect potency per level | Dynamic Use |
@@ -3546,7 +4713,7 @@ Capacity is now resolved by `MaxBloodLedger` through `BloodVolumeEvents`: each l
 | Whipcrack | ✅ Yes | `StrandSkills.accentDamage` / `accentState` via `StrandHits.strike` and `stateTicks` |
 | Deep Brand | ✅ Yes | `StrandSkills.brandSetTicks` / `brandTicks` via `BrandRules.tick` and `StrandService`; carried on the strand cue |
 | Second Strand | ✅ Yes | `StrandService.twinReady` / `twinFor`, the session's twin, `StrandSculpting.bloodPerPulse(Player)` |
-| Weapons Master | ✅ Yes | `LivingStaffWeaponFormHelper` / `LivingStaffWeaponFormRules` — reduces Living Staff weapon hot-swap cost by 50mL per level |
+| Weapons Master | ✅ Yes | `FormFlickRules.price` / `SkillPointHelper.getLivingStaffFlickCost` — reduces the weapon form flick by 4 mL per level |
 | Unbound Siphon | ✅ Yes | `BloodAbsorptionChannelRules` / Blood Absorption item paths — removes channel movement penalties |
 | Arterial Cadence | ✅ Yes | `BloodAbsorptionChannelRules.cadenceDrainMultiplier` / Blood Absorption item paths — reaches the mature living-target drain per pulse |
 | Hematic Focus | ✅ Yes | `LivingStaffFocusProfile` / `LivingStaffFocusRules` — improves staff focus channels: absorption cap/range/amount and projection rates |
@@ -3580,9 +4747,9 @@ A multiplayer social system where players form blood-bound groups.
 - **Auto-Draw:** Optionally auto-draw from the shared pool when personal blood falls below a threshold
 - **Direct Routing Contribution:** Fane-only routing can draw from the shared pool when the linked player enables bloodline mode. The current implementation requires the linked player to be the bloodline leader or to have their routing opt-in enabled before the pool is used.
 - **Member Expulsion:** Bloodline progenitors can expel member players through `BloodlinePoolScreen` (server-validated via `PacketKickBloodlinePlayer`); the shared pool is clamped to the smaller maximum. A member who takes the Unstained path leaves the line the same way (`BloodlineMembership.releaseCleansed`), and the pool is clamped the same way, so blood above the smaller maximum is lost there too. A cleansed leader's line is dissolved. A player whose clean blood still listed them in a line is taken out of it, so a login no longer puts the line back
-- **Ledger Actions:** Summoning recruited NPCs, recalling to the lodge, setting the recall point, disbanding and leaving all come from the ledger screen. The free Disband pays no pool shares; only the Hematic Unbinding does (NQ-11-9). The server runs them only while the player holds the Unsigned Ancestral Ledger in either hand (`PacketLedgerAction`).
+- **Ledger Actions:** Calling the line's successors (successors only, NQ-10-5 A, 2026-11-25: a pledged outpost Harbinger is never moved and the ledger never loads an outpost), recalling to the lodge, setting the recall point, disbanding and leaving all come from the ledger screen. The free Disband pays no pool shares; only the Hematic Unbinding does (NQ-11-9). The server runs them only while the player holds the Unsigned Ancestral Ledger in either hand (`PacketLedgerAction`).
 - **Bloodline Chat:** Messages to the bloodline are capped at 256 characters and 3 per sender every 5 seconds. Extra messages are dropped and the sender sees a short notice (`BloodlineChatRateLimit`).
-- **Harbinger NPC Recruitment:** Degree 5+ players with a valid bloodline can recruit outpost Harbingers through dialogue. Current recruitable NPCs are Vicar, Alchemist, and Mnemonist. Recruited NPCs are phantom bloodline members: they do not appear as online players but add 1,000 maximum shared blood each. The offer shows only the speaker's consider line; their accept line is spoken once the pledge is taken (UN-66, 2026-11-15).
+- **Harbinger NPC Recruitment:** Degree 5+ players with a valid bloodline can recruit outpost Harbingers through dialogue. Current recruitable NPCs are Vicar, Alchemist, and Mnemonist. Recruited NPCs are phantom bloodline members: they do not appear as online players but add 1,000 maximum shared blood each. The pledge is a pool bond only (NQ-10-5 A, 2026-11-25, "only SUCCESSORS should be summoned to make sure vacancies can't occur in outposts due to d5+ players"): a pledged outpost NPC stays at its outpost, is never called by the ledger and never holds a rite station, and two lines may pledge the same NPC. Rite helpers with bodies are successors (Hematic Succession) or other players of the line, so a solo player needs one successor before the Covenant Vigil and the Rite of the Hematic Order and three before Ancestral Communion. An original that stands more than 16 blocks outside its recorded outpost is sent home on every residency tick while that outpost's chunks are loaded (`SuccessionResidents.returnOriginalHome`). The offer shows only the speaker's consider line; their accept line is spoken once the pledge is taken (UN-66, 2026-11-15).
 - **Recruitment Limits:** A bloodline may contain only one recruited NPC of each entity type and only one recruited NPC from each Harbinger Outpost. `Bloodline` persists NPC UUIDs, entity type ids, and outpost keys; `RecruitmentDialogueEvents` enforces both limits when `recruit_harbinger` fires.
 - **Ordinary Recruit Death:** An uncancelled server death removes the recruit's membership and profession/outpost reservations, clears its rite reserve/Bloodspent entry, reduces shared capacity, and clamps the pool. A legitimate replacement can then fill the freed slot. Unloading or removing an entity without death does not release membership. Succession residents use their separate remnant lifecycle; missing historical UUIDs are not automatically treated as dead.
 - **Outpost Identity:** `HarbingerOutpostStructure.afterPlace()` stamps spawned Vicar/Alchemist/Mnemonist entities with a persistent outpost key through `HarbingerRecruitmentRules`. Older or manually unstamped NPCs fall back to a `StructureManager#getStructureWithPieceAt` lookup for `hemomancy:harbinger_outpost` when interacted with on the server.
@@ -3755,7 +4922,8 @@ Most crafted status effects have a corresponding potion, splash potion, lingerin
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/blood_loss.png) **Blood Loss** | Harmful | Red | -15% movement speed |
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/blood_rush.png) **Blood Rush** | Beneficial | Red | +20% move speed, +10% attack speed per level; heals 0.5 HP each second while wounded. The `blood_rush` manipulation applies level I for 8 seconds |
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/paralysis.png) **Paralysis** | Harmful | 0xF0DE5C | Synaptic Storm's dedicated nerve lock. Blocks voluntary movement, jumping, attacks, item use, mounted jump release, and non-passive casting; interrupts held channels while preserving camera control, gravity, damage, and automatic defensive passives. Players cap at 20t, ordinary mobs retain the 10-60t charge scale, bosses receive reduced movement disruption, and a 20t recovery window prevents immediate full re-lock. Runtime-applied only. |
-| ![](../src/main/resources/assets/hemomancy/textures/mob_effect/conductive_mark.png) **Conductive Mark** | Harmful | 0xE8D84A | Marks a preferred discharge target. Valid Ductilis, Lux, Ferric, and living-weapon hits can arc onward under shared hit accounting; removal is explicitly synchronized for observers. Runtime-applied only. |
+| **Conductive Mark** (removed 2026-11-27) | | | Its tag folded into a stacking Disrupted; the icon is in `removed_assets/2026-11-27-ductilis-charge/`. See the top section "Ductilis's one charge". |
+| ![](../src/main/resources/assets/hemomancy/textures/mob_effect/clotted_footing.png) **Clotted Footing** | Beneficial | 0x8FC4D8 | Knockback resistance +0.5. What a Congeatio charge pays a full Sheolic set (SS-12): 4 seconds a charge, to 20. Runtime-applied only. Its icon is a stand-in. |
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/insatiable_hunger.png) **Insatiable Hunger** | Harmful | 0x35651F | Reduces healing to 25%; affected players who finish food receive Hunger II and exhaustion. Counts as an affliction for Funeral Bell (which spends it) and Carrion Communion. Runtime-applied only. |
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/grave_debt.png) **Grave Debt** | Harmful | 0x3A4F24 | Arms one low-health burst and returns 60% of the blood the mark cost if its caster makes the kill. Runtime-applied only. |
 | ![](../src/main/resources/assets/hemomancy/textures/mob_effect/iron_retort.png) **Iron Retort** | Beneficial | 0x9A9A94 | Brief guard consumed by the first direct living attacker; halves that hit and returns metal retaliation. Runtime-applied only. |
@@ -4152,7 +5320,7 @@ The school teaches seven ordinary artificial bodies through personal instruction
 
 The physical Circus pavilion is a world-generated location rather than a runtime event that can overwrite an established player build. Its placement must reject wet, obstructed, or sharply uneven footprints. Layered presentation is viewer-specific, but collision, hostile entities, rewards, discovery, and progression remain server-authoritative. The presentation is the perception overlay only (`CircusPerceptionOverlay`: silhouettes, cloth, diamonds). Since 2026-11-15 (D-29, PT-57; chunk 15 T8 and T12) the pavilion has two real galleries with stairs for every player, and the Ringmaster's box on the upper one is reached on foot from the floor. Acclimation changes only the look, as a phantom show on the pavilion's own marks (2026-11-16): a Disturbed visitor catches fragments (a seated figure that hides from a direct look, a still figure on a trapeze, dead bulbs); an Acclimating one sees a third of the seats filled and one act rehearsing under a sweeping spotlight; an Attuned one sits in a full phantom audience before trapeze artists and a ring act under steady string lights and spotlights, with the house gone dark. A ruined pavilion shows only the fragments. An Unaware visitor sees the galleries bare.
 
-The finale is gated since 2026-11-15 (D-30, D-31, NQ-15-5, NQ-15-6 B; `CircusRouteRules.pactGate`): a Harbinger needs Degree 4 and any one school report; a player whose Unstained state blocks Harbinger progress may begin it on The Missing Understudy report and no Degree, and may only kill him at the kneel (Liberation), never absorb him. The gate is checked again at the finale, and the Ringmaster's greeting names what is missing.
+The finale is gated since 2026-11-15 (D-30, D-31, NQ-15-5, NQ-15-6 B; `CircusRouteRules.pactGate`): a Harbinger needs Degree 4 and any one school report; a player whose Unstained state blocks Harbinger progress may begin it on The Missing Understudy report and no Degree, and may only kill him at the kneel (Liberation), never absorb him. The gate is checked again at the finale, and the Ringmaster's greeting names what is missing. Since 2026-11-25 (D-31 widened, owner, option C) the whole troupe turns such a player away: every troupe speaker greets them with one refusal line of their own and nothing else, and serves only Liberation's steps, which are the Retired Understudy's testimony, The Missing Understudy filed with a Threadkeeper, and the Ringmaster's attention act and finale. Trade, lore and aftermath answers, first-talk and report acclimation, schooling, the Chamber ordeals (whatever key they carry from before), the other reports and testimony and the filament claim are closed to them; one table decides (`CircusTroupeRules`). Their route from nothing: passive exposure to 500 acclimation, the testimony, the four records, the report, the attention act, the finale and the kill ([CIRCUS.md](CIRCUS.md), Rulings that bind).
 
 Acts (D-37, D-38, NQ-15-8 A, NQ-15-9 A; since 2026-11-15): each taught body has one act, fired from the Act entry on the Crossbar radial's inner ring through `PacketPuppetAct` (rate-limited) and performed by the selected shape's nearest body: Mummer Spotlight, Vulture Trapeze, Juggler Feint, Bellows Smoke, Mnemonist Encore, Hound Scent, Hulk Lift. The Ringmaster Pattern's act is Ring: every body of the owner within 32 blocks performs its act at once. Starting thread costs and cooldowns are in `PuppetAct` (6 to 10 thread, 12 to 30 s; Ring 30 thread, 60 s) and are tuned in play; thread is spent only when an act is performed. Acts are not strands. The Pattern still costs no slot of the cap and is called at the Spindle; the transposition ring no longer offers it.
 
@@ -4160,9 +5328,9 @@ At Degree 3 the Mnemonist's Circus card is a teaser: it names the Circus and the
 
 Circus location observation and passive acclimation require a living, non-spectator player inside a registered pavilion piece. Ordinary early discovery remains valid at D0 with inactive blood. Dead or spectator ticks retain previously earned discovery/acclimation without adding either and synchronize perception as outside; they do not reset routes, challenges or completed outcomes.
 
-The playable pavilion route uses per-player acclimation (0-1000), four controlled-real acts, the finale in his Chamber and a site-global first-completion claim. Since 2026-11-18 no route is chosen before the fight: the route reads `NEUTRAL` until the finale ends, then `SUCCESSION_COMPLETE` or `LIBERATION_COMPLETE`, and the ending is chosen at his kneel (see the finale paragraph below). Acclimation comes from passive exposure (1 point per 80 living, non-spectator ticks inside a pavilion) and one-time milestones: 50 for the first talk with each of the eight performer roles, 100 for An Empty Ring, 100 per practical, 150 each for The Wrong Audience and The Missing Understudy, 150 for the attention act and 100 for each of acts 2 to 4. The challenge bits (`CircusRouteRules`) are bit 0 the attention act and bits 2 to 4 the doll, knife and carousel acts; bit 1 (the old route choice) is retired. The finale opens once the attention act is done and the gate is open. Absorbing him at the kneel (Succession) needs 1000 acclimation, the attention act and all three acts (`SUCCESSION_CHALLENGES`), active blood and not Unstained; it takes his office as a low-damage Conductor pattern. Killing him (Liberation) needs nothing more: the ruin is laid over the pavilion, the real captives (the three failed initiates bound atop the carousel horses) are freed and the troupe leaves. The captives can no longer be cut by hand or by Thread Ripper, and the carousel takes no blows. Thread Ripper is Liberation's reward, a Summa memory most Liberators cannot learn yet, so it usually arrives as the memory item. Neither ending checks Degree or school work (D-30). Both endings award the cosmetic Ringmaster's Topper. The Topper, and the Thread Ripper memory when Liberation cannot teach it, are the `PendingDelivery` claim `circus_finale_rewards`: the exact owed count is kept in the `CircusProgress` attachment (it survives death), delivered only to a living player outside an observational Chamber visit, counted by actual insertion, and retried on the one-second driver, login and respawn. The act in progress (challenge, held ticks, origin, the attention spider) also lives in `CircusProgress`: it survives a relog and is cleared on death. The perception overlay is the `CIRCUS_PROGRESS` row of `PlayerStateSync`: lifecycle sends start outside, and acclimation or inside-state changes raise a dirty flag flushed once at the end of the tick, so nothing is broadcast per second.
+The playable pavilion route uses per-player acclimation (0-1000), four controlled-real acts, the finale in his Chamber and a site-global first-completion claim. Since 2026-11-18 no route is chosen before the fight: the route reads `NEUTRAL` until the finale ends, then `SUCCESSION_COMPLETE` or `LIBERATION_COMPLETE`, and the ending is chosen at his kneel (see the finale paragraph below). Acclimation comes from passive exposure (1 point per 80 living, non-spectator ticks inside a pavilion) and one-time milestones: 50 for the first talk with each of the eight performer roles (none for an Unstained visitor), 100 for An Empty Ring, 100 per practical, 150 each for The Wrong Audience and The Missing Understudy, 150 for the attention act and 100 for each of acts 2 to 4. The challenge bits (`CircusRouteRules`) are bit 0 the attention act and bits 2 to 4 the doll, knife and carousel acts; bit 1 (the old route choice) is retired. The finale opens once the attention act is done and the gate is open. Absorbing him at the kneel (Succession) needs 1000 acclimation, the attention act and all three acts (`SUCCESSION_CHALLENGES`), active blood and not Unstained; it takes his office as a low-damage Conductor pattern. Killing him (Liberation) needs nothing more: the ruin is laid over the pavilion, the real captives (the three failed initiates bound atop the carousel horses) are freed and the troupe leaves. The captives can no longer be cut by hand or by Thread Ripper, and the carousel takes no blows. Thread Ripper is Liberation's reward, a Summa memory most Liberators cannot learn yet, so it usually arrives as the memory item. Neither ending checks Degree or school work (D-30). Both endings award the cosmetic Ringmaster's Topper. The Topper, and the Thread Ripper memory when Liberation cannot teach it, are the `PendingDelivery` claim `circus_finale_rewards`: the exact owed count is kept in the `CircusProgress` attachment (it survives death), delivered only to a living player outside an observational Chamber visit, counted by actual insertion, and retried on the one-second driver, login and respawn. The act in progress (challenge, held ticks, origin, the attention spider) also lives in `CircusProgress`: it survives a relog and is cleared on death. The perception overlay is the `CIRCUS_PROGRESS` row of `PlayerStateSync`: lifecycle sends start outside, and acclimation or inside-state changes raise a dirty flag flushed once at the end of the tick, so nothing is broadcast per second.
 
-The Side Assignment Ledger tracks An Empty Ring, seven faculty practicals, The Wrong Audience, The Missing Understudy and repeat guest acts. Instruction requires active blood, the shape's degree and a nearby living professor outside combat. Existing known shapes retain use and satisfy instruction, while practical and reward flags remain separate. Guest payment is four Enthralling Filaments once per Minecraft day across the whole school (one `guest.day` key read from `getDayTime`, not one per professor), with exact saved overflow collected from a Threadkeeper. Rehearsal targets are local, temporary and give no loot or XP. Safe stage demonstrations have no player owner or trial identity and bypass combat, upkeep and active-cap reconciliation.
+The Side Assignment Ledger tracks An Empty Ring, seven faculty practicals, The Wrong Audience, The Missing Understudy and repeat guest acts. Instruction requires active blood, the shape's degree and a nearby living professor outside combat. Since 2026-11-25 (D-31, faculty) no professor schools a pupil whose Unstained state blocks Harbinger progress: no lesson, ordeal key, practical or guest act, only the professor's own refusal line (`hemomancy.circus.school.<role>.status.unstained`); since the ruling was widened the same day only Liberation's steps stay open to them (the Retired Understudy's testimony, The Missing Understudy report with no points, the Ringmaster's attention act and finale; see the finale gate above). Existing known shapes retain use and satisfy instruction, while practical and reward flags remain separate. Guest payment is four Enthralling Filaments once per Minecraft day across the whole school (one `guest.day` key read from `getDayTime`, not one per professor), with exact saved overflow collected from a Threadkeeper. Rehearsal targets are local, temporary and give no loot or XP. Safe stage demonstrations have no player owner or trial identity and bypass combat, upkeep and active-cap reconciliation.
 
 The finale in his Chamber (owner, 2026-11-18; `common/encounter/ordeal/finale/`, full design in [CIRCUS.md](CIRCUS.md) "The finale in his Chamber"). It is begun from his dialogue at the real pavilion and fought on a copy of the pavilion in his Chamber of Will (`FinaleStage`, `RingmasterFinaleDirector`); the crossing is hidden under his 60-tick opening, and while the owner is inside the real Ringmaster, troupe and carousel are frozen and untouchable (another speaker is told he is elsewhere). His real Chamber render is projected onto the tent's own block faces outside the ring, nearly opaque at the opening and thinning as he is worn down until the tent's stripes show through, with stage lights, a phantom audience in the seats and the true selves of the professors this player has passed at their stations. Phase 1 (100% to 50% health): from the rafters he throws a volley with two fake copies (a hit bursts a fake; only his knives are real) and then drops to a low perch, and uses the arena (string lights that root, a burning spotlight, an audience rush, the carousel firing its horses, spiralling them out and slamming its pole). Phase 2: he leaps down in his true self and walks the ring (staff strike, carousel swing, an echo cue calling one passed professor's signature ordeal move, and two moves only a blood charge allows); bat swarms steal the player's blood through `BloodAccounting` and carry it to him as that charge. The blow that would kill him makes him kneel: the owner's own blow kills him (Liberation), held Blood Absorption takes his place (Succession, refused without its requirements). The ending is laid on the real site on return through `CircusFinaleSettlement.apply`; after Succession the real Ringmaster is retired on his perch, still the trade speaker and conductor teacher. A killing blow on the player is caught and throws them out with nothing dropped, releasing the site. Every move is a `BossMoveTimeline` with a bold floor telegraph and a fast blow; every number is the builder's call. The old real-world finale (RAFTERS, CAROUSEL and DESCENT on the real site, the anchors, Sleight, Knife Board, the Cue, Strings Cut and the yield and collapse beats) is deleted. The Circus sound events (`entity.circus_ringmaster.phase_change`, `.finale_collapse`, `.hurt`, `entity.impaled_procession.thread_sever`, `.anchor_break`, `entity.circus_performer.windup`) play the six cue candidates until the owner picks; `entity.circus_ringmaster.music` has no track yet.
 
@@ -4276,11 +5444,18 @@ The Drudge is a persistent, player-owned semi-organic construct that holds a sin
 | `hemolymphal_pulse` | Reveals nearby hostiles (`Monster`s only) with Glowing for 15 s |
 | `conjure_blade` | Unsupported; cannot be used by Drudges |
 | `conjure_axe` | Unsupported; cannot be used by Drudges |
-| `conjure_pickaxe` | Unsupported; cannot be used by Drudges |
 | `lode_draw` | Unsupported; cannot be used by Drudges |
 | `hematic_hewing` | Unsupported; cannot be used by Drudges |
 | `living_land` | Unsupported; cannot be used by Drudges |
 | `venous_cling` | Unsupported; cannot be used by Drudges |
+| `hematic_tide` | Unsupported; cannot be used by Drudges |
+| `hematic_slab` | Unsupported; cannot be used by Drudges |
+| `glacial_course` | Unsupported; cannot be used by Drudges |
+| `ferric_recoil` | Unsupported; cannot be used by Drudges |
+| `saltatory_conduction` | Unsupported; a run through charged bodies, no drudge work |
+| `specular_pane` | Unsupported; cannot be used by Drudges |
+| `dead_pledge` | Unsupported; cannot be used by Drudges |
+| `gravewalk` | Unsupported; cannot be used by Drudges |
 | `conjure_spear` | Unsupported; cannot be used by Drudges |
 | `conjure_claws` | Unsupported; cannot be used by Drudges |
 | `conjure_crossbow` | Unsupported; cannot be used by Drudges |
@@ -4306,7 +5481,7 @@ The Drudge is a persistent, player-owned semi-organic construct that holds a sin
 | `umbral_step` | Teleports the Drudge to a random dark valid spot within the work radius |
 | `cryogenic_pulse` | Builds Rime (5 s) on hostiles in the work radius |
 | `glacial_rampart` | Raises a temporary Frozen Cruor wall in front of the Drudge |
-| `osseous_bloom` | No Drudge action registered; does not fire |
+| `osseous_bloom` | Unsupported; cannot be used by Drudges (registered with stage 3 batch A) |
 | `sanguine_ignition` | Sets the nearest hostile on fire: 2 fire damage and Searing (8 s) |
 | `vitric_combustion` | Heavy fire damage to all hostiles in the work radius: 2× the Drudge's attack damage and Searing (12 s) |
 | `cauterizing_rebuke` | Cleanses Poison, Wither and Necrosis from the Drudge, then sears nearby hostiles (2 fire damage, Searing 5 s) |
@@ -4544,6 +5719,28 @@ Focused combat memory weaving additions for Lux and Tenebris:
 | `memory_hematic_flare` | `hematic_flare` | `glow_ink_sac` | `lux: 1`, `flammeus: 1` | 100 |
 | `memory_gloam_laceration` | `gloam_laceration` | `phantom_membrane` | `tenebris: 1`, `mortem: 1` | 100 |
 
+The blood moveset, stage 3 batch A (2026-11-26), four new memories:
+
+| Memory | Teaches | Catalyst Pattern | Enzyme Requirements | Ritual Blood | Rank, Degree |
+|--------|---------|------------------|---------------------|--------------|--------------|
+| `memory_hematic_tide` | `hematic_tide` | `minecraft:heart_of_the_sea` | `animus: 4` | 450 | Magister (Ganglionic Loom), D5 |
+| `memory_hematic_slab` | `hematic_slab` | `minecraft:shield` | `animus: 3` | 250 | Summa, D3 |
+| `memory_glacial_course` | `glacial_course` | `minecraft:ice` | `congeatio: 2`, `animus: 1` | 200 | Summa, D3 |
+| `memory_ferric_recoil` | `ferric_recoil` | `minecraft:piston` | `ferric: 2`, `animus: 1` | 150 | Mediocritas, D1 |
+
+The blood moveset, stage 3 batch B (2026-11-26), four new memories and one re-rank:
+
+| Memory | Teaches | Catalyst Pattern | Enzyme Requirements | Ritual Blood | Rank, Degree |
+|--------|---------|------------------|---------------------|--------------|--------------|
+| `memory_saltatory_conduction` | `saltatory_conduction` | `minecraft:rabbit_foot`, `hemomancy:sinew_cord` | `ductilis: 2`, `animus: 1` | 250 | Summa, D3 |
+| `memory_specular_pane` | `specular_pane` | `minecraft:tinted_glass` | `lux: 2`, `ferric: 1` | 250 | Summa, D3 |
+| `memory_dead_pledge` | `dead_pledge` | `minecraft:soul_soil` | `mortem: 3`, `animus: 1` | 250 | Summa, D3 |
+| `memory_gravewalk` | `gravewalk` | `minecraft:podzol` | `mortem: 2`, `animus: 1`, `tenebris: 1` | 225 | Summa, D3 |
+| `memory_radiant_wake` | `radiant_wake` | `minecraft:feather` | `lux: 3` (was 4) | 300 (was 450) | Summa, D3 (was Magister, D5) |
+
+White Verdict, Exsanguinate and Eclipse Well keep their recipes; each is now a form, learned only with its family at
+its level (Hematic Flare 4, Insatiable Hunger 2, Umbral Rend 3).
+
 **Memory Textures Gallery:**
 
 > **Note:** Memory items use a 2-layer model system — the base `hematic_memory.png` is overlaid with a unique per-manipulation overlay from `textures/item/memories/memory_*_overlay.png`.
@@ -4668,18 +5865,20 @@ Produced by the **Visceral Mirror** ritual (requires Degree 3+). Spectral imprin
 
 ### 21.2 Living Tools (Blood-powered)
 
-All are single-stack, use the `LIVING` tool tier for their attack attributes, take no enchantment and have no durability (core-loop Track 8). The digging forms (axe and pickaxe) mine by the Staff's ring tier instead of the tier and pay blood for each block (see the Track 8 section at the top). The Living Staff is the preferred long-term interface for living weapons and blood utility, while the bare Blood Absorption / Blood Projection items remain fallback conjured hand tools.
+All are single-stack, use the `LIVING` tool tier for their attack attributes, take no enchantment and have no durability (core-loop Track 8). The digging form (the axe; the pickaxe was retired 2026-11-28) mines by the Staff's ring tier instead of the tier and pay blood for each block (see the Track 8 section at the top). The Living Staff is the preferred long-term interface for living weapons and blood utility, while the bare Blood Absorption / Blood Projection items remain fallback conjured hand tools.
 
 | Weapon | Class | Notes |
 |--------|-------|-------|
-| Living Blade | `LivingBladeItem` | Blood-feeding sword (attack damage argument 3 over the Living tier; the 25 is the speed argument) |
+| Living Blade | `LivingBladeItem` | Blood-feeding sword (attack damage argument 3 over the Living tier; the 25 is the speed argument). Tame and untamed share one morph rig (`LivingBladeMorphModel`, generated by `tools/model_export/living_blade_morph.py` from `docs/art/living_blade/`): on a toggle the blade recurves into the other form over about 2 s, timed from the stack's `toggled_at` game time, then idles (a slow breath tame, a writhing tip untamed) |
 | Living Axe | `LivingAxeItem` | Ferric (secondary Animus). One-second recovery and synchronized overhead swing; ordinary hits apply Lodestone. A successful vanilla critical that reaches the ground beneath its victim magnetises that spot into a six-second Lodestone field (`LivingAxeLodestoneFields`). Once per second, the field deals 1 Ferric damage within 2.5 blocks, applies Lodestone and drags enemies toward its centre (reduced by knockback resistance, never past the centre). A same-owner critical over an overlapping field refreshes it without an extra pulse. The field draws through its own `LodestoneFieldGeometry` (`LODESTONE_FIELD`): a forged lodestone, a ring of iron teeth, arched flux lines carrying iron filings, and a rim-to-core ripple on every pulse. Unleashed healing, blood cost and area attacks remain. The Living Sickle is the only Mortem Living weapon. |
 | Living Spear | `LivingSpearItem` | Stores up to 30 successful damage against targets at local brightness 10+ or already Illuminated. Charge persists on the item and drives a white Lux glint. The next successful fully cooled strike spends a full meter on a spherical five-block Lux burst for 8 damage and 200 ticks of Illumination, including the primary victim. |
 | Living Baghnakh | `LivingBaghnakhItem` | Blood-feeding Tenebris claws; holding attack repeats strikes when the cooldown is ready. With a claw in each hand, clicks and held-attack repeats alternate the striking arm in first and third person, synchronized through the vanilla swing packet. Hits use Gloam Laceration's current Umbral material: three staggered black cuts with violet cores. Each burst has a random rotation shared by all three cuts and synchronized to observers; the angle stays fixed as the marks fade. Sickle and Vesper retain their separate legacy claw visuals. |
 | Living Torch | `LivingTorchItem` | Flammeus staff weapon form; ignites struck targets. Channeled breath projects moving shader flames across the 28-degree half-angle and seven-block range, with pink hot cores, crimson bodies, black tips, and outward blood cells. |
 | Living Flail | `LivingFlailItem` | Congeatio staff weapon form; slows struck targets and uses a physics-rendered chain/head model |
-| Living Pickaxe | `LivingPickaxeItem` | Ferric (secondary Animus) staff form learned with the bond (Track 8). Mines `minecraft:mineable/pickaxe` at the Staff's ring tier: stone-equal harvest (iron ore) at a stone tool's speed at the bond, iron at ring 2, diamond at ring 4, never netherite; 2 mL per point of hardness per block, dry it digs like a hand. Model from `tools/model_export/living_pickaxe.py` (`LivingPickaxeModel`, `model_living_pickaxe.png`): a bone haft in sinew under a hematic iron head, a long spike and a short chisel; held and swung like a vanilla pickaxe in first person, with the axe's overhead stroke in third person (10-tick swing). |
-| Living Staff | `LivingStaffItem` | Channels morphlings, blood magic, and living weapon forms. First blood-structure craft unlocks the player Living Staff bond and `conjure_staff`; absorption/projection power now reads from Living Conduit, Vascular Draw, Crimson Projection, and the Blood Absorption channel/cadence skills, while Weapons Master reduces weapon-form hot-swap cost. |
+| Living Pickaxe (retired) | (in `removed_assets/2026-11-28-weapon-forms/living-pickaxe/`) | Retired on 2026-11-28 with `conjure_pickaxe`: Ferric's form is the Axe, and Hematic Hewing (Degree 1) digs stone from the bond. It was the Ferric staff form learned with the bond (Track 8), mining `minecraft:mineable/pickaxe` at the Staff's ring tier for 2 mL per point of hardness per block. |
+| Living Staff | `LivingStaffItem` | Channels morphlings, blood magic, and living weapon forms. First blood-structure craft unlocks the player Living Staff bond and `conjure_staff`; absorption/projection power now reads from Living Conduit, Vascular Draw, Crimson Projection, and the Blood Absorption channel/cadence skills, while Weapons Master lowers the price of G's flick into a form (20 mL, 4 mL less a level; the 250 mL hot swap it used to lower is gone, 2026-11-28). |
+
+Since 2026-11-28 every form's heavy use carries a finisher that spends its Temper's state (the Blade's rupture, the Torch's flare, the Flail's shatter, the Axe's needle rip, the Crossbow's Disrupted chain, the Spear's pass through lit bodies, the Sickle's drain, the Claws' blindside critical); the numbers are in the section at the top.
 | Memory of Vesper | `MemoryOfVesperItem` | Given once by the first Vesper ordeal victory (`VesperOrdealManager.MEMORY` claim). Place it directly in an Iron Brazier and complete the Living Staff Blood Absorption rite to permanently awaken Vesper's memory in player staff progress instead of crafting a separate or stack-bound weapon. Right-clicking the memory itself now only guides the player to that rite. |
 | Living Syringe | `LivingSyringeItem` | Samples mobs into a loaded Vial Rack, or a single loose empty Blood Vial when no rack with room is carried (a rack takes priority; the filled single vial returns to the inventory). Each sample plays a draw: the arm reaches for the mob, blood runs up the fang into the vial, then the arm lifts and holds while the drum turns to the next vial. Sneak-use ejects the rack. |
 | Living Crossbow | `LivingCrossbowItem` | Successful Blood Bolt impacts chain to at most three new visible, non-allied targets within five blocks of each hop, for 75%, 50%, and 25% of calculated impact damage. Ordinary ammunition is unchanged. |
@@ -4691,6 +5890,10 @@ All are single-stack, use the `LIVING` tool tier for their attack attributes, ta
 **Living Syringe model.** A vascular pump, hollow fang, and wrist roots give the syringe the form of a symbiotic graft. The eight-vial rack has a radial drum and a twist release. Mounted and detached racks display zero to eight filled chambers, including nonblood specimens. The single-vial slot has separate empty and filled appearances. A rack takes visual precedence if both stores are present. The front assembly hinges open with no vessel installed and swings shut when a vessel is mounted. The drum mounts directly on the hinged axle, leaving the vial ring exposed. While the rack remains attached, each draw indexes the next vial between the wrist pump and fang. The client animates the hinge and drum from the stored contents. Run `python tools/model_export/living_syringe.py` to export the item models, editable Blockbench projects, and 16×16 texture atlases.
 
 **Attack strokes.** The Living Arsenal melee weapons replace vanilla's hand swing with keyframed strokes in `LivingWeaponPlayerPose` (per-segment easing from `SwingCurve`). They drive the first-person hand and the third-person arm, torso and free arm. Every stroke starts and ends at the resting grip, and blows accelerate into contact. Torso twist follows vanilla's convention: the weapon shoulder draws back on the wind-up and turns through the blow. Swing lengths are set in `MixinLivingEntity` and keep vanilla haste/fatigue scaling. Living Axe (20 ticks): it lifts and hangs, then an accelerating chop bites with a short shudder, and a wrench pulls it free. Living Blade (10): consecutive swings alternate a high forehand cut down across the body with a low, rising backhand to the outside; a pause of 1.5 seconds resets to the forehand. Living Spear (10): it draws back along the shaft, then drives straight out with a corkscrew while the free hand guides it. Sanguis Lancea and Annetta's Lancea (12): a raised overhand drive. Living Torch (10): a short draw, a lunging jab, and a flick of the crown. This replaces the old jab layered over vanilla's swing. Living Baghnakh (7): rakes alternate inward and outward, per hand when dual-wielded. Living Flail (18): the handle stirs the head overhead, then lashes it down with a shudder. Living Sickle (9 in Short Reap, 14 in Blood Hook): it reaches out wide, then hooks inward across the body while drawing the cut back. The Living Staff, Crossbow, Pistol and utility tools keep their existing motions. `SwingComboTracker` counts strokes per player and arm on the client.
+
+**Living Spear model.** The two-handed haft carries a narrow Lux point above an open crimson graft. Its Blockbench source is `src/main/resources/assets/hemomancy/models/item/bbmodel/living_spear.bbmodel`. Run `python tools/model_export/living_spear.py` to bake the held geometry and its 64x64 texture at one texel per model unit. The spear shares that model between held views, item displays, the Staff morph and the charge glint. Staff fittings attach above the forward grip and at the butt.
+
+**Living Axe model (2026-11-27).** A long two-handed axe, 64 units from heel to crown spur. A slim 2 by 2 living haft has two tendon-wound grips between thin bone bindings. A narrow hematic-iron socket carries a one-unit-thick bearded blade through a four-unit neck. The blade has a honed edge, a lancet eye through it, and a short downturned beak behind. One thin vessel runs from the haft through the socket and forks in the blade. Its Blockbench source is `src/main/resources/assets/hemomancy/models/item/bbmodel/living_axe.bbmodel`, built with its texture by `outputs/living-axe-longhaft/build_living_axe.py`. Run `python tools/model_export/living_axe.py` to bake `LivingAxeModel` and its 64x64 texture at one texel per model unit. The bake turns the model a quarter about the haft so the blade faces where the old axe's did, and keeps the old rear-grip anchor. Held views keep the old scale. First person leans the haft away so the head rides right of the crosshair. Inventory, frame and ground views lay the axe corner to corner in code. Staff fittings bind the foot of the forward grip and the heel: a collar under the head would fall outside an item model's range. `livingAxeReviewClient` takes stills of it held, fitted, framed, dropped, in the hotbar and in first person. The old model is in `removed_assets/2026-11-27-living-axe-v1/`.
 
 **Living Sickle model.** The sickle is proportioned after a forged European sickle, not a short scythe. The handle points straight at the centre of the blade's circle, and a narrow tang leaves a bone ferrule. A broad heel then sweeps out to one side, the blade arcs over the top, and the point hooks just past the apex, back across the handle's line. It tapers evenly from heel to point, with a ribbed crimson spine, red vein flecks and a broad bone-white honed band along the whole inner curve. The sinew grip swells toward the hand and necks in under a clotted flesh mushroom-cap pommel. `python tools/model_export/living_sickle.py` regenerates `LivingSickleModel`, `model_living_sickle.png` and the Blockbench project with its texture embedded, and `--preview` writes `build/living_sickle_preview.png`. In first- and third-person hands, the renderer turns the sickle 180 degrees about its handle so the honed inner curve faces the target, not the wielder. The hand grip, texture path, held scale and crimson glint are unchanged, so Vesper, the staff morph and the hook projectile draw the same model. The inventory pose in `living_sickle.json` shows the blade flat-on, with the pommel at bottom right and the crescent sweeping up and over to the left.
 
@@ -4707,12 +5910,11 @@ The Living Staff can inherit living weapons as temporary forms rather than creat
 | `conjure_crossbow` | `living_crossbow` | Ductilis living crossbow form; Blood Bolt firing can recoil to staff if blood runs out |
 | `conjure_torch` | `living_torch` | Flammeus living torch form; ignites struck targets |
 | `conjure_flail` | `living_flail` | Congeatio living flail form; slows struck targets and renders with a damped physics chain patterned after the Sporitic Thurible |
-| `conjure_pickaxe` | `living_pickaxe` | Ferric pickaxe form, learned with the bond; digs by the Staff's ring tier and pays blood per block |
 | `conjure_sickle` | `living_sickle` | Perfectus Mortem inheritance; Shift + Use switches between fast Short Reap strikes with an 80-tick radial spin and an 18-block Blood Hook throw that wounds and pulls targets on a blood tendril |
 
-Selecting a staff weapon form through manipulation cycling/radial selection applies that form if the Living Staff is held. Selecting a non-staff-weapon manipulation restores a transformed weapon back into the stored staff. Pressing the use-manipulation key while the selected staff weapon form matches the held transformed item toggles back to staff; pressing it again reshapes back into the selected weapon.
+Since 2026-11-28 a form is the second stance of the Temper set at the Staff Cradle: G flicks it out of the held Staff (`FormFlick`, `LivingStaffWeaponFormHelper.takeForm`) and G again back (`restoreMainHand`). The radial, the cycle key and R never apply or toggle a form, and the Reliquary never equips one.
 
-Hot-swap cost is handled by `LivingStaffWeaponFormRules.hotSwapCost`: 250mL base, reduced by 50mL per `Weapons Master` level, minimum 50mL at level 4; with the Staff's fifth growth ring, 25 mL less and a 25 mL minimum. Reverting a transformed weapon back to staff is not a new hot-swap and does not charge the form cost.
+The flick's price is `FormFlickRules.price`: 20 mL and 1 Temper, 4 mL less per `Weapons Master` level to a 4 mL minimum; with the Staff's fifth growth ring, 2 mL less and a 2 mL minimum; dry, dearer, never refused. Flicking back is free. A 10-tick lockout separates any two flicks. Each form's heavy carries a finisher (the section at the top).
 
 #### 21.2.2 Living Arsenal Guardrails
 
@@ -4746,7 +5948,7 @@ Blood Projection is now server-authoritative through `BloodProjectionItem.projec
 
 > *Note: Living tools (blade, axe, spear, staff, syringe, crossbow, lancea, baghnakh) use 3D entity models rather than flat item textures — see `src/main/resources/assets/hemomancy/textures/entity/` for their model textures:*
 >
-> ![](../src/main/resources/assets/hemomancy/textures/entity/model_living_blade_hand.png) ![](../src/main/resources/assets/hemomancy/textures/entity/model_living_axe_hand.png) ![](../src/main/resources/assets/hemomancy/textures/entity/model_living_spear_hand.png)
+> ![](../src/main/resources/assets/hemomancy/textures/entity/living_blade_forms.png) ![](../src/main/resources/assets/hemomancy/textures/entity/model_living_axe_hand.png) ![](../src/main/resources/assets/hemomancy/textures/entity/model_living_spear_hand.png)
 
 ### 21.3 Hematic Iron Weapons
 
@@ -4820,7 +6022,12 @@ Crimson Lodge combat vestment upgraded from any D3 armor fork:
 - **Mask modifiers:** Tengu fits only Barbed-lineage helms and applies Blood Loss on hit; Lodestone fits only Chitinite-lineage helms and grants brief Absorption; Grinning fits only Prismatic-lineage helms and grants brief Speed. Velorum is a universal mask, fitted at D6 and crafted shapeless from a Lodestone Faceplate, Velorum's Hallowed Residuum and a Pale Silver Ingot (nothing drops it), and keeps its small blood-income bonus.
 - **Final ascensions:** A Monolithic Armature can upgrade any Blood Lust lineage into Edacious, Sheolic, or Phantasmal Bloodlust. Each final set uses one material across all four slots: Fargone Proboscis, Fervent Husk, or Mnemonic Ambergris respectively. Silent Archon remains a separate, story-gated route using Monolith Imbued Cloth, and it can reforge ordinary Blood Lust or any piece from those three final sets.
 - **Armor-born active abilities:** Full final Bloodlust sets register armor set abilities that appear as a third inner wedge in the manipulation radial menu beside Blood Absorption and Blood Projection. The wedge is hidden unless the complete four-piece set is worn, displays the set helmet as its icon, shows an ability-specific tooltip instead of the helmet item tooltip, tints red with a live tooltip countdown while recharging, and sends only the ability id to the server. Server activation rechecks the full set, cooldown, blood cost, and ability-specific validation before applying any effect.
-- **Edacious Bloodburst:** Full Edacious Bloodlust grants slow creative-style hematic flight and unlocks `hemomancy:edacious_bloodburst`, a blood-cost radial burst that fires barbed blood needles outward and applies Blood Loss, Hunger, and Wither.
+- **Edacious Bloodburst:** Full Edacious Bloodlust grants slow creative-style hematic flight and unlocks `hemomancy:edacious_bloodburst`, a blood-cost radial burst that fires barbed blood needles outward and applies Blood Loss, Hunger, and Wither. The full set also raises the cap on the Sanguine Pressure and Rime levels its wearer builds from 3 to 5 (SS-1, built 2026-11-24; see `wiki/School-Combat.md`): ruptures deal 2 a level, a Ferric shatter 4 at three levels and 1 more for each level above, Rime slows no further past 45%, and no other caster lowers a level already built.
+- **Edacious Gorge (SS-3, SS-4, built 2026-11-24):** With the full Edacious Bloodlust set, a direct school hit deals 6% more for each point of the deepest hostile state on the target, read before the hit lays or spends anything, to 30% at depth 5. Depth is one scale of 0 to 5: Pressure and Rime read their levels; Necrosis reads 1 and 1 more for each 1.5 of banked debt; Searing reads its seconds of burn left, rounded up, to 4; Disrupted reads its levels (since 2026-11-27); Lodestone, Illuminated and Obscured read 1; Veiled never counts. A tie goes to the state of the hit's own school, then Pressure, Rime, Necrosis, Searing, Lodestone, Illuminated, Obscured, Disrupted. Gorge multiplies the hit beside temper affinity and before a state's flat payoff bonus. It spends nothing and is no payoff on the attack root, so finishers still fire. Burn ticks and reactions gain nothing, and Bloodburst's needles carry no school, so they gain nothing either. Each piece's tooltip names it (`tooltip.hemomancy.edacious_set_bonus`).
+- **Phantasmal readings (SS-5 to SS-8, built 2026-11-24):** Opposite-school bursts are baseline (owner, 2026-11-24): any caster's direct hit on a target carrying the state of the hit's opposite school (Animus and Mortem, Lux and Tenebris, Flammeus and Congeatio; Tenebris's side is Obscured, never Veiled) spends that state, every level, in a burst: fixed reaction damage of 1 plus the state's depth (6 at most) to the target and half of it to every enemy within 3 blocks the caster may harm. The full Phantasmal Bloodlust set makes it stronger: 3 plus the depth (8 at most), and one level of the hit's own state on each enemy caught. Only the set takes the mix bonus: a wearer's direct school hit deals 5% more for each hostile state of another school on the target, read before the hit, to 20% at four; it spends none of them. The hit then lays its own state on the target as usual, so heat on cold and cold on heat burst in place of the plain cancel. A body bursts once per attack root and no sooner than 60 ticks after its last. Ferric and Ductilis keep the conductive arc as their reaction for everyone: no burst, and a wearer's arc deals 3, not 2. An authored finisher has first claim on a root, then the burst, then the arc. A state laid without damage starts no burst. Ferric's shatter of Rime and Bloom of Rot's release of Necrosis are unchanged. Numbers and the table in `SchoolReactionRules`; `SchoolReactions` runs the mix bonus as a hit is prepared and the burst once it has landed. Each piece's tooltip names it (`tooltip.hemomancy.phantasmal_set_bonus`).
+- **Body marks.** Pressure puts glossy beads on a taut vein along the torso, one bead per level. Necrosis spreads soft rot patches with pale mycelium, adding a patch for every 1.5 damage banked. Lodestone bristles with hematic-iron filings at the shoulders and spine, leaning toward the state owner's nearest pillar or hanging down when none is close. Searing lights cracks low on the body and feeds one flame tongue per second of burn left, up to four. Rime crusts the body with one band of frozen cruor per level, starting at the shins. Disrupted snaps a brief cage of nerve-light around the head. Illuminated crowns the head with a round corona and catches the flank with a faint rim of light. Obscured smudges the brow and shoulders with smoke, while Veiled gives the caster a thinner haze along the silhouette. Marks grow in, then widen, drift and fade in their last 10 ticks. The Illuminated outline still reveals concealed creatures.
+- **State icons over the body (built 2026-11-24):** A body carrying school states shows them as a row of icons over its head, one a state, side by side and centred, in a fixed order (Pressure, Necrosis, Lodestone, Searing, Rime, Disrupted, Illuminated, Obscured). Each icon is the state's own mob-effect art cropped to its 16 by 16 pixels, with the state's level as a Roman numeral (I to V) on its bottom right corner; a state that is only on or off reads I, and Lodestone with needles lodged prints their count (blood moveset, stage 3). The row floats half a block over the body's nameplate point and rides above a shown name. An icon fades over its state's last 10 ticks. Rows draw within 32 blocks, never over an invisible body or the first-person player, and never for Veiled, the caster's own concealment. A Conductive Mark has no icon: it is a plain effect and is not sent to onlookers. Layout numbers in `SchoolStateIconLayout`; drawn by `SchoolStateIcons` from `WorldEffectDispatcher`; the numerals are `textures/gui/school_state/numerals.png`.
+- **Sheolic charges (SS-11 to SS-13, built 2026-11-24):** With the full Sheolic Bloodlust set, every level of a hostile school state on an enemy is a charge, and Ductilis's charges are its Disrupted levels (the Conductive Mark's extra charge went with its tag, 2026-11-27) (Veiled never counts; Necrosis is one whatever its debt). An enemy that lands a hit on the wearer gives up one charge, the one whose ward has the least time left (ties: Ductilis, Tenebris, Lux, Ferric, Flammeus, Congeatio, Animus, Mortem). An enemy the wearer kills within 16 blocks gives up all of them. Starting Bastion Stance takes every charge from every enemy within 8 blocks the wearer may harm. The wearer's own hits spend nothing, and neither does a hit the Stance swallows. Each charge adds 4 seconds to its school's ward, to 20 seconds, always at level I: Ferric Resistance, Ductilis Haste, Animus Regeneration, Mortem Absorption (refilled, never stacked), Flammeus Strength, Congeatio Clotted Footing (knockback resistance +0.5), Tenebris Veiled on the wearer; a Lux charge removes the wearer's longest harmful effect at once. Spending deals no damage and is no payoff, so it starts and blocks no reaction. `SheolicChargeRules` holds the numbers and `SheolicCharges` runs them from the set's defender-stage hook, a `LivingDeathEvent` listener at `LOW` (before `SchoolCombatEvents` clears a dying body's states) and the Stance's activation.
 - **Sheolic Bastion Stance:** Full Sheolic Bloodlust grants fall, fire, and lava damage immunity with persistent Fire Resistance. Attackers the wearer may harm suffer Crimson Retribution through magic fire-themed damage that counts as the wearer's (F-16, 2026-11-13), crimson spore particles, and Crimson Flames placement when possible (placed as the wearer's own edit through `PlayerBlockEdits`, so spawn protection and a place listener can refuse it, 2026-11-14). Its radial ability `hemomancy:sheolic_bastion_stance` roots the player, suppresses movement/flying, and negates incoming damage for a short duration; selecting it again cancels the stance. Sneak-selecting the same wedge toggles **Searing Contact**, causing deliberate melee attacks to ignite their target while the full set remains equipped.
 - **Phantasmal Step:** Full Phantasmal Bloodlust enhances the existing Umbral Step manipulation instead of granting a duplicate teleport. If the player already knows and uses Umbral Step, the complete set lets Umbral Step ignore the darkness and manipulation-cooldown checks while preserving its normal line-of-sight targeting, range, and blood cost. When struck, the set can blind and outline the attacker, then displace them roughly eight blocks away if a safe landing position exists. The landing must fit the attacker's whole body and be reachable without passing through a solid block, and inside the Vesper ordeal arena or the Mycophant Nursery it must stay within the barrier walls, so bosses and arena mobs can never be shoved out of their arena.
 - **Masquerade of the Forgotten:** Full Phantasmal Bloodlust unlocks `hemomancy:masquerade_of_the_forgotten` in the armor radial wedge with the Phantasmal Bloodlust Helmet icon. Activation is server-authoritative, costs 250 blood, has a 60-second cooldown, and spawns eight `phantasmal_echo` decoys for 10 seconds. Echoes mix aggressive, fleeing, circling, and mirroring behavior, deal low `hemomancy:phantasmal_echo` magic damage, and vanish when struck in a smoke burst that blinds, nauseates, slows, and briefly forces hostile mobs to reconsider their target. Natural expiration dissolves quietly without the full blinding burst.
@@ -4934,7 +6141,7 @@ One-off armor pieces intentionally use distinct material holders so they break f
 | **Lidless Door**                     | `LidlessDoorBlockEntity`                   | Creative-only curiosity: a 1x2 door whose panel is a void; stepping in is a `lidless_door.passage_length`-block crossing (default 16) held by `LidlessPassageService`, out the far side of the same door. See the dated entry at the top of this file. |
 | **Mortal Display**                   | `MortalDisplayBlockEntity`                 | Attaches the Charm of Vascularium and activates Degree 0 after permission from this temple's Hermit; grants the outpost waybill. ![](../src/main/resources/assets/hemomancy/textures/entity/model_floating_heart.png) |
 | **Scrying Podium**                   | `ScryingPodiumBlockEntity`                 | Blood-reflection podium, Hemopothecary workstation, and **Advanced diagnostic station**. Normal right-click opens the Sanguine Diagnosis screen with player-facing diagnostics split into clickable **Blood**, **Manipulations**, and **Temper** tabs. Blood Volume shows computed max blood plus exact positive/negative max-blood modifier totals, with a `Mods` hover tooltip listing each source. Blood Flow shows positive, negative, and net mL/t, circulation bandwidth used/cap/available, scrollable per-source requested/applied rows, and a hover tooltip for the full active source breakdown. The Manipulations tab shows carried/equipped manipulations, the server-computed equipped slot cap, and the selected manipulation's base -> effective blood cost, with hover tooltips for slot and cost modifiers. The Temper tab shows dominant/latent tempers, the full Temperament, and rite readiness. Shift-right-click still converts it back into an Unstained Podium and drops the Scrying Dish.                                                                                                                                                                       |
-| **Scarlet Vanity**                   | `ScarletVanityBlockEntity`                 | Degree-3 Working craft on a minor Working floor: its frame (now with a Chiseled Hematic Iron heart) is fed 300 mL with a Sanguine Formation medium. Opens the Harbinger equipment screen for equipping the Charm of Vascularium, Blood Gourd, Morphling Jar, and Living Staff fitting. Existing block-entity and equipment save data remain unchanged. Two blocks tall: the red desk below and a tall arched mirror in blood wood and hematic iron standing on its back (upper half `half=upper`, frame from `tools/model_export/scarlet_vanity_mirror.py`); the halves break together and only the desk drops the item. The glass is dark, smoky and tarnished at the edges, and reflects the players standing in front of it (no blocks): `VanityMirrorView` draws them with the camera reflected through the glass into a texture the `vanity_mirror` shader samples by screen position, for the nearest vanity within 16 blocks whose front the viewer is on. `ScarletVanityRenderer` displays equipped items flat on the tabletop. |
+| **Scarlet Vanity**                   | `ScarletVanityBlockEntity`                 | Degree-3 Working craft on a minor Working floor: its frame (now with a Chiseled Hematic Iron heart) is fed 300 mL with a Sanguine Formation medium. Opens the Harbinger equipment screen for equipping the Charm of Vascularium, Blood Gourd, Morphling Jar, scar socket and Titration Bandolier. Since 2026-11-27 a Living Staff fitting is not worn here: it is a component on the Staff, set at the Staff Cradle, and a fitting left in the old slot (equipment index 8, retired) is returned through `PendingDelivery`. Two blocks tall: the red desk below and a tall arched mirror in blood wood and hematic iron standing on its back (upper half `half=upper`, frame from `tools/model_export/scarlet_vanity_mirror.py`); the halves break together and only the desk drops the item. The glass is dark, smoky and tarnished at the edges, and reflects the players standing in front of it (no blocks): `VanityMirrorView` draws them with the camera reflected through the glass into a texture the `vanity_mirror` shader samples by screen position, for the nearest vanity within 16 blocks whose front the viewer is on. `ScarletVanityRenderer` displays equipped items flat on the tabletop. |
 | **Somatic Loom**                     | `SomaticLoomBlockEntity`                   | Degree 3 refined memory-weaving station. Stores up to 192 spans of thread (64 enzymes) per temper, accepts one blank Hematic Memory plus a list of catalyst candidates, enters an editable dark-red awaiting-blood glow when an exact recipe is ready, then runs Engram Weaving (§25.7): payment unfurls the payer's own engram, an {8/3} star of empty vessels sunk in living flesh draped over the ground around the loom, and the weaver threads each engram fragment home to the loom with a Living Staff while the echo of a past Harbinger above the warp remembers the memory beat by beat. Its baked model (`tools/model_export/somatic_loom.py`) is a nerve-warp floor loom: hematic iron side frames on bone claw feet, a pale nerve-fibre warp from a nerve-bundle warp roll through two heddle shafts and an underslung reed, and a woven tapestry over the breast beam onto a cranked cloth roll. The heddles hang from a bone castle and its nerve ganglion, with veins running down the uprights, and are corded to two treadles. The fell glows under the floating memory. Each pirn hangs over a glass vial of its enzyme: the vial shows stored stock as liquid and the pirn shows the spans the engram's lanes hold. The ritual state is drawn on the loom itself rather than as floating rings. Vials fill by stored stock (square-root height, so a weave's few enzymes still show), and the reservoir fills the upright veins. A chosen weave tints its share of the warp in each required temper's colour, and a share whose enzyme is short gutters dark. Projected blood pulses up the veins into the ganglion, which beats faster as the charge rises; the result hovers above it. Each fragment threaded home lights its temper's warp and lays a band at the fell. Catalysts lie on the fresh cloth. `SomaticLoomGeometry` (generated) holds the anchors; `SomaticLoomEffectRules` holds the thread shares, fills, heartbeat and the echo's look per stage. Upgrades through the shared station system: the Ganglionic stage (D5, `ganglionic_harness`) grows the ganglion and its nerve feelers, which let the weaver hear a fragment from anywhere on the engram, lengthens the staff's trace reach to 8 blocks, widens the engram and weaves Magister memories; the Cortical stage (D6, `cortical_crown`) crowns the castle with cortex, myelinates the warp, raises the echo to full stature, raises a dome of the weaver's own Chamber of Will sky around the weave (a stencil portal: the world beyond the dome's 13-block radius becomes that Chamber while everything inside stays real), and weaves Perfectus memories. A base loom's echo is small, grey and stutters. The engram, its glyphs, intrusions, bolts, hazards and weaving bursts use the `engram_sigil` core shader and Hemomancy/HutosLib particles, not vanilla ones.                                                                                                                                                                                                                                                     |
 | **Puppeteer's Spindle**              | `PuppeteersSpindleBlockEntity`             | Harbinger preparation station. Two-slot container: slot 0 accepts a `marionette_crossbar`, slot 1 accepts `enthralling_filament`. Each Thread becomes 8 charge in a persistent 512-charge buffer, and the slotted Crossbar auto-fills to its owner-scaled capacity. Clicking a learned shape immediately prepares it; no separate action buttons are used, and the Spindle never calls bodies. The placed block stores horizontal facing, faces the placer, and renders through `PuppeteersSpindleRenderer` / `PuppeteersSpindleModel` plus a custom block item renderer. |
 | **Hematic Armature**                 | `HematicArmatureBlockEntity`               | Standing ritual armor-upgrade machine with no player-facing GUI. Right-click inserts held reagents into the four one-item bowl slots in insertion order, crouch/right-click withdraws the most recent bowl item first, and blood containers fill the 8,000-blood reservoir. Walking onto the block mounts the player to a hidden `ArmatureRestraintEntity`; while restrained, worn armor upgrades in helmet/chest/legs/boots order through `hemomancy:armature_upgrade` recipes. Any bowl reagent can satisfy any matching worn armor piece. Crafting takes 100 ticks per item, allows partial completion, and emits windup/completion particles. Hematic Cleats in a bowl are fitted to worn boots that take them instead of replacing anything (250 mL, any stage, no practice credit; CN-10). The block has three persistent visual/recipe tiers (blockstate `stage`): the base Armature Rack handles normal pre-Lodge recipes; the Rite of Armature Consecration (Armature Consecration Kit, D5) upgrades it for D5-D6 recipes such as Blood Lust armor; the Rite of the Monolithic Armature (Monolithic Cornerstone, D7) requires the consecrated tier and upgrades it for D7+ recipes such as Silent Archon Vestments. Holding a kit on the block only explains that a rite is required. Breaking an upgraded Armature keeps its tier on the dropped item; the kit and Cornerstone are not refunded. The Artificer issues one free kit, and the Monolith one free Cornerstone; each claim unlocks a crafting recipe (the kit keeps the legacy `vicars_consecration_kit` item ID). See Station Upgrades. Each tier is a baked model authored by `tools/model_export/hematic_armature.py`: a frame five cells wide and five tall, with the head/chest stands two cells out and the legs/feet stands one cell out in front. The base is a blood-wood rack with tendon-bound wrist cuffs; Consecrated adds iron plating, restraint chains, swaying banners, candles and a shoulder yoke; Monolithic adds the blackstone cornerstone, sanguine heart reservoir and a calcified spine behind the subject. The controller's block model holds the central frame; `HematicArmatureRenderer` draws the bowl wings, upper frame, banners, heart glass, side-vial/heart blood levels and bowl items, and the item renderer draws the saved stage. Filler cells and their per-cell outlines/collision come from the generated `ArmatureGeometry`; the subject's two-cell column keeps an outline but no collision. |
@@ -4972,7 +6179,8 @@ One-off armor pieces intentionally use distinct material holders so they break f
 | **Suspended Blood Crystal**          | `SuspendedBloodCrystalBlockEntity`         | Floating blood crystal display ![](../src/main/resources/assets/hemomancy/textures/entity/model_suspended_blood_crystal.png)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **Suspended Cleansed Blood Crystal** | `SuspendedCleansedBloodCrystalBlockEntity` | Floating cleansed blood crystal display (purified variant with random time offset animation) ![](../src/main/resources/assets/hemomancy/textures/entity/model_suspended_cleansed_blood_crystal.png)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Suspended Vivianite**              | `SuspendedVivianiteBlockEntity`            | Floating vivianite display ![](../src/main/resources/assets/hemomancy/textures/entity/model_suspended_vivianite.png). Also a ward (core-loop Track 10): blood spilled in its region counts for half and fades twice as fast, up to three wards                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Mnemonic Reliquary**               | `MnemonicReliquaryBlockEntity`             | Functional Degree 3 mixed-memory loadout station and screen. The gabled blood-wood casket is a baked block model from `tools/model_export/mnemonic_reliquary.py`. When opened, `MnemonicReliquaryRenderer` swings the lid back on its rear hinge and lifts the preserved relic off its cushion as its memory veins kindle. The open count and lid angle are synchronized. It groups known Noetic Memories by Temper and prepared Thelemic tinctures by vascular section, and equips both through the shared capacity. It teaches no powers; referral, Mnemonist discussion, Woven Vessel fallback, and placed-block existing-world fallback record the lesson.  |
+| **Staff Cradle**                     | `StaffCradleBlockEntity`                   | Degree 3 Working craft (2026-11-27). Seats the Living Staff while its menu is open (no moveset meanwhile; every exit hands it back through `SeatedStaffReturns`), sets the Staff's moveset (its Temper, that Temper's heavy family and each family's real variant; corrected 2026-11-27, no ring) and the Staff's fitting component. `StaffCradleRenderer` stands the seated Staff upright; model from `tools/model_export/staff_cradle.py`. See "The Staff Cradle (2026-11-27)" and "The moveset at the Staff Cradle, the radial for R". |
+| **Mnemonic Reliquary**               | `MnemonicReliquaryBlockEntity`             | Functional Degree 3 mixed-memory loadout station and screen; since 2026-11-27 (corrected the same day) it equips Noetic and Thelemic memories and selection-only tools onto the radial (never a weapon form since 2026-11-28), where the one selection is cast with R; it never sets the Staff's moveset, which the Staff Cradle does. The gabled blood-wood casket is a baked block model from `tools/model_export/mnemonic_reliquary.py`. When opened, `MnemonicReliquaryRenderer` swings the lid back on its rear hinge and lifts the preserved relic off its cushion as its memory veins kindle. The open count and lid angle are synchronized. It groups known Noetic Memories by Temper and prepared Thelemic tinctures by vascular section, and equips both through the shared capacity. It teaches no powers; referral, Mnemonist discussion, Woven Vessel fallback, and placed-block existing-world fallback record the lesson.  |
 | **Dictation Table (HutosLib)** | `hutoslib:dictation_table` | Craftable shared book stand: place any HutosLib guide, click to read, sneak-click to retrieve. Drops its stored book on removal. HutosLib alone supplies no field-note provider or dictation costs. Other mods opt into `FieldNotes.Provider`; Hemomancy permits dictation only at its Escritoire. Legacy `hemomancy:dictation_table` blocks retain their stored-book NBT and behave as reading stands; their drops and conversion recipe yield the HutosLib table. |
 | **Harbinger Escritoire** | `harbinger_escritoire` | Crafted from a HutosLib Dictation Table, blood wood planks, and an iron ingot. Holds any guide for reading. Applicable pending Liber notes cause a subtle, player-specific red pulse; normal interaction dictates them using the existing Sanguinum blood formula or Immaculatus XP cost. Insufficient resources retain the notes; incompatible or exhausted notes fall back to reading. Sneak-click retrieves the book. Shape and waterlogging are preserved. |
 | **Engram Block**                     | —                                          | Translucent engram. Emits redstone comparator signal 15 when lit (LIT=true), 0 when unlit. `hasAnalogOutputSignal()` returns true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -5282,6 +6490,7 @@ Machines, stations and constructs are made on the Working floor. A Working craft
 | Sporitic Thurible | 8 (Apotheos) | lesser | Spore Sac | 1,000 | Chain, Brown Mushroom |
 | Enzymatic Scriptorium | 3 | greater | Ferric Binder | 500 | Enzyme Primer, Blood Crystal Shard, Lapis Block |
 | Mnemonic Reliquary | 3 | greater | Sanguine Formation | 75 | Book |
+| Staff Cradle | 3 | greater | Sanguine Formation | 100 | Bone ×2 |
 | Somnolent Seat (Warp Chair) | 3 | greater | Sanguine Formation | 250 | Blood Crystal ×2, Ender Pearl ×2 |
 | Semi-Sentient Construct | 3 | greater | Befouling Ash Trail | 250 | Rotten Flesh, Bone |
 | Mason's Effigy | 4 | greater | Runic Motif Paper | 150 | any flower ×2 |
@@ -5294,7 +6503,7 @@ Machines, stations and constructs are made on the Working floor. A Working craft
 | Covenant Throne | 6 | greater | Sanguine Formation | 8,000 | Sanguine Quintessence, Blood Crystal, Crying Obsidian |
 | Sanguine Vigil (Vascular Effigy) | 6 | grand | Sanguine Formation | 6,500 | Vascular Poultice, Sinew Cord, Sanguine Quintessence |
 
-The Somatic Loom's frame was trimmed to a 3×2 footprint and the Semi-Sentient Construct redrawn to 3×3×2. Patterns that used Copper Blocks now use Chiseled Hematic Iron, because Harbinger floors never carry copper. Working crafts may carry up to six offerings at any degree (`WorkingCraftRecipeRules.MAX_OFFERINGS`), like station upgrades. The Mnemonic Reliquary craft also waits for the Mnemonist's Degree 3 lesson, as its old structure did (`RecipeDegreeGates.needsReliquaryLesson`).
+The Somatic Loom's frame was trimmed to a 3×2 footprint and the Semi-Sentient Construct redrawn to 3×3×2. Patterns that used Copper Blocks now use Chiseled Hematic Iron, because Harbinger floors never carry copper. Working crafts may carry up to six offerings at any degree (`WorkingCraftRecipeRules.MAX_OFFERINGS`), like station upgrades. The Mnemonic Reliquary craft also waits for the Mnemonist's Degree 3 lesson, as its old structure did, and so does the Staff Cradle's (2026-11-27; `RecipeDegreeGates.needsReliquaryLesson`).
 
 > **Covenant Throne:** Degree 6 Bloodline Covenant machinery. Any member of a line with active blood binds a Throne that stands in that line's Fane (keyed to its leader), so members bind the leader's Throne (PT-64) and another line's members are refused (PT-65). A leader with no Fane is refused too. Sitting on the throne sets a forced return point at the block in front of the throne, facing back toward it, and records the Throne on the degree attachment. Using the throne again while seated triggers the Covenant Trance for the Progenitor only, if the cooldown and blood cost checks pass; a member is told it is not theirs (NQ-11-11). The bond (`covenant_throne_bound`) and the Throne's respawn point clear when the line ends and for a member who leaves or is kicked; a completed Living Covenant is kept (PT-70, NQ-11-12).
 > **Mycelial Lantern:** `cardinal_rite/working/mycelial_lantern.json` is a Degree 3 lesser Working craft fed 750 mL (D-21, 2026-11-13; was 2,500) with a Ferric Binder medium; its frame is Sanguine Glass, brown mushroom blocks, Hematic Iron, Polished Venous Stone and Chiseled Hematic Iron.
@@ -5354,7 +6563,7 @@ During Consecration, every authored anchor opens as a sore in the consecrated fl
 
 The double helix of blood cells around the planted staff is drawn client-side from each synced rite (`CardinalRiteHelixEffects`): it rises with progress, thins through culmination, culls past 48 blocks, and turns pale silver-teal for Unstained rites. The server no longer sends helix particles. The old `rite_pillar` particle was retired; ascension culminations draw their own pillar geometry.
 
-**Rite beats on the boundary.** Rings, sockets and the floor all react to the rite's beats (§5.3). Ring cores are shaded as vessels with an additive bloom pass that beats with the floor heartbeat, and their colours lean toward the floor style's palette. A filling anchor sends a bead round its socket and a bolus along its arcs; a broken anchor bursts into bruised fragments over a dark stain; a repaired one knits shut. Wave start dims the rings while warning bolts strike each spawn point from the fog, which parts there before the threats step out; clearing, consecration, sealing and sigil awakening flash the rings. Endings play out after the rite stops syncing: a collapsed or broken rite tears its rings apart chunk by chunk, bursts its sockets, melts the planted staff and surges the fog; a completed rite contracts its rings into the Focus; a cancelled one fades. The dome always sinks into the floor rather than vanishing. A client that joins mid-rite sees existing seals already formed, without replaying their sounds, and the planted staff wears its owner's fitting.
+**Rite beats on the boundary.** Rings, sockets and the floor all react to the rite's beats (§5.3). Ring cores are shaded as vessels with an additive bloom pass that beats with the floor heartbeat, and their colours lean toward the floor style's palette. A filling anchor sends a bead round its socket and a bolus along its arcs; a broken anchor bursts into bruised fragments over a dark stain; a repaired one knits shut. Wave start dims the rings while warning bolts strike each spawn point from the fog, which parts there before the threats step out; clearing, consecration, sealing and sigil awakening flash the rings. Endings play out after the rite stops syncing: a collapsed or broken rite tears its rings apart chunk by chunk, bursts its sockets, melts the planted staff and surges the fog; a completed rite contracts its rings into the Focus; a cancelled one fades. The dome always sinks into the floor rather than vanishing. A client that joins mid-rite sees existing seals already formed, without replaying their sounds, and the planted staff wears its own fitting (since 2026-11-27 the escrowed Staff's component, sent with the rite).
 
 **The world stage.** A Harbinger rite also changes the world around it, one step per milestone: each anchor ring filled for the first time, each station circuit, the seal (or a puppeteer trial manifesting), the offering procession and culmination (`CardinalRiteEscalation`; succession steps with its five cues instead). The stage is saved with the rite, never falls when instability drains an anchor, and is synced with its total. Each step is announced by an `ESCALATION` beat and the `rite.escalate` sound. Clients ease toward the stage (`RiteWorldState`) and draw it in layers, with every threshold in `RiteWorldMath`:
 
@@ -5387,7 +6596,7 @@ Cardinal rite patterns now follow a function-first visual pass: Harbinger rites 
 | Rite of the Sanguine Brotherhood | 0 (visible ceremony blood) | Lesser | 3 | 3 -> 4 | Four-anchor Lesser rank rite |
 | Rite of the Crimson Lodge | 0 (visible ceremony blood) | Greater | 4 | 4 -> 5 | First required support sigil; admits the practitioner as Illuminatus but does **not** consecrate a Fane |
 | Rite of the Bloodline Covenant | 0 (visible ceremony blood) | Greater | 5 | 5 -> 6 | Two-ring ordeal admitting the practitioner to the Bloodline Covenant |
-| Rite of the Hematic Order | 0 (visible ceremony blood) | Grand | 6 | 6 -> 7 | Twelve-anchor Grand ordeal with one required helper |
+| Rite of the Hematic Order | 0 (visible ceremony blood) | Grand | 6 | 6 -> 7 | Twelve-anchor Grand ordeal with one required helper (a member of the line or a successor of it; NQ-10-5 A) |
 | Rite of Apotheos | 0 (visible ceremony blood) | Grand | 7 | 7 -> 8 | Final ascension beyond Archon; requires completed Qliphoth Communion |
 
 **Utility Rites:**
@@ -5413,9 +6622,9 @@ longer emit placeholder items.
 | **Scarlet Summons** | 0 + ceremony/effect | Greater | Teleports online bloodline members; shared-pool cost scales per member |
 | **Sanguine Dominion** | 0 + ceremony | Greater | Establishes or relocates one owner-bound Blood Domain; manipulations cost the owner 25% less inside it, whatever the owner may harm bleeds slowly inside it (only monsters while the owner is away; the owner's bloodline is spared), and its edge shows as a slow dark-red vein when nearby |
 | **Eternal Covenant** | 0 + ceremony | Greater | Permanently expands maximum blood volume once. The seal lives on the degree attachment, survives death, and is cleared by the Unstained cure (PT-66, NQ-11-14) |
-| **Covenant Vigil** | 0 + ceremony | Greater | Requires one helper; all assigned survivors gain ten minutes of Resistance and Regeneration |
+| **Covenant Vigil** | 0 + ceremony | Greater | Requires one helper, a member of the line or a successor of it (never a pledged outpost Harbinger, NQ-10-5 A); all assigned survivors gain ten minutes of Resistance and Regeneration |
 | **Pallid Shadow** | 0 + ceremony | Grand | With PvP and target safeguards, strips real Unstained progress from the nearest valid player |
-| **Ancestral Communion** | 0 + ceremony | Grand | Advances through five persistent sequential fungal-lore dialogues |
+| **Ancestral Communion** | 0 + ceremony | Grand | Requires three helpers, members of the line or its successors (NQ-10-5 A); advances through five persistent sequential fungal-lore dialogues |
 | **Bloom of the Qliphoth** | 0 + ceremony | Grand | Uses a Qliphoth Seed seated as the Cardinal Focus medium to summon a persistent 1x1x8 bloom |
 
 **Rites described in other sections** (checked against `recipe/cardinal_rite/*.json` on 2026-11-16). The seven Puppeteer ordeals are in §25.1.2.
@@ -6285,7 +7494,7 @@ The main Hemomancy creative tab is one tab in banded sections, in this order: Th
 
 | Screen | Opened From | Purpose |
 |--------|------------|---------|
-| `CharmGourdScreen` | Scarlet Vanity | Equip Charm of Vascularium, Blood Gourds, and Morphling Jar. The jar, charm, and gourd slots include eye toggles that persist per player and control whether those equipped layers render on the player for other clients. |
+| `HarbingerEquipmentScreen` | Scarlet Vanity | Equip Charm of Vascularium, Blood Gourds, Morphling Jar, a scar and the Titration Bandolier (no Staff fitting since 2026-11-27; the right side is one rack round both columns). The jar, charm, and gourd slots include eye toggles that persist per player and control whether those equipped layers render on the player for other clients. |
 | `HarbingerProgressScreen` | Sanguine Conduit | Six-tab Harbinger suite: Skills, Tempers (D3), Rites & Crafts, Materials, Summons (D2) and Bestiary (D2). Rites & Crafts is the one recipe map; selecting map nodes preserves pan/zoom. |
 | `SynapticLoadoutScreen` | Dendritic Distributor | Selectable dendrite sockets and side-by-side previews of equipped memories and saved Noetic/Thelemic patterns. The chassis is painted by `tools/model_export/synaptic_loadouts_gui.py` using the Distributor's materials. Empty slots save the current shared loadout for 100 blood + 25 raw XP; existing patterns can be applied, renamed, or overwritten. |
 | `TemperamentViewScreen` | Blood Temperament Gauge | View blood temper alignments |
@@ -6300,7 +7509,8 @@ The main Hemomancy creative tab is one tab in banded sections, in this order: Th
 | `MycelialLanternScreen` | Mycelial Lantern | Fungal/amber enzyme-fruiting GUI. Uses `BloodVolumeBarWidget`, centered reusable culture slot, blood input/empty flask slots under the bar, progress lane to enzyme output, and hover tooltip for the internal blood reservoir. |
 | `MasonsEffigyScreen` | Mason's Effigy | Cerebral scar loadout preparation GUI. Shows known cerebral scars as item-rendered rows, seeds selected sockets from the player's active scar loadout on open, renders active slots below the list, and sends selected scar ids to the block for later motif-paper charging. The player preview suppresses head-slot equipment during rendering so helmets never hide the face/head in the Effigy portrait. |
 | `UnstainedProgressScreen` | Self Reflection Mirror | Unstained progress + shared Rites/Crafting/Materials tab controller stack |
-| `MnemonicReliquaryScreen` | Mnemonic Reliquary block | Reliquary viewing GUI — opens animated lid on interaction |
+| `MnemonicReliquaryScreen` | Mnemonic Reliquary block | Reliquary viewing GUI — opens animated lid on interaction; since 2026-11-27 (corrected the same day) it puts Noetic and Thelemic memories on the radial, where one selection is cast with R; the counter reads "On the radial n / max"; no pins |
+| `StaffCradleScreen` | Staff Cradle | The seated Staff down the middle with its fitting slot; the Temper cells, the read Temper's heavy families and the highlighted family's variants; the moveset laid out as the controls (2026-11-27, corrected the same day) |
 | `MnemonicFolioScreen` | Mnemonic Folio | 30-slot portable blueprint organizer with blueprint-only slots and player inventory access. |
 | `RiteHintScreen` / `BloodStructureHintScreen` | Filled Mnemonic Blueprint | Read-only rite or blood-structure plan details; retained class names, but these screens are now blueprint views rather than a separate Rite Hint item. |
 | `SporeImplantScreen` | Fungal Implantation Pylon | Spore implantation GUI |
@@ -6416,7 +7626,7 @@ The thirteen keys `KeyMappings.registerKeys` registers, with their defaults:
 |-----|---------|--------|
 | Use Manipulation | R | Cast the selected manipulation |
 | Cycle Known Manipulations | C | Cycle through unlocked manipulations |
-| Blood Verb | Y | Conjure the active verb's cell hand, or switch Projection and Absorption (sneaking dispels) |
+| Weapon Form Flick | G | Flick the Cradle Temper's weapon form out of the held Living Staff, and back |
 | Activate Blood Construct | K | Bloodcraft: start a Blood Structure or Cardinal Rite |
 | Blood Formation | J | Trigger blood formation |
 | Open Morphling Jar Viewer | N | Opens the unified Morphling Jar screen |
@@ -6537,7 +7747,7 @@ Registered in `SoundInit`:
 | Mycophant Split | `entity.mycophant.split` | When she splits (was `entity.mycophant.teleport` until 2026-11-16, UN-16) |
 | Manipulation Casts | `manipulation.<id>.cast` | One per manipulation that sounds on cast (62, `SoundInit.MANIPULATION_CAST`), read by player casts (`ManipulationCastSounds`) and entity casts (`EntityCasts`). Each aliases the vanilla cue it used before until its own file arrives (UN-12) |
 
-> **Status: Implemented.** `SoundInit` registers **242 sound events** (2026-11-16), 62 of them the cast events. Vanilla sounds are still used in many interactions where dedicated custom audio has not yet been authored; the 2026-11-13 sound audit lists them. Sourcing rules (UN-11, UN-13, UN-14, UN-18): priority 1 first, shared sets first; no bell, brass or copper timbres on Harbinger content (copper stays Unstained); files only from Freesound CC0 or edited Sonniss GDC, each with a row in `docs/SOUND_CREDITS.md` (`SoundCreditsTest`); Putriciel has no voice. The topic doc is `docs/SOUND.md`.
+> **Status: Implemented.** `SoundInit` registers **242 sound events** (2026-11-16), 62 of them the cast events. Vanilla sounds are still used in many interactions where dedicated custom audio has not yet been authored; the 2026-11-13 sound audit lists them. Sourcing rules (UN-11, UN-13, UN-14, UN-18): priority 1 first, shared sets first; no bell, brass or copper timbres on Harbinger content (copper stays Unstained); files edited from the purchased Game Audio Pro library (UN-18 amended 2026-11-25; Freesound CC0 or edited Sonniss GDC only where it lacks a sound), each with a row in `docs/SOUND_CREDITS.md` (`SoundCreditsTest`); Putriciel has no voice. The topic doc is `docs/SOUND.md`.
 
 ---
 

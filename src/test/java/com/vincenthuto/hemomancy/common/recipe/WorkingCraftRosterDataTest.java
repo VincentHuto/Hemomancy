@@ -34,6 +34,7 @@ final class WorkingCraftRosterDataTest {
 			Map.entry("sporitic_thurible", new Craft(8, "lesser", "hemomancy:spore_sac", 1000)),
 			Map.entry("enzymatic_scriptorium", new Craft(3, "greater", "hemomancy:ferric_binder", 500)),
 			Map.entry("mnemonic_reliquary", new Craft(3, "greater", "hemomancy:sanguine_formation", 75)),
+			Map.entry("staff_cradle", new Craft(3, "greater", "hemomancy:sanguine_formation", 100)),
 			Map.entry("somnolent_seat", new Craft(3, "greater", "hemomancy:sanguine_formation", 250)),
 			Map.entry("mason_effigy", new Craft(4, "greater", "hemomancy:runic_motif_paper", 150)),
 			Map.entry("runic_chisel_station", new Craft(4, "greater", "hemomancy:sanguine_formation", 100)),

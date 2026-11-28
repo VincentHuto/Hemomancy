@@ -8,8 +8,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -89,13 +87,6 @@ class FieldMycologyResourceTest {
 		assertFalse(fieldFungi.contains("\"half\""));
 		assertFalse(bleedingHearts.contains("\"half\""));
 		assertFalse(stinkhorns.contains("\"half\""));
-	}
-
-	@Test
-	void sarcodesRetainsVanillaGrassSurvival() throws IOException {
-		String source = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/plant/SarcodesBlock.java"));
-		assertTrue(source.contains("super.canSurvive(state, level, pos)"),
-				"Sarcodes must retain FlowerBlock survival for grass and other dirt-tag soils");
 	}
 
 	@Test

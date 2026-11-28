@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.animus;
 
+import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
@@ -8,17 +9,20 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
 import com.vincenthuto.hemomancy.common.world.farm.BloodFedGround;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -38,6 +42,8 @@ public final class VitalEffusionSculpting implements VerbSculpting {
 	public static final int GROWTHS_PER_PULSE = 1;
 	/** How long a pulse keeps the plant's soil fed. */
 	public static final int SOAK_TICKS = 1_200;
+	/** Ground cover bone meal grows, which Vital Effusion works only when selected (blood moveset, stage 2). */
+	public static final TagKey<Block> NEEDS_SELECTING = TagKey.create(Registries.BLOCK, Hemomancy.rloc("effusion_needs_selecting"));
 
 	@Override
 	public Set<VerbTargetKind> wants() {
@@ -47,6 +53,15 @@ public final class VitalEffusionSculpting implements VerbSculpting {
 	@Override
 	public boolean claims(Player player, VerbTarget target) {
 		return target instanceof VerbTarget.Block block && growable(player.level(), block.pos(), block.state());
+	}
+
+	/**
+	 * Unasked, a plant bone meal grows (a crop, a sapling, a fungus) but never ground cover: grass, moss, nylium and the
+	 * like in {@link #NEEDS_SELECTING}, which a pour aimed at the ground would otherwise always hit.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return target instanceof VerbTarget.Block block && !block.state().is(NEEDS_SELECTING) && claims(player, target);
 	}
 
 	static boolean growable(Level level, BlockPos pos, BlockState state) {

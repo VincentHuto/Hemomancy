@@ -115,9 +115,6 @@ public final class SecondSculptingsClientReview {
 			new Shot("glacial-rampart", "glacial_rampart", Verb.PROJECT, ItemInit.blood_projection::get,
 					new Vec3(0.5, 0, WALL_Z - 6.5), new Vec3(-3.5, -0.02, WALL_Z + 0.5), new Vec3(4.5, -0.02, WALL_Z + 0.5), 60,
 					CameraType.THIRD_PERSON_BACK, new int[]{40, 72}, SecondSculptingsClientReview::wallFloor),
-			new Shot("ferric-rampart", "ferric_rampart", Verb.PROJECT, ItemInit.blood_projection::get,
-					new Vec3(8.5, 0, WALL_Z - 6.5), new Vec3(4.5, -0.02, WALL_Z + 0.5), new Vec3(12.5, -0.02, WALL_Z + 0.5), 70,
-					CameraType.THIRD_PERSON_BACK, new int[]{40, 80}, SecondSculptingsClientReview::ironFloor),
 			new Shot("carrion-flesh", "carrion_communion", Verb.ABSORB, ItemInit.blood_absorption::get,
 					new Vec3(1.5, 0, 10.0), FLESH, null, 60, CameraType.FIRST_PERSON, new int[]{30}, SecondSculptingsClientReview::flesh),
 			new Shot("carrion-bone", "carrion_communion", Verb.ABSORB, ItemInit.blood_absorption::get,
@@ -233,7 +230,7 @@ public final class SecondSculptingsClientReview {
 		known.getKnownManips().put(ManipulationInit.blood_projection.get(), new ManipLevel(1, 0));
 		known.getKnownManips().put(ManipulationInit.blood_absorption.get(), new ManipLevel(1, 0));
 		List<String> seven = List.of("sanguine_mending", "crimson_flame_conjuration", "furnace_veins", "glacial_grasp",
-				"glacial_rampart", "ferric_rampart", "carrion_communion");
+				"glacial_rampart", "carrion_communion");
 		for (String name : seven) {
 			known.getKnownManips().put(ManipulationInit.getByName(name), new ManipLevel(1, 0));
 			// A family form needs its baseline mastered far enough to be absorbed.

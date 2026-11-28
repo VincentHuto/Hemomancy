@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
-import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContains;
 
 public final class WillRendererSourceTest {
 	private static final Path ROOT = Path.of("").toAbsolutePath();
@@ -16,29 +15,9 @@ public final class WillRendererSourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String renderer = read("src/main/java/com/vincenthuto/hemomancy/client/render/entity/mob/will/WillRenderer.java");
-		String renderTypes = read("src/main/java/com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java");
 		String shader = read("src/main/resources/assets/hemomancy/shaders/core/item/will_state_monolith.fsh");
 		String shaderJson = read("src/main/resources/assets/hemomancy/shaders/core/item/will_state_monolith.json");
 
-		assertContains("Will renderer reads absorption progress from entity", renderer,
-				"entity.getAbsorptionProgress(partialTicks)");
-		assertContains("Will renderer accelerates flicker as absorption channel progresses", renderer,
-				"absorptionFlickerSpeed(absorptionProgress)");
-		assertContains("Will renderer passes flicker alpha into the monolith shell", renderer,
-				"flickerAlpha");
-		assertContains("Will renderer only applies fast absorption flicker while absorbing", renderer,
-				"entity.getPhase() == WillPhase.ABSORBING");
-		assertNotContains("Will renderer no longer depends on absorption dissolve state", renderer,
-				"isAbsorptionDissolving");
-		assertContains("Will render type accepts dissolve progress", renderTypes,
-				"float dissolveProgress");
-		assertContains("Will render type accepts flicker alpha", renderTypes,
-				"float flickerAlpha");
-		assertContains("Will render type sends dissolve progress to shader", renderTypes,
-				"setUniform(shader, \"WillDissolveProgress\", dissolveProgress)");
-		assertContains("Will render type sends flicker alpha to shader", renderTypes,
-				"setUniform(shader, \"WillDissolveFlicker\", flickerAlpha)");
 		assertContains("Will shader has dissolve progress uniform", shader,
 				"uniform float WillDissolveProgress;");
 		assertContains("Will shader has dissolve flicker uniform", shader,

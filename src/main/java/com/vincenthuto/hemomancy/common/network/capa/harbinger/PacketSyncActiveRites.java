@@ -121,6 +121,7 @@ public class PacketSyncActiveRites implements CustomPacketPayload {
 			buf.writeVarIntArray(entry.getSubjectStateIds());
 			buf.writeFloat(entry.getSubjectFill());
 			buf.writeVarInt(entry.getStaffRings());
+			buf.writeVarInt(entry.getStaffVisual());
 		}
 	}
 
@@ -202,7 +203,8 @@ public class PacketSyncActiveRites implements CustomPacketPayload {
 					.withGuidance(readProblems(buf), readSocketMarkers(buf))
 					.withRings(buf.readVarInt(), buf.readVarIntArray())
 					.withSubject(readPositions(buf), buf.readVarIntArray(), buf.readFloat())
-					.withStaffRings(buf.readVarInt()));
+					.withStaffRings(buf.readVarInt())
+					.withStaffVisual(buf.readVarInt()));
 		}
 		return new PacketSyncActiveRites(entries);
 	}

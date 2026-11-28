@@ -286,6 +286,9 @@ public final class DialogueRouteCharacterisationGameTests {
 			String text = line.toString();
 			text = PlayerFingerprints.normalise(text, player, speakerEntity);
 			if (speakerEntity != null) speakerEntity.discard();
+			// The guided-Chamber route really starts a visit now the grid loads the Chamber: end it before discarding.
+			if (com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.isActive(player))
+				com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.returnFromVisit(player);
 			return text;
 		}
 	}

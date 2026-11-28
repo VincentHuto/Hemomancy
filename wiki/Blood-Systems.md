@@ -48,7 +48,7 @@ Lux manipulations form flowing white light, including a luminous Beacon, thin be
 
 Hematic Flare requires a visible permitted target before charging blood; Funeral Bell respects owned allies and disabled PvP for damage and statuses. [Manipulation acceptance results and remaining checks](../docs/archive/done/manipulation_work_plan/06-acceptance-results.md).
 
-Memory and progression tooltips distinguish **base cast**, **upkeep per second**, **reactive trigger** and **Living Staff switch** costs. A staff form's registry-zero cost does not make switching free: the base is 250 mL, reduced by Weapons Master to a minimum of 50 mL. Weapon attacks have their own costs, shown on weapon tooltips. Restoration is free, and loaded crossbow ammunition is retained through restoration and re-forming, including a save/reload.
+Memory and progression tooltips distinguish **base cast**, **upkeep per second**, **reactive trigger** and **Living Staff flick** costs. A staff form's registry-zero cost does not make the flick free: G flicks a form out for 20 mL and 1 Temper of its school, reduced by Weapons Master to a minimum of 4 mL (2 mL with the Staff's fifth ring), and flicking back is free. Weapon attacks have their own costs, shown on weapon tooltips. Restoration is free, and loaded crossbow ammunition is retained through restoration and re-forming, including a save/reload.
 
 Family mastery is shared at 10, 35, 85 and 185 cumulative credits. Absorb each chosen form's memory after reaching its threshold; intermediate forms are optional. Sustained channels earn a credit after five seconds, rather than on every one-second upkeep pulse. Learning degree and casting alignment are separate gates.
 
@@ -134,8 +134,9 @@ Blood grows things, and baits water.
   is fresh the plant in it grows much faster. It clots like any tank; scrape the clot with Absorption.
 - **The cloche.** Put seeds instead of spores in a Mycelial Lantern and the crop grows under its glass bell, a stage
   every 30 seconds for 25 mL, and is harvested into the output. Spores still make enzymes.
-- **Vital Effusion.** With it selected, hold Projection on a plant to soak its soil and grow it as bone meal would.
-- **Chum.** Project into water with nothing selected to pour a pool of blood (up to 12 blocks in radius). Fishing inside it
+- **Vital Effusion.** Once you know it, hold Projection on a plant to soak its soil and grow it as bone meal would
+  (select it on the open grip's wheel to grow grass or moss too).
+- **Chum.** Project into water with nothing that answers it (sneak if you know Glacial Grasp or Synaptic Jolt) to pour a pool of blood (up to 12 blocks in radius). Fishing inside it
   is faster and sometimes brings up pelagic herring, coral or leeches, far more often near the reef and the pelagic
   seas. An off-hand catalyst colours the pool (Lux brings chromatophores). A strong pool in deep water draws herring.
   At night, or where much blood has been spilled, a strong pool also draws one hunter: a Brined Votary in the reef and
@@ -190,7 +191,105 @@ Plain Projection into a passive animal doses it: it goes into season at once, bu
 tainted (blood for a Harbinger, sickness for anyone else), each further dose risks it going feral for a minute, and
 its young may carry your strongest school.
 
+## The blood moveset
+
+Since 2026-11-25 your blood fights through the Living Staff. Hold it in the **weapon grip** (the default) and four
+inputs always answer:
+
+- **Click**: the light strike. Plain blood's is Blood Lash's tap.
+- **Hold use**: the heavy strike. Plain blood's is Blood Lash's charged whip; click during the hold for its accent.
+- **Sneak and hold use**: the guard. Hits and arrows from ahead land at half, for 4 mL a point blocked and 2 mL a
+  second, and you walk at half pace. With Hematic Riposte known and ready, raising the guard just before a hit parries
+  it, and only a parry that lands is paid.
+- **The movement key** (Left Control, shared with sprint): a press is a short rush (25 mL, once a second, needs Blood Rush). Keep holding it
+  against a wall to cling (Venous Cling), or aimed at a far face to throw the Tendon Line and haul yourself in. The
+  line never takes the floor you could run on, so sprinting does not throw it at the ground.
+
+Each move of plain blood wakes when you learn its memory, and none of them takes a loadout slot. Your Staff's
+**moveset** is set at the Staff Cradle (below): a **Temper**, and of that Temper's families the one that is your heavy
+strike. Each slot asks that family first, then the Temper's own **school move** once you know it, then plain blood, so
+setting Congeatio brings Congeatio's light, guard and movement with it, as far as you have learned them. The moveset
+stays as you set it until you change it at the Cradle; nothing on the wheel changes it. A family brings every form you
+have unlocked: Blood Shot fires on a release, lobs the Hematic Mortar on a full charge and raises the Sanguine Halo on
+the accent; Glacial Grasp casts Cryogenic Pulse on a quick release and the Rimebound Sentence on a full grip. A
+Living weapon form is the Temper's weapon: with a Temper set at the Cradle, **G** flicks the Staff into that Temper's
+form mid-fight (20 mL and 1 Temper; back is free) and G again turns it back into the Staff. The form's light and heavy
+are the weapon's own, and its heavy has a finisher that spends the Temper's state on the body it strikes (the Blade
+ruptures Pressure, the Torch flares Searing, the Flail shatters Rime, the Axe rips needles out, the Crossbow's chain runs
+along Disrupted bodies, the Spear lunges through lit bodies, the Sickle drains Necrosis, the Claws blindside an Obscured
+body); its movement key is its Temper's movement and sneak and use its Temper's guard (the sickle keeps its own mode
+cycle), and the Cradle's heavy family waits until you flick back. Each Temper but Mortem learns its form by graft at
+the first Degree; Mortem's waits deeper in the game. The weapon grip never pours blood into the world, and a click
+on a block still mines.
+
+### Each Temper's moveset
+
+Every move is a memory woven at the Somatic Loom and burned at a lit Iron Brazier, at the Degree its rank asks; the
+Degree is in brackets. A slot wakes only once you know its memory, and a form only once its family is at the
+form's mastery level. No move is another's in a new colour.
+
+| Temper | Light strike | Guard | Movement | Heavy strike (the families) |
+| --- | --- | --- | --- | --- |
+| Animus | Blood Lash's tap, which lays Pressure (D0) | the Hematic Slab, a wall of fed blood raised at the floor (D3); elsewhere the plain block and Hematic Riposte (D1) | the rush, the cling and the Tendon Line (D0) | Blood Lash's whip, Blood Shot, Blood Binding (the heave on the accent), Living Land, the Hematic Tide (D5), the Blood Cloud (D3) |
+| Flammeus | the sear, down the whole line (D1) | Cautery: block, drink fire, bank heat, vent it (D1) | the Updraft: jet, soar, burst, hang and slam (D0) | Searing Lash's whip, painted fire, the vitric seed (D3) |
+| Congeatio | the rime string (D1) | Glacial Rampart, laying Rime (D1) | Glacial Course: slide and pave (D3) | Glacial Grasp's hand of ice, Cruor Javelin's draw |
+| Ferric | the needle flick, which lodges (D0) | the Retort, iron thorns that repel (D1) | Ferric Recoil: shove, bank, brake (D1) | the needle volley, Sanguine Magnetism's pillar and run (D3) |
+| Ductilis | the arc tap; twice is a circuit (D0) | the sheath, absorbing from any side (D1) | the signal run, carried through charged bodies (D3) | the Current, the Command, the Stare |
+| Lux | the glint, banking once off a wall (D0) | the Specular Pane, returning shots (D3) | the Wake glide (D3) | the searchlight, and White Verdict at full heat (D6) |
+| Mortem | the reaping cut, laying afflictions (D0) | Dead Pledge: blows pledged, owed later, redeemed by harm (D3) | Gravewalk, a passage under the ground (D3) | Insatiable Hunger: bite, draw, wrench |
+| Tenebris | Gloam's tap, an ambush in shade (D0) | the slip: the first blow passes, its striker loses you (D0) | the shade step to the farthest dark (D1) | Gloam's whip, Blood Eclipse's cone and dome, Umbral Rend's seam and Eclipse Well (D6) |
+
+### The Staff Cradle
+
+Your Staff's moveset is set at a **Staff Cradle** (since 2026-11-27): a Degree 3
+Working craft (a greater Working floor, a Sanguine Formation, two Bones, 100 mL), raised after the Mnemonist teaches
+you the Reliquary. Use it and your Staff is seated, large down the middle of the screen; while it sits there you have
+no moveset, as when it is planted in a rite. Close the screen, break the block or leave the world and it comes back to
+you; with a full pack it waits until there is room, and it is never dropped.
+
+- **Left, the Temper, the heavy and the variants.** Click one of the eight Tempers, or plain blood, to make it your
+  Staff's Temper (grey ones are those you know nothing of yet). Under it, click the family of that Temper whose heavy
+  strike you want; with only one known it is used without asking, and Animus may keep plain blood's whip. Under that,
+  where a family plays a form as a choice (Blood Binding's forms, Blood Needle against the Needle Fan, the Hunger's
+  Carrion Communion, the Avatar's stages), click the one you want; locked ones show the mastery and Degree they need.
+- **Right, what your Staff does**: the light strike, the heavy, the guard and the movement key laid out like your
+  controls, each with the memory that answers it and its gestures, lit when known and dim with the Degree that teaches
+  it. It stays this way until you change it here.
+- **The head** takes one Living Staff Fitting. The Staff takes its look at once and keeps it through every weapon form,
+  every rite and Conjure Staff; a fitting changes the look and nothing else. The Scarlet Vanity no longer takes one.
+
+**R** casts the one memory you have selected on the wheel. The Mnemonic Reliquary sets which memories stand on the
+wheel (drop a memory from its drawer on the relic; click it there to take it off): your Noetic and Thelemic memories,
+a family or form for its own R cast, within its slots (3, plus half your Degree,
+plus the slot skill, up to 9). Select one on the wheel, or step to it with the cycle key, and press R; the wheel's
+centre clears the selection. No key is bound to any one memory, and nothing at the Reliquary or on the wheel changes
+your Staff's moveset. R works with or without the Staff, so a planted or seated Staff still leaves you your casts. Weapon forms never go on the wheel: G flicks them. Sneak and R arms a running Thelemic memory's overexertion. Summon
+Avatar is cast this way, and its stage is chosen at the Staff Cradle.
+
+Pick a verb on the wheel's inner ring with the Staff in hand for the **open grip**: hold use for Projection, hold
+attack for Absorption. Everything below about the verbs, Sculptings and machines happens there; a left click there never
+mines or strikes. A short use tap calls the Primal Morphling. Pick the Living Staff on the inner ring for the weapon
+grip again; pick it a second time to dismiss the Staff. The panel beside the blood HUD
+shows your family, your grip, what each slot does and the memory R casts.
+
+**The target decides.** In the open grip (or with a cell hand) you do not select a tool memory: aim and hold, and the
+memory you know that works what you aim at answers. Rot a tree, smelt a drop and fuel a furnace in three holds with no
+selection: wood (Lignum Mortis), ore (Lode Draw), crops (Vital Effusion, not grass or moss), dropped items (Pyretic
+Forge, or Sanguine Mending for a damaged tool; Sanguine Magnetism or Carrion Communion on Absorption), furnaces
+(Furnace Veins), water (Glacial Grasp's freeze before Synaptic Jolt), an unlit campfire, candle or TNT (Crimson
+Flame), a lit one on Absorption (Blood Eclipse), and creatures (the Tendon Line leads one, and hauls one it leads).
+Two marks beside the crosshair show what Projection (right) and Absorption (left) would do. Tanks, machines, the Iron
+Brazier, ground marks and a frame waiting to be fed are always fed, whatever you know. Sneak to pour plainly: that is
+how you still infuse a log, pour chum or dose a cow when you know a memory that would take it. Three memories act on
+any face and answer only when you select them on the wheel: Vascular Dowsing, Hematic Beacon and Hematic Hewing (equip
+them at the Reliquary first). A memory selected there wins, by its full rule. Tool memories answer once known and need
+no slot unless you want them on the wheel.
+
 ## Strands
+
+The strands and held memories below are the weapon grip's strikes since 2026-11-25: where this section says "hold
+Projection", hold use with the Staff in the weapon grip and the memory set as your heavy at the Staff Cradle. Cruor Javelin's stuck
+javelin is called back with a click on it.
 
 Some combat memories turn held Projection into a weapon you swing. With one selected, hold Projection at open air, a
 creature or bare ground and blood stays out of your hand as a **strand** until you let go or run short of blood. How you
@@ -426,18 +525,18 @@ The selected manipulation has a thin, continuous animated vein border with taper
 Conjuring Blood Absorption, Blood Projection, or Living Staff does not produce the red formation strands or gold glow. Blood-transfer visuals still appear when using Absorption or Projection.
 
 **The two verbs:**
-- Blood Projection and Blood Absorption are verbs, not memories: they never take an equip slot or the cycle key, but both sit on the wheel's inner ring, and picking one there sets your verb without changing the memory you have selected. Press the verb key (`Y` default) with an empty hand to conjure the hand of your active verb; press it again to turn Projection to Absorption and back; sneak and press it to let the hand go (with the usual refund).
-- The Living Staff channels whichever verb is set; the verb key switches it. A quick tap of the Staff that moves no blood calls your Primal Morphling.
+- Blood Projection and Blood Absorption are verbs, not memories: they never take an equip slot or the cycle key, but both sit on the wheel's inner ring, and picking one there sets your verb and puts down the memory you had selected. With an empty hand, picking a verb there conjures its hand; picking the other verb turns the hand; picking the same verb again lets it go (with the usual refund).
+- The Living Staff channels whichever verb is set; the inner ring switches it. A quick tap of the Staff that moves no blood calls your Primal Morphling.
 - Reach is 5.5 blocks bare and the Staff's focus range on the Staff; Sanguine Reach extends both.
 - While you channel a verb, a small label beside the crosshair names it. A memory that can sculpt a verb adds its icon, name and price, and four ticks round the crosshair brighten when it takes what you aim at. When it cannot work there (ground you may not build on, a furnace bank with nothing to cook, too many iron walls, no blood), the ticks are crossed in pale bone and the label reads Refused; a refusal for the place costs nothing. A rite, a Saint or a faltering Will always takes the blood first.
 
-**Sculptings (what a selected memory makes of a verb):**
+**Sculptings (what a known memory makes of a verb; since 2026-11-25 it answers on its own target, see "The target decides"):**
 - **Lignum Mortis** (and Canopy Mortis, Worked Lignum): hold Projection on a log or mushroom stem. Rot crawls through the wood while blood flows; let go and it falls. A tree the rot has wholly reached falls at once.
 - **Pyretic Forge**: hold Projection on items lying on the ground to smelt them where they lie, or on sand, cobblestone, stone, clay, a wet sponge or a raw ore block to fire it in place.
 - **Tendon Line** (a memory now, not an item): hold Projection on a solid face to throw the line and root it; hold Absorption to haul yourself along it. It snaps if you stray too far.
 - **Blood Binding** (and its lingering, chain and lattice forms): hold Projection on a creature. It cannot move while blood flows and only crawls for a moment after.
 - **Sanguine Mending**: hold Projection on a dropped tool or piece of armour to mend it a little each pulse, on an injured iron or snow golem to heal it (unless it is fighting you), or on a worn anvil to beat it back a stage.
-- **Crimson Flame Conjuration**: hold Projection near unlit campfires and candles to kindle them, two a pulse. Hold it on TNT to light it.
+- **Crimson Flame Conjuration**: hold Projection on an unlit campfire or candle to kindle it and those within 2, two a pulse (selected, anywhere near them). Hold it on TNT to light it.
 - **Furnace Veins**: hold Projection on a furnace, smoker or blast furnace and your blood burns as its fuel, and as the fuel of every furnace beside it with something to cook, at 6 mL a pulse for each furnace fed. The fires die when you let go.
 - **Glacial Grasp**: hold Projection on open water and it freezes into a path that melts back after ten seconds; on a creature it forms the hand of ice (see Strands). Hold Absorption on Frozen Cruor or ice to thaw it.
 - **Glacial Rampart** and **Ferric Rampart**: hold Projection and sweep along the ground to raise an ice wall, or an iron wall a block at a time, wherever the stream passes. Neither closes over anyone standing in its path. Twelve blocks of iron wall stand at most.
@@ -486,7 +585,7 @@ At Degree 5, the **Dendritic Distributor** becomes a Synaptic Loadout station. I
 
 Use these patterns for combat, travel, rituals, and fane work. You do not need to relearn the manipulations.
 
-The station has seven dendrites, one per pattern slot, each ending in an ambergris bouton. Its selector axon sweeps to the pattern last applied or saved there and lights that bouton yellow-white. Renaming leaves the selector where it is.
+The station grows as a nerve tree with seven ambergris buds, one per pattern slot. A pulse runs from the ganglion along the branch of the pattern last applied or saved there. That bud flares yellow-white on arrival and stays lit. Renaming leaves the same bud lit.
 
 ---
 
@@ -506,7 +605,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood is life itself. Master Animus to sustain yourself and others.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Blood Shot, Guided Blood Shot, Blood Binding, Lingering Blood Binding, Chain Blood Binding, Tendon Line, Blood Lash, Venous Cling, Blood Rush, Vital Effusion; Mediocritas: Hematic Mortar, Sanguine Halo, Living Land, Blood Lattice, Hematic Riposte, Summon Avatar, Blood Avatar: Arms; Summa: Blood Avatar: Armor, Blood Avatar: Legs, Blood Cloud, Expansive Blood Cloud, Pursuing Blood Cloud, Blood Aneurysm; Magister: Blood Avatar: Complete, Sanguine Tempest; Perfectus: Crimson Coronation, Crimson Tithe.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Blood Shot, Guided Blood Shot, Blood Binding, Lingering Blood Binding, Chain Blood Binding, Tendon Line, Blood Lash, Venous Cling, Blood Rush, Vital Effusion; Mediocritas: Hematic Mortar, Sanguine Halo, Living Land, Blood Lattice, Hematic Riposte, Summon Avatar, Blood Avatar: Arms; Summa: Blood Avatar: Armor, Blood Avatar: Legs, Blood Cloud, Expansive Blood Cloud, Pursuing Blood Cloud, Blood Aneurysm, Hematic Slab (2026-11-26); Magister: Blood Avatar: Complete, Sanguine Tempest, Hematic Tide (2026-11-26); Perfectus: Crimson Coronation, Crimson Tithe.
 
 **Playstyle:** Support, sustain, endurance
 
@@ -548,7 +647,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood carries the nerve's signal. Command the impulse and you command the body.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Sanguine Marionette, Deadly Gaze, Synaptic Jolt, Hemolymphal Pulse; Mediocritas: Hematic Rebuke, Activation Potential, Conductive Mark, Sanguine Ward; Summa: Hematic Impressment, Thread Ripper; Magister: Sovereign Instinct, Living Circuit; Perfectus: Axonal Transduction, Synaptic Storm.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Sanguine Marionette, Deadly Gaze, Synaptic Jolt, Hemolymphal Pulse; Mediocritas: Hematic Rebuke, Activation Potential, Conductive Mark, Sanguine Ward; Summa: Hematic Impressment, Thread Ripper, Saltatory Conduction (new, 2026-11-26); Magister: Sovereign Instinct, Living Circuit; Perfectus: Axonal Transduction, Synaptic Storm.
 
 **Playstyle:** Versatile, offense and defense, tactical
 
@@ -568,7 +667,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood can shine. Let it illuminate the darkness.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Hematic Flare; Mediocritas: Prismatic Reproof, Hematic Beacon, Lumen Suture; Summa: none; Magister: Radiant Wake; Perfectus: White Verdict, Unclosing Eye.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Hematic Flare; Mediocritas: Prismatic Reproof, Hematic Beacon, Lumen Suture; Summa: Specular Pane (new, 2026-11-26), Radiant Wake (Magister until 2026-11-26); Magister: none; Perfectus: White Verdict (a form of Hematic Flare since 2026-11-26), Unclosing Eye.
 
 **Playstyle:** Support, anti-undead, utility
 
@@ -591,7 +690,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood knows death intimately. Wield that knowledge.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Hemorrhage, Lignum Mortis, Canopy Mortis, Insatiable Hunger; Mediocritas: Worked Lignum, Exsanguinate, Grave Debt; Summa: Fruiting Contagion; Magister: Blackhearted, Carrion Communion; Perfectus: Funeral Bell, Bloom of Rot.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Hemorrhage, Lignum Mortis, Canopy Mortis, Insatiable Hunger; Mediocritas: Worked Lignum, Exsanguinate (a form of Insatiable Hunger since 2026-11-26), Grave Debt; Summa: Fruiting Contagion, Dead Pledge and Gravewalk (both new, 2026-11-26); Magister: Blackhearted, Carrion Communion; Perfectus: Funeral Bell, Bloom of Rot.
 
 **Playstyle:** Debuff, damage-over-time, execution
 
@@ -612,7 +711,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood can be frozen, preserved, weaponized as ice.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Glacial Grasp, Cryogenic Pulse; Mediocritas: Glacial Rampart, Cruor Javelin; Summa: Crystalline Bloom; Magister: Rimebound Sentence; Perfectus: Absolute Stillness, Endless Hour.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Glacial Grasp, Cryogenic Pulse; Mediocritas: Glacial Rampart, Cruor Javelin; Summa: Crystalline Bloom, Glacial Course (2026-11-26); Magister: Rimebound Sentence; Perfectus: Absolute Stillness, Endless Hour.
 
 **Playstyle:** Control, defense, slow
 
@@ -633,7 +732,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood iron responds to magnetic force. Command it.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Blood Needle, Blood Needle Fan, Blood Needle Lance, Sanguine Mending, Vascular Dowsing; Mediocritas: Lode Draw, Iron Retort; Summa: Hematic Hewing, Sanguine Magnetism, Ferric Rampart, Ferric Spikes; Magister: Ironhearted, Iron Choir; Perfectus: Lodestone Collapse.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Blood Needle, Blood Needle Fan, Blood Needle Lance, Sanguine Mending, Vascular Dowsing; Mediocritas: Lode Draw, Hematic Hewing (Summa until 2026-11-28), Iron Retort, Ferric Recoil (2026-11-26); Summa: Sanguine Magnetism, Ferric Rampart, Ferric Spikes; Magister: Ironhearted, Iron Choir; Perfectus: Lodestone Collapse.
 
 **Playstyle:** Utility, positioning, environmental control
 
@@ -653,7 +752,7 @@ The **Scrying Podium** **Temper** tab shows your dominant and latent tempers, a 
 
 **Philosophy:** Blood flows in darkness. Embrace the shadow.
 
-**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Void Shroud, Gloam Laceration; Mediocritas: Umbral Step, Blood Eclipse, Black Veil Covenant, Umbral Reversal; Summa: Umbral Rend; Magister: Penumbral Drift; Perfectus: Eclipse Well.
+**Manipulations by rank** (counted from `ManipulationInit` on 2026-11-16; the weapon forms and the two verbs are left out): Humilis: Void Shroud, Gloam Laceration; Mediocritas: Umbral Step, Blood Eclipse, Black Veil Covenant, Umbral Reversal; Summa: Umbral Rend; Magister: Penumbral Drift; Perfectus: Eclipse Well (a form of Umbral Rend since 2026-11-26).
 
 **Playstyle:** Stealth, mobility, ambush
 
@@ -940,13 +1039,14 @@ The Fractionating Rotor recovers its secondary fraction into the same eight outp
 
 Everything you move through the Living Staff stays in it. At 5,000, 25,000, 100,000, 300,000 and 750,000 mL it lays
 down a growth ring, a bone band on its shaft: more reach for the verbs through the Staff (half a block, then a block,
-then a block more), a tenth faster channel from the third ring, a harder dig at the second and fourth, and 25 mL off
-every form swap at the fifth. The Staff's tooltip says how many rings it has and how far the next one is. Planted in a running rite, the Staff still shows its bands.
+then a block more), a tenth faster channel from the third ring, a harder dig at the second and fourth, and 2 mL off
+every form flick at the fifth. The Staff's tooltip says how many rings it has and how far the next one is. Planted in a running rite, the Staff still shows its bands.
 
-The bond now also teaches **Conjure Pickaxe**, the Staff's ninth form. It takes iron ore from the first day, diamonds
-from the second ring and obsidian from the fourth, and never matches netherite. No Living form takes an enchantment or
-wears down; instead each block an axe or pickaxe form breaks costs blood by its hardness (3 mL for stone, 6 for an
-ore), and with too little blood it digs like your bare hand. A Fortune or Silk Touch pickaxe is still worth carrying.
+The Staff digs stone with **Hematic Hewing**, which you can learn from the first Degree; the old pickaxe form is gone.
+Ferric's weapon form, the Axe, fells wood by the Staff's ring tier: iron-tool blocks from the second ring, diamond-tool
+blocks from the fourth, never netherite. No Living form takes an enchantment or wears down; instead each block the Axe
+breaks costs blood by its hardness, and with too little blood it digs like your bare hand. A Fortune or Silk Touch
+pickaxe is still worth carrying.
 
 Two Ferric memories mine by held Projection, from the Staff or a cell hand: **Lode Draw** runs through an ore lode a
 block at a time and breaks what it reached when you let go, and **Hematic Hewing** cuts a tunnel two tall each second,

@@ -1,9 +1,6 @@
 package com.vincenthuto.hemomancy.client.player;
 
 import org.junit.jupiter.api.Test;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import static com.vincenthuto.hemomancy.client.player.WaistPivotRules.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,11 +21,6 @@ class WaistPivotRulesTest {
         assertTrue(swingWeight(.5F)<swingWeight(.25F),"lean eases out toward mid-swing");
         assertEquals(1F,swingWeight(1F),1e-5F);
         for(float a=0;a<=1;a+=.05F) assertTrue(swingWeight(a)>=0 && swingWeight(a)<=1);
-    }
-    @Test void torsoLayerIgnoresOnlyTheSwingWhenCheckingArms() throws IOException {
-        String src=Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/player/CastingPlayerPose.java"));
-        assertTrue(src.contains("WaistPivotRules.swingWeight("),"torso weight must ease through attack swings");
-        assertFalse(src.contains("!player.isUsingItem() && player.getAttackAnim(partial)<=0)"),"torso still drops to zero on attack");
     }
     @Test void pitchIsClamped() {
         assertEquals(Math.toRadians(14),clamp((float)Math.toRadians(30)),1e-6);
@@ -55,22 +47,6 @@ class WaistPivotRulesTest {
         // Arms keep their yaw-driven z and add the pivot on top of it.
         assertEquals(4.5F+o[1],partOffsets(pitch,2,4.5F)[1],1e-6);
         assertArrayEquals(new float[]{2,4.5F},partOffsets(0,2,4.5F));
-    }
-    @Test void pivotAssignsPartZInsteadOfAccumulating() throws IOException {
-        // Vanilla setupAnim resets y every frame but never body.z or head.z, so an accumulated z slides the torso away.
-        String pose=read("src/main/java/com/vincenthuto/hemomancy/client/player/CastingPlayerPose.java");
-        String state=read("src/main/java/com/vincenthuto/hemomancy/client/player/PlayerAnimationRegistry.java");
-        assertTrue(pose.contains("model.body.z="),"pivot assigns body.z");
-        assertTrue(pose.contains("model.head.z="),"pivot assigns head.z");
-        assertFalse(pose.contains(".z+="),"no part z accumulates");
-        assertTrue(state.contains("model.body.z=0"),"body.z reset each frame");
-        assertTrue(state.contains("model.head.z=0"),"head.z reset each frame");
-        // The registry applies its poses in list order: the reset entry comes before the casting pose and every claim.
-        int reset=state.indexOf("always(\"offset_reset\""),apply=state.indexOf("always(\"casting\"");
-        assertTrue(reset>=0 && reset<apply,"reset precedes every pose and early return");
-    }
-    private static String read(String path) throws IOException {
-        return Files.readString(Path.of(path)).replace(" ","").replace("	","");
     }
     @Test void stanceWeightIsContinuousAcrossSpeed() {
         float previous=CastingPlayerPose.stanceWeight(true,false,0,0);

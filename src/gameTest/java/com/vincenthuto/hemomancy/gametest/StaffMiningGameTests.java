@@ -50,6 +50,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules;
+import com.vincenthuto.hemomancy.common.manipulation.ManipulationRankGates;
+import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.SomaticWeaveRules;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
@@ -57,9 +62,9 @@ import java.util.List;
 
 /**
  * Core-loop Track 8: the Living Staff's growth and its mining, with a real survival player. Rings come from handled
- * blood and are stamped on the Staff and its forms; the pickaxe form comes with the bond, mines like iron and like
- * diamond from the fourth ring, pays blood per block by hardness, digs like a bare hand when dry and takes no
- * enchantment; Lode Draw crawls a lode and breaks it on release at the Staff's tier and not where the player may not
+ * blood and are stamped on the Staff and its forms; the Axe, Ferric's form (the pickaxe was retired on 2026-11-28),
+ * digs faster ring by ring, pays blood per block by hardness, digs like a bare hand when dry and takes no enchantment;
+ * Hematic Hewing is a Degree 1 memory, so the Staff digs from the bond; Lode Draw crawls a lode and breaks it on release at the Staff's tier and not where the player may not
  * build; Hematic Hewing cuts its shapes and never a block entity; the Talaromyces vein uses the same crawl.
  */
 @GameTestHolder("staff_mining_validation")
@@ -94,6 +99,7 @@ public final class StaffMiningGameTests {
 		known.getKnownManips().put(registered, new ManipLevel(1, 0));
 		known.setEquippedManipNames(new ArrayList<>(List.of(manipulation)));
 		known.setSelectedManip(registered);
+		MovesetFixtures.selectFor(player, manipulation);
 		var temperament = HemoCapabilityAccess.getBloodTemperament(player);
 		if (temperament.getAlignmentByTemper(registered.getTend()) < registered.getAlignLevel()) {
 			temperament.setTemperAlignment(registered.getTend(), (float) registered.getAlignLevel() + 1.0F);
@@ -101,10 +107,10 @@ public final class StaffMiningGameTests {
 		TemperFixtures.carry(player);
 	}
 
-	private static ItemStack pickaxe(int ring) {
-		ItemStack pickaxe = new ItemStack(ItemInit.living_pickaxe.get());
-		LivingStaffGrowth.stamp(pickaxe, ring);
-		return pickaxe;
+	private static ItemStack axe(int ring) {
+		ItemStack axe = new ItemStack(ItemInit.living_axe.get());
+		LivingStaffGrowth.stamp(axe, ring);
+		return axe;
 	}
 
 	private static void aim(ServerPlayer player, Vec3 feet, Vec3 at) {
@@ -123,7 +129,8 @@ public final class StaffMiningGameTests {
 	}
 
 	private static double price(ServerPlayer player, String manipulation) {
-		VerbSculpting sculpting = SculptingDispatcher.selected(player, Verb.PROJECT).orElseThrow().sculpting();
+		VerbSculpting sculpting = SculptingDispatcher.currentClaim(player, Verb.PROJECT).map(claim -> claim.selected().sculpting())
+				.orElseGet(() -> ManipulationInit.getByName(manipulation).getSculpting(Verb.PROJECT).orElseThrow());
 		return sculpting.bloodPerPulse()
 				* ManipulationCostLedger.collect(player, ManipulationInit.getByName(manipulation), 1.0D).totalMultiplier();
 	}
@@ -185,6 +192,8 @@ public final class StaffMiningGameTests {
 			known.getKnownManips().put(ManipulationInit.blood_projection.get(), new ManipLevel(1, 0));
 			known.getKnownManips().put(ManipulationInit.blood_absorption.get(), new ManipLevel(1, 0));
 			known.setSelectedManip(BloodManipulation.BLANK);
+			// The two verbs are the open grip's; the weapon grip pours nothing (blood moveset, stage 1).
+			known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.OPEN);
 			ItemStack staff = new ItemStack(ItemInit.living_staff.get());
 			player.setItemInHand(InteractionHand.MAIN_HAND, staff);
 			aim(player, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 2))),
@@ -262,60 +271,61 @@ public final class StaffMiningGameTests {
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 20)
-	public static void theFifthRingCheapensTheSwap(GameTestHelper helper) {
+	public static void theFifthRingCheapensTheFlick(GameTestHelper helper) {
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			bond(player, 1000.0D, 0.0D);
-			double young = SkillPointHelper.getLivingStaffHotSwapCost(player);
+			double young = SkillPointHelper.getLivingStaffFlickCost(player);
 			HemoCapabilityAccess.getLivingStaffProgress(player).setBloodHandled(LivingStaffGrowthRules.threshold(5));
-			double old = SkillPointHelper.getLivingStaffHotSwapCost(player);
-			helper.assertTrue(young - old == 25.0D, "the fifth ring did not take 25 mL off a swap: " + young + " -> " + old);
+			double old = SkillPointHelper.getLivingStaffFlickCost(player);
+			helper.assertTrue(young == FormFlickRules.FLICK_ML && young - old == FormFlickRules.RING_FIVE_DISCOUNT_ML,
+					"the fifth ring did not take its tenth off a flick: " + young + " -> " + old);
 		}
 		helper.succeed();
 	}
 
-	// ── The pickaxe form ──
+	// ── The Axe and Hewing (2026-11-28: the pickaxe form retired) ──
 
 	@GameTest(template = EMPTY, timeoutTicks = 20)
-	public static void theBondTeachesThePickaxeAndTheFormCarriesItsRings(GameTestHelper helper) {
+	public static void theFlickedAxeCarriesTheStaffsRings(GameTestHelper helper) {
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
-			bond(player, 1000.0D, 0.0D);
-			HemoCapabilityAccess.getLivingStaffProgress(player).setLivingStaffBond(false);
-			LivingStaffBondHelper.unlockFromBloodStructureCraft(player, new ItemStack(ItemInit.living_staff.get()));
+			bond(player, 1000.0D, 300_000.0D);
 			IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player);
-			helper.assertTrue(known.doesListContainName(known.getKnownManips(), ManipulationInit.conjure_pickaxe.get()),
-					"the bond did not teach Conjure Pickaxe");
-			HemoCapabilityAccess.getLivingStaffProgress(player).setBloodHandled(300_000.0D);
+			known.getKnownManips().put(ManipulationInit.conjure_axe.get(), new ManipLevel(1, 0));
+			known.setMovesetTemper(EnumBloodTemper.FERRIC);
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.living_staff.get()));
-			helper.assertTrue(LivingStaffWeaponFormHelper.applySelection(player, ManipulationInit.conjure_pickaxe.get()),
-					"the Staff did not take its pickaxe form");
+			helper.assertTrue(FormFlick.press(player), "G did not flick the Staff into its Axe");
 			ItemStack form = player.getMainHandItem();
-			helper.assertTrue(form.is(ItemInit.living_pickaxe.get()), "the Staff became " + form);
+			helper.assertTrue(form.is(ItemInit.living_axe.get()), "the Staff became " + form);
 			helper.assertTrue(LivingStaffGrowth.stampedRing(form) == 4, "the form did not carry the Staff's four rings");
-			helper.assertTrue(form.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()),
-					"a four-ring pickaxe cannot take diamond ore");
 		}
 		helper.succeed();
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 20)
-	public static void thePickaxeTakesIronAtTheBondDiamondsFromTheSecondRingAndObsidianFromTheFourth(GameTestHelper helper) {
-		ItemStack young = pickaxe(0);
-		ItemStack second = pickaxe(2);
-		ItemStack old = pickaxe(4);
-		helper.assertTrue(young.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState()), "a bonded pickaxe cannot take iron");
-		helper.assertTrue(!young.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()), "a bonded pickaxe takes diamond");
-		helper.assertTrue(second.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()), "two rings cannot take diamond");
-		helper.assertTrue(!second.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "two rings take obsidian");
-		helper.assertTrue(old.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "four rings are not diamond-equal");
-		float bonded = young.getDestroySpeed(Blocks.STONE.defaultBlockState());
-		float iron = second.getDestroySpeed(Blocks.STONE.defaultBlockState());
-		float diamond = old.getDestroySpeed(Blocks.STONE.defaultBlockState());
+	public static void hewingIsLearnedAtTheFirstDegree(GameTestHelper helper) {
+		BloodManipulation hewing = ManipulationInit.hematic_hewing.get();
+		helper.assertTrue(ManipulationRankGates.minDegreeFor(hewing) == 1,
+				"Hematic Hewing is learned at Degree " + ManipulationRankGates.minDegreeFor(hewing));
+		helper.assertTrue(SomaticWeaveRules.stageFor(hewing.getRank()) == 0, "Hematic Hewing needs an upgraded Loom");
+		helper.assertTrue(hewing.getAlignLevel() <= ManipulationInit.lode_draw.get().getAlignLevel(),
+				"Hematic Hewing asks more Ferric alignment than the Degree 1 crawl");
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 20)
+	public static void theAxeDigsFasterRingByRingAndStoneLikeAHand(GameTestHelper helper) {
+		ItemStack young = axe(0);
+		ItemStack second = axe(2);
+		ItemStack old = axe(4);
+		float bonded = young.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState());
+		float iron = second.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState());
+		float diamond = old.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState());
 		helper.assertTrue(bonded < iron && iron < diamond && diamond < 9.0F,
 				"dig speeds did not climb to diamond and stop short of netherite: " + bonded + ", " + iron + ", " + diamond);
-		helper.assertTrue(young.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState()) == LivingDigRules.HAND_SPEED,
-				"the pickaxe chops wood faster than a hand");
+		helper.assertTrue(old.getDestroySpeed(Blocks.STONE.defaultBlockState()) == LivingDigRules.HAND_SPEED,
+				"the axe breaks stone faster than a hand; stone is Hewing's");
 		helper.succeed();
 	}
 
@@ -325,7 +335,7 @@ public final class StaffMiningGameTests {
 				.getOrThrow(Enchantments.FORTUNE);
 		Holder<Enchantment> efficiency = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
 				.getOrThrow(Enchantments.EFFICIENCY);
-		for (Item item : List.of(ItemInit.living_pickaxe.get(), ItemInit.living_axe.get(), ItemInit.living_blade.get())) {
+		for (Item item : List.of(ItemInit.living_axe.get(), ItemInit.living_blade.get())) {
 			ItemStack stack = new ItemStack(item);
 			helper.assertTrue(!stack.isEnchantable(), item + " can go on an enchanting table");
 			helper.assertTrue(!stack.supportsEnchantment(fortune) && !stack.supportsEnchantment(efficiency),
@@ -339,48 +349,45 @@ public final class StaffMiningGameTests {
 	public static void eachBlockCostsBloodByHardness(GameTestHelper helper) {
 		clear(helper, 6, 2, 3);
 		ServerLevel level = helper.getLevel();
-		BlockPos stone = helper.absolutePos(new BlockPos(2, 1, 1));
-		BlockPos ore = helper.absolutePos(new BlockPos(4, 1, 1));
-		level.setBlock(stone, Blocks.STONE.defaultBlockState(), 3);
-		level.setBlock(ore, Blocks.DEEPSLATE_IRON_ORE.defaultBlockState(), 3);
+		BlockPos log = helper.absolutePos(new BlockPos(2, 1, 1));
+		BlockPos table = helper.absolutePos(new BlockPos(4, 1, 1));
+		level.setBlock(log, Blocks.OAK_LOG.defaultBlockState(), 3);
+		level.setBlock(table, Blocks.CRAFTING_TABLE.defaultBlockState(), 3);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			player.setGameMode(GameType.SURVIVAL);
 			bond(player, 1000.0D, 0.0D);
-			player.setItemInHand(InteractionHand.MAIN_HAND, pickaxe(0));
-			helper.assertTrue(player.gameMode.destroyBlock(stone), "the pickaxe could not break stone");
-			helper.assertTrue(blood(player) == 997.0D, "stone did not cost 3 mL: " + (1000.0D - blood(player)));
-			helper.assertTrue(player.gameMode.destroyBlock(ore), "the pickaxe could not break deepslate iron ore");
-			helper.assertTrue(blood(player) == 988.0D, "deepslate iron ore did not cost 9 mL: " + (997.0D - blood(player)));
-			helper.assertTrue(drops(level, ore, 1.0D, Items.RAW_IRON) == 1, "a bonded pickaxe got no raw iron, or Fortune");
-			helper.assertTrue(HemoCapabilityAccess.getLivingStaffProgress(player).getBloodHandled() == 12.0D,
+			player.setItemInHand(InteractionHand.MAIN_HAND, axe(0));
+			helper.assertTrue(player.gameMode.destroyBlock(log), "the axe could not break a log");
+			helper.assertTrue(blood(player) == 996.0D, "a log did not cost 4 mL: " + (1000.0D - blood(player)));
+			helper.assertTrue(player.gameMode.destroyBlock(table), "the axe could not break a crafting table");
+			helper.assertTrue(blood(player) == 991.0D, "a crafting table did not cost 5 mL: " + (996.0D - blood(player)));
+			helper.assertTrue(drops(level, log, 1.0D, Items.OAK_LOG) == 1, "the bonded axe got no log");
+			helper.assertTrue(HemoCapabilityAccess.getLivingStaffProgress(player).getBloodHandled() == 9.0D,
 					"the blood paid for digging did not age the Staff");
 		} finally {
-			sweepDrops(level, stone);
+			sweepDrops(level, log);
 		}
 		helper.succeed();
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 20)
-	public static void aDryPickaxeDigsLikeABareHand(GameTestHelper helper) {
+	public static void aDryAxeDigsLikeABareHand(GameTestHelper helper) {
 		clear(helper, 6, 2, 3);
 		ServerLevel level = helper.getLevel();
-		BlockPos ore = helper.absolutePos(new BlockPos(3, 1, 1));
-		level.setBlock(ore, Blocks.IRON_ORE.defaultBlockState(), 3);
+		BlockPos log = helper.absolutePos(new BlockPos(3, 1, 1));
+		level.setBlock(log, Blocks.OAK_LOG.defaultBlockState(), 3);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			player.setGameMode(GameType.SURVIVAL);
 			bond(player, 2.0D, 0.0D);
-			player.setItemInHand(InteractionHand.MAIN_HAND, pickaxe(4));
-			helper.assertTrue(player.getDigSpeed(Blocks.IRON_ORE.defaultBlockState(), ore) == LivingDigRules.HAND_SPEED,
-					"a dry pickaxe still digs at its own speed");
-			helper.assertTrue(!player.hasCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState(), level, ore),
-					"a dry pickaxe still harvests iron ore");
-			helper.assertTrue(player.gameMode.destroyBlock(ore), "the dry pickaxe could not break the ore at all");
-			helper.assertTrue(drops(level, ore, 1.0D, Items.RAW_IRON) == 0, "a dry pickaxe got raw iron");
+			player.setItemInHand(InteractionHand.MAIN_HAND, axe(4));
+			helper.assertTrue(player.getDigSpeed(Blocks.OAK_LOG.defaultBlockState(), log) == LivingDigRules.HAND_SPEED,
+					"a dry axe still digs at its own speed");
+			helper.assertTrue(player.gameMode.destroyBlock(log), "the dry axe could not break the log at all");
 			helper.assertTrue(blood(player) == 2.0D, "a block the player could not pay for was charged anyway");
 		} finally {
-			sweepDrops(level, ore);
+			sweepDrops(level, log);
 		}
 		helper.succeed();
 	}
@@ -570,29 +577,6 @@ public final class StaffMiningGameTests {
 			long mined = lode.stream().skip(1).filter(pos -> level.getBlockState(pos).isAir()).count();
 			helper.assertTrue(mined == 2, "30 mL should pay for two extra ores, not " + mined);
 			helper.assertTrue(Math.abs(blood(player) - 6.0D) < 1.0E-6D, "the vein did not stop with 6 mL left: " + blood(player));
-		} finally {
-			sweepDrops(level, lode.get(2));
-		}
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 20)
-	public static void aDryLivingPickaxeOpensNoScarredVein(GameTestHelper helper) {
-		clear(helper, 10, 4, 3);
-		ServerLevel level = helper.getLevel();
-		List<BlockPos> lode = lode(helper, Blocks.IRON_ORE);
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			player.setGameMode(GameType.SURVIVAL);
-			bond(player, 2.0D, 0.0D);
-			HemoCapabilityAccess.getScarState(player).setFungalScar(new ItemStack(ItemInit.talaromyces_minus.get()));
-			player.setShiftKeyDown(true);
-			player.setItemInHand(InteractionHand.MAIN_HAND, pickaxe(4));
-			helper.assertTrue(player.gameMode.destroyBlock(lode.getFirst()), "the player could not break the first ore");
-			helper.assertTrue(lode.stream().skip(1).noneMatch(pos -> level.getBlockState(pos).isAir()),
-					"a dry Living pickaxe, digging like a bare hand, opened a scarred vein");
-			helper.assertTrue(drops(level, lode.get(2), 4.0D, Items.RAW_IRON) == 0, "a dry Living pickaxe got raw iron");
-			helper.assertTrue(blood(player) == 2.0D, "a block the player could not pay for was charged anyway");
 		} finally {
 			sweepDrops(level, lode.get(2));
 		}

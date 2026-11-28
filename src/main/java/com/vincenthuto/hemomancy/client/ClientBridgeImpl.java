@@ -65,6 +65,11 @@ public final class ClientBridgeImpl implements ClientBridge {
 	}
 
 	@Override
+	public boolean syntheticShade(net.minecraft.core.BlockPos pos) {
+		return com.vincenthuto.hemomancy.client.player.ShadeMirror.shades(pos);
+	}
+
+	@Override
 	public java.util.OptionalDouble onlookerReach(Player player, com.vincenthuto.hemomancy.common.manipulation.verb.Verb verb) {
 		return com.vincenthuto.hemomancy.client.data.OnlookerVerbState.reach(player, verb);
 	}
@@ -77,6 +82,16 @@ public final class ClientBridgeImpl implements ClientBridge {
 	@Override
 	public Optional<com.vincenthuto.hemomancy.common.manipulation.verb.Verb> onlookerVerb(Player player) {
 		return com.vincenthuto.hemomancy.client.data.OnlookerVerbState.verb(player);
+	}
+
+	@Override
+	public Optional<com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip> onlookerGrip(Player player) {
+		return com.vincenthuto.hemomancy.client.data.OnlookerVerbState.grip(player);
+	}
+
+	@Override
+	public Optional<com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot> onlookerHeldSlot(Player player) {
+		return com.vincenthuto.hemomancy.client.data.OnlookerVerbState.heldSlot(player);
 	}
 
 	@Override

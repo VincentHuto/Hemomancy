@@ -53,7 +53,7 @@ public class BloodCloudManip extends BloodManipulation {
 			fireballentity.yPower = fireballentity.getDeltaMovement().y * 0.01D;
 			fireballentity.zPower = fireballentity.getDeltaMovement().z * 0.01D;
 			fireballentity.setDeltaMovement(fireballentity.getDeltaMovement().scale(0.6));
-			fireballentity.setPos(player.getX(), player.getY(0.75D), fireballentity.getZ());
+			fireballentity.setPos(player.getX(), player.getY(0.75D), player.getZ());
 			world.addFreshEntity(fireballentity);
 		}
 	        }

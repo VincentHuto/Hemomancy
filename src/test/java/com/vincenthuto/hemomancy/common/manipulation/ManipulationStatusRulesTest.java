@@ -8,35 +8,10 @@ public final class ManipulationStatusRulesTest {
 
 	@Test
 	void allChecksPass() {
-		conductiveMarkOnlyRespondsToPlannedSchools();
-		conductiveMarkThrottlesPerTarget();
 		insatiableHungerUsesPlannedHealingAndFoodPenalties();
 		graveDebtDetectsLowHealthCrossing();
 		ironRetortUsesPlannedGuardValues();
 		sanguineMagnetismTargetsHostilesOnly();
-	}
-
-	private static void conductiveMarkOnlyRespondsToPlannedSchools() {
-		assertTrue("ductilis primary arcs",
-				ManipulationStatusRules.isConductiveSchoolName("DUCTILIS", null));
-		assertTrue("lux primary arcs",
-				ManipulationStatusRules.isConductiveSchoolName("LUX", null));
-		assertTrue("ferric primary arcs",
-				ManipulationStatusRules.isConductiveSchoolName("FERRIC", null));
-		assertTrue("secondary ferric arcs",
-				ManipulationStatusRules.isConductiveSchoolName("ANIMUS", "FERRIC"));
-		assertFalse("mortem alone does not arc",
-				ManipulationStatusRules.isConductiveSchoolName("MORTEM", null));
-		assertFalse("tenebris/lux opposition is not automatic unless one school is present",
-				ManipulationStatusRules.isConductiveSchoolName("TENEBRIS", "MORTEM"));
-	}
-
-	private static void conductiveMarkThrottlesPerTarget() {
-		assertTrue("first arc with no prior tick", ManipulationStatusRules.canTriggerConductiveArc(100L, -1L));
-		assertFalse("arc is throttled inside interval", ManipulationStatusRules.canTriggerConductiveArc(110L, 100L));
-		assertTrue("arc is allowed at interval", ManipulationStatusRules.canTriggerConductiveArc(115L, 100L));
-		assertEquals("arc target cap", 3, ManipulationStatusRules.CONDUCTIVE_ARC_TARGETS);
-		assertEquals("arc duration", 160, ManipulationStatusRules.CONDUCTIVE_MARK_TICKS);
 	}
 
 	private static void insatiableHungerUsesPlannedHealingAndFoodPenalties() {

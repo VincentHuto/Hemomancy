@@ -373,24 +373,56 @@ final class ThermalGeometry {
                 (float)(MaterialQuads.seedTile(seed)*2+.45+at.y/(size*2.3)),alpha);
     }
     static void clot(PoseStack p,VertexConsumer core,VertexConsumer shell,Vec3 at,double size,int seed,double rotation,float alpha) {
-        if(size<=.005)return;
-        p.pushPose();p.translate(at.x,at.y,at.z);p.mulPose(Axis.YP.rotation((float)rotation));
-        p.mulPose(Axis.ZP.rotation((float)(random(seed,4)*.8-.4)));
-        chunk(p,core,size,seed,alpha,0);
-        chunk(p,shell,size*1.018,seed,alpha,4);
+        clot(p, core, shell, at, size, seed, rotation, alpha, false);
+    }
+
+    /** The same clot mesh with a cropped sample of the material, at block texel density. */
+    static void crust(PoseStack p,VertexConsumer core,VertexConsumer shell,Vec3 at,double size,int seed,
+                      double rotation,float alpha) {
+        clot(p, core, shell, at, size, seed, rotation, alpha, true);
+    }
+
+    private static void clot(PoseStack p,VertexConsumer core,VertexConsumer shell,Vec3 at,double size,int seed,
+                             double rotation,float alpha,boolean coarse) {
+        if (size <= .005) return;
+        p.pushPose();
+        p.translate(at.x, at.y, at.z);
+        p.mulPose(Axis.YP.rotation((float) rotation));
+        p.mulPose(Axis.ZP.rotation((float) (random(seed,4) * .8 - .4)));
+        chunk(p, core, size, seed, alpha, 0, coarse);
+        chunk(p, shell, size * 1.018, seed, alpha, 4, coarse);
         p.popPose();
     }
     static void chunk(PoseStack p,VertexConsumer v,double size,int seed,float alpha,int shape) {
+        chunk(p, v, size, seed, alpha, shape, false);
+    }
+
+    private static void chunk(PoseStack p,VertexConsumer v,double size,int seed,float alpha,int shape,boolean coarse) {
         for(int i=0;i<6;i++) {
             double a=i*Math.PI/3,b=(i+1)*Math.PI/3;
             double ra=size*(.8+random(seed,i)*.4),rb=size*(.8+random(seed,(i+1)%6)*.4);
             Vec3 low=new Vec3(Math.cos(a)*ra,-size*.55,Math.sin(a)*ra),next=new Vec3(Math.cos(b)*rb,-size*.55,Math.sin(b)*rb);
             Vec3 high=low.multiply(.76,-1.35,.76).add(size*.13,0,0),highNext=next.multiply(.76,-1.35,.76).add(size*.13,0,0);
-            quad(p,v,low,next,highNext,high,shape,seed+i,alpha);
+            clotFace(p,v,low,next,highNext,high,shape,seed+i,alpha,coarse);
             Vec3 top=new Vec3(size*.08,size*.95,-size*.11),bottom=new Vec3(-size*.13,-size*.8,0);
-            quad(p,v,high,highNext,top,top,shape,seed+i,alpha);
-            quad(p,v,next,low,bottom,bottom,shape,seed+i,alpha);
+            clotFace(p,v,high,highNext,top,top,shape,seed+i,alpha,coarse);
+            clotFace(p,v,next,low,bottom,bottom,shape,seed+i,alpha,coarse);
         }
+    }
+    private static void clotFace(PoseStack p, VertexConsumer v, Vec3 a, Vec3 b, Vec3 c, Vec3 d,
+                                 int shape, int seed, float alpha, boolean coarse) {
+        if (!coarse) {
+            quad(p, v, a, b, c, d, shape, seed, alpha);
+            return;
+        }
+        // The school shaders use a 39-cell grain. Sample 16 of those cells per world block.
+        float halfU = (float) Math.min(.5, a.distanceTo(b) * 8 / 39);
+        float halfV = (float) Math.min(.5, a.lerp(b, .5).distanceTo(c.lerp(d, .5)) * 8 / 39);
+        float u = shape * 2 + .5f, w = MaterialQuads.seedTile(seed) * 2 + .5f;
+        vertex(p, v, a, u - halfU, w - halfV, alpha);
+        vertex(p, v, b, u + halfU, w - halfV, alpha);
+        vertex(p, v, c, u + halfU, w + halfV, alpha);
+        vertex(p, v, d, u - halfU, w + halfV, alpha);
     }
     static void blockFaces(PoseStack p,VertexConsumer v,int mask,int seed,float alpha) {
         for(var side:net.minecraft.core.Direction.values()) {

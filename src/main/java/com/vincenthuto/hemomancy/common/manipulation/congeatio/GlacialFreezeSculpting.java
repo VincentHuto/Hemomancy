@@ -61,6 +61,15 @@ public final class GlacialFreezeSculpting implements VerbSculpting {
 		};
 	}
 
+	/**
+	 * Unasked (blood moveset, stage 2), the same as selected: open water, or its own ice beside it, is unambiguous. It
+	 * is asked ahead of Synaptic Jolt, so a pond aimed at by someone who knows both freezes; sneaking pours chum.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	/** A plain water source block with air above it: the R cast's rule. Never a waterlogged block. */
 	static boolean freezable(Level level, BlockPos pos) {
 		var state = level.getBlockState(pos);

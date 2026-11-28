@@ -53,8 +53,11 @@ public final class BossBindings {
 			return false;
 		}
 		if (roll < BossBindingRules.failChance(boss.getMaxHealth(), boss.getHealth())) {
-			WAITS.computeIfAbsent(player.getUUID(), id -> new ConcurrentHashMap<>())
-					.put(boss.getUUID(), player.level().getGameTime() + BossBindingRules.RETRY_WAIT_TICKS);
+			long now = player.level().getGameTime();
+			Map<UUID, Long> waits = WAITS.computeIfAbsent(player.getUUID(), id -> new ConcurrentHashMap<>());
+			// A wait that has run out reads as none, so it leaves the map rather than gather in it.
+			waits.values().removeIf(until -> now >= until);
+			waits.put(boss.getUUID(), now + BossBindingRules.RETRY_WAIT_TICKS);
 			player.displayClientMessage(Component.translatable("message.hemomancy.blood_binding.boss_slipped", boss.getDisplayName())
 					.withStyle(ChatFormatting.RED), true);
 			return false;

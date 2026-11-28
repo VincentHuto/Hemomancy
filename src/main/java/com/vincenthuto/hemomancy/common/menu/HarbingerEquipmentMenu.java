@@ -7,7 +7,6 @@ import com.vincenthuto.hemomancy.common.item.harbinger.bloodline.VasculariumChar
 import com.vincenthuto.hemomancy.common.item.harbinger.morphlings.ItemMorphlingJar;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.TitrationBandolierItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingItem;
 import com.vincenthuto.hemomancy.common.menu.slot.EquipmentArmorSlot;
 import com.vincenthuto.hemomancy.common.menu.slot.ScarOffHandSlot;
 import com.vincenthuto.hemomancy.common.menu.slot.SelectiveEquipmentTypeSlot;
@@ -31,14 +30,18 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
     public final static int GOURD_SLOT_INDEX = 6;
     public final static int CHARM_SLOT_INDEX = 5;
     public final static int JAR_SLOT_INDEX = 7;
-    public final static int FITTING_SLOT_INDEX = 8;
+    // Equipment index 8 held the Staff's fitting until the Staff Cradle took it (LivingStaffFittingHelper.OLD_VANITY_SLOT).
     public final static int BANDOLIER_SLOT_INDEX = 9;
     public final static int JAR_MENU_SLOT = 4;
     public final static int CHARM_MENU_SLOT = 5;
     public final static int GOURD_MENU_SLOT = 6;
-    public final static int FITTING_MENU_SLOT = 7;
+    /** The first of the player's 27 inventory slots, then the 9 of the hotbar. */
+    public final static int INVENTORY_MENU_START = 7;
+    public final static int HOTBAR_MENU_START = INVENTORY_MENU_START + 27;
+    public final static int OFFHAND_MENU_SLOT = INVENTORY_MENU_START + 36;
+    public final static int TALISMAN_MENU_SLOT = OFFHAND_MENU_SLOT + 1;
     /** After the inventory, offhand and talisman socket, so their menu indices stay put. */
-    public final static int BANDOLIER_MENU_SLOT = 46;
+    public final static int BANDOLIER_MENU_SLOT = TALISMAN_MENU_SLOT + 1;
     private static final EquipmentSlot[] VALID_EQUIPMENT_SLOTS = new EquipmentSlot[]{EquipmentSlot.HEAD,
             EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private final Player player;
@@ -77,8 +80,6 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
         this.addSlot(new VasculariumCharmSlot(player, equipment, CHARM_SLOT_INDEX, 176, 38,
                 this.openedFromScarletVanity));
         this.addSlot(new SelectiveEquipmentTypeSlot(player, BloodGourdItem.class, equipment, GOURD_SLOT_INDEX, 176, 62));
-        this.addSlot(new SelectiveEquipmentTypeSlot(player, LivingStaffFittingItem.class, equipment,
-                FITTING_SLOT_INDEX, 176, 86));
 
         addPlayerInventory(playerInventory, 26, 116);
 
@@ -100,21 +101,21 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
 
         ItemStack stackInSlot = slot.getItem();
         ItemStack originalStack = stackInSlot.copy();
-        if(index==45) {
-            if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,8,44,true)) return ItemStack.EMPTY;
+        if(index==TALISMAN_MENU_SLOT) {
+            if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,INVENTORY_MENU_START,OFFHAND_MENU_SLOT,true)) return ItemStack.EMPTY;
             slot.set(ItemStack.EMPTY); slot.onTake(playerIn,stackInSlot); return originalStack;
         }
         if(index==BANDOLIER_MENU_SLOT) {
-            if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,8,44,true)) return ItemStack.EMPTY;
+            if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,INVENTORY_MENU_START,OFFHAND_MENU_SLOT,true)) return ItemStack.EMPTY;
             slot.set(ItemStack.EMPTY); slot.onTake(playerIn,stackInSlot); return originalStack;
         }
-        if(index>=8 && index<=44 && stackInSlot.getItem() instanceof TitrationBandolierItem) {
+        if(index>=INVENTORY_MENU_START && index<=OFFHAND_MENU_SLOT && stackInSlot.getItem() instanceof TitrationBandolierItem) {
             if(!moveItemStackTo(stackInSlot,BANDOLIER_MENU_SLOT,BANDOLIER_MENU_SLOT+1,false)) return ItemStack.EMPTY;
             if(stackInSlot.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
             return originalStack;
         }
-        if(index>=8 && index<44 && com.vincenthuto.hemomancy.common.item.harbinger.ListeningScarItem.awake(stackInSlot)) {
-            if(!moveItemStackTo(stackInSlot,45,46,false)) return ItemStack.EMPTY;
+        if(index>=INVENTORY_MENU_START && index<OFFHAND_MENU_SLOT && com.vincenthuto.hemomancy.common.item.harbinger.ListeningScarItem.awake(stackInSlot)) {
+            if(!moveItemStackTo(stackInSlot,TALISMAN_MENU_SLOT,TALISMAN_MENU_SLOT+1,false)) return ItemStack.EMPTY;
             if(stackInSlot.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
             return originalStack;
         }
@@ -124,14 +125,13 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
         final int jarSlotUI = JAR_MENU_SLOT;
         final int charmSlotUI = CHARM_MENU_SLOT;
         final int gourdSlotUI = GOURD_MENU_SLOT;
-        final int fittingSlotUI = FITTING_MENU_SLOT;
-        final int containerEnd = 8;
-        final int playerInvStart = 8;
-        final int hotbarStart = 35;
-        final int hotbarEnd = 43;
-        final int offhandSlot = 44;
+        final int containerEnd = INVENTORY_MENU_START;
+        final int playerInvStart = INVENTORY_MENU_START;
+        final int hotbarStart = HOTBAR_MENU_START;
+        final int hotbarEnd = HOTBAR_MENU_START + 8;
+        final int offhandSlot = OFFHAND_MENU_SLOT;
 
-        if (index == jarSlotUI || index == charmSlotUI || index == gourdSlotUI || index == fittingSlotUI) {
+        if (index == jarSlotUI || index == charmSlotUI || index == gourdSlotUI) {
             if (!slot.mayPickup(playerIn)) {
                 return ItemStack.EMPTY;
             }
@@ -208,15 +208,6 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
                 Slot gourdSlot = this.slots.get(gourdSlotUI);
                 if (!gourdSlot.hasItem() && gourdSlot.mayPlace(stackInSlot)) {
                     gourdSlot.set(stackInSlot.split(1));
-                    moved = true;
-                }
-            }
-
-            // Living Staff fitting -> fitting slot
-            if (!moved && stackInSlot.getItem() instanceof LivingStaffFittingItem) {
-                Slot fittingSlot = this.slots.get(fittingSlotUI);
-                if (!fittingSlot.hasItem() && fittingSlot.mayPlace(stackInSlot)) {
-                    fittingSlot.set(stackInSlot.split(1));
                     moved = true;
                 }
             }

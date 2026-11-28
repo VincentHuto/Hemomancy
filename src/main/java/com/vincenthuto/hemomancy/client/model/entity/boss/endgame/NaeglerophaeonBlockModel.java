@@ -104,15 +104,15 @@ public final class NaeglerophaeonBlockModel {
         body.translate((float) (Math.sin(input.time() * 2.9) * shake),
                 (float) (Math.sin(input.time() * 3.7 + 1) * shake), (float) (Math.sin(input.time() * 3.1 + 2) * shake));
         if (input.phase() == NaeglerophaeonEntity.LASH && input.phaseTicks() >= LASH_STRIKE) {
-            body.rotateZ(ease((input.phaseTicks() - LASH_STRIKE) / 6) * Mth.TWO_PI);
+            body.rotateZ((float) HemoEasing.smoothstep((input.phaseTicks() - LASH_STRIKE) / 6) * Mth.TWO_PI);
         }
         return body.scale(bodyScale(input));
     }
 
     public static float bodyScale(Input input) {
         return switch (input.phase()) {
-            case NaeglerophaeonEntity.NERVE_DIVE -> 1 - .85F * ease(input.phaseTicks() / 12);
-            case NaeglerophaeonEntity.NERVE_EMERGE -> .15F + .85F * ease(input.phaseTicks() / 6);
+            case NaeglerophaeonEntity.NERVE_DIVE -> 1 - .85F * (float) HemoEasing.smoothstep(input.phaseTicks() / 12);
+            case NaeglerophaeonEntity.NERVE_EMERGE -> .15F + .85F * (float) HemoEasing.smoothstep(input.phaseTicks() / 6);
             default -> 1;
         };
     }
@@ -121,10 +121,10 @@ public final class NaeglerophaeonBlockModel {
         double t = input.phaseTicks();
         return switch (input.phase()) {
             case NaeglerophaeonEntity.GRAB -> (float) Math.clamp(t / 100, 0, 1);
-            case NaeglerophaeonEntity.CHARGE, NaeglerophaeonEntity.CAPTURE -> ease(t / 20);
-            case NaeglerophaeonEntity.LUNGE_WINDUP -> ease(t / LUNGE_WINDUP) * .6F;
-            case NaeglerophaeonEntity.CONDUCT -> ease(t / 15);
-            case NaeglerophaeonEntity.NOVA -> ease(t / NOVA_WINDUP);
+            case NaeglerophaeonEntity.CHARGE, NaeglerophaeonEntity.CAPTURE -> (float) HemoEasing.smoothstep(t / 20);
+            case NaeglerophaeonEntity.LUNGE_WINDUP -> (float) HemoEasing.smoothstep(t / LUNGE_WINDUP) * .6F;
+            case NaeglerophaeonEntity.CONDUCT -> (float) HemoEasing.smoothstep(t / 15);
+            case NaeglerophaeonEntity.NOVA -> (float) HemoEasing.smoothstep(t / NOVA_WINDUP);
             case NaeglerophaeonEntity.TRANSITION -> .7F + .3F * (float) Math.abs(Math.sin(t * .9));
             case NaeglerophaeonEntity.OVERLOAD -> .6F + .4F * (float) Math.max(0, 1 - Math.floorMod((long) t, 30) / 8.0);
             case NaeglerophaeonEntity.DRAINED -> -.15F;
@@ -148,7 +148,7 @@ public final class NaeglerophaeonBlockModel {
             for (var pulse : pulses) {
                 if (pulse.limb() == i) {
                     pulseProgress = pulse.progress();
-                    glow = Math.max(glow, .55F + .45F * ease((pulseProgress - .7) / .3));
+                    glow = Math.max(glow, .55F + .45F * (float) HemoEasing.smoothstep((pulseProgress - .7) / .3));
                 }
             }
             for (int j = 0; j < joints.size(); j++) {
@@ -184,32 +184,32 @@ public final class NaeglerophaeonBlockModel {
         double t = input.phaseTicks();
         double clock = input.time() - segment * 3;
         double cycle = clock - Math.floor(clock / 100) * 100;
-        float stroke = cycle < 72 ? ease(cycle / 72) : cycle < 84 ? 1 - ease((cycle - 72) / 12) : 0;
+        float stroke = cycle < 72 ? (float) HemoEasing.smoothstep(cycle / 72) : cycle < 84 ? 1 - (float) HemoEasing.smoothstep((cycle - 72) / 12) : 0;
         float idle = (-5 + segment) + (13 - segment * 3) * stroke;
         float swim = (-9 + segment * 2) + (float) Math.sin(input.time() * .26 - segment * .35) * (3 - segment * .5F);
         float base = Mth.lerp((float) input.hunting(), idle, swim) / 2
                 + (float) Math.sin(input.time() * .09 - limb * .5 - segment * .7) * 1.5F;
-        float windup = ease(t / 4);
+        float windup = (float) HemoEasing.smoothstep(t / 4);
         float angle = switch (input.phase()) {
-            case NaeglerophaeonEntity.LUNGE_WINDUP -> Mth.lerp(ease(t / LUNGE_WINDUP), base, FLARE[segment]);
-            case NaeglerophaeonEntity.LUNGE -> Mth.lerp(ease(t / 2), FLARE[segment], TUCK[segment]);
+            case NaeglerophaeonEntity.LUNGE_WINDUP -> Mth.lerp((float) HemoEasing.smoothstep(t / LUNGE_WINDUP), base, FLARE[segment]);
+            case NaeglerophaeonEntity.LUNGE -> Mth.lerp((float) HemoEasing.smoothstep(t / 2), FLARE[segment], TUCK[segment]);
             case NaeglerophaeonEntity.LASH -> t < LASH_STRIKE
                     ? Mth.lerp(windup, base, TUCK[segment]) + (float) Math.sin(t * 1.7 + limb) * 1.5F
-                    : Mth.lerp(ease((t - LASH_STRIKE) / 2), TUCK[segment], RADIAL[segment]);
+                    : Mth.lerp((float) HemoEasing.smoothstep((t - LASH_STRIKE) / 2), TUCK[segment], RADIAL[segment]);
             case NaeglerophaeonEntity.NOVA -> t < NOVA_WINDUP
                     ? Mth.lerp(windup, base, TUCK[segment] - 2) + (float) Math.sin(t * 2.3 + limb * 1.3) * (float) (t / NOVA_WINDUP * 2)
-                    : Mth.lerp(ease((t - NOVA_WINDUP) / 2), TUCK[segment], RADIAL[segment]);
+                    : Mth.lerp((float) HemoEasing.smoothstep((t - NOVA_WINDUP) / 2), TUCK[segment], RADIAL[segment]);
             case NaeglerophaeonEntity.CONDUCT, NaeglerophaeonEntity.CHARGE -> Mth.lerp(windup * .6F, base, REACH[segment]);
-            case NaeglerophaeonEntity.VOLLEY -> base + 9 * (1 - ease(Math.max(0, t) % NaeglerophaeonCombatRules.VOLLEY_INTERVAL / 4));
+            case NaeglerophaeonEntity.VOLLEY -> base + 9 * (1 - (float) HemoEasing.smoothstep(Math.max(0, t) % NaeglerophaeonCombatRules.VOLLEY_INTERVAL / 4));
             case NaeglerophaeonEntity.TRANSITION -> Mth.lerp(windup, base, FLARE[segment])
                     + (float) Math.sin(input.time() * 1.9 + limb * 2.1 + segment) * 6;
             case NaeglerophaeonEntity.NERVE_DIVE -> Mth.lerp(windup, base, TUCK[segment]);
-            case NaeglerophaeonEntity.NERVE_EMERGE -> Mth.lerp(ease(t / 6), FLARE[segment], base);
-            case NaeglerophaeonEntity.OVERLOAD -> Mth.lerp(ease(t / 20), base, UMBRELLA[segment])
+            case NaeglerophaeonEntity.NERVE_EMERGE -> Mth.lerp((float) HemoEasing.smoothstep(t / 6), FLARE[segment], base);
+            case NaeglerophaeonEntity.OVERLOAD -> Mth.lerp((float) HemoEasing.smoothstep(t / 20), base, UMBRELLA[segment])
                     + (float) Math.sin(input.time() * .9 + limb * 1.7 + segment * .8) * (3 + segment * 1.5F);
             case NaeglerophaeonEntity.DRAINED -> LIMP[segment] + (float) Math.sin(input.time() * .05 + limb) * 1.2F
                     + (Math.floorMod((long) input.time() + limb * 7, 53) < 2 ? (float) Math.sin(input.time() * 4) * 4 : 0);
-            case NaeglerophaeonEntity.RECOVERY -> Mth.lerp(ease(t / 10), EASED[segment], base);
+            case NaeglerophaeonEntity.RECOVERY -> Mth.lerp((float) HemoEasing.smoothstep(t / 10), EASED[segment], base);
             default -> base;
         };
         // The first two joints carry the attached web and do most of the flaring.
@@ -262,7 +262,7 @@ public final class NaeglerophaeonBlockModel {
         }
         rest[rest.length - 1] = position(matrix, AXON_END);
         float reach = input.victim() == null ? 0 : switch (input.phase()) {
-            case NaeglerophaeonEntity.CAPTURE -> ease(input.phaseTicks() / 20);
+            case NaeglerophaeonEntity.CAPTURE -> (float) HemoEasing.smoothstep(input.phaseTicks() / 20);
             case NaeglerophaeonEntity.GRAB -> 1;
             default -> 0;
         };
@@ -309,7 +309,7 @@ public final class NaeglerophaeonBlockModel {
         float yaw = wave * (.018F + joint * .0015F);
         float pitch = wave * .023F;
         if (input.phase() == NaeglerophaeonEntity.OVERLOAD) {
-            float invert = ease(input.phaseTicks() / 20);
+            float invert = (float) HemoEasing.smoothstep(input.phaseTicks() / 20);
             pitch += invert * ((joint > 2 ? -.085F : -.045F) + (float) Math.sin(input.time() * .55 - joint * .7) * .07F);
             yaw += invert * ((joint > 3 ? -.11F : 0) + (float) Math.cos(input.time() * .71 - joint * .9) * .09F);
         }
@@ -350,10 +350,6 @@ public final class NaeglerophaeonBlockModel {
     private static Vec3 position(Matrix4f matrix, Vector3f point) {
         var p = matrix.transformPosition(point, new Vector3f());
         return new Vec3(p.x, p.y, p.z);
-    }
-
-    private static float ease(double time) {
-        return HemoEasing.smoothstep((float) time);
     }
 
     private static int brightness(float strength) {

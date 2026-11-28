@@ -85,9 +85,14 @@ public final class ManipulationCastFixGameTests {
 		// Core-loop Track 8 added Conjure Pickaxe, Lode Draw and Hematic Hewing (all QUICK): 113 and 73.
 		// Core-loop Track 9 added Living Land and Venous Cling (both QUICK): 115 and 75.
 		// D-1 (B17) made Crimson Tithe a held drink and the Unclosing Eye a charged beam: 115 and 73.
-		helper.assertTrue(manipulations.size() == 115, "Expected 115 registered manipulations, got " + manipulations.size());
-		helper.assertTrue(manipulations.stream().filter(m -> m.getType() == EnumManipulationType.QUICK).count() == 73,
-				"Quick manipulation count changed");
+		// Blood moveset stage 3, batch A, added the Hematic Tide, the Hematic Slab, the Glacial Course and Ferric Recoil
+		// (all QUICK, worked only through the moveset): 119 and 77.
+		// Blood moveset stage 3, batch B, added Saltatory Conduction, the Specular Pane, Dead Pledge and Gravewalk (all
+		// QUICK): 123 and 81.
+		// Weapon forms in the moveset retired Conjure Pickaxe (QUICK): 122 and 80.
+		helper.assertTrue(manipulations.size() == 122, "Expected 122 registered manipulations, got " + manipulations.size());
+		long quick = manipulations.stream().filter(m -> m.getType() == EnumManipulationType.QUICK).count();
+		helper.assertTrue(quick == 80, "Quick manipulation count changed: " + quick);
 		helper.assertTrue(names(manipulations, EnumManipulationType.CHARGED).equals(Set.of(
 				"blood_needle", "activation_potential", "blood_aneurysm", "ironhearted", "vitric_combustion",
 				"deadly_gaze", "crimson_coronation", "synaptic_storm", "white_verdict", "rimebound_sentence",
@@ -355,7 +360,7 @@ public final class ManipulationCastFixGameTests {
 			ManipulationInit.hemolymphal_pulse.get().getAction(player, helper.getLevel(), ItemStack.EMPTY,
 					player.blockPosition());
 			helper.assertTrue(wounded.hasEffect(MobEffects.GLOWING)
-					&& wounded.hasEffect(EffectInit.conductive_mark),
+					&& com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(wounded),
 					"Wounded blood-bearing target was not physiologically marked");
 			helper.assertTrue(!bloodless.hasEffect(MobEffects.GLOWING), "Bloodless target was still revealed");
 			helper.succeed();

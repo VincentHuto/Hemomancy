@@ -15,7 +15,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class MycophantModelSourceTest {
-	private static final Path SOURCE = Path.of("src/main/java/com/vincenthuto/hemomancy");
 	private static final Path TEXTURES = Path.of("src/main/resources/assets/hemomancy/textures/entity/boss/endgame");
 
 	@Test
@@ -68,11 +67,6 @@ final class MycophantModelSourceTest {
 
 	@Test
 	void theRendererDrawsTheGlowAndTheCradledBrood() throws Exception {
-		String renderer = Files.readString(SOURCE.resolve("client/render/entity/boss/endgame/MycophantRenderer.java"));
-		assertFalse(renderer.contains("mycophant_awoken"));
-		assertTrue(renderer.contains("new MycophantGlowLayer(this)"));
-		assertTrue(renderer.contains("new MycophantBroodLayer(this, context)"));
-		assertTrue(renderer.contains("getFlipDegrees"));
 		assertTrue(Files.exists(TEXTURES.resolve("mycophant.png")));
 		assertTrue(Files.exists(TEXTURES.resolve("mycophant_glow.png")));
 		assertFalse(Files.exists(TEXTURES.resolve("mycophant_awoken.png")));

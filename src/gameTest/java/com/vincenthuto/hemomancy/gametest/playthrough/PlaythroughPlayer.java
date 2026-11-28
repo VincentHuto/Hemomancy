@@ -13,10 +13,12 @@ import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.mission.vicar.EarlyInitiation;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationEquipHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.CellHandFormHelper;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbChannel;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSelection;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.ChangeSelectedManipPacket;
+import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.StaffVerbPacket;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.UseManipKeyPacket;
 import com.vincenthuto.hemomancy.common.network.dialogue.DialogueOptionPacket;
 import com.vincenthuto.hemomancy.common.network.dialogue.DialogueRewardChoicePacket;
@@ -125,7 +127,7 @@ public final class PlaythroughPlayer {
 	private Outcome last;
 	private long nextClaimRequest;
 	private Outcome.Probe holding;
-	/** The verb {@link #select} last chose, so {@link #castSelected} presses the verb key; null after a manipulation. */
+	/** The verb {@link #select} last chose, so {@link #castSelected} picks it on the inner ring; null after a manipulation. */
 	private Verb selectedVerb;
 
 	private PlaythroughPlayer(GameTestHelper helper, GameProfile profile, BlockPos home) {
@@ -525,6 +527,21 @@ public final class PlaythroughPlayer {
 	}
 
 	/**
+	 * ARRANGE: puts {@code stack} on in {@code slot} with its attribute modifiers (armour, toughness, health), as the
+	 * living tick's equipment pass does for a real player; a captured player never runs that pass, so a bare
+	 * {@code setItemSlot} leaves the armour worn but worth nothing.
+	 */
+	public PlaythroughPlayer wear(EquipmentSlot slot, ItemStack stack) {
+		ServerPlayer player = player();
+		player.setItemSlot(slot, stack);
+		stack.forEachModifier(slot, (attribute, modifier) -> {
+			AttributeInstance instance = player.getAttribute(attribute);
+			if (instance != null && !instance.hasModifier(modifier.id())) instance.addTransientModifier(modifier);
+		});
+		return this;
+	}
+
+	/**
 	 * Holds right-click with {@code item} on {@code target} for {@code ticks} server ticks: aims, starts using it
 	 * through {@code useItem}, then runs the living-entity use tick once per real server tick (so {@code onUseTick},
 	 * use-duration completion and {@code finishUsingItem} all happen as they do in play), then lets go
@@ -572,11 +589,21 @@ public final class PlaythroughPlayer {
 		};
 	}
 
-	/** The first tick of a hold: wields {@code item}, aims at {@code aimAt} and starts using it. */
+	/**
+	 * The first tick of a hold: wields {@code item}, aims at {@code aimAt} and starts using it. With the Living Staff
+	 * held open the button decides the verb (blood moveset, stage 1): the client sends {@code StaffVerbPacket} for the
+	 * verb {@link #select} chose (the attack button for Absorption, the use button for Projection) just ahead of the use,
+	 * so this does too. In the weapon grip the hold is the moveset's heavy; see {@link #openGrip}.
+	 */
 	public void startHold(ItemLike item, Vec3 aimAt) {
 		wield(item);
 		aim(aimAt);
 		holding = Outcome.begin(this, null, "hold " + item.asItem());
+		if (Moveset.openGrip(player())) {
+			Verb button = selectedVerb != null ? selectedVerb : VerbChannel.activeVerb(player());
+			holding.note((button == Verb.ABSORB ? "attack" : "use") + " button on the open grip, verb taken "
+					+ StaffVerbPacket.accept(player(), button));
+		}
 		InteractionResult result = player().gameMode.useItem(player(), player().level(), player().getMainHandItem(),
 				InteractionHand.MAIN_HAND);
 		holding.note("use " + result + (player().isUsingItem() ? "" : ", not in use"));
@@ -596,47 +623,63 @@ public final class PlaythroughPlayer {
 	}
 
 	/**
-	 * Casts the selected manipulation through the cast key's payload. After {@link #select} chose a verb (Projection
-	 * and Absorption are verbs now, not castable selections), the cast is the verb key instead, as a player conjures
-	 * and dispels a cell hand: into an empty hand it conjures the active verb's hand, and a held cell hand is let go
-	 * with a sneaking press. Anything else in hand switches the verb, as the key does.
+	 * Presses R: casts the one selected memory {@link #select} chose, through the R key's service (an entry that is not
+	 * equipped, or a selection with nothing to cast, does nothing).
+	 * After {@link #select} chose a verb (Projection
+	 * and Absorption are verbs now, not castable selections), the cast is that verb picked on the radial's inner ring
+	 * instead (2026-11-28: the verb key is gone), as a player conjures and dispels a cell hand: into an empty hand it
+	 * conjures the verb's hand, and the verb's own hand held is let go.
 	 */
 	public Outcome castSelected() {
 		if (selectedVerb != null) {
-			Outcome.Probe probe = Outcome.begin(this, null, "verb key (" + selectedVerb + ")");
-			boolean dispel = CellHandFormHelper.isCellHandForm(player().getMainHandItem());
-			boolean wasSneaking = player().isShiftKeyDown();
-			if (dispel) player().setShiftKeyDown(true);
-			VerbSelection.press(player());
-			if (dispel) player().setShiftKeyDown(wasSneaking);
+			Outcome.Probe probe = Outcome.begin(this, null, "inner ring (" + selectedVerb + ")");
+			VerbSelection.choose(player(), selectedVerb);
 			return probe.finish();
 		}
 		Outcome.Probe probe = Outcome.begin(this, null, "cast selected");
-		UseManipKeyPacket.handle(new UseManipKeyPacket(), PayloadContexts.of(player()));
+		com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(player(), com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 0.0F);
 		return probe.finish();
 	}
 
 	/**
-	 * One press of the verb key, through the service its payload calls ({@code BloodVerbKeyPacket} adds only the living
-	 * player guard and a four-tick pace, which would refuse two presses in one test tick).
+	 * {@code verb} picked on the radial's inner ring, through the service its payload calls ({@code BloodVerbChoicePacket}
+	 * adds only the living player guard and a four-tick pace, which would refuse two picks in one test tick).
 	 */
-	public Outcome pressVerbKey() {
-		Outcome.Probe probe = Outcome.begin(this, null, "verb key");
-		VerbSelection.press(player());
+	public Outcome pickVerb(Verb verb) {
+		Outcome.Probe probe = Outcome.begin(this, null, "inner ring " + verb);
+		VerbSelection.choose(player(), verb);
 		return probe.finish();
 	}
 
 	/**
-	 * Makes {@code verb} active as a player does: with a cell hand or anything else in hand the verb key switches it
-	 * (a cell hand turns to match); with an empty hand the key would conjure instead, so the switch is made through the
-	 * same service the key uses ({@code VerbSelection.set}).
+	 * Holds the Living Staff open, as a player does before channelling a verb through it (blood moveset, stage 1): the
+	 * Staff to the main hand, then the active verb picked on the inner ring, which opens the grip, if it is in the weapon
+	 * grip. The grip is player state and stays open after the Staff leaves the hand.
+	 */
+	public Outcome openGrip() {
+		wield(ItemInit.living_staff.get());
+		Outcome.Probe probe = Outcome.begin(this, null, "open grip");
+		if (!Moveset.openGrip(player())) VerbSelection.choose(player(), VerbChannel.activeVerb(player()));
+		Outcome outcome = probe.finish();
+		helper.assertTrue(Moveset.openGrip(player()), "the Living Staff is held open; " + outcome.describe());
+		return outcome;
+	}
+
+	/**
+	 * Makes {@code verb} active as a player does: with a cell hand or anything else in hand the inner ring's pick
+	 * switches it (a cell hand turns to match); with an empty hand the pick would conjure instead, so the switch is made
+	 * through the same service the pick uses ({@code VerbSelection.set}).
 	 */
 	public Outcome verb(Verb verb) {
 		Outcome.Probe probe = Outcome.begin(this, null, "verb " + verb);
 		selectedVerb = verb;
 		if (VerbChannel.activeVerb(player()) != verb) {
-			if (player().getMainHandItem().isEmpty()) VerbSelection.set(player(), verb);
-			else VerbSelection.press(player());
+			// With the Living Staff held open, the button names the verb (StaffVerbPacket); in the weapon grip the radial's
+			// inner ring picks it and opens the Staff (VerbSelection.choose).
+			if (Moveset.openGrip(player())) StaffVerbPacket.accept(player(), verb);
+			else if (Moveset.focused(player())) VerbSelection.choose(player(), verb);
+			else if (player().getMainHandItem().isEmpty()) VerbSelection.set(player(), verb);
+			else VerbSelection.choose(player(), verb);
 		}
 		Outcome outcome = probe.finish();
 		helper.assertTrue(VerbChannel.activeVerb(player()) == verb, verb + " is the active verb; " + outcome.describe());
@@ -644,8 +687,13 @@ public final class PlaythroughPlayer {
 	}
 
 	/**
-	 * Selects {@code manipulation} the way the cycle key does ({@code ChangeSelectedManipPacket}), pressing it until
-	 * the manipulation is selected. Fails when it never comes round (it is not equipped).
+	 * Readies {@code manipulation} the way a player does since the owner's correction of 2026-11-27: a heavy family is
+	 * made the Staff's moveset at the Staff Cradle ({@code CradleMoveset.request}, the {@code CradleMovesetPacket}
+	 * service, called here without seating the Staff); a memory the Reliquary can equip and has not is equipped there
+	 * ({@code EntryEquip.request}, the {@code EquipManipulationPacket} service, which refuses one past its slots); and an
+	 * equipped one is made the one selected memory with the cycle key ({@code ChangeSelectedManipPacket}), pressed until
+	 * it comes round, so R casts it. Fails when an equippable memory never comes round (the Reliquary could not carry it).
+	 * Projection and Absorption are verbs: see {@link #verb}.
 	 */
 	public Outcome select(String manipulation) {
 		if (ManipulationEquipHelper.isVerb(manipulation)) {
@@ -654,12 +702,24 @@ public final class PlaythroughPlayer {
 		selectedVerb = null;
 		Outcome.Probe probe = Outcome.begin(this, null, "select " + manipulation);
 		var known = HemoCapabilityAccess.getKnownManipulations(player());
+		var registered = com.vincenthuto.hemomancy.common.init.ManipulationInit.getByName(manipulation);
+		var ref = com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.MemorySlotRef.manipulation(manipulation);
+		if (registered != null && com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.heavyFamily(registered)) {
+			probe.note("made the Staff's moveset at the Staff Cradle "
+					+ com.vincenthuto.hemomancy.common.manipulation.moveset.CradleMoveset.request(player(),
+							com.vincenthuto.hemomancy.common.manipulation.moveset.CradleMoveset.Op.ACTIVATE, registered.getTend(), manipulation));
+		}
+		boolean equippable = com.vincenthuto.hemomancy.common.manipulation.moveset.ReliquaryPool.equippable(ref);
+		if (equippable && !known.isMemoryEquipped(ref)) {
+			com.vincenthuto.hemomancy.common.manipulation.moveset.EntryEquip.request(player(), manipulation, true);
+			probe.note("equipped at the Reliquary " + known.isMemoryEquipped(ref));
+		}
 		int presses = known.getEquippedManipNames().size() + 1;
-		for (int i = 0; i < presses && !selected(manipulation); i++) {
-			ChangeSelectedManipPacket.handle(new ChangeSelectedManipPacket(), PayloadContexts.of(player()));
+		for (int i = 0; equippable && i < presses && !selected(manipulation); i++) {
+			com.vincenthuto.hemomancy.common.manipulation.RadialSelection.cycle(player());
 		}
 		Outcome outcome = probe.finish();
-		helper.assertTrue(selected(manipulation), manipulation + " can be selected; " + outcome.describe());
+		helper.assertTrue(!equippable || selected(manipulation), manipulation + " can be selected; " + outcome.describe());
 		return outcome;
 	}
 
@@ -902,6 +962,9 @@ public final class PlaythroughPlayer {
 
 	/** Posts {@code PlayerTickEvent.Pre} and {@code Post} once, now. */
 	public void tickOnce() {
+		// A client accepts a cross-dimension teleport on its next tick; this player has none, so its arrival
+		// invulnerability (ServerPlayer.isChangingDimension) would otherwise never end.
+		com.vincenthuto.hemomancy.gametest.ChamberFixtures.arrived(player());
 		EventHooks.firePlayerTickPre(player());
 		EventHooks.firePlayerTickPost(player());
 	}

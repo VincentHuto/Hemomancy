@@ -57,9 +57,9 @@ public final class CombatOrderGameTests {
         try {
             ManipulationReactiveEvents.armLivingCircuit(player);
             NeoForge.EVENT_BUS.post(new AttackEntityEvent(player, victim));
-            h.assertTrue(!victim.hasEffect(EffectInit.conductive_mark), "Attack intent counted as a hit");
+            h.assertTrue(!com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(victim), "Attack intent counted as a hit");
             victim.hurt(player.damageSources().playerAttack(player), 2);
-            h.assertTrue(victim.hasEffect(EffectInit.conductive_mark), "Direct melee did not commit Living Circuit");
+            h.assertTrue(com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(victim), "Direct melee did not commit Living Circuit");
             h.succeed();
         } finally { victim.discard(); player.discard(); }
     }
@@ -76,7 +76,7 @@ public final class CombatOrderGameTests {
             h.assertTrue(source.getDirectEntity() == bolt && source.getEntity() == player,
                     "Projectile owner or direct entity changed");
             victim.hurt(source, 2);
-            h.assertTrue(victim.hasEffect(EffectInit.conductive_mark) && !victim.hasEffect(EffectInit.searing),
+            h.assertTrue(com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(victim) && !victim.hasEffect(EffectInit.searing),
                     "Impact inherited the swapped weapon school");
             h.succeed();
         } finally { bolt.discard(); victim.discard(); player.discard(); }

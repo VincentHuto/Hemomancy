@@ -30,11 +30,9 @@ class ServerboundGuardsCoverageTest {
 			Map.entry("BloodVolumeClientPacket", "Requests a resync of the sender's own data."),
 			Map.entry("CPacketFlight", "The server re-checks every flight condition itself."),
 			Map.entry("CastingChargePacket", "ManipulationChargeClock and CastingAnimationManager.charge bound the reported charge."),
-			Map.entry("ChangeSelectedManipPacket", "Cycles the sender's own equipped selection."),
 			Map.entry("ClairaudiographActionPacket", "Matches the open menu by container id, which is stricter than a menu-type check."),
 			Map.entry("ClosePendingWhisperPacket", "Closes one of the sender's own pending whispers."),
 			Map.entry("DialogueRewardChoicePacket", "Validated by DialogueOptionPacket.dispatch, which uses the guards."),
-			Map.entry("EquipManipulationPacket", "Equips from the sender's own knowledge, checked against what is known and slot capacity."),
 			Map.entry("ImprintMnemonicBlueprintPacket", "Uses the sender's own knowledge and a blank blueprint from their inventory."),
 			Map.entry("KnownManipulationClientPacket", "Requests a resync of the sender's own data."),
 			Map.entry("KnownSummonsRequestPacket", "Requests a resync of the sender's own data."),
@@ -57,10 +55,8 @@ class ServerboundGuardsCoverageTest {
 			Map.entry("ToggleEquipmentLayerVisibilityPacket", "Toggles one of the sender's own equipment layers; the slot id is checked."),
 			Map.entry("ToggleGourdKeyPacket", "Toggles the gourd in the sender's own scar slot."),
 			Map.entry("ToggleSilentSlippingC2SPacket", "Toggles the sender's own armour ability."),
-			Map.entry("UpdateCurrentManipPacket", "Selects from the sender's own list; the index is bounds-checked."),
 			Map.entry("UpdateCurrentMemoryPacket", "Selects from the sender's own known muscle memories."),
 			Map.entry("UpdateSelectedStillArtPacket", "Selects from the sender's own unlocked Still Arts."),
-			Map.entry("UseManipKeyPacket", "BloodManipulation.tryPerformAction holds the cast gates; the reported charge is clamped by ManipulationCastingRules."),
 			Map.entry("BurnSporeLoadKeyPacket", "Acts on the sender's own spore load; SporeLoadService checks the gates."));
 
 	@Test

@@ -13,6 +13,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWe
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
 import com.vincenthuto.hemomancy.common.manipulation.animus.SummonAvatarManip;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.ReliquaryPool;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.DendriticDistributorBlockEntity;
 import com.vincenthuto.hemomancy.common.util.HemoText;
 import net.minecraft.ChatFormatting;
@@ -184,8 +185,11 @@ public class SynapticLoadoutActionPacket implements CustomPacketPayload {
 			fail(player, Component.translatable("message.hemomancy.synaptic_loadout_action_packet.no_synaptic_pattern_is_saved_in"));
 			return false;
 		}
+		// A memory the Reliquary cannot equip (nothing to cast, an unasked tool half) is never carried: a pattern saved
+		// before still names it, so leave it out.
+		List<String> carried = ReliquaryPool.carried(loadout.manipNames());
 		int maxSlots = ManipSlotHelper.getMaxSlots(player);
-		if (ManipulationEquipHelper.countNormalEquippedNames(loadout.manipNames()) > maxSlots) {
+		if (ManipulationEquipHelper.countNormalEquippedNames(carried) > maxSlots) {
 			fail(player, Component.translatable("message.hemomancy.synaptic_loadout_action_packet.that_pattern_exceeds_your_current_manipulation"));
 			return false;
 		}
@@ -196,9 +200,9 @@ public class SynapticLoadoutActionPacket implements CustomPacketPayload {
 			}
 		}
 		List<String> previouslyEquipped = new ArrayList<>(known.getEquippedManipNames());
-		known.setEquippedManipNames(loadout.manipNames());
+		known.setEquippedManipNames(carried);
 		SynapticLoadoutLockout.start(player.getUUID(), player.level().getGameTime());
-		for (String storageKey : loadout.manipNames()) {
+		for (String storageKey : carried) {
 			if (previouslyEquipped.contains(storageKey)) continue;
 			MemorySlotRef ref = MemorySlotRef.fromStorageKey(storageKey);
 			if (ref.kind() != MemoryEntryKind.MANIPULATION) continue;
@@ -219,8 +223,8 @@ public class SynapticLoadoutActionPacket implements CustomPacketPayload {
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.thelemicmemory.ThelemicMemoryEvents.sync(player);
 		}
 		MemorySlotRef selected = MemorySlotRef.fromStorageKey(loadout.selectedManipName());
-		if (!isKnownMemory(player, known, selected.storageKey()) && !loadout.manipNames().isEmpty()) {
-			selected = MemorySlotRef.fromStorageKey(loadout.manipNames().getFirst());
+		if ((!isKnownMemory(player, known, selected.storageKey()) || !ReliquaryPool.equippable(selected)) && !carried.isEmpty()) {
+			selected = MemorySlotRef.fromStorageKey(carried.getFirst());
 		}
 		known.setSelectedMemoryRef(selected);
 		syncKnown(player, known);

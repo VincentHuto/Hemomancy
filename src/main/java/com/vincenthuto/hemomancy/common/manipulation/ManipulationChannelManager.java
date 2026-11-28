@@ -25,10 +25,15 @@ public final class ManipulationChannelManager {
 	private ManipulationChannelManager() {
 	}
 
+	/** Starts the selected continuous manipulation's channel, as R does for the selection. */
 	public static void start(ServerPlayer player) {
+		start(player, selectedContinuous(player));
+	}
+
+	/** Starts {@code manipulation}'s channel: from R's cast of the selection, or another caller's named memory. */
+	public static void start(ServerPlayer player, BloodManipulation manipulation) {
 		if (CHANNELS.containsKey(player.getUUID()) || com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis.blocksActions(player)) return;
-		BloodManipulation manipulation = selectedContinuous(player);
-		if (manipulation == null || !player.isAlive() || manipulation.isOnCooldown(player)) return;
+		if (manipulation == null || !channelable(player, manipulation) || !player.isAlive() || manipulation.isOnCooldown(player)) return;
 		if (!manipulation.canContinueChannel(player, player.level())) return;
 		if (manipulation.tryPerformContinuousPulse(player, player.level(), player.getMainHandItem(),
 				player.blockPosition())) {
@@ -74,8 +79,8 @@ public final class ManipulationChannelManager {
 			stop(player, false);
 			return;
 		}
-		BloodManipulation manipulation = selectedContinuous(player);
-		if (manipulation == null || !manipulation.getName().equals(state.manipulationName())
+		BloodManipulation manipulation = ManipulationInit.getByName(state.manipulationName());
+		if (manipulation == null || !channelable(player, manipulation)
 				|| !manipulation.canContinueChannel(player, player.level())) {
 			stop(player, false);
 			return;
@@ -121,6 +126,18 @@ public final class ManipulationChannelManager {
 		if (selected == null || selected.getType() != EnumManipulationType.CONTINUOUS
 				|| !known.isManipEquipped(selected)) return null;
 		return selected;
+	}
+
+	/**
+	 * Whether {@code manipulation} may channel now: blood powers are not locked, it is continuous and equipped, and it
+	 * is pinned to an auxiliary key or is the selection. A pin cleared mid-channel ends it.
+	 */
+	private static boolean channelable(ServerPlayer player, BloodManipulation manipulation) {
+		if (UnstainedAccessRules.blocksKnownBloodPowerUse(HemoCapabilityAccess.getUnstainedProgress(player))) return false;
+		var known = HemoCapabilityAccess.getKnownManipulations(player);
+		if (known == null || manipulation.getType() != EnumManipulationType.CONTINUOUS || !known.isManipEquipped(manipulation)) return false;
+		return known.getSelectedMemoryRef().kind() == MemoryEntryKind.MANIPULATION && known.getSelectedManip() != null
+				&& manipulation.getName().equals(known.getSelectedManip().getName());
 	}
 
 	private record ChannelState(String manipulationName, long lastPulseTick, long lastMasteryTick) {

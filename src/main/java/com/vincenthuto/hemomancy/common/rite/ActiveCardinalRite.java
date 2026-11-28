@@ -56,7 +56,8 @@ public class ActiveCardinalRite {
 	private final Set<UUID> sharedPoolOptIns = new HashSet<>();
 	private final Map<UUID, Integer> npcReservesMl = new HashMap<>();
 	private final Map<UUID, Long> bloodspentUntil = new HashMap<>();
-	private final Set<UUID> riteThreats = new HashSet<>();
+	/** In spawn order, so the ordeal walks its threats the same way every time (a hash order changes run to run). */
+	private final Set<UUID> riteThreats = new LinkedHashSet<>();
 	private final List<String> waveDeck = new ArrayList<>();
 	private CompoundTag escrowedStaff = new CompoundTag();
 	private boolean completionCommitted;
@@ -1020,7 +1021,7 @@ public class ActiveCardinalRite {
 	public Set<UUID> getSharedPoolOptIns() { return Set.copyOf(sharedPoolOptIns); }
 	public Map<UUID, Integer> getNpcReservesMl() { return npcReservesMl; }
 	public Map<UUID, Long> getBloodspentUntil() { return bloodspentUntil; }
-	public Set<UUID> getRiteThreats() { return Set.copyOf(riteThreats); }
+	public Set<UUID> getRiteThreats() { return Collections.unmodifiableSet(new LinkedHashSet<>(riteThreats)); }
 	public List<String> getWaveDeck() { return waveDeck; }
 	public boolean hasEscrowedStaff() { return !escrowedStaff.isEmpty(); }
 	/** The growth rings stamped on the escrowed Staff, or -1 when none is held or it carries no stamp. */
@@ -1029,6 +1030,16 @@ public class ActiveCardinalRite {
 		ItemStack staff = ItemStack.parseOptional(provider, escrowedStaff);
 		return staff.has(com.vincenthuto.hemomancy.common.init.DataComponentInit.STAFF_RINGS.get())
 				? com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowth.stampedRing(staff) : -1;
+	}
+	/** The fitting look of the escrowed Staff, read from its own component; 0 when none is held or it has no fitting. */
+	public int escrowedStaffVisual(HolderLookup.Provider provider) {
+		if (escrowedStaff.isEmpty()) return 0;
+		return com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper
+				.staffVisualFor(ItemStack.parseOptional(provider, escrowedStaff));
+	}
+	/** A copy of the escrowed Staff, for reading; empty when none is held. The escrow keeps it. */
+	public ItemStack escrowedStaff(HolderLookup.Provider provider) {
+		return escrowedStaff.isEmpty() ? ItemStack.EMPTY : ItemStack.parseOptional(provider, escrowedStaff);
 	}
 	public void setEscrowedStaff(ItemStack stack, HolderLookup.Provider provider) {
 		escrowedStaff = stack == null || stack.isEmpty() ? new CompoundTag()

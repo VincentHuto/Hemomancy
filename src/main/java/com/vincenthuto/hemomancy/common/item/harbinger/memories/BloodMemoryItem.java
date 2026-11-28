@@ -52,6 +52,14 @@ public class BloodMemoryItem extends Item {
 						Component.translatable("hemomancy.manipulation." + getManip().getName() + ".sculpting."
 								+ verb.name().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.DARK_AQUA));
 			}
+			// What the memory puts into the Living Staff's weapon grip, one line per slot (blood moveset, stage 1).
+			for (com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot slot
+					: com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.slotsOf(getManip())) {
+				tooltip.add(Component.translatable("tooltip.hemomancy.blood_memory.moveset",
+						Component.translatable(slot.langKey()),
+						Component.translatable("hemomancy.manipulation." + getManip().getName() + ".moveset."
+								+ slot.name().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.DARK_AQUA));
+			}
 			getManip().getDrudgeAction().ifPresentOrElse(da -> {
 				if (da == com.vincenthuto.hemomancy.common.manipulation.DrudgeAction.DRUDGE_UNSUPPORTED) {
 					tooltip.add(Component.translatable("tooltip.hemomancy.blood_memory.cnot_usable_by_drudges"));

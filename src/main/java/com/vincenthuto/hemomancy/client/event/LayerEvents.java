@@ -67,18 +67,12 @@ public class LayerEvents {
 	public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
 		event.registerLayerDefinition(MyelinBorerModel.LAYER_LOCATION, MyelinBorerModel::createBodyLayer);
 		event.registerLayerDefinition(AbhorrentThoughtModel.abhorrent_thought, AbhorrentThoughtModel::createBodyLayer);
-		event.registerLayerDefinition(LivingBladeHandTameModel.living_blade_tame,
-				LivingBladeHandTameModel::createLayers);
-		event.registerLayerDefinition(LivingBladeUnleashedModel.living_blade_unleashed,
-				LivingBladeUnleashedModel::createLayers);
 		event.registerLayerDefinition(LivingAxeModel.living_axe, LivingAxeModel::createLayers);
 		event.registerLayerDefinition(LivingSpearModel.living_spear, LivingSpearModel::createLayers);
 		event.registerLayerDefinition(LivingTorchModel.LAYER_LOCATION, LivingTorchModel::createBodyLayer);
 		event.registerLayerDefinition(LivingFlailModel.LAYER_LOCATION, LivingFlailModel::createBodyLayer);
 		event.registerLayerDefinition(MarionetteCrossbarModel.LAYER_LOCATION, MarionetteCrossbarModel::createBodyLayer);
 		event.registerLayerDefinition(LivingSickleModel.LAYER_LOCATION, LivingSickleModel::createBodyLayer);
-		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.item.LivingPickaxeModel.LAYER_LOCATION,
-				com.vincenthuto.hemomancy.client.model.item.LivingPickaxeModel::createBodyLayer);
 		event.registerLayerDefinition(HemoBookLayers.LIBER_SANGUINUM, HemoBookLayers::createLiberSanguinumLayer);
 		event.registerLayerDefinition(HemoBookLayers.LIBER_IMMACULATUS, HemoBookLayers::createLiberImmaculatusLayer);
 		event.registerLayerDefinition(HemoBookLayers.BOOK_OF_OBSERVANCES, HemoBookLayers::createBookOfObservancesLayer);

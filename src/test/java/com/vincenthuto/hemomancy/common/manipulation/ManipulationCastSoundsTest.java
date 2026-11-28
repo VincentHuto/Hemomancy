@@ -14,6 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** UN-12: each manipulation has one {@code manipulation.<id>.cast} event, standing in with today's vanilla cue. */
 class ManipulationCastSoundsTest {
+	/** Cast events that play a sourced file instead of a vanilla alias (blood moveset, stage 3). */
+	private static final java.util.Set<String> SOURCED = java.util.Set.of("cauterizing_rebuke", "ferric_recoil", "glacial_course", "hematic_slab", "hematic_tide", "saltatory_conduction", "specular_pane", "dead_pledge", "gravewalk");
 	@Test
 	void everyPlayerCastKeepsItsCueThroughItsOwnEvent() {
 		Map<String, Expected> expected = Map.ofEntries(
@@ -94,7 +96,9 @@ class ManipulationCastSoundsTest {
 		JsonObject event = sounds().getAsJsonObject("manipulation." + manipulation + ".cast");
 		if (event == null) return null;
 		JsonObject sound = event.getAsJsonArray("sounds").get(0).getAsJsonObject();
-		assertEquals("event", sound.get("type").getAsString(), manipulation + " aliases a vanilla event");
+		// A sourced file (SOUND.md's routine) has no type; every other cast event still aliases a vanilla cue.
+		if (sound.has("type")) assertEquals("event", sound.get("type").getAsString(), manipulation + " aliases a vanilla event");
+		else assertTrue(SOURCED.contains(manipulation), manipulation + " points at a file but is not listed as sourced");
 		return new Expected(sound.get("name").getAsString().replace("minecraft:", ""),
 				sound.has("volume") ? sound.get("volume").getAsFloat() : 1.0F,
 				sound.has("pitch") ? sound.get("pitch").getAsFloat() : 1.0F);

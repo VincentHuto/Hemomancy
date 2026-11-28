@@ -62,7 +62,7 @@ public class ManipulationAcquisitionGameTests {
             staff.set(DataComponents.CUSTOM_NAME, Component.literal("Remember me"));
             p.setItemInHand(InteractionHand.MAIN_HAND, staff);
             var crossbow = ManipulationInit.getByName("conjure_crossbow");
-            h.assertTrue(LivingStaffWeaponFormHelper.applySelection(p, crossbow), "Crossbow switch failed");
+            h.assertTrue(LivingStaffWeaponFormHelper.takeForm(p, crossbow), "Crossbow switch failed");
             ItemStack loaded = p.getMainHandItem();
             var data = loaded.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
             var ammo = new ListTag();
@@ -73,13 +73,13 @@ public class ManipulationAcquisitionGameTests {
             h.assertTrue(Component.literal("Remember me").equals(p.getMainHandItem().get(DataComponents.CUSTOM_NAME)), "Staff name lost");
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.parseOptional(p.registryAccess(),
                     (net.minecraft.nbt.CompoundTag) p.getMainHandItem().save(p.registryAccess())));
-            LivingStaffWeaponFormHelper.applySelection(p, ManipulationInit.getByName("conjure_blade"));
-            LivingStaffWeaponFormHelper.applySelection(p, crossbow);
+            LivingStaffWeaponFormHelper.takeForm(p, ManipulationInit.getByName("conjure_blade"));
+            LivingStaffWeaponFormHelper.takeForm(p, crossbow);
             h.assertTrue(LivingCrossbowItem.isCharged(p.getMainHandItem()), "Loaded crossbow charge lost on restoration");
             h.assertTrue(LivingCrossbowItem.hasChargedProjectile(p.getMainHandItem(), Items.ARROW), "Loaded arrow lost");
             LivingCrossbowItem.fireProjectiles(h.getLevel(), p, InteractionHand.MAIN_HAND, p.getMainHandItem(), 1, 0);
             LivingStaffWeaponFormHelper.restoreMainHand(p);
-            LivingStaffWeaponFormHelper.applySelection(p, crossbow);
+            LivingStaffWeaponFormHelper.takeForm(p, crossbow);
             h.assertTrue(!LivingCrossbowItem.hasChargedProjectile(p.getMainHandItem(), Items.ARROW), "Spent arrow resurrected");
             h.succeed();
         } finally { p.discard(); }
@@ -95,18 +95,23 @@ public class ManipulationAcquisitionGameTests {
                 p.setItemInHand(InteractionHand.MAIN_HAND, staff);
                 p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.DIAMOND));
                 var blood = HemoCapabilityAccess.getBloodVolume(p);
-                blood.setBloodVolume(249);
                 var manip = ManipulationInit.getByName("conjure_" + form);
-                // CB-25: a swap burns one Temper in the form's school; with it held the swap pays its plain price.
+                // The flick (2026-11-28): G takes out the Cradle Temper's form for 20 mL and one Temper of its school.
+                var known = HemoCapabilityAccess.getKnownManipulations(p);
+                known.getKnownManips().put(manip, new ManipLevel(1, 0));
+                known.setMovesetTemper(manip.getTend());
+                com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.logout(p);
+                double price = com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules.FLICK_ML;
+                blood.setBloodVolume(price - 1.0D);
                 var temper = HemoCapabilityAccess.getBloodTemper(p);
                 temper.set(manip.getTend(), 1.0F, com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperCharge.cap(p, manip.getTend()));
-                h.assertTrue(!LivingStaffWeaponFormHelper.applySelection(p, manip), form + " switched below cost");
+                h.assertTrue(!com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.press(p), form + " flicked below cost");
                 h.assertTrue(ItemStack.isSameItemSameComponents(staff, p.getMainHandItem()), form + " changed failed input");
-                h.assertTrue(temper.get(manip.getTend()) == 1.0F, form + " burned Temper on a refused swap");
-                blood.setBloodVolume(250);
-                h.assertTrue(LivingStaffWeaponFormHelper.applySelection(p, manip), form + " exact-cost switch failed");
+                h.assertTrue(temper.get(manip.getTend()) == 1.0F, form + " burned Temper on a refused flick");
+                blood.setBloodVolume(price);
+                h.assertTrue(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.press(p), form + " exact-cost flick failed");
                 h.assertTrue(blood.getBloodVolume() == 0, form + " payment mismatch");
-                h.assertTrue(Math.abs(temper.get(manip.getTend())) < 1.0E-4F, form + " swap did not burn its one Temper");
+                h.assertTrue(Math.abs(temper.get(manip.getTend())) < 1.0E-4F, form + " flick did not burn its one Temper");
                 LivingStaffWeaponFormHelper.restoreStaffAfterBloodFailure(p.getMainHandItem(), p);
                 h.assertTrue(ItemStack.isSameItemSameComponents(staff, p.getMainHandItem()), form + " restoration lost staff data");
                 h.assertTrue(p.getOffhandItem().is(Items.DIAMOND), form + " overwrote offhand");

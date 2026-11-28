@@ -22,7 +22,7 @@ pointers, not a third reference: a number lives in one place, and a topic doc li
 
 | Topic | File | Covers |
 | --- | --- | --- |
-| The core loop | [CORE_LOOP.md](CORE_LOOP.md) | The 2026-11-09 overhaul: two verbs and Sculptings, strands, living blood, Temper, the menagerie, the ground network, farming and water, the growing Staff, Living Land and cling, the body and the world's answer; the play-test script [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md) and the Track 11 ledger [CORE_LOOP_TEACHING_LEDGER.md](CORE_LOOP_TEACHING_LEDGER.md) stay live; the track files, the two build logs and the applied `AGENTS.md` patch moved to [archive/tracks/core_loop/](archive/tracks/core_loop/00-README.md) on 2026-11-15 (CQ-14) |
+| The core loop | [CORE_LOOP.md](CORE_LOOP.md) | The 2026-11-09 overhaul: two verbs and Sculptings, strands, living blood, Temper, the menagerie, the ground network, farming and water, the growing Staff, Living Land and cling, the body and the world's answer, and since 2026-11-25 the blood moveset (the Staff's two grips, stage 2: the target decides, and the core-loop rules stage 3 kept); the play-test script [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md) and the Track 11 ledger [CORE_LOOP_TEACHING_LEDGER.md](CORE_LOOP_TEACHING_LEDGER.md) stay live; the track files, the two build logs and the applied `AGENTS.md` patch moved to [archive/tracks/core_loop/](archive/tracks/core_loop/00-README.md) on 2026-11-15 (CQ-14) |
 | Endgame paths | [ENDGAME_PATHS.md](ENDGAME_PATHS.md) | D8 Apotheos and Silentium, the Fungal Gardens body, the heart-node Fane, possession, gaze and grab, adipocere, Visitation |
 | Saint mausoleums | [SAINT_MAUSOLEUMS.md](SAINT_MAUSOLEUMS.md) | The four complexes, ward, Chapels, ring door, sarcophagus, set pieces, themes, Saint fights and enrage, Recollections |
 | Brined Court | [BRINED_COURT.md](BRINED_COURT.md) | The eight houses, Seats and outposts, Court NPCs, Marimo and Hydra, the Bloom Warden and Kindled Champion, membership and standing |
@@ -33,7 +33,7 @@ pointers, not a third reference: a number lives in one place, and a topic doc li
 | NPC voices | [NPC_VOICES.md](NPC_VOICES.md) | One sheet per speaker: rhythm, vocabulary, pronouns, contrast-map targets, trade keys |
 | Cardinal rites | [CARDINAL_RITES.md](CARDINAL_RITES.md) | Rite lifecycle, purposes and floors, Working crafts, Blood Structures, rite spaces, the Rites & Crafts map |
 | Station upgrades | [STATION_UPGRADES.md](STATION_UPGRADES.md) | The shared catalog, progress and rite contract for every upgradeable station |
-| Manipulations and casting | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) | Roster and balance, school combat, targeting, engram weaving, casting animations, outpouring, impacts, infusion |
+| Manipulations and casting | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) | Roster and balance, the blood moveset ("Every Temper's moveset": each Temper's light, guard, movement and heavy families with the memory and Degree of each; stages 1 to 3 as built), school combat, targeting, engram weaving, casting animations, outpouring, impacts, infusion. The stage 3 handoff is `.superpowers/sdd/2026-11-26-moveset-stage3/progress.md` |
 | Manipulation visuals | [MANIPULATION_VISUALS.md](MANIPULATION_VISUALS.md) | The Hematic Riposte standard every focal visual is graded against |
 | Engram weaving | [engram-weaving/README.md](engram-weaving/README.md) | The player's guide to the Somatic Loom puzzle, with screenshots |
 | Bosses | [BOSSES.md](BOSSES.md) | Annetta, Vesper, the Mycophant, the shared presentation (bar frames, opening scenes, clocks) |
@@ -71,6 +71,10 @@ docs' rulings and in OPEN_QUESTIONS.md.
 (every `sounds.json` event, every vanilla `SoundEvents` call, and the silent moments that need a sound) with a target
 sound and library search phrases, in eleven area files plus a shared palette. It is a dated snapshot; what has been
 built since and the rulings are in [SOUND.md](SOUND.md), and the remaining rows are in OPEN_QUESTIONS.md under Sound.
+
+[audits/2026-11-28-source-pin-tests/README.md](audits/2026-11-28-source-pin-tests/README.md) is the audit and cut of
+the JUnit tests outside `architecture/` that checked source text instead of behaviour (366 files in risk tiers, all
+worked on 2026-11-28), with the classifier and trim scripts and `pins.csv`. What is left is held by `SourcePinRatchetTest`.
 
 ## Engineering docs
 

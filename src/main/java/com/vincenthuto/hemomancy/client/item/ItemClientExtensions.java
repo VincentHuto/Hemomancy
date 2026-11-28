@@ -150,8 +150,9 @@ public final class ItemClientExtensions {
 			Map.entry(LivingBladeItem.class, ItemClientExtensions::livingBladeItem),
 			Map.entry(LivingFlailItem.class, ItemClientExtensions::livingFlailItem),
 			Map.entry(LivingSickleItem.class, ItemClientExtensions::livingSickleItem),
-			Map.entry(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingPickaxeItem.class, ItemClientExtensions::livingPickaxeItem),
 			Map.entry(LivingSpearItem.class, ItemClientExtensions::livingSpearItem),
+			Map.entry(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem.class,
+					item -> com.vincenthuto.hemomancy.client.player.StaffGripPose.EXTENSIONS),
 			Map.entry(LivingSyringeItem.class, item -> LivingSyringeRenderer.EXTENSIONS),
 			Map.entry(LivingTorchItem.class, ItemClientExtensions::livingTorchItem),
 			Map.entry(SanguisLanceaItem.class, ItemClientExtensions::sanguisLanceaItem),
@@ -568,10 +569,6 @@ public final class ItemClientExtensions {
 		return LivingSickleItemClientExtensions.INSTANCE;
 	}
 
-	static IClientItemExtensions livingPickaxeItem(Item item) {
-		return LivingPickaxeItemClientExtensions.INSTANCE;
-	}
-
 	static IClientItemExtensions livingSpearItem(Item item) {
 		return RenderPropLivingSpear.INSTANCE;
 	}
@@ -985,17 +982,6 @@ public final class ItemClientExtensions {
 		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
 			return new LivingSickleItemRenderer(Minecraft.getInstance().getBlockEntityRenderDispatcher(),
 					Minecraft.getInstance().getEntityModels());
-		}
-	}
-
-	/** The pickaxe form is held and swung in first person like a vanilla pickaxe, so mining reads as mining. */
-	private static final class LivingPickaxeItemClientExtensions implements IClientItemExtensions {
-		private static final LivingPickaxeItemClientExtensions INSTANCE = new LivingPickaxeItemClientExtensions();
-
-		@Override
-		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-			return new com.vincenthuto.hemomancy.client.render.item.harbinger.LivingPickaxeItemRenderer(
-					Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
 		}
 	}
 

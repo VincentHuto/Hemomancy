@@ -60,7 +60,7 @@
   "tone": "exact"
  },
  "hemomancy.anchorite.craft.ground_marks.cut.line1": {
-  "about": "the Vein-Mason explaining Vascular Dowsing with swept held Projection cuts each face it passes, and Blood Absorption fills a cut back in",
+  "about": "the Vein-Mason explaining Vascular Dowsing, selected on the wheel, cuts each face swept held Projection passes, that unselected it cuts nothing, and that Blood Absorption fills a cut back in",
   "tone": "procedural, exact"
  },
  "hemomancy.anchorite.craft.ground_marks.cut.line2": {
@@ -84,7 +84,7 @@
   "tone": "exact"
  },
  "hemomancy.anchorite.craft.walls.ice.line1": {
-  "about": "the Vein-Mason explaining held swept Projection raises an ice wall three high along the stream's path, joined even at speed",
+  "about": "the Vein-Mason explaining the sneaking held guard swept along the ground raises an ice wall three high along its path, joined even at speed",
   "tone": "procedural"
  },
  "hemomancy.anchorite.craft.walls.ice.line2": {
@@ -92,15 +92,15 @@
   "tone": "exact"
  },
  "hemomancy.anchorite.craft.walls.iron.line1": {
-  "about": "the Vein-Mason explaining a held sweep raises iron one block at a time, each block stopping hostile shots and passing the player's own",
+  "about": "the Vein-Mason explaining Ferric Rampart raises its whole iron wall at once, five wide and three high, stopping hostile shots and passing the player's own",
   "tone": "procedural"
  },
  "hemomancy.anchorite.craft.walls.iron.line2": {
-  "about": "the Vein-Mason giving the limit of twelve iron blocks and telling the player to let some fall before drawing more",
+  "about": "the Vein-Mason giving the iron wall's ten seconds and telling the player that with a Ferric memory chosen the sneaking hold is the Retort guard, not a wall",
   "tone": "blunt"
  },
  "hemomancy.anchorite.craft.walls.line1": {
-  "about": "the Vein-Mason naming the two wall memories, Glacial Rampart in ice and Ferric Rampart in iron, which still cast on R",
+  "about": "the Vein-Mason naming the two wall memories: Glacial Rampart in ice is the weapon grip's guard once Congeatio is set as the Staff's Temper at a Staff Cradle, Ferric Rampart in iron is a cast selected on the wheel and cast with R, and Glacial Rampart casts on R too",
   "tone": "plain"
  },
  "hemomancy.anchorite.craft.walls.line2": {
@@ -116,7 +116,7 @@
   "tone": "examining, austere"
  },
  "hemomancy.anchorite.d5.activation": {
-  "about": "the Vein-Mason explaining how to run a Thelemic dose: distill and drink it, equip and select its memory, press the manipulation-use key to enable it (spending blood and reserve), and crouch with the key to arm an overexertion response costing twice the blood and two-and-a-half times the strain",
+  "about": "the Vein-Mason explaining how to run a Thelemic dose: distill and drink it, equip its memory at the Mnemonic Reliquary, select it on the wheel and press R to enable it (spending blood and reserve), and sneak and press R while it is on to arm an overexertion response costing twice the blood and two-and-a-half times the strain",
   "tone": "clipped, instructive"
  },
  "hemomancy.anchorite.d5.cause_strain": {
@@ -148,7 +148,7 @@
   "tone": "solemn, sparing praise"
  },
  "hemomancy.anchorite.d5.stop": {
-  "about": "the Vein-Mason giving training safety rules: watch the named body section in Vascular Status, stop when it first becomes Varicose below 50 health, press the use key again without crouching to disable the memory, bring Salve, return for diagnosis before treatment, and know that earned progress stays",
+  "about": "the Vein-Mason giving training safety rules: watch the named body section in Vascular Status, stop when it first becomes Varicose below 50 health, press the memory's key again without crouching to disable it, bring Salve, return for diagnosis before treatment, and know that earned progress stays",
   "tone": "stern, procedural"
  },
  "hemomancy.anchorite.d6.change_loadout": {
@@ -380,7 +380,7 @@
   "tone": "gruff, brief"
  },
  "hemomancy.artificer.assignment.assumed_limb.demonstration": {
-  "about": "an assignment objective telling the player to transform the Living Staff into a weapon form and defeat a hostile with it",
+  "about": "an assignment objective telling the player to flick the Living Staff into a weapon form with G and defeat a hostile with it",
   "tone": "plain label"
  },
  "hemomancy.artificer.assignment.assumed_limb.first_upgrade": {
@@ -472,15 +472,15 @@
   "tone": "blunt"
  },
  "hemomancy.artificer.craft.climb.line.line1": {
-  "about": "the Artificer saying Tendon Line roots on a face up to three times reach off under held Projection, and is moved by throwing it again",
+  "about": "the Artificer saying the Tendon Line is thrown from the held movement key at a face up to three times reach off, with nothing touched, and hauls the player in while the key is held",
   "tone": "procedural"
  },
  "hemomancy.artificer.craft.climb.line.line2": {
-  "about": "the Artificer explaining held Absorption hauls the player to the root without falling, and when the line snaps",
+  "about": "the Artificer explaining releasing drops the line, the player does not fall while it pulls, when it snaps, and that arriving at the wall with the key held becomes a cling",
   "tone": "procedural"
  },
  "hemomancy.artificer.craft.climb.line1": {
-  "about": "the Artificer explaining Venous Cling is an Animus memory with no cast that works through Projection held on a touched wall or ceiling",
+  "about": "the Artificer explaining Venous Cling is an Animus memory with no cast that works off the movement key (Left Control by default) with the Staff or a Living weapon form in hand",
   "tone": "plain"
  },
  "hemomancy.artificer.craft.climb.line2": {
@@ -488,11 +488,11 @@
   "tone": "plain"
  },
  "hemomancy.artificer.craft.climb.root.line1": {
-  "about": "the Artificer explaining veins root hands and feet into the face so the player stops falling, and how walking toward, away or sideways climbs, descends or traverses",
+  "about": "the Artificer explaining that holding the movement key against a face rushes first, then roots hands and feet into it so the player stops falling and stays after letting go, and how walking toward, away or sideways climbs, descends or traverses",
   "tone": "procedural"
  },
  "hemomancy.artificer.craft.climb.root.line2": {
-  "about": "the Artificer giving the cling's cost (6 mL to root, 4 mL a second on walls, 6 under ceilings) and when it lets go",
+  "about": "the Artificer giving the cling's cost (6 mL to root, 4 mL a second on walls, 6 under ceilings), when it lets go, and that pressing the movement key again leaps off along the look",
   "tone": "exact"
  },
  "hemomancy.artificer.craft.hot_runs.feeder.line1": {
@@ -512,7 +512,7 @@
   "tone": "matter-of-fact"
  },
  "hemomancy.artificer.craft.hot_runs.line1": {
-  "about": "the Artificer giving the first step of a hot run in hand order: select Vascular Dowsing, hold Projection, drag it across the stone, every face crossed is gouged",
+  "about": "the Artificer giving the first step of a hot run in hand order: select Vascular Dowsing on the wheel, hold Projection, drag it across the stone, every face crossed is gouged",
   "tone": "brisk, hands-on"
  },
  "hemomancy.artificer.craft.hot_runs.line2": {
@@ -528,19 +528,19 @@
   "tone": "clipped"
  },
  "hemomancy.artificer.craft.staff.dig.line1": {
-  "about": "the Artificer explaining two Ferric memories make Projection mine, and Lode Draw follows a lode a block a pulse, breaking it loose on release",
+  "about": "the Artificer explaining two Ferric memories make Projection mine, from the Staff in the open grip or a bare cell hand, and that with Lode Draw known, Projection on an ore follows the lode a block a pulse, breaking it loose on release",
   "tone": "practical"
  },
  "hemomancy.artificer.craft.staff.dig.line2": {
-  "about": "the Artificer explaining Hematic Hewing cuts a 1x2 tunnel a second or 3x3 when sneaking after starting the hold, without Fortune or Silk Touch",
+  "about": "the Artificer explaining Hematic Hewing must be selected on the wheel first or it would take every face, and that it cuts a 1x2 tunnel a second or 3x3 when sneaking",
   "tone": "procedural"
  },
  "hemomancy.artificer.craft.staff.forms.line1": {
-  "about": "the Artificer explaining the pickaxe form comes with the bond via Conjure Pickaxe, taking iron ore at once, diamonds from the second ring, obsidian from the fourth",
+  "about": "the Artificer explaining each Temper the player can graft has one shape for the Staff: set that Temper at the Staff Cradle and G flicks the Staff into it, even mid-fight, and G again brings the Staff back",
   "tone": "procedural"
  },
  "hemomancy.artificer.craft.staff.forms.line2": {
-  "about": "the Artificer explaining the form has no durability but costs blood by hardness (3 mL stone, 6 ore), digs like a bare hand when dry, and a real pickaxe is better for long work",
+  "about": "the Artificer giving the flick's price (20 mL and a Temper out, back free) and saying the Axe digs wood, faster each ring, for blood by hardness, leaving stone to Hematic Hewing, learnable from the first Degree",
   "tone": "practical, blunt"
  },
  "hemomancy.artificer.craft.staff.line1": {
@@ -552,11 +552,11 @@
   "tone": "matter-of-fact"
  },
  "hemomancy.artificer.craft.staff.rings.line1": {
-  "about": "the Artificer listing the first three rings: half a block of reach, iron-tool digging including diamond ore, then another block of reach and faster blood",
+  "about": "the Artificer listing the first three rings: half a block of reach, digging what needs an iron tool including diamond ore, then another block of reach and faster blood",
   "tone": "clipped, exact"
  },
  "hemomancy.artificer.craft.staff.rings.line2": {
-  "about": "the Artificer listing the last two rings: diamond-tool digging including obsidian, then another block of reach and form swaps 25 mL cheaper down to 25",
+  "about": "the Artificer listing the last two rings: diamond-tool digging including obsidian, then another block of reach and every flick 2 mL cheaper down to 2",
   "tone": "clipped, exact"
  },
  "hemomancy.artificer.craft.strand_line.crack.line1": {
@@ -634,6 +634,10 @@
  "hemomancy.artificer.forks.line2": {
   "about": "the Artificer asking what the player expects to fight and telling them to choose by danger, since color has nothing to do with it",
   "tone": "gruff, pointed"
+ },
+ "hemomancy.artificer.grafts.forms": {
+  "about": "the Artificer explaining there is one shape to a Temper and a graft is how the staff learns it: with the Temper set at the Staff Cradle, G flicks the staff into that shape and back, out costing blood and a Temper and back free",
+  "tone": "gruff, practical"
  },
  "hemomancy.artificer.grafts.line1": {
   "about": "the Artificer warning that the player's Living Staff has the appetite of a living inheritance, so it must not be treated like a wand, noting memories train the player while grafts train the staff",
@@ -740,7 +744,7 @@
   "tone": "gruff, wry"
  },
  "hemomancy.artificer.item_inquiry.living_staff.line2": {
-  "about": "the Artificer explaining the graft rite teaches the staff to answer with the ordinary living weapon manipulations while the player still picks the form through the usual loadout and radial",
+  "about": "the Artificer explaining the graft rite teaches the staff the ordinary living weapon shapes, one to a Temper, that they are not equipped, and that with the Temper set at the Staff Cradle G flicks its shape out and back",
   "tone": "gruff, matter-of-fact"
  },
  "hemomancy.artificer.item_inquiry.living_weapon_graft.line1": {
@@ -787,6 +791,22 @@
   "about": "the Artificer saying to use the oleum for armor that holds the line, though it will not answer every bite",
   "tone": "gruff, dry"
  },
+ "hemomancy.artificer.item_inquiry.staff_cradle.line1": {
+  "about": "the Artificer naming the Staff Cradle as the staff's own bench: seat the staff and its head takes a fitting, and how it fights is set there too, its Temper, its heavy strike and each family's variant",
+  "tone": "gruff, matter-of-fact"
+ },
+ "hemomancy.artificer.item_inquiry.staff_cradle.line2": {
+  "about": "the Artificer warning that a seated staff gives no moveset, so not to seat it mid-fight, that it always comes back and fights as it was set until changed there, and sending questions about what the memories do to the Mnemonist",
+  "tone": "gruff, brief"
+ },
+ "hemomancy.artificer.item_inquiry.staff_fitting.line1": {
+  "about": "the Artificer saying a staff fitting is his mark that he saw the work, and that it changes how the staff looks and nothing else",
+  "tone": "gruff, dry"
+ },
+ "hemomancy.artificer.item_inquiry.staff_fitting.line2": {
+  "about": "the Artificer telling the player to seat the staff in a Staff Cradle and set the fitting in its head, where it stays through every form and every rite",
+  "tone": "gruff, instructional"
+ },
  "hemomancy.artificer.item_inquiry.tengu_mask.line1": {
   "about": "the Artificer identifying the Tengu Mask as meant for Blood Lust built on Barbed spite",
   "tone": "gruff, terse"
@@ -832,7 +852,7 @@
   "tone": "gruff, instructive"
  },
  "hemomancy.artificer.living_staff.use": {
-  "about": "the Artificer explaining Living Staff use: the bond is earned once formed, select Conjure Staff to recall it to an empty hand, hold the Staff to channel whichever verb the verb key has set (Projection or Absorption), use it on a Cardinal Focus to start a matching rite, and an early staff will not raise Degree or let inactive blood answer a rite",
+  "about": "the Artificer explaining Living Staff use: the bond is earned once formed, select Conjure Staff to recall it to an empty hand, the wheel's inner ring swaps the two grips (a verb opens it, the Staff makes it a weapon again; the weapon grip fights; in the open grip hold use for Projection and attack for Absorption), use it on a Cardinal Focus to start a matching rite",
   "tone": "gruff, instructive"
  },
  "hemomancy.artificer.monolithic_armature.line1": {
@@ -924,11 +944,11 @@
   "tone": "plain label"
  },
  "hemomancy.artificer.scarlet_vanity.line1": {
-  "about": "the Artificer saying a fitting in a pocket is only an appointment, and telling the player to raise the Scarlet Vanity on a Working floor at Degree 3 to wear it on the staff",
+  "about": "the Artificer saying a fitting in a pocket does nothing, and telling the player it goes on the staff's head at a Staff Cradle raised on a Working floor at Degree 3",
   "tone": "gruff, dry"
  },
  "hemomancy.artificer.scarlet_vanity.line2": {
-  "about": "the Artificer noting the same bench holds the player's charm, blood gourd and Morphling Jar, four slots on one bench",
+  "about": "the Artificer saying to seat the staff and set the fitting in its head, after which it stays on the staff through every form and rite, while the Scarlet Vanity keeps the charm, blood gourd and Morphling Jar",
   "tone": "gruff, brief"
  },
  "hemomancy.artificer.unawakened.line1": {
@@ -1496,7 +1516,7 @@
   "tone": "curious"
  },
  "hemomancy.dialogue.artificer.option.craft.staff.forms": {
-  "about": "asking the Artificer about the Staff's pickaxe form",
+  "about": "asking the Artificer about the Staff's weapon forms",
   "tone": "practical"
  },
  "hemomancy.dialogue.artificer.option.craft.staff.rings": {
@@ -1588,7 +1608,7 @@
   "tone": "plain, direct"
  },
  "hemomancy.dialogue.artificer.option.scarlet_vanity": {
-  "about": "asking the Artificer how the player equips their fittings",
+  "about": "asking the Artificer where the player's staff fittings go",
   "tone": "curious, plain"
  },
  "hemomancy.dialogue.artificer.option.teach_armature": {

@@ -63,6 +63,9 @@ public final class GuiLayerRegistrar {
         // The verb being channelled, the selected Sculpting and whether it claims the aimed-at target.
         event.registerAboveAll(Hemomancy.rloc("verb_channel"), hud((graphics, deltaTracker) ->
                 VerbChannelOverlay.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight())));
+        // The idle preview by the crosshair (blood moveset, stage 2): what each verb would do to the aim, with nothing held.
+        event.registerAboveAll(Hemomancy.rloc("verb_preview"), hud((graphics, deltaTracker) ->
+                VerbPreviewOverlay.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight())));
         event.registerAboveAll(Hemomancy.rloc("arbor_fruit_name"), hud((graphics, deltaTracker) ->
                 ArborFruitHudOverlay.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight())));
         event.registerAboveAll(Hemomancy.rloc("mnemonic_blueprint_progress"), hud((graphics, deltaTracker) ->
@@ -85,6 +88,10 @@ public final class GuiLayerRegistrar {
                 BloodVolumeOverlay.instance.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight(), partialTicks);
             }
         }));
+        // The moveset panel beside the blood HUD, while the Staff or a weapon form is in the main hand.
+        event.registerAboveAll(Hemomancy.rloc("moveset"), hud((graphics, deltaTracker) ->
+                MovesetOverlay.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight(),
+                        deltaTracker.getGameTimeDeltaPartialTick(true))));
         event.registerAboveAll(Hemomancy.rloc("harbinger_lodestone"), hud((graphics, deltaTracker) -> {
             if (HarbingerLodestoneOverlay.instance != null) {
                 float partialTicks = deltaTracker.getGameTimeDeltaPartialTick(true);
@@ -110,6 +117,10 @@ public final class GuiLayerRegistrar {
                 FungalWhisperVignetteOverlay.instance.renderHUD(graphics, graphics.guiWidth(), graphics.guiHeight(), partialTicks);
             }
         }));
+        // Gravewalk's dark soil at the edges of the walker's own view while they are under (blood moveset, stage 3).
+        event.registerAboveAll(Hemomancy.rloc("gravewalk_vignette"), hud((graphics, deltaTracker) ->
+                com.vincenthuto.hemomancy.client.screen.overlay.GravewalkVignetteLayer.render(graphics,
+                        deltaTracker.getGameTimeDeltaPartialTick(true))));
         event.registerAboveAll(Hemomancy.rloc("sanguine_omen"), hud((graphics, deltaTracker) -> {
             if (SanguineOmenOverlay.instance != null) {
                 float partialTicks = deltaTracker.getGameTimeDeltaPartialTick(true);

@@ -4,7 +4,13 @@ import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowLedger;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.damage.SchoolCombatState;
+import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
+import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
+import com.vincenthuto.hemomancy.common.damage.SchoolState;
+import com.vincenthuto.hemomancy.common.damage.SchoolStates;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
+import com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules;
 import com.vincenthuto.hemomancy.common.item.harbinger.memories.LivingWeaponGraftRecipeUnlockEvents;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisLightningEffects;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.Discharge;
@@ -26,7 +32,6 @@ import java.util.Comparator;
 import java.util.UUID;
 
 public final class SchoolHitHelper {
-	private static final String CONDUCTIVE_LAST_ARC_KEY = "hemomancy:conductive_mark_last_arc";
 	private static final String GRAVE_DEBT_OWNER_KEY = "hemomancy:grave_debt_owner";
 	private static final String GRAVE_DEBT_BURST_USED_KEY = "hemomancy:grave_debt_burst_used";
 	private static final String GRAVE_DEBT_PAID_KEY = "hemomancy:grave_debt_paid";
@@ -36,12 +41,15 @@ public final class SchoolHitHelper {
 	private SchoolHitHelper() {
 	}
 
-	public static void markConductive(LivingEntity target, int durationTicks) {
-		target.addEffect(new MobEffectInstance(EffectInit.conductive_mark, durationTicks, 0, false, true, true));
-		CompoundTag data = target.getPersistentData();
-		if (!data.contains(CONDUCTIVE_LAST_ARC_KEY)) {
-			data.putLong(CONDUCTIVE_LAST_ARC_KEY, -1L);
-		}
+	/** Lays {@code levels} of Disrupted, Ductilis's charge, on {@code target} for {@code caster} (null for none). */
+	public static boolean charge(@Nullable LivingEntity caster, LivingEntity target, int levels) {
+		return SchoolStates.apply(caster, target, SchoolState.DISRUPTED, DuctilisChargeRules.DURATION_TICKS, levels);
+	}
+
+	/** Whether a hit carries Ductilis and so may arc its target's charge (the arc is Ductilis's own, 2026-11-27). */
+	public static boolean arcsFrom(@Nullable SchoolHitContext hit) {
+		return hit != null && hit.kind() == SchoolHitContext.Kind.DIRECT
+				&& (hit.primary() == EnumBloodTemper.DUCTILIS || hit.secondary() == EnumBloodTemper.DUCTILIS);
 	}
 
 	public static boolean tryTriggerConductiveArc(LivingEntity attacker, LivingEntity markedTarget,
@@ -54,53 +62,79 @@ public final class SchoolHitHelper {
         return tryTriggerConductiveArc(attacker,markedTarget,primary,secondary,sourceDamage,discharge);
     }
 
+    /**
+     * The conductive arc (the owner's ruling of 2026-11-27): a Ductilis hit on a charged body (any level of Disrupted,
+     * or Ferric's Lodestone) jumps to up to {@link DuctilisChargeRules#ARC_TARGETS} other bodies within
+     * {@link DuctilisChargeRules#ARC_RADIUS}, one more from a full conductor, for reaction damage, laying a level of
+     * Disrupted on each. An arc hit is a reaction and never arcs again; one body arcs no sooner than its pacing allows.
+     */
     public static boolean tryTriggerConductiveArc(LivingEntity attacker, LivingEntity markedTarget,
             EnumBloodTemper primary, @Nullable EnumBloodTemper secondary, float sourceDamage, Discharge discharge) {
-		if (!discharge.allowsReactiveArcs() || markedTarget.level().isClientSide()
-				|| !(markedTarget.hasEffect(EffectInit.conductive_mark) || markedTarget.hasEffect(EffectInit.lodestone))
-				|| !ManipulationStatusRules.isConductiveSchool(primary, secondary)) {
+		if (primary != EnumBloodTemper.DUCTILIS && secondary != EnumBloodTemper.DUCTILIS) return false;
+        var schoolHit = SchoolDamage.current();
+        if (schoolHit != null && (schoolHit.kind() == SchoolHitContext.Kind.REACTION
+                || SchoolStates.data(markedTarget).hasPaid(schoolHit.rootAttack()))) return false;
+		return arc(attacker, markedTarget, discharge, reactionDamage(attacker, DuctilisChargeRules.ARC_DAMAGE));
+	}
+
+	/** The Conductive Mark's own arc from the body it just charged: the same jump, for its stronger damage. */
+	public static boolean markArc(LivingEntity attacker, LivingEntity charged) {
+		Discharge discharge = Discharge.current();
+		if (discharge == null) discharge = new Discharge();
+		discharge.claim(charged.getUUID(), charged.level().getGameTime());
+		return arc(attacker, charged, discharge, DuctilisChargeRules.MARK_ARC_DAMAGE);
+	}
+
+	/** A full Phantasmal set's arc bites harder (SS-6). */
+	private static float reactionDamage(LivingEntity attacker, float plain) {
+		return com.vincenthuto.hemomancy.common.damage.SchoolReactions.reacts(attacker)
+				? Math.max(plain, com.vincenthuto.hemomancy.common.damage.SchoolReactionRules.WEARER_ARC_DAMAGE) : plain;
+	}
+
+	private static boolean arc(LivingEntity attacker, LivingEntity from, Discharge discharge, float damage) {
+		if (!discharge.allowsReactiveArcs() || !(from.level() instanceof ServerLevel level)
+				|| !(SchoolStates.charged(from) || SchoolStates.has(from, SchoolState.LODESTONE))) {
 			return false;
 		}
+		long now = level.getGameTime();
+		SchoolCombatState data = SchoolStates.data(from);
+		if (!DuctilisChargeRules.arcReady(now, data.lastArc)) return false;
 
-        var schoolHit = com.vincenthuto.hemomancy.common.damage.SchoolDamage.current();
-        if (schoolHit != null && (schoolHit.kind() == com.vincenthuto.hemomancy.common.damage.SchoolHitContext.Kind.REACTION
-                || com.vincenthuto.hemomancy.common.damage.SchoolStates.data(markedTarget).hasPaid(schoolHit.rootAttack()))) return false;
-		long now = markedTarget.level().getGameTime();
-		CompoundTag data = markedTarget.getPersistentData();
-		long lastArc = data.contains(CONDUCTIVE_LAST_ARC_KEY) ? data.getLong(CONDUCTIVE_LAST_ARC_KEY) : -1L;
-		if (!ManipulationStatusRules.canTriggerConductiveArc(now, lastArc)) {
-			return false;
-		}
-
-		Vec3 center = markedTarget.position().add(0.0D, markedTarget.getBbHeight() * 0.5D, 0.0D);
-		int[] arcs = {0};
-		markedTarget.level().getEntitiesOfClass(LivingEntity.class,
-						new AABB(markedTarget.blockPosition()).inflate(ManipulationStatusRules.CONDUCTIVE_ARC_RADIUS),
-						target -> target != markedTarget && target != attacker && target.isAlive()
-								&& ManipulationCombatHelper.canHarmFor(attacker,target)
-								&& ConductionManager.canClaimHit(attacker,target,discharge)
-                                && target.position().distanceTo(center) <= ManipulationStatusRules.CONDUCTIVE_ARC_RADIUS
-                                && (primary!=EnumBloodTemper.DUCTILIS && secondary!=EnumBloodTemper.DUCTILIS
-                                    || ConductionManager.visible((ServerLevel)markedTarget.level(),
-                                            markedTarget.getEyePosition(),target.getEyePosition(),attacker)))
+		int reach = DuctilisChargeRules.arcTargets(SchoolStates.levels(from, SchoolState.DISRUPTED),
+				SchoolStates.cap(attacker, SchoolState.DISRUPTED));
+		Vec3 center = from.position().add(0.0D, from.getBbHeight() * 0.5D, 0.0D);
+		var targets = level.getEntitiesOfClass(LivingEntity.class,
+						new AABB(from.blockPosition()).inflate(DuctilisChargeRules.ARC_RADIUS),
+						target -> target != from && target != attacker && target.isAlive()
+								&& ManipulationCombatHelper.canHarmFor(attacker, target)
+								&& ConductionManager.canClaimHit(attacker, target, discharge)
+								&& target.position().distanceTo(center) <= DuctilisChargeRules.ARC_RADIUS
+								&& ConductionManager.visible(level, from.getEyePosition(), target.getEyePosition(), attacker))
 				.stream()
-				.sorted(Comparator.comparingDouble((LivingEntity target) -> target.distanceToSqr(markedTarget))
-                        .thenComparing(LivingEntity::getUUID))
-				.limit(ManipulationStatusRules.CONDUCTIVE_ARC_TARGETS)
-				.forEach(target -> {
-					if (!ConductionManager.claimHit(attacker,target,discharge)) return;
-                    DuctilisLightningEffects.conductiveArc(markedTarget, target, arcs[0]++);
-					target.hurt(com.vincenthuto.hemomancy.common.damage.SchoolDamage.reaction(attacker, "conductive_arc",
-                            EnumBloodTemper.DUCTILIS), ManipulationStatusRules.CONDUCTIVE_ARC_DAMAGE);
-				});
+				.sorted(Comparator.comparingDouble((LivingEntity target) -> target.distanceToSqr(from))
+						.thenComparing(LivingEntity::getUUID))
+				.limit(reach)
+				.toList();
+		int arcs = 0;
+		LivingEntity previous = from;
+		for (LivingEntity target : targets) {
+			if (!ConductionManager.claimHit(attacker, target, discharge)) continue;
+			// Drawn as one charge travelling body to body, nearest first; each body is still reached from the struck one.
+			DuctilisLightningEffects.conductiveArc(previous, target, arcs++);
+			previous = target;
+			var source = SchoolDamage.reaction(attacker, "conductive_arc", EnumBloodTemper.DUCTILIS);
+			target.hurt(source, damage);
+			if (target.isAlive() && source instanceof com.vincenthuto.hemomancy.common.damage.SchoolDamageSource school)
+				SchoolStates.apply(school.context(), attacker, target, SchoolState.DISRUPTED,
+						DuctilisChargeRules.DURATION_TICKS, DuctilisChargeRules.ARC_LEVELS);
+		}
 
-		if (arcs[0] > 0) {
-			data.putLong(CONDUCTIVE_LAST_ARC_KEY, now);
-			markedTarget.level().playSound(null, markedTarget.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(),
-					SoundSource.PLAYERS, 0.45F, 1.85F);
+		if (arcs > 0) {
+			data.lastArc = now;
+			level.playSound(null, from.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.45F, 1.85F);
 			LivingWeaponGraftRecipeUnlockEvents.onConductiveArcTriggered(attacker);
 		}
-		return arcs[0] > 0;
+		return arcs > 0;
 	}
 
 	/** {@code paid} is the blood the caster paid for this mark; a share of it comes back on the caster's kill. */

@@ -34,6 +34,7 @@ final class ThermalEchoCasts {
 		EchoCasts.register("absolute_stillness", ctx -> aura(ctx, Form.STILLNESS, 2.0));
 		EchoCasts.register("rimebound_sentence", ThermalEchoCasts::rimebound);
 		EchoCasts.register("cruor_javelin", ThermalEchoCasts::javelin);
+		EchoCasts.register("glacial_course", ThermalEchoCasts::course);
 		EchoCasts.register("endless_hour", ThermalEchoCasts::endlessHour);
 	}
 
@@ -127,12 +128,14 @@ final class ThermalEchoCasts {
 		}
 	}
 
+	/** Three bodies round the echo, each cracked at the feet and burst with spars of frozen blood, one more level each. */
 	private static void osseousBloom(EchoCast.EchoContext ctx) {
 		EchoFx.activate(ctx);
-		Vec3[] struck = EchoMoves.ring(ctx, ctx.feet().add(0, ctx.scaled(0.6), 0), 2.2, 3, 0.5);
+		Vec3[] struck = EchoMoves.ring(ctx, ctx.feet(), 2.2, 3, 0.5);
 		for (int i = 0; i < struck.length; i++) {
 			Vec3 at = struck[i];
-			EchoScheduler.later(i * 3, () -> EchoFx.burst(Form.BONE, at, ctx.scaled(0.7), 32));
+			int levels = i + 1;
+			EchoScheduler.later(i * 3, () -> EchoFx.cue(Form.CRYSTALLINE_BLOOM, at, at, ctx.scaled(0.45), 24, levels));
 		}
 	}
 
@@ -153,6 +156,17 @@ final class ThermalEchoCasts {
 			EchoFx.burst(Form.FROZEN_VEINS, ctx.targetFeet(), ctx.scaled(0.8), 40);
 			EchoFx.impact(ctx, to, from);
 		});
+	}
+
+	/** The echo drops into a slide across the loom's floor and the track of frozen cruor sets behind it. */
+	private static void course(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 from = ctx.feet(), to = ctx.feet().add(ctx.forward().scale(ctx.scaled(3.0)));
+		EchoFx.cue(Form.GLACIAL_COURSE, from, to, ctx.scaled(1.0), 20, 1);
+		for (int i = 1; i <= 3; i++) {
+			Vec3 laid = from.add(ctx.forward().scale(ctx.scaled(i * 0.9)));
+			EchoScheduler.later(i * 4, () -> EchoFx.burst(Form.CRUOR_FORM, laid, ctx.scaled(0.4), 16));
+		}
 	}
 
 	/** The echo plants its feet, the seams fill with frozen cruor round it, and at the close it sets in its own. */

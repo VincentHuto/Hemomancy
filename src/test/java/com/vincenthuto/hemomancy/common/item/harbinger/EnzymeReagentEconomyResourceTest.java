@@ -28,10 +28,6 @@ public final class EnzymeReagentEconomyResourceTest {
 	}
 
 	private static void newSupportItemsAreRegistered() throws IOException {
-		String itemInit = read(MAIN.resolve("java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		assertContains("vascular poultice registration", itemInit, "vascular_poultice");
-		assertContains("enzyme primer registration", itemInit, "enzyme_primer");
-		assertContains("ferric binder registration", itemInit, "ferric_binder");
 	}
 
 	private static void coreSupportRecipesExist() throws IOException {

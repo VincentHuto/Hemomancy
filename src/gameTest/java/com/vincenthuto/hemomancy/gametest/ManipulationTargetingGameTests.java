@@ -97,7 +97,8 @@ public final class ManipulationTargetingGameTests {
         try {
             var flare = ManipulationInit.hematic_flare.get(); select(p, flare);
             h.assertTrue(flare.tryPerformAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition(), 0), "Valid flare rejected");
-            h.assertTrue(hostile.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.illuminated) && hostile.getHealth() < 20, "Hostile was not revealed and hit");
+            // The Flare's R cast is the Reveal since the moveset's stage 3: it lights the line and wounds nothing.
+            h.assertTrue(hostile.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.illuminated), "Hostile was not revealed");
             h.assertTrue(!other.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.illuminated) && other.getHealth() == 20, "Protected player affected");
             h.assertTrue(!wolf.hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.illuminated) && wolf.getHealth() == wolf.getMaxHealth(), "Owned wolf affected");
             other.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 80));
@@ -253,6 +254,8 @@ public final class ManipulationTargetingGameTests {
             h.setBlock(2, 3, 7, net.minecraft.world.level.block.Blocks.STONE);
             try {
                 var m = ManipulationInit.getByName(name);
+                if (name.equals("osseous_bloom")) com.vincenthuto.hemomancy.common.damage.SchoolStates.apply(p, enemy,
+                        com.vincenthuto.hemomancy.common.damage.SchoolState.RIME, 200, 3);
                 m.getAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition(), m.getRequiredChargeTicks());
                 near(h, ally.getMaxHealth(), ally.getHealth(), "Allied health: " + name);
                 h.assertTrue(ally.getActiveEffects().isEmpty() && !ally.isOnFire(), "Allied status/fire: " + name);

@@ -68,6 +68,8 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation COURT_HOUSES = entry("brined_court/pages/the_houses");
 	public static final ResourceLocation BLOOM_WARDEN = entry("brined_court/pages/bloom_warden");
 	public static final ResourceLocation KINDLED_CHAMPION = entry("brined_court/pages/kindled_champion");
+	/** The Staff Cradle (2026-11-27): the Staff's moveset (Temper, heavy, variants) and its fitting. The craft has its own page. */
+	public static final ResourceLocation THE_STAFF_CRADLE = entry("manipulations/pages/the_staff_cradle");
 
 	/**
 	 * A craft's page: the rite that raises it ({@code null} for a floorless craft), the Degree that opens it and the item,
@@ -84,6 +86,7 @@ public final class LiberEntryDefinitions {
 			new CraftPage(entry("the_hematic_order/pages/scarlet_vanity"), "cardinal_rite/working/scarlet_vanity", 3),
 			new CraftPage(entry("the_hematic_order/pages/mycelial_lantern"), "cardinal_rite/working/mycelial_lantern", 3),
 			new CraftPage(entry("the_hematic_order/pages/mnemonic_reliquary"), "cardinal_rite/working/mnemonic_reliquary", 3),
+			new CraftPage(entry("the_hematic_order/pages/staff_cradle"), "cardinal_rite/working/staff_cradle", 3),
 			new CraftPage(entry("the_hematic_order/pages/somnolent_seat"), "cardinal_rite/working/somnolent_seat", 3),
 			new CraftPage(entry("the_hematic_order/pages/fungal_implantation_pylon"), "cardinal_rite/working/fungal_implantation_pylon", 4),
 			new CraftPage(entry("the_hematic_order/pages/mason_effigy"), "cardinal_rite/working/mason_effigy", 4),
@@ -279,6 +282,9 @@ public final class LiberEntryDefinitions {
 			register(craft.page(), HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP, HemomancyDiscoverySource.RITE);
 			if (craft.rite() != null) registerRite(craft.rite(), craft.page());
 		}
+		register(THE_STAFF_CRADLE, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP,
+				HemomancyDiscoverySource.RITE, HemomancyDiscoverySource.PRACTICE);
+		registerRite("cardinal_rite/working/staff_cradle", THE_STAFF_CRADLE);
 		register(VESPER, HemomancyDiscoverySource.ENCOUNTER);
 		register(MYCOPHANT, HemomancyDiscoverySource.ENCOUNTER);
 		register(NAEGLEROPHAEON, HemomancyDiscoverySource.ENCOUNTER);

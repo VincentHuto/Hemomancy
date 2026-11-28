@@ -28,8 +28,6 @@ public final class KeyMappings {
             "key.hemomancy.category");
     public static final KeyMapping useQuickManip = new KeyMapping("key.hemomancy.quickusemanip.desc", GLFW.GLFW_KEY_R,
             "key.hemomancy.category");
-    public static final KeyMapping useContManip = new KeyMapping("key.hemomancy.contusemanip.desc", GLFW.GLFW_KEY_G,
-            "key.hemomancy.category");
     public static final KeyMapping useManip = new KeyMapping("key.hemomancy.usemanip.desc", GLFW.GLFW_KEY_R,
             "key.hemomancy.category");
     public static final KeyMapping useStillArt = new KeyMapping("key.hemomancy.usestillart.desc", GLFW.GLFW_KEY_R,
@@ -48,9 +46,19 @@ public final class KeyMappings {
             GLFW.GLFW_KEY_N, "key.hemomancy.category");
     public static final KeyMapping bloodBallDrop = new KeyMapping("key.hemomancy.bloodballdrop.desc", GLFW.GLFW_KEY_V,
             "key.hemomancy.category");
-    /** The verb key: conjures the active verb's cell hand into an empty hand, otherwise switches Projection and Absorption. */
-    public static final KeyMapping bloodVerb = new KeyMapping("key.hemomancy.bloodverb.desc", GLFW.GLFW_KEY_Y,
+    /**
+     * The flick key (weapon forms in the moveset, 2026-11-28): with the Living Staff in hand it flicks out the weapon form
+     * of the Temper set at the Staff Cradle, and with the form out it flicks back to the Staff. G by default.
+     */
+    public static final KeyMapping movesetFlick = new KeyMapping("key.hemomancy.moveset_flick.desc", GLFW.GLFW_KEY_G,
             "key.hemomancy.category");
+    /**
+     * The movement key (blood moveset): a press rushes, still held it clings to a touched wall or throws a tendon. Left
+     * Control by default, shared with vanilla's sprint (the owner's ruling, 2026-11-25): NeoForge's key lookup hands one
+     * key's press and hold to every mapping bound to it with no modifier, so both keep working.
+     */
+    public static final KeyMapping movesetMove = new KeyMapping("key.hemomancy.moveset_move.desc",
+            GLFW.GLFW_KEY_LEFT_CONTROL, "key.hemomancy.category");
 
     public static boolean isKeyDown(KeyMapping keybind) {
         if (keybind.isUnbound())
@@ -81,7 +89,8 @@ public final class KeyMappings {
         event.register(toggleGourd);
         event.register(openMorphlingJarViewer);
         event.register(bloodBallDrop);
-        event.register(bloodVerb);
+        event.register(movesetFlick);
+        event.register(movesetMove);
 
     }
 }

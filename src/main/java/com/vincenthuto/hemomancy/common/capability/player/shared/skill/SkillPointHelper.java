@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.common.capability.player.shared.skill;
 
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.init.SkillPointInit;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules;
 import net.minecraft.world.entity.player.Player;
 
 import javax.annotation.Nullable;
@@ -419,8 +418,9 @@ public final class SkillPointHelper {
 		return level(progress, SkillPointInit.skill_weapons_master);
 	}
 
-	public static double getLivingStaffHotSwapCost(Player player) {
-		return LivingStaffWeaponFormRules.hotSwapCost(getWeaponsMasterLevel(player),
+	/** What a G flick out of the Living Staff costs {@code player} before the dry rule (Weapons Master lowers it). */
+	public static double getLivingStaffFlickCost(Player player) {
+		return com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules.price(getWeaponsMasterLevel(player),
 				com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowth.ring(player));
 	}
 

@@ -28,6 +28,8 @@ final class AnimusEchoCasts {
 		EchoCasts.register("blood_lash", AnimusEchoCasts::bloodLash);
 		EchoCasts.register("living_land", AnimusEchoCasts::livingLand);
 		EchoCasts.register("venous_cling", AnimusEchoCasts::venousCling);
+		EchoCasts.register("hematic_tide", AnimusEchoCasts::hematicTide);
+		EchoCasts.register("hematic_slab", AnimusEchoCasts::hematicSlab);
 		EchoCasts.register("hematic_riposte", AnimusEchoCasts::riposte);
 		EchoCasts.register("summon_avatar", ctx -> avatar(ctx, 1));
 		EchoCasts.register("summon_avatar_arms", ctx -> avatar(ctx, 2));
@@ -128,6 +130,28 @@ final class AnimusEchoCasts {
 		Vec3 face = ctx.ahead(0.9).add(0, ctx.scaled(0.8), 0);
 		EchoFx.blood(BloodFlowPacket.Style.LIVING, ctx.hands(), face, 24);
 		EchoScheduler.later(6, () -> EchoFx.cue(Form.THREAD, ctx.hands(), face, ctx.scaled(0.25), 12));
+	}
+
+	/** Blood pooled at the figure's feet, then a crest rolling away ahead of it, a wave a step. */
+	private static void hematicTide(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 gather = ctx.ahead(0.9);
+		EchoFx.blood(BloodFlowPacket.Style.LIVING, ctx.hands(), gather, 24);
+		for (int step = 0; step < 3; step++) {
+			double out = 1.6 + step * 1.2;
+			EchoScheduler.later(12 + step * 5, () -> {
+				Vec3 front = ctx.ahead(out);
+				EchoFx.cue(Form.ANIMUS_IMPACT, front, front.add(ctx.forward()), ctx.scaled(0.9 + 0.2 * out / 4.0), 12);
+			});
+		}
+	}
+
+	/** A slab of blood stood up out of the floor before the figure, fed from its hands. */
+	private static void hematicSlab(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 foot = ctx.ahead(1.6);
+		EchoFx.blood(BloodFlowPacket.Style.LIVING, ctx.hands(), foot, 18);
+		EchoScheduler.later(8, () -> EchoFx.cue(Form.ANIMUS_CONJURE, foot, foot.add(0, ctx.scaled(1.4), 0), ctx.scaled(0.9), 24, 1));
 	}
 
 	/** The parry stance, a claw of blood across the blade, and the strike it returns. */

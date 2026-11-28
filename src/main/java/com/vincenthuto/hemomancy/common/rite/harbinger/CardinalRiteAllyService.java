@@ -103,7 +103,7 @@ public final class CardinalRiteAllyService {
 			caster.displayClientMessage(Component.translatable("message.hemomancy.cardinal_rite_ally_service.that_rite_station_has_no_safe").withStyle(ChatFormatting.DARK_RED), true);
 			return true;
 		}
-		if (((ProfessionalHarbingerEntity) npc).isSuccessor()) CardinalRiteNpcTravel.remember(level, rite, mob);
+		CardinalRiteNpcTravel.remember(level, rite, mob);
 		rite.assignAlly(npc.getUUID(), next);
 		directToStation(level, rite, mob, next);
 		caster.displayClientMessage(HemoText.translatable("message.hemomancy.cardinal_rite_ally_service.assigned_as",
@@ -200,10 +200,13 @@ public final class CardinalRiteAllyService {
         }
     }
 
+	/**
+	 * Only a successor of the line holds a rite station (NQ-10-5 A, 2026-11-25). A Harbinger pledged from an outpost
+	 * is a pool bond: it stays at its outpost and never takes a station, so a vacancy can't open there.
+	 */
 	private static boolean eligibleNpcHelper(Entity entity, Bloodline line) {
-		if (line == null || !(entity instanceof ProfessionalHarbingerEntity npc)
-				|| !npc.isAlive() || !line.hasNpcMember(npc.getUUID())) return false;
-		return !npc.isSuccessor() || SuccessionResidents.helper(npc);
+		return line != null && entity instanceof ProfessionalHarbingerEntity npc && npc.isAlive()
+				&& line.hasNpcMember(npc.getUUID()) && SuccessionResidents.helper(npc);
 	}
 
 	public static boolean hasRequiredHelperCount(int available, int required) {
@@ -211,12 +214,20 @@ public final class CardinalRiteAllyService {
 	}
 
 	public static boolean hasRequiredHelpers(ServerLevel level, ActiveCardinalRite rite) {
+		return hasRequiredHelperCount(availableHelpers(level, rite), requiredHelpers(level, rite));
+	}
+
+	/** Helpers the rite's recipe asks for; 0 when it has no ceremony. */
+	public static int requiredHelpers(ServerLevel level, ActiveCardinalRite rite) {
 		CardinalRiteRecipe recipe = CardinalRiteRecipe.getRiteByLocation(level, rite.getRecipeId());
-		if (recipe == null || recipe.getCeremony() == null) return true;
-		long available = rite.getAllyRoles().keySet().stream()
+		return recipe == null || recipe.getCeremony() == null ? 0 : recipe.getCeremony().requiredHelpers();
+	}
+
+	/** Assigned helpers standing at their stations now. */
+	public static int availableHelpers(ServerLevel level, ActiveCardinalRite rite) {
+		return (int) rite.getAllyRoles().keySet().stream()
 				.filter(ally -> isAvailable(level, rite, ally))
 				.count();
-		return hasRequiredHelperCount((int) available, recipe.getCeremony().requiredHelpers());
 	}
 
 	public static boolean tryCorrectMiss(ServerLevel level, ActiveCardinalRite rite) {

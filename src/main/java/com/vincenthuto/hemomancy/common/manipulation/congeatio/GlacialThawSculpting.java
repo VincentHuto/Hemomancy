@@ -51,6 +51,12 @@ public final class GlacialThawSculpting implements VerbSculpting {
 		return target instanceof VerbTarget.Block block && thawable(block.state()) && !StrandSculpting.takesBlood(player.level(), block);
 	}
 
+	/** Unasked (blood moveset, stage 2), the same as selected: its own ice, ice and frosted ice. */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	static boolean thawable(BlockState state) {
 		return state.is(BlockInit.frozen_cruor.get()) || state.is(Blocks.ICE) || state.is(Blocks.FROSTED_ICE);
 	}

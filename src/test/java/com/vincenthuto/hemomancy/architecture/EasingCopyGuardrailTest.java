@@ -35,7 +35,11 @@ class EasingCopyGuardrailTest {
 			"src/main/java/com/vincenthuto/hemomancy/client/render/cinematic/BossSceneTracks.java#keys",
 			"Smoothstep segments through scene keys with no carried velocity; not the Catmull-Rom of HemoEasing",
 			"src/main/java/com/vincenthuto/hemomancy/client/data/MycophantIntroClientState.java#keys",
-			"Delegates to BossSceneTracks.keys");
+			"Delegates to BossSceneTracks.keys",
+			"src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/MovesetReadouts.java#clamp",
+			"A readout's share: a non-finite value reads as an empty fill rather than a full one",
+			"src/main/java/com/vincenthuto/hemomancy/common/manipulation/lux/LuxFocusRules.java#clamp",
+			"Lux's focus heat held to [0, FULL], a non-finite heat reading as cold");
 
 	private static final Pattern EASING_DECLARATION = Pattern.compile(
 			"\\b(?:float|double)\\s+(smoothstep|smoothStep|smooth|smootherstep|lerp|clamp01)\\s*\\(");

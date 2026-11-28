@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 
+import javax.annotation.Nullable;
+
 public class HematicCommandManip extends BloodManipulation {
 	private final boolean impressment;
 
@@ -26,7 +28,34 @@ public class HematicCommandManip extends BloodManipulation {
 		this.impressment = impressment;
 	}
 
+	/** The body a gesture's cast is given (blood moveset, stage 3: the Command family's heavy), or null. */
+	@Nullable private static LivingEntity given;
+
+	/**
+	 * This command cast on {@code target} rather than on the first body along the look, through its own price, cooldown
+	 * and Temper: the Command family's quick release Rebukes the read body, and its accent Impresses the puppet. False
+	 * when it is not known, cools, the body may not take it, or a gate refused it.
+	 */
+	public boolean castOn(ServerPlayer player, LivingEntity target) {
+		if (target == null || !ready(player)) return false;
+		given = target;
+		try {
+			return tryPerformAction(player, player.level(), player.getMainHandItem(), player.blockPosition(), 0.0F);
+		} finally {
+			given = null;
+		}
+	}
+
+	/** Whether {@link #castOn} may be tried now: the command known and not cooling. */
+	public boolean ready(ServerPlayer player) {
+		return com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.knows(player, this) && !isOnCooldown(player);
+	}
+
 	private LivingEntity target(Player player) {
+		if (given != null) {
+			return given.isAlive() && HematicCommandManager.canCommand(given)
+					&& com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper.canHarm(player, given) ? given : null;
+		}
 		EntityHitResult hit = DeadlyGazeManip.rayTraceEntities(player, 24,
 				entity -> entity instanceof Mob && entity.isAlive());
 		return hit != null && hit.getEntity() instanceof LivingEntity living

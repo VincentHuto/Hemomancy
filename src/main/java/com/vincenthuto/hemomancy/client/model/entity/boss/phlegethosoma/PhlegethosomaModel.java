@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.client.model.entity.boss.phlegethosoma;
 
+import com.vincenthuto.hemomancy.common.util.HemoEasing;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.Hemomancy;
@@ -67,10 +68,10 @@ public final class PhlegethosomaModel extends EntityModel<PhlegethosomaEntity> {
         boolean swimmingPose = swimming || entity.isBreachAttack();
         boolean ruptured = entity.phase() == 3;
         float movement = swimmingPose ? Mth.clamp(entity.swimAmount(), 0, 1) : Mth.clamp(limbAmount * 2, 0, .6F);
-        float followThrough = 1 - ease(entity.deathTime / 20F);
+        float followThrough = 1 - HemoEasing.smoothstep(entity.deathTime / 20F);
         float thrust = switch (action) {
             case LUNGE -> pulse(time, 14, 20, 28, 39);
-            case BREACH -> 1 - ease(time / PhlegethosomaBreachRules.TIMELINE.active());
+            case BREACH -> 1 - HemoEasing.smoothstep(time / PhlegethosomaBreachRules.TIMELINE.active());
             default -> 0;
         };
 
@@ -121,12 +122,12 @@ public final class PhlegethosomaModel extends EntityModel<PhlegethosomaEntity> {
 
         switch (action) {
             case SUCTION_WINDUP -> {
-                gape = .9F * ease(time / PhlegethosomaCombatRules.suction(phase).windup());
+                gape = .9F * HemoEasing.smoothstep(time / PhlegethosomaCombatRules.suction(phase).windup());
                 pressure += gape * .07F;
             }
             case SUCTION_ACTIVE -> {
                 int duration = PhlegethosomaCombatRules.suction(phase).active();
-                gape = (.9F + Mth.sin(time * .5F) * .08F) * (1 - ease((time - duration + 8) / 8));
+                gape = (.9F + Mth.sin(time * .5F) * .08F) * (1 - HemoEasing.smoothstep((time - duration + 8) / 8));
                 reach = .8F * gape;
                 pressure += gape * .08F;
             }
@@ -146,14 +147,14 @@ public final class PhlegethosomaModel extends EntityModel<PhlegethosomaEntity> {
                 pressure += .13F * pulse(time, 0, 20, 23, 36) - .07F * pulse(time, 24, 36, 38, 50);
                 reach = gape * .9F;
             }
-            case DIVE -> gape = -.25F * ease(time / 12);
+            case DIVE -> gape = -.25F * HemoEasing.smoothstep(time / 12);
             case BREACH -> {
                 gape = .85F * pulse(time, 0, 5, 13, PhlegethosomaBreachRules.TIMELINE.active());
                 reach = gape * 1.2F;
             }
             case LUNGE -> gape = .7F * pulse(time, 12, 20, 28, 36);
             case STAGGERED -> {
-                head.zRot += Mth.sin(time * .8F) * .18F * (1 - ease(time / PhlegethosomaCombatRules.STAGGER_TICKS));
+                head.zRot += Mth.sin(time * .8F) * .18F * (1 - HemoEasing.smoothstep(time / PhlegethosomaCombatRules.STAGGER_TICKS));
                 gape = -.25F * pulse(time, 0, 6, 12, 24);
             }
             default -> { }
@@ -169,12 +170,7 @@ public final class PhlegethosomaModel extends EntityModel<PhlegethosomaEntity> {
     }
 
     private static float pulse(float time, float start, float peak, float hold, float end) {
-        return ease((time - start) / (peak - start)) * (1 - ease((time - hold) / (end - hold)));
-    }
-
-    private static float ease(float progress) {
-        float t = Mth.clamp(progress, 0, 1);
-        return t * t * (3 - 2 * t);
+        return HemoEasing.smoothstep((time - start) / (peak - start)) * (1 - HemoEasing.smoothstep((time - hold) / (end - hold)));
     }
 
     @Override

@@ -9,7 +9,7 @@ Review pass 2026-11-13. Nothing here is built. Source: `docs/Open Questions.md`.
 | T1 | Built (P02, B15). B15 added the Ringmaster to the tag (D-33), made rite sacrifices and `puppet_attention_immune` read it (NQ-07-3) and flipped the GameTest. Left: one line in `AGENTS.md`. |
 | T2 | Built (P02, B15). B15 moved the burrow gate and idle threshold into `VesperCombatRules` with tests. The `LORE_REFERENCE.md` line already read 60%. |
 | T3 | Built (P02). |
-| T4 | Built (P02). Left: a live GameTest for the Vesper victory experience. Skipped in B15: the GameTest servers load no Chamber of Will and `completeVictory` refuses an owner outside it. |
+| T4 | Built (P02). 2026-11-25: the live GameTest is built now that the test grid loads the Chamber of Will. `VesperOrdealRecoveryGameTests.vesperVictoryGivesItsExperienceSealsTheBloomAndBringsTheOwnerHome` (combined gate, required) and the playthrough's `vesperOrdeal` enter the ordeal for real and win it: 180 experience, the Bloom sealed, `vesper_defeated`, the first Memory delivered, the owner home. The source assertion on the 180 in `EndgameBossRewardResourceTest` was dropped. |
 | T5 | Built (P02). `mycophantYieldLogout` is required and passes. |
 | T6 | Built (B15): rematch owed flag, `shouldRearmRematch`, `mycophantRematchLine` required and passing. |
 | T7 | Done (B15): stills in `build/build2/B15-shots/` with `index.txt`. The owner's look is owed. |

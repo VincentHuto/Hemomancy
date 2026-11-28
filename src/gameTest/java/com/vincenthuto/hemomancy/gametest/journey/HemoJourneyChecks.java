@@ -80,7 +80,8 @@ public final class HemoJourneyChecks {
 			}
 			case FIRST_BLOODCRAFT_PROOFS -> {
 				var progress = FirstBloodcraftAssignment.progress(player);
-				require(unmet, progress.absorbedMl() >= 500.0D, "Absorb 500 mL of blood for First Bloodcraft.");
+				require(unmet, progress.absorptionDone(),
+						"Absorb " + FirstBloodcraftAssignment.PROOF_ML + " mL of blood for First Bloodcraft.");
 				require(unmet, progress.venousStoneProjected(), "Project Venous Stone for First Bloodcraft.");
 				require(unmet, outputPresent(player, stage, origin, claimOutputs),
 						"No attributable Venous Stone was produced after preparation.");

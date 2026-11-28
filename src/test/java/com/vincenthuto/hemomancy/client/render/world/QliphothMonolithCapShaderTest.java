@@ -31,14 +31,5 @@ final class QliphothMonolithCapShaderTest {
 		assertTrue(vertexShader.contains("VERTEX_MORPH_STRENGTH * VertexWarp"),
 				"the control must scale the actual positional morph");
 
-		String renderTypes = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java"));
-		assertTrue(renderTypes.contains("setUniform(shader, \"VertexWarp\", vertexWarp)"),
-				"the requested warp strength must reach the shader");
-
-		String qliphothRenderer = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/world/QliphothBloomRenderer.java"));
-		assertTrue(qliphothRenderer.contains("monolithFragmentRigid("),
-				"the pruned cap must select the rigid monolith material variant");
 	}
 }

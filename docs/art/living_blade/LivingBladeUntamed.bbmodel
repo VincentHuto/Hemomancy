@@ -1,0 +1,7549 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "LivingBladeUntamed",
+  "model_identifier": "LivingBladeUntamed",
+  "modded_entity_entity_class": "",
+  "modded_entity_version": "1.17",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    4,
+    4,
+    1.5
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 128,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Flesh lip 01",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.16,
+        5.8,
+        -0.459
+      ],
+      "to": [
+        0.12,
+        12.8,
+        0.441
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0
+      ],
+      "uv_offset": [
+        29,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29.9,
+            1.9,
+            30.18,
+            8.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            1.9,
+            29.9,
+            8.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31.08,
+            1.9,
+            31.36,
+            8.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30.18,
+            1.9,
+            31.08,
+            8.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30.18,
+            1.9,
+            29.9,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30.46,
+            1,
+            30.18,
+            1.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "78a9bef1-7392-42bb-9333-567826bd7c90"
+    },
+    {
+      "name": "Flesh lip 02",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.39592,
+        12.55588,
+        -0.441
+      ],
+      "to": [
+        -0.11592,
+        19.55588,
+        0.459
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0
+      ],
+      "uv_offset": [
+        34,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34.9,
+            1.9,
+            35.18,
+            8.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            1.9,
+            34.9,
+            8.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36.08,
+            1.9,
+            36.36,
+            8.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35.18,
+            1.9,
+            36.08,
+            8.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35.18,
+            1.9,
+            34.9,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35.46,
+            1,
+            35.18,
+            1.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5f9753bc-94f1-4126-8e09-32e6964c1ea5"
+    },
+    {
+      "name": "Recessed fuller 01",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.87,
+        5.8,
+        -0.249
+      ],
+      "to": [
+        -0.16,
+        12.8,
+        0.231
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0
+      ],
+      "uv_offset": [
+        39,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39.48,
+            1.48,
+            40.19,
+            8.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            1.48,
+            39.48,
+            8.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            40.67,
+            1.48,
+            41.38,
+            8.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40.19,
+            1.48,
+            40.67,
+            8.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40.19,
+            1.48,
+            39.48,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40.9,
+            1,
+            40.19,
+            1.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "32cbca76-bc6f-4300-95d6-7c05bafec5ee"
+    },
+    {
+      "name": "Recessed fuller 02",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.10592,
+        12.55588,
+        -0.231
+      ],
+      "to": [
+        -0.39592,
+        19.55588,
+        0.249
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0
+      ],
+      "uv_offset": [
+        44,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            44.48,
+            1.48,
+            45.19,
+            8.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            1.48,
+            44.48,
+            8.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45.67,
+            1.48,
+            46.38,
+            8.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            45.19,
+            1.48,
+            45.67,
+            8.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            45.19,
+            1.48,
+            44.48,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45.9,
+            1,
+            45.19,
+            1.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b351f389-85c5-4436-87f8-0edf28786e18"
+    },
+    {
+      "name": "Flesh lip backing 01",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.11,
+        5.8,
+        -0.169
+      ],
+      "to": [
+        0.54,
+        12.8,
+        0.151
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0
+      ],
+      "uv_offset": [
+        49,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49.32,
+            1.32,
+            49.75,
+            8.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            1.32,
+            49.32,
+            8.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50.07,
+            1.32,
+            50.5,
+            8.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49.75,
+            1.32,
+            50.07,
+            8.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49.75,
+            1.32,
+            49.32,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50.18,
+            1,
+            49.75,
+            1.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c250ea3e-0010-4891-93f6-5d6023ff3a9f"
+    },
+    {
+      "name": "Flesh lip backing 02",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.12592,
+        12.55588,
+        -0.151
+      ],
+      "to": [
+        0.30408,
+        19.55588,
+        0.169
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0
+      ],
+      "uv_offset": [
+        53,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53.32,
+            1.32,
+            53.75,
+            8.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            1.32,
+            53.32,
+            8.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54.07,
+            1.32,
+            54.5,
+            8.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53.75,
+            1.32,
+            54.07,
+            8.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53.75,
+            1.32,
+            53.32,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54.18,
+            1,
+            53.75,
+            1.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0c7b850b-be27-47c0-ad68-0c220c8d7d07"
+    },
+    {
+      "name": "Hematic iron core 01",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.39,
+        5.8,
+        -0.129
+      ],
+      "to": [
+        1.03,
+        12.8,
+        0.111
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0
+      ],
+      "uv_offset": [
+        57,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57.24,
+            1.24,
+            57.88,
+            8.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            57,
+            1.24,
+            57.24,
+            8.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58.12,
+            1.24,
+            58.76,
+            8.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            57.88,
+            1.24,
+            58.12,
+            8.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            57.88,
+            1.24,
+            57.24,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58.52,
+            1,
+            57.88,
+            1.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2b2d0249-f21a-41cc-9558-d6438ae4ce39"
+    },
+    {
+      "name": "Hematic iron core 02",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.15408,
+        12.55588,
+        -0.111
+      ],
+      "to": [
+        0.79408,
+        19.55588,
+        0.129
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0
+      ],
+      "uv_offset": [
+        61,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.24,
+            1.24,
+            61.88,
+            8.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            1.24,
+            61.24,
+            8.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62.12,
+            1.24,
+            62.76,
+            8.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            61.88,
+            1.24,
+            62.12,
+            8.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            61.88,
+            1.24,
+            61.24,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.52,
+            1,
+            61.88,
+            1.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5fa5bdee-6087-4ebc-a988-ed9b62fc2067"
+    },
+    {
+      "name": "Flesh lip 01 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.05793,
+        5.8,
+        0.52438
+      ],
+      "to": [
+        0.56987,
+        12.8,
+        0.68438
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        20.34646,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0.60438
+      ],
+      "uv_offset": [
+        65,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            65.16,
+            1.16,
+            65.67194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            65,
+            1.16,
+            65.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            65.83194,
+            1.16,
+            66.34388,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            65.67194,
+            1.16,
+            65.83194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            65.67194,
+            1.16,
+            65.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            66.18388,
+            1,
+            65.67194,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f9ad8a80-5348-4363-b161-dd0d19da89ca"
+    },
+    {
+      "name": "Flesh lip 01 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.05793,
+        5.8,
+        -0.70237
+      ],
+      "to": [
+        0.56987,
+        12.8,
+        -0.54238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -20.34646,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        -0.62237
+      ],
+      "uv_offset": [
+        69,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            69.16,
+            1.16,
+            69.67194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            69,
+            1.16,
+            69.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            69.83194,
+            1.16,
+            70.34388,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            69.67194,
+            1.16,
+            69.83194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            69.67194,
+            1.16,
+            69.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70.18388,
+            1,
+            69.67194,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8f2865fd-3e33-453e-b853-59f2f62158f2"
+    },
+    {
+      "name": "Hematic iron edge 01 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.4995,
+        5.8,
+        0.3741
+      ],
+      "to": [
+        1.23004,
+        12.8,
+        0.5341
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        13.61776,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0.4541
+      ],
+      "uv_offset": [
+        73,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            73.16,
+            1.16,
+            73.89054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            73,
+            1.16,
+            73.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            74.05054,
+            1.16,
+            74.78107,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            73.89054,
+            1.16,
+            74.05054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            73.89054,
+            1.16,
+            73.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            74.62107,
+            1,
+            73.89054,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "dbaf5731-849d-4b25-9dc2-8596c228c437"
+    },
+    {
+      "name": "Hematic iron edge 01 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.4995,
+        5.8,
+        -0.5521
+      ],
+      "to": [
+        1.23004,
+        12.8,
+        -0.3921
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -13.61776,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        -0.4721
+      ],
+      "uv_offset": [
+        77,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            77.16,
+            1.16,
+            77.89054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            77,
+            1.16,
+            77.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            78.05054,
+            1.16,
+            78.78107,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            77.89054,
+            1.16,
+            78.05054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            77.89054,
+            1.16,
+            77.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            78.62107,
+            1,
+            77.89054,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f2730a2e-3f1f-4e4a-bb65-ed8199788aa1"
+    },
+    {
+      "name": "Flesh lip 02 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.17799,
+        12.55588,
+        0.54238
+      ],
+      "to": [
+        0.33395,
+        19.55588,
+        0.70238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        20.34646,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0.62238
+      ],
+      "uv_offset": [
+        81,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            81.16,
+            1.16,
+            81.67194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            81,
+            1.16,
+            81.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            81.83194,
+            1.16,
+            82.34388,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            81.67194,
+            1.16,
+            81.83194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            81.67194,
+            1.16,
+            81.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            82.18388,
+            1,
+            81.67194,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f60cac3d-d706-4852-917d-ae4b207ffec8"
+    },
+    {
+      "name": "Flesh lip 02 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.17799,
+        12.55588,
+        -0.68437
+      ],
+      "to": [
+        0.33395,
+        19.55588,
+        -0.52437
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -20.34646,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        -0.60437
+      ],
+      "uv_offset": [
+        85,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            85.16,
+            1.16,
+            85.67194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            85,
+            1.16,
+            85.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            85.83194,
+            1.16,
+            86.34388,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85.67194,
+            1.16,
+            85.83194,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            85.67194,
+            1.16,
+            85.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86.18388,
+            1,
+            85.67194,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "77d7a8e7-52a5-4167-bed4-24fe113ddab5"
+    },
+    {
+      "name": "Hematic iron edge 02 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.26358,
+        12.55588,
+        0.3921
+      ],
+      "to": [
+        0.99412,
+        19.55588,
+        0.5521
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        13.61776,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0.4721
+      ],
+      "uv_offset": [
+        89,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89.16,
+            1.16,
+            89.89054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            1.16,
+            89.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            90.05054,
+            1.16,
+            90.78107,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89.89054,
+            1.16,
+            90.05054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89.89054,
+            1.16,
+            89.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            90.62107,
+            1,
+            89.89054,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b0168f21-355b-4c35-aefb-832bdd5a7498"
+    },
+    {
+      "name": "Hematic iron edge 02 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.26358,
+        12.55588,
+        -0.5341
+      ],
+      "to": [
+        0.99412,
+        19.55588,
+        -0.3741
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -13.61776,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        -0.4541
+      ],
+      "uv_offset": [
+        93,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            93.16,
+            1.16,
+            93.89054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            93,
+            1.16,
+            93.16,
+            8.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            94.05054,
+            1.16,
+            94.78107,
+            8.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            93.89054,
+            1.16,
+            94.05054,
+            8.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            93.89054,
+            1.16,
+            93.16,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            94.62107,
+            1,
+            93.89054,
+            1.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "16fe02fe-ee5c-45db-8f5a-9843172e754a"
+    },
+    {
+      "name": "Flesh lip 03",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.04213,
+        19.30662,
+        -0.459
+      ],
+      "to": [
+        0.23787,
+        25.30662,
+        0.441
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0
+      ],
+      "uv_offset": [
+        113,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            113.9,
+            1.9,
+            114.18,
+            7.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            113,
+            1.9,
+            113.9,
+            7.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            115.08,
+            1.9,
+            115.36,
+            7.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            114.18,
+            1.9,
+            115.08,
+            7.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            114.18,
+            1.9,
+            113.9,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            114.46,
+            1,
+            114.18,
+            1.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1b44de58-fee8-4b28-a65d-9e9ea81b3f5c"
+    },
+    {
+      "name": "Flesh lip 04",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.75951,
+        25.01056,
+        -0.441
+      ],
+      "to": [
+        1.03951,
+        31.01056,
+        0.459
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0
+      ],
+      "uv_offset": [
+        118,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            118.9,
+            1.9,
+            119.18,
+            7.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            118,
+            1.9,
+            118.9,
+            7.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            120.08,
+            1.9,
+            120.36,
+            7.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            119.18,
+            1.9,
+            120.08,
+            7.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            119.18,
+            1.9,
+            118.9,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            119.46,
+            1,
+            119.18,
+            1.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "39e54aba-0ad2-4f6e-a9ba-ba7fe28b85ca"
+    },
+    {
+      "name": "Recessed fuller 03",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.75213,
+        19.30662,
+        -0.249
+      ],
+      "to": [
+        -0.04213,
+        25.30662,
+        0.231
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0
+      ],
+      "uv_offset": [
+        123,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            123.48,
+            1.48,
+            124.19,
+            7.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            123,
+            1.48,
+            123.48,
+            7.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            124.67,
+            1.48,
+            125.38,
+            7.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            124.19,
+            1.48,
+            124.67,
+            7.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            124.19,
+            1.48,
+            123.48,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            124.9,
+            1,
+            124.19,
+            1.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "75895023-09e0-4d1e-901b-4bb7014519ac"
+    },
+    {
+      "name": "Recessed fuller 04",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.04951,
+        25.01056,
+        -0.231
+      ],
+      "to": [
+        0.75951,
+        31.01056,
+        0.249
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0
+      ],
+      "uv_offset": [
+        113,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            113.48,
+            10.48,
+            114.19,
+            16.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            113,
+            10.48,
+            113.48,
+            16.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            114.67,
+            10.48,
+            115.38,
+            16.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            114.19,
+            10.48,
+            114.67,
+            16.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            114.19,
+            10.48,
+            113.48,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            114.9,
+            10,
+            114.19,
+            10.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bdb394bf-e7a5-4606-ba0a-f0e731c8eed6"
+    },
+    {
+      "name": "Flesh lip backing 03",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.22787,
+        19.30662,
+        -0.169
+      ],
+      "to": [
+        0.65787,
+        25.30662,
+        0.151
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0
+      ],
+      "uv_offset": [
+        118,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            118.32,
+            10.32,
+            118.75,
+            16.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            118,
+            10.32,
+            118.32,
+            16.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            119.07,
+            10.32,
+            119.5,
+            16.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            118.75,
+            10.32,
+            119.07,
+            16.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            118.75,
+            10.32,
+            118.32,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            119.18,
+            10,
+            118.75,
+            10.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d554b26d-6b8a-4b3b-a802-d98000a84fac"
+    },
+    {
+      "name": "Flesh lip backing 04",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.02951,
+        25.01056,
+        -0.151
+      ],
+      "to": [
+        1.45951,
+        31.01056,
+        0.169
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0
+      ],
+      "uv_offset": [
+        122,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            122.32,
+            10.32,
+            122.75,
+            16.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            122,
+            10.32,
+            122.32,
+            16.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            123.07,
+            10.32,
+            123.5,
+            16.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            122.75,
+            10.32,
+            123.07,
+            16.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            122.75,
+            10.32,
+            122.32,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            123.18,
+            10,
+            122.75,
+            10.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "af392fdc-014f-4e58-8c98-510429dd6aa3"
+    },
+    {
+      "name": "Hematic iron core 03",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.50787,
+        19.30662,
+        -0.129
+      ],
+      "to": [
+        1.14787,
+        25.30662,
+        0.111
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0
+      ],
+      "uv_offset": [
+        29,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29.24,
+            11.24,
+            29.88,
+            17.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            11.24,
+            29.24,
+            17.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30.12,
+            11.24,
+            30.76,
+            17.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29.88,
+            11.24,
+            30.12,
+            17.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29.88,
+            11.24,
+            29.24,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30.52,
+            11,
+            29.88,
+            11.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "05dc6114-1878-4ffd-ae3d-ca928bbeda65"
+    },
+    {
+      "name": "Hematic iron core 04",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.30951,
+        25.01056,
+        -0.111
+      ],
+      "to": [
+        1.94951,
+        31.01056,
+        0.129
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0
+      ],
+      "uv_offset": [
+        33,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33.24,
+            11.24,
+            33.88,
+            17.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            33,
+            11.24,
+            33.24,
+            17.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34.12,
+            11.24,
+            34.76,
+            17.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            33.88,
+            11.24,
+            34.12,
+            17.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33.88,
+            11.24,
+            33.24,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34.52,
+            11,
+            33.88,
+            11.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "63f8f28f-4db3-4a24-8968-697de081c1af"
+    },
+    {
+      "name": "Flesh lip 03 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.1758,
+        19.30662,
+        0.52438
+      ],
+      "to": [
+        0.68774,
+        25.30662,
+        0.68438
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        20.34646,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0.60438
+      ],
+      "uv_offset": [
+        37,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37.16,
+            11.16,
+            37.67194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            11.16,
+            37.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37.83194,
+            11.16,
+            38.34388,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37.67194,
+            11.16,
+            37.83194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37.67194,
+            11.16,
+            37.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38.18388,
+            11,
+            37.67194,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5ccaa181-5d94-4987-8fe7-1de34e06cc6f"
+    },
+    {
+      "name": "Flesh lip 03 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.1758,
+        19.30662,
+        -0.70237
+      ],
+      "to": [
+        0.68774,
+        25.30662,
+        -0.54238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -20.34646,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        -0.62237
+      ],
+      "uv_offset": [
+        41,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41.16,
+            11.16,
+            41.67194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            11.16,
+            41.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41.83194,
+            11.16,
+            42.34388,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            41.67194,
+            11.16,
+            41.83194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            41.67194,
+            11.16,
+            41.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42.18388,
+            11,
+            41.67194,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a47791e7-5332-4c23-8feb-aea33ac4f016"
+    },
+    {
+      "name": "Hematic iron edge 03 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.61737,
+        19.30662,
+        0.3741
+      ],
+      "to": [
+        1.34791,
+        25.30662,
+        0.5341
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        13.61776,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0.4541
+      ],
+      "uv_offset": [
+        45,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45.16,
+            11.16,
+            45.89054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            45,
+            11.16,
+            45.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46.05054,
+            11.16,
+            46.78107,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            45.89054,
+            11.16,
+            46.05054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            45.89054,
+            11.16,
+            45.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46.62107,
+            11,
+            45.89054,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3f0c9a8c-64de-4184-ab88-3b477b19afc8"
+    },
+    {
+      "name": "Hematic iron edge 03 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.61737,
+        19.30662,
+        -0.5521
+      ],
+      "to": [
+        1.34791,
+        25.30662,
+        -0.3921
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -13.61776,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        -0.4721
+      ],
+      "uv_offset": [
+        49,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49.16,
+            11.16,
+            49.89054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            11.16,
+            49.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50.05054,
+            11.16,
+            50.78107,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49.89054,
+            11.16,
+            50.05054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49.89054,
+            11.16,
+            49.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50.62107,
+            11,
+            49.89054,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f7ce08f8-e0d8-487f-8f7f-8a0e0eb835d1"
+    },
+    {
+      "name": "Flesh lip 04 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.97744,
+        25.01056,
+        0.54238
+      ],
+      "to": [
+        1.48938,
+        31.01056,
+        0.70238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        20.34646,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0.62238
+      ],
+      "uv_offset": [
+        53,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53.16,
+            11.16,
+            53.67194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            11.16,
+            53.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53.83194,
+            11.16,
+            54.34388,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53.67194,
+            11.16,
+            53.83194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53.67194,
+            11.16,
+            53.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54.18388,
+            11,
+            53.67194,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "370453a8-42db-4f06-a12f-88f58c042a9d"
+    },
+    {
+      "name": "Flesh lip 04 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.97744,
+        25.01056,
+        -0.68437
+      ],
+      "to": [
+        1.48938,
+        31.01056,
+        -0.52437
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -20.34646,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        -0.60437
+      ],
+      "uv_offset": [
+        57,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57.16,
+            11.16,
+            57.67194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            57,
+            11.16,
+            57.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            57.83194,
+            11.16,
+            58.34388,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            57.67194,
+            11.16,
+            57.83194,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            57.67194,
+            11.16,
+            57.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58.18388,
+            11,
+            57.67194,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f39d7d3d-4590-48ee-9b8c-23040b1ff05f"
+    },
+    {
+      "name": "Hematic iron edge 04 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.41901,
+        25.01056,
+        0.3921
+      ],
+      "to": [
+        2.14955,
+        31.01056,
+        0.5521
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        13.61776,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0.4721
+      ],
+      "uv_offset": [
+        61,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.16,
+            11.16,
+            61.89054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            11.16,
+            61.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62.05054,
+            11.16,
+            62.78107,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            61.89054,
+            11.16,
+            62.05054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            61.89054,
+            11.16,
+            61.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.62107,
+            11,
+            61.89054,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5eb76f30-ba14-4b7f-ab87-2e234c730359"
+    },
+    {
+      "name": "Hematic iron edge 04 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.41901,
+        25.01056,
+        -0.5341
+      ],
+      "to": [
+        2.14955,
+        31.01056,
+        -0.3741
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -13.61776,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        -0.4541
+      ],
+      "uv_offset": [
+        65,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            65.16,
+            11.16,
+            65.89054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            65,
+            11.16,
+            65.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            66.05054,
+            11.16,
+            66.78107,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            65.89054,
+            11.16,
+            66.05054,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            65.89054,
+            11.16,
+            65.16,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            66.62107,
+            11,
+            65.89054,
+            11.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b523971b-dac5-4dae-8582-cb7d75db55dc"
+    },
+    {
+      "name": "Flesh lip 05",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.93368,
+        30.64469,
+        -0.459
+      ],
+      "to": [
+        2.19688,
+        35.64469,
+        0.441
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0
+      ],
+      "uv_offset": [
+        92,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            92.9,
+            11.9,
+            93.1632,
+            16.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            92,
+            11.9,
+            92.9,
+            16.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            94.0632,
+            11.9,
+            94.3264,
+            16.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            93.1632,
+            11.9,
+            94.0632,
+            16.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            93.1632,
+            11.9,
+            92.9,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            93.4264,
+            11,
+            93.1632,
+            11.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "76cedbc4-661b-4512-bc77-171ee91d92d8"
+    },
+    {
+      "name": "Recessed fuller 05",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.26628,
+        30.64469,
+        -0.249
+      ],
+      "to": [
+        1.93368,
+        35.64469,
+        0.231
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0
+      ],
+      "uv_offset": [
+        97,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            97.48,
+            11.48,
+            98.1474,
+            16.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            97,
+            11.48,
+            97.48,
+            16.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            98.6274,
+            11.48,
+            99.2948,
+            16.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            98.1474,
+            11.48,
+            98.6274,
+            16.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            98.1474,
+            11.48,
+            97.48,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            98.8148,
+            11,
+            98.1474,
+            11.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d7bb0a09-8907-43e7-9b98-341f9de37ff4"
+    },
+    {
+      "name": "Flesh lip backing 05",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.18748,
+        30.64469,
+        -0.169
+      ],
+      "to": [
+        2.59168,
+        35.64469,
+        0.151
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0
+      ],
+      "uv_offset": [
+        102,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            102.32,
+            11.32,
+            102.7242,
+            16.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            102,
+            11.32,
+            102.32,
+            16.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            103.0442,
+            11.32,
+            103.4484,
+            16.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            102.7242,
+            11.32,
+            103.0442,
+            16.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            102.7242,
+            11.32,
+            102.32,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            103.1284,
+            11,
+            102.7242,
+            11.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2d780f43-7c67-4543-b46f-4550a833fd75"
+    },
+    {
+      "name": "Hematic iron core 05",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.45068,
+        30.64469,
+        -0.129
+      ],
+      "to": [
+        3.05228,
+        35.64469,
+        0.111
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0
+      ],
+      "uv_offset": [
+        106,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            106.24,
+            11.24,
+            106.8416,
+            16.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            106,
+            11.24,
+            106.24,
+            16.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            107.0816,
+            11.24,
+            107.6832,
+            16.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            106.8416,
+            11.24,
+            107.0816,
+            16.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            106.8416,
+            11.24,
+            106.24,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            107.4432,
+            11,
+            106.8416,
+            11.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "12957e22-43fc-4063-a9ae-7bde74b008b7"
+    },
+    {
+      "name": "Flesh lip 05 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.14307,
+        30.64469,
+        0.52438
+      ],
+      "to": [
+        2.62811,
+        35.64469,
+        0.68438
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        21.52941,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0.60438
+      ],
+      "uv_offset": [
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.16,
+            12.16,
+            1.64504,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            12.16,
+            1.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.80504,
+            12.16,
+            2.29008,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.64504,
+            12.16,
+            1.80504,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1.64504,
+            12.16,
+            1.16,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2.13008,
+            12,
+            1.64504,
+            12.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6d49c504-8b20-4f49-9e95-bc2cf6fb85dd"
+    },
+    {
+      "name": "Flesh lip 05 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.14307,
+        30.64469,
+        -0.70237
+      ],
+      "to": [
+        2.62811,
+        35.64469,
+        -0.54238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -21.52941,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        -0.62237
+      ],
+      "uv_offset": [
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.16,
+            12.16,
+            5.64504,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            12.16,
+            5.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.80504,
+            12.16,
+            6.29008,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.64504,
+            12.16,
+            5.80504,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.64504,
+            12.16,
+            5.16,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.13008,
+            12,
+            5.64504,
+            12.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f02966b1-8471-426b-8f4d-bf9e4d2f6003"
+    },
+    {
+      "name": "Hematic iron edge 05 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.55721,
+        30.64469,
+        0.3741
+      ],
+      "to": [
+        3.24642,
+        35.64469,
+        0.5341
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        14.4516,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0.4541
+      ],
+      "uv_offset": [
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.16,
+            12.16,
+            9.84921,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            9,
+            12.16,
+            9.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.00921,
+            12.16,
+            10.69841,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            9.84921,
+            12.16,
+            10.00921,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9.84921,
+            12.16,
+            9.16,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.53841,
+            12,
+            9.84921,
+            12.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "db28174e-5154-467a-8b29-68e80b36f89a"
+    },
+    {
+      "name": "Hematic iron edge 05 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.55721,
+        30.64469,
+        -0.5521
+      ],
+      "to": [
+        3.24642,
+        35.64469,
+        -0.3921
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -14.4516,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        -0.4721
+      ],
+      "uv_offset": [
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.16,
+            12.16,
+            13.84921,
+            17.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            12.16,
+            13.16,
+            17.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14.00921,
+            12.16,
+            14.69841,
+            17.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13.84921,
+            12.16,
+            14.00921,
+            17.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13.84921,
+            12.16,
+            13.16,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14.53841,
+            12,
+            13.84921,
+            12.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9c939536-42ec-4bbe-aee8-8ed14b3f0833"
+    },
+    {
+      "name": "Flesh lip 06",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.27857,
+        35.1967,
+        -0.441
+      ],
+      "to": [
+        3.50817,
+        39.1967,
+        0.459
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0
+      ],
+      "uv_offset": [
+        76,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            76.9,
+            19.9,
+            77.1296,
+            23.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            76,
+            19.9,
+            76.9,
+            23.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            78.0296,
+            19.9,
+            78.2592,
+            23.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            77.1296,
+            19.9,
+            78.0296,
+            23.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            77.1296,
+            19.9,
+            76.9,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            77.3592,
+            19,
+            77.1296,
+            19.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e8236c3f-4a10-4cd4-bc72-5bf2dec74db5"
+    },
+    {
+      "name": "Recessed fuller 06",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.69637,
+        35.1967,
+        -0.231
+      ],
+      "to": [
+        3.27857,
+        39.1967,
+        0.249
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0
+      ],
+      "uv_offset": [
+        87,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            87.48,
+            19.48,
+            88.0622,
+            23.48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            87,
+            19.48,
+            87.48,
+            23.48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            88.5422,
+            19.48,
+            89.1244,
+            23.48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            88.0622,
+            19.48,
+            88.5422,
+            23.48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            88.0622,
+            19.48,
+            87.48,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            88.6444,
+            19,
+            88.0622,
+            19.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8f6d540e-0ebe-4c14-8c96-7d8c784509a4"
+    },
+    {
+      "name": "Flesh lip backing 06",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.49997,
+        35.1967,
+        -0.151
+      ],
+      "to": [
+        3.85257,
+        39.1967,
+        0.169
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0
+      ],
+      "uv_offset": [
+        119,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            119.32,
+            19.32,
+            119.6726,
+            23.32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            119,
+            19.32,
+            119.32,
+            23.32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            119.9926,
+            19.32,
+            120.3452,
+            23.32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            119.6726,
+            19.32,
+            119.9926,
+            23.32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            119.6726,
+            19.32,
+            119.32,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            120.0252,
+            19,
+            119.6726,
+            19.32
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a995f82a-328a-49f2-9598-6aff69fad2e6"
+    },
+    {
+      "name": "Hematic iron core 06",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.72957,
+        35.1967,
+        -0.111
+      ],
+      "to": [
+        4.25437,
+        39.1967,
+        0.129
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0
+      ],
+      "uv_offset": [
+        123,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            123.24,
+            19.24,
+            123.7648,
+            23.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            123,
+            19.24,
+            123.24,
+            23.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            124.0048,
+            19.24,
+            124.5296,
+            23.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            123.7648,
+            19.24,
+            124.0048,
+            23.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            123.7648,
+            19.24,
+            123.24,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            124.2896,
+            19,
+            123.7648,
+            19.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b7100945-df3e-48bb-9fd1-5e245f34be80"
+    },
+    {
+      "name": "Flesh lip 06 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.47175,
+        35.1967,
+        0.54238
+      ],
+      "to": [
+        3.90372,
+        39.1967,
+        0.70238
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        24.33418,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0.62238
+      ],
+      "uv_offset": [
+        1,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.16,
+            20.16,
+            1.59198,
+            24.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            20.16,
+            1.16,
+            24.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.75198,
+            20.16,
+            2.18396,
+            24.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.59198,
+            20.16,
+            1.75198,
+            24.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1.59198,
+            20.16,
+            1.16,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2.02396,
+            20,
+            1.59198,
+            20.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b8f6bfef-e9b4-44d7-9899-0d925d22f350"
+    },
+    {
+      "name": "Flesh lip 06 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.47175,
+        35.1967,
+        -0.68437
+      ],
+      "to": [
+        3.90372,
+        39.1967,
+        -0.52437
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -24.33418,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        -0.60437
+      ],
+      "uv_offset": [
+        5,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.16,
+            20.16,
+            5.59198,
+            24.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            20.16,
+            5.16,
+            24.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.75198,
+            20.16,
+            6.18396,
+            24.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.59198,
+            20.16,
+            5.75198,
+            24.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.59198,
+            20.16,
+            5.16,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.02396,
+            20,
+            5.59198,
+            20.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "93648445-9032-4b5a-b2ed-e4d6aed496ec"
+    },
+    {
+      "name": "Hematic iron edge 06 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.83091,
+        35.1967,
+        0.3921
+      ],
+      "to": [
+        4.43798,
+        39.1967,
+        0.5521
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        16.45878,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0.4721
+      ],
+      "uv_offset": [
+        9,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.16,
+            20.16,
+            9.76708,
+            24.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            9,
+            20.16,
+            9.16,
+            24.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9.92708,
+            20.16,
+            10.53415,
+            24.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            9.76708,
+            20.16,
+            9.92708,
+            24.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9.76708,
+            20.16,
+            9.16,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.37415,
+            20,
+            9.76708,
+            20.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3b72513d-edc9-4a4d-b4d1-a5d9aefe1770"
+    },
+    {
+      "name": "Hematic iron edge 06 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.83091,
+        35.1967,
+        -0.5341
+      ],
+      "to": [
+        4.43798,
+        39.1967,
+        -0.3741
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -16.45878,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        -0.4541
+      ],
+      "uv_offset": [
+        13,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.16,
+            20.16,
+            13.76708,
+            24.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            20.16,
+            13.16,
+            24.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13.92708,
+            20.16,
+            14.53415,
+            24.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13.76708,
+            20.16,
+            13.92708,
+            24.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13.76708,
+            20.16,
+            13.16,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14.37415,
+            20,
+            13.76708,
+            20.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8d9cd394-d894-4366-9406-8977b9b705db"
+    },
+    {
+      "name": "Flesh lip 07",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.55142,
+        38.6578,
+        -0.224
+      ],
+      "to": [
+        5.03242,
+        41.6578,
+        0.206
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        0
+      ],
+      "uv_offset": [
+        61,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.43,
+            26.43,
+            61.911,
+            29.43
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            26.43,
+            61.43,
+            29.43
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62.341,
+            26.43,
+            62.822,
+            29.43
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            61.911,
+            26.43,
+            62.341,
+            29.43
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            61.911,
+            26.43,
+            61.43,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.392,
+            26,
+            61.911,
+            26.43
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5549f444-1e58-4c8c-97b1-52105d89dc64"
+    },
+    {
+      "name": "Hematic iron core 07",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.03892,
+        38.6578,
+        -0.129
+      ],
+      "to": [
+        5.45492,
+        41.6578,
+        0.111
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        0
+      ],
+      "uv_offset": [
+        105,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            105.24,
+            26.24,
+            105.656,
+            29.24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            105,
+            26.24,
+            105.24,
+            29.24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            105.896,
+            26.24,
+            106.312,
+            29.24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            105.656,
+            26.24,
+            105.896,
+            29.24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            105.656,
+            26.24,
+            105.24,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            106.072,
+            26,
+            105.656,
+            26.24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "66f6e605-ba09-4929-98af-37463893267c"
+    },
+    {
+      "name": "Flesh lip 07 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.60118,
+        38.6578,
+        0.28918
+      ],
+      "to": [
+        5.12762,
+        41.6578,
+        0.44918
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        12.72949,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        0.36918
+      ],
+      "uv_offset": [
+        109,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            109.16,
+            26.16,
+            109.68644,
+            29.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            109,
+            26.16,
+            109.16,
+            29.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            109.84644,
+            26.16,
+            110.37288,
+            29.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            109.68644,
+            26.16,
+            109.84644,
+            29.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            109.68644,
+            26.16,
+            109.16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            110.21288,
+            26,
+            109.68644,
+            26.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e41e352e-430f-4b7c-af8b-f3d82124e46c"
+    },
+    {
+      "name": "Flesh lip 07 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.60118,
+        38.6578,
+        -0.46718
+      ],
+      "to": [
+        5.12762,
+        41.6578,
+        -0.30718
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -12.72949,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        -0.38718
+      ],
+      "uv_offset": [
+        113,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            113.16,
+            26.16,
+            113.68644,
+            29.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            113,
+            26.16,
+            113.16,
+            29.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            113.84644,
+            26.16,
+            114.37288,
+            29.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            113.68644,
+            26.16,
+            113.84644,
+            29.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            113.68644,
+            26.16,
+            113.16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            114.21288,
+            26,
+            113.68644,
+            26.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "20b9b44e-9138-4c03-8b80-bb83786e77b7"
+    },
+    {
+      "name": "Hematic iron edge 07 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.14009,
+        38.6578,
+        0.38703
+      ],
+      "to": [
+        5.63582,
+        41.6578,
+        0.54703
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        21.41508,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        0.46703
+      ],
+      "uv_offset": [
+        117,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            117.16,
+            26.16,
+            117.65573,
+            29.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            117,
+            26.16,
+            117.16,
+            29.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            117.81573,
+            26.16,
+            118.31145,
+            29.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            117.65573,
+            26.16,
+            117.81573,
+            29.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            117.65573,
+            26.16,
+            117.16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            118.15145,
+            26,
+            117.65573,
+            26.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b2d5cb65-fbce-4c84-98ff-a0555a41591b"
+    },
+    {
+      "name": "Hematic iron edge 07 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.14009,
+        38.6578,
+        -0.56503
+      ],
+      "to": [
+        5.63582,
+        41.6578,
+        -0.40503
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -21.41508,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        -0.48503
+      ],
+      "uv_offset": [
+        121,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            121.16,
+            26.16,
+            121.65573,
+            29.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            121,
+            26.16,
+            121.16,
+            29.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            121.81573,
+            26.16,
+            122.31145,
+            29.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            121.65573,
+            26.16,
+            121.81573,
+            29.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            121.65573,
+            26.16,
+            121.16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            122.15145,
+            26,
+            121.65573,
+            26.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6f0182e0-250d-4814-b95d-f44d6e9f85a3"
+    },
+    {
+      "name": "Flesh lip 08",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.01742,
+        41.02358,
+        -0.141
+      ],
+      "to": [
+        6.30302,
+        43.02358,
+        0.159
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        0
+      ],
+      "uv_offset": [
+        125,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            125.3,
+            26.3,
+            125.5856,
+            28.3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            125,
+            26.3,
+            125.3,
+            28.3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            125.8856,
+            26.3,
+            126.1712,
+            28.3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            125.5856,
+            26.3,
+            125.8856,
+            28.3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            125.5856,
+            26.3,
+            125.3,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            125.8712,
+            26,
+            125.5856,
+            26.3
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f08170fb-57b4-4e5e-96e0-410e812f009f"
+    },
+    {
+      "name": "Hematic iron core 08",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.24422,
+        41.02358,
+        -0.086
+      ],
+      "to": [
+        6.51302,
+        43.02358,
+        0.104
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        0
+      ],
+      "uv_offset": [
+        125,
+        31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            125.19,
+            31.19,
+            125.4588,
+            33.19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            125,
+            31.19,
+            125.19,
+            33.19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            125.6488,
+            31.19,
+            125.9176,
+            33.19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            125.4588,
+            31.19,
+            125.6488,
+            33.19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            125.4588,
+            31.19,
+            125.19,
+            31
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            125.7276,
+            31,
+            125.4588,
+            31.19
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "352310cf-0d50-463f-bcf1-e2fd88a8776f"
+    },
+    {
+      "name": "Flesh lip 08 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.0761,
+        41.02358,
+        0.27018
+      ],
+      "to": [
+        6.32056,
+        43.02358,
+        0.43018
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        19.10201,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        0.35018
+      ],
+      "uv_offset": [
+        34,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34.16,
+            32.16,
+            34.40446,
+            34.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            32.16,
+            34.16,
+            34.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34.56446,
+            32.16,
+            34.80892,
+            34.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34.40446,
+            32.16,
+            34.56446,
+            34.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34.40446,
+            32.16,
+            34.16,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34.64892,
+            32,
+            34.40446,
+            32.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1e36c3e3-2910-4f76-a1fd-66a95af70754"
+    },
+    {
+      "name": "Flesh lip 08 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.0761,
+        41.02358,
+        -0.41218
+      ],
+      "to": [
+        6.32056,
+        43.02358,
+        -0.25218
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -19.10201,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        -0.33218
+      ],
+      "uv_offset": [
+        37,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37.16,
+            32.16,
+            37.40446,
+            34.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            32.16,
+            37.16,
+            34.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37.56446,
+            32.16,
+            37.80892,
+            34.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37.40446,
+            32.16,
+            37.56446,
+            34.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37.40446,
+            32.16,
+            37.16,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37.64892,
+            32,
+            37.40446,
+            32.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fa362e0b-f771-4cce-be44-2a07b037d56b"
+    },
+    {
+      "name": "Hematic iron edge 08 obverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.33026,
+        41.02358,
+        0.33437
+      ],
+      "to": [
+        6.66497,
+        43.02358,
+        0.49437
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        27.00908,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        0.41437
+      ],
+      "uv_offset": [
+        40,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            40.16,
+            32.16,
+            40.4947,
+            34.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            32.16,
+            40.16,
+            34.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            40.6547,
+            32.16,
+            40.98941,
+            34.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40.4947,
+            32.16,
+            40.6547,
+            34.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40.4947,
+            32.16,
+            40.16,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40.82941,
+            32,
+            40.4947,
+            32.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2096f4ae-9844-4bed-be37-d9a98a9023ce"
+    },
+    {
+      "name": "Hematic iron edge 08 reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.33026,
+        41.02358,
+        -0.47637
+      ],
+      "to": [
+        6.66497,
+        43.02358,
+        -0.31637
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        -27.00908,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        -0.39637
+      ],
+      "uv_offset": [
+        43,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43.16,
+            32.16,
+            43.4947,
+            34.16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            43,
+            32.16,
+            43.16,
+            34.16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43.6547,
+            32.16,
+            43.98941,
+            34.16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            43.4947,
+            32.16,
+            43.6547,
+            34.16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43.4947,
+            32.16,
+            43.16,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43.82941,
+            32,
+            43.4947,
+            32.16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "70c84903-c36d-4b96-baa9-965efb1ca684"
+    },
+    {
+      "name": "Hematic iron point",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.173339,
+        41.676865,
+        -0.09
+      ],
+      "to": [
+        7.753339,
+        42.256865,
+        0.09
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -83
+      ],
+      "origin": [
+        7.463339,
+        41.966865,
+        0
+      ],
+      "uv_offset": [
+        61,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61.18,
+            32.18,
+            61.76,
+            32.76
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            61,
+            32.18,
+            61.18,
+            32.76
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            61.94,
+            32.18,
+            62.52,
+            32.76
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            61.76,
+            32.18,
+            61.94,
+            32.76
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            61.76,
+            32.18,
+            61.18,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62.34,
+            32,
+            61.76,
+            32.18
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0b0538c3-3d16-465b-acff-c69e0c9dbaad"
+    },
+    {
+      "name": "Tendon-wrapped grip",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.775,
+        -2.69,
+        -0.775
+      ],
+      "to": [
+        0.775,
+        3.33,
+        0.775
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0.32,
+        0
+      ],
+      "uv_offset": [
+        1,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.55,
+            2.55,
+            4.1,
+            8.57
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            2.55,
+            2.55,
+            8.57
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.65,
+            2.55,
+            7.2,
+            8.57
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.1,
+            2.55,
+            5.65,
+            8.57
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.1,
+            2.55,
+            2.55,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.65,
+            1,
+            4.1,
+            2.55
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e85472f6-5ae6-46e0-b562-526850e1d844"
+    },
+    {
+      "name": "Grip throat collar",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.855,
+        3.285,
+        -0.82
+      ],
+      "to": [
+        0.855,
+        3.795,
+        0.82
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        3.54,
+        0
+      ],
+      "uv_offset": [
+        69,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            70.64,
+            12.64,
+            72.35,
+            13.15
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            69,
+            12.64,
+            70.64,
+            13.15
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            73.99,
+            12.64,
+            75.7,
+            13.15
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            72.35,
+            12.64,
+            73.99,
+            13.15
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            72.35,
+            12.64,
+            70.64,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            74.06,
+            11,
+            72.35,
+            12.64
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4d8cb0ca-9259-48df-8644-0f1b2c94d3fb"
+    },
+    {
+      "name": "Grip heel band",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.85,
+        -3.04,
+        -0.82
+      ],
+      "to": [
+        0.85,
+        -2.6,
+        0.82
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        -2.82,
+        0
+      ],
+      "uv_offset": [
+        17,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18.64,
+            13.64,
+            20.34,
+            14.08
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17,
+            13.64,
+            18.64,
+            14.08
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21.98,
+            13.64,
+            23.68,
+            14.08
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20.34,
+            13.64,
+            21.98,
+            14.08
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20.34,
+            13.64,
+            18.64,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22.04,
+            12,
+            20.34,
+            13.64
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "cfc1d4f4-e848-4437-89df-23a4f4777150"
+    },
+    {
+      "name": "Tapered root pommel",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.87,
+        -3.84,
+        -0.67
+      ],
+      "to": [
+        0.71,
+        -2.88,
+        0.67
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "origin": [
+        -0.08,
+        -3.36,
+        0
+      ],
+      "uv_offset": [
+        17,
+        17
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18.34,
+            18.34,
+            19.92,
+            19.3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17,
+            18.34,
+            18.34,
+            19.3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21.26,
+            18.34,
+            22.84,
+            19.3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.92,
+            18.34,
+            21.26,
+            19.3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19.92,
+            18.34,
+            18.34,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21.5,
+            17,
+            19.92,
+            18.34
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "700726c4-3008-4d88-8209-e1347eab15b9"
+    },
+    {
+      "name": "Pommel root fold",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.555,
+        -4.045,
+        -0.52
+      ],
+      "to": [
+        0.275,
+        -3.415,
+        0.52
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        31
+      ],
+      "origin": [
+        -0.14,
+        -3.73,
+        0
+      ],
+      "uv_offset": [
+        78,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            79.04,
+            12.04,
+            79.87,
+            12.67
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            78,
+            12.04,
+            79.04,
+            12.67
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            80.91,
+            12.04,
+            81.74,
+            12.67
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            79.87,
+            12.04,
+            80.91,
+            12.67
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            79.87,
+            12.04,
+            79.04,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            80.7,
+            11,
+            79.87,
+            12.04
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4e7fd076-53c3-4744-876b-d511b3e8c7a5"
+    },
+    {
+      "name": "Continuous graft throat",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.91,
+        3.63,
+        -0.74
+      ],
+      "to": [
+        0.71,
+        5.51,
+        0.74
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -4
+      ],
+      "origin": [
+        -0.1,
+        4.57,
+        0
+      ],
+      "uv_offset": [
+        92,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            93.48,
+            20.48,
+            95.1,
+            22.36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            92,
+            20.48,
+            93.48,
+            22.36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            96.58,
+            20.48,
+            98.2,
+            22.36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            95.1,
+            20.48,
+            96.58,
+            22.36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            95.1,
+            20.48,
+            93.48,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            96.72,
+            19,
+            95.1,
+            20.48
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "57dd0533-8136-4c6f-8924-ece8ddb8537f"
+    },
+    {
+      "name": "Swept crossguard",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.31,
+        4.43,
+        -0.655
+      ],
+      "to": [
+        1.63,
+        5.21,
+        0.655
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -10
+      ],
+      "origin": [
+        -0.34,
+        4.82,
+        0
+      ],
+      "uv_offset": [
+        101,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            102.31,
+            20.31,
+            106.25,
+            21.09
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            101,
+            20.31,
+            102.31,
+            21.09
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            107.56,
+            20.31,
+            111.5,
+            21.09
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            106.25,
+            20.31,
+            107.56,
+            21.09
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            106.25,
+            20.31,
+            102.31,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            110.19,
+            19,
+            106.25,
+            20.31
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "cc12bcec-ac12-4792-8013-d3d244627a49"
+    },
+    {
+      "name": "Shallow blade socket",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.695,
+        5.03,
+        -0.61
+      ],
+      "to": [
+        0.915,
+        6.37,
+        0.61
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -5
+      ],
+      "origin": [
+        -0.39,
+        5.7,
+        0
+      ],
+      "uv_offset": [
+        25,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26.22,
+            21.22,
+            28.83,
+            22.56
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            21.22,
+            26.22,
+            22.56
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30.05,
+            21.22,
+            32.66,
+            22.56
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28.83,
+            21.22,
+            30.05,
+            22.56
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28.83,
+            21.22,
+            26.22,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31.44,
+            20,
+            28.83,
+            21.22
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e9327da4-94bb-457c-8507-222aee7c3a3d"
+    },
+    {
+      "name": "Living spine 01",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.3,
+        5.8,
+        -0.569
+      ],
+      "to": [
+        -0.87,
+        12.8,
+        0.551
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        2
+      ],
+      "origin": [
+        -0.55,
+        5.8,
+        0
+      ],
+      "uv_offset": [
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.12,
+            2.12,
+            15.55,
+            9.12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            2.12,
+            14.12,
+            9.12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            16.67,
+            2.12,
+            18.1,
+            9.12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            15.55,
+            2.12,
+            16.67,
+            9.12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            15.55,
+            2.12,
+            14.12,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            16.98,
+            1,
+            15.55,
+            2.12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fc981571-7070-4924-91e3-241d5e3306c9"
+    },
+    {
+      "name": "Living spine 02",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.53592,
+        12.55588,
+        -0.551
+      ],
+      "to": [
+        -1.10592,
+        19.55588,
+        0.569
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "origin": [
+        -0.78592,
+        12.55588,
+        0
+      ],
+      "uv_offset": [
+        21,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            22.12,
+            2.12,
+            23.55,
+            9.12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            2.12,
+            22.12,
+            9.12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24.67,
+            2.12,
+            26.1,
+            9.12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23.55,
+            2.12,
+            24.67,
+            9.12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23.55,
+            2.12,
+            22.12,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24.98,
+            1,
+            23.55,
+            2.12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6ff36e29-1757-49a7-9dba-982dee6dee0d"
+    },
+    {
+      "name": "Living spine 03",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.18213,
+        19.30662,
+        -0.569
+      ],
+      "to": [
+        -0.75213,
+        25.30662,
+        0.551
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "origin": [
+        -0.43213,
+        19.30662,
+        0
+      ],
+      "uv_offset": [
+        97,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            98.12,
+            2.12,
+            99.55,
+            8.12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            97,
+            2.12,
+            98.12,
+            8.12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            100.67,
+            2.12,
+            102.1,
+            8.12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            99.55,
+            2.12,
+            100.67,
+            8.12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            99.55,
+            2.12,
+            98.12,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            100.98,
+            1,
+            99.55,
+            2.12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "267687d0-60ad-40d6-b902-3c02d3dc2b81"
+    },
+    {
+      "name": "Living spine 04",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.38049,
+        25.01056,
+        -0.551
+      ],
+      "to": [
+        0.04951,
+        31.01056,
+        0.569
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "origin": [
+        0.36951,
+        25.01056,
+        0
+      ],
+      "uv_offset": [
+        105,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            106.12,
+            2.12,
+            107.55,
+            8.12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            105,
+            2.12,
+            106.12,
+            8.12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            108.67,
+            2.12,
+            110.1,
+            8.12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            107.55,
+            2.12,
+            108.67,
+            8.12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            107.55,
+            2.12,
+            106.12,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            108.98,
+            1,
+            107.55,
+            2.12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7efcf830-8718-4c3c-a419-8d9589e168b0"
+    },
+    {
+      "name": "Living spine 05",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.07792,
+        30.64469,
+        -0.499
+      ],
+      "to": [
+        1.26628,
+        35.64469,
+        0.481
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -17
+      ],
+      "origin": [
+        1.56708,
+        30.64469,
+        0
+      ],
+      "uv_offset": [
+        85,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            85.98,
+            11.98,
+            87.3242,
+            16.98
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            85,
+            11.98,
+            85.98,
+            16.98
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            88.3042,
+            11.98,
+            89.6484,
+            16.98
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            87.3242,
+            11.98,
+            88.3042,
+            16.98
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            87.3242,
+            11.98,
+            85.98,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            88.6684,
+            11,
+            87.3242,
+            11.98
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b5250365-159f-4d31-8912-d3c51caae928"
+    },
+    {
+      "name": "Living spine 06",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.52377,
+        35.1967,
+        -0.481
+      ],
+      "to": [
+        2.69637,
+        39.1967,
+        0.499
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -23
+      ],
+      "origin": [
+        2.95877,
+        35.1967,
+        0
+      ],
+      "uv_offset": [
+        69,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            69.98,
+            19.98,
+            71.1526,
+            23.98
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            69,
+            19.98,
+            69.98,
+            23.98
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            72.1326,
+            19.98,
+            73.3052,
+            23.98
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71.1526,
+            19.98,
+            72.1326,
+            23.98
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71.1526,
+            19.98,
+            69.98,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            72.3252,
+            19,
+            71.1526,
+            19.98
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0f11c621-eacf-4c28-9cdd-847349ba2a5d"
+    },
+    {
+      "name": "Living spine 07",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.53092,
+        38.6578,
+        -0.419
+      ],
+      "to": [
+        4.58392,
+        41.6578,
+        0.401
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -31
+      ],
+      "origin": [
+        4.42792,
+        38.6578,
+        0
+      ],
+      "uv_offset": [
+        49,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49.82,
+            26.82,
+            50.873,
+            29.82
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            26.82,
+            49.82,
+            29.82
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51.693,
+            26.82,
+            52.746,
+            29.82
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50.873,
+            26.82,
+            51.693,
+            29.82
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50.873,
+            26.82,
+            49.82,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51.926,
+            26,
+            50.873,
+            26.82
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "018a493a-da89-4f93-a88f-cbdd57de91ef"
+    },
+    {
+      "name": "Living spine 08",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.50082,
+        41.02358,
+        -0.246
+      ],
+      "to": [
+        6.08042,
+        43.02358,
+        0.264
+      ],
+      "autouv": 0,
+      "color": 0,
+      "rotation": [
+        0,
+        0,
+        -40
+      ],
+      "origin": [
+        5.84942,
+        41.02358,
+        0
+      ],
+      "uv_offset": [
+        29,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29.51,
+            32.51,
+            30.0896,
+            34.51
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            32.51,
+            29.51,
+            34.51
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30.5996,
+            32.51,
+            31.1792,
+            34.51
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30.0896,
+            32.51,
+            30.5996,
+            34.51
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30.0896,
+            32.51,
+            29.51,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30.6692,
+            32,
+            30.0896,
+            32.51
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e5579f8f-25f9-42a0-9806-747f740b207d"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Grip",
+      "uuid": "4d82886f-a3a4-4c85-9e6e-1c88ee69ce12",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Guard",
+      "uuid": "1c3bec67-b730-435d-b5b2-66ea30b27888",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Living spine",
+      "uuid": "74074321-d304-4dee-93e9-219abd4c8751",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Recessed fuller",
+      "uuid": "b20d31d5-34bc-4f1d-b92a-d693df06aee7",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Flesh lip",
+      "uuid": "e12403a8-9838-4d2f-b9e7-81aac0f14b9a",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Hematic iron edge",
+      "uuid": "17c654c2-4037-49e4-bc0d-01c923a576ec",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "living_blade",
+      "uuid": "d652ead0-0f93-47f3-ad15-e50994d6bce1",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "d652ead0-0f93-47f3-ad15-e50994d6bce1",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "4d82886f-a3a4-4c85-9e6e-1c88ee69ce12",
+          "isOpen": false,
+          "children": [
+            "e85472f6-5ae6-46e0-b562-526850e1d844",
+            "4d8cb0ca-9259-48df-8644-0f1b2c94d3fb",
+            "cfc1d4f4-e848-4437-89df-23a4f4777150",
+            "700726c4-3008-4d88-8209-e1347eab15b9",
+            "4e7fd076-53c3-4744-876b-d511b3e8c7a5"
+          ]
+        },
+        {
+          "uuid": "1c3bec67-b730-435d-b5b2-66ea30b27888",
+          "isOpen": false,
+          "children": [
+            "57dd0533-8136-4c6f-8924-ece8ddb8537f",
+            "cc12bcec-ac12-4792-8013-d3d244627a49",
+            "e9327da4-94bb-457c-8507-222aee7c3a3d"
+          ]
+        },
+        {
+          "uuid": "74074321-d304-4dee-93e9-219abd4c8751",
+          "isOpen": false,
+          "children": [
+            "fc981571-7070-4924-91e3-241d5e3306c9",
+            "6ff36e29-1757-49a7-9dba-982dee6dee0d",
+            "267687d0-60ad-40d6-b902-3c02d3dc2b81",
+            "7efcf830-8718-4c3c-a419-8d9589e168b0",
+            "b5250365-159f-4d31-8912-d3c51caae928",
+            "0f11c621-eacf-4c28-9cdd-847349ba2a5d",
+            "018a493a-da89-4f93-a88f-cbdd57de91ef",
+            "e5579f8f-25f9-42a0-9806-747f740b207d"
+          ]
+        },
+        {
+          "uuid": "b20d31d5-34bc-4f1d-b92a-d693df06aee7",
+          "isOpen": false,
+          "children": [
+            "32cbca76-bc6f-4300-95d6-7c05bafec5ee",
+            "b351f389-85c5-4436-87f8-0edf28786e18",
+            "75895023-09e0-4d1e-901b-4bb7014519ac",
+            "bdb394bf-e7a5-4606-ba0a-f0e731c8eed6",
+            "d7bb0a09-8907-43e7-9b98-341f9de37ff4",
+            "8f6d540e-0ebe-4c14-8c96-7d8c784509a4"
+          ]
+        },
+        {
+          "uuid": "e12403a8-9838-4d2f-b9e7-81aac0f14b9a",
+          "isOpen": false,
+          "children": [
+            "78a9bef1-7392-42bb-9333-567826bd7c90",
+            "5f9753bc-94f1-4126-8e09-32e6964c1ea5",
+            "c250ea3e-0010-4891-93f6-5d6023ff3a9f",
+            "0c7b850b-be27-47c0-ad68-0c220c8d7d07",
+            "f9ad8a80-5348-4363-b161-dd0d19da89ca",
+            "8f2865fd-3e33-453e-b853-59f2f62158f2",
+            "f60cac3d-d706-4852-917d-ae4b207ffec8",
+            "77d7a8e7-52a5-4167-bed4-24fe113ddab5",
+            "1b44de58-fee8-4b28-a65d-9e9ea81b3f5c",
+            "39e54aba-0ad2-4f6e-a9ba-ba7fe28b85ca",
+            "d554b26d-6b8a-4b3b-a802-d98000a84fac",
+            "af392fdc-014f-4e58-8c98-510429dd6aa3",
+            "5ccaa181-5d94-4987-8fe7-1de34e06cc6f",
+            "a47791e7-5332-4c23-8feb-aea33ac4f016",
+            "370453a8-42db-4f06-a12f-88f58c042a9d",
+            "f39d7d3d-4590-48ee-9b8c-23040b1ff05f",
+            "76cedbc4-661b-4512-bc77-171ee91d92d8",
+            "2d780f43-7c67-4543-b46f-4550a833fd75",
+            "6d49c504-8b20-4f49-9e95-bc2cf6fb85dd",
+            "f02966b1-8471-426b-8f4d-bf9e4d2f6003",
+            "e8236c3f-4a10-4cd4-bc72-5bf2dec74db5",
+            "a995f82a-328a-49f2-9598-6aff69fad2e6",
+            "b8f6bfef-e9b4-44d7-9899-0d925d22f350",
+            "93648445-9032-4b5a-b2ed-e4d6aed496ec",
+            "5549f444-1e58-4c8c-97b1-52105d89dc64",
+            "e41e352e-430f-4b7c-af8b-f3d82124e46c",
+            "20b9b44e-9138-4c03-8b80-bb83786e77b7",
+            "f08170fb-57b4-4e5e-96e0-410e812f009f",
+            "1e36c3e3-2910-4f76-a1fd-66a95af70754",
+            "fa362e0b-f771-4cce-be44-2a07b037d56b"
+          ]
+        },
+        {
+          "uuid": "17c654c2-4037-49e4-bc0d-01c923a576ec",
+          "isOpen": false,
+          "children": [
+            "2b2d0249-f21a-41cc-9558-d6438ae4ce39",
+            "5fa5bdee-6087-4ebc-a988-ed9b62fc2067",
+            "dbaf5731-849d-4b25-9dc2-8596c228c437",
+            "f2730a2e-3f1f-4e4a-bb65-ed8199788aa1",
+            "b0168f21-355b-4c35-aefb-832bdd5a7498",
+            "16fe02fe-ee5c-45db-8f5a-9843172e754a",
+            "05dc6114-1878-4ffd-ae3d-ca928bbeda65",
+            "63f8f28f-4db3-4a24-8968-697de081c1af",
+            "3f0c9a8c-64de-4184-ab88-3b477b19afc8",
+            "f7ce08f8-e0d8-487f-8f7f-8a0e0eb835d1",
+            "5eb76f30-ba14-4b7f-ab87-2e234c730359",
+            "b523971b-dac5-4dae-8582-cb7d75db55dc",
+            "12957e22-43fc-4063-a9ae-7bde74b008b7",
+            "db28174e-5154-467a-8b29-68e80b36f89a",
+            "9c939536-42ec-4bbe-aee8-8ed14b3f0833",
+            "b7100945-df3e-48bb-9fd1-5e245f34be80",
+            "3b72513d-edc9-4a4d-b4d1-a5d9aefe1770",
+            "8d9cd394-d894-4366-9406-8977b9b705db",
+            "66f6e605-ba09-4929-98af-37463893267c",
+            "b2d5cb65-fbce-4c84-98ff-a0555a41591b",
+            "6f0182e0-250d-4814-b95d-f44d6e9f85a3",
+            "352310cf-0d50-463f-bcf1-e2fd88a8776f",
+            "2096f4ae-9844-4bed-be37-d9a98a9023ce",
+            "70c84903-c36d-4b96-baa9-965efb1ca684",
+            "0b0538c3-3d16-465b-acff-c69e0c9dbaad"
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "living_blade_untamed.png",
+      "relative_path": "living_blade_untamed.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 128,
+      "height": 64,
+      "uv_width": 128,
+      "uv_height": 64,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "27a233f2-5690-4127-b182-ed92ed6a570c",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAMz0lEQVR4AezaWaxlVZ3H8XVv7JbBAFZKoBG1lDkdkcae6MSONOmuAKY7TafpdopDgg+aKE9KTPQBEocHEzDRFx4UxTnRmAgRjYIaJDggahSqLKBwAClJMVUJcTqez5bfcd3l3veee4oa7smp1Pf8f///+q95nXP23uculyf/veviV4wuPOuc0T+cfGZnnwwPmhv+aesIb97y4lFfkjL0lX/wb/91FFKXL5dN7JFz/2s0uvytI7aO8ZGYOoiv39p/1csvGSHlNOLLxZAvFymnEb8dd+vLRfJpxGf1jzOOOrF3PZVpF/JrxJQjcRrWIrEPH3/WKCTWHQAbn0CsmEMRv7YXHHf6ikFuu+j/RkhOW24QUG5QbOAjPsuvN1iMDzrw5can048Yv15oGspAy6FBgwYthwYNGrTFpyG/9eUoAw0a0e16aQdy0JZbayir++OrBzpYExsfn42/bKMFanbt2VtOeOYzu1B7CDKYLc8+pty15/Fy+pFHdnleDCrl/OseeJCZYCBx7ty7N7LQEGDxuTvuLbjmg18q7/7eHR07fvZIaVGn5qqd9xZoA3UZfeopJ5UasX3B/KEv0KBR99Wns14nPePwbh3+fdNxk+HYyJSfd9rfdHFtd2L8Yr0vPG5zgfot45RiD0CHO5/4dQF/2Wbj5u33FPas55xY8PxnHVPEILFl5y8eLl94cFcHHdq8Ib+eSHL6YspOP+yIAho/3PMw08vJhx9ZkMJ20ROf1rb1W98mI+3RiD+LtZE2HHV965O2s97ehCG5rZ94rLUEf9lmI5tv42HjxSCxRSeJ0aGORbMpz6ERMxk4wTBxFspbPvPgfQXiDgHSnnagbo3cmlNPOrHUqLMadd0+XffVp+u++vTLNh9bYH12PL63gP7KtvsL0qcN79OJmYN6SIx1aPCaN/5HaVG+bLPhELA2HjZeDBJbbJaB593GR/JqLcaHfBiweI2vlfg+osBn4dSijmkLYtPwhS9+rdRMU2dfcuq++rR1QL02dPo0N/DlsX3Y5L54Yo/euK0gfuyyzUY238bDxoshyazBgM6ADNjJgzIod5pBBwOFdwsL9VCf8v/dfELBC59xTGfptFEfBvVrkqM9bP/JXaUm5bF13T5d1+3TaWdfrcOf/mkf/7B+MJe6Dzmw9qjLosVDYg5BEJv5GkDlmrYjZQ4CDJSPOq/Wyvo4+TlHl5DyfArw00ashYKyaUi9IbtWG/pC8mjEX8vaXDj83lCgwz2P7ynQjgPCIuUueKFei3GEXDy7sKahnWXvdLTvep8KYpDYouE21voGDINNmXqIX1vx0G66vP8+43kFvstYJF/5LDicSF0a8ae17Thaf9p2hvIcUBuc8rR//QN3LiXGvn/nd5dAhzf+6OtLL95x04q8+MtX33j9ioJUiv32jh+sKHdaYUA2F3IzIGWoF5EOBiM/bL31hqU2xj/6xs+v6JeP1GP5cmm0bSm79hNXT9qhIRf0aZ/91KRc/daXIxc0aND6oEGDBi2HBg0adLuB4sF47nj055PxJR6rffripcPK2U/8vhzx8GPcFSTHLeWtT/9Dee0vb19xGLoHQQ6BjWbf/umPL+G6229ZElvR2thZbcA6W608i/vg/1xQbt16bjHBcZPFA5FvnnlaUR8GCxuMj+16qPDl8q/43aZy1UvO4Xakvc7pefmXH2wr6CnqQlc8/ajy0Rc8t9NejPP2l51f3nvFlaNLXnfpaPfuR8qd236iqOPa8aGCZySXnHvByJjRFY5fvDngIQ1effdPi/xxUeHv/uo3yqZbbuN2XPem/yz/fMRh5arXn1e8e62Le/c8A3AIjG/3OWdPytNfHuh0DY1fLjvm1JE+xrL7b93QOeOXWo/d0h0AwbZS7dsgqIBN//aSbsEMAgb82P9fNFmwctaZ5ZU7H5hsqAWFupe/8z2Tp4h03S5tLPJAgwatDg0aNGg5NGjQoPVBgwaN6Au2XjwZo3j4+7NfOonb+MRrXT/sSjkrXq+pGN+jbjrwxeM7BBmXWK35Na6N4AIbDiHqnFYvW5QEddz6dYc0kh89zYKlTnsl3T5YSZ6Bo/Xb+q2f/CHb9tf6Q3M59lnHdk06BNnwe3715wdSiXVJAy++LuH2mUWuyF2URYvDBTTaMQ40Pwnn6zjWOmKSUInuE4CvQ9Cg0Xbe+tMsmPaGaDfQhQ4yeBrxh9qZNt721/p1Ozvu3llOfsGWLrTrV7uKQwBflV2wekks42RdC4FGlV5sCGw8XPTW5bR3Megh3BKjLtdujb5R50RPDkAqpKD1E1/NDi3YanXaMocO6Z9G/Db/qfavv+HTgxdd+kq5Da9RBocVxpvbN3GIg7YhoOEQBD6Ug54FdbFa3ckBkIgk04g/ZLMgs5a3nygWCPoGDRpD/Uwbb/trfe2Y09vecenS1R+6conlf+e2m5ZY5avhHQs5ftjxEe4wwEGGsj482kZbttqnVHLrTwHrhJTpG/yWyQFoC+K3nbe+PAtzyo9vKec/cX952le/VM77zZ4y7YKpX2OBkBiN+GtZE0XyaMTf3za3u+w0fdnwME3+UI6LP4cAycnvJA4DEq/tmgegTh7S7xvfCrVlfTE5fe848eDdjgyeRvy2fuubKNIejfj72+Zup+3HnZI7pjrOd19ex/jiidG5hRSrNf89D29f8ZXFV0cZ3JbXfq2VL9cBGgpA1x3SUAY6G33PLx8rEA8pi8++8/LLJgOmIQ7afTANg299OcpAgwZtzDRo0KDl0KBBI9rv7HBXBFo53M4Ffh8OATycwf33PjBJM4YXPXdzOfJpy+WaF710dOmWfxzZ9JDE7Xuf6HJuPv+ikbzNt3y/PDR+fnDhcaePcMZRJ0xuSW26+mzq6+ctW55XjFWM71lL7tzE0H0C+IiEAGjQa3H3Qw+V8OWf7izgs0j9TMRkdn/kswUmr9zCg4ZNt/k0Wl8ulIEGDZMFDRo05IIGDbrebH4Qz2Im1vqJs+0Dmvjmr7zGOiCxenMT67Or5dVjo+uNr/WywjROo/brZBoppz8wfmIYv7VfvOvH3bu9b9LJrSee2MG0frcIrj0Qvx6XrxXUsbV01mHHfbvL8Y//tnzvkV+Xvzv6iHL+X/9VV9VatJsqtyscv5xy+FHl4uOP77js+aeWrZtOLOqMi/7iv2sQGCP+IuHJwLIkSAINGk/mrWocAthwRKvUN2nxduJihxquPeoxWQ94TFvHp9U2PLzw2X96sMSPnradafL8MQnWyl2WhCTSiL+v1gRDPVGx2t/XfvZX/foQ0PBwh8VQv36xDH61RJ37w1/smri1vuPR+7pPzUnhGuLKnd/qzTe2mqFmluukPj1Ucdr40ADr+tPk1PkHQnunt/34OkD9KLfNiX/bR75V4PFuYmvNM+UOAf2a79+0FPiIz/LTdmuNs6a9W0r+cp3Up9uKrZ+GVrMGihNu/NwSG+KvVvdAl20d/zzd16d4fSEpp/XFQn5vj+9XTDpz37r95slaRCt/qqjHRuciV/u1XvM2sE6moRHUmn+w8AOWX83Y+iJ2aDxu7VbLy2a7+wA/bVnMkNiQdQhsPIZypon7lRPJbcff+nKRcdKwX6jXqbsNTGI6aH2VkHIa8Q+mNZm2/9U212Ilf7W85Bxsa+MyBrodf+vLqfNbv14v8+8OQCpsROt5BTxzdw3jDgZDc/GcHkPlh3rc2JFx0og/rXWNgw1/AGw21jtxk8e09Q5WXvvbizGvRpvf+pmHNw02/AHIhKa1Jl0zbb1DJa8ee59ea5y+3pPj2mbDHwDP3DOh2L5Yyky6Tyd2qFm/t2RMdDv+1pdT57e+sk1vfcPk7zEPygFw8eHihTUgDOlPXnPt5EePWqsTbLirddCJD9lbt57b/VHqUPmhFr/2E1cvIeOy6Rjy5UI5aNBZw9gDfgDqjTYgPvp0BslCTiw9C+1V8SxtbOQ62+/6eQnmccAPQC5gPHSKHrIZaGsNfFbq29daz9reRq93wA9ALlzcskUP2f21uDYe+6v9Q7ndzDv2gB+A+rvLQvHRpzNIFnJi6QWzrUC9hgf8ABiyDXfBxvIxpOvB1lqdBfu+AgflAOz7sBctPFUrsDgAT9VKbtB2Fgdgg27cWsOetnxxAKZdqTnNWxyAOd3Yaae1OADTrtSc5i0OwJxu7LTTWhyAaVdqTvMWB2BON3baaS0OwLQrNad5iwMwZxu73uksDsB6V2zO8hcHYM42dL3TWRyA9a7YnOUvDsCcbeh6p7M4AOtdsTnLXxyAOdvQ9U5ncQDWu2Jzlr84AHOyobNOY3EAZl25Oam3OABzspGzTmNxAGZduTmptzgAc7KRs05jcQBmXbk5qbc4AHOykbNOY3EAZl25Oam3OAAbfCP3dfh/BAAA//99mvkxAAAABklEQVQDAEtapBfS5OMeAAAAAElFTkSuQmCC"
+    }
+  ]
+}

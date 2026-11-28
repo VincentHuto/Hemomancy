@@ -41,6 +41,344 @@ public final class SchoolCombatGameTests {
         target.hurt(HemoDamageTypes.attributed(target.damageSources().mobAttack(owner), hit, owner), damage);
     }
 
+    private static void edacious(net.minecraft.world.entity.player.Player player) {
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.edacious_blood_lust_helm.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.edacious_blood_lust_chest.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.edacious_blood_lust_legs.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.edacious_blood_lust_boots.get()));
+    }
+
+    private static void phantasmal(net.minecraft.world.entity.player.Player player) {
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.phantasmal_blood_lust_helm.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.phantasmal_blood_lust_chest.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.phantasmal_blood_lust_legs.get()));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,
+                new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.phantasmal_blood_lust_boots.get()));
+    }
+
+    /** A direct hit of 4 through magic, so no armour stands between the numbers; returns the health it took. */
+    private static float probe(GameTestHelper h, LivingEntity target, LivingEntity owner, EnumBloodTemper school) {
+        float health = target.getHealth();
+        target.invulnerableTime = 0;
+        target.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(), hit(owner, "reaction_probe", school), owner), 4);
+        return health - target.getHealth();
+    }
+
+    private static float affinity(net.minecraft.world.entity.player.Player player, LivingEntity target, EnumBloodTemper school) {
+        return com.vincenthuto.hemomancy.common.manipulation.TemperAffinityRules.damageMultiplier(player, target, school, null);
+    }
+
+    private static float temper(net.minecraft.server.level.ServerPlayer player, EnumBloodTemper school) {
+        return com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodTemper(player).get(school);
+    }
+
+    /** SS-9: another school on another enemy fills 2 Temper of the new school, a killing blow counting like any hit. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_switch", timeoutTicks=60)
+    public static void carryingANewSchoolToANewEnemyFillsTemperEvenAfterAKill(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var first = body(h, EntityType.COW, 4);
+        var second = body(h, EntityType.COW, 6);
+        var third = body(h, EntityType.COW, 8);
+        float animus = temper(player, EnumBloodTemper.ANIMUS), ferric = temper(player, EnumBloodTemper.FERRIC);
+        first.setHealth(1);
+        probe(h, first, player, EnumBloodTemper.ANIMUS);
+        h.assertTrue(!first.isAlive(), "Fixture did not kill the first enemy in one hit");
+        h.assertTrue(temper(player, EnumBloodTemper.ANIMUS) == animus, "A hit with no hit before it was paid");
+        // One root, two bodies: the first counts, the late one neither pays nor rewrites the record.
+        var volley = hit(player, "volley_probe", EnumBloodTemper.FERRIC);
+        second.invulnerableTime = 0;
+        second.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(), volley, player), 2);
+        h.assertTrue(Math.abs(temper(player, EnumBloodTemper.FERRIC) - ferric - 2) < .001,
+                "A new school on a new enemy after a kill filled " + (temper(player, EnumBloodTemper.FERRIC) - ferric) + ", not 2");
+        third.invulnerableTime = 0;
+        third.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(), volley, player), 2);
+        h.assertTrue(Math.abs(temper(player, EnumBloodTemper.FERRIC) - ferric - 2) < .001, "One attack root was paid twice");
+        // A second later, so the pace of one reward a second is not what refuses the next two.
+        h.runAfterDelay(25, () -> {
+            try {
+                float lux = temper(player, EnumBloodTemper.LUX), congeatio = temper(player, EnumBloodTemper.CONGEATIO);
+                probe(h, second, player, EnumBloodTemper.LUX);
+                h.assertTrue(temper(player, EnumBloodTemper.LUX) == lux,
+                        "A new school on the same enemy was paid, or the volley's late hit rewrote the record");
+                probe(h, third, player, EnumBloodTemper.LUX);
+                h.assertTrue(temper(player, EnumBloodTemper.LUX) == lux, "The same school on a new enemy was paid");
+                probe(h, second, player, EnumBloodTemper.CONGEATIO);
+                h.assertTrue(Math.abs(temper(player, EnumBloodTemper.CONGEATIO) - congeatio - 2) < .001,
+                        "A switch a second after the last reward filled " + (temper(player, EnumBloodTemper.CONGEATIO) - congeatio) + ", not 2");
+                h.assertTrue(temper(player, EnumBloodTemper.LUX) == lux, "A switch paid a school other than the new hit's");
+                h.succeed();
+            } finally { player.discard(); second.discard(); third.discard(); }
+        });
+    }
+
+    /** SS-5: a full Phantasmal set's direct hit deals 5 percent more a state of another school, and spends none. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void mixedStatesFeedAPhantasmalHitWithoutBeingSpent(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var target = body(h, EntityType.COW, 6);
+        try {
+            phantasmal(player);
+            SchoolStates.apply(other, target, SchoolState.LODESTONE, 200);
+            SchoolStates.apply(other, target, SchoolState.ILLUMINATED, 200);
+            SchoolStates.apply(other, target, SchoolState.NECROSIS, 200);
+            float dealt = probe(h, target, player, EnumBloodTemper.CONGEATIO);
+            float expected = 4 * affinity(player, target, EnumBloodTemper.CONGEATIO) * 1.15F;
+            h.assertTrue(Math.abs(dealt - expected) < .001, "Three other-school states dealt " + dealt + ", not " + expected);
+            h.assertTrue(SchoolStates.has(target, SchoolState.LODESTONE) && SchoolStates.has(target, SchoolState.ILLUMINATED)
+                    && SchoolStates.has(target, SchoolState.NECROSIS), "The mix bonus spent a state");
+            dealt = probe(h, target, other, EnumBloodTemper.CONGEATIO);
+            h.assertTrue(Math.abs(dealt - 4) < .001, "A caster without the set took the mix bonus (" + dealt + ")");
+            h.succeed();
+        } finally { player.discard(); other.discard(); target.discard(); }
+    }
+
+    /** SS-6: a state struck by its opposite school is spent in a burst, once in three seconds a body. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void anOppositeHitSpendsTheStateInABurstAndThenWaits(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var target = body(h, EntityType.COW, 6);
+        var beside = body(h, EntityType.COW, 8);
+        try {
+            phantasmal(player);
+            for (int i = 0; i < 3; i++) SchoolStates.apply(other, target, SchoolState.PRESSURE, 200);
+            h.assertTrue(SchoolStates.levels(target, SchoolState.PRESSURE) == 3, "Fixture did not lay three Pressure levels");
+            float besideHealth = beside.getHealth(), otherHealth = other.getHealth();
+            float dealt = probe(h, target, player, EnumBloodTemper.MORTEM);
+            float hit = 4 * affinity(player, target, EnumBloodTemper.MORTEM) * 1.05F;
+            h.assertTrue(Math.abs(dealt - hit - 6) < .001, "Mortem on three Pressure levels dealt " + dealt + ", not " + (hit + 6));
+            h.assertTrue(!target.hasEffect(EffectInit.sanguine_pressure), "The burst left the spent state behind");
+            h.assertTrue(SchoolStates.has(target, SchoolState.NECROSIS), "The hit did not lay its own state after the burst");
+            h.assertTrue(Math.abs(besideHealth - beside.getHealth() - 3) < .001,
+                    "The enemy beside it took " + (besideHealth - beside.getHealth()) + ", not half the burst");
+            h.assertTrue(SchoolStates.has(beside, SchoolState.NECROSIS), "The enemy caught took no level of the hit's state");
+            h.assertTrue(other.getHealth() == otherHealth, "The burst reached past three blocks");
+            SchoolStates.apply(other, target, SchoolState.PRESSURE, 200);
+            dealt = probe(h, target, player, EnumBloodTemper.MORTEM);
+            h.assertTrue(Math.abs(dealt - hit) < .001 && SchoolStates.levels(target, SchoolState.PRESSURE) == 1,
+                    "The same body burst twice inside three seconds (" + dealt + ")");
+            h.succeed();
+        } finally { player.discard(); other.discard(); target.discard(); beside.discard(); }
+    }
+
+    /** SS-6: heat on cold and cold on heat burst in place of the plain cancel, and the hit then lays its own state. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void heatAndColdBurstInBothOrders(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var cold = body(h, EntityType.COW, 6);
+        try {
+            phantasmal(player);
+            SchoolStates.apply(hit(other, "cruor_probe", EnumBloodTemper.CONGEATIO), other, cold, SchoolState.RIME, 200, 2);
+            h.assertTrue(SchoolStates.levels(cold, SchoolState.RIME) == 2, "Fixture did not lay two Rime levels");
+            float dealt = probe(h, cold, player, EnumBloodTemper.FLAMMEUS);
+            float expected = 4 * affinity(player, cold, EnumBloodTemper.FLAMMEUS) * 1.05F + 5;
+            h.assertTrue(Math.abs(dealt - expected) < .001, "Heat on two Rime levels dealt " + dealt + ", not " + expected);
+            h.assertTrue(!cold.hasEffect(EffectInit.rime) && SchoolStates.has(cold, SchoolState.SEARING),
+                    "Heat on cold did not spend the Rime and lay Searing");
+            cold.discard();
+            var hot = body(h, EntityType.COW, 6);
+            try {
+                SchoolStates.apply(other, hot, SchoolState.SEARING, 80);
+                h.assertTrue(SchoolStates.has(hot, SchoolState.SEARING), "Fixture did not lay Searing");
+                dealt = probe(h, hot, player, EnumBloodTemper.CONGEATIO);
+                expected = 4 * affinity(player, hot, EnumBloodTemper.CONGEATIO) * 1.05F + 7;
+                h.assertTrue(Math.abs(dealt - expected) < .001, "Cold on four seconds of Searing dealt " + dealt + ", not " + expected);
+                h.assertTrue(!hot.hasEffect(EffectInit.searing) && SchoolStates.levels(hot, SchoolState.RIME) == 1,
+                        "Cold on heat did not spend the Searing and lay Rime");
+                h.succeed();
+            } finally { hot.discard(); }
+        } finally { player.discard(); other.discard(); cold.discard(); }
+    }
+
+    /** SS-7: an authored finisher has first claim on the root, and a caster without the set bursts for less. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void aFinisherComesBeforeTheBurstAndThePlainBurstIsWeaker(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var target = body(h, EntityType.COW, 6);
+        var beside = body(h, EntityType.COW, 8);
+        try {
+            phantasmal(player);
+            for (int i = 0; i < 3; i++) SchoolStates.apply(other, target, SchoolState.PRESSURE, 200);
+            float besideHealth = beside.getHealth();
+            float dealt = probe(h, target, other, EnumBloodTemper.MORTEM);
+            h.assertTrue(Math.abs(dealt - 8) < .001 && !target.hasEffect(EffectInit.sanguine_pressure),
+                    "A caster without the set dealt " + dealt + " on three Pressure levels, not 4 and a burst of 4");
+            h.assertTrue(Math.abs(besideHealth - beside.getHealth() - 2) < .001,
+                    "The plain burst dealt " + (besideHealth - beside.getHealth()) + " beside it, not 2");
+            h.assertTrue(!SchoolStates.has(beside, SchoolState.NECROSIS), "A plain burst laid the hit's state beside it");
+            // Clear of the three-second gap, so only the Bell's claim on its root stops the next burst.
+            SchoolStates.data(target).reactedAt = -1;
+            SchoolStates.apply(other, target, SchoolState.PRESSURE, 200);
+            SchoolStates.data(target).get(SchoolState.NECROSIS).stored = 2;
+            strike(target, player, hit(player, "funeral_bell", EnumBloodTemper.MORTEM), 1);
+            h.assertTrue(!SchoolStates.has(target, SchoolState.NECROSIS), "The Funeral Bell did not toll the debt");
+            h.assertTrue(SchoolStates.levels(target, SchoolState.PRESSURE) == 1, "A burst fired on a root its finisher had paid");
+            h.succeed();
+        } finally { player.discard(); other.discard(); target.discard(); beside.discard(); }
+    }
+
+    /** SS-6 since 2026-11-27: the conductive arc is Ductilis's own, it lays a level, and a wearer's arc deals 3. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void theConductiveArcIsDuctilissOwnAndBitesHarderInTheSet(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var marked = body(h, EntityType.COW, 5);
+        var beside = body(h, EntityType.COW, 7);
+        try {
+            phantasmal(player);
+            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, marked, 1);
+            float health = beside.getHealth();
+            probe(h, marked, player, EnumBloodTemper.DUCTILIS);
+            h.assertTrue(Math.abs(health - beside.getHealth() - 3) < .001,
+                    "A wearer's arc dealt " + (health - beside.getHealth()) + ", not 3");
+            h.assertTrue(SchoolStates.levels(beside, SchoolState.DISRUPTED) == 1, "The arc laid no level on the body it reached");
+            h.assertTrue(SchoolStates.levels(marked, SchoolState.DISRUPTED) == 2, "The struck body did not take the hit's own level");
+            h.succeed();
+        } finally { player.discard(); marked.discard(); beside.discard(); }
+    }
+
+    /** 2026-11-27: a Lux or a Ferric hit on a charged body fires no arc (the bystander stands past a burst's reach). */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_reactions", timeoutTicks=40)
+    public static void luxAndFerricHitsFireNoArc(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var marked = body(h, EntityType.COW, 4);
+        var beside = body(h, EntityType.COW, 8);
+        try {
+            for (EnumBloodTemper school : java.util.List.of(EnumBloodTemper.LUX, EnumBloodTemper.FERRIC)) {
+                SchoolStates.clear(marked, SchoolState.DISRUPTED);
+                com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, marked, 1);
+                SchoolStates.data(marked).lastArc = -1;
+                float health = beside.getHealth();
+                probe(h, marked, player, school);
+                h.assertTrue(beside.getHealth() == health, "A " + school + " hit arced " + (health - beside.getHealth()));
+                h.assertTrue(!SchoolStates.has(beside, SchoolState.DISRUPTED), "A " + school + " hit charged the bystander");
+            }
+            h.succeed();
+        } finally { player.discard(); marked.discard(); beside.discard(); }
+    }
+
+    /** SS-1: a full Edacious set builds Pressure to five; anyone else stops at three and lowers nothing. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_caps", timeoutTicks=40)
+    public static void edaciousSetBuildsPressureToFiveAndNoOtherBuilderLowersIt(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var deep = body(h, EntityType.COW, 5);
+        var plain = body(h, EntityType.COW, 8);
+        try {
+            edacious(player);
+            for (int i = 0; i < 7; i++) strike(deep, player, hit(player, "blood_shot", EnumBloodTemper.ANIMUS), 1);
+            h.assertTrue(SchoolStates.levels(deep, SchoolState.PRESSURE) == 5,
+                    "A full Edacious set built Pressure to " + SchoolStates.levels(deep, SchoolState.PRESSURE) + ", not 5");
+            for (int i = 0; i < 5; i++) strike(plain, other, hit(other, "blood_shot", EnumBloodTemper.ANIMUS), 1);
+            h.assertTrue(SchoolStates.levels(plain, SchoolState.PRESSURE) == 3, "A builder without the set passed three levels");
+            strike(deep, other, hit(other, "blood_shot", EnumBloodTemper.ANIMUS), 1);
+            h.assertTrue(SchoolStates.levels(deep, SchoolState.PRESSURE) == 5, "A builder without the set lowered a deeper Pressure");
+            var copy = new SchoolCombatState();
+            copy.deserializeNBT(h.getLevel().registryAccess(), SchoolStates.data(deep).syncTag(h.getLevel().registryAccess()));
+            h.assertTrue(copy.get(SchoolState.PRESSURE) != null && copy.get(SchoolState.PRESSURE).levels == 5,
+                    "Save and sync cut a fifth Pressure level");
+            float health = deep.getHealth();
+            strike(deep, other, hit(other, "blood_aneurysm", EnumBloodTemper.ANIMUS), 2);
+            h.assertTrue(Math.abs(health - deep.getHealth() - 12) < .001,
+                    "Aneurysm on five levels added " + (health - deep.getHealth() - 2) + ", not 10");
+            h.assertTrue(!deep.hasEffect(EffectInit.sanguine_pressure), "The rupture left Pressure behind");
+            h.succeed();
+        } finally { player.discard(); other.discard(); deep.discard(); plain.discard(); }
+    }
+
+    /** SS-3, SS-4: a full Edacious set's direct hits deal 6 percent more a point of the body's deepest state. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_caps", timeoutTicks=40)
+    public static void gorgeScalesADirectHitByTheDeepestStateAndSpendsNothing(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var target = body(h, EntityType.COW, 5);
+        var clean = body(h, EntityType.COW, 8);
+        try {
+            edacious(player);
+            for (int i = 0; i < 7; i++) strike(target, player, hit(player, "blood_shot", EnumBloodTemper.ANIMUS), 1);
+            h.assertTrue(SchoolStates.levels(target, SchoolState.PRESSURE) == 5, "Fixture did not build five Pressure levels");
+            var deepest = SchoolStates.deepest(target, EnumBloodTemper.LUX);
+            h.assertTrue(deepest != null && deepest.state() == SchoolState.PRESSURE && deepest.depth() == 5,
+                    "Five Pressure levels were not read as the deepest state");
+            float affinity = com.vincenthuto.hemomancy.common.manipulation.TemperAffinityRules.damageMultiplier(
+                    player, target, EnumBloodTemper.LUX, null);
+            float health = target.getHealth();
+            target.invulnerableTime = 0;
+            target.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(),
+                    hit(player, "gorge_probe", EnumBloodTemper.LUX), player), 4);
+            h.assertTrue(Math.abs(health - target.getHealth() - 4 * affinity * 1.3F) < .001,
+                    "Gorge on depth five dealt " + (health - target.getHealth()) + ", not " + 4 * affinity * 1.3F);
+            h.assertTrue(SchoolStates.levels(target, SchoolState.PRESSURE) == 5, "Gorge spent the state it read");
+            health = clean.getHealth();
+            clean.invulnerableTime = 0;
+            clean.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(),
+                    hit(player, "gorge_probe", EnumBloodTemper.LUX), player), 4);
+            h.assertTrue(Math.abs(health - clean.getHealth() - 4 * affinity) < .001, "Gorge fed on a body with no state");
+            health = target.getHealth();
+            target.invulnerableTime = 0;
+            target.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(),
+                    hit(other, "gorge_probe", EnumBloodTemper.LUX), other), 4);
+            h.assertTrue(Math.abs(health - target.getHealth() - 4) < .001, "A caster without the set gorged");
+            for (var slot : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD,
+                    net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS,
+                    net.minecraft.world.entity.EquipmentSlot.FEET})
+                player.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+            health = target.getHealth();
+            target.invulnerableTime = 0;
+            target.hurt(SchoolDamage.attributed(h.getLevel().damageSources().magic(),
+                    hit(player, "gorge_probe", EnumBloodTemper.LUX), player), 4);
+            h.assertTrue(Math.abs(health - target.getHealth() - 4 * affinity) < .001, "Gorge outlived the set");
+            h.succeed();
+        } finally { player.discard(); other.discard(); target.discard(); clean.discard(); }
+    }
+
+    /** SS-2: the level-gated finishers fire from three up and spend every level; Rime's slow stops at 45 percent. */
+    @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_caps", timeoutTicks=40)
+    public static void finishersFireFromThreeLevelsAndSpendEveryRaisedLevel(GameTestHelper h) {
+        var player = DuctilisGameTests.player(h);
+        var other = body(h, EntityType.COW, 2);
+        var pressed = body(h, EntityType.COW, 5);
+        var frozen = body(h, EntityType.COW, 8);
+        double movement = frozen.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        edacious(player);
+        for (int i = 0; i < 4; i++) strike(pressed, player, hit(player, "blood_shot", EnumBloodTemper.ANIMUS), 1);
+        h.assertTrue(SchoolStates.levels(pressed, SchoolState.PRESSURE) == 4, "Fixture did not build four Pressure levels");
+        float health = pressed.getHealth();
+        // The Blade's rupture is the unleash's finisher (BM-151): the striker wields an unleashed Blade.
+        var unleashed = new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.living_blade.get());
+        var state = new net.minecraft.nbt.CompoundTag();
+        state.putBoolean(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBladeItem.TAG_STATE, true);
+        unleashed.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(state));
+        other.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, unleashed);
+        strike(pressed, other, hit(other, "living_blade", EnumBloodTemper.ANIMUS), 1);
+        h.assertTrue(Math.abs(health - pressed.getHealth() - 9) < .001,
+                "Living Blade on four levels added " + (health - pressed.getHealth() - 1) + ", not 8");
+        h.assertTrue(!pressed.hasEffect(EffectInit.sanguine_pressure), "The rupture by Living Blade left Pressure behind");
+        SchoolStates.apply(hit(player, "cruor_probe", EnumBloodTemper.CONGEATIO), player, frozen, SchoolState.RIME, 120, 5);
+        h.assertTrue(SchoolStates.levels(frozen, SchoolState.RIME) == 5, "A full Edacious set did not build Rime to five");
+        h.runAfterDelay(2, () -> {
+            try {
+                h.assertTrue(Math.abs(frozen.getAttributeValue(Attributes.MOVEMENT_SPEED) - movement * .55) < .0001,
+                        "Rime past three levels slowed by more than 45 percent");
+                float before = frozen.getHealth();
+                strike(frozen, other, hit(other, "ferric_probe", EnumBloodTemper.FERRIC), 1);
+                h.assertTrue(Math.abs(before - frozen.getHealth() - 7) < .001,
+                        "The shatter of five levels added " + (before - frozen.getHealth() - 1) + ", not 6");
+                h.assertTrue(!frozen.hasEffect(EffectInit.rime), "The shatter left Rime behind");
+                h.succeed();
+            } finally { player.discard(); other.discard(); pressed.discard(); frozen.discard(); }
+        });
+    }
+
     @GameTest(templateNamespace="hemomancy", template=ARENA, batch="school_contracts", timeoutTicks=40)
     public static void lodestoneAmplifiesOnlyFerricKnockbackAndRespectsResistance(GameTestHelper h) {
         var caster = body(h, EntityType.COW, 2);
@@ -244,8 +582,8 @@ public final class SchoolCombatGameTests {
                     && source.getDirectEntity() == bolt && source.getEntity() == player,
                     "Projectile attribution changed after launch");
             target.hurt(source, 2);
-            h.assertTrue(target.hasEffect(EffectInit.conductive_mark) && !target.hasEffect(EffectInit.searing)
-                    && !target.hasEffect(EffectInit.disrupted), "Crossbow hit inherited the switched torch or hard control");
+            h.assertTrue(SchoolStates.levels(target, SchoolState.DISRUPTED) == 1 && !target.hasEffect(EffectInit.searing),
+                    "Crossbow hit inherited the switched torch or laid no charge");
             var restored = SchoolHitContext.load(launch.save());
             h.assertTrue(launch.equals(restored), "Projectile context did not round-trip through NBT");
             h.succeed();
@@ -422,10 +760,10 @@ public final class SchoolCombatGameTests {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                     new net.neoforged.neoforge.event.entity.player.AttackEntityEvent(player, target));
             target.hurt(player.damageSources().playerAttack(player), 2);
-            h.assertTrue(!target.hasEffect(EffectInit.conductive_mark), "Immune swing applied or spent the armed circuit");
+            h.assertTrue(!com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(target), "Immune swing applied or spent the armed circuit");
             target.setInvulnerable(false);
             target.hurt(player.damageSources().playerAttack(player), 2);
-            h.assertTrue(target.hasEffect(EffectInit.conductive_mark), "Confirmed melee did not spend the retained circuit");
+            h.assertTrue(com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(target), "Confirmed melee did not spend the retained circuit");
             h.succeed();
         } finally { player.discard(); }
     }

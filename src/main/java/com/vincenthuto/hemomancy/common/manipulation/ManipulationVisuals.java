@@ -50,7 +50,65 @@ public final class ManipulationVisuals {
         // Endless Hour: the planted field keyed to its caster (to the planted point; count 1 holding, 2 closing, 3 broken
         // by the Bow), a body set in its own cruor (radius the body's height; count 1 a preservation, 2 the caster's own
         // set) and the stillness climbing a body (radius the stillness 0 to 1).
-        HOUR_FIELD, HOUR_PRESERVE, HOUR_STILL
+        HOUR_FIELD, HOUR_PRESERVE, HOUR_STILL,
+        // Blood moveset stage 3, Animus: Blood Binding's heave, keyed to each heaved body at the heave (to: its landing
+        // point, or the caster's feet for a tugged body; radius 1 reeled, 0 tugged; count: the caster's entity id).
+        BINDING_HEAVE,
+        // Blood moveset stage 3, Flammeus. Cautery: the raised guard on the caster (count 1 + heat, 0 to 12), the drink
+        // of aimed fire (from the struck point to the palm) and the vent (from the palm to where the slug stops; count
+        // 1 + heat, 1 alone with radius 0 is the smoke of heat lost). The vitric seed: the held seed (to = its point,
+        // radius its swell 0 to 1, count 1 + whole pulses), the annealed seed (the same, count + 8) and the blast or
+        // gutter (radius the blast's reach; count 1 + pulses, + 8 when it spent the burn, + 16 when it guttered unblown).
+        // The Updraft: the launch (radius the form's ordinal, count 1 + it), the hang and plunge (radius the stoke, count
+        // 1 + stoke, + 8 plunging) and the slam (radius its reach, count 1 + stoke).
+        CAUTERY_GUARD, CAUTERY_DRINK, CAUTERY_VENT, VITRIC_SEED, VITRIC_SEED_ANNEALED, VITRIC_SEED_BURST,
+        UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM,
+        // Blood moveset stage 3, Congeatio. The rime string's burst (burst at the splash's centre, radius the splash,
+        // 14 ticks; the fan's three bursts are three cues); the Glacial Course keyed to its caster (radius the slide's
+        // speed, count 1 the slide, 2 a paving pulse, 3 a kick-off; a zero life retires it); Crystalline Bloom's spend on
+        // each body (keyed to the body, count the Rime levels spent, at least 1).
+        RIME_SPLASH, GLACIAL_COURSE, CRYSTALLINE_BLOOM,
+        // Blood moveset, stage 3 (Ferric): the flick at the Staff's head (attached, radius 0, count 0); the Retort's collar
+        // (attached; count 0 raised and held, 1 a turned hit, 2 a repel, 3 lowered; `to` the striker or aim, radius the
+        // striker's needles); a repel's burst at the striker (radius its needles, count its id); Recoil's print (radius
+        // the kind 1 shove, 2 wall, 3 floor, 4 ceiling; count the shoved body's id or the face's 3D data value); needles
+        // ripping out of a body (attached to the body; radius how many, count how many stay); a run's fork (from the
+        // bitten body's feet or the fork's head, to its target; radius 0 launch, 1 bite, 2 sink; count the target's id).
+        NEEDLE_FLICK, RETORT_GUARD, RETORT_REPEL, FERRIC_RECOIL, NEEDLE_SPENT, IRON_FORK,
+        // Blood moveset, stage 3 (Ductilis). The signal run's leg, one burst a leg (from the caster's chest at the press,
+        // to the node's chest; radius the overrun's length, cut short by a wall; count the caster's entity id shifted
+        // left one, the low bit set when the node was airborne, so the overrun is not flattened). The Current's web, one
+        // set a pulse: the trunk keyed to the caster (to the root's chest, radius 0, count the root's id) and a burst for
+        // each link (from the root's chest to the link's; radius its index from 1; count the link's id).
+        SALTATORY_STEP, SYNAPTIC_WEB,
+        // Blood moveset, stage 3 (Lux). The glint: one burst a leg (from the Staff's head or the bank point to the leg's
+        // end; radius the needle's half-width, 0 for a fizzle; count FlareGlintRules.cue: bit 1 the banked leg, bit 2 a
+        // needle that banked, the outcome above them, 0 miss, 1 unlit, 2 lit, 3 fizzle). The Specular Pane keyed to the
+        // caster (to: the pane's centre plus its facing, or the contact on a glare; radius 1; count 1 raised, 2 fresh, 3
+        // struck; a zero life retires it). A return's two legs as bursts (count 1 incoming to the contact, 2 outgoing from
+        // it, + 4 fresh, + 8 aimed back at a lit shooter). The Wake glide keyed to the caster (radius its horizontal speed;
+        // count 1 cruise, 2 stoop, 3 pull-up; a zero life retires it) and keyed to each body its pulse lit (count 4).
+        FLARE_GLINT, SPECULAR_PANE, PANE_RETURN, WAKE_GLIDE,
+        // Blood moveset stage 3, Mortem. The reaping cut keyed to the caster (to: the first body cut, or where the swing
+        // ends; radius 1 a swing from the right, 2 from the left; count the cut on that body, 3 the reap, + 8 a swing that
+        // cut nothing; replayed each cut). The Hunger's draw keyed to the caster (to: the drunk body; radius its
+        // afflictions; count the body's entity id; refreshed each pulse, retired with a zero life when the tether lets
+        // go); a burst of HUNGER_DRAW from body to body is a communion fork (radius the forked body's afflictions, count
+        // its id). The bite (burst from the Staff's head to the body, count its id). The wrench (burst at the body toward
+        // the Staff's head, radius the body's height, count 1 the execute, 2 the tear). The pledge keyed to the caster
+        // (radius what is pledged, count its knots; retired when it closes); a burst of PLEDGE is a knot forming where a
+        // blow struck (from there to the caster, radius the points, count the knots). What is owed keyed to the caster
+        // (PLEDGE_OWED: radius owed, count knots); a burst of PLEDGE_OWED with count 1 is an instalment sinking in, count
+        // 2 a knot redeemed (from the caster to the struck body, radius the points dealt). The walk keyed to the walker
+        // (to: where the passage would end; radius its length; count 1 under, 2 lying; retired at the rise) and the rise
+        // (burst at the exit toward the heading, radius its reach, count the ticks lain).
+        REAPING_CUT, HUNGER_DRAW, HUNGER_BITE, HUNGER_WRENCH, PLEDGE, PLEDGE_OWED, GRAVEWALK, GRAVE_RISE,
+        // Blood moveset stage 3, Tenebris. The slip, keyed to the caster: count 1 drawn (the sheath whole, refreshed while
+        // it holds), count 2 a blow slipped (to = a point one block from the caster's chest toward where the blow came
+        // from; the shed shade, the cut, then the sheath re-forming over the cue's 60-tick life); a zero life retires it.
+        // The shade step: a burst from the origin (from, the feet) to the landing (to, the feet); radius the distance;
+        // count ShadeStepRules.encode(side, crossed): 1 + a seeded side (0/1) + 2 when a body was crossed.
+        VEIL_SLIP, SHADE_STEP
     }
 
     public static void burst(ServerLevel level, Form form, Vec3 from, Vec3 to, double radius, int ticks) {

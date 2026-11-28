@@ -241,7 +241,7 @@ public final class CastingClientAcceptance {
                     caster.setItemInHand(InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(
                             com.vincenthuto.hemomancy.common.init.ItemInit.living_staff.get())); }
                 if(weapon<ARSENAL.length) { var m=ManipulationInit.getByName(ARSENAL[weapon]); ready(caster,m);
-                    com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper.applySelection(caster,m); }
+                    com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper.takeForm(caster,m); }
                 else com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper.restoreMainHand(caster);
             }
             for(int f:new int[]{3,9,13,17,22})if(frame==f)shot(server,"basics-weapon-"+weapon+"-"+f,caster);
@@ -283,6 +283,8 @@ public final class CastingClientAcceptance {
                 var known=HemoCapabilityAccess.getKnownManipulations(caster);
                 var forms=new java.util.LinkedHashSet<>(known.getGrandfatheredFamilyForms());forms.add(m.getName());
                 known.setGrandfatheredFamilyForms(forms);
+                // R dismisses a manifest stage rather than switching (blood moveset, stage 3): clear the last scene's.
+                com.vincenthuto.hemomancy.common.manipulation.animus.AvatarManifestationManager.dismiss(caster);
                 com.vincenthuto.hemomancy.common.manipulation.animus.AvatarManifestationManager.toggle(caster,m); }
             for(int f:new int[]{4,10,16})if(frame==f)shot(server,"basics-avatar-"+stage+"-"+f,caster);
             return;

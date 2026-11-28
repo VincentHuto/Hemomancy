@@ -144,6 +144,7 @@ public class Hemomancy {
         HemoEntityPredicates.init();
         SkillPointInit.init();
         ManipulationTreeInit.init();
+        ManipulationInit.registerUnaskedOrders();
         // These two used to be separate listeners added right after this one; calling them last keeps that order.
         LiberDiscoveryEvents.commonSetup(event);
         UnstainedProgressEvents.commonSetup(event);

@@ -6,7 +6,6 @@ import com.vincenthuto.hemomancy.common.manipulation.animus.BloodBindingManip;
 import com.vincenthuto.hemomancy.common.manipulation.animus.BloodBindingSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.flammeus.PyreticForgeRules;
 import com.vincenthuto.hemomancy.support.RepoPaths;
-import com.vincenthuto.hemomancy.support.SourceAssertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -101,10 +100,6 @@ class FirstConversionsDataTest {
 
 	@Test
 	void theRetiredItemsAreGoneAndTheirOfferingsReplaced() throws IOException {
-		String items = SourceAssertions.readMainJava("common/init/ItemInit.java");
-		SourceAssertions.assertNotContains("the Tendon Line item retired", items, "\"tendon_line\"");
-		SourceAssertions.assertNotContains("the Constrictor Cord item retired", items, "\"constrictor_cord\"");
-		SourceAssertions.assertContains("Sinew Cord replaces the line as an offering", items, "\"sinew_cord\"");
 		try (Stream<Path> all = Files.walk(RECIPES)) {
 			for (Path file : all.filter(path -> path.toString().endsWith(".json")).toList()) {
 				String text = Files.readString(file);

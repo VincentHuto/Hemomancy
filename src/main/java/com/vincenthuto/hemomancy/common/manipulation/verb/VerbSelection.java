@@ -12,49 +12,79 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWe
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.ConjurationManip;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGripPresence;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The verb key (CL-2). With an empty main hand it conjures the cell hand of the active verb; sneaking with a cell hand
- * it dispels the hand; otherwise it switches the active verb, and a cell hand in the main hand turns to match. The
- * Living Staff channels whichever verb is active.
+ * The verbs and the Staff's grips, picked on the radial's inner ring (weapon forms in the moveset, 2026-11-28: the verb
+ * key Y is gone). A verb picked with the Living Staff (or its form) in hand opens the Staff's grip to channel it. Without
+ * the Staff, a verb picked with an empty hand conjures its cell hand, the other verb turns the hand held, and the same
+ * verb again dismisses it ({@link #choose}). The Living Staff's own slice moves the Staff through its grips
+ * ({@link #pickStaff}). The Staff's open grip channels whichever verb is active.
  */
 public final class VerbSelection {
 	private VerbSelection() {
 	}
 
-	/** One press of the verb key. */
-	public static void press(ServerPlayer player) {
-		if (!mayUse(player)) return;
-		ItemStack held = player.getMainHandItem();
-		if (held.isEmpty()) {
-			conjureHand(player);
-			return;
-		}
-		if (player.isShiftKeyDown() && CellHandFormHelper.isCellHandForm(held)) {
-			SculptingSessions.end(player, false);
-			ConjurationManip.dispelHeld(player);
-			return;
-		}
-		toggle(player);
-	}
-
 	/**
-	 * A verb picked on the inner wheel: the plain verb. The verb becomes active and the selected memory is put down,
-	 * so nothing shapes it; an empty main hand takes that verb's cell hand. The verb key turns the verb and keeps the
-	 * memory.
+	 * A verb picked on the inner ring: the plain verb, so the target decides (blood moveset, stage 2). The verb becomes
+	 * active and the one selected memory is put down; the Staff's moveset, set at the Staff Cradle, stays. With the Staff
+	 * in hand (a form out goes back to it first) the Staff opens to channel it. Without the Staff: an empty hand takes
+	 * the verb's cell hand, the other verb's hand turns, and the same verb's hand is dismissed.
 	 */
 	public static void choose(ServerPlayer player, Verb verb) {
 		if (!mayUse(player)) return;
 		SculptingSessions.end(player, false);
-		HemoCapabilityAccess.getKnownManipulations(player).setSelectedManip(BloodManipulation.BLANK);
+		// A verb is the open grip's: a form out goes back to the Staff, and the Staff opens to channel it.
+		if (Moveset.formOut(player)) LivingStaffWeaponFormHelper.restoreMainHand(player);
+		if (Moveset.focused(player)) setGrip(player, StaffGrip.OPEN);
+		IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player);
+		known.setSelectedManip(BloodManipulation.BLANK);
+		known.setSelectedMemoryRef(null);
+		ItemStack held = player.getMainHandItem();
+		if (!Moveset.focused(player) && CellHandFormHelper.isCellHandForm(held) && held.is(CellHandFormHelper.itemFor(verb))) {
+			// The same verb again lets its hand go.
+			ConjurationManip.dispelHeld(player);
+			KnownManipulationEvents.syncPlayerEvent(player);
+			return;
+		}
 		set(player, verb);
 		player.displayClientMessage(Component.translatable("message.hemomancy.verb.switched",
 				Component.translatable(verb.langKey())).withStyle(ChatFormatting.DARK_RED), true);
 		if (player.getMainHandItem().isEmpty()) conjureHand(player);
+	}
+
+	/**
+	 * The Living Staff's slice on the inner ring: with a form out, back to the Staff in the weapon grip; with the Staff
+	 * open, the weapon grip; with the Staff in the weapon grip, the Staff is dismissed. Returns false when the Staff is
+	 * not in hand, so the slice conjures it instead.
+	 */
+	public static boolean pickStaff(ServerPlayer player) {
+		if (Moveset.formOut(player)) {
+			SculptingSessions.end(player, false);
+			MoveService.release(player);
+			LivingStaffWeaponFormHelper.restoreMainHand(player);
+			setGrip(player, StaffGrip.WEAPON);
+			return true;
+		}
+		if (!Moveset.focused(player)) return false;
+		if (Moveset.grip(player) == StaffGrip.OPEN) {
+			setGrip(player, StaffGrip.WEAPON);
+			return true;
+		}
+		SculptingSessions.end(player, false);
+		MoveService.release(player);
+		ItemStack beforeMain = player.getMainHandItem().copy();
+		ItemStack beforeOff = player.getOffhandItem().copy();
+		ConjurationManip.dispelHeld(player);
+		LivingStaffWeaponFormHelper.syncMorph(player, beforeMain, beforeOff);
+		return true;
 	}
 
 	private static boolean mayUse(ServerPlayer player) {
@@ -75,14 +105,22 @@ public final class VerbSelection {
 		return true;
 	}
 
-	/** Switches the active verb; a cell hand in the main hand turns to match. */
-	public static Verb toggle(ServerPlayer player) {
+	/**
+	 * Holds the Staff in {@code grip} (blood moveset, stage 1); nothing changes when it already is. Whatever the old grip
+	 * was running ends: a held Sculpting's session and the movement key's line; a held use lets go on its next tick, on
+	 * each side, once the grips disagree ({@code LivingStaffItem.onUseTick}).
+	 */
+	public static StaffGrip setGrip(ServerPlayer player, StaffGrip grip) {
 		IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player);
-		Verb next = known.getActiveVerb().other();
-		set(player, next);
-		player.displayClientMessage(Component.translatable("message.hemomancy.verb.switched",
-				Component.translatable(next.langKey())).withStyle(ChatFormatting.DARK_RED), true);
-		return next;
+		if (known.getStaffGrip() == grip) return grip;
+		SculptingSessions.end(player, false);
+		MoveService.release(player);
+		known.setStaffGrip(grip);
+		KnownManipulationEvents.syncPlayerEvent(player);
+		StaffGripPresence.changed(player);
+		player.displayClientMessage(Component.translatable("message.hemomancy.moveset.grip_switched",
+				Component.translatable(grip.langKey())).withStyle(ChatFormatting.DARK_RED), true);
+		return grip;
 	}
 
 	/** Makes {@code verb} active (a held cell hand follows) and tells the owner's client. */

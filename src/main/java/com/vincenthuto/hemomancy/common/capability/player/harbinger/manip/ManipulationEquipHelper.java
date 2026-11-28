@@ -60,7 +60,7 @@ public final class ManipulationEquipHelper {
 	}
 
 	/**
-	 * Projection and Absorption are the two verbs (CL-2): known from Degree 1, chosen with the verb key, never equipped
+	 * Projection and Absorption are the two verbs (CL-2): known from Degree 1, chosen on the radial's inner ring, never equipped
 	 * or selected. A saved list that still names them drops them when normalized.
 	 */
 	public static boolean isVerb(String manipName) {

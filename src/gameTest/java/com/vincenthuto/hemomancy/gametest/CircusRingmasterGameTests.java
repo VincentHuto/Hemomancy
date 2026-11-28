@@ -341,6 +341,154 @@ public final class CircusRingmasterGameTests {
 		helper.succeed();
 	}
 
+	/**
+	 * D-31 widened (owner, 2026-11-25, option C): an Unstained player who starts from nothing finishes Liberation through
+	 * its exceptions alone. Passive exposure brings them to 500 acclimation (the GameTest world has no pavilion, so its
+	 * points are added one at a time as the pavilion adds them); the Retired Understudy gives testimony; the four records
+	 * are read; the Threadkeeper files The Missing Understudy (no points); the Ringmaster turns them away but runs the
+	 * attention act and offers the finale, which begins in the Chamber (the site held, his stage laid); the finale's
+	 * return then lays the kill on the site, and Liberation's rewards and the ruin follow. No trade, lore or first-talk
+	 * point is taken on the way. Its own batch: the finale's stage is in the shared Chamber.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 400, batch = "circus_unstained_liberation")
+	public static void anUnstainedPlayerLiberatesFromNothingThroughTheExceptions(GameTestHelper helper) {
+		BlockPos origin = helper.absolutePos(new BlockPos(4, 2, 4));
+		List<Component> heard = new java.util.ArrayList<>();
+		ServerPlayer player = listeningPlayer(helper, "circus-unstained-lib", origin, heard);
+		HemoCapabilityAccess.getUnstainedProgress(player).setBaselineRestored(true);
+		helper.assertTrue(com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.turnsAway(player),
+				"the fixture is a player the troupe turns away");
+		helper.assertTrue(HemoCapabilityAccess.getPlayerDegreeNumber(player) == 0, "the fixture starts with no Degree");
+		CircusCarouselEntity carousel = EntityInit.impaled_procession.get().create(helper.getLevel());
+		CircusRingmasterEntity ringmaster = EntityInit.circus_ringmaster.get().create(helper.getLevel());
+		var understudy = EntityInit.circus_understudy.get().create(helper.getLevel());
+		var threadkeeper = EntityInit.circus_threadkeeper.get().create(helper.getLevel());
+		helper.assertTrue(carousel != null && ringmaster != null && understudy != null && threadkeeper != null,
+				"Circus fixtures must create");
+		carousel.setPos(origin.getCenter());
+		ringmaster.setPos(origin.getCenter().add(0.0D, 3.0D, 2.0D));
+		understudy.setPos(origin.getCenter().add(-2.0D, 0.0D, 0.0D));
+		threadkeeper.setPos(origin.getCenter().add(0.0D, 0.0D, -2.0D));
+		helper.getLevel().addFreshEntity(carousel);
+		helper.getLevel().addFreshEntity(ringmaster);
+		helper.getLevel().addFreshEntity(understudy);
+		helper.getLevel().addFreshEntity(threadkeeper);
+		BlockPos site = carousel.encounterOrigin();
+		CircusPavilionSavedData data = CircusPavilionSavedData.get(helper.getLevel());
+		var school = com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusApprenticeshipProgress.state(player);
+		try {
+			// 1. Passive exposure: the only acclimation the troupe leaves them.
+			for (int i = 0; i < 500; i++) CircusPlayerProgress.addAcclimation(player, 1);
+
+			// 2. The Retired Understudy turns them away, and gives the testimony under it.
+			understudy.interact(player, InteractionHand.MAIN_HAND);
+			threadkeeper.interact(player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(CircusPlayerProgress.acclimation(player) == 500, "a first talk handed out points");
+			var told = com.vincenthuto.hemomancy.common.network.dialogue.DialogueOptionPacket.dispatch(player,
+					"circus_school_testimony", understudy.getId());
+			helper.assertTrue(told != null && told.wasRewardDelivered() && school.getBoolean("testimony.circus_understudy"),
+					"the Retired Understudy's testimony is Liberation's");
+
+			// 3. The four records, read in the world (the carousel's within reach of the Procession).
+			BlockPos records = origin.offset(3, 0, 3);
+			var blocks = List.of(com.vincenthuto.hemomancy.common.init.BlockInit.circus_stage_record,
+					com.vincenthuto.hemomancy.common.init.BlockInit.circus_loft_record,
+					com.vincenthuto.hemomancy.common.init.BlockInit.circus_quarters_record,
+					com.vincenthuto.hemomancy.common.init.BlockInit.impaled_procession_record);
+			for (int i = 0; i < blocks.size(); i++) {
+				BlockPos at = records.offset(i, 0, 0);
+				helper.getLevel().setBlockAndUpdate(at, blocks.get(i).get().defaultBlockState());
+				helper.getLevel().getBlockState(at).useWithoutItem(helper.getLevel(), player,
+						new net.minecraft.world.phys.BlockHitResult(at.getCenter(), net.minecraft.core.Direction.UP, at, false));
+			}
+			helper.assertTrue(school.getBoolean("clue.stage") && school.getBoolean("clue.loft")
+					&& school.getBoolean("clue.quarters") && school.getBoolean("clue.carousel"), "the four records are read");
+
+			// 4. The Threadkeeper files The Missing Understudy, and hands out no points for it.
+			int acclimation = CircusPlayerProgress.acclimation(player);
+			var filed = com.vincenthuto.hemomancy.common.network.dialogue.DialogueOptionPacket.dispatch(player,
+					"circus_school_report", threadkeeper.getId());
+			helper.assertTrue(filed != null && filed.wasRewardDelivered()
+					&& com.vincenthuto.hemomancy.common.mission.circus.CircusSchoolQuests.hasUnderstudyReport(player),
+					"the Threadkeeper files Liberation's report");
+			helper.assertTrue(CircusPlayerProgress.acclimation(player) == acclimation, "the report handed out points");
+
+			// 5. The Ringmaster turns them away, with the attention act under it, and runs it.
+			String refusal = com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.rejectionKey(
+					com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.RINGMASTER);
+			var tree = ringmaster.dialogue(player);
+			helper.assertTrue(tree.getStartNode().lines().equals(List.of(refusal)), "he greets them with the refusal alone: "
+					+ tree.getStartNode().lines());
+			helper.assertTrue(events(tree).equals(List.of(CircusRingmasterEntity.EVENT_TRIAL)),
+					"only the attention act sits under it: " + events(tree));
+			helper.assertTrue(com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeSides.refuses(
+					com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeSides.CIRCUS_RINGMASTER, player), "he trades with them");
+			ringmaster.handleChoice(player, CircusRingmasterEntity.EVENT_TRIAL);
+			helper.assertTrue(CircusPerformanceController.activeChallenge(player) == 0, "the attention act begins: " + heard);
+			var spider = helper.getLevel().getEntitiesOfClass(com.vincenthuto.hemomancy.common.entity.mob.animal.PeacockSpiderEntity.class,
+					new AABB(site).inflate(8.0D)).stream().findFirst().orElseThrow();
+			player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, spider.getBoundingBox().getCenter());
+			for (int tick = 0; tick < 200 && CircusPerformanceController.activeChallenge(player) == 0; tick++)
+				CircusPerformanceController.onPlayerTick(new PlayerTickEvent.Post(player));
+			helper.assertTrue((CircusPlayerProgress.challenges(player) & 1) != 0, "the attention act is held to its end");
+
+			// 6. Under the same refusal, the finale; acts 2 to 4 stay shut.
+			tree = ringmaster.dialogue(player);
+			helper.assertTrue(tree.getStartNode().lines().equals(List.of(refusal))
+					&& events(tree).equals(List.of(CircusRingmasterEntity.EVENT_FINALE)), "the finale sits under the refusal: "
+					+ tree.getStartNode().lines() + " " + events(tree));
+			heard.clear();
+			ringmaster.handleChoice(player, CircusRingmasterEntity.EVENT_TRIAL);
+			helper.assertTrue(CircusPerformanceController.activeChallenge(player) < 0 && said(heard, refusal),
+					"a forged Succession act is refused with his line: " + heard);
+			ChamberFixtures.require(helper);
+			heard.clear();
+			ringmaster.handleChoice(player, CircusRingmasterEntity.EVENT_FINALE);
+			helper.assertTrue(RingmasterFinaleDirector.isInFinale(player)
+					&& player.getUUID().equals(data.site(helper.getLevel(), site).activeOwner()),
+					"the finale begins and holds the site for its owner: " + heard);
+
+			// 7. The kill, laid on the site by the finale's return (the fight itself is the finale's own tests): the ruin
+			// and Liberation's rewards.
+			RingmasterFinaleDirector.end(player, FinaleRules.Ending.KILLED);
+			helper.assertTrue(!RingmasterFinaleDirector.isInFinale(player), "the finale is over");
+			helper.assertTrue(data.site(helper.getLevel(), site).outcome() == CircusPavilionStateRules.Outcome.RUIN,
+					"the kill ruins the site");
+			helper.assertTrue(CircusPlayerProgress.route(player) == CircusRouteRules.Route.LIBERATION_COMPLETE,
+					"the Unstained player has Liberated");
+			helper.assertTrue(player.getInventory().contains(new net.minecraft.world.item.ItemStack(
+					com.vincenthuto.hemomancy.common.init.ItemInit.ringmaster_topper.get())), "the Topper is delivered");
+			helper.assertTrue(HemoCapabilityAccess.getKnownManipulations(player).getKnownManips()
+					.containsKey(ManipulationInit.thread_ripper.get()) || player.getInventory().contains(new net.minecraft.world.item.ItemStack(
+							com.vincenthuto.hemomancy.common.init.ItemInit.memory_thread_ripper.get())),
+					"Thread Ripper is learnt, or its memory delivered");
+			helper.assertTrue(!ringmaster.isAlive(), "the real Ringmaster dies with the kill");
+			helper.assertTrue(HemoCapabilityAccess.npcTrades(player).rapport(
+					com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeSides.CIRCUS_RINGMASTER) == 0
+					&& CircusPlayerProgress.acclimation(player) == 500 + 150,
+					"no trade or talk reward was taken on the way, only passive exposure and the attention act's points: "
+							+ CircusPlayerProgress.acclimation(player));
+		} finally {
+			if (RingmasterFinaleDirector.finale(player.getUUID()).isPresent()) RingmasterFinaleDirector.end(player, null);
+			CircusPerformanceController.cleanup(player);
+			player.discard();
+			carousel.getPassengers().forEach(net.minecraft.world.entity.Entity::discard);
+			carousel.discard();
+			ringmaster.discard();
+			understudy.discard();
+			threadkeeper.discard();
+			data.removeSite(helper.getLevel(), site);
+		}
+		helper.succeed();
+	}
+
+	/** The events a tree's greeting offers, in order. */
+	private static List<String> events(com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueTree tree) {
+		return tree.getStartNode().options().stream()
+				.map(com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueOption::eventId)
+				.filter(java.util.Objects::nonNull).toList();
+	}
+
 	@GameTest(template = "empty", timeoutTicks = 40)
 	public static void expiredControlledActCannotAwardProgress(GameTestHelper helper) {
 		BlockPos origin = helper.absolutePos(new BlockPos(4, 2, 4));

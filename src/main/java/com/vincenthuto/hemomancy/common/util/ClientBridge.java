@@ -65,6 +65,14 @@ public interface ClientBridge {
 	default void umbralMist(net.minecraft.world.phys.Vec3 at, net.minecraft.world.phys.Vec3 velocity, float size, int lifetime) {
 	}
 
+	/**
+	 * Whether the client's mirror of Tenebris's synthetic shade (Black Veils, Eclipse Wells, hung fields of dark, carried
+	 * domes) covers {@code pos} (blood moveset, stage 3). It only predicts; the server's records decide.
+	 */
+	default boolean syntheticShade(BlockPos pos) {
+		return false;
+	}
+
 	/** Whether a client-side player has a strand out, from the strand cues the client has received. */
 	default boolean isStrandOut(Player player) {
 		return false;
@@ -85,6 +93,16 @@ public interface ClientBridge {
 
 	/** Another player's active verb (what their Staff channels); empty as above. */
 	default Optional<com.vincenthuto.hemomancy.common.manipulation.verb.Verb> onlookerVerb(Player player) {
+		return Optional.empty();
+	}
+
+	/** How another player holds the Living Staff (the weapon or the open grip); empty as above. */
+	default Optional<com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip> onlookerGrip(Player player) {
+		return Optional.empty();
+	}
+
+	/** Which weapon-grip slot another player's hold runs (heavy or guard); empty as above. */
+	default Optional<com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot> onlookerHeldSlot(Player player) {
 		return Optional.empty();
 	}
 

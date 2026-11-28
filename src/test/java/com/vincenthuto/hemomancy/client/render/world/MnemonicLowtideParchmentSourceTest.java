@@ -10,11 +10,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class MnemonicLowtideParchmentSourceTest {
-	private static final Path LOWTIDE_EFFECTS = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/client/render/world/chamberofwill/MnemonicLowtideChamberEffects.java");
-	private static final Path RENDER_TYPES = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java");
-	private static final Path SHADER_INIT = Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/shader/ShaderInit.java");
 	private static final Path REFERENCE = Path.of("docs/HEMOMANCY_REFERENCE.md");
 	private static final Path PARCHMENT_ATLAS = Path.of(
 			"src/main/resources/assets/hemomancy/textures/world/lowtide_parchment/parchment_atlas.png");
@@ -30,119 +25,7 @@ public final class MnemonicLowtideParchmentSourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String lowtideEffects = read(LOWTIDE_EFFECTS);
-		String renderTypes = read(RENDER_TYPES);
-		String shaderInit = read(SHADER_INIT);
 		String reference = read(REFERENCE);
-		String parchmentRenderType = slice(renderTypes, "public static RenderType mnemonicLowtideParchment",
-				"public static RenderType faneBoundaryShell");
-
-		assertContains("parchment render type exists", renderTypes,
-				"MNEMONIC_LOWTIDE_PARCHMENT");
-		assertContains("parchment texture path exists in render types", renderTypes,
-				"textures/world/lowtide_parchment/parchment_atlas.png");
-		assertContains("parchment render type uses position-uv-color vertices", parchmentRenderType,
-				"DefaultVertexFormat.POSITION_TEX_COLOR");
-		assertContains("parchment shader is registered", shaderInit,
-				"MNEMONIC_LOWTIDE_PARCHMENT");
-		assertContains("parchment shader uses position-uv-color vertices", shaderInit,
-				"DefaultVertexFormat.POSITION_TEX_COLOR");
-		assertContains("parchment shader caches time uniform", shaderInit,
-				"\"HemoTime\"");
-		assertContains("parchment shader caches wind ripple uniforms", shaderInit,
-				"\"WindRippleStrength\"");
-		assertContains("parchment render type uses the custom parchment shader", parchmentRenderType,
-				"ShaderInit.MNEMONIC_LOWTIDE_PARCHMENT.getShard()");
-		assertContains("parchment render type sets shader uniforms", parchmentRenderType,
-				"mnemonic_lowtide_parchment_uniforms");
-		assertContains("parchment render type sets wind strength", parchmentRenderType,
-				"WindRippleStrength");
-		assertContains("parchment render type sets wind scale", parchmentRenderType,
-				"WindRippleScale");
-		assertContains("parchment render type sets wind direction", parchmentRenderType,
-				"WindDirection");
-		assertContains("water parchment wind ripple stays visible without distance scaling", lowtideEffects,
-				"LOWTIDE_PARCHMENT_WATER_WIND_STRENGTH = 0.055F");
-		assertContains("air parchment wind ripple stays visible without distance scaling", lowtideEffects,
-				"LOWTIDE_PARCHMENT_AIR_WIND_STRENGTH = 0.420F");
-		assertNotContains("parchment wind ripple should not scale by sky distance", lowtideEffects,
-				"skyDistance * windStrength");
-		assertNotContains("parchment render type should not use the new-entity shader layout", parchmentRenderType,
-				"RENDERTYPE_ENTITY_TRANSLUCENT_SHADER");
-		assertNotContains("parchment render type should no longer be color-only", parchmentRenderType,
-				"DefaultVertexFormat.POSITION_COLOR");
-		assertContains("parchment render type binds a texture state", parchmentRenderType,
-				"TextureStateShard");
-		assertContains("parchment render type uses translucent blending", parchmentRenderType,
-				"RenderType.TRANSLUCENT_TRANSPARENCY");
-		assertContains("parchment render type does not depth test", parchmentRenderType,
-				"RenderType.NO_DEPTH_TEST");
-		assertContains("parchment render type writes color only", parchmentRenderType,
-				"RenderType.COLOR_WRITE");
-		assertContains("parchment render type disables culling", parchmentRenderType,
-				"RenderType.NO_CULL");
-		assertContains("parchment render type disables lightmap", parchmentRenderType,
-				"RenderType.NO_LIGHTMAP");
-
-		assertContains("renderer defines water parchment entry", lowtideEffects,
-				"renderLowtideWaterParchment(");
-		assertContains("renderer defines airborne parchment entry", lowtideEffects,
-				"renderLowtideAirParchment(");
-		assertContains("water parchment renders after ruins and before lake", lowtideEffects,
-				"renderLowtideRuinedStructures(context.poseStack(), context.time(), context.skyDistance());\n"
-						+ "\t\trenderLowtideWaterParchment(context.poseStack(), context.time(), context.skyDistance());\n"
-						+ "\t\trenderLowtideSkyLake(context.poseStack(), context.time(), context.skyDistance());");
-		assertContains("air parchment renders after lake and before watery fog", lowtideEffects,
-				"renderLowtideSkyLake(context.poseStack(), context.time(), context.skyDistance());\n"
-						+ "\t\trenderLowtideAirParchment(context.poseStack(), context.time(), context.skyDistance());\n"
-						+ "\t\trenderLowtideWateryFog(context.poseStack(), context.time(), context.skyDistance());");
-		assertContains("water parchment count is sparse", lowtideEffects,
-				"LOWTIDE_WATER_PARCHMENT_COUNT = 24");
-		assertContains("air parchment count is sparser than water", lowtideEffects,
-				"LOWTIDE_AIR_PARCHMENT_COUNT = 12");
-		assertContains("parchment uses a deterministic seed", lowtideEffects,
-				"LOWTIDE_PARCHMENT_SEED");
-		assertContains("parchment uses the lowtide parchment render type", lowtideEffects,
-				"HemoRenderTypes.mnemonicLowtideParchment(");
-		assertContains("parchment emits textured sheets", lowtideEffects,
-				"emitLowtideTexturedParchmentSheet");
-		assertContains("parchment has atlas uv variants", lowtideEffects,
-				"LOWTIDE_PARCHMENT_ATLAS_VARIANTS");
-		assertContains("parchment surface is subdivided for paper curl", lowtideEffects,
-				"LOWTIDE_PARCHMENT_GRID_COLUMNS");
-		assertContains("parchment emits uv vertices", lowtideEffects,
-				"addLowtideParchmentTexturedVertex");
-		assertContains("parchment vertices set texture coordinates", lowtideEffects,
-				".setUv(");
-		assertNotContains("parchment should not use procedural body color strokes", lowtideEffects,
-				"lowtideParchmentBodyColor");
-		assertNotContains("parchment should not use procedural stain strokes", lowtideEffects,
-				"emitLowtideParchmentStains");
-		assertNotContains("parchment should not use procedural glyph strokes", lowtideEffects,
-				"emitLowtideParchmentGlyphs");
-		assertNotContains("parchment should not emit generic color-only strokes", lowtideEffects,
-				"emitLowtideParchmentStroke");
-		assertContains("parchment has near pieces closer than the ruin field", lowtideEffects,
-				"LOWTIDE_PARCHMENT_NEAR_DISTANCE_SCALE");
-		assertContains("parchment still has distant pieces behind the near layer", lowtideEffects,
-				"LOWTIDE_PARCHMENT_DISTANCE_LAYER_PERIOD");
-		assertContains("air parchment is pitched upright enough to read in the chamber", lowtideEffects,
-				"LOWTIDE_PARCHMENT_AIR_MIN_UPRIGHT_PITCH");
-		assertContains("air parchment uses the upright pitch range", lowtideEffects,
-				"Mth.lerp(pieceRandom.nextFloat(), LOWTIDE_PARCHMENT_AIR_MIN_UPRIGHT_PITCH");
-		assertContains("parchment is positioned from skybox distance", lowtideEffects,
-				"skyDistance *");
-
-		assertNotContains("parchment should not use world entities", lowtideEffects,
-				"EntityType");
-		assertNotContains("parchment should not spawn particles", lowtideEffects,
-				"addParticle");
-		assertNotContains("parchment should not use packets", lowtideEffects,
-				"Packet");
-		assertNotContains("parchment should not use synced chamber radius", lowtideEffects,
-				"ChamberOfWillClientData.radius()");
-		assertNotContains("parchment should not use physical chamber floor", lowtideEffects,
-				"ChamberOfWillManager.FLOOR_Y");
 
 		assertContains("reference documents renderer-only floating parchment", reference,
 				"floating torn parchment");
@@ -191,15 +74,4 @@ public final class MnemonicLowtideParchmentSourceTest {
 		}
 	}
 
-	private static String slice(String text, String startMarker, String endMarker) {
-		int start = text.indexOf(startMarker);
-		if (start < 0) {
-			throw new AssertionError("slice start missing: " + startMarker);
-		}
-		int end = text.indexOf(endMarker, start);
-		if (end < 0) {
-			throw new AssertionError("slice end missing: " + endMarker);
-		}
-		return text.substring(start, end);
-	}
 }

@@ -11,6 +11,7 @@ import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
+import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncMenagerieLeash;
 import com.vincenthuto.hemomancy.common.network.particle.ManipulationVisualPacket;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import net.minecraft.ChatFormatting;
@@ -52,6 +53,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -64,7 +66,8 @@ import java.util.UUID;
  *
  * The leash lives on the creature ({@link LeashState}, an attachment), so it survives unloading, relogs and restarts;
  * the maps here are an index of loaded led creatures, rebuilt as each one joins its level, and the binding holds in
- * progress. Both clear through {@code TransientServerStateEvents}.
+ * progress. Both clear through {@code TransientServerStateEvents}. Who leads a creature is mirrored to the players
+ * tracking it ({@link #mirror}), so a keeper's client claims the Tendon Line's lead and haul as the server does.
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID)
 public final class MenagerieLeash {
@@ -128,6 +131,33 @@ public final class MenagerieLeash {
 		return led;
 	}
 
+	// ── What clients know ──
+
+	/** What the players tracking {@code entity} are told of its leash: who leads it, or nobody. */
+	public static PacketSyncMenagerieLeash syncPacket(Entity entity) {
+		return new PacketSyncMenagerieLeash(entity.getId(), Optional.ofNullable(keeperOf(entity)));
+	}
+
+	/**
+	 * A client's copy of a leash: only who leads the creature, so {@link #leads} answers there as on the server and the
+	 * Tendon Line's lead and haul are claimed alike on both sides. Called by {@link PacketSyncMenagerieLeash} only.
+	 */
+	public static void mirror(Entity entity, @Nullable UUID keeper) {
+		HemoCapabilityAccess.setMenagerieLeash(entity, keeper == null ? null : new LeashState.Leash(keeper, false, LeashState.NEVER));
+	}
+
+	private static void syncToTrackers(Mob mob) {
+		PacketHandler.sendTracking(mob, syncPacket(mob));
+	}
+
+	/** A player who starts tracking a led creature is told who leads it. */
+	@SubscribeEvent
+	public static void startTracking(PlayerEvent.StartTracking event) {
+		if (event.getEntity() instanceof ServerPlayer watcher && isLed(event.getTarget())) {
+			PacketHandler.sendToPlayer(watcher, syncPacket(event.getTarget()));
+		}
+	}
+
 	/** How many loaded creatures {@code keeper} leads anywhere. */
 	public static int ledCount(UUID keeper) {
 		int count = 0;
@@ -179,6 +209,7 @@ public final class MenagerieLeash {
 				.hemomancy$disabledFlags().contains(Goal.Flag.TARGET);
 		HemoCapabilityAccess.setMenagerieLeash(mob, new LeashState.Leash(keeper.getUUID(), targetDisabled, LeashState.NEVER));
 		LED.put(mob.getUUID(), mob);
+		syncToTrackers(mob);
 		// A creature held by a binding when the line takes it is let loose to walk with its keeper.
 		mob.removeEffect(EffectInit.blood_binding);
 		mob.removeEffect(EffectInit.constricted);
@@ -204,6 +235,7 @@ public final class MenagerieLeash {
 		NEAR.remove(mob.getUUID());
 		ManipulationVisuals.attached(mob, ManipulationVisuals.Form.MARIONETTE_TETHER, 0, 0, 0);
 		if (leash == null) return;
+		syncToTrackers(mob);
 		mob.targetSelector.setControlFlag(Goal.Flag.TARGET, !leash.targetDisabled());
 		if (angry && hostile(mob) && mob.level() instanceof ServerLevel level
 				&& level.getPlayerByUUID(leash.keeper()) instanceof ServerPlayer keeper

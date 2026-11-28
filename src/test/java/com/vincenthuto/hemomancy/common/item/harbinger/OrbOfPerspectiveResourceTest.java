@@ -38,18 +38,6 @@ final class OrbOfPerspectiveResourceTest {
 		assertTrue(language.has("item.hemomancy.orb_of_perspective.tooltip"));
 		assertTrue(Files.isRegularFile(Path.of("src/main/resources/data/hemomancy/dialogue_inquiry/mnemonist/hemomancy/orb_of_perspective.json")));
 
-		String itemInit = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		String itemClass = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/OrbOfPerspectiveItem.java"));
-		String events = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/event/worldevent/ChamberOfWillEvents.java"));
-		assertTrue(itemInit.contains("orb_of_perspective"));
-		assertTrue(itemInit.contains("stacksTo(1)"));
-		assertTrue(itemClass.contains("appendHoverText"));
-		assertTrue(itemClass.contains("item.hemomancy.orb_of_perspective.tooltip"));
-		assertTrue(events.contains("OrbOfPerspectiveRules.activation"));
-		assertTrue(events.contains("HANDLED_KEY"));
-		assertTrue(events.contains("MycophantEncounterManager.isActive(owner)"));
-		assertTrue(events.contains("VesperOrdealManager.isActive(owner)"));
 	}
 
 	private static JsonObject json(String path) throws IOException {

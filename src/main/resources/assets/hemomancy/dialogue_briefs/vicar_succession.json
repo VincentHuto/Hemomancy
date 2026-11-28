@@ -920,7 +920,7 @@
   "tone": "wary, quiet"
  },
  "hemomancy.vicar.blood_crafting.absorption": {
-  "about": "the Vicar explaining that Blood Absorption draws blood into the vessel and the ledger counts all absorbed toward 500 mL even if spent between draws, so no hoarding is needed",
+  "about": "the Vicar explaining that Blood Absorption on a living creature draws its blood into the vessel and the ledger counts only blood that finds room there, toward 150 mL, so a full vessel counts nothing; spend between draws",
   "tone": "instructive, calm"
  },
  "hemomancy.vicar.blood_crafting.projection": {
@@ -1000,7 +1000,7 @@
   "tone": "stern, instructive"
  },
  "hemomancy.vicar.covenant.complete_vigil": {
-  "about": "the Vicar telling the player to summon a recruited Vicar to the Fane with the ancestral ledger and keep them at a rite station through the whole Covenant Vigil, warning an interrupted vigil earns no proof",
+  "about": "the Vicar naming the Covenant Vigil's helper as another member of the line or a successor raised by Hematic Succession, saying outpost Harbingers stay at their outposts whether pledged or not, telling the player to keep the helper at a rite station through the inscription to the end, and that a player working alone raises a successor first; an interrupted vigil earns no proof",
   "tone": "stern, instructive"
  },
  "hemomancy.vicar.covenant.found_bloodline": {
@@ -1012,11 +1012,11 @@
   "tone": "formal, detailed"
  },
  "hemomancy.vicar.covenant.perform_bloodline_rite": {
-  "about": "the Vicar telling the player their bloodline and Fane are ready for the Rite of the Bloodline Covenant to become Sanctified, and that outpost specialists may be invited though the Artificer will keep serving at the outpost",
+  "about": "the Vicar telling the player their bloodline and Fane are ready for the Rite of the Bloodline Covenant to become Sanctified, that outpost specialists may pledge but stay at their outposts, and that the Covenant Vigil after it needs one helper at a station, so a player working alone raises a successor first",
   "tone": "formal, encouraging"
  },
  "hemomancy.vicar.covenant.perform_hematic_order_rite": {
-  "about": "the Vicar telling the player that returning from the Chamber, binding the Throne and keeping the Vigil proves the Living Covenant, so they may perform the Rite of the Hematic Order",
+  "about": "the Vicar telling the player that returning from the Chamber, binding the Throne and keeping the Vigil proves the Living Covenant, so they may perform the Rite of the Hematic Order, which asks one helper at a rite station as the Vigil did",
   "tone": "grave, approving"
  },
  "hemomancy.vicar.covenant_lore": {
@@ -1048,7 +1048,7 @@
   "tone": "measured"
  },
  "hemomancy.vicar.craft.answers.water.line1": {
-  "about": "the Vicar explaining chum: plain Projection into water spreads a pool that widens with pouring, makes lines bite sooner and brings up herring, leeches or coral",
+  "about": "the Vicar explaining chum: plain Projection into water spreads a pool that widens with pouring (sneak if Glacial Grasp or Synaptic Jolt is known, or they take the water), makes lines bite sooner and brings up herring, leeches or coral",
   "tone": "formal, instructive"
  },
  "hemomancy.vicar.craft.answers.water.line2": {
@@ -1104,7 +1104,7 @@
   "tone": "measured"
  },
  "hemomancy.vicar.craft.keeping.lead.line1": {
-  "about": "the Vicar explaining the leash: Blood Binding's Sculpting held three seconds on a passive or weakened creature, which then follows placid and costs blood each second",
+  "about": "the Vicar explaining the lead: with the Tendon Line known, held Projection on a passive or weakened creature roots the line in it, and it follows placid and costs blood each second, more for a bigger body",
   "tone": "precise, instructive"
  },
  "hemomancy.vicar.craft.keeping.lead.line2": {
@@ -1128,11 +1128,11 @@
   "tone": "examining"
  },
  "hemomancy.vicar.craft.verbs.key.line1": {
-  "about": "the Vicar explaining the verb key (Y by default): an empty hand forms the set verb's hand, pressing again turns it, sneaking while pressing lets it go",
+  "about": "the Vicar explaining both verbs sit on the wheel's inner ring: with an empty hand a pick forms that verb's hand, the other verb turns it, the same verb again lets the hand go",
   "tone": "precise, instructive"
  },
  "hemomancy.vicar.craft.verbs.key.line2": {
-  "about": "the Vicar adding that the radial's inner ring holds both verbs without changing the chosen memory, and the Living Staff carries the set verb",
+  "about": "the Vicar adding that a pick on the inner ring puts the chosen memory down, and that with the Living Staff in hand a verb opens its grip (Projection on use, Absorption on attack), picking the Staff takes the weapon grip again and picking it a second time dismisses it",
   "tone": "precise"
  },
  "hemomancy.vicar.craft.verbs.line1": {
@@ -1140,15 +1140,15 @@
   "tone": "examining"
  },
  "hemomancy.vicar.craft.verbs.line2": {
-  "about": "the Vicar defining Projection as pushing blood out and Absorption as drawing it back, and saying the record counts every working as one of the two",
+  "about": "the Vicar defining Projection as pushing blood out and Absorption as drawing it back, saying the record counts every working on the world as one of the two, and that fighting is now recorded apart, under the Living Staff",
   "tone": "formal, measured"
  },
  "hemomancy.vicar.craft.verbs.order.line1": {
-  "about": "the Vicar asking who takes held blood, then giving the recorded order: a rite, a Saint's trial or a faltering Will, then a sculpting memory, then the plain verb",
+  "about": "the Vicar asking who takes held blood, then giving the recorded order: a rite, a Saint's trial or a faltering Will, then the selected memory, then any known memory that works the aim, then the plain verb",
   "tone": "examining, formal"
  },
  "hemomancy.vicar.craft.verbs.order.line2": {
-  "about": "the Vicar drawing the consequence that a rite's Focus takes Projection whatever memory is chosen, and that sculpting memories say so in their entries",
+  "about": "the Vicar drawing the consequence that a rite's Focus takes Projection whatever memory is chosen, that a tank, a machine or a frame waiting to be fed always takes the plain verb, as does anything while sneaking with nothing chosen, and that sculpting memories say so in their entries",
   "tone": "measured"
  },
  "hemomancy.vicar.first_bloodcraft_reward.prompt": {
@@ -1496,7 +1496,7 @@
   "tone": "grave, offering"
  },
  "hemomancy.vicar.neophyte.absorption_hint": {
-  "about": "the Vicar explaining that Blood Absorption toward a living creature or blood reservoir is counted by the ledger, flask or passive blood is not, and 500 mL total is needed",
+  "about": "the Vicar sending a Neophyte to hold Blood Absorption on living creatures, a cow and then the next, saying a flask, slow recovery or blood they poured themselves does not count, and that 150 mL is needed in all",
   "tone": "instructive, precise"
  },
  "hemomancy.vicar.neophyte.crafting_hint": {
@@ -1504,7 +1504,7 @@
   "tone": "instructive, step-by-step"
  },
  "hemomancy.vicar.neophyte.degree_hint": {
-  "about": "the Vicar listing the four proofs for the Second Degree, in any order: absorb 500 mL, condense a Sanguine Formation in a cauldron, project Venous Stone, craft a Liber Sanguinium or Hematic Iron Block with a blood formation, then bring him the ledger",
+  "about": "the Vicar listing the four proofs for the Second Degree, in any order: absorb 150 mL from living creatures, condense a Sanguine Formation in a cauldron, project Venous Stone, craft a Liber Sanguinium or Hematic Iron Block with a blood formation, then bring him the ledger",
   "tone": "instructive, precise"
  },
  "hemomancy.vicar.neophyte.degree_hint.assignment": {

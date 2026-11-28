@@ -63,6 +63,8 @@ public class IronChoirManip extends BloodManipulation {
 		needle.setSecondaryDamageTemper(getSecondaryTend());
 		Vec3 aim = target.getEyePosition().subtract(needle.position());
 		needle.shoot(aim.x, aim.y, aim.z, NEEDLE_SPEED, 0.0F);
+		// Forged and the player's: it lodges, one needle a body a pulse (blood moveset, stage 3).
+		if (player instanceof net.minecraft.server.level.ServerPlayer server) LodgedNeedles.tag(needle, LodgedNeedles.volley(server, false));
 		level.addFreshEntity(needle);
 	}
 

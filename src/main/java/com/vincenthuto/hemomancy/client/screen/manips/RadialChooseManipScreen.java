@@ -17,9 +17,13 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.Enu
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
 import com.vincenthuto.hemomancy.common.item.harbinger.bloodline.VasculariumCharmItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.CellHandFormHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
+import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
 import com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -48,7 +52,17 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 
+/**
+ * The radial (the owner's correction, 2026-11-27): one list of what the Mnemonic Reliquary equipped, Noetic and Thelemic
+ * memories alike. Clicking one selects it, and R casts the selected one; a click on the centre clears the selection.
+ * Nothing on it is bound to a key, and nothing on it sets the Staff's moveset, which only the Staff Cradle sets. The
+ * inner band keeps the two verbs, the Living Staff, the armour set's ability and the Cleats: the verbs and the Living
+ * Staff also move the Staff through its grips and conjure or let go of the cell hands ({@code VerbSelection}), since the
+ * verb key is gone (2026-11-28). A weapon form is never on it: G flicks the Cradle Temper's form. Each of those slices'
+ * tooltips says what picking it does with what is in hand now ({@link InnerRingHint}).
+ */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID, value = Dist.CLIENT)
 public class RadialChooseManipScreen extends Screen {
 	private static final int RECHARGING_ABILITY_SLICE_TINT = 0xBFA00000;
@@ -75,6 +89,8 @@ public class RadialChooseManipScreen extends Screen {
 	private final List<RadialMenuItem> cachedMechanicalItems = Lists.newArrayList();
 
 	private final GenericRadialMenu menu;
+	private double releasedX;
+	private double releasedY;
 
 	public RadialChooseManipScreen(IHarbingerEquipmentItemHandler invIn) {
 		super(Component.translatable("screen.hemomancy.radial_choose_manip.radial_menu"));
@@ -115,12 +131,27 @@ public class RadialChooseManipScreen extends Screen {
 
 	@Override
 	public boolean mouseReleased(double p_mouseReleased_1_, double p_mouseReleased_3_, int p_mouseReleased_5_) {
+		releasedX = p_mouseReleased_1_;
+		releasedY = p_mouseReleased_3_;
 		processClick(true);
 		return super.mouseReleased(p_mouseReleased_1_, p_mouseReleased_3_, p_mouseReleased_5_);
 	}
 
 	protected void processClick(boolean triggeredByMouse) {
+		// A click on the centre clears the selection: R then casts nothing, and the open grip's target decides. Only a
+		// click: letting go of the menu key with the cursor still centred keeps the selection.
+		if (triggeredByMouse && menu.isReady() && menu.getHoveredItem() == null && overCentre(releasedX, releasedY)) {
+			PacketHandler.sendToServer(new UpdateCurrentManipPacket(UpdateCurrentManipPacket.PLAIN_BLOOD));
+			menu.close();
+			return;
+		}
 		menu.clickItem();
+	}
+
+	private boolean overCentre(double mouseX, double mouseY) {
+		double dx = mouseX - width / 2.0D;
+		double dy = mouseY - height / 2.0D;
+		return dx * dx + dy * dy < menu.centerRadius * menu.centerRadius;
 	}
 
 	@Override
@@ -137,7 +168,7 @@ public class RadialChooseManipScreen extends Screen {
 			IKnownManipulations manips = HemoCapabilityAccess.getKnownManipulations(mc.player)
 					;
 
-			// Only show manipulations that are currently memorized (equipped) at the Mnemonic Reliquary
+			// Only show what the Mnemonic Reliquary equips: the radial selects the one memory R casts (2026-11-27).
 			List<BloodManipulation> allManips = manips.getManipList();
 			List<String> equippedNames = manips.getEquippedManipNames();
 			MemorySlotRef selectedMemory = manips.getSelectedMemoryRef();
@@ -151,9 +182,12 @@ public class RadialChooseManipScreen extends Screen {
 			addArmorSetAbility();
 			addCleatsToggle();
 
+			// One list, whatever is in hand: every equipped entry, the selected one marked, the Noetic memories in the wheel's
+			// order and then each vascular section's Thelemic memory. The centre clears the selection.
 			for (ManipulationWheelOrder.Entry entry : ManipulationWheelOrder.resolve(allManips, equippedNames)) {
-				this.cachedMenuItems.add(createManipulationItem(
-						entry.manipulation(), entry.knownIndex(), selectedManipName));
+				// A weapon form is G's, never the radial's, even on an old save that still lists one.
+				if (LivingStaffWeaponFormRules.isStaffWeaponFormManip(entry.manipulation().getName())) continue;
+				this.cachedMenuItems.add(createManipulationItem(entry.manipulation(), entry.knownIndex(), selectedManipName));
 			}
 			var memoryState = HemoCapabilityAccess.thelemicMemory(mc.player);
 			EnumSet<EnumVeinSections> shownSections = EnumSet.noneOf(EnumVeinSections.class);
@@ -170,26 +204,56 @@ public class RadialChooseManipScreen extends Screen {
 		if (this.cachedMenuItems.stream().noneMatch(RadialMenuItem::isVisible)
 				&& this.cachedMechanicalItems.stream().noneMatch(RadialMenuItem::isVisible)) {
 			this.menu.setCentralText(Component.translatable("screen.hemomancy.radial_choose_manip.no_memorized_memories"));
-		} else if (gourdEquipped != null) {
-
-			MutableComponent textComponents = Component.empty().copy();
-			if (inv != null) {
+		} else {
+			// With nothing hovered the centre reads what R casts now, and its cooldown; over the centre, that a click
+			// clears it. A worn gourd adds the two volumes under it.
+			MutableComponent textComponents = overCentre(mouseX, mouseY) && menu.getHoveredItem() == null
+					? Component.translatable("screen.hemomancy.radial_choose_manip.centre_clears")
+					: selectionText();
+			if (gourdEquipped != null && inv != null) {
 				IBloodVolume bloodVolume = HemoCapabilityAccess.getBloodVolume(inv.getStackInSlot(HarbingerEquipmentMenu.GOURD_SLOT_INDEX))
 						.orElseThrow(NullPointerException::new);
 				IBloodVolume volCap = HemoCapabilityAccess.getBloodVolume(mc.player)
 						;
+				textComponents.append(Component.literal("\n"));
 				textComponents.append(HemoText.translatable("screen.hemomancy.radial_choose_manip.self_ml",
 						BloodGourdItem.formatBloodAmount(volCap.getBloodVolume())));
 				textComponents.append(HemoText.translatable("screen.hemomancy.radial_choose_manip.gourd_ml",
 						BloodGourdItem.formatBloodAmount(bloodVolume.getBloodVolume())));
-
 			}
 			this.menu.setCentralText(textComponents);
-		} else {
-			this.menu.setCentralText(Component.empty());
-
 		}
 		this.menu.draw(graphics, partialTicks, mouseX, mouseY);
+	}
+
+	/**
+	 * What R casts now: the selected memory, named after R's key, with its cooldown while it cools; or that nothing is
+	 * selected. A selection the Reliquary has since taken off reads as nothing.
+	 */
+	private MutableComponent selectionText() {
+		IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(mc.player);
+		MemorySlotRef ref = known.getSelectedMemoryRef();
+		Component key = KeyMappings.useManip.getTranslatedKeyMessage();
+		if (ref == null || ref.id().isEmpty() || !known.isMemoryEquipped(ref)) {
+			return Component.translatable("screen.hemomancy.radial_choose_manip.nothing_selected");
+		}
+		if (ref.kind() == MemoryEntryKind.MANIPULATION) {
+			BloodManipulation selected = ManipulationInit.getByName(ref.id());
+			if (selected == null) return Component.translatable("screen.hemomancy.radial_choose_manip.nothing_selected");
+			MutableComponent text = Component.translatable("screen.hemomancy.radial_choose_manip.casts_selected", key,
+					selected.getDisplayName());
+			long now = mc.level != null ? mc.level.getGameTime() : 0L;
+			long remaining = ClientManipulationCooldowns.remainingTicks(selected.getName(), now);
+			if (remaining > 0) {
+				long seconds = Math.max(1L, (remaining + 19L) / 20L);
+				text.append(HemoText.translatable("screen.hemomancy.radial_choose_manip.s_cooldown", seconds).withStyle(ChatFormatting.RED));
+			}
+			return text;
+		}
+		return ref.thelemicMemory()
+				.map(memory -> Component.translatable("screen.hemomancy.radial_choose_manip.casts_selected", key,
+						Component.translatable("thelemic_memory.hemomancy." + memory.id())))
+				.orElseGet(() -> Component.translatable("screen.hemomancy.radial_choose_manip.nothing_selected"));
 	}
 
 	@Override
@@ -228,7 +292,7 @@ public class RadialChooseManipScreen extends Screen {
 			// The verbs show the hand items they conjure, not memory icons.
 			ItemStack hand = new ItemStack(verb == Verb.ABSORB ? ItemInit.blood_absorption.get() : ItemInit.blood_projection.get());
 			ItemStackRadialMenuItem item = new ItemStackRadialMenuItem(this.menu, -1, hand,
-					manipulation.getDisplayName(), List.of(manipulation.getDisplayName())) {
+					manipulation.getDisplayName(), () -> verbTooltip(manipulation, verb)) {
 				@Override
 				public boolean onClick() {
 					PacketHandler.sendToServer(new BloodVerbChoicePacket(verb));
@@ -241,6 +305,33 @@ public class RadialChooseManipScreen extends Screen {
 			this.cachedMechanicalItems.add(item);
 			return;
 		}
+	}
+
+	/** A verb's tooltip: its name, then what picking it does with what is in hand now. */
+	private List<Component> verbTooltip(BloodManipulation manipulation, Verb verb) {
+		return List.of(manipulation.getDisplayName(), Component.translatable(InnerRingHint.verbKey(innerHand(verb)),
+				Component.translatable(verb.langKey())).withStyle(ChatFormatting.GRAY));
+	}
+
+	/**
+	 * The Living Staff's tooltip: its name, what picking it does now, and that G flicks the Cradle Temper's form (as
+	 * bound); with the Staff planted in a rite only the name, which already says so.
+	 */
+	private List<Component> staffTooltip(Component name, boolean planted) {
+		if (planted) return List.of(name);
+		return List.of(name,
+				Component.translatable(InnerRingHint.staffKey(innerHand(null))).withStyle(ChatFormatting.GRAY),
+				Component.translatable("screen.hemomancy.radial_choose_manip.inner.staff.flick",
+						KeyMappings.movesetFlick.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY));
+	}
+
+	/** What is in the main hand, as the inner ring reads it; {@code verb} names whose cell hand counts as the same. */
+	private InnerRingHint.Hand innerHand(Verb verb) {
+		ItemStack held = mc.player.getMainHandItem();
+		boolean cellHand = CellHandFormHelper.isCellHandForm(held);
+		return InnerRingHint.hand(Moveset.formOut(mc.player), Moveset.focused(mc.player),
+				Moveset.grip(mc.player) == StaffGrip.OPEN, cellHand,
+				cellHand && verb != null && held.is(CellHandFormHelper.itemFor(verb)), held.isEmpty());
 	}
 
 	private void addArmorSetAbility() {
@@ -310,11 +401,11 @@ public class RadialChooseManipScreen extends Screen {
 		return cooldownUntil > now;
 	}
 
+	/** One memory's slice: picking it makes it the one selected memory, which R casts. */
 	private BlitRadialMenuItem createManipulationItem(BloodManipulation manipulation, int slot, String selectedManipName) {
 		boolean staffUnavailable = mc.player != null
 				&& ActiveRiteClientData.isStaffPlanted(mc.player.getUUID())
-				&& ("conjure_staff".equals(manipulation.getName())
-						|| LivingStaffWeaponFormRules.isStaffWeaponFormManip(manipulation.getName()));
+				&& "conjure_staff".equals(manipulation.getName());
 		BlitRadialMenuItem item = new BlitRadialMenuItem(this.menu, slot,
 				ManipulationIconResolver.overlay(manipulation.getName()),
 				ManipulationIconResolver.base(manipulation.getName()),
@@ -340,6 +431,17 @@ public class RadialChooseManipScreen extends Screen {
 			}
 
 			@Override
+			public void drawTooltips(DrawingContext context) {
+				// The Living Staff's slice says what picking it does to the grip now (2026-11-28).
+				if (!ManipulationEquipHelper.CONJURE_STAFF.equals(manipulation.getName()) || this.getText() == null) {
+					super.drawTooltips(context);
+					return;
+				}
+				context.graphics.renderTooltip(context.font, staffTooltip(this.getText(), staffUnavailable), Optional.empty(),
+						(int) context.x, (int) context.y);
+			}
+
+			@Override
 			public MutableComponent getCentralText() {
 				long now = mc.level != null ? mc.level.getGameTime() : 0L;
 				long remaining = ClientManipulationCooldowns.remainingTicks(manipulation.getName(), now);
@@ -357,6 +459,7 @@ public class RadialChooseManipScreen extends Screen {
 		return item;
 	}
 
+	/** A vascular section's Thelemic memory: its reserve, flow and strain; picking it selects it for R. */
 	private ThelemicMemoryRadialMenuItem createThelemicMemoryItem(ThelemicMemory memory, MemorySlotRef ref,
 			MemorySlotRef selected) {
 		var state = HemoCapabilityAccess.thelemicMemory(mc.player);

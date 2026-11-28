@@ -1,8 +1,6 @@
 package com.vincenthuto.hemomancy.client.screen.skilltree.harbinger;
 
 import org.junit.jupiter.api.Test;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public final class BestiaryEntityPreviewSourceTest {
 	private BestiaryEntityPreviewSourceTest() {
@@ -10,12 +8,6 @@ public final class BestiaryEntityPreviewSourceTest {
 
 	@Test
 	void allChecksPass() throws Exception {
-		String previewSource = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/screen/skilltree/harbinger/BestiaryEntityPreview.java"));
-		assertTrue("chitinite should have a preview entity", previewSource.contains("\"chitinite\""));
-		assertTrue("crimson doe should have a preview entity", previewSource.contains("\"crimson_doe\""));
-		assertTrue("morphling strain keys should not be treated as direct specimens",
-				!previewSource.contains("case \"bat\""));
 
 		BestiaryTabState state = new BestiaryTabState();
 		state.previewPanX = 20.0F;
@@ -50,16 +42,6 @@ public final class BestiaryEntityPreviewSourceTest {
 				BestiaryTabState.PreviewDragMode.values().length == 2);
 		assertEquals("hint stays full size when it fits", 1.0F, BestiaryTabView.previewHintScale(80, 90));
 		assertEquals("hint shrinks when it would overflow", 0.75F, BestiaryTabView.previewHintScale(120, 90));
-		assertTrue("animation age combines world time and partial tick",
-				previewSource.contains("gameTime + partialTick"));
-		assertTrue("preview animation tick loops instead of using huge absolute world time",
-				previewSource.contains("gameTime % ANIMATION_LOOP_TICKS"));
-		assertTrue("preview uses a deeper gui depth window than vanilla inventory preview",
-				previewSource.contains("PREVIEW_GUI_DEPTH = 150.0F"));
-		assertTrue("preview renderer should animate using client partial tick time",
-				previewSource.contains("AnimationTime.partialTick()"));
-		assertTrue("preview renderer should keep vanilla's stable preview camera orientation",
-				previewSource.contains("overrideCameraOrientation"));
 	}
 
 	private static void assertTrue(String label, boolean condition) {

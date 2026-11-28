@@ -1606,9 +1606,12 @@ public final class HemoJourneyFixtures {
 
 	private static void spawnSwornRiteHelper(ServerPlayer player, ServerLevel level, BlockPos origin,
 			CardinalRiteRecipe recipe) {
-		var line = HemoCapabilityAccess.getBloodVolume(player).getBloodLine();
-		if (!line.isValid()) throw new IllegalStateException("Rite helper requires the journey bloodline");
-		HarbingerVicarEntity helper = EntityInit.harbinger_vicar.get().create(level);
+		var volumeLine = HemoCapabilityAccess.getBloodVolume(player).getBloodLine();
+		if (!volumeLine.isValid()) throw new IllegalStateException("Rite helper requires the journey bloodline");
+		var line = BloodlineSavedData.get(player.server.overworld()).getBloodline(volumeLine.getBloodlineUUID());
+		if (line == null) throw new IllegalStateException("Rite helper requires the journey bloodline to be registered");
+		// Only a successor of the line holds a rite station (NQ-10-5 A, 2026-11-25): an outpost's own Harbinger never does.
+		var helper = EntityInit.harbinger_alchemist.get().create(level);
 		if (helper == null) throw new IllegalStateException("Rite helper creation returned null");
 		// Fast-stage fixture: supply the helper at the actual role marker. This does not test navigation.
 		BlockPos station = origin.above().offset(
@@ -1622,11 +1625,14 @@ public final class HemoJourneyFixtures {
 		helper.setNoAi(true);
 		helper.setInvulnerable(true);
 		helper.addTag(entityMarker(origin));
-		if (!line.addNpcMember(helper.getUUID())) {
-			throw new IllegalStateException("Rite helper could not join the journey bloodline");
-		}
-		BloodlineSavedData.get(player.server.overworld()).setDirty();
 		if (!level.addFreshEntity(helper)) throw new IllegalStateException("Rite helper could not be spawned");
+		// Its workplace floats above the station column; the line's Fane is set to cover it, as prepareThroneFane does.
+		BlockPos workplace = station.above(3);
+		var fanes = com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(level);
+		if (!fanes.isWithinFane(line.getLeaderUUID(), workplace)) fanes.consecrateHeart(line.getLeaderUUID(), workplace);
+		com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(level, line, helper, workplace);
+		if (!line.hasNpcMember(helper.getUUID())) throw new IllegalStateException("Rite helper could not join the journey bloodline");
+		HemoCapabilityAccess.getBloodVolume(player).setBloodLine(line);
 	}
 
 	private static void placePattern(ServerPlayer player, com.vincenthuto.hutoslib.math.MultiblockPattern pattern,
@@ -1733,7 +1739,9 @@ public final class HemoJourneyFixtures {
 		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemInit.living_staff.get()));
 		var known = HemoCapabilityAccess.getKnownManipulations(player);
 		known.getKnownManips().putIfAbsent(ManipulationInit.blood_absorption.get(), new ManipLevel(0, 0));
-		// The Staff channels the active verb (core-loop Track 1, CL-2), not the selection.
+		// The Staff channels the active verb (core-loop Track 1, CL-2), not the selection, and only in the open grip
+		// (blood moveset, stage 1: the weapon grip holds the moveset).
+		known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.OPEN);
 		known.setActiveVerb(com.vincenthuto.hemomancy.common.manipulation.verb.Verb.ABSORB);
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);

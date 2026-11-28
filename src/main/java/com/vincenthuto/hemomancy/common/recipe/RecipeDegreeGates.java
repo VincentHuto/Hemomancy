@@ -56,10 +56,14 @@ public final class RecipeDegreeGates {
 				&& meetsUnstainedThresholds(player, recipe.isUnstained(), recipe.getRequiredPurity(), recipe.getRequiredClarity());
 	}
 
-	/** The Mnemonic Reliquary's Working craft also waits for the Mnemonist's lesson. */
+	/**
+	 * The Mnemonic Reliquary's Working craft also waits for the Mnemonist's lesson, and so does the Staff Cradle's,
+	 * which unlocks beside it.
+	 */
 	static boolean needsReliquaryLesson(ResourceLocation id) {
 		return id != null && Hemomancy.MOD_ID.equals(id.getNamespace())
-				&& "cardinal_rite/working/mnemonic_reliquary".equals(id.getPath());
+				&& ("cardinal_rite/working/mnemonic_reliquary".equals(id.getPath())
+						|| "cardinal_rite/working/staff_cradle".equals(id.getPath()));
 	}
 
 	public static boolean playerMeets(Player player, CardinalRiteRecipe recipe) {

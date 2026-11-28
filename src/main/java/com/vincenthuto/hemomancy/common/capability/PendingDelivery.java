@@ -64,7 +64,9 @@ public final class PendingDelivery {
 		static final List<Claim> ALL = List.of(FirstDrawsAssignment.VIALS, FirstSeparationAssignment.TOOLS,
 				FirstSeparationAssignment.BRIEFING_VIALS, MycophantEncounterManager.TENDRIL, VesperOrdealManager.MEMORY,
 				QliphothBloomEvents.FUNGAL_SPINE, PallidVesselAssignment.REWARD, CircusPlayerProgress.FINALE_REWARDS,
-				StationUpgradeProgress.KITS, ScaleGripEvents.RETURNS, OwedRewards.CLAIM);
+				StationUpgradeProgress.KITS, ScaleGripEvents.RETURNS, OwedRewards.CLAIM,
+				com.vincenthuto.hemomancy.common.capability.player.harbinger.livingstaff.SeatedStaffReturns.CLAIM,
+				com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper.VANITY_RETURN);
 	}
 
 	private PendingDelivery() {

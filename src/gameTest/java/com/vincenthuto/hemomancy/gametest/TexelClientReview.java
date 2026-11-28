@@ -236,11 +236,21 @@ public final class TexelClientReview {
 		return staff;
 	}
 
-	/** The staff's fitting look follows the viewing player's fitting slot; this sets it on the client copy only. */
+	/**
+	 * The staff's fitting look is the Staff's own component (the Staff Cradle); this seats it on the client copies of
+	 * the displayed Staffs only.
+	 */
 	private static void equipFitting(String fitting) {
-		var player = Minecraft.getInstance().player;
-		HemoCapabilityAccess.getEquipment(player).setStackInSlot(HarbingerEquipmentMenu.FITTING_SLOT_INDEX,
-				fitting == null ? ItemStack.EMPTY : stack(fitting));
+		var level = Minecraft.getInstance().level;
+		if (level == null) return;
+		ItemStack seated = fitting == null ? ItemStack.EMPTY : stack(fitting);
+		for (var entity : level.entitiesForRendering()) {
+			if (!(entity instanceof net.minecraft.world.entity.Display.ItemDisplay display)) continue;
+			ItemStack shown = display.getSlot(0).get();
+			if (shown.is(com.vincenthuto.hemomancy.common.init.ItemInit.living_staff.get())) {
+				com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper.fit(shown, seated);
+			}
+		}
 	}
 
 	private static BlockState state(String id, String... properties) {

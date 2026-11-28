@@ -65,10 +65,19 @@ public final class SanguineMendingSculpting implements VerbSculpting {
 	public boolean claims(Player player, VerbTarget target) {
 		return switch (target) {
 			case VerbTarget.Items items -> damaged(items).isPresent();
-			case VerbTarget.Creature creature -> mendable(player, creature.living());
+			case VerbTarget.Creature creature -> claimable(player, creature.living());
 			case VerbTarget.Block block -> mended(block.state()).isPresent() && !StrandSculpting.takesBlood(player.level(), block);
 			default -> false;
 		};
+	}
+
+	/**
+	 * Unasked, as selected: a dropped damaged tool, an injured construct it may mend, a worn anvil. It is asked ahead of
+	 * Pyretic Forge, so a damaged iron tool on the ground is mended, not melted.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
 	}
 
 	/** The first item in the heap that has durability to give back. */
@@ -85,8 +94,23 @@ public final class SanguineMendingSculpting implements VerbSculpting {
 	 * is not targeting any player (NQ-04-11, CQ-17).
 	 */
 	public static boolean mendable(Player player, LivingEntity living) {
-		if (!living.getType().is(MENDABLE) || !living.isAlive() || living.getHealth() >= living.getMaxHealth()) return false;
+		if (!injuredConstruct(living)) return false;
 		return ManipulationCombatHelper.allied(player, living) || alliedConstruct(player, living) || unownedPeacefulGolem(living);
+	}
+
+	/**
+	 * What both sides can tell of {@link #mendable}, so the claim (and the idle preview, and the channel readout) reads
+	 * alike on the client: an injured construct of the mendable kind that is an ally, a maker's construct, or any
+	 * unowned golem. Whom a golem is fighting and whom the caster has impressed are known to the server only, so a
+	 * golem fighting a player is claimed and refused in {@link #admits}, unpaid.
+	 */
+	static boolean claimable(Player player, LivingEntity living) {
+		if (!injuredConstruct(living)) return false;
+		return ManipulationCombatHelper.allied(player, living) || alliedConstruct(player, living) || unownedGolem(living);
+	}
+
+	private static boolean injuredConstruct(LivingEntity living) {
+		return living.getType().is(MENDABLE) && living.isAlive() && living.getHealth() < living.getMaxHealth();
 	}
 
 	/** A Ferric wall or pillar is its maker's: mendable by its maker and the maker's allies. */
@@ -96,8 +120,11 @@ public final class SanguineMendingSculpting implements VerbSculpting {
 	}
 
 	private static boolean unownedPeacefulGolem(LivingEntity living) {
-		return living instanceof AbstractGolem golem && !(golem instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)
-				&& !(golem.getTarget() instanceof Player);
+		return unownedGolem(living) && !(((AbstractGolem) living).getTarget() instanceof Player);
+	}
+
+	private static boolean unownedGolem(LivingEntity living) {
+		return living instanceof AbstractGolem golem && !(golem instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null);
 	}
 
 	/** An anvil one stage less worn, when {@code state} is a worn anvil. */
@@ -112,11 +139,18 @@ public final class SanguineMendingSculpting implements VerbSculpting {
 	}
 
 	/**
-	 * Items and constructs are always admitted. An anvil changes block, so a player who may not break it is refused
-	 * before any blood is paid, and again on every pulse (CN-13).
+	 * Items are always admitted, and a construct when the server's full rule ({@link #mendable}) agrees with the claim.
+	 * An anvil changes block, so a player who may not break it is refused before any blood is paid, and again on every
+	 * pulse (CN-13).
 	 */
 	@Override
 	public boolean admits(ServerPlayer player, VerbTarget target) {
+		if (target instanceof VerbTarget.Creature creature) {
+			if (mendable(player, creature.living())) return true;
+			player.displayClientMessage(Component.translatable("message.hemomancy.sanguine_mending.fighting",
+					creature.living().getDisplayName()).withStyle(ChatFormatting.GRAY), true);
+			return false;
+		}
 		if (!(target instanceof VerbTarget.Block block)) return true;
 		if (ManipulationCombatHelper.mayAlter(player, block.pos()) && PlayerBlockEdits.mayBreak(player, block.pos())) return true;
 		player.displayClientMessage(Component.translatable("message.hemomancy.player_block_edits.refused")

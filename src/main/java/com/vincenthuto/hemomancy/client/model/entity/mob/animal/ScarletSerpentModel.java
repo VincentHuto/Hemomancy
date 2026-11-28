@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.client.model.entity.mob.animal;
 
+import com.vincenthuto.hemomancy.common.util.HemoEasing;
 import com.vincenthuto.hemomancy.common.entity.mob.animal.ScarletSerpentEntity;
 import com.vincenthuto.hemomancy.common.entity.mob.animal.ScarletSerpentSlitherRules;
 import net.minecraft.client.model.HierarchicalModel;
@@ -44,8 +45,8 @@ public final class ScarletSerpentModel extends HierarchicalModel<ScarletSerpentE
 
     void pose(float swing, float swingAmount, float age, float yaw, float pitch, float hood, float strike) {
         serpent.getAllParts().forEach(ModelPart::resetPose);
-        float movement = smoothStep(Mth.clamp(swingAmount / .36F, 0.0F, 1.0F));
-        float flare = smoothStep(hood);
+        float movement = HemoEasing.smoothstep(Mth.clamp(swingAmount / .36F, 0.0F, 1.0F));
+        float flare = HemoEasing.smoothstep(hood);
         float display = Math.max(flare, strike);
         float coil = display * (1.0F - .75F * movement);
         float step = swing * .85F + age * .09F;
@@ -70,9 +71,5 @@ public final class ScarletSerpentModel extends HierarchicalModel<ScarletSerpentE
         }
         // Lift the last joint slightly. Pitch farther up the chain would carry the tail through the ground.
         segments.getLast().xRot += ScarletSerpentSlitherRules.segmentLocalPitch(segments.size() - 1, step, wave);
-    }
-
-    private static float smoothStep(float value) {
-        return value * value * (3.0F - 2.0F * value);
     }
 }

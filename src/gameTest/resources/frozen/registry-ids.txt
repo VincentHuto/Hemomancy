@@ -27,7 +27,6 @@ hemomancy:bloodmanipulations hemomancy:conjure_blade
 hemomancy:bloodmanipulations hemomancy:conjure_claws
 hemomancy:bloodmanipulations hemomancy:conjure_crossbow
 hemomancy:bloodmanipulations hemomancy:conjure_flail
-hemomancy:bloodmanipulations hemomancy:conjure_pickaxe
 hemomancy:bloodmanipulations hemomancy:conjure_sickle
 hemomancy:bloodmanipulations hemomancy:conjure_spear
 hemomancy:bloodmanipulations hemomancy:conjure_staff
@@ -37,6 +36,7 @@ hemomancy:bloodmanipulations hemomancy:crimson_flame_conjuration
 hemomancy:bloodmanipulations hemomancy:crimson_tithe
 hemomancy:bloodmanipulations hemomancy:cruor_javelin
 hemomancy:bloodmanipulations hemomancy:cryogenic_pulse
+hemomancy:bloodmanipulations hemomancy:dead_pledge
 hemomancy:bloodmanipulations hemomancy:deadly_gaze
 hemomancy:bloodmanipulations hemomancy:eclipse_well
 hemomancy:bloodmanipulations hemomancy:endless_hour
@@ -44,14 +44,17 @@ hemomancy:bloodmanipulations hemomancy:expansive_blood_cloud
 hemomancy:bloodmanipulations hemomancy:expulsive_updraft
 hemomancy:bloodmanipulations hemomancy:exsanguinate
 hemomancy:bloodmanipulations hemomancy:ferric_rampart
+hemomancy:bloodmanipulations hemomancy:ferric_recoil
 hemomancy:bloodmanipulations hemomancy:ferric_spikes
 hemomancy:bloodmanipulations hemomancy:fruiting_contagion
 hemomancy:bloodmanipulations hemomancy:funeral_bell
 hemomancy:bloodmanipulations hemomancy:furnace_veins
+hemomancy:bloodmanipulations hemomancy:glacial_course
 hemomancy:bloodmanipulations hemomancy:glacial_grasp
 hemomancy:bloodmanipulations hemomancy:glacial_rampart
 hemomancy:bloodmanipulations hemomancy:gloam_laceration
 hemomancy:bloodmanipulations hemomancy:grave_debt
+hemomancy:bloodmanipulations hemomancy:gravewalk
 hemomancy:bloodmanipulations hemomancy:guided_blood_shot
 hemomancy:bloodmanipulations hemomancy:hematic_beacon
 hemomancy:bloodmanipulations hemomancy:hematic_flare
@@ -60,6 +63,8 @@ hemomancy:bloodmanipulations hemomancy:hematic_impressment
 hemomancy:bloodmanipulations hemomancy:hematic_mortar
 hemomancy:bloodmanipulations hemomancy:hematic_rebuke
 hemomancy:bloodmanipulations hemomancy:hematic_riposte
+hemomancy:bloodmanipulations hemomancy:hematic_slab
+hemomancy:bloodmanipulations hemomancy:hematic_tide
 hemomancy:bloodmanipulations hemomancy:hemolymphal_pulse
 hemomancy:bloodmanipulations hemomancy:hemorrhage
 hemomancy:bloodmanipulations hemomancy:insatiable_hunger
@@ -81,6 +86,7 @@ hemomancy:bloodmanipulations hemomancy:pursuing_blood_cloud
 hemomancy:bloodmanipulations hemomancy:pyretic_forge
 hemomancy:bloodmanipulations hemomancy:radiant_wake
 hemomancy:bloodmanipulations hemomancy:rimebound_sentence
+hemomancy:bloodmanipulations hemomancy:saltatory_conduction
 hemomancy:bloodmanipulations hemomancy:sanguine_halo
 hemomancy:bloodmanipulations hemomancy:sanguine_ignition
 hemomancy:bloodmanipulations hemomancy:sanguine_magnetism
@@ -92,6 +98,7 @@ hemomancy:bloodmanipulations hemomancy:scalding_updraft
 hemomancy:bloodmanipulations hemomancy:searing_lash
 hemomancy:bloodmanipulations hemomancy:soaring_updraft
 hemomancy:bloodmanipulations hemomancy:sovereign_instinct
+hemomancy:bloodmanipulations hemomancy:specular_pane
 hemomancy:bloodmanipulations hemomancy:summon_avatar
 hemomancy:bloodmanipulations hemomancy:summon_avatar_armor
 hemomancy:bloodmanipulations hemomancy:summon_avatar_arms
@@ -482,6 +489,7 @@ minecraft:block hemomancy:specimen_jar
 minecraft:block hemomancy:specimen_vat
 minecraft:block hemomancy:spore_shelf
 minecraft:block hemomancy:sporite_crystal
+minecraft:block hemomancy:staff_cradle
 minecraft:block hemomancy:stained_sod
 minecraft:block hemomancy:stillwater_condenser
 minecraft:block hemomancy:stinkhorn_fungus
@@ -586,6 +594,7 @@ minecraft:block_entity_type hemomancy:somnolent_seat
 minecraft:block_entity_type hemomancy:somnolent_seat_filler
 minecraft:block_entity_type hemomancy:specimen_jar
 minecraft:block_entity_type hemomancy:specimen_vat
+minecraft:block_entity_type hemomancy:staff_cradle
 minecraft:block_entity_type hemomancy:stillwater_condenser
 minecraft:block_entity_type hemomancy:suspended_blood_crystal
 minecraft:block_entity_type hemomancy:suspended_cleansed_blood_crystal
@@ -600,6 +609,7 @@ minecraft:creative_mode_tab hemomancy:hemomancywip
 minecraft:damage_type hemomancy:blood_absorption
 minecraft:damage_type hemomancy:blood_draw
 minecraft:damage_type hemomancy:cinder_breath
+minecraft:damage_type hemomancy:dead_pledge
 minecraft:damage_type hemomancy:decay_release
 minecraft:damage_type hemomancy:gill_bite
 minecraft:damage_type hemomancy:hallowed_burn
@@ -636,9 +646,11 @@ minecraft:data_component_type hemomancy:mnemonic_blueprint_target
 minecraft:data_component_type hemomancy:resonant_pattern
 minecraft:data_component_type hemomancy:scriptorium_provenance
 minecraft:data_component_type hemomancy:seed_binding
+minecraft:data_component_type hemomancy:staff_fitting
 minecraft:data_component_type hemomancy:staff_rings
 minecraft:data_component_type hemomancy:structure_scanner_tooltip
 minecraft:data_component_type hemomancy:tincture_doses
+minecraft:dimension hemomancy:chamber_of_will
 minecraft:dimension_type hemomancy:chamber_of_will_type
 minecraft:dimension_type hemomancy:fungal_gardens
 minecraft:entity_type hemomancy:abhorrent_thought
@@ -737,6 +749,8 @@ minecraft:entity_type hemomancy:harbinger_voyager
 minecraft:entity_type hemomancy:hematic_armature_restraint
 minecraft:entity_type hemomancy:hematic_burrower
 minecraft:entity_type hemomancy:hematic_construct
+minecraft:entity_type hemomancy:hematic_slab
+minecraft:entity_type hemomancy:hematic_tide
 minecraft:entity_type hemomancy:hemojelly
 minecraft:entity_type hemomancy:hemolymphopoda
 minecraft:entity_type hemomancy:hemolytic_vial_projectile
@@ -1191,7 +1205,6 @@ minecraft:item hemomancy:living_baghnakh
 minecraft:item hemomancy:living_blade
 minecraft:item hemomancy:living_crossbow
 minecraft:item hemomancy:living_flail
-minecraft:item hemomancy:living_pickaxe
 minecraft:item hemomancy:living_sickle
 minecraft:item hemomancy:living_spear
 minecraft:item hemomancy:living_staff
@@ -1235,6 +1248,7 @@ minecraft:item hemomancy:memory_crimson_flame_conjuration
 minecraft:item hemomancy:memory_crimson_tithe
 minecraft:item hemomancy:memory_cruor_javelin
 minecraft:item hemomancy:memory_cryogenic_pulse
+minecraft:item hemomancy:memory_dead_pledge
 minecraft:item hemomancy:memory_deadly_gaze
 minecraft:item hemomancy:memory_eclipse_well
 minecraft:item hemomancy:memory_endless_hour
@@ -1242,14 +1256,17 @@ minecraft:item hemomancy:memory_expansive_blood_cloud
 minecraft:item hemomancy:memory_expulsive_updraft
 minecraft:item hemomancy:memory_exsanguinate
 minecraft:item hemomancy:memory_ferric_rampart
+minecraft:item hemomancy:memory_ferric_recoil
 minecraft:item hemomancy:memory_ferric_spikes
 minecraft:item hemomancy:memory_fruiting_contagion
 minecraft:item hemomancy:memory_funeral_bell
 minecraft:item hemomancy:memory_furnace_veins
+minecraft:item hemomancy:memory_glacial_course
 minecraft:item hemomancy:memory_glacial_grasp
 minecraft:item hemomancy:memory_glacial_rampart
 minecraft:item hemomancy:memory_gloam_laceration
 minecraft:item hemomancy:memory_grave_debt
+minecraft:item hemomancy:memory_gravewalk
 minecraft:item hemomancy:memory_guided_blood_shot
 minecraft:item hemomancy:memory_hematic_beacon
 minecraft:item hemomancy:memory_hematic_flare
@@ -1258,6 +1275,8 @@ minecraft:item hemomancy:memory_hematic_impressment
 minecraft:item hemomancy:memory_hematic_mortar
 minecraft:item hemomancy:memory_hematic_rebuke
 minecraft:item hemomancy:memory_hematic_riposte
+minecraft:item hemomancy:memory_hematic_slab
+minecraft:item hemomancy:memory_hematic_tide
 minecraft:item hemomancy:memory_hemolymphal_pulse
 minecraft:item hemomancy:memory_hemorrhage
 minecraft:item hemomancy:memory_insatiable_hunger
@@ -1280,6 +1299,7 @@ minecraft:item hemomancy:memory_pursuing_blood_cloud
 minecraft:item hemomancy:memory_pyretic_forge
 minecraft:item hemomancy:memory_radiant_wake
 minecraft:item hemomancy:memory_rimebound_sentence
+minecraft:item hemomancy:memory_saltatory_conduction
 minecraft:item hemomancy:memory_sanguine_halo
 minecraft:item hemomancy:memory_sanguine_ignition
 minecraft:item hemomancy:memory_sanguine_magnetism
@@ -1291,6 +1311,7 @@ minecraft:item hemomancy:memory_scalding_updraft
 minecraft:item hemomancy:memory_searing_lash
 minecraft:item hemomancy:memory_soaring_updraft
 minecraft:item hemomancy:memory_sovereign_instinct
+minecraft:item hemomancy:memory_specular_pane
 minecraft:item hemomancy:memory_summon_avatar
 minecraft:item hemomancy:memory_summon_avatar_armor
 minecraft:item hemomancy:memory_summon_avatar_arms
@@ -1628,6 +1649,7 @@ minecraft:item hemomancy:spore_sac
 minecraft:item hemomancy:spore_shelf
 minecraft:item hemomancy:sporite_crystal
 minecraft:item hemomancy:sporitic_thurible
+minecraft:item hemomancy:staff_cradle
 minecraft:item hemomancy:stained_church_map
 minecraft:item hemomancy:stillwater_condenser
 minecraft:item hemomancy:stinkhorn_fungus
@@ -1730,6 +1752,7 @@ minecraft:menu hemomancy:resonant_forge
 minecraft:menu hemomancy:scar_station
 minecraft:menu hemomancy:scrying_diagnostics
 minecraft:menu hemomancy:specimen_vessel
+minecraft:menu hemomancy:staff_cradle
 minecraft:menu hemomancy:stillwater_condenser
 minecraft:menu hemomancy:structure_spawner
 minecraft:menu hemomancy:temperament_view
@@ -1740,7 +1763,7 @@ minecraft:mob_effect hemomancy:blood_binding
 minecraft:mob_effect hemomancy:blood_drunkenness
 minecraft:mob_effect hemomancy:blood_loss
 minecraft:mob_effect hemomancy:blood_rush
-minecraft:mob_effect hemomancy:conductive_mark
+minecraft:mob_effect hemomancy:clotted_footing
 minecraft:mob_effect hemomancy:constricted
 minecraft:mob_effect hemomancy:counterfeit_scar
 minecraft:mob_effect hemomancy:cryoprotection
@@ -2008,22 +2031,27 @@ minecraft:sound_event hemomancy:manipulation.blood_projection.cast
 minecraft:sound_event hemomancy:manipulation.blood_rush.cast
 minecraft:sound_event hemomancy:manipulation.blood_shot.cast
 minecraft:sound_event hemomancy:manipulation.carrion_communion.cast
+minecraft:sound_event hemomancy:manipulation.cauterizing_rebuke.cast
 minecraft:sound_event hemomancy:manipulation.conductive_mark.cast
 minecraft:sound_event hemomancy:manipulation.conjure_staff.cast
 minecraft:sound_event hemomancy:manipulation.crimson_coronation.cast
 minecraft:sound_event hemomancy:manipulation.crimson_flame_conjuration.cast
 minecraft:sound_event hemomancy:manipulation.cruor_javelin.cast
 minecraft:sound_event hemomancy:manipulation.cryogenic_pulse.cast
+minecraft:sound_event hemomancy:manipulation.dead_pledge.cast
 minecraft:sound_event hemomancy:manipulation.deadly_gaze.cast
 minecraft:sound_event hemomancy:manipulation.eclipse_well.cast
 minecraft:sound_event hemomancy:manipulation.exsanguinate.cast
+minecraft:sound_event hemomancy:manipulation.ferric_recoil.cast
 minecraft:sound_event hemomancy:manipulation.fruiting_contagion.cast
 minecraft:sound_event hemomancy:manipulation.funeral_bell.cast
 minecraft:sound_event hemomancy:manipulation.furnace_veins.cast
+minecraft:sound_event hemomancy:manipulation.glacial_course.cast
 minecraft:sound_event hemomancy:manipulation.glacial_grasp.cast
 minecraft:sound_event hemomancy:manipulation.glacial_rampart.cast
 minecraft:sound_event hemomancy:manipulation.gloam_laceration.cast
 minecraft:sound_event hemomancy:manipulation.grave_debt.cast
+minecraft:sound_event hemomancy:manipulation.gravewalk.cast
 minecraft:sound_event hemomancy:manipulation.guided_blood_shot.cast
 minecraft:sound_event hemomancy:manipulation.hematic_beacon.cast
 minecraft:sound_event hemomancy:manipulation.hematic_flare.cast
@@ -2031,6 +2059,8 @@ minecraft:sound_event hemomancy:manipulation.hematic_mortar.cast
 minecraft:sound_event hemomancy:manipulation.hematic_riposte.emerge
 minecraft:sound_event hemomancy:manipulation.hematic_riposte.parry
 minecraft:sound_event hemomancy:manipulation.hematic_riposte.swat
+minecraft:sound_event hemomancy:manipulation.hematic_slab.cast
+minecraft:sound_event hemomancy:manipulation.hematic_tide.cast
 minecraft:sound_event hemomancy:manipulation.hemolymphal_pulse.cast
 minecraft:sound_event hemomancy:manipulation.hemorrhage.cast
 minecraft:sound_event hemomancy:manipulation.insatiable_hunger.cast
@@ -2043,11 +2073,13 @@ minecraft:sound_event hemomancy:manipulation.prismatic_reproof.cast
 minecraft:sound_event hemomancy:manipulation.pyretic_forge.cast
 minecraft:sound_event hemomancy:manipulation.radiant_wake.cast
 minecraft:sound_event hemomancy:manipulation.rimebound_sentence.cast
+minecraft:sound_event hemomancy:manipulation.saltatory_conduction.cast
 minecraft:sound_event hemomancy:manipulation.sanguine_halo.cast
 minecraft:sound_event hemomancy:manipulation.sanguine_ignition.cast
 minecraft:sound_event hemomancy:manipulation.sanguine_ward.cast
 minecraft:sound_event hemomancy:manipulation.scalding_updraft.cast
 minecraft:sound_event hemomancy:manipulation.searing_lash.cast
+minecraft:sound_event hemomancy:manipulation.specular_pane.cast
 minecraft:sound_event hemomancy:manipulation.summon_avatar.cast
 minecraft:sound_event hemomancy:manipulation.summon_avatar_armor.cast
 minecraft:sound_event hemomancy:manipulation.summon_avatar_arms.cast
@@ -2456,6 +2488,7 @@ neoforge:attachment_types hemomancy:clinical_blood
 neoforge:attachment_types hemomancy:cooldowns
 neoforge:attachment_types hemomancy:court_progress
 neoforge:attachment_types hemomancy:data_version
+neoforge:attachment_types hemomancy:dead_pledge_owed
 neoforge:attachment_types hemomancy:dialogue_knowledge
 neoforge:attachment_types hemomancy:equipped_morphling
 neoforge:attachment_types hemomancy:fed_ground

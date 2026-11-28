@@ -83,8 +83,8 @@ import java.util.function.Supplier;
 @PrefixGameTestTemplate(false)
 public final class NpcTradeGameTests {
 	private static final String EMPTY = "empty";
-	/** Every shipped card (docs/archive/tracks/npc_trade/05 and 06 Status). */
-	private static final int SHIPPED_CARDS = 61;
+	/** Every shipped card (docs/archive/tracks/npc_trade/05 and 06 Status; the Vein-Mason's scar blank, PT-30, is 62). */
+	private static final int SHIPPED_CARDS = 62;
 	private static final BlockPos NPC = new BlockPos(2, 2, 2);
 	private static final BlockPos STAND = new BlockPos(4, 2, 2);
 
@@ -612,6 +612,88 @@ public final class NpcTradeGameTests {
 			h.assertTrue(HemoCapabilityAccess.npcTrades(player).acts(act) == 0, "the banked act is gone");
 			h.assertTrue(HemoCapabilityAccess.npcTrades(player).rapport(NpcTradeSides.CIRCUS_RINGMASTER) == offer.rapport(),
 					"the act card's rapport is paid");
+		}
+		h.succeed();
+	}
+
+	/**
+	 * D-31 widened (owner, 2026-11-25, option C): every troupe speaker turns an Unstained visitor away in one line of
+	 * their own. The hub's greeting is that line and its Trade box holds it alone: no card, no rapport lore, no lore
+	 * card, no first-talk acclimation or welcome, and a forged request for any of the speaker's cards is refused with
+	 * nothing taken and no rapport. A visitor who is not Unstained still gets the cards, the welcome and the points.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 100)
+	public static void theTroupeTradesWithNoUnstainedVisitor(GameTestHelper h) {
+		Map<String, Supplier<? extends EntityType<?>>> troupe = new java.util.LinkedHashMap<>();
+		troupe.put(NpcTradeSides.CIRCUS_RINGMASTER, EntityInit.circus_ringmaster::get);
+		troupe.put("circus_acrobat", EntityInit.circus_acrobat::get);
+		troupe.put("circus_fire_eater", EntityInit.circus_fire_eater::get);
+		troupe.put("circus_knife_thrower", EntityInit.circus_knife_thrower::get);
+		troupe.put("circus_stilt_walker", EntityInit.circus_stilt_walker::get);
+		troupe.put("circus_strongman", EntityInit.circus_strongman::get);
+		troupe.put("circus_beast_tamer", EntityInit.circus_beast_tamer::get);
+		troupe.put("circus_threadkeeper", EntityInit.circus_threadkeeper::get);
+		troupe.put("circus_understudy", EntityInit.circus_understudy::get);
+		h.assertTrue(troupe.keySet().stream().allMatch(id -> NpcTradeSides.is(id, NpcTradeSides.Side.CIRCUS))
+				&& NpcTradeSides.all().entrySet().stream().filter(e -> e.getValue() == NpcTradeSides.Side.CIRCUS)
+						.count() == troupe.size(), "every Circus trade speaker is checked");
+		for (var entry : troupe.entrySet()) {
+			String id = entry.getKey();
+			boolean ringmaster = id.equals(NpcTradeSides.CIRCUS_RINGMASTER);
+			Entity speaker = spawn(h, entry.getValue().get());
+			try (CapturedPlayer unstained = player(h, 4, true); CapturedPlayer stained = player(h, 4, true)) {
+				HemoCapabilityAccess.getUnstainedProgress(unstained.player).setBaselineRestored(true);
+				// The Ringmaster speaks to no one below 500 acclimation, Unstained or not (passive exposure earns it).
+				if (ringmaster) {
+					CircusPlayerProgress.addAcclimation(unstained.player, 500);
+					CircusPlayerProgress.addAcclimation(stained.player, 500);
+				}
+				String refusal = com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.rejectionKey(id);
+				h.assertTrue(NpcTradeSides.refusalKey(id).equals(refusal), id + " refuses in their own line");
+				NpcTradeBoard board = NpcTradeCards.build(unstained.player, id);
+				h.assertTrue(board.cards().isEmpty() && board.refusalKey().orElse("").equals(refusal),
+						id + " shows an Unstained visitor only the refusal: " + board.refusalKey());
+				int before = CircusPlayerProgress.acclimation(unstained.player);
+				DialogueTree hub = open(h, unstained, speaker, id);
+				h.assertTrue(hub.presentation().topics(DialogueCategory.TRADE).stream().map(DialogueTopic::id).toList()
+						.equals(List.of(com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueHubFactory.TRADE_REFUSAL_TOPIC)),
+						id + "'s Trade box holds the refusal alone");
+				h.assertTrue(topicTexts(hub, DialogueCategory.CONVERSATION).isEmpty(),
+						id + " offers an Unstained visitor no lore or conversation: " + topicTexts(hub, DialogueCategory.CONVERSATION));
+				h.assertTrue(hub.getStartNode().lines().equals(List.of(refusal)),
+						id + " greets an Unstained visitor with the refusal alone: " + hub.getStartNode().lines());
+				h.assertTrue(CircusPlayerProgress.acclimation(unstained.player) == before,
+						id + " hands an Unstained visitor acclimation by talking");
+				for (NpcTradeOffer offer : NpcTradeRegistry.offers(id)) {
+					// A card that names its item gets it offered; a tag card (the curiosities) is refused before any slot is read.
+					boolean items = offer.want() instanceof NpcTradeWant.Items wants && !wants.match().items().isEmpty();
+					unstained.player.getInventory().clearContent();
+					if (items) unstained.player.getInventory().setItem(0, new ItemStack(wanted(offer), wantedCount(offer)));
+					NpcTradeResultPacket forged = trade(h, unstained, speaker, offer, items ? new int[]{0} : new int[0]);
+					boolean today = com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeRotation.offeredToday(offer,
+							NpcTradeRegistry.offers(id), h.getLevel().getSeed(), day(h));
+					h.assertTrue(forged.outcome() == Outcome.REFUSED && (!today || forged.reasonKey().equals(refusal)),
+							offer.id() + ": a forged request is refused: " + forged.reasonKey());
+					int held = 0;
+					for (ItemStack stack : unstained.player.getInventory().items) held += stack.getCount();
+					h.assertTrue(held == (items ? wantedCount(offer) : 0), offer.id() + ": nothing is taken or given");
+				}
+				h.assertTrue(HemoCapabilityAccess.npcTrades(unstained.player).rapport(id) == 0, id + ": no rapport");
+
+				NpcTradeBoard open = NpcTradeCards.build(stained.player, id);
+				h.assertTrue(open.refusalKey().isEmpty() && !open.cards().isEmpty(), id + " still deals with everyone else");
+				int stainedBefore = CircusPlayerProgress.acclimation(stained.player);
+				DialogueTree welcomed = open(h, stained, speaker, id);
+				h.assertFalse(welcomed.getStartNode().lines().contains(refusal), id + " refuses a visitor who is not Unstained");
+				if (!ringmaster) {
+					h.assertTrue(welcomed.getStartNode().lines().contains("hemomancy.dialogue.circus_performer.welcome")
+							&& CircusPlayerProgress.acclimation(stained.player) == stainedBefore + 50,
+							id + "'s first talk still welcomes and acclimates");
+					h.assertFalse(topicTexts(welcomed, DialogueCategory.CONVERSATION).isEmpty(), id + " still talks");
+				}
+			} finally {
+				speaker.discard();
+			}
 		}
 		h.succeed();
 	}

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.client.model.entity.mob.animal;
 
+import com.vincenthuto.hemomancy.common.util.HemoEasing;
 import com.vincenthuto.hemomancy.common.entity.mob.animal.ChoirKeeperEntity;
 import java.util.List;
 import java.util.stream.Stream;
@@ -38,8 +39,8 @@ public final class ChoirKeeperModel extends HierarchicalModel<ChoirKeeperEntity>
 
     void pose(float flight, float flare, float verticalSpeed, float turn, float age, float headYaw, float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
-        float air = smooth(flight);
-        float display = smooth(flare);
+        float air = HemoEasing.smoothstep(flight);
+        float display = HemoEasing.smoothstep(flare);
         float climb = Mth.clamp(verticalSpeed * 1.4F, -.38F, .36F);
         float beat = age * .62F;
         float stroke = Mth.sin(beat);
@@ -70,9 +71,5 @@ public final class ChoirKeeperModel extends HierarchicalModel<ChoirKeeperEntity>
         wing.yRot += side * air * (.26F + .09F * Mth.cos(beat));
         wing.zRot += -side * air * (1.34F + .54F * stroke);
         primaries.zRot += -side * air * (.14F + .37F * Mth.sin(beat - .85F));
-    }
-
-    private static float smooth(float progress) {
-        return progress * progress * (3 - 2 * progress);
     }
 }

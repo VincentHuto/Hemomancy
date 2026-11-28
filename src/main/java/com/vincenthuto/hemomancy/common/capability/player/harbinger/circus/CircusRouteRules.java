@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.capability.player.harbinger.circus;
 import java.util.Locale;
 
 public final class CircusRouteRules {
-	public static final int ALL_CHALLENGES = 0b1_1111;
 	/**
 	 * What absorbing him at the kneel asks (2026-11-18): the attention act and the three Succession acts. Bit 1, the
 	 * old pre-fight route choice, is retired with the choice.

@@ -142,7 +142,6 @@ neoForge {
 
         // applies to all the run configs above
         configureEach {
-            systemProperty 'hemomancy.chamberLoadedValidation', providers.gradleProperty('chamberLoadedValidation').getOrElse('false')
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.
@@ -255,6 +254,8 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
     options.compilerArgs << '-Xlint:deprecation' << '-Xlint:unchecked'
+    // The toolchain's forked compiler defaults to 512 MB, which the main source set outgrew (blood moveset, stage 3).
+    options.forkOptions.memoryMaximumSize = '2g'
 }
 
 tasks.named('test', Test).configure {

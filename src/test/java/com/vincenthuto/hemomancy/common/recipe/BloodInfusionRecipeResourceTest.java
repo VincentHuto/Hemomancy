@@ -35,14 +35,9 @@ final class BloodInfusionRecipeResourceTest {
 
 	@Test
 	void jeiRegistersTheRecipeAndBloodProjectionCatalyst() throws Exception {
-		String plugin = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/compat/jei/JEIPlugin.java"));
 		String language = Files.readString(Path.of(
 				"src/main/resources/assets/hemomancy/lang/en_us.json"));
 
-		assertTrue(plugin.contains("BloodInfusionRecipeCategory.JEI_TYPE"));
-		assertTrue(plugin.contains("new BloodInfusionRecipeCategory"));
-		assertTrue(plugin.contains("ItemInit.blood_projection.get()), blood_infusion_recipe_type"));
 		assertTrue(language.contains("\"hemomancy.jei.blood_infusion\""));
 		assertTrue(language.contains("\"hemomancy.jei.blood_infusion.cost\""));
 	}

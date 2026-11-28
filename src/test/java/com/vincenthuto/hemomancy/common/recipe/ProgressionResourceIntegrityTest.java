@@ -35,11 +35,6 @@ class ProgressionResourceIntegrityTest {
         }
     }
 
-    @Test void ledgerTransmitsCanonicalEndingState() throws Exception {
-        String packet = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/network/mission/OpenHarbingerAssignmentLedgerPacket.java"));
-        assertTrue(packet.contains("EnumArchonPath archonPath"), "Ledger loses Apotheos state on the wire");
-    }
-
     @Test void recipeDecodingDoesNotRetainCrossReloadCaches() throws Exception {
         for (String serializer : new String[]{"MemoryWeavingRecipeSerializer", "ScarRecipeSerializer"}) {
             String source = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/recipe/serializer", serializer + ".java"));

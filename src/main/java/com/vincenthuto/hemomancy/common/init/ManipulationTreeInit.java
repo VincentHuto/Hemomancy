@@ -37,6 +37,7 @@ public class ManipulationTreeInit {
 		register("deadly_gaze",1080,160, "synaptic_jolt");
 		register("summon_avatar",650,243, "blood_rush");
 		register("hematic_riposte",690,283, "blood_rush");
+		register("hematic_slab",745,283, "hematic_riposte");
 
 		// Row 2 (bottom) — HUMILIS
 		register("blood_shot",510,293, "blood_binding");
@@ -46,6 +47,7 @@ public class ManipulationTreeInit {
 		register("blood_lash",680,353, "tendon_line");
 		register("venous_cling",620,413, "tendon_line");
 		register("living_land",680,413, "venous_cling", "vital_effusion");
+		register("hematic_tide",735,413, "living_land");
 		register("vital_effusion",620,293, "blood_rush");
 		register("conjure_blade",565,293, "vital_effusion", "blood_binding")
 				.setSoftParents("conjure_staff");
@@ -54,6 +56,7 @@ public class ManipulationTreeInit {
 		register("blood_absorption",980,160);
 		register("blood_projection",980,90);
 		register("iron_retort",920,50, "sanguine_mending");
+		register("ferric_recoil",970,115, "iron_retort");
 		register("sanguine_magnetism",850,180, "iron_retort");
 		register("ironhearted",806,130, "iron_retort");
 		register("conjure_axe",985,30, "iron_retort")
@@ -61,11 +64,10 @@ public class ManipulationTreeInit {
 
 		// Row 2 (bottom) — HUMILIS / MEDIOCRITAS roots
 		register("conjure_staff",1040,130, "blood_projection", "blood_absorption");
-		// The Staff's mining (core-loop Track 8): the pickaxe comes with the bond; the crawl and the hewing are woven.
-		register("conjure_pickaxe",1040,60, "conjure_staff");
+		// The Staff's mining (core-loop Track 8; 2026-11-28): Hewing digs from the bond at Degree 1, the crawl follows it.
+		register("hematic_hewing",1040,60, "conjure_staff");
 		register("lode_draw",960,250, "vascular_dowsing")
-				.setSoftParents("conjure_pickaxe");
-		register("hematic_hewing",990,315, "lode_draw");
+				.setSoftParents("hematic_hewing");
 		register("sanguine_mending",910,130);
 		register("vascular_dowsing",920,200, "sanguine_mending");
 		register("blood_needle",850,250);
@@ -78,6 +80,7 @@ public class ManipulationTreeInit {
 		// Row 2 (bottom) — HUMILIS
 		register("synaptic_jolt",1140,170);
 		register("conductive_mark",1025,120, "synaptic_jolt");
+		register("saltatory_conduction",1185,225, "synaptic_jolt", "conductive_mark");
 		register("hemolymphal_pulse",1020,200, "synaptic_jolt", "deadly_gaze");
 		register("hematic_rebuke",1060,260, "deadly_gaze");
 		register("sovereign_instinct",1120,290, "hematic_rebuke");
@@ -87,6 +90,7 @@ public class ManipulationTreeInit {
 		// Row 0 (top) — SUMMA
 		register("unclosing_eye",1330,180, "hematic_flare");
 		register("prismatic_reproof",1271,210, "hematic_flare");
+		register("specular_pane",1236,245, "prismatic_reproof");
 
 		// Row 1 (middle) — MEDIOCRITAS
 		register("hematic_beacon",1261,270, "hematic_flare");
@@ -100,6 +104,7 @@ public class ManipulationTreeInit {
 		// Row 0 (top) — SUMMA
 		register("osseous_bloom",1490,140, "glacial_rampart", "glacial_grasp");
 		register("endless_hour",1550,200, "glacial_rampart");
+		register("glacial_course",1440,140, "glacial_rampart");
 
 		// Row 1 (middle) — MEDIOCRITAS
 		register("glacial_rampart",1540,90);
@@ -136,10 +141,10 @@ public class ManipulationTreeInit {
 				.setSoftParents("conjure_staff");
 
 		// Row 0 (top) — SUMMA
-		register("bloom_of_rot",2330,17, "hemorrhage", "exsanguinate");
+		register("bloom_of_rot",2330,17, "hemorrhage");
 
 		// Row 1 (middle) — MEDIOCRITAS
-		register("grave_debt",2210,-53, "hemorrhage", "exsanguinate");
+		register("grave_debt",2210,-53, "hemorrhage");
 		register("blackhearted",2210,17, "grave_debt");
 
 		// Degree 4–5 temper capstones
@@ -147,12 +152,10 @@ public class ManipulationTreeInit {
 		register("iron_choir",850,70, "iron_retort", "ironhearted");
 		register("living_circuit",1110,95, "conductive_mark");
 		register("axonal_transduction",1170,95, "living_circuit");
-		register("white_verdict",1351,280, "prismatic_reproof", "hematic_beacon");
 		register("absolute_stillness",1470,220, "glacial_grasp");
 		register("furnace_veins",1830,50, "vitric_combustion");
 		register("phoenix_debt",1800,-10, "furnace_veins");
 		register("penumbral_drift",1900,10, "black_veil_covenant");
-		register("eclipse_well",1960,-30, "penumbral_drift", "blood_eclipse");
 		register("umbral_rend",2070,60, "blood_eclipse", "gloam_laceration");
 		register("radiant_wake",1225,280, "hematic_beacon");
 		register("lodestone_collapse",790,60, "iron_choir", "sanguine_magnetism");
@@ -160,11 +163,12 @@ public class ManipulationTreeInit {
 		register("funeral_bell",2270,143, "carrion_communion");
 		register("insatiable_hunger",2330,-53, "hemorrhage");
 		register("fruiting_contagion",2390,17, "insatiable_hunger");
+		register("dead_pledge",2210,88, "blackhearted");
+		register("gravewalk",2390,88, "fruiting_contagion");
 
 		// Row 2 (bottom) — HUMILIS / MEDIOCRITAS
 		register("hemorrhage",2270,-22, "lignum_mortis");
 		register("lignum_mortis",2270,38);
-		register("exsanguinate",2270,-104, "hemorrhage");
 	}
 
 	private static ManipulationTreeEntry register(String name, int x, int y, String... parents) {

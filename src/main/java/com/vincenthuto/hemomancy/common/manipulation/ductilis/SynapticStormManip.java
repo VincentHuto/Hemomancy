@@ -6,11 +6,13 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.Enu
 import com.vincenthuto.hemomancy.common.manipulation.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import javax.annotation.Nullable;
 import java.util.Comparator;
 
 public class SynapticStormManip extends BloodManipulation {
@@ -21,7 +23,25 @@ public class SynapticStormManip extends BloodManipulation {
 		super(name, cost, alignment, xpCost, type, rank, temper, section);
 	}
 
+	/** The body a gesture's cast starts its chain from (blood moveset, stage 3: the Current's release), or null. */
+	@Nullable private static LivingEntity seed;
+
 	@Override public int getRequiredChargeTicks() { return CHARGE_TICKS; }
+
+	/**
+	 * The Current's full-charge release (blood moveset, stage 3): this cast, through its own price, cooldown and Temper,
+	 * at {@code chargeTicks} of charge, its first hop struck to {@code root} (the Current's last root) when that body is in
+	 * reach, else chosen as the R cast chooses it. False when it is not known, cools, or a gate refused it.
+	 */
+	public boolean castFrom(ServerPlayer player, @Nullable LivingEntity root, float chargeTicks) {
+		if (!com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.knows(player, this) || isOnCooldown(player)) return false;
+		seed = root;
+		try {
+			return tryPerformAction(player, player.level(), player.getMainHandItem(), player.blockPosition(), chargeTicks);
+		} finally {
+			seed = null;
+		}
+	}
 
 	@Override
 	public void getAction(Player player, Level world, ItemStack heldItemMainhand, BlockPos position, float heldTicks) {
@@ -55,7 +75,12 @@ public class SynapticStormManip extends BloodManipulation {
                         ConductionManager.conductive(candidate),relay));
             }
             var source=previous.getEyePosition();
-            var next=DuctilisRules.nextHop(endpoints,source.x,source.y,source.z,hops==0,
+            // A gesture's seed takes the first hop when it is in reach and seen; the rest of the chain runs as ever.
+            LivingEntity seeded=hops==0 && seed!=null && byId.get(seed.getUUID())==seed
+                    && ConductionManager.visible(level,source,seed.getEyePosition(),player) ? seed : null;
+            var next=seeded!=null ? new DuctilisRules.Hop(seeded.getUUID(),seeded.getEyePosition().x,seeded.getEyePosition().y,
+                    seeded.getEyePosition().z,ConductionManager.conductive(seeded),false)
+                    : DuctilisRules.nextHop(endpoints,source.x,source.y,source.z,hops==0,
                     previous!=player && ConductionManager.conductive(previous),visited,
                     n -> ConductionManager.visible(level,source,byId.get(n.id()).getEyePosition(),player));
             if (next==null) break;

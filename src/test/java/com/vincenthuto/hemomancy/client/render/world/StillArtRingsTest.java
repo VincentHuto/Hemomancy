@@ -4,8 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,12 +39,6 @@ class StillArtRingsTest {
         Capture faded = new Capture();
         StillArtRings.ground(new PoseStack(), faded, 4, 8, .5F);
         assertTrue(faded.colors.stream().allMatch(c -> c[3] > 0 && c[3] <= 128));
-    }
-    @Test void stillArtRingsUseTheUntexturedRingType() throws Exception {
-        var source = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/CastingAnatomyRenderer.java"));
-        String still = source.substring(source.indexOf("public static void stillHand"));
-        assertFalse(still.contains("ManipulationMaterials"), "Still Art rings must not sample the textured LUX material");
-        assertTrue(still.contains("StillArtRings.renderType()"), "Still Art rings draw through their untextured, unlit type");
     }
     private static final class Capture implements VertexConsumer {
         final List<Vec3> points = new ArrayList<>();

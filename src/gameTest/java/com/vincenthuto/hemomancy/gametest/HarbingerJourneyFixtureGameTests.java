@@ -1526,14 +1526,14 @@ public final class HarbingerJourneyFixtureGameTests {
 			ActiveCardinalRite rite = CardinalRiteSavedData.get(helper.getLevel()).getRite(player.getUUID());
 			helper.assertTrue(activation == CardinalRiteActivationRules.ActivationAttempt.STARTED && rite != null,
 					"Prepared Covenant Vigil must start through its real activation path");
-			HarbingerVicarEntity ally = helper.getLevel().getEntitiesOfClass(HarbingerVicarEntity.class,
+			com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity ally = helper.getLevel().getEntitiesOfClass(com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity.class,
 					HemoJourneyFixtures.bounds(origin), entity -> entity.getTags().contains(
 							HemoJourneyFixtures.entityMarker(origin))).getFirst();
 			for (int index = 0; index < rite.getAnchorBloodMl().length; index++) rite.fillAnchor(index, 50);
 			helper.assertTrue(rite.enterInscription()
 					&& CardinalRiteAllyService.tryAssignNpc(helper.getLevel(), player, rite, ally)
 					&& CardinalRiteAllyService.hasRequiredHelpers(helper.getLevel(), rite),
-					"A recruited helper must satisfy Vigil inscription before being lost");
+					"A successor helper must satisfy Vigil inscription before being lost");
 			ally.discard();
 			helper.assertTrue(!CardinalRiteAllyService.hasRequiredHelpers(helper.getLevel(), rite),
 					"The lost helper must no longer satisfy the Vigil requirement");
@@ -1709,8 +1709,8 @@ public final class HarbingerJourneyFixtureGameTests {
 			HarbingerAdvancementGranter.grantIfNotDone(player,
 					HarbingerAdvancementGranter.ADV_LIVING_COVENANT_COMPLETE);
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.ARCHON_RITE, origin);
-			List<HarbingerVicarEntity> allies = helper.getLevel().getEntitiesOfClass(
-					HarbingerVicarEntity.class, HemoJourneyFixtures.bounds(origin),
+			List<com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity> allies = helper.getLevel().getEntitiesOfClass(
+					com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity.class, HemoJourneyFixtures.bounds(origin),
 					entity -> entity.getTags().contains(HemoJourneyFixtures.entityMarker(origin)));
 			helper.assertTrue(allies.size() == 1, "Archon fixture must supply one sworn bloodline helper; found="
 					+ allies.size() + "; entitiesLoaded="
@@ -1728,7 +1728,7 @@ public final class HarbingerJourneyFixtureGameTests {
 		}
 	}
 
-	@GameTest(templateNamespace = "hemomancy", template = CLEAN_TEMPLATE, timeoutTicks = 120)
+	@GameTest(templateNamespace = "hemomancy", template = CLEAN_TEMPLATE, timeoutTicks = 120, batch = "living_covenant_chamber")
 	public static void livingCovenantFixturesUseRealPathsAndRestoreState(GameTestHelper helper) {
 		ServerPlayer player = connectedTestPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 40, 14));
@@ -1755,18 +1755,12 @@ public final class HarbingerJourneyFixtureGameTests {
 			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(6);
 
 			step = "visiting the Chamber of Will";
-			if (helper.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) != null) {
-				helper.assertTrue(ChamberVisitService.beginRiteVisit(player), "Degree-6 rite visit must enter the Chamber");
-				helper.assertTrue(ChamberVisitService.isActive(player)
-						&& player.level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL),
-						"Rite visit must be active inside the Chamber dimension");
-				ChamberVisitService.returnFromVisit(player);
-			} else {
-				// The dedicated GameTest server loads only vanilla dimensions; live journey testing covers the transition.
-				ChamberVisitService.attune(player);
-				HarbingerAdvancementGranter.grantIfNotDone(player,
-						HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED);
-			}
+			ChamberFixtures.require(helper);
+			helper.assertTrue(ChamberVisitService.beginRiteVisit(player), "Degree-6 rite visit must enter the Chamber");
+			helper.assertTrue(ChamberVisitService.isActive(player)
+					&& player.level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL),
+					"Rite visit must be active inside the Chamber dimension");
+			ChamberVisitService.returnFromVisit(player);
 			helper.assertTrue(HarbingerAdvancementGranter.hasAdvancement(player,
 					HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED),
 					"Returning through the real Chamber exit must grant its milestone");
@@ -1794,7 +1788,7 @@ public final class HarbingerJourneyFixtureGameTests {
 			ActiveCardinalRite rite = CardinalRiteSavedData.get(helper.getLevel()).getRite(player.getUUID());
 			helper.assertTrue(activation == CardinalRiteActivationRules.ActivationAttempt.STARTED && rite != null,
 					"Prepared Covenant Vigil must start through the real activation path");
-			HarbingerVicarEntity ally = helper.getLevel().getEntitiesOfClass(HarbingerVicarEntity.class,
+			com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity ally = helper.getLevel().getEntitiesOfClass(com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity.class,
 					HemoJourneyFixtures.bounds(origin), entity -> entity.getTags().contains(
 							HemoJourneyFixtures.entityMarker(origin))).getFirst();
 			int[] anchors = rite.getAnchorBloodMl();

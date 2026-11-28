@@ -17,6 +17,16 @@ public final class ClingClientMotion {
 	private ClingClientMotion() {
 	}
 
+	/**
+	 * The movement key pressed while clinging, predicted here as jump is: the body leaves the face at {@code velocity}
+	 * and lets go on this side at once; the server pays the leap and lets go on its own.
+	 */
+	public static void leap(Player player, Vec3 velocity) {
+		HemoCapabilityAccess.getCling(player).clear();
+		player.setDeltaMovement(velocity);
+		player.resetFallDistance();
+	}
+
 	/** Called with the movement input each client tick, before travel. */
 	public static void apply(Player player, Input input) {
 		ClingState cling = HemoCapabilityAccess.getCling(player);

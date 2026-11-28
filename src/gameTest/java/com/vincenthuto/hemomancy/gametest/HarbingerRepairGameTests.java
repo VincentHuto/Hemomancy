@@ -770,6 +770,29 @@ public final class HarbingerRepairGameTests {
         });
     }
 
+    /** The Scale Grip binding recipe round-trips as any instance, never as one shared unit instance (JSON and network). */
+    @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
+    public static void scaleGripRecipeRoundTripsAnyInstance(GameTestHelper helper) {
+        var serializer = new com.vincenthuto.hemomancy.common.recipe.ScaleGripBindingRecipe.Serializer();
+        var codec = serializer.codec().codec();
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        var first = codec.parse(ops, new com.google.gson.JsonObject()).getOrThrow();
+        var second = codec.parse(ops, new com.google.gson.JsonObject()).getOrThrow();
+        helper.assertTrue(first != second, "JSON decodes a fresh recipe each time");
+        helper.assertTrue(codec.encodeStart(ops, new com.vincenthuto.hemomancy.common.recipe.ScaleGripBindingRecipe()).isSuccess(),
+                "JSON encodes any instance");
+        var buffer = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),
+                helper.getLevel().registryAccess());
+        var sent = new com.vincenthuto.hemomancy.common.recipe.ScaleGripBindingRecipe();
+        serializer.streamCodec().encode(buffer, sent);
+        serializer.streamCodec().encode(buffer, new com.vincenthuto.hemomancy.common.recipe.ScaleGripBindingRecipe());
+        var decodedFirst = serializer.streamCodec().decode(buffer);
+        var decodedSecond = serializer.streamCodec().decode(buffer);
+        helper.assertTrue(decodedFirst != sent && decodedFirst != decodedSecond, "the network decodes a fresh recipe each time");
+        helper.assertTrue(buffer.readableBytes() == 0, "nothing is left unread");
+        helper.succeed();
+    }
+
     /** F-4: a death another handler cancels, even at a late priority, leaves a Scale Grip-bound item where it was. */
     @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
     public static void cancelledDeathLeavesScaleGripItemInPlace(GameTestHelper helper) {
@@ -847,7 +870,7 @@ public final class HarbingerRepairGameTests {
             HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(1);
             HemoCapabilityAccess.getBloodVolume(player).setActive(true);
             HemoCapabilityAccess.getBloodVolume(player).setBloodVolume(4600.0D);
-            com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordAbsorption(player, 500.0D);
+            com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordAbsorption(player, com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.PROOF_ML);
             com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordFormation(player);
             com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordVenousStone(player);
             com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordStructure(player,
@@ -1138,11 +1161,13 @@ public final class HarbingerRepairGameTests {
             stationChunk = new net.minecraft.world.level.ChunkPos(station);
             level.getChunkSource().addRegionTicket(HELPER_FIXTURE_TICKET, stationChunk, 2, actor.getUUID(), true);
             level.setBlock(station.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
-            ally = com.vincenthuto.hemomancy.common.init.EntityInit.harbinger_vicar.get().create(level);
+            var successor = com.vincenthuto.hemomancy.common.init.EntityInit.harbinger_alchemist.get().create(level);
+            ally = successor;
             ally.setNoAi(true); // Effect/payment fixture only, not navigation acceptance.
             ally.moveTo(station.getX() + 0.5, station.getY(), station.getZ() + 0.5);
             level.addFreshEntity(ally);
-            data.addNpcMember(line.getBloodlineUUID(), ally.getUUID());
+            // Only a successor of the line holds a rite station (NQ-10-5 A, 2026-11-25).
+            com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(level, line, successor, station.offset(3, 2, 3));
             rite.assignAlly(ally.getUUID(), role);
         }
 
@@ -1190,6 +1215,7 @@ public final class HarbingerRepairGameTests {
 
         public void close() {
             ally.discard(); actor.discard(); data.disbandBloodline(line.getBloodlineUUID());
+            com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(helper.getLevel()).remove(line.getLeaderUUID());
             helper.getLevel().getChunkSource().removeRegionTicket(HELPER_FIXTURE_TICKET, stationChunk, 2, actor.getUUID(), true);
         }
     }
@@ -1244,17 +1270,19 @@ public final class HarbingerRepairGameTests {
         Runnable cleanup = () -> {
             allies.forEach(net.minecraft.world.entity.Entity::discard);
             data.disbandBloodline(line.getBloodlineUUID());
+            com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(level).remove(line.getLeaderUUID());
             actor.discard();
             level.getChunkSource().removeRegionTicket(HELPER_FIXTURE_TICKET, stationChunk, 2, actor.getUUID(), true);
         };
         cleanupOnFailure(helper, cleanup);
         for (int i = 0; i < 3; i++) {
-            var ally = com.vincenthuto.hemomancy.common.init.EntityInit.harbinger_vicar.get().create(level);
+            var ally = com.vincenthuto.hemomancy.common.init.EntityInit.harbinger_alchemist.get().create(level);
             ally.setNoAi(true); // Supplied effect fixture; navigation is validated in the live campaign.
             ally.moveTo(station.getX() + 1.5, station.getY(), station.getZ() - 1.5 + i * 1.5);
             allies.add(ally);
             helper.assertTrue(level.addFreshEntity(ally), "The supplied Anchor helper must be accepted by the level");
-            data.addNpcMember(line.getBloodlineUUID(), ally.getUUID());
+            // Only a successor of the line holds a rite station (NQ-10-5 A, 2026-11-25).
+            com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(level, line, ally, station.offset(3 + i * 2, 2, 3));
             rite.assignAlly(ally.getUUID(), role);
         }
         var activeRite = rite;
@@ -1397,6 +1425,10 @@ public final class HarbingerRepairGameTests {
         staff.set(DataComponents.MAX_DAMAGE, 100);
         staff.set(DataComponents.DAMAGE, 0);
         player.getInventory().setItem(0, staff);
+        // The short tap that calls the Primal is the open grip's, with Projection active (blood moveset, stage 1).
+        var known = HemoCapabilityAccess.getKnownManipulations(player);
+        known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.OPEN);
+        known.setActiveVerb(com.vincenthuto.hemomancy.common.manipulation.verb.Verb.PROJECT);
         staff.getItem().releaseUsing(staff, helper.getLevel(), player, 35980);
         helper.assertTrue(blood.getBloodVolume() == 650, "The Holding must charge its 350 blood exactly once");
         helper.assertTrue(staff.getDamageValue() == 1, "Successful activation must wear the triggering Staff once");
@@ -1457,7 +1489,7 @@ public final class HarbingerRepairGameTests {
     }
 
     @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
-    public static void emptyHandCanCyclePastUnavailableStaffForm(GameTestHelper helper) {
+    public static void theCycleKeyStepsPastAnOldSavesWeaponForm(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         var known = HemoCapabilityAccess.getKnownManipulations(player);
         var shot = com.vincenthuto.hemomancy.common.init.ManipulationInit.getByName("blood_shot");
@@ -1476,12 +1508,12 @@ public final class HarbingerRepairGameTests {
                     }
                     throw new UnsupportedOperationException(method.getName());
                 });
-        var packet = new com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.ChangeSelectedManipPacket(0);
-        com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.ChangeSelectedManipPacket.handle(packet, context);
-        helper.assertTrue(known.getSelectedManip() == blade, "Unavailable weapon form must still become the selection");
+        // Weapon forms in the moveset (2026-11-28): a form is never equipped, so the cycle key steps past an old save's.
+        com.vincenthuto.hemomancy.common.manipulation.RadialSelection.cycle(player);
+        helper.assertTrue(known.getSelectedManip() == shot, "The cycle key selected an old save's weapon form");
         helper.assertTrue(player.getMainHandItem().isEmpty(), "Selection must not grant a missing Staff");
-        com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.ChangeSelectedManipPacket.handle(packet, context);
-        helper.assertTrue(known.getSelectedManip() == shot, "The next cycle must escape the unavailable form");
+        com.vincenthuto.hemomancy.common.manipulation.RadialSelection.cycle(player);
+        helper.assertTrue(known.getSelectedManip() == shot, "The next cycle reached the weapon form");
         player.discard(); helper.succeed();
     }
 
@@ -1553,22 +1585,23 @@ public final class HarbingerRepairGameTests {
         original.discard(); replacement.discard(); helper.succeed();
     }
 
-    @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
+    @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair_guided_chamber")
     public static void guidedChamberStartAndReturnDoNotGrantAttunement(GameTestHelper helper) {
         ServerPlayer learner = player(helper);
-        var chamber = com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL;
         com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getInitiatoryDegree(learner)
                 .setDegreeNumber(3);
         com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodVolume(learner)
                 .setActive(true);
         try {
-            if (helper.getLevel().getServer().getLevel(chamber) == null) {
-                helper.assertTrue(!com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.beginGuidedVisit(learner),
-                        "A missing destination must leave the lesson retryable");
-                helper.assertTrue(!com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.isActive(learner)
-                        && !com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.hasCompletedGuidedVisit(learner),
-                        "A failed start grants neither a visit nor the lesson");
-            } else {
+            ChamberFixtures.require(helper);
+            // On a server with no Chamber (the grid's is taken out for the attempt) the start fails and changes nothing.
+            helper.assertTrue(!ChamberFixtures.withoutChamber(helper.getLevel().getServer(),
+                            () -> com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.beginGuidedVisit(learner)),
+                    "A missing destination must leave the lesson retryable");
+            helper.assertTrue(!com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.isActive(learner)
+                    && !com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.hasCompletedGuidedVisit(learner),
+                    "A failed start grants neither a visit nor the lesson");
+            {
                 helper.assertTrue(com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.beginGuidedVisit(learner),
                         "Degree 3 should enter a guided Chamber visit");
                 helper.assertTrue(com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.isActive(learner)

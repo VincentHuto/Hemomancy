@@ -1142,6 +1142,8 @@ public class BlockInit {
 
 	public static final DeferredHolder<Block, Block> mnemonic_reliquary = SPECIALBLOCKS.register("mnemonic_reliquary",
 			MnemonicReliquaryBlock::new);
+	public static final DeferredHolder<Block, Block> staff_cradle = SPECIALBLOCKS.register("staff_cradle",
+			com.vincenthuto.hemomancy.common.block.harbinger.functional.StaffCradleBlock::new);
 	public static final DeferredHolder<Block, Block> dictation_table = SPECIALBLOCKS.register("dictation_table",
 			DictationTableBlock::new);
 	public static final DeferredHolder<Block, Block> mnemonic_candle = MODELEDBLOCKS.register("mnemonic_candle",

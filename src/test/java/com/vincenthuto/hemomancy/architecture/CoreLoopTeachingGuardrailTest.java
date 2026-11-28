@@ -13,7 +13,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -36,6 +39,9 @@ class CoreLoopTeachingGuardrailTest {
 			"worked_lignum", "lignum_mortis");
 	private static final Pattern REGISTRATION = Pattern.compile("MANIPS\\.register\\(\"([a-z0-9_]+)\"");
 	private static final Pattern ATTACHED = Pattern.compile("(set|add)(Projection|Absorption)Sculpting\\(Sculptings::");
+	/** A weapon-grip slot a registration fills: a kit move, a lash kit, plain blood's base or a part of the movement key. */
+	private static final Pattern SLOTTED = Pattern.compile(
+			"\\.(light|heavy|guard)\\(|(lashKit)\\(|MovesetSlot\\.(LIGHT|HEAVY|GUARD)\\b|(move)\\(MovePart\\.|\\.(move)\\(\\w+::new");
 	private static final Pattern ENTRY = Pattern.compile("entry\\(\"([a-z_/]+)\"\\)");
 	private static final Pattern CORE_PAGE = Pattern.compile("public static final ResourceLocation ([A-Z_]+) = entry\\(\"([a-z_/]+)\"\\);");
 	private static final Pattern FIRST = Pattern.compile("public static final ResourceLocation (ADV_[A-Z_]+) = Hemomancy\\.rloc\\(\"hemomancy/([a-z_]+)\"\\);");
@@ -43,6 +49,8 @@ class CoreLoopTeachingGuardrailTest {
 	@Test
 	void everySculptingIsOnItsMemoryAndInTheLiber() throws Exception {
 		String init = SourceAssertions.readMainJava("common/init/ManipulationInit.java");
+		int helpers = init.indexOf("// ── The weapon grip's moveset");
+		if (helpers > 0) init = init.substring(0, helpers);
 		JsonObject lang = lang();
 		String liber = liberText(registeredPages());
 		List<String> missing = new ArrayList<>();
@@ -69,6 +77,22 @@ class CoreLoopTeachingGuardrailTest {
 				JsonElement name = lang.get("hemomancy.manipulation." + taughtAs);
 				if (name == null || !liber.contains(name.getAsString())) {
 					missing.add(id + ": not named on any Liber Sanguinium page (as " + taughtAs + ")");
+				}
+			}
+			// What a memory puts into the Staff's weapon grip has its own tooltip line (blood moveset, stage 1).
+			Set<String> slots = new TreeSet<>();
+			Matcher slotted = SLOTTED.matcher(block);
+			while (slotted.find()) {
+				if (slotted.group(1) != null) slots.add(slotted.group(1));
+				else if (slotted.group(2) != null) slots.addAll(List.of("light", "heavy"));
+				else if (slotted.group(3) != null) slots.add(slotted.group(3).toLowerCase(Locale.ROOT));
+				else slots.add("move");
+			}
+			for (String slot : slots) {
+				sculptings++;
+				String id = ids.get(i);
+				if (!lang.has("hemomancy.manipulation." + id + ".moveset." + slot)) {
+					missing.add(id + ": no hemomancy.manipulation." + id + ".moveset." + slot + " line for its memory tooltip");
 				}
 			}
 		}
@@ -182,5 +206,19 @@ class CoreLoopTeachingGuardrailTest {
 			}
 		}
 		return text.toString();
+	}
+
+	/** The first formation is taught at the Sanguine Condenser, so only the Condenser records its proof. */
+	@Test
+	void onlyTheCondenserRecordsTheFormationProof() throws Exception {
+		List<String> callers = new ArrayList<>();
+		try (Stream<Path> files = Files.walk(RepoPaths.MAIN_JAVA)) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
+				if (SourceAssertions.read(file).contains("FirstBloodcraftAssignment.recordFormation(")) {
+					callers.add(file.getFileName().toString());
+				}
+			}
+		}
+		assertEquals(List.of("SanguineCondenserBlockEntity.java"), callers);
 	}
 }

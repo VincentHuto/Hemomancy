@@ -1,27 +1,26 @@
 package com.vincenthuto.hemomancy.common.network.capa.harbinger.manips;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationEvents;
-import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnownManipulations;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationDiagnosticsSync;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
-import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
+import com.vincenthuto.hemomancy.common.manipulation.RadialSelection;
+import com.vincenthuto.hemomancy.common.network.ServerboundGuards;
+import com.vincenthuto.hemomancy.common.util.ServerboundRateLimiter;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * The cycle key: a living player's press, at most once a tick (the selection may cast through Quick Caster), goes to
+ * {@link RadialSelection#cycle}.
+ */
 public class ChangeSelectedManipPacket implements CustomPacketPayload {
 
 	public static final Type<ChangeSelectedManipPacket> TYPE = new Type<>(Hemomancy.rloc("change_selected_manip_packet"));
 	public static final StreamCodec<FriendlyByteBuf, ChangeSelectedManipPacket> STREAM_CODEC = StreamCodec.of(ChangeSelectedManipPacket::encode, ChangeSelectedManipPacket::decode);
+	private static final String RATE_KEY = "change_selected_manip";
+	/** One press a tick: the most the cycle key sends, a click being read once a client tick. */
+	private static final int RATE_INTERVAL_TICKS = 1;
 
 	public static ChangeSelectedManipPacket decode(final FriendlyByteBuf buffer) {
 		buffer.readByte();
@@ -35,44 +34,9 @@ public class ChangeSelectedManipPacket implements CustomPacketPayload {
 
 	public static void handle(final ChangeSelectedManipPacket message, final IPayloadContext ctx) {
 		ctx.enqueueWork(() -> {
-			Player player = ctx.player();
-			if (player == null)
-				return;
-			IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player)
-					;
-			// Build a list of only equipped manipulations
-			List<String> equippedNames = known.getEquippedManipNames();
-			List<BloodManipulation> allManips = known.getManipList();
-			List<BloodManipulation> equipped = new ArrayList<>();
-			for (BloodManipulation m : allManips) {
-				if (equippedNames.contains(m.getName())) {
-					equipped.add(m);
-				}
-			}
-
-			if (equipped.isEmpty()) {
-				player.displayClientMessage(Component.translatable("message.hemomancy.change_selected_manip_packet.no_equipped_manipulations_to_select"), true);
-				return;
-			}
-
-			BloodManipulation target;
-			if (!equipped.contains(known.getSelectedManip())) {
-				target = equipped.get(0);
-			} else {
-				int foundIndex = equipped.indexOf(known.getSelectedManip());
-				if (foundIndex < equipped.size() - 1) {
-					target = equipped.get(foundIndex + 1);
-				} else {
-					target = equipped.get(0);
-				}
-			}
-			known.setSelectedManip(target);
-			boolean applied = LivingStaffWeaponFormHelper.applySelection(player, target);
-			if (applied) player.displayClientMessage(Component.translatable("message.hemomancy.change_selected_manip_packet.selected", target.getDisplayName()), true);
-			KnownManipulationEvents.syncPlayerEvent(player);
-			ManipulationDiagnosticsSync.sync((ServerPlayer) player);
-			if (applied) UseManipKeyPacket.castOnSelect((ServerPlayer) player, target);
-
+			if (!(ctx.player() instanceof ServerPlayer player) || !ServerboundGuards.activePlayer(player)
+					|| !ServerboundRateLimiter.tryAcquire(player, RATE_KEY, RATE_INTERVAL_TICKS)) return;
+			RadialSelection.cycle(player);
 		});
 	}
 

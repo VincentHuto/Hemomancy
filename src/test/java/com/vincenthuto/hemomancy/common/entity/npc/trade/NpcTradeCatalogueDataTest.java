@@ -105,10 +105,12 @@ class NpcTradeCatalogueDataTest {
 			assertTrue(ResourceReader.exists("data/hemomancy/tags/item/trade/" + tag + ".json"), tag);
 		}
 		String neverSold = ResourceReader.text("data/hemomancy/tags/item/trade/never_sold.json");
-		for (String item : List.of("hemomancy:scar_blank", "hemomancy:consecrated_copper_ingot",
+		for (String item : List.of("hemomancy:consecrated_copper_ingot",
 				"hemomancy:ringmaster_topper", "hemomancy:mycophant_tendril")) {
 			assertTrue(neverSold.contains("\"" + item + "\""), item);
 		}
+		// PT-30 (2026-11-25): the Vein-Mason's reissue card sells the Scar Blank, the one ruled exception to RV-12's list.
+		assertFalse(neverSold.contains("\"hemomancy:scar_blank\""), "the Scar Blank is sold by its reissue card");
 	}
 
 	private static boolean takesCustom(String speaker) {

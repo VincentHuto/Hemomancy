@@ -16,7 +16,7 @@ public class EntityIronWall extends FerricConstructEntity {
 
 	public EntityIronWall(EntityType<? extends EntityIronWall> type, Level worldIn, LivingEntity creator) {
 		super(type, worldIn);
-		this.creator = creator;
+		setCreator(creator);
 	}
 
 	@Override

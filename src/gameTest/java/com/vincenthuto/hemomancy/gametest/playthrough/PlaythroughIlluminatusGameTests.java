@@ -766,9 +766,10 @@ public final class PlaythroughIlluminatusGameTests {
 	// =================================================================================================================
 
 	/**
-	 * The ledger screen's actions: summon with no recruits, summon from outside the Fane, set the recall point inside
-	 * and outside the Fane, recall from afar, summon a recruit into the Fane, then disband (ledgers burnt, the member
-	 * reset and told, the Fane taken down).
+	 * The ledger screen's actions: summon with no successors, summon with only a pledged outpost Vicar (he stays at his
+	 * outpost, NQ-10-5 A), summon from outside the Fane, set the recall point inside and outside the Fane, recall from
+	 * afar, call a successor across the Fane, then disband (ledgers burnt, the member reset and told, the Fane taken
+	 * down).
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 200, batch = BATCH)
 	public static void ledgerSummonRecallDisband(GameTestHelper helper) {
@@ -782,6 +783,10 @@ public final class PlaythroughIlluminatusGameTests {
 
 		leader.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_NO_NPCS);
 		PlaythroughStates.recruited(leader, vicar); // ARRANGE: the pledge is its own test
+		Vec3 post = vicar.position();
+		leader.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_NO_NPCS);
+		helper.assertTrue(vicar.position().distanceTo(post) < 0.5D, "NQ-10-5 A: the summon leaves the pledged Vicar at "
+				+ "his outpost: " + vicar.position());
 		leader.moveTo(far); // ARRANGE: travelled away from the Fane
 		leader.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_NOT_IN_LODGE);
 		leader.ledgerAction(PacketLedgerAction.ACTION_SET_RECALL_POINT).said(POINT_OUT_OF_RANGE);
@@ -791,11 +796,13 @@ public final class PlaythroughIlluminatusGameTests {
 		leader.ledgerAction(PacketLedgerAction.ACTION_RECALL_TO_LODGE).said(RECALL_SUCCESS);
 		Vec3 landed = leader.player().position();
 		helper.assertTrue(landed.distanceTo(Vec3.atBottomCenterOf(home)) < 2.5D, "recall lands at the set point: " + landed);
-		helper.assertTrue(vicar.distanceTo(leader.player()) > 16.0F, "the recruit stands away from the leader before the summon");
+		Entity successor = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 24, 4), leader); // ARRANGE
+		helper.assertTrue(successor.distanceTo(leader.player()) > 16.0F, "the successor works away from the leader before the call");
 		leader.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_SUCCESS);
-		helper.assertTrue(vicar.distanceTo(leader.player()) < 4.0F, "the summoned Vicar stands by the leader: "
-				+ vicar.distanceTo(leader.player()));
-		PlaythroughLog.note(helper, "NPC-1: the summoned outpost Vicar now stands in the Fane, away from its outpost");
+		helper.assertTrue(successor.distanceTo(leader.player()) < 4.0F, "the called successor stands by the leader: "
+				+ successor.distanceTo(leader.player()));
+		helper.assertTrue(vicar.position().distanceTo(post) < 0.5D, "the pledged Vicar is still at his outpost: " + vicar.position());
+		PlaythroughLog.note(helper, "NQ-10-5 A: the ledger calls the successor; the pledged outpost Vicar stays home");
 
 		PlaythroughPlayer member = member(helper, leader, 8, 16, 5);
 		member.give(PlaythroughStates.signedLedger(PlaythroughStates.lineOf(leader))); // ARRANGE: the member's ledger
@@ -1696,9 +1703,9 @@ public final class PlaythroughIlluminatusGameTests {
 	/**
 	 * The D5 line and Fane as steps on {@code clock}, for the late run: lays a Vicar, the Bloodline Founding floor and
 	 * the Founding Fane floor now, then plays Bloodline Founding, picks up the ledger, pledges the Vicar, plays the
-	 * Founding Fane and summons the Vicar into it, and ends comparing the player with
-	 * {@link PlaythroughStates.Checkpoint#COVENANT_D5} plus the recruit. {@code p} must be a fresh Illuminatus with
-	 * its tools (blood is topped up here).
+	 * Founding Fane, finds the ledger calls no one (the pledged Vicar stays at his outpost, NQ-10-5 A), and ends
+	 * comparing the player with {@link PlaythroughStates.Checkpoint#COVENANT_D5} plus the pledge. {@code p} must be a
+	 * fresh Illuminatus with its tools (blood is topped up here).
 	 */
 	public static void chain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock) {
 		HarbingerVicarEntity vicar = PlaythroughNpcs.vicar(helper, PlaythroughSites.stand(helper, 2, 2));
@@ -1722,7 +1729,9 @@ public final class PlaythroughIlluminatusGameTests {
 		clock.then(() -> {
 			faneRite[0].said(FANE_CONSECRATED);
 			p.moveTo(PlaythroughRites.riteStand(fane));
-			p.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_SUCCESS);
+			Vec3 post = vicar.position();
+			p.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS).said(SUMMON_NO_NPCS);
+			helper.assertTrue(vicar.position().distanceTo(post) < 0.5D, "the pledged Vicar stays at his outpost");
 			PlaythroughStates.assertAt(helper, p, PlaythroughStates.Checkpoint.COVENANT_D5);
 			helper.assertTrue(PlaythroughStates.lineOf(p).hasNpcMember(vicar.getUUID()), "the pledged Vicar is in the line");
 			PlaythroughLog.note(helper, "D5 chain end: blood " + Math.round(p.blood()) + ", carried "

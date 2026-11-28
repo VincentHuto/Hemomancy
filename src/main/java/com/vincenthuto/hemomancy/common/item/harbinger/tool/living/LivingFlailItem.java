@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.entity.projectile.LivingFlailHeadProjectileEntity;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -48,6 +49,8 @@ public class LivingFlailItem extends LivingToolItem {
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(level, player, hand);
+		if (guard != null) return guard;
 		ItemStack stack = player.getItemInHand(hand);
 		if (LivingFlailDeployment.isDeployed(stack)) return InteractionResultHolder.fail(stack);
 		player.startUsingItem(hand);
@@ -56,6 +59,7 @@ public class LivingFlailItem extends LivingToolItem {
 
 	@Override
 	public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remainingUseDuration) {
+		if (FormGuard.tick(living)) return;
 		if (!(living instanceof Player player) || LivingFlailDeployment.isDeployed(stack)) {
 			living.releaseUsingItem();
 			return;
@@ -76,6 +80,7 @@ public class LivingFlailItem extends LivingToolItem {
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity living, int timeLeft) {
+		if (FormGuard.release(living)) return;
 		if (!(living instanceof Player player) || level.isClientSide) return;
 		InteractionHand hand = player.getUsedItemHand();
 		if (player.getItemInHand(hand) != stack || LivingFlailDeployment.isDeployed(stack)) return;

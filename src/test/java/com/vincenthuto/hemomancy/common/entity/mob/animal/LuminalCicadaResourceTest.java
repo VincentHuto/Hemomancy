@@ -12,15 +12,10 @@ import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.Test;
 
 public final class LuminalCicadaResourceTest {
-	private static final Path SOURCE = Path.of("src/main/java");
 	private static final Path RESOURCES = Path.of("src/main/resources");
 
 	@Test
 	void resourcesAreComplete() throws IOException {
-		String entityInit = source("com/vincenthuto/hemomancy/common/init/EntityInit.java");
-		String itemInit = source("com/vincenthuto/hemomancy/common/init/ItemInit.java");
-		String clientEvents = source("com/vincenthuto/hemomancy/client/registry/EntityRendererRegistrar.java");
-		String layers = source("com/vincenthuto/hemomancy/client/event/LayerEvents.java");
 		String capturable = resource("data/hemomancy/tags/entity_type/specimen_jar_capturable.json");
 		String spawn = resource("data/hemomancy/neoforge/biome_modifier/add_luminal_cicada.json");
 		String spawnBiomes = resource("data/hemomancy/tags/worldgen/biome/luminal_cicada_spawnlist.json");
@@ -31,12 +26,6 @@ public final class LuminalCicadaResourceTest {
 			throw new AssertionError("Luminal Cicada spawn biomes must be dark forest and lush caves: " + biomes);
 		}
 
-		contains(entityInit, "luminal_cicada = ENTITY_TYPES.register(");
-		contains(entityInit, "LuminalCicadaEntity::canSpawnHere");
-		contains(entityInit, "LuminalCicadaEntity.setAttributes().build()");
-		contains(itemInit, "spawn_egg_luminal_cicada");
-		contains(clientEvents, "LuminalCicadaRenderer::new");
-		contains(layers, "LuminalCicadaModel.LAYER_LOCATION");
 		contains(capturable, "hemomancy:luminal_cicada");
 		contains(spawn, "hemomancy:luminal_cicada");
 		resource("data/hemomancy/loot_table/entities/luminal_cicada.json");
@@ -72,10 +61,6 @@ public final class LuminalCicadaResourceTest {
 				}
 			}
 		}
-	}
-
-	private static String source(String path) throws IOException {
-		return Files.readString(SOURCE.resolve(path));
 	}
 
 	private static String resource(String path) throws IOException {

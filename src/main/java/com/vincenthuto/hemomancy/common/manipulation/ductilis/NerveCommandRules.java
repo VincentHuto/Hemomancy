@@ -6,6 +6,11 @@ package com.vincenthuto.hemomancy.common.manipulation.ductilis;
  */
 public final class NerveCommandRules {
     public static final int REBUKE = 1, IMPRESS = 2;
+    /**
+     * The Command family's read (blood moveset, stage 3): the calm impulse at the nape of the body the heavy has read,
+     * before any command is given. Sent by {@code NerveCommandSculpting}; drawn as a quiet impulse, never a seizure.
+     */
+    public static final int READ = 3;
     /** The cast impulse that carries the command from the caster's eyes. */
     public static final int IMPULSE_TICKS = 6;
     /** Ticks between loyal pulses along an impressed tether. */
@@ -16,7 +21,18 @@ public final class NerveCommandRules {
     }
 
     public static boolean rebuke(int count) {
-        return count != IMPRESS;
+        return count != IMPRESS && count != READ;
+    }
+
+    /** Whether the cue is the Command's quiet read, before any command is given. */
+    public static boolean read(int count) {
+        return count == READ;
+    }
+
+    /** The read's glow at the nape {@code age} ticks into its cue: up with the impulse's landing, then easing off. */
+    public static double readGlow(double age) {
+        if (age < IMPULSE_TICKS - 2) return 0.25 * age / (IMPULSE_TICKS - 2.0);
+        return Math.max(0.35, 1 - (age - (IMPULSE_TICKS - 2)) / 8.0);
     }
 
     /** How far the cast impulse has travelled from the caster to the commanded head, then 1 once it lands. */

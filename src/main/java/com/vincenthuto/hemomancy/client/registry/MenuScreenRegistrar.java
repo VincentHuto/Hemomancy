@@ -48,6 +48,7 @@ public final class MenuScreenRegistrar {
         event.register(ContainerInit.structure_spawner.get(), StructureSpawnerScreen::new);
         event.register(ContainerInit.puppeteers_spindle.get(), PuppeteersSpindleScreen::new);
         event.register(ContainerInit.mnemonic_reliquary.get(), MnemonicReliquaryScreen::new);
+        event.register(ContainerInit.staff_cradle.get(), com.vincenthuto.hemomancy.client.screen.tile.functional.StaffCradleScreen::new);
         event.register(ContainerInit.clairaudiograph.get(), com.vincenthuto.hemomancy.client.screen.tile.functional.ClairaudiographScreen::new);
         event.register(ContainerInit.phlebotomists_cabinet.get(), PhlebotomistsCabinetScreen::new);
         event.register(ContainerInit.phlebotomists_field_case.get(), PhlebotomistsCabinetScreen::new);

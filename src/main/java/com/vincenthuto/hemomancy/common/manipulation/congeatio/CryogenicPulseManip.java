@@ -10,11 +10,12 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
 import com.vincenthuto.hemomancy.common.manipulation.TemperAffinityRules;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,8 +74,16 @@ public class CryogenicPulseManip extends BloodManipulation {
 		world.playSound(null, center, SoundEvents.POWDER_SNOW_STEP, SoundSource.PLAYERS, 0.8f, 0.5f);
 
 		ManipulationVisuals.burst(sLevel, ManipulationVisuals.Form.CRYOGENIC_PULSE, player.position(), player.position(), RADIUS, 28);
-        RandomSource random = world.random;
-
 	        }
     }
+
+	/**
+	 * The Glacial Grasp family's quick release (blood moveset, stage 3): the heavy let go inside the quick window bursts
+	 * this nova round the caster, aimless, as its own R cast, at its own price, Temper and cooldown. Not unlocked or
+	 * still cooling, it does nothing and pays nothing. Returns whether it burst.
+	 */
+	public boolean gesture(ServerPlayer player) {
+		if (!Moveset.knows(player, this) || isOnCooldown(player)) return false;
+		return tryPerformAction(player, player.level(), player.getMainHandItem(), player.blockPosition(), 0.0F);
+	}
 }

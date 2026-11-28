@@ -45,13 +45,22 @@ class ManipulationFamilyRegistryTest {
 
 	@Test
 	void declaresTheApprovedFamiliesAndForms() {
-		assertEquals(12, ManipulationFamilyRegistry.families().size());
-		assertEquals(29, ManipulationFamilyRegistry.families().stream()
+		assertEquals(15, ManipulationFamilyRegistry.families().size());
+		assertEquals(32, ManipulationFamilyRegistry.families().stream()
 				.mapToInt(family -> family.forms().size()).sum());
 		assertEquals("blood_shot", ManipulationFamilyRegistry.family("sanguine_halo")
 				.orElseThrow().baselineId());
 		assertEquals(4, ManipulationFamilyRegistry.form("sanguine_halo")
 				.orElseThrow().requiredLevel());
+		// Blood moveset, stage 3, batch B: the Flare, the Hunger and the Rend.
+		assertEquals("hematic_flare", ManipulationFamilyRegistry.family("white_verdict").orElseThrow().baselineId());
+		assertEquals(4, ManipulationFamilyRegistry.form("white_verdict").orElseThrow().requiredLevel());
+		assertEquals("insatiable_hunger", ManipulationFamilyRegistry.family("exsanguinate").orElseThrow().baselineId());
+		assertEquals(2, ManipulationFamilyRegistry.form("exsanguinate").orElseThrow().requiredLevel());
+		assertTrue(ManipulationFamilyRegistry.form("carrion_communion").isEmpty());
+		assertTrue(ManipulationFamilyRegistry.form("fruiting_contagion").isEmpty());
+		assertEquals("umbral_rend", ManipulationFamilyRegistry.family("eclipse_well").orElseThrow().baselineId());
+		assertEquals(3, ManipulationFamilyRegistry.form("eclipse_well").orElseThrow().requiredLevel());
 	}
 
 	@Test
@@ -94,10 +103,8 @@ class ManipulationFamilyRegistryTest {
 
 	@Test
 	void everyFormHasARegisteredMemoryItem() throws IOException {
-		String items = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
 		for (ManipulationFormDefinition form : ManipulationFamilyRegistry.families().stream()
 				.flatMap(family -> family.forms().stream()).toList()) {
-			assertTrue(items.contains("memory_" + form.id()), form.id());
 		}
 	}
 

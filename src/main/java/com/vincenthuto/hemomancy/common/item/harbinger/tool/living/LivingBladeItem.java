@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -29,9 +30,39 @@ public class LivingBladeItem extends LivingToolItem {
 	private static final BloodAccounting.Source BLOOD_PRICE = BloodAccounting.Source.of("living_blade", Category.TOOL, true);
 
 	public static String TAG_STATE = "state";
+	/** Game time of the last toggle, which the client plays the blade's recurve from. */
+	public static final String TAG_TOGGLED_AT = "toggled_at";
+	public static final long NEVER_TOGGLED = Long.MIN_VALUE;
 
 	public LivingBladeItem(float speedIn, float attackDamageIn, Tier tier, Properties builderIn) {
 		super(speedIn, attackDamageIn, -2.3f, EnumBloodTemper.ANIMUS, tier, builderIn);
+	}
+
+	/** Whether the blade is in its untamed (unleashed) form. */
+	public static boolean isUnleashed(ItemStack stack) {
+		return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_STATE);
+	}
+
+	/**
+	 * Whether {@code owner} swings an unleashed Blade in its main hand: the Blade's rupture on three Pressure is the
+	 * unleash's finisher, so a tame Blade (or a hit with no Blade in hand) never ruptures (BM-151, 2026-11-28).
+	 */
+	public static boolean wieldsUnleashed(@javax.annotation.Nullable net.minecraft.world.entity.Entity owner) {
+		if (!(owner instanceof LivingEntity living)) return false;
+		ItemStack held = living.getMainHandItem();
+		return held.getItem() instanceof LivingBladeItem && isUnleashed(held);
+	}
+
+	/** Game time the blade last changed form, or {@link #NEVER_TOGGLED}. */
+	public static long toggledAt(ItemStack stack) {
+		CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+		return tag.contains(TAG_TOGGLED_AT) ? tag.getLong(TAG_TOGGLED_AT) : NEVER_TOGGLED;
+	}
+
+	/** Changing form is played on the blade itself; only a new item or slot lowers and raises it. */
+	@Override
+	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+		return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
 	}
 
 	@Override
@@ -84,6 +115,8 @@ public class LivingBladeItem extends LivingToolItem {
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
+		if (guard != null) return guard;
 		ItemStack stack = playerIn.getMainHandItem();
 		if (stack.getItem() instanceof LivingBladeItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
@@ -94,6 +127,7 @@ public class LivingBladeItem extends LivingToolItem {
 				playerIn.playSound(SoundEvents.BEACON_DEACTIVATE, 0.40f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			}
+			compound.putLong(TAG_TOGGLED_AT, worldIn.getGameTime());
 			stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));
 		}
 		return super.use(worldIn, playerIn, handIn);

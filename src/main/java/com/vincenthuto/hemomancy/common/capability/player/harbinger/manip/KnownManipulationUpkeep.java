@@ -26,6 +26,8 @@ public final class KnownManipulationUpkeep {
 		changed |= sanitizeEquippedManipulations(known);
 		changed |= sanitizeLoadouts(known);
 		changed |= sanitizeSelectedManipulation(known);
+		// An entry the Reliquary can no longer equip (nothing to cast, an unasked tool half) is put down.
+		changed |= putDownUnequippable(known);
 		if (changed) known.markSyncDirty();
 		return changed;
 	}
@@ -85,6 +87,23 @@ public final class KnownManipulationUpkeep {
 		BloodManipulation fallback = firstActiveManipulation(known);
 		known.setSelectedManip(fallback != null ? fallback : BloodManipulation.BLANK);
 		return true;
+	}
+
+	/**
+	 * Puts down every equipped entry the Reliquary could not equip now ({@code ReliquaryPool.equippable}): a save made
+	 * under older rules may carry one. The cap-exempt entries stay.
+	 */
+	private static boolean putDownUnequippable(IKnownManipulations known) {
+		boolean changed = false;
+		for (MemorySlotRef ref : List.copyOf(known.getEquippedMemoryRefs())) {
+			if (ManipulationEquipHelper.isMemorizationCapExempt(ref.storageKey())) continue;
+			// An unregistered id is left to the name sanitizer; only a registered memory with nothing to equip goes.
+			if (ref.kind() == MemoryEntryKind.MANIPULATION
+					&& com.vincenthuto.hemomancy.common.init.ManipulationInit.getByName(ref.id()) == null) continue;
+			if (com.vincenthuto.hemomancy.common.manipulation.moveset.ReliquaryPool.equippable(ref)) continue;
+			changed |= known.unequipMemory(ref);
+		}
+		return changed;
 	}
 
 	private static BloodManipulation firstActiveManipulation(IKnownManipulations known) {

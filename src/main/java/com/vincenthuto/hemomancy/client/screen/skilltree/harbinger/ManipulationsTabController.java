@@ -743,7 +743,7 @@ public class ManipulationsTabController implements IProgressTab {
                     tip.add(manip.getBaseCostLine()
                             .withStyle(s -> s.withColor(0xAA4444)));
                     if (com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isStaffWeaponFormManip(manip.getName())) {
-                        tip.add(Component.translatable("screen.hemomancy.manipulations_tab_controller.weapons_master_reduces_switches_to_50"));
+                        tip.add(Component.translatable("screen.hemomancy.manipulations_tab_controller.weapons_master_lowers_the_flick"));
                     }
                     if ("conjure_sickle".equals(manip.getName())) {
                         tip.add(Component.translatable("screen.hemomancy.manipulations_tab_controller.acquire_at_degree_vii_silent_archon"));

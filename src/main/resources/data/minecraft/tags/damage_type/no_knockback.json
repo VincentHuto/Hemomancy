@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "hemomancy:blood_absorption"
+    "hemomancy:blood_absorption",
+    "hemomancy:dead_pledge"
   ]
 }

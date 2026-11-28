@@ -23,7 +23,10 @@ class RetiredNamesGuardrailTest {
 			+ "|constrictor_cord|ConstrictorCord|TendonLineItem|item\\.hemomancy\\.tendon_line|GroundBloodDraw"
 			+ "|LivingStaffGroundDraw|LivingPistol|living_pistol|LivingStaffUtilitySelection|MemoryThreadRules"
 			+ "|MemoryThreadCurve|MemoryThreadLine|memory_thread\\.(clear|start|stop|tooltip)|key\\.hemomancy\\.drawtest"
-			+ "|BLOOD_GAIN_PER_SPIN|addOperationBlood|alembic\\.status\\.tank_full");
+			+ "|BLOOD_GAIN_PER_SPIN|addOperationBlood|alembic\\.status\\.tank_full"
+			// Taken over from the source-pin tests cut on 2026-11-28: the old blood tile contracts and the
+			// Cortical Drift's nerve bridges.
+			+ "|\\bIBloodTile\\b|IBloodReservoirContainer|nerve_bridge|NerveBridge");
 
 	private static void scan(Path root, List<String> found) throws IOException {
 		try (Stream<Path> files = Files.walk(root)) {

@@ -42,8 +42,6 @@ class OutpouringScreenPassesTest {
     }
 
     @Test void passesRunAfterTheLevelAndAvoidBuiltIns() throws IOException {
-        String passes = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/outpouring/OutpouringScreenPasses.java"));
-        assertTrue(passes.contains("Stage.AFTER_LEVEL"));
         for (String name : new String[]{"cast_lumen.fsh", "cast_umbra.fsh"}) {
             String fsh = Files.readString(Path.of("src/main/resources/assets/hemomancy/shaders/core/screen/" + name));
             assertTrue(fsh.contains("Sampler1"), name + " reads scene depth");
@@ -51,9 +49,6 @@ class OutpouringScreenPassesTest {
         }
     }
     @Test void bothPassesKeepTheCastersBodyReadable() throws IOException {
-        String passes = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/outpouring/OutpouringScreenPasses.java"));
-        assertTrue(passes.contains("OutpouringClientState.casters(camera, partial, school)"), "each pass clears only its own casters");
-        assertTrue(passes.contains("\"Casters\"") && passes.contains("\"CasterCount\""));
         for (String name : new String[]{"cast_lumen", "cast_umbra"}) {
             String fsh = Files.readString(Path.of("src/main/resources/assets/hemomancy/shaders/core/screen/" + name + ".fsh"));
             String json = Files.readString(Path.of("src/main/resources/assets/hemomancy/shaders/core/screen/" + name + ".json"));

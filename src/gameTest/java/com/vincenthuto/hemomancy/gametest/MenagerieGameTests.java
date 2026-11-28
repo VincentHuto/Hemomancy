@@ -140,6 +140,7 @@ public final class MenagerieGameTests {
 		}
 		known.setEquippedManipNames(new ArrayList<>(List.of("blood_binding", "tendon_line")));
 		known.setSelectedManip(ManipulationInit.getByName("tendon_line"));
+		MovesetFixtures.selectFor(player, "tendon_line");
 		TemperFixtures.carry(player);
 		return captured;
 	}
@@ -291,9 +292,10 @@ public final class MenagerieGameTests {
 		husk.setHealth(husk.getMaxHealth() / 3.0F - 0.5F);
 		CapturedPlayer captured = keeper(helper, 3, 2_000.0D);
 		ServerPlayer player = captured.player;
-		HemoCapabilityAccess.getKnownManipulations(player).setSelectedManip(ManipulationInit.getByName("blood_binding"));
+		MovesetFixtures.moveset(player, "blood_binding");
 		aim(player, feet(helper, 2, 4), husk.getBoundingBox().getCenter());
-		helper.onEachTick(() -> project(player));
+		// The hold is the Staff's weapon-grip heavy (blood moveset, stage 1).
+		helper.onEachTick(() -> MovesetFixtures.heavy(player));
 		helper.runAtTickTime(80, () -> {
 			try {
 				helper.assertTrue(husk.hasEffect(EffectInit.blood_binding), "the binding did not hold the husk");
@@ -871,6 +873,9 @@ public final class MenagerieGameTests {
 		ServerPlayer player = captured.player;
 		HemoCapabilityAccess.getKnownManipulations(player).setEquippedManipNames(new ArrayList<>());
 		HemoCapabilityAccess.getKnownManipulations(player).setSelectedManip(BloodManipulation.BLANK);
+		MovesetFixtures.selectTool(player, null);
+		// The keeper knows the Tendon Line, which leads a creature unasked (blood moveset, stage 2): sneaking pours plainly.
+		player.setShiftKeyDown(true);
 		aim(player, feet(helper, 2, 5), cow.getBoundingBox().getCenter());
 		double spent = project(player);
 		helper.assertTrue(Math.abs(spent - AnimalTaint.DOSE_ML) < 1.0E-6D, "a dose cost " + spent + " mL");

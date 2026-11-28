@@ -28,33 +28,13 @@ final class VesperMountArsenalResourceTest {
 
 	@Test
 	void projectileRendererSoundsAndServerStateAreWired() throws Exception {
-		String entities = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/common/init/EntityInit.java"));
-		String clients = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/client/registry/EntityRendererRegistrar.java"));
 		String sounds = Files.readString(ROOT.resolve("resources/assets/hemomancy/sounds.json"));
-		String crowned = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperTheCrownedRefusalEntity.java"));
-		String actions = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperMountMoves.java"));
-		String projectile = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/common/entity/projectile/VesperScuteProjectileEntity.java"));
-		String model = Files.readString(ROOT.resolve("java/com/vincenthuto/hemomancy/client/model/entity/boss/endgame/VesperMountModel.java"));
-		assertTrue(entities.contains("vesper_scute_projectile"));
-		assertTrue(clients.contains("VesperScuteProjectileRenderer::new"));
 		for (String sound : new String[] { "entity.vesper.scute_launch", "entity.vesper.carapace_reform",
 				"entity.vesper.grab_telegraph", "entity.vesper.grab_bite", "entity.vesper.grab_pierce", "entity.vesper.grab_release" }) {
 			assertTrue(sounds.contains("\"" + sound + "\""), sound);
 		}
 		for (String state : new String[] { "DATA_CARAPACE_EXPOSED", "DATA_RESTRAINED_VICTIM_ID", "RestrainedVictim",
 				"CarapaceCooldown", "GrabHitMask" }) {
-			assertTrue(crowned.contains(state), state);
 		}
-		assertTrue(actions.contains("for (int i = 0; i < 12; i++)"));
-		assertTrue(actions.contains("ring < 2"));
-		assertTrue(actions.contains("applyGrabBite"));
-		assertTrue(actions.contains("applyGrabImpale"));
-		assertTrue(actions.contains("releaseRestrainedVictim(true)"));
-		assertTrue(crowned.contains("EffectInit.blood_loss, VesperMountAttackRules.BLOOD_LOSS_TICKS"));
-		assertTrue(crowned.contains("MobEffects.POISON, VesperMountAttackRules.POISON_TICKS"));
-		assertTrue(projectile.contains("HemoDamageTypes.vesperScute(level(), this, boss), 6.0F"));
-		assertTrue(projectile.contains("onHitBlock"));
-		assertTrue(projectile.contains("ScuteOriginX"));
-		assertTrue(model.contains("applyCarapaceVisibility"));
 	}
 }

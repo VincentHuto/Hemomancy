@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.entity.npc.trade;
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.entity.npc.court.CourtRole;
+import com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -72,10 +73,12 @@ public final class NpcTradeSides {
 
 	/**
 	 * Whether this speaker turns the player away before any card: an Unstained NPC refuses anyone at D1 or above
-	 * (Q-2). Checked when cards are built and again when a trade is requested.
+	 * (Q-2), and the Crimson Troupe refuses anyone it turns away ({@link CircusTroupeRules}, D-31 widened 2026-11-25).
+	 * Checked when cards are built and again when a trade is requested.
 	 */
 	public static boolean refuses(String speakerId, Player player) {
-		return is(speakerId, Side.UNSTAINED) && ProgressionGates.hasDegree(player, 1);
+		return is(speakerId, Side.UNSTAINED) && ProgressionGates.hasDegree(player, 1)
+				|| is(speakerId, Side.CIRCUS) && !CircusTroupeRules.serves(player, speakerId, CircusTroupeRules.Service.TRADE);
 	}
 
 	/** Whether this speaker refuses {@code stack} as stained: an Unstained speaker and a stack in {@link #STAINED}. */
@@ -83,9 +86,10 @@ public final class NpcTradeSides {
 		return is(speakerId, Side.UNSTAINED) && !stack.isEmpty() && stack.is(STAINED);
 	}
 
-	/** The speaker's own refusal line for {@link #refuses}. */
+	/** The speaker's own refusal line for {@link #refuses}; a troupe member's is the line they turn the Unstained away with. */
 	public static String refusalKey(String speakerId) {
-		return "hemomancy.trade." + speakerId + ".refuse_harbinger";
+		return is(speakerId, Side.CIRCUS) ? CircusTroupeRules.rejectionKey(speakerId)
+				: "hemomancy.trade." + speakerId + ".refuse_harbinger";
 	}
 
 	/** Every speaker in the table. */

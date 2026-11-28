@@ -125,7 +125,7 @@ public class CrudeMemoryShardItem extends Item {
 
 		BloodAccounting.pay(player, BLOOD_COST, ABSORPTION);
 		KnownManipulationGrantHelper.learnAndEquipIfPossible(known, manipulation,
-				ManipSlotHelper.getMaxSlots(player));
+				com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipSlotHelper.getMaxSlots(player));
 		KnownManipulationEvents.syncPlayerEvent(player);
 		if (player instanceof ServerPlayer server) LiberKnowledgeHelper.unlockForMemory(server, manipulation);
 		stack.shrink(1);

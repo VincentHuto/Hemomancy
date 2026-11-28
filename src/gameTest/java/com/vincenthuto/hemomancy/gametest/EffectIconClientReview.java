@@ -24,7 +24,7 @@ import java.util.UUID;
 public final class EffectIconClientReview {
     private static final String[][] BATCHES = {
             {"hemophagy", "grave_debt", "insatiable_hunger", "transfusion_saturation", "blood_drunkenness"},
-            {"neural_overload", "conductive_mark", "mnemonic_screams", "monolithic_dislocation", "impaired_recovery"},
+            {"neural_overload", "mnemonic_screams", "monolithic_dislocation", "impaired_recovery"},
             {"counterfeit_scar", "hemolysis", "arachnid_anastomosis", "web_mobility", "necrosis"},
             {"wither_resistance", "ferric_transfusion", "explosion_resistance", "poison_resistance", "cryoprotection"},
             {"veiled", "ender_resistance", "morphling_kinbud", "stung", "morphling_holdfast"},

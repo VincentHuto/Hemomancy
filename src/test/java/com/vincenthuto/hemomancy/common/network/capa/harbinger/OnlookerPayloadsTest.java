@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.network.capa.harbinger;
 
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import com.vincenthuto.hemomancy.common.tile.ReservoirReadout;
 import com.vincenthuto.hemomancy.support.EnglishText;
@@ -41,11 +43,30 @@ class OnlookerPayloadsTest {
 	}
 
 	@Test
+	void aLeashNamesItsKeeperOrNobody() {
+		PacketSyncMenagerieLeash led = new PacketSyncMenagerieLeash(311,
+				java.util.Optional.of(java.util.UUID.fromString("7b0d3a52-1c4e-4f7a-9d2e-55a0c3e1b8f4")));
+		assertEquals(led, roundTrip(PacketSyncMenagerieLeash.STREAM_CODEC, led));
+		PacketSyncMenagerieLeash free = new PacketSyncMenagerieLeash(312, java.util.Optional.empty());
+		assertEquals(free, roundTrip(PacketSyncMenagerieLeash.STREAM_CODEC, free));
+	}
+
+	@Test
 	void verbPresenceCarriesBothReachesTheVerbAndTheSelection() {
-		PacketSyncVerbPresence presence = new PacketSyncVerbPresence(12, 13.5F, 13.5F, Verb.ABSORB, "lignum_mortis");
+		PacketSyncVerbPresence presence = new PacketSyncVerbPresence(12, 13.5F, 13.5F, Verb.ABSORB, "lignum_mortis",
+				StaffGrip.OPEN, MovesetSlot.HEAVY);
 		assertEquals(presence, roundTrip(PacketSyncVerbPresence.STREAM_CODEC, presence));
-		PacketSyncVerbPresence none = new PacketSyncVerbPresence(3, 5.0F, 5.0F, Verb.PROJECT, "");
+		PacketSyncVerbPresence none = new PacketSyncVerbPresence(3, 5.0F, 5.0F, Verb.PROJECT, "",
+				StaffGrip.WEAPON, MovesetSlot.GUARD);
 		assertEquals(none, roundTrip(PacketSyncVerbPresence.STREAM_CODEC, none));
+	}
+
+	@Test
+	void anIdleGripSurvivesTheWire() {
+		for (StaffGrip grip : StaffGrip.values()) {
+			PacketSyncStaffGrip packet = new PacketSyncStaffGrip(77, grip);
+			assertEquals(packet, roundTrip(PacketSyncStaffGrip.STREAM_CODEC, packet));
+		}
 	}
 
 	@Test

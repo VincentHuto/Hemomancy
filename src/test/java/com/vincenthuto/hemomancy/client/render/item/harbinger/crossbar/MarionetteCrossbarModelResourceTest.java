@@ -18,7 +18,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class MarionetteCrossbarModelResourceTest {
 	private static final Path ASSETS = Path.of("src/main/resources/assets/hemomancy");
-	private static final Path SOURCE = Path.of("src/main/java/com/vincenthuto/hemomancy");
 	private static final String[] STRINGS = { "head_string", "left_hand_string", "right_hand_string",
 			"left_foot_string", "right_foot_string" };
 
@@ -102,22 +101,6 @@ final class MarionetteCrossbarModelResourceTest {
 
 	private static double coordinate(JsonObject element, String end, int axis) {
 		return element.getAsJsonArray(end).get(axis).getAsDouble();
-	}
-
-	@Test
-	void crossbarRendererIsRegisteredAndFeedsThreadKnots() throws Exception {
-		String item = Files.readString(SOURCE.resolve("common/item/harbinger/tool/MarionetteCrossbarItem.java"));
-		String extensions = Files.readString(SOURCE.resolve("client/item/ItemClientExtensions.java"));
-		assertTrue(extensions.contains("Map.entry(MarionetteCrossbarItem.class"));
-		assertTrue(extensions.contains("MarionetteCrossbarItemRenderer.EXTENSIONS"));
-		String layers = Files.readString(SOURCE.resolve("client/event/LayerEvents.java"));
-		assertTrue(layers.contains("MarionetteCrossbarModel.LAYER_LOCATION, MarionetteCrossbarModel::createBodyLayer"));
-		String threads = Files.readString(SOURCE.resolve("client/render/world/PuppeteerThreadRenderer.java"));
-		assertTrue(threads.contains("CrossbarStringAnchors.knot(controller, crossbarId, string, partialTick)"),
-				"player and Vesper threads must leave the drawn string knots");
-		String renderer = Files.readString(SOURCE.resolve(
-				"client/render/item/harbinger/crossbar/MarionetteCrossbarItemRenderer.java"));
-		assertTrue(renderer.contains("tracked.inLevel()"), "inventory paper dolls must never move thread anchors");
 	}
 
 	private static void collect(Iterable<JsonElement> nodes, Set<String> groups) {

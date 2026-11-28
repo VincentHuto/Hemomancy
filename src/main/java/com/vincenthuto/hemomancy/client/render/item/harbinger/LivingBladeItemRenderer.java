@@ -1,64 +1,59 @@
 package com.vincenthuto.hemomancy.client.render.item.harbinger;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.client.model.item.LivingBladeHandTameModel;
-import com.vincenthuto.hemomancy.client.model.item.LivingBladeUnleashedModel;
+import com.mojang.math.Axis;
+import com.vincenthuto.hemomancy.client.model.item.LivingBladeMorphModel;
+import com.vincenthuto.hemomancy.client.model.item.LivingBladeMorphPose;
+import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.client.render.RenderTypeInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBladeItem;
-import com.vincenthuto.hutoslib.math.Quaternion;
-import com.vincenthuto.hutoslib.math.Vector3;
 
-import net.minecraft.client.model.Model;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
+/** Draws the Living Blade on its morph rig, recurving between tame and untamed when it is toggled. */
 public class LivingBladeItemRenderer extends BlockEntityWithoutLevelRenderer {
+	private final LivingBladeMorphModel model = new LivingBladeMorphModel();
+	private final LivingBladeMorphPose pose = new LivingBladeMorphPose();
 
-	public static ResourceLocation living_blade = Hemomancy.rloc("textures/entity/model_living_blade_hand.png");
-	
-	public final LivingBladeUnleashedModel unleashed;
-
-	public final LivingBladeHandTameModel tame;
-
-	public LivingBladeItemRenderer(BlockEntityRenderDispatcher p_172550_, EntityModelSet p_172551_) {
-		super(p_172550_, p_172551_);
-		unleashed = new LivingBladeUnleashedModel(p_172551_.bakeLayer(LivingBladeUnleashedModel.living_blade_unleashed));
-		tame = new LivingBladeHandTameModel(p_172551_.bakeLayer(LivingBladeHandTameModel.living_blade_tame));
-	}
-
-	public LivingBladeUnleashedModel getModel() {
-		return unleashed;
+	public LivingBladeItemRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet models) {
+		super(dispatcher, models);
 	}
 
 	@Override
-	public void renderByItem(ItemStack stack, ItemDisplayContext p_239207_2_, PoseStack ms,
-			MultiBufferSource buffers, int light, int overlay) {
-
-		if (stack.getItem() instanceof LivingBladeItem) {
-			Model model;
-			ms.pushPose();
-			ms.mulPose(new Quaternion(Vector3.XP, 180, true).toMoj());
-			ms.mulPose(new Quaternion(Vector3.YP, 180, true).toMoj());
-			ms.scale(0.5f, 0.5f, 0.5f);
-			ms.translate(-1, -1, 1);
-			model = (stack.has(DataComponents.CUSTOM_DATA) && stack.get(DataComponents.CUSTOM_DATA).copyTag().getBoolean("state")) ? unleashed : tame;
-			VertexConsumer baseBuffer = buffers.getBuffer(model.renderType(living_blade));
-			model.renderToBuffer(ms, baseBuffer, light, OverlayTexture.NO_OVERLAY, -1);
-			if (model == unleashed && !LivingStaffMorphRenderer.isMorphBuffer(buffers)) {
-				VertexConsumer glint = buffers.getBuffer(RenderTypeInit.getCrimsonGlint());
-				model.renderToBuffer(ms, glint, light, OverlayTexture.NO_OVERLAY, -1);
-			}
-
-			ms.popPose();
+	public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack ms, MultiBufferSource buffers,
+			int light, int overlay) {
+		if (!(stack.getItem() instanceof LivingBladeItem)) {
+			return;
 		}
+		boolean untamed = LivingBladeItem.isUnleashed(stack);
+		ClientLevel level = Minecraft.getInstance().level;
+		float sinceToggle = Float.POSITIVE_INFINITY;
+		long toggled = LivingBladeItem.toggledAt(stack);
+		if (level != null && toggled != LivingBladeItem.NEVER_TOGGLED) {
+			sinceToggle = (AnimationTime.gameTime(level) - toggled) / 20.0F;
+		}
+		model.pose(pose.sample(untamed, sinceToggle, AnimationTime.itemMillis() / 1000.0));
+
+		ms.pushPose();
+		ms.mulPose(Axis.XP.rotationDegrees(180.0F));
+		ms.mulPose(Axis.YP.rotationDegrees(180.0F));
+		ms.scale(0.5F, 0.5F, 0.5F);
+		ms.translate(-1.0F, -1.0F, 1.0F);
+		model.renderToBuffer(ms, buffers.getBuffer(model.renderType(LivingBladeMorphModel.TEXTURE)), light,
+				OverlayTexture.NO_OVERLAY, -1);
+		FormFittingRenderer.render("blade", stack, ms, buffers, light, OverlayTexture.NO_OVERLAY);
+		if (untamed && !LivingStaffMorphRenderer.isMorphBuffer(buffers)) {
+			model.renderToBuffer(ms, buffers.getBuffer(RenderTypeInit.getCrimsonGlint()), light,
+					OverlayTexture.NO_OVERLAY, -1);
+		}
+		ms.popPose();
 	}
 }

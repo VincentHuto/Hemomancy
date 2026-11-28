@@ -99,6 +99,11 @@ final class LuxUmbraGeometry {
                         WHITE, opacity * (1 - pulse) * .42f);
             }
             case FLARE -> {
+                // The Reveal (blood moveset, stage 3) sends its whole line; every other flare is a point.
+                if (FlareRevealGeometry.line(packet)) {
+                    FlareRevealGeometry.draw(packet, p, v, camera, right, up, time, age, opacity, seed);
+                    return;
+                }
                 double expansion = 1 - Math.pow(1 - Mth.clamp(age / 9.0, 0, 1), 3);
                 double spread = r * (.12 + expansion * .88);
                 lightShell(p, v, spread, camera, seed, opacity);

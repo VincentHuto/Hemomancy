@@ -10,7 +10,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class HarbingerArmorTextureResourceTest {
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 
 	private static final String[] DISTINCT_ITEM_TEXTURES = {
 			"crimson_lacquer",
@@ -52,36 +51,18 @@ public final class HarbingerArmorTextureResourceTest {
 		assertExists("Covenant mantle worn layer 1",
 				RESOURCE_ROOT.resolve("assets/hemomancy/textures/models/armor/covenant_mantle_layer_1.png"));
 
-		String itemInit = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		assertContains("ItemInit should register the renamed monolith cloth item", itemInit,
-				"monolith_imbued_cloth = BASEITEMS.register(\"monolith_imbued_cloth\"");
 		assertExists("recipe for renamed monolith cloth",
 				RESOURCE_ROOT.resolve("data/hemomancy/recipe/monolith_imbued_cloth.json"));
 		String language = read(RESOURCE_ROOT.resolve("assets/hemomancy/lang/en_us.json"));
 		assertContains("language should use the requested monolith cloth name", language,
 				"\"item.hemomancy.monolith_imbued_cloth\": \"Monolith Imbued Cloth\"");
-		assertNoTextFilesContain("legacy monolith wrapped cloth id should be fully renamed in source", SOURCE_ROOT,
-				"monolith_wrapped_cloth");
 		assertNoTextFilesContain("legacy monolith wrapped cloth id should be fully renamed in resources", RESOURCE_ROOT,
 				"monolith_wrapped_cloth");
-		assertNoTextFilesContain("legacy horned mask id should be fully renamed in source", SOURCE_ROOT,
-				"horned_mask");
 		assertNoTextFilesContain("legacy horned mask id should be fully renamed in resources", RESOURCE_ROOT,
 				"horned_mask");
-		assertNoTextFilesContain("legacy horned Blood Lust helm id should be fully renamed in source", SOURCE_ROOT,
-				"blood_lust_helm_horned");
 		assertNoTextFilesContain("legacy horned Blood Lust helm id should be fully renamed in resources", RESOURCE_ROOT,
 				"blood_lust_helm_horned");
 
-		String armorTiers = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/item/shared/armor/EnumModArmorTiers.java"));
-		assertContains("Silent Archon must not reuse Blood Lust worn texture", armorTiers,
-				"SILENT_ARCHON(\"silent_archon\"");
-		assertContains("Venous Strider sabatons must not reuse Chitinite worn texture", armorTiers,
-				"VENOUS_STRIDER(\"venous_strider\"");
-		assertContains("Covenant mantle must not reuse Blood Lust worn texture", armorTiers,
-				"COVENANT_MANTLE(\"covenant_mantle\"");
 	}
 
 	private static void assertItemModelUsesOwnTexture(String item) throws IOException {

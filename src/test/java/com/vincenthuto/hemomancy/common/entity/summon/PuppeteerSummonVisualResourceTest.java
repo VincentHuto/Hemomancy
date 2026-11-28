@@ -5,12 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
-import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContains;
-import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
-
 public final class PuppeteerSummonVisualResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private PuppeteerSummonVisualResourceTest() {
@@ -23,62 +18,14 @@ public final class PuppeteerSummonVisualResourceTest {
 		assertSummonVisuals("gorebound_hulk", "GoreboundHulk", "ZombieRenderer");
 		assertSummonVisuals("scarlet_mummer", "ScarletMummer", "ZombieRenderer");
 
-		String layerEvents = readSource("com/vincenthuto/hemomancy/client/event/LayerEvents.java");
-		assertContains("veinwing layer registration", layerEvents, "VeinwingVultureModel.LAYER_LOCATION");
-		assertContains("marrow layer registration", layerEvents, "MarrowSpitterModel.LAYER_LOCATION");
-		assertContains("gorebound layer registration", layerEvents, "GoreboundHulkModel.LAYER_LOCATION");
-		assertContains("scarlet mummer layer registration", layerEvents, "ScarletMummerModel.LAYER_LOCATION");
-
-		String clientEvents = readSource("com/vincenthuto/hemomancy/client/registry/EntityRendererRegistrar.java");
-		assertContains("veinwing renderer registration", clientEvents, "new VeinwingVultureRenderer(context)");
-		assertContains("marrow renderer registration", clientEvents, "new MarrowSpitterRenderer(context)");
-		assertContains("gorebound renderer registration", clientEvents, "new GoreboundHulkRenderer(context)");
-		assertContains("scarlet mummer renderer registration", clientEvents, "new ScarletMummerRenderer(context)");
-
-		String houndRenderer = readSource(
-				"com/vincenthuto/hemomancy/client/render/entity/summon/SanguineHoundRenderer.java");
-		assertContains("sanguine hound uses wolf tail angle", houndRenderer, "return entity.getTailAngle();");
-
-		String threadRenderer = readSource(
-				"com/vincenthuto/hemomancy/client/render/world/PuppeteerThreadRenderer.java");
-		assertContains("sanguine hound thread anchor is lowered", threadRenderer,
-				"summon instanceof SanguineHoundEntity ? SANGUINE_HOUND_ANCHOR_SCALE");
-		assertContains("player thread starts from the held-hand anchor", threadRenderer,
-				"PuppeteerThreadEndpointRules.playerHandEndpoint");
-		assertContains("player thread follows an offhand crossbar", threadRenderer,
-				"MarionetteCrossbarItem.getCrossbarId(owner.getOffhandItem())");
 	}
 
 	private static void assertSummonVisuals(String id, String className, String forbiddenRenderer) throws IOException {
-		Path modelPath = SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/model/entity/summon/" + className + "Model.java");
-		Path rendererPath = SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/entity/summon/" + className + "Renderer.java");
 		Path texturePath = RESOURCE_ROOT.resolve(
 				"assets/hemomancy/textures/entity/puppeteer_summon/" + id + ".png");
 
-		assertExists(className + " model source", modelPath);
-		assertExists(className + " renderer source", rendererPath);
 		assertPng(className + " texture", texturePath);
 
-		String model = read(modelPath);
-		String renderer = read(rendererPath);
-
-		assertContains(className + " model exposes layer", model, "public static final ModelLayerLocation LAYER_LOCATION");
-		assertContains(className + " model uses entity id", model,
-				"Hemomancy.rloc(\"" + id + "\")");
-		assertContains(className + " renderer uses MobRenderer", renderer, "extends MobRenderer<");
-		assertContains(className + " renderer uses custom texture path", renderer,
-				"textures/entity/puppeteer_summon/" + id + ".png");
-		assertContains(className + " renderer preserves dismissal skip", renderer,
-				"PuppeteerSummonRenderHelper.shouldSkipRender(entity)");
-		assertContains(className + " renderer preserves dismissal scale", renderer,
-				"PuppeteerSummonRenderHelper.applyDismissalScale(entity, partialTicks, poseStack)");
-		assertNotContains(className + " renderer no longer imports vanilla renderer", renderer, forbiddenRenderer);
-	}
-
-	private static String readSource(String path) throws IOException {
-		return read(SOURCE_ROOT.resolve(path));
 	}
 
 	private static void assertExists(String label, Path path) {

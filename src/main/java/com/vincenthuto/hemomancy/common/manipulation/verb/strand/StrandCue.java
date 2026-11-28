@@ -18,7 +18,7 @@ public final class StrandCue {
 	private static final LashRules.Phase[] PHASES = LashRules.Phase.values();
 
 	/** The accents a strand fires at a server point: each is one burst. */
-	public enum Accent { CRACK, PIERCE, DRENCH, ERUPTION, BRAND, TELEGRAPH, TAP, GRASP, JAVELIN, DOME, BEAM, VOLLEY }
+	public enum Accent { CRACK, PIERCE, DRENCH, ERUPTION, BRAND, TELEGRAPH, TAP, GRASP, JAVELIN, DOME, BEAM, VOLLEY, SEAR }
 
 	/**
 	 * A strand cue as a client reads it. {@code skill} is the caster's skill level the form's motion depends on (Taut Line

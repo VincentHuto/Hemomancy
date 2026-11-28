@@ -14,7 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Every Crimson Troupe professor says the school's shared beats in their own words (CD-7): each step the greeting can
- * reach, the preparation answer and each ending's aftermath have a key per role, and no two professors share a line.
+ * reach (the Unstained refusal included, D-31; the Threadkeeper's too since it was widened), the preparation answer and each ending's aftermath have a key per
+ * role, and no two professors share a line.
  */
 class CircusSchoolDialogueKeysTest {
 	private static final String THREADKEEPER = "circus_threadkeeper";
@@ -30,7 +31,8 @@ class CircusSchoolDialogueKeysTest {
 		for (String role : roles) {
 			List<String> keys = new ArrayList<>();
 			List<String> steps = CircusCurriculum.forTeacher(role).isPresent()
-					? List.of("degree", "lesson", "ordeal", "practical", "mastered") : List.of("preparation");
+					? List.of("degree", "lesson", "ordeal", "practical", "mastered", "unstained")
+					: List.of("preparation", "unstained");
 			for (String step : steps) keys.add(CircusSchoolDialogue.statusKey(role, step));
 			for (CircusRouteRules.Route route : CircusRouteRules.Route.values()) {
 				keys.add(CircusSchoolDialogue.aftermathKey(role, route));

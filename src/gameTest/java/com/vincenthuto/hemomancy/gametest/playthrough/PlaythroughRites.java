@@ -164,13 +164,15 @@ public final class PlaythroughRites {
 				p.moveTo(besideSocket(floor, socket)); // ARRANGE: walk to the socket (Projection reaches 5.5 blocks)
 				build(p, socket, BlockInit.iron_brazier.get());
 				IronBrazierBlockEntity brazier = brazier(p, socket);
-				if (brazier.hasOffering() && !ItemStack.isSameItem(brazier.getOfferingForMatching(), offering)) {
+				// An offering is its item and its components: a strict ingredient (an ordeal's key vial) takes only the
+				// exact stack, so a plain vial the player also carries is not it.
+				if (brazier.hasOffering() && !ItemStack.isSameItemSameComponents(brazier.getOfferingForMatching(), offering)) {
 					emptyHand(p);
 					p.sneakUseOn(socket);
 				}
 				if (!brazier.hasOffering()) {
 					p.give(offering.copy()); // ARRANGE: the offering is in the player's pack
-					insertOffering(p, socket, stack -> ItemStack.isSameItem(stack, offering), offering.getHoverName().getString());
+					insertOffering(p, socket, stack -> ItemStack.isSameItemSameComponents(stack, offering), offering.getHoverName().getString());
 				}
 			}).step(() -> lightBrazier(p, socket))
 					.then(() -> helper.assertTrue(lit(p, socket),

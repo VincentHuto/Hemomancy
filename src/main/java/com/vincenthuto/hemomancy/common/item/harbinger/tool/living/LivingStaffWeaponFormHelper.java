@@ -1,13 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
-import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperCharge;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperRules;
-import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
@@ -33,7 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 public final class LivingStaffWeaponFormHelper {
-	private static final BloodAccounting.Source HOT_SWAP = BloodAccounting.Source.of("living_staff_hot_swap", Category.TOOL, false);
 	public static final String STORED_STAFF_KEY = "HemomancyStoredLivingStaff";
 	public static final String FORM_KEY = "HemomancyStaffWeaponForm";
 	public static final String SECONDARY_TEMPER_KEY = "HemomancyStaffWeaponSecondaryTemper";
@@ -42,36 +34,24 @@ public final class LivingStaffWeaponFormHelper {
 	private LivingStaffWeaponFormHelper() {
 	}
 
-	public static boolean applySelection(Player player, BloodManipulation selectedManip) {
+	/**
+	 * Puts {@code formName}'s weapon form into the Living Staff in the main hand, or with a name that is no form the
+	 * Staff back. Pays nothing: the flick ({@link FormFlick}) prices it first. The morph sends the conjure cue.
+	 */
+	public static boolean takeForm(Player player, String formName) {
 		ItemStack beforeMain = player.getMainHandItem().copy();
 		ItemStack beforeOff = player.getOffhandItem().copy();
-		String selectedName = selectedManip == null ? "" : selectedManip.getName();
-		boolean applied;
-		if (!LivingStaffWeaponFormRules.isStaffWeaponFormManip(selectedName)) {
-			restoreMainHandNow(player);
-			applied = true;
-		} else {
-			applied = applyWeaponForm(player, selectedName);
-		}
+		String name = formName == null ? "" : formName;
+		boolean applied = true;
+		if (LivingStaffWeaponFormRules.isStaffWeaponFormManip(name)) applied = applyWeaponForm(player, name);
+		else restoreMainHandNow(player);
 		syncMorph(player, beforeMain, beforeOff);
 		return applied;
 	}
 
-	public static boolean toggleSelectedForm(Player player, BloodManipulation selectedManip) {
-		ItemStack beforeMain = player.getMainHandItem().copy();
-		ItemStack beforeOff = player.getOffhandItem().copy();
-		String selectedName = selectedManip == null ? "" : selectedManip.getName();
-		if (!LivingStaffWeaponFormRules.isStaffWeaponFormManip(selectedName)) {
-			return false;
-		}
-		boolean applied;
-		if (LivingStaffWeaponFormRules.shouldToggleOffSelectedForm(selectedName, currentFormName(player.getMainHandItem()))) {
-			applied = restoreMainHandNow(player);
-		} else {
-			applied = applyWeaponForm(player, selectedName);
-		}
-		syncMorph(player, beforeMain, beforeOff);
-		return applied;
+	/** {@link #takeForm(Player, String)} for a form's memory. */
+	public static boolean takeForm(Player player, BloodManipulation form) {
+		return takeForm(player, form == null ? "" : form.getName());
 	}
 
 	public static boolean restoreMainHand(Player player) {
@@ -175,6 +155,10 @@ public final class LivingStaffWeaponFormHelper {
 			player.displayClientMessage(Component.translatable("message.hemomancy.living_staff_weapon_form_helper.the_living_arsenal_cannot_answer_while").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
 			return false;
 		}
+		if (player instanceof ServerPlayer seatedBy && LivingStaffCustody.seated(seatedBy)) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.staff_cradle.staff_seated").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+			return false;
+		}
 		ItemStack held = player.getMainHandItem();
 		if (LivingSicklePruning.isTemporarySickle(held)) {
 			held = LivingSicklePruning.restoredWeaponStack(held, player.registryAccess());
@@ -186,9 +170,6 @@ public final class LivingStaffWeaponFormHelper {
 		}
 		if (!(held.getItem() instanceof LivingStaffItem) && !isTransformedStaffWeapon(held)) {
 			player.displayClientMessage(Component.translatable("message.hemomancy.living_staff_weapon_form_helper.the_living_staff_must_be_in").withStyle(ChatFormatting.RED), true);
-			return false;
-		}
-		if (!chargeHotSwapCost(player, formName)) {
 			return false;
 		}
 		ItemStack sourceStaff = isTransformedStaffWeapon(held)
@@ -204,26 +185,6 @@ public final class LivingStaffWeaponFormHelper {
 					createWeaponFormStack(formName, sourceStaff, player.registryAccess()));
 		}
 		LivingArsenalInventoryGuard.sanitizePlayerInventory(player);
-		return true;
-	}
-
-	/** The swap's blood, and one Temper in the form's primary school under the shared Temper rule (CB-25). */
-	private static boolean chargeHotSwapCost(Player player, String formName) {
-		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
-		if (volume == null || !volume.isActive()) {
-			player.displayClientMessage(Component.translatable("message.hemomancy.living_staff_weapon_form_helper.the_staff_finds_no_active_blood").withStyle(ChatFormatting.RED), true);
-			return false;
-		}
-		BloodManipulation form = ManipulationInit.getByName(formName);
-		TemperCharge.Charge temper = form == null || form.getTend() == null ? null
-				: TemperCharge.plan(player, form.getTend(), TemperRules.Kind.CAST, LivingStaffWeaponFormRules.HOT_SWAP_TEMPER);
-		double cost = SkillPointHelper.getLivingStaffHotSwapCost(player) * (temper == null ? 1.0D : temper.costMultiplier());
-		if (volume.getBloodVolume() < cost) {
-			player.displayClientMessage(Component.translatable("message.hemomancy.living_staff_weapon_form_helper.not_enough_blood_to_reshape_the").withStyle(ChatFormatting.RED), true);
-			return false;
-		}
-		BloodAccounting.pay(player, cost, HOT_SWAP);
-		if (player instanceof ServerPlayer serverPlayer) TemperCharge.commit(serverPlayer, temper);
 		return true;
 	}
 
@@ -250,10 +211,13 @@ public final class LivingStaffWeaponFormHelper {
 			root.putString(SECONDARY_TEMPER_KEY, secondaryTemper.name());
 		}
 		weapon.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
+		// The form carries the Staff's fitting as it carries its rings; the Staff inside it keeps its own.
+		LivingStaffFittingHelper.carry(sourceStaff, weapon);
 		return weapon;
 	}
 
-	private static Item itemForForm(String formName) {
+	/** The item {@code formName}'s weapon form is drawn as; the Staff for a name that is no form. */
+	public static Item itemForForm(String formName) {
 		return switch (formName) {
 			case LivingStaffWeaponFormRules.CONJURE_AXE -> ItemInit.living_axe.get();
 			case LivingStaffWeaponFormRules.CONJURE_SPEAR -> ItemInit.living_spear.get();
@@ -263,7 +227,6 @@ public final class LivingStaffWeaponFormHelper {
 			case LivingStaffWeaponFormRules.CONJURE_FLAIL -> ItemInit.living_flail.get();
 			case LivingStaffWeaponFormRules.CONJURE_SICKLE -> ItemInit.living_sickle.get();
 			case LivingStaffWeaponFormRules.CONJURE_BLADE -> ItemInit.living_blade.get();
-			case LivingStaffWeaponFormRules.CONJURE_PICKAXE -> ItemInit.living_pickaxe.get();
 			default -> ItemInit.living_staff.get();
 		};
 	}

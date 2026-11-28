@@ -5,16 +5,12 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingService;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingState;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnownManipulations;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.DataComponentInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodProjectionItem;
-import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
-import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
-import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCling;
 import com.vincenthuto.hemomancy.common.network.mausoleum.WardStrikePacket;
@@ -39,12 +35,12 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Core-loop Track 9: Venous Cling with a real survival player. Projection into a wall the player touches roots them;
+ * Core-loop Track 9: Venous Cling with a real survival player. The movement key held against a wall the player touches
+ * roots them (blood moveset, stage 1: {@code MoveService.latch}, with the Staff in the weapon grip);
  * walking input crawls them up it; a ceiling holds them under it; upkeep is paid each second and its lack lets go, as
  * do a broken face and leaving the face; cleats cut the upkeep; a floor is not a cling; the root reaches the players
  * tracking the clinger. The client's own motion is the pure crawl rule, applied here as the client would.
@@ -74,18 +70,10 @@ public final class ClingGameTests {
 		}
 	}
 
+	/** Active blood, Venous Cling known and equipped, the Living Staff in the main hand in the weapon grip, Temper carried. */
 	private static void prepare(ServerPlayer player, double blood) {
-		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
-		volume.setActive(true);
-		volume.setMaxBloodVolume(Math.max(volume.getMaxBloodVolume(), Math.max(blood, 100.0D)));
-		volume.setBloodVolume(blood);
-		IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player);
-		known.getKnownManips().put(ManipulationInit.blood_projection.get(), new ManipLevel(1, 0));
-		BloodManipulation cling = ManipulationInit.venous_cling.get();
-		known.getKnownManips().put(cling, new ManipLevel(1, 0));
-		known.setEquippedManipNames(new ArrayList<>(List.of("venous_cling")));
-		known.setSelectedManip(cling);
-		TemperFixtures.carry(player);
+		MovesetFixtures.prepare(player, blood, null, "venous_cling");
+		MovesetFixtures.holdStaff(player);
 	}
 
 	private static Vec3 at(GameTestHelper helper, double x, double y, double z) {
@@ -101,8 +89,12 @@ public final class ClingGameTests {
 		player.yHeadRotO = player.getYHeadRot();
 	}
 
-	private static void project(ServerPlayer player) {
-		BloodProjectionItem.projectFromEntity(player.level(), player, 5.0D, 100.0D);
+	/**
+	 * The movement key held past the latch delay (blood moveset, stage 1): the server reads the face the body touches and
+	 * roots it there through Venous Cling's own root, which no longer answers held Projection.
+	 */
+	private static void root(ServerPlayer player) {
+		MoveService.latch(player);
 	}
 
 	private static double blood(ServerPlayer player) {
@@ -142,8 +134,8 @@ public final class ClingGameTests {
 		ServerPlayer player = captured.player;
 		prepare(player, 500.0D);
 		againstWall(helper, player, 2.0D);
-		helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isPresent(), "Venous Cling did not claim the wall");
-		project(player);
+		helper.assertTrue(ManipulationInit.venous_cling.get().getSculptings(Verb.PROJECT).isEmpty(), "Venous Cling still answers a verb");
+		root(player);
 		ClingState state = cling(player);
 		helper.assertTrue(state.surface() == ClingRules.Surface.WALL && state.face() == Direction.WEST,
 				"the player was not rooted to the wall's west face: " + state.surface() + " " + state.face());
@@ -153,8 +145,8 @@ public final class ClingGameTests {
 		helper.assertTrue(com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.hasAdvancement(player, com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_CLINGING),
 				"the first root did not grant Clinging (core-loop Track 11)");
 		double paid = blood(player);
-		for (int i = 0; i < 3; i++) project(player);
-		helper.assertTrue(blood(player) == paid, "holding Projection while rooted poured blood into the wall");
+		for (int i = 0; i < 3; i++) root(player);
+		helper.assertTrue(blood(player) == paid, "holding the movement key while rooted poured blood into the wall");
 		captured.close();
 		helper.succeed();
 	}
@@ -168,8 +160,7 @@ public final class ClingGameTests {
 			ServerPlayer player = captured.player;
 			prepare(player, 500.0D);
 			againstWall(helper, player, 2.0D);
-			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isPresent(), "Venous Cling did not claim the wall");
-			project(player);
+			root(player);
 			helper.assertTrue(!cling(player).isClinging(), "the ward took the player's roots");
 			helper.assertTrue(blood(player) == 500.0D, "a refused root was paid for: " + (500.0D - blood(player)));
 			helper.assertTrue(captured.said().contains("The ward will not take your roots."),
@@ -193,12 +184,14 @@ public final class ClingGameTests {
 			player.setPos(feet.x, feet.y, feet.z);
 			player.lookAt(EntityAnchorArgument.Anchor.EYES, at(helper, 6.0, 2.3, 8.5));
 			player.setOldPosAndRot();
-			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isEmpty(), "a wall two blocks off was claimed");
-			Vec3 floor = at(helper, FLUSH_X, 1.0, 8.5);
+			root(player);
+			helper.assertTrue(!cling(player).isClinging(), "a wall two blocks off took the root");
+			// Clear of the wall, so the only face the body touches is the floor under it.
+			Vec3 floor = at(helper, 3.0, 1.0, 8.5);
 			player.setPos(floor.x, floor.y, floor.z);
-			player.lookAt(EntityAnchorArgument.Anchor.EYES, at(helper, 5.5, 1.0, 8.5));
+			player.lookAt(EntityAnchorArgument.Anchor.EYES, at(helper, 2.5, 1.0, 8.5));
 			player.setOldPosAndRot();
-			project(player);
+			root(player);
 			helper.assertTrue(!cling(player).isClinging(), "the floor under the player became a cling");
 		}
 		helper.succeed();
@@ -213,7 +206,7 @@ public final class ClingGameTests {
 		ServerPlayer player = captured.player;
 		prepare(player, 500.0D);
 		againstWall(helper, player, 2.0D);
-		project(player);
+		root(player);
 		double startY = player.getY();
 		tickThen(helper, captured, 40, held -> {
 			// What the owner's client does with forward held, facing the wall (east).
@@ -236,7 +229,7 @@ public final class ClingGameTests {
 		player.setPos(feet.x, feet.y, feet.z);
 		player.lookAt(EntityAnchorArgument.Anchor.EYES, at(helper, 3.6, 8.0, 8.9));
 		player.setOldPosAndRot();
-		project(player);
+		root(player);
 		helper.assertTrue(cling(player).surface() == ClingRules.Surface.CEILING, "the ceiling did not take the root");
 		double rooted = blood(player);
 		tickThen(helper, captured, 41, null, held -> {
@@ -257,7 +250,7 @@ public final class ClingGameTests {
 		ServerPlayer player = captured.player;
 		prepare(player, 12.0D);
 		againstWall(helper, player, 2.0D);
-		project(player);
+		root(player);
 		helper.assertTrue(cling(player).isClinging(), "the root was refused");
 		tickThen(helper, captured, 70, null, held -> {
 			helper.assertTrue(!cling(held).isClinging(), "the cling held with no blood to pay for it");
@@ -272,7 +265,7 @@ public final class ClingGameTests {
 		ServerPlayer player = captured.player;
 		prepare(player, 500.0D);
 		againstWall(helper, player, 2.0D);
-		project(player);
+		root(player);
 		BlockPos anchor = cling(player).anchor();
 		helper.assertTrue(cling(player).isClinging(), "the root was refused");
 		for (BlockPos pos : BlockPos.betweenClosed(anchor.offset(0, -3, -3), anchor.offset(1, 3, 3))) {
@@ -292,7 +285,7 @@ public final class ClingGameTests {
 		ServerPlayer player = captured.player;
 		prepare(player, 500.0D);
 		againstWall(helper, player, 3.0D);
-		project(player);
+		root(player);
 		int said = captured.chat.size();
 		player.move(MoverType.SELF, ClingRules.jumpOff(cling(player).face()).scale(3.0D));
 		ClingService.serverTick(player);
@@ -313,7 +306,7 @@ public final class ClingGameTests {
 		prepare(player, 500.0D);
 		player.setItemSlot(EquipmentSlot.FEET, CleatsFixtures.fitted(ItemInit.hematic_iron_boots.get()));
 		againstWall(helper, player, 2.0D);
-		project(player);
+		root(player);
 		helper.assertTrue(cling(player).cleats(), "the cleats were not noticed");
 		double rooted = blood(player);
 		tickThen(helper, captured, 41, null, held -> {
@@ -333,7 +326,7 @@ public final class ClingGameTests {
 		boots.set(DataComponentInit.CLEATS.get(), false);
 		player.setItemSlot(EquipmentSlot.FEET, boots);
 		againstWall(helper, player, 2.0D);
-		project(player);
+		root(player);
 		helper.assertTrue(!cling(player).cleats(), "cleats turned off still cut the cling");
 		double rooted = blood(player);
 		tickThen(helper, captured, 41, null, held -> {

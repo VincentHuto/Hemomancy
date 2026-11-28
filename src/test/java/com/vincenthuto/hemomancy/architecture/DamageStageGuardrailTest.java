@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * G-1, F-18: every Hemomancy handler of {@code LivingDamageEvent.Pre} runs from the one stage table in
@@ -53,6 +54,34 @@ class DamageStageGuardrailTest {
 		String defenders = SourceAssertions.methodBody(stages, "public static void defenders(");
 		SourceAssertions.assertContains("Iron Will is a defender reduction", defenders, "BloodVolumeEvents.applyIronWill(");
 		SourceAssertions.assertNotContains("no blood is paid before the saves", defenders, "BloodVolumeEvents.onPlayerDamaged(");
+	}
+
+	/**
+	 * Blood moveset, stage 3: school guards run in three named bands inside the defenders, in a fixed order (negate,
+	 * then reduce with the plain block first, then every other defender, then defer last), never in registration order.
+	 */
+	@Test
+	void schoolGuardsRunInTheirBands() {
+		String defenders = SourceAssertions.methodBody(SourceAssertions.readMainJava(STAGES), "public static void defenders(");
+		int negate = defenders.indexOf("band(GuardBand.NEGATE, event)");
+		int plain = defenders.indexOf("GuardService.block(event)");
+		int reduce = defenders.indexOf("band(GuardBand.REDUCE, event)");
+		int body = defenders.indexOf("ThelemicMemoryEvents.applySecondPulse(event)");
+		int lastReaction = defenders.indexOf("CanonGiftEvents.applyBodyStates(event)");
+		int defer = defenders.indexOf("band(GuardBand.DEFER, event)");
+		assertTrue(negate >= 0 && negate < plain, "the negate band runs first, ahead of the plain block");
+		assertTrue(plain < reduce, "the plain block is the reduce band's first");
+		assertTrue(reduce < body, "the reduce band runs before the body's own reductions");
+		assertTrue(lastReaction >= 0 && lastReaction < defer, "the defer band runs after every other defender");
+		assertEquals(defer, defenders.lastIndexOf("band("), "nothing runs after the defer band");
+		// One hit, one guard: each guard stage after the first runs only when no earlier one answered the blow.
+		for (String gated : new String[] {"if (!answered) {", "if (!answered) answered = band(GuardBand.REDUCE, event)",
+				"if (!answered) band(GuardBand.DEFER, event)"}) {
+			SourceAssertions.assertContains("a guard stage meets only a blow no earlier guard answered", defenders, gated);
+		}
+		String consumers = SourceAssertions.methodBody(SourceAssertions.readMainJava(STAGES), "public static void consumers(");
+		assertTrue(consumers.indexOf("reader.read(event)") > consumers.indexOf("MnemonistPuppetEvents.onLivingDamage(event)"),
+				"a school's readers of what lands run after the body's own");
 	}
 
 	@Test

@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper;
 import com.vincenthuto.hemomancy.common.manipulation.TemperAffinityRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingFormFinishers;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.SyncSchoolCombatS2CPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +35,9 @@ import java.util.WeakHashMap;
 public final class SchoolCombatEvents {
     /** {@code spent} is the Necrosis debt a partial Funeral Bell cashes in; the rest stays owed. */
     private record Prepared(SchoolHitContext hit, SchoolState consumed, float spent, boolean hadNecrosis,
-                            boolean hadLodestone, boolean hadConductor, boolean payoff) {}
+                            boolean hadLodestone, boolean hadConductor, boolean payoff,
+                            @javax.annotation.Nullable SchoolReactions.Reaction reaction,
+                            @javax.annotation.Nullable LivingFormFinishers.Finisher finisher) {}
     private record Impact(long tick, SchoolHitContext hit) {}
     private static final Map<DamageSource, Map<UUID, Prepared>> PENDING = new WeakHashMap<>();
     private static final Map<LivingEntity, Impact> MAGNETIC_IMPACTS = new WeakHashMap<>();
@@ -69,6 +72,8 @@ public final class SchoolCombatEvents {
         SchoolState consumed = null;
         float spent = 0;
         boolean payoff = false;
+        SchoolReactions.Reaction reaction = null;
+        LivingFormFinishers.Finisher finisher = null;
         float damage = event.getAmount();
         float stateBonus = 0;
         if (hit != null) {
@@ -90,8 +95,12 @@ public final class SchoolCombatEvents {
                 float bonus = 0;
                 int pressure = SchoolStates.levels(target, SchoolState.PRESSURE);
                 if ((ability.equals("blood_aneurysm")
-                        || ability.equals("living_blade") && hit.charge() >= 0.99f && pressure == 3) && pressure > 0) {
-                    // Aneurysm's rupture scales with its charge, like Bell and Lodestone; Living Blade already needs full charge.
+                        || ability.equals("living_blade") && hit.charge() >= 0.99f
+                            && SchoolStateRules.finisherReady(pressure)
+                            && com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBladeItem.wieldsUnleashed(owner))
+                        && pressure > 0) {
+                    // Aneurysm's rupture scales with its charge, like Bell and Lodestone; Living Blade needs full charge and
+                    // the unleash (the owner's ruling on BM-151, 2026-11-28): a tame Blade lays Pressure and never ruptures.
                     bonus = SchoolStateRules.ruptureDamage(pressure)
                             * (ability.equals("blood_aneurysm") ? hit.charge() : 1);
                     consumed = SchoolState.PRESSURE;
@@ -117,9 +126,13 @@ public final class SchoolCombatEvents {
                     spent = bonus;
                     consumed = SchoolState.NECROSIS;
                 } else if (ability.equals("vitric_combustion") && SchoolStates.has(target, SchoolState.SEARING)) {
+                    // The hit's charge cashes its share of the burn (blood moveset stage 3, the vitric seed); from three
+                    // pulses it spends it, as a full cast on R always did, and below that it is chipped in commit.
                     var heat = data.get(SchoolState.SEARING);
-                    bonus = heat == null ? 0 : SchoolStateRules.combustionDamage(heat.expires, heat.nextTick, target.level().getGameTime());
-                    consumed = SchoolState.SEARING;
+                    float full = heat == null ? 0 : SchoolStateRules.combustionDamage(heat.expires, heat.nextTick, target.level().getGameTime());
+                    bonus = (float) (full * com.vincenthuto.hemomancy.common.manipulation.flammeus.VitricSeedRules.combustionShare(hit.charge()));
+                    if (com.vincenthuto.hemomancy.common.manipulation.flammeus.VitricSeedRules.spends(hit.charge()))
+                        consumed = SchoolState.SEARING;
                 } else if (ability.equals("umbral_rend") && SchoolStates.has(target, SchoolState.OBSCURED)) {
                     bonus = com.vincenthuto.hemomancy.common.manipulation.tenebris.UmbralRendManip.OBSCURED_BONUS;
                     consumed = SchoolState.OBSCURED;
@@ -134,23 +147,43 @@ public final class SchoolCombatEvents {
                     damage *= 1.5f;
                     if (SchoolStates.has(target, SchoolState.ILLUMINATED)) consumed = SchoolState.ILLUMINATED;
                     payoff = true;
+                } else if ((finisher = LivingFormFinishers.prepare(hit, owner, target)) != null) {
+                    // A weapon form's heavy finisher (weapon forms, 2026-11-28): the form's own rules read the state and
+                    // price it; it claims the root, so no reaction or Ferric shatter takes the same hit.
+                    bonus = finisher.bonus();
+                    consumed = finisher.consumed();
+                    payoff = true;
                 }
                 payoff |= consumed != null;
-                if (!payoff && hit.primary() == EnumBloodTemper.FERRIC
-                        && SchoolStates.levels(target, SchoolState.RIME) == 3) {
-                    bonus = 4;
+                int rime = SchoolStates.levels(target, SchoolState.RIME);
+                if (!payoff && hit.primary() == EnumBloodTemper.FERRIC && SchoolStateRules.finisherReady(rime)) {
+                    bonus = SchoolStateRules.shatterDamage(rime);
                     consumed = SchoolState.RIME;
                     payoff = true;
                 }
                 stateBonus = bonus;
+                // An authored finisher has first claim on the root; then a state struck by its opposite (SS-6, SS-7),
+                // for any caster: the Phantasmal set only makes the burst stronger.
+                if (!payoff && owner != target && owner instanceof LivingEntity)
+                    reaction = SchoolReactions.find(target, hit.primary());
             }
             boolean fixedPayoff = event.getSource().is(HemoDamageTypes.SEARING)
                     || event.getSource().is(HemoDamageTypes.DECAY_RELEASE)
                     || hit.kind() == SchoolHitContext.Kind.REACTION
-                        && (hit.ability().getPath().equals("conductive_arc") || hit.ability().getPath().equals("grave_debt"));
+                        && (hit.ability().getPath().equals("conductive_arc") || hit.ability().getPath().equals("grave_debt")
+                            || hit.ability().getPath().equals(SchoolReactions.ABILITY));
             if (!fixedPayoff && owner instanceof Player player) {
                 damage *= TemperAffinityRules.damageMultiplier(player, target, hit.primary(), hit.secondary());
             }
+            // Gorge (SS-4): a direct hit from a full Edacious set bites harder the deeper the body's deepest state is,
+            // read here, before the hit lays or spends anything. It spends nothing and is no payoff on the root.
+            if (hit.kind() == SchoolHitContext.Kind.DIRECT && owner != target && SchoolStates.gorges(owner)) {
+                SchoolStates.Deepest deepest = SchoolStates.deepest(target, hit.primary());
+                if (deepest != null) damage *= SchoolStateRules.gorgeMultiplier(deepest.depth());
+            }
+            // The mix bonus (SS-5): a full Phantasmal set's direct hit feeds on every state of another school.
+            if (hit.kind() == SchoolHitContext.Kind.DIRECT && owner != target && SchoolReactions.reacts(owner))
+                damage *= SchoolReactions.mixMultiplier(target, hit.primary());
             // A cast that ran dry of Temper lands softer (core loop Track 4); a state's payoff bonus is not scaled.
             damage *= hit.strength();
             damage += stateBonus;
@@ -167,7 +200,10 @@ public final class SchoolCombatEvents {
         PENDING.computeIfAbsent(event.getSource(), ignored -> new HashMap<>()).put(target.getUUID(),
                 new Prepared(hit, consumed, spent, SchoolStates.has(target, SchoolState.NECROSIS),
                         SchoolStates.has(target, SchoolState.LODESTONE),
-                        target.hasEffect(EffectInit.conductive_mark) || target.hasEffect(EffectInit.lodestone), payoff));
+                        // The charge as it stood before this hit laid its own level: the arc jumps from a body that was
+                        // already charged (or held Ferric's Lodestone, Ductilis's reaction), never from a fresh one.
+                        SchoolStates.charged(target) || SchoolStates.has(target, SchoolState.LODESTONE), payoff,
+                        reaction, finisher));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
@@ -203,11 +239,15 @@ public final class SchoolCombatEvents {
         if (hit.kind() != SchoolHitContext.Kind.DIRECT) return;
         long now = target.level().getGameTime();
         LivingEntity caster = event.getSource().getEntity() instanceof LivingEntity living ? living : null;
+        // The switch reward (SS-9) reads the hit that landed, so a blow that kills before any state takes still counts.
+        if (caster instanceof ServerPlayer switcher) SchoolSwitches.landed(switcher, target, hit, now);
         if (prepared.payoff && !data.hasPaid(hit.rootAttack())) {
             data.recordPayoff(hit.rootAttack(), now);
             if (prepared.consumed == SchoolState.NECROSIS) spendNecrosis(target, data, prepared.spent);
             else if (prepared.consumed != null) SchoolStates.clear(target, prepared.consumed);
-            if (target.level() instanceof ServerLevel level) {
+            // A form's finisher spends what its state's meter keeps (the Axe's needles) and sends its own cue.
+            if (prepared.finisher != null) LivingFormFinishers.landed(prepared.finisher, hit, target);
+            else if (target.level() instanceof ServerLevel level) {
                 var form = prepared.consumed == SchoolState.RIME ? ManipulationVisuals.Form.CRUOR_BREAK
                         : prepared.consumed == SchoolState.NECROSIS ? ManipulationVisuals.Form.MORTEM_BURST
                         : prepared.consumed == SchoolState.SEARING ? ManipulationVisuals.Form.IGNITION
@@ -218,10 +258,24 @@ public final class SchoolCombatEvents {
                 ManipulationVisuals.burst(level, form, target.position(), target.position(), 1, 16);
             }
         }
+        // Before the hit lays its own state, so heat on cold (and cold on heat) bursts in place of the plain cancel.
+        if (prepared.reaction != null && caster != null && !data.hasPaid(hit.rootAttack())
+                && SchoolStates.has(target, prepared.reaction.spent())
+                && SchoolReactionRules.ready(now, data.reactedAt)) {
+            SchoolReactions.burst(hit, caster, target, prepared.reaction, now);
+            data.recordPayoff(hit.rootAttack(), now);
+        }
         if (!data.hasApplied(hit.rootAttack())) {
             data.recordApplication(hit.rootAttack(), now);
+            // A part-charged Vitric Combustion hit chips the burn one depth step and leaves it burning (stage 3).
+            if (hit.ability().getPath().equals("vitric_combustion") && prepared.consumed == null
+                    && !com.vincenthuto.hemomancy.common.manipulation.flammeus.VitricSeedRules.spends(hit.charge())
+                    && SchoolStates.has(target, SchoolState.SEARING))
+                SchoolStates.shorten(target, SchoolState.SEARING,
+                        com.vincenthuto.hemomancy.common.manipulation.flammeus.VitricSeedRules.CHIP_TICKS);
             if (caster != target && hit.role() == SchoolHitContext.Role.APPLY_STATE
-                    && (prepared.consumed == null || prepared.consumed == SchoolState.RIME))
+                    && (prepared.consumed == null || prepared.consumed == SchoolState.RIME)
+                    && (prepared.finisher == null || prepared.finisher.lays()))
             {
                 SchoolStates.applyPrimary(hit, caster, target);
                 data.recordApplication(hit.rootAttack(), SchoolStates.primaryState(hit.primary()), now);
@@ -229,7 +283,7 @@ public final class SchoolCombatEvents {
         }
         if (prepared.hadLodestone && hit.primary() == EnumBloodTemper.FERRIC)
             MAGNETIC_IMPACTS.put(target, new Impact(now, hit));
-        if (caster != null && prepared.hadConductor && !data.hasPaid(hit.rootAttack())) {
+        if (caster != null && prepared.hadConductor && SchoolHitHelper.arcsFrom(hit) && !data.hasPaid(hit.rootAttack())) {
             Runnable arc = () -> {
                 if (data.hasPaid(hit.rootAttack())) return;
                 try (var scope = SchoolDamage.scope(hit, caster)) {
@@ -302,7 +356,8 @@ public final class SchoolCombatEvents {
                         heat.origin.child(SchoolHitContext.Kind.PERIODIC), SchoolDamage.owner(target, heat.origin)), 1);
             }
         }
-        if (SchoolStates.has(target, SchoolState.DISRUPTED)) SchoolStates.interrupt(target);
+        // Only a new level's short window holds the body; the rest of the charge only slows it.
+        if (SchoolStates.interrupted(target)) SchoolStates.holdInterrupt(target);
         if (data.takeDirty()) PacketHandler.sendTracking(target,
                 new SyncSchoolCombatS2CPacket(target.getId(), data.syncTag(target.registryAccess())));
     }

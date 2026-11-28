@@ -23,12 +23,14 @@ import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import com.vincenthuto.hutoslib.common.lightning.LightningTestConfig;
 import com.vincenthuto.hutoslib.common.lightning.LightningTesterSpawner;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -184,7 +186,9 @@ public final class CardinalRiteInteractionHandler {
 			return true;
 		}
 		if (!CardinalRiteAllyService.hasRequiredHelpers(level, rite)) {
-			player.displayClientMessage(Component.translatable("message.hemomancy.cardinal_rite_interaction_handler.required_bloodline_helpers_must_take_their").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
+			player.displayClientMessage(Component.translatable("message.hemomancy.cardinal_rite_interaction_handler.required_bloodline_helpers_must_take_their",
+					CardinalRiteAllyService.availableHelpers(level, rite), CardinalRiteAllyService.requiredHelpers(level, rite))
+					.withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
 			return true;
 		}
 		for (var socket : recipe.getCeremony().supportSockets()) {
@@ -199,7 +203,7 @@ public final class CardinalRiteInteractionHandler {
 			player.displayClientMessage(Component.translatable("message.hemomancy.cardinal_rite_interaction_handler.the_woken_ring_hungers_feed_its").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
 			return true;
 		}
-		prepareWaveDeck(rite, recipe);
+		prepareWaveDeck(rite, recipe, player.getRandom());
 		rite.sealAltar(recipe.getCeremony().stillIntervalTicks() > 0);
 		CardinalRiteBeats.sound(level, rite.getCenterPos(), SoundInit.RITE_SEAL, 1.0F, 1.0F);
 		CardinalRiteBeats.send(level, rite, CardinalRiteEventKind.SEALED);
@@ -676,7 +680,8 @@ public final class CardinalRiteInteractionHandler {
 		return nearest < 0 ? -1 : open.get(nearest);
 	}
 
-	private static void prepareWaveDeck(ActiveCardinalRite rite, CardinalRiteRecipe recipe) {
+	/** Deals the ordeal's waves from the sealing player's random, so a seeded player gets the same deck every time. */
+	private static void prepareWaveDeck(ActiveCardinalRite rite, CardinalRiteRecipe recipe, RandomSource random) {
 		rite.getWaveDeck().clear();
 		rite.getWaveDeck().addAll(recipe.getCeremony().guaranteedWaves());
 		List<String> pool = recipe.getCeremony().waves().isEmpty()
@@ -687,7 +692,7 @@ public final class CardinalRiteInteractionHandler {
 		while (rite.getWaveDeck().size() < rite.getTotalWaves()) {
 			if (pass.isEmpty()) {
 				pass.addAll(pool);
-				Collections.shuffle(pass);
+				Util.shuffle(pass, random);
 			}
 			rite.getWaveDeck().add(pass.remove(0));
 		}

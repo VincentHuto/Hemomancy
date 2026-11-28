@@ -20,7 +20,7 @@ public final class MnemonicReliquaryProgression {
 
     public static void onCapacityChanged(ServerPlayer player, IKnownManipulations known) {
         int capacity = ManipSlotHelper.getMaxSlots(player);
-        int used = ManipulationEquipHelper.countNormalEquippedNames(known.getEquippedManipNames());
+        int used = com.vincenthuto.hemomancy.common.manipulation.moveset.EntryEquip.used(known);
         if (capacity <= 0 || used < capacity || HarbingerAdvancementGranter.hasAdvancement(player, ADV_REFERRAL)) {
             return;
         }

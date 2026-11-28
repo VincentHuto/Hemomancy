@@ -16,6 +16,7 @@ public final class CircusSchoolQuests {
     public static String nextStep(ServerPlayer player, String role) {
         var lesson = CircusCurriculum.forTeacher(role).orElse(null);
         if (lesson == null) return "preparation";
+        if (CircusApprenticeshipProgress.refusedPupil(player, role)) return "unstained";
         if (!ProgressionGates.hasDegree(player, lesson.degree())) return "degree";
         if (!CircusApprenticeshipProgress.instructionSatisfied(player, lesson.summon())) return "lesson";
         if (!CircusApprenticeshipProgress.knows(player, lesson.summon())) return "ordeal";
@@ -68,19 +69,26 @@ public final class CircusSchoolQuests {
     public static boolean hasUnderstudyReport(net.minecraft.world.entity.player.Player player) {
         return CircusApprenticeshipProgress.state(player).getBoolean("quest.missing_understudy");
     }
+    /** Files every finished report; for an Unstained player only The Missing Understudy ({@link CircusTroupeRules#files}). */
     public static boolean report(ServerPlayer player) {
+        boolean unstained = CircusTroupeRules.turnsAway(player);
         boolean delivered = false;
-        if (emptyRingDone(player)) delivered |= finish(player, "empty_ring", 100);
-        if (wrongAudienceDone(player)) delivered |= finish(player, "wrong_audience", 150);
-        if (missingUnderstudyDone(player)) delivered |= finish(player, "missing_understudy", 150);
+        if (CircusTroupeRules.files("empty_ring", unstained) && emptyRingDone(player))
+            delivered |= finish(player, "empty_ring", 100);
+        if (CircusTroupeRules.files("wrong_audience", unstained) && wrongAudienceDone(player))
+            delivered |= finish(player, "wrong_audience", 150);
+        if (CircusTroupeRules.files(CircusTroupeRules.LIBERATION_REPORT, unstained) && missingUnderstudyDone(player))
+            delivered |= finish(player, CircusTroupeRules.LIBERATION_REPORT, 150);
         player.displayClientMessage(Component.translatable("hemomancy.circus.school." + (delivered ? "report_complete" : "report_incomplete")), false);
         return delivered;
     }
     /** Whether a report now would complete an investigation not yet reported. */
     public static boolean reportReady(ServerPlayer player) {
         var state = CircusApprenticeshipProgress.state(player);
-        return (emptyRingDone(player) && !state.getBoolean("quest.empty_ring"))
-                || (wrongAudienceDone(player) && !state.getBoolean("quest.wrong_audience"))
+        boolean unstained = CircusTroupeRules.turnsAway(player);
+        return (CircusTroupeRules.files("empty_ring", unstained) && emptyRingDone(player) && !state.getBoolean("quest.empty_ring"))
+                || (CircusTroupeRules.files("wrong_audience", unstained) && wrongAudienceDone(player)
+                        && !state.getBoolean("quest.wrong_audience"))
                 || (missingUnderstudyDone(player) && !state.getBoolean("quest.missing_understudy"));
     }
     private static boolean emptyRingDone(ServerPlayer player) {
@@ -103,7 +111,9 @@ public final class CircusSchoolQuests {
         var state = CircusApprenticeshipProgress.state(player);
         if (state.getBoolean("quest." + quest)) return false;
         state.putBoolean("quest." + quest, true);
-        CircusPlayerProgress.awardMilestone(player, quest, points);
+        // A report's acclimation is the troupe's to hand out; an Unstained filer gets the record and no points.
+        if (CircusTroupeRules.serves(player, CircusTroupeRules.THREADKEEPER, CircusTroupeRules.Service.ACCLIMATION))
+            CircusPlayerProgress.awardMilestone(player, quest, points);
         return true;
     }
     public static boolean guestEligible(ServerPlayer player) {

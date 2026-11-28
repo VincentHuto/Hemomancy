@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hemomancy:block/staff_cradle"
+    },
+    "facing=east": {
+      "model": "hemomancy:block/staff_cradle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hemomancy:block/staff_cradle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hemomancy:block/staff_cradle",
+      "y": 270
+    }
+  }
+}

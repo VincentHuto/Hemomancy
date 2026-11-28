@@ -3,14 +3,12 @@ package com.vincenthuto.hemomancy.common.manipulation.mortem;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
-import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -52,9 +50,7 @@ public class CarrionCommunionManip extends BloodManipulation {
 
 	private static List<LivingEntity> eligibleTargets(Player player, Level world) {
 		return ManipulationCombatHelper.hostileTargets(player, world, 8).stream()
-				.filter(target -> !com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates.NOBLOOD.test(target)).filter(target ->
-				target.hasEffect(EffectInit.necrosis) || target.hasEffect(MobEffects.WITHER) || target.hasEffect(MobEffects.POISON)
-						|| target.hasEffect(EffectInit.blood_loss) || target.hasEffect(EffectInit.insatiable_hunger)
-						|| target.hasEffect(EffectInit.grave_debt)).toList();
+				.filter(target -> !com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates.NOBLOOD.test(target))
+				.filter(MortemAfflictions::afflicted).toList();
 	}
 }

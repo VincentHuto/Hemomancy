@@ -91,3 +91,6 @@ __pycache__/
 !/tools/worldgen/circus_sites.py
 .ignore
 /docs/.obsidian/
+
+# purchased sound library (licensed, never committed)
+/game_audio_pro/

@@ -2,15 +2,15 @@ package com.vincenthuto.hemomancy.client.render.item.harbinger;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.vincenthuto.hemomancy.client.model.item.LivingTorchModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-/** Shared model placement and flame-tip extraction for rendering and breath effects. */
+/** Shared model placement and coal-bed emitter extraction for rendering and breath effects. */
 public final class LivingTorchRenderPlacement {
 	public static final float BASE_MODEL_SCALE = 0.68F;
 	public static final float GUI_MODEL_SCALE = 0.78F;
-	public static final float TIP_LOCAL_Y = 27.5F / 16.0F;
 	public static final double THIRD_PERSON_TORCH_LIFT = 0.24D;
 	public static final double THIRD_PERSON_TORCH_OUTWARD_OFFSET = 0.18D;
 
@@ -40,7 +40,7 @@ public final class LivingTorchRenderPlacement {
 
 	public static Vec3 tipFromCurrentPose(PoseStack poseStack, Vec3 cameraPosition) {
 		Vector3f renderPosition = poseStack.last().pose()
-				.transformPosition(0.0F, TIP_LOCAL_Y, 0.0F, new Vector3f());
+				.transformPosition(0.0F, LivingTorchModel.EMBER_EMITTER_Y, 0.0F, new Vector3f());
 		return cameraPosition.add(renderPosition.x(), renderPosition.y(), renderPosition.z());
 	}
 }

@@ -37,14 +37,17 @@ public class HarbingerEquipmentScreen extends EffectRenderingInventoryScreen<Har
 	private static final int MIRROR_W = 74;
 	private static final int MIRROR_H = 87;
 	private static final int LAYER_TOGGLE_SIZE = 7;
+	/** The right-hand rack round the two slot columns (x 176 and 198, rows 14 to 78). */
+	private static final int RACK_LEFT = 170;
+	private static final int RACK_TOP = 6;
+	private static final int RACK_W = 52;
+	private static final int RACK_H = 75;
 	private static final ResourceLocation EMPTY_CHARM_SLOT =
 			Hemomancy.rloc("textures/gui/empty_charm_slot_background.png");
 	private static final ResourceLocation EMPTY_GOURD_SLOT =
 			Hemomancy.rloc("textures/gui/empty_gourd_slot_background.png");
 	private static final ResourceLocation EMPTY_JAR_SLOT =
 			Hemomancy.rloc("textures/gui/empty_jar_slot_background.png");
-	private static final ResourceLocation EMPTY_FITTING_SLOT =
-			Hemomancy.rloc("textures/gui/empty_staf_fitting_slot_background.png");
 	private static final ResourceLocation EMPTY_BANDOLIER_SLOT =
 			Hemomancy.rloc("textures/gui/empty_bandolier_slot_background.png");
 
@@ -85,8 +88,9 @@ public class HarbingerEquipmentScreen extends EffectRenderingInventoryScreen<Har
 		renderLayerToggleIcons(graphics, mouseX, mouseY);
 		this.renderTooltip(graphics, mouseX, mouseY);
 		renderLayerToggleTooltip(graphics, mouseX, mouseY);
-        if(mouseX>=leftPos+198 && mouseX<leftPos+214 && mouseY>=topPos+38 && mouseY<topPos+54 && !menu.getSlot(45).hasItem())
-            graphics.renderTooltip(font,Component.translatable("hemomancy.antecedent.scar.socket"),mouseX,mouseY);
+		Slot talisman = menu.getSlot(HarbingerEquipmentMenu.TALISMAN_MENU_SLOT);
+		if (!talisman.hasItem() && isMouseOver(leftPos + talisman.x, topPos + talisman.y, 16, 16, mouseX, mouseY))
+			graphics.renderTooltip(font, Component.translatable("hemomancy.antecedent.scar.socket"), mouseX, mouseY);
 		Slot bandolier = menu.getSlot(HarbingerEquipmentMenu.BANDOLIER_MENU_SLOT);
 		if (!bandolier.hasItem() && isMouseOver(leftPos + bandolier.x, topPos + bandolier.y, 16, 16, mouseX, mouseY))
 			graphics.renderTooltip(font, Component.translatable("screen.hemomancy.scarlet_vanity.bandolier_slot"), mouseX, mouseY);
@@ -114,12 +118,12 @@ public class HarbingerEquipmentScreen extends EffectRenderingInventoryScreen<Har
 		renderMirrorPanel(gfx, gx, gy);
 		renderSlotRails(gfx, gx, gy);
 
-		Slot firstInventorySlot = this.menu.slots.get(8);
+		Slot firstInventorySlot = this.menu.slots.get(HarbingerEquipmentMenu.INVENTORY_MENU_START);
 		InventoryPanelTextures.blit(gfx, InventoryPanelTextures.BLOODY,
 				gx + firstInventorySlot.x - 5, gy + firstInventorySlot.y - 6);
 
 		for (int i = 0; i < this.menu.slots.size(); i++) {
-			if (i >= 8 && i <= 43) {
+			if (i >= HarbingerEquipmentMenu.INVENTORY_MENU_START && i < HarbingerEquipmentMenu.OFFHAND_MENU_SLOT) {
 				continue;
 			}
 			Slot slot = this.menu.slots.get(i);
@@ -163,11 +167,18 @@ public class HarbingerEquipmentScreen extends EffectRenderingInventoryScreen<Har
 		gfx.fill(glassX, glassY, glassX + 1, glassY + glassH, 0x55401212);
 	}
 
+	/**
+	 * The armour rail on the left, and on the right one rack round both columns: the jar, charm and gourd, and beside
+	 * them the scar socket and the bandolier (the Staff's fitting left for the Staff Cradle, 2026-11-27).
+	 */
 	private void renderSlotRails(GuiGraphics gfx, int gx, int gy) {
 		gfx.fill(gx + 12, gy + 13, gx + 42, gy + 101, 0x77060203);
-		gfx.fill(gx + 170, gy + 6, gx + 200, gy + 105, 0x77060203);
+		gfx.fill(gx + RACK_LEFT, gy + RACK_TOP, gx + RACK_LEFT + RACK_W, gy + RACK_TOP + RACK_H, 0x77060203);
 		ScreenDrawUtils.drawBorder(gfx, gx + 12, gy + 13, 30, 88, BORDER_OUTER, BORDER_INNER);
-		ScreenDrawUtils.drawBorder(gfx, gx + 170, gy + 6, 30, 99, BORDER_OUTER, BORDER_INNER);
+		ScreenDrawUtils.drawBorder(gfx, gx + RACK_LEFT, gy + RACK_TOP, RACK_W, RACK_H, BORDER_OUTER, BORDER_INNER);
+		// A seam between the two columns, so each reads as its own rail.
+		int seam = gx + RACK_LEFT + RACK_W / 2;
+		gfx.fill(seam, gy + RACK_TOP + 2, seam + 1, gy + RACK_TOP + RACK_H - 2, BORDER_INNER);
 		gfx.fill(gx + 45, gy + 73, gx + 74, gy + 101, 0x66060203);
 		ScreenDrawUtils.drawSimpleBorder(gfx, gx + 45, gy + 73, 29, 28, BORDER_OUTER);
 		gfx.fill(gx + 46, gy + 74, gx + 73, gy + 75, BORDER_INNER);
@@ -285,8 +296,6 @@ public class HarbingerEquipmentScreen extends EffectRenderingInventoryScreen<Har
 				gfx.blit(EMPTY_GOURD_SLOT, sx, sy, 0, 0, 16, 16, 16, 16);
 			} else if (menuSlot == HarbingerEquipmentMenu.JAR_MENU_SLOT) {
 				gfx.blit(EMPTY_JAR_SLOT, sx, sy, 0, 0, 16, 16, 16, 16);
-			} else if (menuSlot == HarbingerEquipmentMenu.FITTING_MENU_SLOT) {
-				gfx.blit(EMPTY_FITTING_SLOT, sx, sy, 0, 0, 16, 16, 16, 16);
 			} else if (menuSlot == HarbingerEquipmentMenu.BANDOLIER_MENU_SLOT) {
 				gfx.blit(EMPTY_BANDOLIER_SLOT, sx, sy, 0, 0, 16, 16, 16, 16);
 			}

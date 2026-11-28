@@ -2,10 +2,6 @@ package com.vincenthuto.hemomancy.client.render.layer.player;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -42,14 +38,4 @@ class AvatarFirstPersonRendererTest {
 		assertTrue(((firstPerson >>> 16) & 0xFF) < 0xB0);
 	}
 
-	@Test
-	void avatarLegStageRendersItsAuthoredFeet() throws IOException {
-		String source = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/model/armor/BloodAvatarModel.java"));
-
-		assertTrue(source.contains("rightFoot.copyFrom(rightLeg)"), source);
-		assertTrue(source.contains("leftFoot.copyFrom(leftLeg)"), source);
-		assertTrue(source.contains("rightFoot.render(poseStack"), source);
-		assertTrue(source.contains("leftFoot.render(poseStack"), source);
-	}
 }

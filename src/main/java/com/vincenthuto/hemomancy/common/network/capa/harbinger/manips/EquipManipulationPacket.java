@@ -1,23 +1,20 @@
 package com.vincenthuto.hemomancy.common.network.capa.harbinger.manips;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationEvents;
-import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.*;
-import com.vincenthuto.hemomancy.common.mission.mnemonist.MnemonicReliquaryProgression;
-import com.vincenthuto.hemomancy.common.util.HemoText;
-import net.minecraft.ChatFormatting;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.EntryEquip;
+import com.vincenthuto.hemomancy.common.menu.tile.functional.MnemonicReliquaryMenu;
+import com.vincenthuto.hemomancy.common.network.ServerboundGuards;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Client → Server packet to equip or unequip a manipulation in the player's
- * limited manipulation slots.
+ * Client → Server packet to equip or unequip an entry of the radial's pool, the player's limited manipulation slots.
+ * {@link EntryEquip#request} decides whether the entry may be carried and whether it fits. Sent only by the Mnemonic
+ * Reliquary's screen, so it is taken only from a living player with the Reliquary open; server grants equip through the
+ * service, never this payload.
  */
 public class EquipManipulationPacket implements CustomPacketPayload {
 
@@ -43,57 +40,9 @@ public class EquipManipulationPacket implements CustomPacketPayload {
 
 	public static void handle(final EquipManipulationPacket msg, final IPayloadContext ctx) {
 		ctx.enqueueWork(() -> {
-			Player player = ctx.player();
-			if (!(player instanceof ServerPlayer serverPlayer)) return;
-
-			IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player)
-					;
-			if (known == null) return;
-
-			MemorySlotRef ref = MemorySlotRef.fromStorageKey(msg.manipName);
-			if (ref.kind() == MemoryEntryKind.THELEMIC_MEMORY) {
-				var memory = ref.thelemicMemory().orElse(null);
-				if (memory == null || !HemoCapabilityAccess.thelemicMemory(player).knows(memory)) {
-					player.displayClientMessage(Component.translatable("message.hemomancy.equip_manipulation_packet.that_thelemic_memory_is_still_unknown").withStyle(ChatFormatting.RED), true);
-					return;
-				}
-				int maxSlots = ManipSlotHelper.getMaxSlots(player);
-				boolean changed = msg.equip ? known.equipMemory(ref, maxSlots) : known.unequipMemory(ref);
-				if (!changed && msg.equip) {
-					player.displayClientMessage(HemoText.translatable("message.hemomancy.equip_manipulation_packet.no_free_shared_memory_slots_for",
-							ManipulationEquipHelper.countNormalEquippedNames(known.getEquippedManipNames()),
-							maxSlots).withStyle(ChatFormatting.RED), true);
-				}
-			} else if (msg.equip) {
-				boolean knownExact = known.getManipList().stream().anyMatch(manipulation -> manipulation != null
-						&& msg.manipName.equals(manipulation.getName()));
-				if (!knownExact) {
-					player.displayClientMessage(Component.translatable("message.hemomancy.equip_manipulation_packet.that_manipulation_is_still_unknown").withStyle(ChatFormatting.RED), true);
-					return;
-				}
-				int maxSlots = ManipSlotHelper.getMaxSlots(player);
-				if (known.equipManip(msg.manipName, maxSlots)) {
-					player.displayClientMessage(
-							HemoText.translatable("message.hemomancy.equip_manipulation_packet.manipulation_equipped",
-									msg.manipName).withStyle(ChatFormatting.GREEN), true);
-				} else {
-					player.displayClientMessage(
-							HemoText.translatable("message.hemomancy.equip_manipulation_packet.no_free_slots_for_this_equip",
-									ManipulationEquipHelper.countNormalEquippedNames(known.getEquippedManipNames()),
-									maxSlots).withStyle(ChatFormatting.RED), true);
-				}
-			} else {
-				if (known.unequipManip(msg.manipName)) {
-					player.displayClientMessage(
-							HemoText.translatable("message.hemomancy.equip_manipulation_packet.manipulation_unequipped",
-									msg.manipName).withStyle(ChatFormatting.YELLOW), true);
-				}
-			}
-			MnemonicReliquaryProgression.onCapacityChanged(serverPlayer, known);
-
-			// Sync updated state back to client
-			KnownManipulationEvents.syncPlayerEvent(serverPlayer);
-			ManipulationDiagnosticsSync.sync(serverPlayer);
+			if (!(ctx.player() instanceof ServerPlayer serverPlayer) || !ServerboundGuards.activePlayer(serverPlayer)
+					|| ServerboundGuards.menu(serverPlayer, MnemonicReliquaryMenu.class) == null) return;
+			EntryEquip.request(serverPlayer, msg.manipName, msg.equip);
 		});
 	}
 

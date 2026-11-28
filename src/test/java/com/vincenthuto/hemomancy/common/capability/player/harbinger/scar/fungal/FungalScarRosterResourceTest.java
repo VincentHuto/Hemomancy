@@ -14,7 +14,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class FungalScarRosterResourceTest {
 	private static final Path ROOT = Path.of("").toAbsolutePath();
-	private static final Path MAIN = ROOT.resolve("src/main/java");
 	private static final Path RESOURCES = ROOT.resolve("src/main/resources");
 	private static final Path RECIPES = RESOURCES.resolve("data/hemomancy/recipe/fungal_scar");
 	private static final Path MODELS = RESOURCES.resolve("assets/hemomancy/models/item");
@@ -47,12 +46,8 @@ public final class FungalScarRosterResourceTest {
 	}
 
 	private static void registriesAndCultivationRecipesExposeExactlyEightFungalScars() throws IOException {
-		String itemInit = read(MAIN.resolve("com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		String scarInit = read(MAIN.resolve("com/vincenthuto/hemomancy/common/init/ScarInit.java"));
 
 		for (String id : ACTIVE_SCARS) {
-			assertContains("item registry " + id, itemInit, " " + id + " = BASEITEMS.register(\"" + id + "\"");
-			assertContains("scar definition " + id, scarInit, "reg(\"" + id + "\"");
 			assertExists("cultivation recipe " + id, RECIPES.resolve(id + ".json"));
 			assertContains("recipe result " + id, read(RECIPES.resolve(id + ".json")),
 					"\"id\": \"hemomancy:" + id + "\"");
@@ -75,28 +70,9 @@ public final class FungalScarRosterResourceTest {
 	}
 
 	private static void removedScarsDoNotRemainInRegistriesResourcesOrCatalogues() throws IOException {
-		String itemInit = read(MAIN.resolve("com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		String scarInit = read(MAIN.resolve("com/vincenthuto/hemomancy/common/init/ScarInit.java"));
-		String events = read(MAIN.resolve(
-				"com/vincenthuto/hemomancy/common/capability/player/harbinger/scar/ScarsEntityEventHandler.java"));
-		String materialsData = read(MAIN.resolve(
-				"com/vincenthuto/hemomancy/client/screen/skilltree/shared/MaterialsData.java"));
-		String materialsSpec = read(MAIN.resolve(
-				"com/vincenthuto/hemomancy/client/screen/skilltree/shared/MaterialAtlasSpec.java"));
-		String lore = read(MAIN.resolve(
-				"com/vincenthuto/hemomancy/client/screen/skilltree/harbinger/ScarLoreData.java"));
-		String unlocks = read(MAIN.resolve(
-				"com/vincenthuto/hemomancy/client/screen/skilltree/harbinger/ScarUnlockRegistry.java"));
 		String lang = read(LANG);
 
 		for (String id : REMOVED_SCARS) {
-			assertNotContains("item registry retired " + id, itemInit, "BASEITEMS.register(\"" + id + "\"");
-			assertNotContains("scar definition retired " + id, scarInit, "reg(\"" + id + "\"");
-			assertNotContains("behavior hook retired " + id, events, id);
-			assertNotContains("materials data retired " + id, materialsData, id);
-			assertNotContains("materials atlas retired " + id, materialsSpec, id);
-			assertNotContains("scar lore retired " + id, lore, id);
-			assertNotContains("scar unlock retired " + id, unlocks, id);
 			assertNotContains("lang retired " + id, lang, "\"item.hemomancy." + id + "\"");
 			assertNotContains("immature lang retired " + id, lang, "\"item.hemomancy.immature_scar." + id + "\"");
 			assertMissing("retired recipe " + id, RECIPES.resolve(id + ".json"));

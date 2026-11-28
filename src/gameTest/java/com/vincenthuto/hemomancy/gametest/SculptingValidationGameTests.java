@@ -159,6 +159,9 @@ public final class SculptingValidationGameTests {
 			known.getKnownManips().put(registered, new ManipLevel(1, 0));
 			known.setEquippedManipNames(new ArrayList<>(List.of(manipulation)));
 			known.setSelectedManip(registered);
+			// Stage 2: these tests lend a stub to a host memory and prove the dispatcher's selected path, so the host
+			// stays selected on the radial; the stub claims nothing unasked.
+			MovesetFixtures.selectTool(player, manipulation);
 		} else {
 			known.setSelectedManip(BloodManipulation.BLANK);
 		}
@@ -357,7 +360,7 @@ public final class SculptingValidationGameTests {
 				Lent b = Lent.lend("hematic_riposte", Verb.PROJECT, unaligned);
 				Lent c = Lent.lend("hemolymphal_pulse", Verb.PROJECT, dormant)) {
 			prepare(first.player, "synaptic_jolt", 1000.0D);
-			first.player.addEffect(new MobEffectInstance(EffectInit.disrupted, 200));
+			first.player.addEffect(new MobEffectInstance(EffectInit.paralysis, 20));
 			aim(first.player, feet(helper, 1, 2), Vec3.atCenterOf(helper.absolutePos(new BlockPos(4, 1, 2))));
 			project(first.player);
 			helper.assertTrue(paralysed.pulses.isEmpty()
@@ -445,8 +448,8 @@ public final class SculptingValidationGameTests {
 			int t = tick[0]++;
 			if (t > 32) return;
 			aim(player, feet, Vec3.atCenterOf(t == 0 ? lower : upper));
-			if (t == 12) player.addEffect(new MobEffectInstance(EffectInit.disrupted, 200));
-			if (t == 22) player.removeEffect(EffectInit.disrupted);
+			if (t == 12) player.addEffect(new MobEffectInstance(EffectInit.paralysis, 20));
+			if (t == 22) player.removeEffect(EffectInit.paralysis);
 			project(player);
 			seen.add(new int[] {stub.begun, stub.ended, stub.pulses.size(), SculptingSessions.isActive(player.getUUID()) ? 1 : 0});
 		});
@@ -579,7 +582,7 @@ public final class SculptingValidationGameTests {
 		helper.succeed();
 	}
 
-	// ── The verb key ──
+	// ── The inner ring ──
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
 	public static void aWheelPickIsThePlainVerbAndPutsTheMemoryDown(GameTestHelper helper) {
@@ -589,14 +592,18 @@ public final class SculptingValidationGameTests {
 			var known = HemoCapabilityAccess.getKnownManipulations(player);
 			helper.assertTrue(known.getSelectedManip() != BloodManipulation.BLANK,
 					"the fixture selected nothing, so the test proves nothing");
+			known.setMovesetTemper(com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper.ANIMUS);
+			var movesetTemper = known.getMovesetTemper();
 			player.getInventory().selected = 0;
 			player.getInventory().setItem(0, ItemStack.EMPTY);
 			VerbSelection.choose(player, Verb.ABSORB);
 			helper.assertTrue(VerbChannel.activeVerb(player) == Verb.ABSORB, "the wheel pick did not set Absorption");
 			helper.assertTrue(player.getMainHandItem().is(ItemInit.blood_absorption.get()),
 					"the wheel pick did not give an empty hand the Absorption hand");
+			// The pick puts the one selected memory down (2026-11-27); the Staff's moveset, set at the Cradle, stays.
 			helper.assertTrue(known.getSelectedManip() == BloodManipulation.BLANK,
 					"the wheel pick left a memory selected, so the verb is still sculpted");
+			helper.assertTrue(known.getMovesetTemper() == movesetTemper, "the wheel pick changed the Staff's moveset");
 			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.ABSORB).isEmpty(),
 					"a Sculpting still claims after the plain verb was picked");
 			double afterConjure = HemoCapabilityAccess.getBloodVolume(player).getBloodVolume();
@@ -606,42 +613,56 @@ public final class SculptingValidationGameTests {
 					"picking Projection did not turn the held hand");
 			helper.assertTrue(HemoCapabilityAccess.getBloodVolume(player).getBloodVolume() == afterConjure,
 					"turning the hand from the wheel cost blood");
+			// The same verb again lets its hand go (2026-11-28: the inner ring does what the verb key did).
 			VerbSelection.choose(player, Verb.PROJECT);
 			helper.assertTrue(VerbChannel.activeVerb(player) == Verb.PROJECT, "picking the active verb again changed it");
+			helper.assertTrue(player.getMainHandItem().isEmpty(), "picking the held hand's verb again did not dismiss it");
+			helper.assertTrue(HemoCapabilityAccess.getBloodVolume(player).getBloodVolume() > afterConjure,
+					"dismissing the hand refunded nothing");
 		}
 		helper.succeed();
 	}
 
+	/**
+	 * The Living Staff's slice on the inner ring (2026-11-28, the verb key Y removed): a verb with the Staff in hand opens
+	 * the grip; the Staff's slice takes the weapon grip from the open grip, dismisses the Staff from the weapon grip, brings
+	 * a form back to the Staff in the weapon grip, and with no Staff conjures it.
+	 */
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void theVerbKeyConjuresSwitchesAndDispels(GameTestHelper helper) {
+	public static void theInnerRingMovesTheStaffThroughItsGrips(GameTestHelper helper) {
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player, null, 3000.0D);
+			var known = HemoCapabilityAccess.getKnownManipulations(player);
+			known.getKnownManips().put(ManipulationInit.conjure_axe.get(), new com.vincenthuto.hemomancy.common.manipulation.ManipLevel(1, 0));
+			known.setMovesetTemper(com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper.FERRIC);
 			player.getInventory().selected = 0;
-			player.getInventory().setItem(0, ItemStack.EMPTY);
-			helper.assertTrue(VerbChannel.activeVerb(player) == Verb.PROJECT, "Projection is not the first verb");
-			VerbSelection.press(player);
-			helper.assertTrue(player.getMainHandItem().is(ItemInit.blood_projection.get()),
-					"the verb key did not conjure the Projection hand into an empty hand");
-			double afterConjure = HemoCapabilityAccess.getBloodVolume(player).getBloodVolume();
-			helper.assertTrue(afterConjure < 3000.0D, "conjuring the hand cost nothing");
-			VerbSelection.press(player);
-			helper.assertTrue(VerbChannel.activeVerb(player) == Verb.ABSORB
-							&& player.getMainHandItem().is(ItemInit.blood_absorption.get()),
-					"the verb key did not switch the held hand to Absorption");
-			helper.assertTrue(HemoCapabilityAccess.getBloodVolume(player).getBloodVolume() == afterConjure,
-					"switching the verb cost blood");
-			player.setShiftKeyDown(true);
-			VerbSelection.press(player);
-			player.setShiftKeyDown(false);
-			helper.assertTrue(player.getMainHandItem().isEmpty(), "a sneaking press did not let the hand go");
-			helper.assertTrue(HemoCapabilityAccess.getBloodVolume(player).getBloodVolume() > afterConjure,
-					"letting the hand go refunded nothing");
 			player.getInventory().setItem(0, new ItemStack(ItemInit.living_staff.get()));
-			VerbSelection.press(player);
-			helper.assertTrue(VerbChannel.activeVerb(player) == Verb.PROJECT
-							&& player.getMainHandItem().is(ItemInit.living_staff.get()),
-					"the verb key did not switch the Staff's verb");
+			known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.WEAPON);
+			VerbSelection.choose(player, Verb.ABSORB);
+			helper.assertTrue(com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.openGrip(player)
+					&& player.getMainHandItem().is(ItemInit.living_staff.get()), "a verb picked with the Staff did not open its grip");
+			helper.assertTrue(VerbSelection.pickStaff(player)
+					&& com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.weaponGrip(player),
+					"the Staff's slice in the open grip did not take the weapon grip");
+			helper.assertTrue(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.press(player)
+					&& com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.formOut(player), "fixture: G did not flick the Axe out");
+			VerbSelection.pickStaff(player);
+			helper.assertTrue(player.getMainHandItem().is(ItemInit.living_staff.get())
+					&& com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.weaponGrip(player),
+					"the Staff's slice with a form out did not bring the Staff back in the weapon grip");
+			helper.assertTrue(VerbSelection.pickStaff(player) && player.getMainHandItem().isEmpty(),
+					"the Staff's slice in the weapon grip did not dismiss the Staff");
+			helper.assertTrue(!VerbSelection.pickStaff(player), "with no Staff the slice is left to conjure it");
+			// A verb picked with a form out brings the Staff back, open.
+			player.getInventory().setItem(0, new ItemStack(ItemInit.living_staff.get()));
+			known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.WEAPON);
+			com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.logout(player);
+			helper.assertTrue(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.press(player), "fixture: second flick");
+			VerbSelection.choose(player, Verb.PROJECT);
+			helper.assertTrue(player.getMainHandItem().is(ItemInit.living_staff.get())
+					&& com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.openGrip(player),
+					"a verb picked with a form out did not bring the Staff back in the open grip");
 		}
 		helper.succeed();
 	}

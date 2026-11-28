@@ -6,6 +6,9 @@ import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamageSource;
 import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
+import com.vincenthuto.hemomancy.common.damage.SchoolState;
+import com.vincenthuto.hemomancy.common.damage.SchoolStates;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
@@ -42,6 +45,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
+import java.util.Optional;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -65,6 +69,16 @@ public final class HematicRiposteEvents {
 
 	public static void clearSessionState() {
 		RIPOSTES.clear();
+	}
+
+	/**
+	 * Opens the window on a random side and tilt, as the cast does. The cast and the raised guard (through the
+	 * {@code GuardParry} registered in {@code ManipulationInit}) both open it here.
+	 */
+	public static void open(ServerPlayer player) {
+		int side = player.getRandom().nextBoolean() ? 1 : -1;
+		int tilt = player.getRandom().nextInt(HematicRiposteRules.MAX_TILT + 1);
+		arm(player, side, tilt);
 	}
 
 	public static void arm(ServerPlayer player, int side, int tilt) {
@@ -146,6 +160,15 @@ public final class HematicRiposteEvents {
 		if (damaging(shot)) refund(player, riposte);
 	}
 
+	/**
+	 * Whether plain blood's parry and whip tap prime what they land on with Sanguine Pressure now: nothing active, or an
+	 * Animus family ({@link HematicRiposteRules#plainLaysPressure}). The tap asks this too (BM-61).
+	 */
+	public static boolean plainLaysPressure(Player player) {
+		Optional<EnumBloodTemper> active = Moveset.activeTemper(player);
+		return HematicRiposteRules.plainLaysPressure(active.isEmpty(), active.filter(EnumBloodTemper.ANIMUS::equals).isPresent());
+	}
+
 	private static void parryMelee(ServerPlayer player, Riposte riposte, LivingEntity attacker) {
 		if (ManipulationCombatHelper.canHarm(player, attacker) && riposte.stunned.add(attacker.getId())) {
 			attacker.knockback(KNOCKBACK, player.getX() - attacker.getX(), player.getZ() - attacker.getZ());
@@ -153,6 +176,9 @@ public final class HematicRiposteEvents {
 			// Paralysis would mark bosses Conductive instead; a parry only staggers them.
 			if (!HemoEntityPredicates.isBoss(attacker))
 				Paralysis.apply(attacker, attacker instanceof Player ? STUN_PLAYER : STUN_MOB);
+			// The guard feeds Animus's loop (blood moveset, stage 3): the parried body is primed as well as stunned, but
+			// only under Animus or nothing, so a plain block standing in for another school's guard lays no Pressure.
+			if (plainLaysPressure(player)) SchoolStates.apply(player, attacker, SchoolState.PRESSURE, PARRY_PRESSURE_TICKS);
 			ManipulationParticles.impact(attacker, EnumBloodTemper.ANIMUS, EnumBloodTemper.DUCTILIS,
 					attacker.position().subtract(player.position()));
 		}
@@ -193,6 +219,8 @@ public final class HematicRiposteEvents {
 	private static void refund(ServerPlayer player, Riposte riposte) {
 		if (riposte.refunded) return;
 		riposte.refunded = true;
+		// A window the moveset's guard opened is paid for only now that it caught something (blood moveset, stage 1).
+		if (!com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService.parryLanded(player)) return;
 		ManipulationInit.hematic_riposte.get().capCooldown(player, REFUND_COOLDOWN);
 	}
 

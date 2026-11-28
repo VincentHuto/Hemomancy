@@ -10,10 +10,13 @@ import com.google.gson.JsonParser;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CircusTextureUvTest {
+	/**
+	 * The generated faculty faces. The Ringmaster is not one of them: his base form is a hand-authored Blockbench
+	 * project with a lacquer stage mask over a cowl (docs/CIRCUS.md), exported by tools/circus/build_true_ringmaster.py.
+	 */
 	@Test
 	void facesUseOneHeadCubeWithPaintedEyes() throws Exception {
-		for (String actor : new String[] { "Ringmaster",
-				"Threadkeeper", "Understudy", "Strongman", "BeastTamer" }) {
+		for (String actor : new String[] { "Threadkeeper", "Understudy", "Strongman", "BeastTamer" }) {
 			var path = Path.of("src/main/resources/assets/hemomancy/models/entity/bbmodel/npc/harbinger/circus/Circus" + actor + "Model.bbmodel");
 			var model = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
 			int heads = 0;

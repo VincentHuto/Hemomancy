@@ -11,105 +11,22 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 class EndgameBossRewardResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	@Test
 	void endgameBossRewardsAreWired() throws IOException {
-		String itemInit = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/common/init/ItemInit.java"));
-		String memoryOfVesper = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/item/harbinger/MemoryOfVesperItem.java"));
-		String memoryRenderer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/item/MemoryOfVesperItemRenderer.java"));
-		String mycophantTendril = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/item/harbinger/bloodline/MycophantTendrilItem.java"));
-		String vesper = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperTheEveningStarEntity.java"));
-		String vesperOrdeal = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/encounter/VesperOrdealManager.java"));
-		String crownedRefusal = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperTheCrownedRefusalEntity.java"));
-		String mycophant = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/entity/boss/endgame/MycophantEntity.java"));
-		String mycophantEncounter = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/encounter/MycophantEncounterManager.java"));
-		String tendrilLayer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/layer/player/MycophantTendrilFungalizationLayer.java"));
-		String vesperLinesLayer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/layer/mob/endgame/VesperEveningStarLinesLayer.java"));
-		String crownedRefusalRenderer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/entity/boss/endgame/VesperTheCrownedRefusalRenderer.java"));
-		String eveningStarRenderer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/entity/boss/endgame/VesperTheEveningStarRenderer.java"));
-		String layerEvents = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/client/event/LayerEvents.java"));
-		String charmLayer = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/client/render/layer/player/VascCharmLayer.java"));
 		String memoryModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/memory_of_vesper.json"));
 		String tendrilModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/mycophant_tendril.json"));
 		Path tendrilTexture = RESOURCE_ROOT.resolve("assets/hemomancy/textures/item/mycophant_tendril.png");
 		String mycophantLoot = read(RESOURCE_ROOT.resolve("data/hemomancy/loot_table/entities/mycophant.json"));
 		String lang = read(RESOURCE_ROOT.resolve("assets/hemomancy/lang/en_us.json"));
 
-		assertContains("item registry includes Memory of Vesper", itemInit,
-				"memory_of_vesper = BASEITEMS.register(\"memory_of_vesper\"");
-		assertContains("Memory of Vesper uses its own renderer item class", itemInit,
-				"new MemoryOfVesperItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant())");
-		assertContains("item registry includes Mycophant Tendril", itemInit,
-				"mycophant_tendril = BASEITEMS.register(\"mycophant_tendril\"");
-		assertContains("Mycophant Tendril is charm-slot compatible", mycophantTendril,
-				"extends VasculariumCharmItem");
-		assertContains("Memory of Vesper supplies a custom renderer", read(Path.of("src/main/java/com/vincenthuto/hemomancy/client/item/ItemClientExtensions.java")),
-				"return new MemoryOfVesperItemRenderer(");
-		assertContains("Memory renderer uses the monolith fragment shader path", memoryRenderer,
-				"HemoRenderTypes.monolithFragment");
-		assertContains("Memory renderer draws a pome-like silhouette", memoryRenderer,
-				"drawPomeSilhouette");
-		assertContains("verified Vesper ordeal grants Memory of Vesper", vesperOrdeal,
-				"ItemInit.memory_of_vesper.get()");
-		assertContains("Vesper ordeal persists interrupted Memory delivery", vesperOrdeal,
-				"PENDING_MEMORY_KEY");
-		assertNotContains("Evening Star entity cannot duplicate the managed ordeal reward", vesper,
-				"ItemInit.memory_of_vesper.get()");
-		assertNotContains("Crowned Refusal still has no final Vesper staff loot", crownedRefusal,
-				"memory_of_vesper");
-		assertNotContains("Mycophant reward is not manually spawned outside its loot table", mycophant,
-				"mycophant_tendril");
-		assertBefore("managed Mycophant rewards are delivered after leaving the disposable arena",
-				mycophantEncounter,
-				"ChamberOfWillManager.get(owner.getServer()).exitChamber(owner);",
-				"givePendingTendril(owner);");
-		assertContains("first Mycophant reward waits under death-persistent player data", mycophantEncounter,
-				"persisted.putBoolean(TENDRIL_PENDING_KEY, true);");
-		assertContains("Vesper Memory waits under death-persistent player data", vesperOrdeal,
-				"owner.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);");
-		assertBefore("Mycophant victory clears the active encounter before dimension-change callbacks",
-				mycophantEncounter,
-				"clear(owner);",
-				"ChamberOfWillManager.get(owner.getServer()).exitChamber(owner);");
-		assertContains("Mycophant rewards use player drop fallback", mycophantEncounter,
-				"if (!player.addItem(stack)) player.drop(stack, false);");
-		assertContains("every completed ordeal gives its experience through the victory", vesperOrdeal,
-				"owner.giveExperiencePoints(VICTORY_XP);");
-		assertContains("the Evening Star gives no death experience of its own", vesper, "this.xpReward = 0;");
+		// The victory's experience is proved live by VesperOrdealRecoveryGameTests (07 T4), not by its source text.
 		if (Files.exists(RESOURCE_ROOT.resolve("data/hemomancy/loot_table/entities/vesper_evening_star.json"))) {
 			throw new AssertionError("the Evening Star has no loot table: its Memory comes through the ordeal");
 		}
 		assertGuaranteedEntityDrop("Mycophant loot table guarantees Tendril", mycophantLoot,
 				"hemomancy:mycophant_tendril");
-		assertContains("Tendril layer checks charm slot", tendrilLayer,
-				"getEquipment(player).getStackInSlot(HarbingerEquipmentMenu.CHARM_SLOT_INDEX).is(ItemInit.mycophant_tendril.get())");
-		assertContains("Tendril layer draws fungal head attachment", tendrilLayer,
-				"new FungalHeadAttachmentModel");
-		assertContains("Evening Star renderer keeps the glow layer", eveningStarRenderer,
-				"new VesperEveningStarLinesLayer(this)");
-		assertNotContains("Crowned Refusal phase does not use the Evening Star glow layer", crownedRefusalRenderer,
-				"VesperEveningStarLinesLayer");
-		assertContains("Evening Star glow layer delegates its threshold to the shared presentation rules", vesperLinesLayer,
-				"VesperEveningStarPresentationRules.shouldRenderRedLines(");
-		assertContains("Tendril layer is registered for player skins", layerEvents,
-				"new MycophantTendrilFungalizationLayer");
-		assertContains("Charm layer renders the equipped charm stack", charmLayer,
-				"renderStatic(charmStack");
 		assertContains("Memory of Vesper model delegates to custom renderer", memoryModel,
 				"\"parent\": \"builtin/entity\"");
 		assertContains("Memory of Vesper model has a particle fallback", memoryModel,
@@ -144,14 +61,6 @@ class EndgameBossRewardResourceTest {
 		if (width != expectedWidth || height != expectedHeight) {
 			throw new AssertionError(
 					label + ": expected " + expectedWidth + "x" + expectedHeight + " but was " + width + "x" + height);
-		}
-	}
-
-	private static void assertBefore(String label, String text, String first, String second) {
-		int firstIndex = text.indexOf(first);
-		int secondIndex = text.indexOf(second);
-		if (firstIndex < 0 || secondIndex < 0 || firstIndex >= secondIndex) {
-			throw new AssertionError(label);
 		}
 	}
 

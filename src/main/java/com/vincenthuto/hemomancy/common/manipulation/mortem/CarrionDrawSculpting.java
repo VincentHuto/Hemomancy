@@ -64,6 +64,15 @@ public final class CarrionDrawSculpting implements VerbSculpting {
 		};
 	}
 
+	/**
+	 * Unasked (blood moveset, stage 2), the same as selected: rotten flesh and bones on the ground, bone blocks and
+	 * skulls. It is asked ahead of Sanguine Magnetism, so remains lying among other drops are drawn from, not pulled in.
+	 */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	static Remains of(ItemStack stack) {
 		return stack.is(Items.BONE) ? Remains.BONE : Remains.FLESH;
 	}

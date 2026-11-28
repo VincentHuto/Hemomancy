@@ -4,6 +4,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.
 import com.vincenthuto.hemomancy.common.manipulation.HemomancyTendrilEffects;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
 import com.vincenthuto.hemomancy.common.manipulation.lux.RadiantWakeRules;
+import com.vincenthuto.hemomancy.common.manipulation.lux.SpecularPaneRules;
 import com.vincenthuto.hemomancy.common.manipulation.tenebris.UmbralRendRules;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +24,7 @@ final class LuxUmbraEchoCasts {
 		EchoCasts.register("lumen_suture", LuxUmbraEchoCasts::suture);
 		EchoCasts.register("white_verdict", LuxUmbraEchoCasts::verdict);
 		EchoCasts.register("radiant_wake", LuxUmbraEchoCasts::radiantWake);
+		EchoCasts.register("specular_pane", LuxUmbraEchoCasts::specularPane);
 		EchoCasts.register("unclosing_eye", LuxUmbraEchoCasts::unclosingEye);
 
 		EchoCasts.register("conjure_claws", ctx -> {
@@ -105,6 +107,23 @@ final class LuxUmbraEchoCasts {
 			EchoFx.cue(Form.RADIANT_WAKE, feet, feet, ctx.scaled(1.0), 0, RadiantWakeRules.GLIDING);
 			EchoFx.cue(Form.RADIANT_WAKE, feet, feet, ctx.scaled(1.0), RadiantWakeRules.CUE_TICKS, RadiantWakeRules.GLIDING);
 			EchoFx.burst(Form.FLARE, ctx.target(), ctx.scaled(0.6), 14);
+		});
+	}
+
+	/** The pane raised before the echo, and one shard thrown at it turned straight back off its face. */
+	private static void specularPane(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3 feet = ctx.feet();
+		// The pane's cue with no caster: the echo's feet, then a point along its facing at eye height; its size the figure.
+		Vec3 facing = feet.add(0, ctx.scaled(1.62), 0).add(ctx.forward().scale(ctx.scaled(SpecularPaneRules.REACH + 1.0)));
+		EchoFx.cue(Form.SPECULAR_PANE, feet, facing, ctx.figure(), 30, SpecularPaneRules.CUE_FRESH);
+		Vec3 contact = ctx.ahead(SpecularPaneRules.REACH);
+		EchoScheduler.later(8, () -> {
+			Vec3 incoming = ctx.forward().scale(-1);
+			EchoFx.cue(Form.PANE_RETURN, contact.subtract(incoming.scale(ctx.scaled(SpecularPaneRules.RETURN_IN_LENGTH))), contact,
+					ctx.scaled(0.5), SpecularPaneRules.RETURN_CUE_TICKS, SpecularPaneRules.returnCue(false, true, false));
+			EchoFx.cue(Form.PANE_RETURN, contact, contact.add(ctx.forward().scale(ctx.scaled(SpecularPaneRules.RETURN_OUT_LENGTH))),
+					ctx.scaled(0.5), SpecularPaneRules.RETURN_CUE_TICKS, SpecularPaneRules.returnCue(true, true, false));
 		});
 	}
 

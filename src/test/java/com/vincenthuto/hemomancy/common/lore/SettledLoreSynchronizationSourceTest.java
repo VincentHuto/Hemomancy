@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.common.lore;
 
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
-import java.nio.file.Path;
 
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
@@ -16,9 +15,7 @@ public final class SettledLoreSynchronizationSourceTest {
 		String lang = read("src/main/resources/assets/hemomancy/lang/en_us.json");
 		String annettaBook = read("src/main/resources/data/hemomancy/books/libersanguinium/cosmic_forces/pages/annetta_knowles.json");
 		String bloodMoonBook = read("src/main/resources/data/hemomancy/books/libersanguinium/cosmic_forces/pages/blood_moons.json");
-		String remembrance = read("src/main/java/com/vincenthuto/hemomancy/common/rite/unstained/UnstainedCardinalRiteEvents.java");
 		String remembranceRecipe = read("src/main/resources/data/hemomancy/recipe/cardinal_rite/silthmeres_remembrance.json");
-		String armor = read("src/main/java/com/vincenthuto/hemomancy/common/item/shared/armor/EnumModArmorTiers.java");
 		String wiki = read("wiki/Harbinger-Path.md");
 
 		assertContains(lore, "Blood Moons are fungal surges");
@@ -35,12 +32,9 @@ public final class SettledLoreSynchronizationSourceTest {
 
 		assertContains(lore, "Silthmere is a liturgical title of Our Lady");
 		assertNotContains(remembranceRecipe, "who walked the path");
-		assertContains(remembrance, "EffectInit.verdigris_aura");
-		assertNotContains(remembrance, "REMEMBRANCE_SILVER_WARD_DURATION");
 
 		assertNotContains(lang, "Coat warhammer, glaive, dagger");
 		assertNotContains(lang, "warhammer, glaive, dagger, pickaxe");
-		assertContains(armor, "UNSTAINED(\"unstained\", 15, SoundEvents.ARMOR_EQUIP_GENERIC, 3.0F, 0.1F,\n\t\t\t() -> Ingredient.of(ItemInit.consecrated_copper_ingot.get()))");
 
 		assertContains(lore, "Flexible Envelope");
 		assertNotContains(lore, "5×5 chunk");

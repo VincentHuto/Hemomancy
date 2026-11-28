@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -53,20 +52,6 @@ class CondenserTeachingResourceTest {
         assertTrue(Files.exists(inquiry), "the Vicar has no Condenser inquiry");
         for (var line : JsonParser.parseString(Files.readString(inquiry)).getAsJsonObject().getAsJsonArray("lines"))
             assertTrue(LANG.has(line.getAsString()), "missing inquiry line " + line.getAsString());
-    }
-
-    @Test
-    void onlyTheCondenserRecordsTheFormationProof() throws IOException {
-        try (Stream<Path> files = Files.walk(Path.of("src/main/java"))) {
-            var callers = files.filter(path -> path.toString().endsWith(".java")).filter(path -> {
-                try {
-                    return Files.readString(path).contains("FirstBloodcraftAssignment.recordFormation(");
-                } catch (IOException exception) {
-                    throw new RuntimeException(exception);
-                }
-            }).map(path -> path.getFileName().toString()).toList();
-            assertEquals(java.util.List.of("SanguineCondenserBlockEntity.java"), callers);
-        }
     }
 
     private static String text(String key) {

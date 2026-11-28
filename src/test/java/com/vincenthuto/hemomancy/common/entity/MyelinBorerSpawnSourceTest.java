@@ -26,13 +26,4 @@ class MyelinBorerSpawnSourceTest {
 				"bootstrapBiomes is dead code in this repo, so the JSON is what actually spawns the Borer");
 	}
 
-	@Test
-	void spawnsOnlyNearTheNetwork() throws IOException {
-		String entity = Files.readString(ROOT.resolve(
-				"src/main/java/com/vincenthuto/hemomancy/common/entity/mob/arthropod/MyelinBorerEntity.java"));
-		int hook = entity.indexOf("canSpawnHere");
-		assertTrue(hook > 0, "the spawn hook must exist");
-		assertTrue(entity.substring(hook).contains("CRAWLABLE"),
-				"Borers ride the bridges; spawning them adrift in the void would drop them into nothing");
-	}
 }

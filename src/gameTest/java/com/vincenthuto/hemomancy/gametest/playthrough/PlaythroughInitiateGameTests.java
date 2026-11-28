@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.block.harbinger.rite.BrazierBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.discovery.LiberKnowledgeHelper;
 import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
+import com.vincenthuto.hemomancy.gametest.ChamberFixtures;
 import com.vincenthuto.hemomancy.common.encounter.ChamberVisitService;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueAttention;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueCategory;
@@ -137,6 +138,8 @@ public final class PlaythroughInitiateGameTests {
 	private static final String EMPTY = "empty";
 	private static final String BATCH = "playthrough_d3_initiate";
 	private static final String CLOCK_BATCH = "playthrough_d3_initiate_clock";
+	/** Player ticks per server tick while a guided visit's timer is waited out (its 2,400 ticks in 100 server ticks). */
+	private static final int VISIT_TICKS_PER_SERVER_TICK = 24;
 
 	/** Where the outpost residents stand round the player in most tests (relative x, z). */
 	private static final int WING_X = 9;
@@ -1040,23 +1043,18 @@ public final class PlaythroughInitiateGameTests {
 	// =============================================================================================================
 
 	/**
-	 * On a server where the Chamber of Will is not loaded (the GameTest server loads only vanilla dimensions), asking
-	 * for the guided lesson is refused with the unavailable line and leaves the inventory, armour, offhand, grid and
-	 * cursor exactly as they were. Where the Chamber is loaded this has nothing to check.
+	 * On a server where the Chamber of Will is not loaded (the grid loads it; the lesson is asked for with it taken out),
+	 * asking for the guided lesson is refused with the unavailable line and leaves the inventory, armour, offhand, grid
+	 * and cursor exactly as they were.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 200, batch = BATCH)
 	public static void guidedChamberUnavailableLeavesStateUntouched(GameTestHelper helper) {
 		Entity mnemonist = wing(helper, PlaythroughNpcs.Role.MNEMONIST).get(PlaythroughNpcs.Role.MNEMONIST);
 		PlaythroughPlayer player = d3(helper);
-		if (chamberLoaded(helper)) {
-			PlaythroughLog.note(helper, "guidedChamberUnavailableLeavesStateUntouched", "the Chamber is loaded; nothing to check");
-			helper.succeed();
-			return;
-		}
 		kitOut(player, true);
 		VisitSnapshot before = VisitSnapshot.of(player.player());
 		player.talkTo(mnemonist);
-		Outcome refused = player.choose(mnemonist, GUIDED);
+		Outcome refused = ChamberFixtures.withoutChamber(helper.getLevel().getServer(), () -> player.choose(mnemonist, GUIDED));
 		refused.said(GUIDED_UNAVAILABLE);
 		helper.assertTrue(before.matches(player.player()),
 				"a refused lesson leaves everything as it was: " + before.differences(player.player()));
@@ -1068,19 +1066,14 @@ public final class PlaythroughInitiateGameTests {
 	/**
 	 * The guided Chamber lesson with a crafting grid in use, armour on and a shield in the offhand: the player is
 	 * taken in, waits the visit out, and comes back with the inventory, armour, offhand and grid exactly as they
-	 * were. The lesson is complete, the player is not attuned, and the Mnemonist stops offering it. Needs the Chamber
-	 * of Will loaded (the Chamber-loaded review client); on the GameTest server it fails so a green run is never read
-	 * as restore coverage.
+	 * were. The lesson is complete, the player is not attuned, and the Mnemonist stops offering it. The visit's whole
+	 * timer runs, the player ticked {@link #VISIT_TICKS_PER_SERVER_TICK} times a server tick so the wait stays short.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 3000, batch = BATCH, required = false)
+	@GameTest(template = EMPTY, timeoutTicks = 400, batch = "playthrough_d3_guided_restore")
 	public static void guidedChamberRestoresEverything(GameTestHelper helper) {
 		Entity mnemonist = wing(helper, PlaythroughNpcs.Role.MNEMONIST).get(PlaythroughNpcs.Role.MNEMONIST);
 		PlaythroughPlayer player = d3(helper);
-		if (!chamberLoaded(helper)) {
-			helper.fail("NOT RUN: the Chamber of Will is not loaded on this server, so the restore was not exercised;"
-					+ " run it from the Chamber-loaded review client (-PchamberLoadedValidation=true)");
-			return;
-		}
+		ChamberFixtures.require(helper);
 		VisitSnapshot[] before = new VisitSnapshot[1];
 		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> {
 			kitOut(player, true);
@@ -1094,7 +1087,8 @@ public final class PlaythroughInitiateGameTests {
 					helper.assertTrue(ChamberVisitService.isActive(player.player()) && inChamber(player),
 							"the player is taken into the Chamber");
 				})
-				.step(tickUntil(player, 2600, () -> !ChamberVisitService.isActive(player.player()), "the guided visit to end"))
+				.step(tickUntil(player, 2600, VISIT_TICKS_PER_SERVER_TICK, () -> !ChamberVisitService.isActive(player.player()),
+						"the guided visit to end"))
 				.then(() -> {
 					helper.assertFalse(inChamber(player), "the player comes back from the Chamber");
 					helper.assertTrue(before[0].matches(player.player()),
@@ -1112,7 +1106,7 @@ public final class PlaythroughInitiateGameTests {
 	 * An item held on the cursor refuses the guided lesson with the unavailable line and touches nothing; with the
 	 * item put down, the lesson can be taken.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 200, batch = BATCH)
+	@GameTest(template = EMPTY, timeoutTicks = 200, batch = "playthrough_d3_guided_cursor")
 	public static void guidedChamberRefusedWithCursorItem(GameTestHelper helper) {
 		Entity mnemonist = wing(helper, PlaythroughNpcs.Role.MNEMONIST).get(PlaythroughNpcs.Role.MNEMONIST);
 		PlaythroughPlayer player = d3(helper);
@@ -1132,13 +1126,8 @@ public final class PlaythroughInitiateGameTests {
 				"the emeralds are put down in the inventory");
 		DialogueView again = player.talkTo(mnemonist);
 		helper.assertTrue(again.offers(GUIDED), "the lesson is still offered after the refusal: " + again.describe());
+		ChamberFixtures.require(helper);
 		Outcome retry = player.choose(mnemonist, GUIDED);
-		if (!chamberLoaded(helper)) {
-			PlaythroughLog.note(helper, "guidedChamberRefusedWithCursorItem", "the Chamber of Will is not loaded; retry said "
-					+ retry.saidKeys());
-			helper.succeed();
-			return;
-		}
 		retry.said(GUIDED_STARTED);
 		endVisitNow(player);
 		helper.succeed();
@@ -1147,25 +1136,24 @@ public final class PlaythroughInitiateGameTests {
 	/**
 	 * PT-24: two players in the guided Chamber: one logs out mid-visit, the other takes lethal damage inside. Each gets
 	 * the original inventory back, nothing is duplicated, and neither has the lesson completed by leaving early: only
-	 * the timeout and the paired chair exit complete it. Needs the Chamber of Will loaded; on the GameTest server it
-	 * fails as NOT RUN.
+	 * the timeout and the paired chair exit complete it.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 400, batch = BATCH, required = false)
+	@GameTest(template = EMPTY, timeoutTicks = 400, batch = "playthrough_d3_guided_logout")
 	public static void guidedChamberLogoutAndLethalDamage(GameTestHelper helper) {
 		Entity mnemonist = wing(helper, PlaythroughNpcs.Role.MNEMONIST).get(PlaythroughNpcs.Role.MNEMONIST);
 		PlaythroughPlayer leaver = d3(helper);
 		PlaythroughPlayer struck = d3(helper, PlaythroughSites.stand(helper, WING_X, WING_Z + 2));
-		if (!chamberLoaded(helper)) {
-			helper.fail("NOT RUN: the Chamber of Will is not loaded on this server, so the logout and death branches"
-					+ " were not exercised; run it from the Chamber-loaded review client (-PchamberLoadedValidation=true)");
-			return;
-		}
+		ChamberFixtures.require(helper);
 		VisitSnapshot[] before = new VisitSnapshot[2];
 		Map<String, Object> seen = new HashMap<>();
 		PlaythroughClock.start(helper)
 				.then(() -> {
 					// The leaver keeps nothing in the crafting grid: the harness's relog does not run the
 					// logout-time grid return, so a grid there would measure the harness, not the game.
+					// ARRANGE: a returning player's first login is long past. The harness fires no login when it
+					// makes a player, and The One Probe (dev runtime) hands its readme note to a first login, so
+					// the leaver logs in once before the snapshot and the later relog meets no first-login gift.
+					leaver.relog();
 					kitOut(leaver, false);
 					kitOut(struck, true);
 					before[0] = VisitSnapshot.of(leaver.player());
@@ -1609,10 +1597,6 @@ public final class PlaythroughInitiateGameTests {
 	// The Chamber
 	// =============================================================================================================
 
-	private static boolean chamberLoaded(GameTestHelper helper) {
-		return helper.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) != null;
-	}
-
 	private static boolean inChamber(PlaythroughPlayer player) {
 		return player.player().level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL);
 	}
@@ -1626,12 +1610,18 @@ public final class PlaythroughInitiateGameTests {
 
 	/** Ticks the player each server tick until {@code done}, failing after {@code max} ticks. */
 	private static PlaythroughClock.Step tickUntil(PlaythroughPlayer player, int max, BooleanSupplier done, String what) {
+		return tickUntil(player, max, 1, done, what);
+	}
+
+	/** As above, ticking the player {@code perTick} times each server tick; {@code max} counts player ticks. */
+	private static PlaythroughClock.Step tickUntil(PlaythroughPlayer player, int max, int perTick, BooleanSupplier done,
+			String what) {
 		return new PlaythroughClock.Step() {
 			@Override
 			public boolean tick(int ticks) {
 				if (done.getAsBoolean()) return true;
-				if (ticks >= max) player.helper().fail("Still waiting after " + max + " ticks for " + what);
-				player.tickOnce();
+				if (ticks * perTick >= max) player.helper().fail("Still waiting after " + max + " ticks for " + what);
+				for (int i = 0; i < perTick && !done.getAsBoolean(); i++) player.tickOnce();
 				return done.getAsBoolean();
 			}
 

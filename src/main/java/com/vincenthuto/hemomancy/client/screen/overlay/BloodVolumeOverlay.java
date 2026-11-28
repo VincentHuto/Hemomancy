@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudHeartbeat;
 import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.Rect;
 import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.Reserve;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudAssembly;
+import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudMasks;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.LivingHudRenderer;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.TemperReading;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
@@ -197,6 +198,11 @@ public class BloodVolumeOverlay {
 
     /** The HUD's current assembly for {@code player}, or null before client setup has made the overlay. */
     @Nullable
+    /** The HUD's part masks and binding art, which the moveset panel's binding is grown from; null with no overlay. */
+    public static HudMasks masks() {
+        return instance == null ? null : instance.living.masks();
+    }
+
     public static HudAssembly assembly(Player player) {
         return instance == null ? null : instance.living.assembly(layout(player));
     }

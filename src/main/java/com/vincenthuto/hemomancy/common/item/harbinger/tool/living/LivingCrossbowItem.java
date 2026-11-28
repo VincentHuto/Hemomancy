@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.google.common.collect.Lists;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -459,7 +460,7 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 	 */
 	@Override
 	public int getUseDuration(ItemStack stack, LivingEntity entity) {
-		return getChargeTime(stack, entity.level().registryAccess()) + 3;
+		return FormGuard.useDuration(entity, getChargeTime(stack, entity.level().registryAccess()) + 3);
 	}
 
 	/**
@@ -467,6 +468,7 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 	 */
 	@Override
 	public void onUseTick(Level worldIn, LivingEntity livingEntityIn, ItemStack stack, int count) {
+		if (FormGuard.tick(livingEntityIn)) return;
 		if (!worldIn.isClientSide) {
 			int i = getItemEnchantmentLevel(worldIn.registryAccess(), Enchantments.QUICK_CHARGE, stack);
 			SoundEvent soundevent = this.getSoundEvent(i);
@@ -495,6 +497,7 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityLiving, int timeLeft) {
+		if (FormGuard.release(entityLiving)) return;
 		int i = this.getUseDuration(stack, entityLiving) - timeLeft;
 		float f = getCharge(i, stack, entityLiving.level().registryAccess());
 
@@ -520,6 +523,9 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+		// A weapon form with no sneak-use of its own guards on sneak and use (blood moveset, stage 3).
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
+		if (guard != null) return guard;
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
 		if (isCharged(itemstack)) {
 			fireProjectiles(worldIn, playerIn, handIn, itemstack, getShootingPower(itemstack), 1.0F);
@@ -549,6 +555,12 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 
 			}
 		}
+	}
+
+	@Override
+	public void onStopUsing(ItemStack stack, LivingEntity entity, int count) {
+		super.onStopUsing(stack, entity, count);
+		FormGuard.stop(entity);
 	}
 
 	@Override

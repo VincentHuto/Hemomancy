@@ -262,7 +262,7 @@ public final class HemoJourneyController {
 			case FIRST_REMNANT_DISCOVERED -> "Right-click the prepared First Remnant blood echo and read it, then run journey harbinger next.";
 			case VICAR_HERMIT_ROAD_REPORT -> "Speak to the marked Vicar to recover the Assignment Ledger if needed, then report the First Remnant and run journey harbinger next.";
 			case VESSEL_FILLED -> "Use the supplied Bloody Jug to fill the vessel to 5,000 mL.";
-			case FIRST_BLOODCRAFT_PROOFS -> "Use Blood Projection on the prepared Stone until it yields Venous Stone, then absorb 500 mL from the practice cow. The fixture supplies starting blood and the targets.";
+			case FIRST_BLOODCRAFT_PROOFS -> "Use Blood Projection on the prepared Stone until it yields Venous Stone, then absorb blood from the practice cow for the First Bloodcraft proof. The fixture supplies starting blood and the targets.";
 			case FORMATION_PROJECTED -> "The fixture supplied the legitimate Blood Projection hand tool. Normally select the lower Blood Projection utility in the Charm radial and conjure it with the use-manipulation key. Hold it on the empty cauldron until it holds at least 150 mL, release, wait for the Sanguine Formation to condense, then take it out with an empty hand. The checkpoint accepts the formation either in your inventory or on the fixture.";
 			case LIBER_CRAFTED -> "The fixture supplied Blood Projection and one Sanguine Formation in your offhand. Hold projection on the center Bookshelf, then pick up the crafted Liber Sanguinium before running journey harbinger next.";
 			case HEMATIC_IRON_CRAFTED -> "The fixture supplied Blood Projection and one Ink Sac in your offhand. Hold projection on the center Iron Block, then pick up the crafted Hematic Iron Block before running journey harbinger next.";
@@ -339,7 +339,7 @@ public final class HemoJourneyController {
 			case VEIN_MASON_D6_REWARD -> "Speak to the marked Vein-Mason and claim the Degree-6 routing reward.";
 			case CHAMBER_RETURNED -> "Run journey harbinger next to enter the Chamber of Will through the Degree-6 rite path, then run it again to return.";
 			case COVENANT_THRONE_BOUND -> "Right-click the prepared Covenant Throne once to bind your return and take the seat, then run journey harbinger next.";
-			case COVENANT_VIGIL -> "Invoke the prepared Covenant Vigil at its Cardinal Focus. Once it starts, run journey harbinger next to assign the sworn helper and fast-complete it, then run next once more.";
+			case COVENANT_VIGIL -> "Invoke the prepared Covenant Vigil at its Cardinal Focus. Once it starts, run journey harbinger next to assign the successor helper and fast-complete it, then run next once more.";
 			case ARCHON_RITE -> "Invoke the prepared Rite of the Hematic Order and wait until Degree 7 is awarded.";
 			case ARTIFICER_WEIGHT_OF_FRAME_BRIEFING -> "Speak to the marked Artificer and accept Weight of the Frame.";
 			case ARTIFICER_MONOLITHIC_FRAME -> "Use the supplied Monolithic Cornerstone on the prepared consecrated Hematic Armature.";

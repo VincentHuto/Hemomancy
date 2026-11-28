@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.vincenthuto.hemomancy.gametest.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["GameTestOriginMixin", "GameTestGridSpacingMixin", "GameTestChunkMarginMixin", "GameTestChunkWaitMixin"],
+  "mixins": ["GameTestOriginMixin", "GameTestGridSpacingMixin", "GameTestChunkMarginMixin", "GameTestChunkWaitMixin", "GameTestDimensionsMixin"],
   "injectors": {"defaultRequire": 1}
 }

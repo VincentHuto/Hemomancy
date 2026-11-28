@@ -141,6 +141,11 @@ public class BloodManipulation implements EntityCastableManipulation {
 	/** Narrow Sculptings tried ahead of the main one, in the order attached (core-loop round two P4). */
 	private final transient java.util.List<VerbSculpting> narrowProjection = new java.util.ArrayList<>();
 	private final transient java.util.List<VerbSculpting> narrowAbsorption = new java.util.ArrayList<>();
+	/** What this puts into the Staff's weapon grip as the active family, set at registration; see {@code MovesetKit}. */
+	private transient com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetKit kit = null;
+	/** What its R press does in the moveset, set at registration; see {@code KeyPress}. */
+	private transient com.vincenthuto.hemomancy.common.manipulation.moveset.KeyPress keyPress =
+			com.vincenthuto.hemomancy.common.manipulation.moveset.KeyPress.CASTS;
 
 	public BloodManipulation(String name, double cost, double alignLevel, double xpCost, EnumManipulationType type,
 			EnumManipulationRank rank, EnumBloodTemper temper, EnumVeinSections section) {
@@ -189,7 +194,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 	}
 
 	public Component getBaseCostLabel() {
-		if (com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isStaffWeaponFormManip(name)) return Component.translatable("manipulation.hemomancy.base_cost.switch");
+		if (com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isStaffWeaponFormManip(name)) return Component.translatable("manipulation.hemomancy.base_cost.flick");
 		if (type == EnumManipulationType.CONTINUOUS || name.startsWith("summon_avatar")) return Component.translatable("manipulation.hemomancy.base_cost.upkeep");
 		return Component.translatable(type == EnumManipulationType.PASSIVE ? "manipulation.hemomancy.base_cost.trigger" : "manipulation.hemomancy.base_cost.cast");
 	}
@@ -197,7 +202,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 	public Component getBaseCostText() {
 		if (com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isStaffWeaponFormManip(name)) {
 			return Component.translatable("manipulation.hemomancy.base_cost.ml",
-					(int) com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.BASE_HOT_SWAP_COST_ML);
+					(int) com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules.FLICK_ML);
 		}
 		return Component.translatable(type == EnumManipulationType.CONTINUOUS || name.startsWith("summon_avatar")
 						? "manipulation.hemomancy.base_cost.ml_per_second" : "manipulation.hemomancy.base_cost.ml",
@@ -367,6 +372,34 @@ public class BloodManipulation implements EntityCastableManipulation {
 		return this;
 	}
 
+	/**
+	 * Attaches what this manipulation puts into the Staff's weapon grip while it is the active family (blood moveset,
+	 * stage 1): its light strike and its held moves. Set in {@code ManipulationInit} only ({@code MovesetGuardrailTest}).
+	 */
+	public BloodManipulation setKit(Supplier<com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetKit> factory) {
+		this.kit = factory == null ? null : factory.get();
+		return this;
+	}
+
+	/**
+	 * Declares what this manipulation's R press does in the moveset (refuses, conjures a Staff weapon form, conjures a
+	 * verb's cell hand); unset, it casts. Set in {@code ManipulationInit} only ({@code MovesetGuardrailTest}).
+	 */
+	public BloodManipulation setKeyPress(com.vincenthuto.hemomancy.common.manipulation.moveset.KeyPress keyPress) {
+		this.keyPress = keyPress == null ? com.vincenthuto.hemomancy.common.manipulation.moveset.KeyPress.CASTS : keyPress;
+		return this;
+	}
+
+	/** What this manipulation's R press does; read through {@code ReliquaryPool}. */
+	public com.vincenthuto.hemomancy.common.manipulation.moveset.KeyPress getKeyPress() {
+		return keyPress;
+	}
+
+	/** This manipulation's weapon-grip kit; read through {@code Moveset} only. */
+	public Optional<com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetKit> getKit() {
+		return Optional.ofNullable(kit);
+	}
+
 	/** This manipulation's main Sculpting of {@code verb}; read through {@code SculptingDispatcher} only. */
 	public Optional<VerbSculpting> getSculpting(Verb verb) {
 		return Optional.ofNullable(verb == Verb.ABSORB ? absorptionSculpting : projectionSculpting);
@@ -446,6 +479,10 @@ public class BloodManipulation implements EntityCastableManipulation {
 					* MnemonicCandleRules.manipulationCooldownMultiplier(
 							player.hasEffect(EffectInit.mnemonic_candle_aura)));
 
+			// Ductilis's charge slows a caster's casts by its levels (the owner's ruling of 2026-11-27).
+			effectiveCooldown = com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.stretchCooldown(
+					effectiveCooldown, com.vincenthuto.hemomancy.common.damage.SchoolStates.levels(player,
+							com.vincenthuto.hemomancy.common.damage.SchoolState.DISRUPTED));
 			COOLDOWNS.start(player.getUUID(), name, player.level().getGameTime(), effectiveCooldown);
 			return effectiveCooldown;
 		}

@@ -3,7 +3,6 @@
 # errors, debug tooling, config comments, model labels, ids that look like words, saved default names.
 # EnglishLiteralAllowListTest needs each count to match exactly: lower it when English leaves a file, and never add a
 # file or raise a count for text a player can see.
-15	src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/endgame/NaeglerophaeonBlockModel.java	model cube labels, never drawn
 15	src/main/java/com/vincenthuto/hemomancy/client/screen/skilltree/shared/HarbingerRecipeMapDefinitions.java	recipe-map family ids (shown through familyName keys)
 1	src/main/java/com/vincenthuto/hemomancy/client/screen/skilltree/shared/MaterialAtlasSpec.java	static-init consistency error
 3	src/main/java/com/vincenthuto/hemomancy/client/screen/skilltree/util/FamilyFilterLabels.java	recipe-map family ids matched to nickname keys
@@ -12,7 +11,7 @@
 1	src/main/java/com/vincenthuto/hemomancy/common/data/gen/DynastyCastlePieceProvider.java	datagen block states and provider names
 4	src/main/java/com/vincenthuto/hemomancy/common/data/gen/DynastyCastlePieces.java	datagen block states and provider names
 1	src/main/java/com/vincenthuto/hemomancy/common/data/gen/HemoItemModelProvider.java	datagen block states and provider names
-29	src/main/java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperManipulationCoverage.java	design notes on why Vesper skips a manipulation; read by its coverage test only
+37	src/main/java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperManipulationCoverage.java	design notes on why Vesper skips a manipulation; read by its coverage test only
 2	src/main/java/com/vincenthuto/hemomancy/common/entity/npc/trade/NpcTradeRegistry.java	NPC trade datapack validation reasons, logged at load
 16	src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/tool/DebugShowcaseItem.java	creative debug tool section labels, never applied to anything shown
 2	src/main/java/com/vincenthuto/hemomancy/common/item/shared/StructureScannerItem.java	placeholder structure id written into exported templates
@@ -36,6 +35,7 @@
 2	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinCommandedPotion.java	mixin target descriptors
 2	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinEntityRenderDispatcher.java	mixin target descriptors
 1	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinFacsimileBlazeEmbers.java	mixin target descriptors
+1	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinLivingEntity.java	mixin target descriptors
 6	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinLivingEntityRenderer.java	mixin target descriptors
 1	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinPelagicAquaticVegetation.java	mixin target descriptors
 1	src/main/java/com/vincenthuto/hemomancy/mixin/core/MixinVigilTerrain.java	mixin target descriptors

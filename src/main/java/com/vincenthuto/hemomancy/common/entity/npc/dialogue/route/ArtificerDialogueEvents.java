@@ -288,17 +288,8 @@ public final class ArtificerDialogueEvents {
 	}
 
 	private static boolean playerHasFitting(ServerPlayer player, ItemStack fitting) {
-		if (fitting.isEmpty()) {
-			return false;
-		}
-		if (OwedRewards.carriesOrOwed(player, fitting.getItem())) return true;
-		var equipment = HemoCapabilityAccess.getEquipment(player);
-		for (int slot = 0; slot < equipment.getSlots(); slot++) {
-			if (equipment.getStackInSlot(slot).is(fitting.getItem())) {
-				return true;
-			}
-		}
-		return false;
+		// Seated on the Staff counts: a fitting put on at the Staff Cradle is not lost (BM-137).
+		return !fitting.isEmpty() && ArtificerAssignments.hasFitting(player, fitting.getItem());
 	}
 
 	@FunctionalInterface

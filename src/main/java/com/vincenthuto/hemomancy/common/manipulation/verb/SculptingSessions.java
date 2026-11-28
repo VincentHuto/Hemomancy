@@ -47,6 +47,11 @@ public final class SculptingSessions {
 		 * new target while the player keeps channelling the same Sculpting takes it over instead of restarting it.
 		 */
 		boolean presenting;
+		/**
+		 * The session took over a running one of the same channel on a new target (a sweep, a re-aim): the hold is not
+		 * opening, so it is no free opening ({@link VerbSculpting#opensAtOnce}) and its pulses keep the channel's cadence.
+		 */
+		boolean retargeted;
 
 		Session(String manipulation, Verb verb, String targetKey, VerbSculpting sculpting, long started) {
 			this.manipulation = manipulation;
@@ -108,6 +113,17 @@ public final class SculptingSessions {
 	}
 
 	/**
+	 * The attack button went down while the player holds a Sculpting (blood moveset, stage 3): it goes to the open
+	 * session, whatever its kind, when its Sculpting takes the button ({@link VerbSculpting#takesAccent}), whether or not
+	 * it holds the channel. A session not yet opened (no pulse paid) takes nothing. Returns whether anything was done.
+	 */
+	public static boolean accent(ServerPlayer player) {
+		Session session = SESSIONS.get(player.getUUID());
+		if (session == null || !session.opened || !session.sculpting.takesAccent()) return false;
+		return session.sculpting.accent(player);
+	}
+
+	/**
 	 * The session for this tick's claim: the running one when it continues, otherwise the old one ends and a new one
 	 * starts. A new session opens (see {@link #opened}) only once a pulse has been paid, so a refused claim neither
 	 * begins the Sculpting nor shows a cast.
@@ -137,6 +153,7 @@ public final class SculptingSessions {
 		Session session = new Session(name, verb, target.key(), selected.sculpting(), now);
 		session.presenting = keepPresentation;
 		session.bankedTicks = keepBanked;
+		session.retargeted = running != null && running.sameChannel(name, verb, now);
 		SESSIONS.put(player.getUUID(), session);
 		return session;
 	}

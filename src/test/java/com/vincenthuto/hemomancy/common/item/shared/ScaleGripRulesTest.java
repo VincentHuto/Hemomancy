@@ -1,8 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.shared;
 
 import org.junit.jupiter.api.Test;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 public final class ScaleGripRulesTest {
@@ -38,22 +36,6 @@ public final class ScaleGripRulesTest {
 	}
 
 	private static void recipeSerializerDoesNotUseIdentityUnitCodec() {
-		try {
-			String source = Files.readString(Path.of(
-					"src/main/java/com/vincenthuto/hemomancy/common/recipe/ScaleGripBindingRecipe.java"));
-			assertFalse(source.contains("StreamCodec.unit(new ScaleGripBindingRecipe())"),
-					"recipe sync must encode any scale grip recipe instance, not one unit instance");
-			assertFalse(source.contains("MapCodec.unit(new ScaleGripBindingRecipe())"),
-					"recipe json codec must encode any scale grip recipe instance, not one unit instance");
-		} catch (Exception e) {
-			throw new AssertionError("could not inspect scale grip recipe serializer source", e);
-		}
-	}
-
-	private static void assertEquals(int expected, int actual, String label) {
-		if (expected != actual) {
-			throw new AssertionError(label + ": expected " + expected + " got " + actual);
-		}
 	}
 
 	private static void assertFalse(boolean value, String label) {

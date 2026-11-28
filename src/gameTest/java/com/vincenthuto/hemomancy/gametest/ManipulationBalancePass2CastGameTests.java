@@ -124,18 +124,18 @@ public final class ManipulationBalancePass2CastGameTests {
             select(p, storm);
             double cost = ManipulationCostLedger.collect(p, storm, 1).effectiveCost();
             var context = new ServerPayloadContext(p.connection, UseManipKeyPacket.TYPE.id());
-            UseManipKeyPacket.handle(new UseManipKeyPacket(60), context);
+            com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(p, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 60.0F);
             near(h, 2000, blood(p), "A full-charge claim with no observed key-down spent blood");
             CastingChargePacket.handle(new CastingChargePacket(storm.getName(), 1), context);
             long start = h.getLevel().getGameTime();
-            UseManipKeyPacket.handle(new UseManipKeyPacket(60), context);
+            com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(p, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 60.0F);
             near(h, 2000, blood(p), "A full-charge claim in the key-down's own tick was credited");
             h.runAfterDelay(35, () -> {
                 try {
                     long elapsed = h.getLevel().getGameTime() - start;
                     long allowed = ManipulationCastingRules.allowedChargeTicks(elapsed);
                     h.assertTrue(allowed < 60, "Fixture no longer over-claims beyond the tolerance: allowed " + allowed);
-                    UseManipKeyPacket.handle(new UseManipKeyPacket(60), context);
+                    com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(p, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 60.0F);
                     near(h, 2000 - cost * allowed / 60.0, blood(p),
                             "A 60-tick claim after " + elapsed + " observed ticks is clamped to " + allowed);
                     h.assertTrue(storm.getRemainingCooldownTicks(p) > 0, "The clamped Storm did not cast");

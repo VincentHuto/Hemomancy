@@ -29,6 +29,11 @@ import java.util.List;
  */
 public final class OutpouringRenderer {
     private static final double NEAR_SELF = .8;
+    /**
+     * Congeatio's frozen drops and landed ice, seen from their own caster's eye, are not drawn this near: a slide or a
+     * cast from the legs runs into its own drops, and their frosted clots fill the lower view as a wall of dark blocks.
+     */
+    private static final double ICE_CLEAR_SELF = 3.0;
     private static final int WHITE = 0xFFF4EE, CRIMSON = 0xF0566A;
     /** Surface marks are written camera-relative with no pose. */
     private static final Matrix4f CAMERA_RELATIVE = new Matrix4f();
@@ -74,6 +79,7 @@ public final class OutpouringRenderer {
                 double z = m.prevZ + (m.z - m.prevZ) * partial;
                 Vec3 at = view.local(x, y, z);
                 if (self && at.lengthSqr() < NEAR_SELF * NEAR_SELF) continue;
+                if (self && cast.school == EnumBloodTemper.CONGEATIO && at.lengthSqr() < ICE_CLEAR_SELF * ICE_CLEAR_SELF) continue;
                 float age = m.age + partial;
                 float alpha = Math.clamp(age / 2f, 0, 1) * Math.clamp((m.life - age) / (m.life * .25f), 0, 1);
                 // Smoke (Tenebris puffs, burnt-out flame) thins over the caster's own body so it frames them instead.

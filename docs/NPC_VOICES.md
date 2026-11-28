@@ -37,7 +37,18 @@ is the model.
   is. A rewrite never adds a mechanic, a fact or a piece of lore that isn't in the line or the lore reference.
 - **Canonical terms stay.** Hematic Order, Sanguine Brotherhood, Crimson Lodge, Lethean, Noetic and Thelemic Memory,
   the temper and enzyme names (which intentionally don't mirror each other).
-- **Core-loop words (2026-11-10).** Projection and Absorption are the two verbs, set by the verb key, never selected.
+- **Core-loop words (2026-11-10).** Projection and Absorption are the two verbs, picked on the wheel's inner ring, never selected as
+  memories. Since 2026-11-28 there is no verb key: a verb picked on the inner ring opens the Living Staff's grip (the
+  open grip: hold use for Projection, hold attack for Absorption), the Living Staff picked there takes the weapon grip
+  (the fight: light strike, heavy strike, guard, the movement key) and picked again dismisses it, and without the Staff
+  a verb picked with an empty hand conjures its cell hand (the other verb turns it, the same one lets it go). G
+  "flicks" the weapon form of the Temper set at the Staff Cradle out of the Staff and back; never "equip", "select" or
+  "R" for a form, never "the pickaxe". Mortem's form is never named to a player who has not earned it. Since
+  2026-11-27 the Staff's moveset is "set at the Staff Cradle" (a Temper, its heavy family, each family's variant) and
+  holds until changed there, and a memory the Reliquary puts on the radial is "selected on the wheel" and cast "on R";
+  never "pinned", never "picked on the wheel" for a family, never "the ring". Since stage 2 (2026-11-25) "known is
+  enough" for a tool memory: it answers what the player aims at, and "sneak" pours plainly; Vascular Dowsing, Hematic
+  Beacon and Hematic Hewing are "selected on the wheel".
   A memory that changes a verb is a Sculpting; Temper is the spendable pool and Temperament the profile; blood in a
   machine is fresh, then clotted, and clot comes out as Sanguine Formations. The Fungal Spine's trip to the Gardens is a
   crossing in anything a player reads ("projection" stays the lore's word for what the Gardens are).
@@ -228,6 +239,7 @@ decision 2). The said text of `vicar_hermit_road_unproven`, `vicar_first_bloodcr
 `src/gameTest/resources/dialogue/route-fingerprints.txt`. Trade keys: `hemomancy.trade.vicar.*`; rapport:
 `hemomancy.dialogue.rapport.vicar.<slug>`. Core-loop lessons (round two P10): `hemomancy.vicar.craft.*`, four lessons (`verbs`, `day`, `answers`, `keeping`), each with at least one question that wants an answer; they must agree with `vicar.neophyte.absorption_hint.fresh` and `vicar.votary.rooted_vein.recovery` (a hundred and twenty-five, however far) without repeating them.
 Bloodlines (B22, 2026-11-15): `vicar.leave_bloodline.line1` and `.line2` state what leaving costs before he strikes the name (ledgers crumble, the Throne bond ends, the pool stays, coming back needs the Progenitor) and end on one question. `vicar.covenant.bind_throne` says "your line's Fane"; `vicar.covenant.line_has_no_fane` sends a member to the Progenitor; `vicar.covenant.found_fane` ends with the full-pool clause (NQ-11-13).
+Outpost NPCs and the D1 proof (2026-11-25): `vicar.covenant.complete_vigil` names another member of the line and a successor, says "we stay at our outposts", and asks a player who works alone to raise a successor first; `perform_bloodline_rite` and `perform_hematic_order_rite` name the helper the next rite needs (NQ-10-5 A, `VicarCovenantGuidanceTest`). `vicar.blood_crafting.absorption`, `neophyte.absorption_hint` and `neophyte.degree_hint` say 150 mL and living creatures and never send a D1 player to a reservoir; `absorption_hint.fresh` keeps the five minutes and says not to go looking for a tank (NQ-10-1, `FirstBloodcraftLedgerProgressTest`).
 
 **At Silentium (PT-83, built 2026-11-15).** His own tree (`vicar.silentium.*`). He enters the name under a title the record leaves empty, repeats what the oldest accounts say as hearsay (a Silentium no longer hears the voice the Order listens for, and the Order never reached one again), says the record stops there, and asks the player the question he cannot answer. No promise of anything new.
 
@@ -363,13 +375,13 @@ front of him. Approval is handing over the fitting. He doesn't explain why metal
 - Cut (October `armature.line2`, teaching the frame): "Hold still. Let the metal learn you." A closing flourish on what
   should be a clear instruction.
 
-**Fixed text.** `living_staff.use` contains "verb key", "Projection", "Absorption" and "Conjure Staff" (core-loop
-Track 1: the verb key, not a selection, sets what the Staff channels; `EquipmentLessonDialogueTest`).
+**Fixed text.** `living_staff.use` contains "inner ring", "Projection", "Absorption" and "Conjure Staff" and never
+"verb key" (2026-11-28: the wheel's inner ring swaps the Staff's two grips; `EquipmentLessonDialogueTest`).
 `identity.line1`, `armature.line1` and `grafts.line1` must exist. `dialogue.ending.artificer.undecided` must not contain
 spine, vesper, refusal, apotheosis, return, choice or "either road". The said text of `artificer_consecration_kit_unready`
 and the five `*_fitting_unready` lines is in `src/gameTest/resources/dialogue/route-fingerprints.txt`. The Archon
 playthrough reads `assignment.weight_of_frame.cornerstone` for "cornerstone". Trade keys: `hemomancy.trade.artificer.*`;
-rapport: `hemomancy.dialogue.rapport.artificer.<slug>`. Core-loop lessons (round two P10): `hemomancy.artificer.craft.*`, four lessons (`hot_runs`, `staff`, `strand_line`, `climb`); `strand_line` teaches the lash only (NQ-16-1), and `CoreLoopLessonNumbersTest` ties the ring thresholds, the twin's price and the 6 mL root to their constants; they must agree with `living_staff.use`, `grafts.rings` and `item_inquiry.hematic_cleats` without repeating them, and they send memory questions to the Mnemonist by name.
+rapport: `hemomancy.dialogue.rapport.artificer.<slug>`. Core-loop lessons (round two P10): `hemomancy.artificer.craft.*`, four lessons (`hot_runs`, `staff`, `strand_line`, `climb`); `strand_line` teaches the lash only (NQ-16-1), and `CoreLoopLessonNumbersTest` ties the ring thresholds, the twin's price and the 6 mL root to their constants; they must agree with `living_staff.use`, `grafts.rings` and `item_inquiry.hematic_cleats`, and `craft.staff.forms` with `grafts.forms` (the flick) without repeating them, and they send memory questions to the Mnemonist by name.
 
 **At Silentium (PT-83, built 2026-11-15).** The workshop tree with a Silentium greeting (`artificer.silentium.*`) and the one place the Silent Archon vestments are offered (`artificer.silent_vestments.*`, CD-10): a Blood Lust piece of any lineage at a Monolithic Armature, one Monolith Imbued Cloth and 2,000 mL a piece, written down as the lineage if it is the first late upgrade. He knows Silentium from stories and says so.
 
@@ -448,7 +460,7 @@ Directions to places as tutorial text ("Seek the Sainted Mausoleums...") where a
 **Example.**
 - The item prompt (`monolith.item_hint`): "Bring it close. The stone weighs what you carry, and says little."
 
-**Trade keys.** `hemomancy.trade.monolith.<card>.title` / `.line` for `measure`, `weight`, `deep`; `hemomancy.trade.monolith.*`: `thanks`; rapport lore `hemomancy.dialogue.rapport.monolith.<slug>` (`.teaser`, `.lineN`) for `the_reading`, `where_it_goes`. Rapport lines show at every Degree, so they use no self pronoun. Counsel is `hemomancy.monolith.counsel.<step>`; lore answers are `hemomancy.monolith.lore.<slug>.lineN`. `counsel.bind_throne` says "your line's Fane" and `counsel.line_has_no_fane` (B22) is three short sentences with no contractions.
+**Trade keys.** `hemomancy.trade.monolith.<card>.title` / `.line` for `measure`, `weight`, `deep`; `hemomancy.trade.monolith.*`: `thanks`; rapport lore `hemomancy.dialogue.rapport.monolith.<slug>` (`.teaser`, `.lineN`) for `the_reading`, `where_it_goes`. Rapport lines show at every Degree, so they use no self pronoun. Counsel is `hemomancy.monolith.counsel.<step>`; lore answers are `hemomancy.monolith.lore.<slug>.lineN`. `counsel.bind_throne` says "your line's Fane" and `counsel.line_has_no_fane` (B22) is three short sentences with no contractions. `counsel.complete_vigil` (NQ-10-5 A, 2026-11-25) names a member of the line or a successor of it, keeps the outpost's people at the outpost, and tells one who works alone to raise a successor first; `counsel.perform_hematic_order_rite` ends on the one helper the rite needs.
 
 ---
 
@@ -562,6 +574,10 @@ sentences about what he still does (the books, the conductor's lessons, trade), 
 finale (`circus.finale.line.*`) he barks to the end: the kneel line names both ways out like a bill, the refusal is
 frank, and the kill gets one dry line ("count the horses").
 
+**Turning away the Unstained (2026-11-25).** `ringmaster.unstained` ("Washed blood. I've nothing to sell you.") is his
+whole greeting to an Unstained visitor and his Trade box's refusal. He sells; to them he has nothing to sell, and says so
+in two short sentences, with no terms and no bill. The attention act and the finale still sit under it (Liberation).
+
 **Diagnostics.** See the contrast map. Measured afterwards to check voices stay apart; not a target to write to.
 
 ### Crimson Troupe faculty
@@ -605,6 +621,14 @@ gives the Degree, the ordeal and the practical exactly.
   on a line that should be about two people arguing.
 
 Since CD-7 (built 2026-11-15) each professor also has their own `status.<step>`, `aftermath.<route>` and `preparation` lines; the facts in them are shared (the Crossbar, the ordeal, the practical's two threats, twenty blocks, five minutes, one guest act a day) and the voice is the professor's. `CircusSchoolDialogueKeysTest` checks no two professors share a line.
+Since D-31 (faculty, 2026-11-25) each professor also has `status.unstained`, their one line to an Unstained pupil.
+The troupe has no use for the Unstained: the line is cold and short, explains nothing, apologises for nothing and
+never reads as a hint.
+Since D-31 was widened to the whole troupe (2026-11-25) that line is all an Unstained visitor hears from a troupe member:
+it is their whole greeting and the Trade box's refusal, and the professor's Chamber ordeal refuses with it too. The
+Threadkeeper has one in the clerk's register (`circus_threadkeeper.status.unstained`: "No account here for the washed,
+and I am not opening one."), formal and uncontracted; the Retired Understudy's testimony and the Threadkeeper's report
+still sit under it, as Liberation's steps.
 
 **Fixed text.** `dialogue.circus_performer.welcome` is named in `PlaythroughCrimsonTroupeGameTests`. Trade keys:
 `hemomancy.trade.circus_<role>.*`; rapport: `hemomancy.dialogue.rapport.circus_<role>.<slug>`.

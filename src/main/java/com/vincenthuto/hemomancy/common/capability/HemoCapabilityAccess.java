@@ -213,6 +213,17 @@ public static void setSampleDrawnUntil(Entity entity, long until) {
     entity.setData(HemoAttachmentTypes.SAMPLE_DRAWN_UNTIL, until);
 }
 
+/** What a Dead Pledge left owed at the player's last logout; 0 with nothing saved (BM-89). */
+public static float getDeadPledgeOwed(Player player) {
+    return player.hasData(HemoAttachmentTypes.DEAD_PLEDGE_OWED) ? player.getData(HemoAttachmentTypes.DEAD_PLEDGE_OWED) : 0.0F;
+}
+
+/** Saves {@code owed} for the player's return; the field is removed when nothing is owed. */
+public static void setDeadPledgeOwed(Player player, float owed) {
+    if (owed <= 0.0F) player.removeData(HemoAttachmentTypes.DEAD_PLEDGE_OWED);
+    else player.setData(HemoAttachmentTypes.DEAD_PLEDGE_OWED, owed);
+}
+
 /** Who holds this mob with Blood Binding, for the Rite of Possession. */
 public static com.vincenthuto.hemomancy.common.capability.player.harbinger.possession.SurrogateTether getSurrogateTether(Entity entity) {
     return entity.getData(HemoAttachmentTypes.SURROGATE_TETHER);
@@ -416,6 +427,16 @@ public static UnstainedProgress getUnstainedProgress(Player player) {
 public static boolean hasBegunPurification(Player player) {
     return player.hasData(HemoAttachmentTypes.UNSTAINED_PROGRESS)
             && player.getData(HemoAttachmentTypes.UNSTAINED_PROGRESS).hasBegunPurification();
+}
+
+/**
+ * Whether the player's Unstained state blocks Harbinger progress ({@code UnstainedAccessRules.blocksHarbingerProgress});
+ * a player with no Unstained progress yet is not blocked, and none is created.
+ */
+public static boolean blocksHarbingerProgress(Player player) {
+    return player.hasData(HemoAttachmentTypes.UNSTAINED_PROGRESS)
+            && com.vincenthuto.hemomancy.common.capability.player.unstained.UnstainedAccessRules
+                    .blocksHarbingerProgress(player.getData(HemoAttachmentTypes.UNSTAINED_PROGRESS));
 }
 
 public static Optional<IUnstainedProgress> getUnstainedProgress(Entity entity) {

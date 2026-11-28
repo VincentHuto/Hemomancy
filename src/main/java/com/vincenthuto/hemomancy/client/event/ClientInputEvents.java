@@ -125,10 +125,10 @@ public final class ClientInputEvents {
         if (KeyMappings.cycleSelectedManip.consumeClick()) {
             PacketHandler.sendToServer(new ChangeSelectedManipPacket(HLClientUtils.getPartialTicks()));
         }
-        if (KeyMappings.bloodVerb.consumeClick()) {
-            PacketHandler.sendToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.BloodVerbKeyPacket.INSTANCE);
-        }
         ManipulationChargeInput.tick();
+        MovesetMoveInput.tick();
+        MovesetFlickInput.tick();
+        OpenGripInput.tick();
         handleStrandSnap();
         if (KeyMappings.useStillArt.consumeClick()) {
             Minecraft mc = Minecraft.getInstance();
@@ -140,20 +140,20 @@ public final class ClientInputEvents {
     }
 
     /**
-     * The tap: left click with a lash selected on a held Projection tool, nothing being channelled, and the crosshair
-     * on open air or a creature. The click is the lash's, so vanilla's swing and attack are cancelled. A click on a
-     * block, on a body that is no creature, or on a creature while the tool is in the off hand and the main hand holds
-     * something is left to vanilla ({@code LashRules.clickStaysVanilla}). One empty payload per click; the server decides.
+     * The light strike: left click with the Living Staff in the weapon grip, nothing being held, and the crosshair on
+     * open air or a creature (blood moveset, stage 1). The click is the moveset's, so vanilla's swing and attack are
+     * cancelled. A click on a block (it still mines) or on a body that is no creature is left to vanilla
+     * ({@code LashRules.clickStaysVanilla}). One empty payload per click; the server decides.
      */
     @SubscribeEvent
     public static void onLashTap(InputEvent.InteractionKeyMappingTriggered event) {
         if (!event.isAttack()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) return;
-        if (com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandService.tapLash(mc.player) == null) return;
-        // The hand that holds the tool throws the lash: it swings, as it would for any strike.
-        boolean main = com.vincenthuto.hemomancy.common.manipulation.verb.VerbChannel.verbOf(mc.player, mc.player.getMainHandItem())
-                .orElse(null) == com.vincenthuto.hemomancy.common.manipulation.verb.Verb.PROJECT;
+        if (mc.player == null || mc.screen != null || mc.player.isUsingItem()) return;
+        if (!com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.weaponGrip(mc.player)
+                || com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.light(mc.player).isEmpty()) return;
+        // The weapon grip is the main hand's: it swings, as it would for any strike.
+        boolean main = true;
         net.minecraft.world.phys.HitResult aimed = mc.hitResult;
         boolean onEntity = aimed instanceof net.minecraft.world.phys.EntityHitResult;
         if (com.vincenthuto.hemomancy.common.manipulation.verb.strand.LashRules.clickStaysVanilla(
@@ -166,8 +166,12 @@ public final class ClientInputEvents {
         PacketHandler.sendToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.LashTapPacket.INSTANCE);
     }
 
-    /** Whether the Sculpting the local player is channelling answers the attack button (a strand, a dome, an ice hand). */
+    /**
+     * Whether the Sculpting the local player is holding answers the attack button (a strand, a dome, an ice hand): the
+     * weapon grip's heavy only, since in the open grip the attack button is Absorption.
+     */
     private static boolean channelTakesAccent(Player player) {
+        if (!com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.weaponGrip(player)) return false;
         return com.vincenthuto.hemomancy.common.manipulation.verb.VerbChannel.channelling(player)
                 .flatMap(verb -> com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher.selected(player, verb))
                 .map(selected -> selected.sculpting().takesAccent()).orElse(false);

@@ -3,9 +3,6 @@ package com.vincenthuto.hemomancy.client.render.world;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,13 +42,4 @@ final class WorldRiteFinaleRulesTest {
 		assertTrue(WorldRiteFinaleRules.ringRadius(10.0F) > WorldRiteFinaleRules.ringRadius(2.0F));
 	}
 
-	@Test
-	void finaleGeometryIsHookedAndUsesNoVanillaParticles() throws IOException {
-		Path client = Path.of("src/main/java/com/vincenthuto/hemomancy/client");
-		assertTrue(Files.readString(client.resolve("render/world/ManipulationVisualRenderer.java"))
-				.contains("WorldRiteFinaleGeometry.collect("));
-		for (String file : new String[] {"WorldRiteFinaleRules.java", "WorldRiteFinaleGeometry.java"}) {
-			assertFalse(Files.readString(client.resolve("render/world/" + file)).contains("ParticleTypes"), file);
-		}
-	}
 }

@@ -9,7 +9,31 @@ public final class LivingFlailRules {
 	public static final int ORBIT_ACCELERATION_TICKS = 30;
 	public static final double CHARGING_MOVEMENT_SCALE = 0.5D;
 
+	/**
+	 * The thrown head's finisher (weapon forms, 2026-11-28): a Set body (three Rime or more) in the impact shatters,
+	 * spending its Rime, for this much, this much more at full charge, and this much more a level past three. The head's
+	 * own ability, as its projectile carries it.
+	 */
+	public static final String FLAIL_ABILITY = "living_flail";
+	public static final float SHATTER_BASE = 5.0F, SHATTER_PER_CHARGE = 4.0F, SHATTER_PER_LEVEL = 1.5F;
+	/** The shatter's cue: its reach from this base, this much more a level, and its life. */
+	public static final double SHATTER_RADIUS_BASE = 0.8D, SHATTER_RADIUS_PER_LEVEL = 0.15D;
+	public static final int SHATTER_VISUAL_TICKS = 24;
+
 	private LivingFlailRules() {
+	}
+
+	/** The shatter's bonus on a body with {@code rimeLevels} hit at {@code charge}; 0 when it is not Set. */
+	public static float shatterDamage(int rimeLevels, float charge) {
+		if (rimeLevels < com.vincenthuto.hemomancy.common.damage.SchoolStateRules.FINISHER_LEVELS) return 0.0F;
+		int past = Math.min(rimeLevels, com.vincenthuto.hemomancy.common.damage.SchoolStateRules.MAX_LEVELS)
+				- com.vincenthuto.hemomancy.common.damage.SchoolStateRules.FINISHER_LEVELS;
+		return SHATTER_BASE + SHATTER_PER_CHARGE * Mth.clamp(charge, 0.0F, 1.0F) + SHATTER_PER_LEVEL * past;
+	}
+
+	/** The shatter cue's reach for {@code rimeLevels} spent. */
+	public static double shatterRadius(int rimeLevels) {
+		return SHATTER_RADIUS_BASE + SHATTER_RADIUS_PER_LEVEL * Math.max(0, rimeLevels);
 	}
 
 	public static float charge(int usedTicks) {

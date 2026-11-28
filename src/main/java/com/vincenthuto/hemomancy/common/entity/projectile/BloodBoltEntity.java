@@ -1,6 +1,5 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
-import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.google.common.collect.Sets;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
@@ -9,10 +8,7 @@ import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.TemperWeaponHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingCrossbowItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingCrossbowChainRules;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
-import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
-import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.Discharge;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisLightningEffects;
 import com.vincenthuto.hutoslib.client.HlClientTickHandler;
@@ -46,7 +42,6 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -54,7 +49,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
 
 public class BloodBoltEntity extends AbstractArrow implements CombatWeaponCarrierProjectile {
@@ -212,57 +206,20 @@ public class BloodBoltEntity extends AbstractArrow implements CombatWeaponCarrie
 	}
 
 	public void chainFrom(LivingEntity directTarget, float initialDamage) {
+		chainFrom(directTarget, initialDamage, 0);
+	}
+
+	/**
+	 * Runs the Living Crossbow's chain once from {@code directTarget}. {@code directDisrupted} is the Disrupted the struck
+	 * body carried before this bolt landed (read by {@code LivingCrossbowCombatEvents}); the finisher spends it for hops.
+	 */
+	public void chainFrom(LivingEntity directTarget, float initialDamage, int directDisrupted) {
 		if (hasChained || !(this.level() instanceof ServerLevel level)
 				|| !(this.getOwner() instanceof LivingEntity owner)
 				|| !(this.combatWeaponItem.getItem() instanceof LivingCrossbowItem)) return;
 		hasChained = true;
-		SchoolHitContext chainHit = SchoolHitContext.direct(Hemomancy.rloc("living_crossbow_chain"),
-				EnumBloodTemper.DUCTILIS,
-				TemperWeaponHelper.getWeaponSecondaryTemper(this.combatWeaponItem).orElse(null), owner)
-				.withApplication(10, 1);
-		try (var scope = SchoolDamage.scope(chainHit, owner)) {
-			Discharge discharge = new Discharge();
-			discharge.suppressReactiveArcs();
-			Set<java.util.UUID> visited = new java.util.HashSet<>();
-			visited.add(owner.getUUID());
-			visited.add(directTarget.getUUID());
-			LivingEntity previous = directTarget;
-			for (int hop = 0; hop < LivingCrossbowChainRules.MAX_HOPS; hop++) {
-				LivingEntity next = nextChainTarget(level, owner, previous, visited);
-				if (next == null) break;
-				visited.add(next.getUUID());
-				DuctilisLightningEffects.conductiveArc(previous, next, hop);
-				float damage = LivingCrossbowChainRules.damageForHop(initialDamage, hop);
-				next.hurt(SchoolDamage.attributed(level.damageSources().magic(), chainHit, owner), damage);
-				previous = next;
-			}
-			discharge.finishChain(level.getGameTime());
-		}
-	}
-
-	@Nullable
-	private LivingEntity nextChainTarget(ServerLevel level, LivingEntity owner, LivingEntity previous,
-			Set<java.util.UUID> visited) {
-		AABB bounds = previous.getBoundingBox().inflate(LivingCrossbowChainRules.HOP_RANGE);
-		List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, bounds,
-				target -> canChainTo(owner, target));
-		List<LivingCrossbowChainRules.Candidate> candidates = entities.stream().map(target -> {
-			Vec3 eye = target.getEyePosition();
-			return new LivingCrossbowChainRules.Candidate(target.getUUID(), eye.x, eye.y, eye.z,
-					true, previous.hasLineOfSight(target));
-		}).toList();
-		Vec3 source = previous.getEyePosition();
-		LivingCrossbowChainRules.Candidate selected = LivingCrossbowChainRules.nextHop(candidates,
-				source.x, source.y, source.z, visited);
-		if (selected == null) return null;
-		return entities.stream().filter(entity -> entity.getUUID().equals(selected.id())).findFirst().orElse(null);
-	}
-
-	private static boolean canChainTo(LivingEntity owner, LivingEntity target) {
-		if (target == owner || !target.isAlive() || target.isSpectator()
-				|| owner.isAlliedTo(target) || target.isAlliedTo(owner)) return false;
-		return !(owner instanceof net.minecraft.world.entity.player.Player player)
-				|| ManipulationCombatHelper.canHarm(player, target);
+		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingCrossbowChain.run(level, owner,
+				this.combatWeaponItem, directTarget, initialDamage, directDisrupted);
 	}
 
 	@Override

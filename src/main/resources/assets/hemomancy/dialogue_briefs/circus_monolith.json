@@ -115,6 +115,10 @@
   "about": "narration of the figure in the rafters looking through the player and refusing to take shape for them yet",
   "tone": "eerie, withholding"
  },
+ "hemomancy.circus.ringmaster.unstained": {
+  "about": "the Ringmaster turning away an Unstained visitor in one cold line, as a barker with nothing to sell them; also the line the Trade box shows them. Liberation's attention act and finale still sit under it",
+  "tone": "cold, curt, frank; no hint, no apology"
+ },
  "hemomancy.circus.school.ask_aftermath": {
   "about": "asking a professor what happens to the school after the final act",
   "tone": "curious"
@@ -191,6 +195,10 @@
   "about": "the acrobat saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
  },
+ "hemomancy.circus.school.circus_acrobat.status.unstained": {
+  "about": "the Acrobat turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Acrobat's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
+ },
  "hemomancy.circus.school.circus_acrobat.testimony": {
   "about": "the Acrobat testifying from the rigging that an understudy climbed down from the loft and then had no name in the next program, and that the wrong audience watched the performers' hands the whole time, never the act",
   "tone": "light, wry, grave"
@@ -250,6 +258,10 @@
  "hemomancy.circus.school.circus_beast_tamer.status.practical": {
   "about": "the beast tamer saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
+ },
+ "hemomancy.circus.school.circus_beast_tamer.status.unstained": {
+  "about": "the Beast Tamer turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Beast Tamer's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
  },
  "hemomancy.circus.school.circus_beast_tamer.testimony": {
   "about": "the Beast Tamer testifying that as someone who counts mouths they noticed three names dropped from the traveling roster while their rations kept appearing on the pavilion account, and telling the player to read the tally copied in the loft as more honest than any stage farewell",
@@ -311,6 +323,10 @@
   "about": "the fire eater saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
  },
+ "hemomancy.circus.school.circus_fire_eater.status.unstained": {
+  "about": "the Fire Breather turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Fire Breather's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
+ },
  "hemomancy.circus.school.circus_fire_eater.testimony": {
   "about": "the Fire Breather giving an ordered account: first the three understudies rehearsing ordinary entrances, later the Ringmaster calling their absence a change in casting, and between the two they never saw the understudies leave the grounds",
   "tone": "measured, counting, grave"
@@ -370,6 +386,10 @@
  "hemomancy.circus.school.circus_knife_thrower.status.practical": {
   "about": "the knife thrower saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
+ },
+ "hemomancy.circus.school.circus_knife_thrower.status.unstained": {
+  "about": "the Dagger Thrower turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Dagger Thrower's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
  },
  "hemomancy.circus.school.circus_knife_thrower.testimony": {
   "about": "the Dagger Thrower testifying that the wrong audience applauded a puppet's bow but ignored a performer because they wanted obedience not craft, then telling the player to get the Stilt Walker's side too and prove they can focus without giving up control",
@@ -431,6 +451,10 @@
   "about": "the stilt walker saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
  },
+ "hemomancy.circus.school.circus_stilt_walker.status.unstained": {
+  "about": "the Stilt Walker turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Stilt Walker's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
+ },
  "hemomancy.circus.school.circus_stilt_walker.testimony": {
   "about": "the Stilt Walker testifying that the wrong audience could not tell an act from a command and the understudies had stopped choosing their own entrances well before they vanished, pointing the player to the Dagger Thrower who was down among them, then asking the player to show attention spent protecting somebody",
   "tone": "calm, watchful, grave"
@@ -491,6 +515,10 @@
   "about": "the strongman saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
  },
+ "hemomancy.circus.school.circus_strongman.status.unstained": {
+  "about": "the Strongman turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Strongman's Chamber ordeal",
+  "tone": "cold, curt; no hint, no apology"
+ },
  "hemomancy.circus.school.circus_strongman.testimony": {
   "about": "the Strongman recalling being told the understudies were on a traveling engagement while their luggage stayed under the beds, challenging the player to repeat that lie and telling them to go look at those rooms",
   "tone": "gruff, blunt, grave"
@@ -534,6 +562,10 @@
  "hemomancy.circus.school.circus_threadkeeper.status.preparation": {
   "about": "the threadkeeper saying Crossbars, Filaments, inspections and reports are entered at the Threadhouse and the final act is the Ringmaster's",
   "tone": "in the professor's own voice"
+ },
+ "hemomancy.circus.school.circus_threadkeeper.status.unstained": {
+  "about": "the Threadkeeper turning away an Unstained visitor in one cold line, as a clerk who opens no account for them; also the line the Trade box shows them. The Missing Understudy report is still filed under it",
+  "tone": "cold, curt, clerical; no hint, no apology"
  },
  "hemomancy.circus.school.circus_threadkeeper.testimony": {
   "about": "the Threadkeeper listing two open items: the wrong audience closes on the Stilt Walker's and Dagger Thrower's accounts with both practicals passed, and the missing understudy closes on the abandoned stage record, loft account, quarters letter, carousel tally and the Retired Understudy's testimony, promising to close both when given the facts",
@@ -594,6 +626,10 @@
  "hemomancy.circus.school.circus_understudy.status.practical": {
   "about": "the understudy saying the player knows the shape and should call it on their own Crossbar for the practical in this professor's ring",
   "tone": "in the professor's own voice"
+ },
+ "hemomancy.circus.school.circus_understudy.status.unstained": {
+  "about": "the Retired Understudy turning away an Unstained visitor in one cold line: the troupe teaches, trades and talks with none of them; also the line the Trade box shows them and the refusal at Retired Understudy's Chamber ordeal; their testimony, which Liberation needs, is still given under it",
+  "tone": "cold, curt; no hint, no apology"
  },
  "hemomancy.circus.school.circus_understudy.testimony": {
   "about": "the Retired Understudy identifying the three entries as the missing understudies whose cues they knew, insisting nobody left those beds to tour, saying the stage program, loft account and quarters tell one story and the carousel tally tells the ending: they are what the Ringmaster made of them",
@@ -1380,7 +1416,7 @@
   "tone": "heavy, instructive"
  },
  "hemomancy.monolith.counsel.complete_vigil": {
-  "about": "the Monolith's counsel, telling the player to summon a recruited Vicar to the Fane with their ancestral ledger, give them a rite station for the Covenant Vigil, and keep them there to the end, since an interrupted vigil earns nothing",
+  "about": "the Monolith's counsel naming the Covenant Vigil's helper as a member of the line or a successor of it, saying the outpost keeps its own people pledged or not, telling the player to set the helper at a rite station and keep them to the end, and that one alone raises a successor first; an interrupted vigil earns nothing",
   "tone": "heavy, instructive"
  },
  "hemomancy.monolith.counsel.found_bloodline": {
@@ -1400,7 +1436,7 @@
   "tone": "heavy, instructive"
  },
  "hemomancy.monolith.counsel.perform_hematic_order_rite": {
-  "about": "the Monolith's counsel, saying the player came back, sat and kept the Vigil, that it felt each, and telling them to perform the Rite of the Hematic Order",
+  "about": "the Monolith's counsel, saying the player came back, sat and kept the Vigil, that it felt each, telling them to perform the Rite of the Hematic Order, and that one helper holds a station again",
   "tone": "heavy, instructive"
  },
  "hemomancy.monolith.counsel.press_further": {

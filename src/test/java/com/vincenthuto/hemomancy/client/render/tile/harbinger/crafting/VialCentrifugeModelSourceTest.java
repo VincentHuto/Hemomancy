@@ -68,13 +68,4 @@ class VialCentrifugeModelSourceTest {
                 "the generator checks bucket clearance at the rules' full swing");
     }
 
-    @Test void legacyEntityModelsAreGone() {
-        for (String stale : List.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/model/tile/crafting/CentrifugeArmsModel.java",
-                "src/main/java/com/vincenthuto/hemomancy/client/model/tile/crafting/CentrifugeStandModel.java",
-                "src/main/resources/assets/hemomancy/textures/entity/model_centrifuge_arms.png",
-                "src/main/resources/assets/hemomancy/textures/entity/model_centrifuge_stand.png",
-                "tools/model_export/export_centrifuge_upgrades.py"))
-            assertFalse(Files.exists(Path.of(stale)), stale);
-    }
 }

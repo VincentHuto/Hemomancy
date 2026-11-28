@@ -16,6 +16,11 @@ import com.vincenthuto.hemomancy.common.init.SkillPointInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.morphling.IEquippedMorphling;
 import com.vincenthuto.hemomancy.common.item.harbinger.morphlings.IMorphling;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetDispatcher;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -132,6 +137,24 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 		if (!(pLivingEntity instanceof Player player)) {
 			return;
 		}
+		// Another player's hold on this client is their server's to end: this client keeps no record of it, so the check
+		// below would stop the use their trackers draw. A weapon-grip hold runs nothing here.
+		boolean onlooker = Moveset.onlooker(player);
+		if (onlooker && Moveset.weaponGrip(player)) return;
+		// A hold begun in one grip ends when the grip, or the Staff in the main hand, no longer matches it.
+		if (!onlooker && MovesetHolds.holding(player) != Moveset.weaponGrip(player)) {
+			player.stopUsingItem();
+			return;
+		}
+		if (MovesetHolds.holding(player)) {
+			// The weapon grip runs its held slot and nothing else: no rite, Saint, Will, machine, ground or stain.
+			VerbChannel.applyMovement(player);
+			if (player instanceof ServerPlayer serverPlayer) {
+				SculptingDispatcher.Result held = MovesetDispatcher.runHeld(serverPlayer);
+				recordUtilityBloodHandled(player, held.bloodPaid(), held.bloodPaid());
+			}
+			return;
+		}
 		// The staff channels the player's active verb (CL-2), whatever is selected.
 		Verb verb = VerbChannel.activeVerb(player);
 		VerbChannel.applyMovement(player);
@@ -208,6 +231,11 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 		if (entity instanceof Player player)
 			com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.EngramTracing.end(player);
 		if (entity instanceof ServerPlayer player) SculptingSessions.end(player, true);
+		if (entity instanceof Player player && MovesetHolds.holding(player)) {
+			MovesetSlot slot = MovesetHolds.held(player);
+			MovesetHolds.end(player);
+			if (slot == MovesetSlot.GUARD && player instanceof ServerPlayer serverPlayer) GuardService.lower(serverPlayer);
+		}
 	}
 
 	@Override
@@ -224,9 +252,12 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 				player.awardStat(Stats.ITEM_USED.get(this));
 				return;
 			}
-			// The staff always channels a verb now; a tap that moved no blood calls the Primal Morphling instead.
+			// In the open grip a use-button tap that moved no blood calls the Primal Morphling (an attack-button tap is
+			// Absorption's); in the weapon grip a tap is a strike.
 			int held = getUseDuration(stack, player) - timeLeft;
-			if (player instanceof ServerPlayer serverPlayer && !player.isCrouching() && held <= MORPHLING_TAP_TICKS) {
+			if (player instanceof ServerPlayer serverPlayer && !MovesetHolds.holding(player) && !Moveset.weaponGrip(player)
+					&& VerbChannel.activeVerb(player) == Verb.PROJECT
+					&& !player.isCrouching() && held <= MORPHLING_TAP_TICKS) {
 				usePrimalMorphling(serverPlayer, HemoCapabilityAccess.getEquippedMorphling(player), stack, worldIn);
 			}
 		}
@@ -288,21 +319,50 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
 		ItemStack stack = playerIn.getItemInHand(handIn);
+		boolean weapon = handIn == InteractionHand.MAIN_HAND && Moveset.weaponGrip(playerIn);
+		// Every press starts clean: a hold left over from a death or a lost stop never outlives its use.
+		MovesetHolds.end(playerIn);
 		if (playerIn.isShiftKeyDown()) {
-			// A sneaking press on the weaver's own engram cuts a lane back; anywhere else the staff stays idle.
+			// A sneaking press on the weaver's own engram cuts a lane back; in the weapon grip it raises the guard; in the
+			// open grip it pours plainly (blood moveset, stage 2: no memory answers unasked while the player sneaks).
+			// Anywhere else the staff stays idle.
 			if (com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.EngramTracing.begin(playerIn, true)) {
 				playerIn.swing(handIn);
 				return InteractionResultHolder.sidedSuccess(stack, worldIn.isClientSide);
 			}
-			return InteractionResultHolder.pass(stack);
+			if (weapon) return beginHold(worldIn, playerIn, handIn, stack, MovesetSlot.GUARD);
+			if (handIn != InteractionHand.MAIN_HAND || !Moveset.openGrip(playerIn)) return InteractionResultHolder.pass(stack);
+			return beginOpenUse(worldIn, playerIn, handIn, stack);
 		}
 		if (com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.EngramTracing.begin(playerIn, false)) {
 			playerIn.startUsingItem(handIn);
 			return InteractionResultHolder.consume(stack);
 		}
-		if (!worldIn.isClientSide && isPlantingStaff(playerIn)) return InteractionResultHolder.fail(stack);
-		playerIn.startUsingItem(handIn);
-		if (!worldIn.isClientSide) clearUtilityBloodHandled(playerIn);
+		if (weapon) return beginHold(worldIn, playerIn, handIn, stack, MovesetSlot.HEAVY);
+		return beginOpenUse(worldIn, playerIn, handIn, stack);
+	}
+
+	/** A use that channels the active verb (the open grip, or the Staff in the off hand). */
+	private InteractionResultHolder<ItemStack> beginOpenUse(Level level, Player player, InteractionHand hand, ItemStack stack) {
+		if (!level.isClientSide && isPlantingStaff(player)) return InteractionResultHolder.fail(stack);
+		player.startUsingItem(hand);
+		if (!level.isClientSide) clearUtilityBloodHandled(player);
+		return InteractionResultHolder.consume(stack);
+	}
+
+	/**
+	 * A weapon-grip hold (blood moveset, stage 1): a plain press holds the heavy, a sneaking press the guard. The plain
+	 * guard goes up at once when no kit fills the slot; a kit's guard is a held move like the heavy.
+	 */
+	private InteractionResultHolder<ItemStack> beginHold(Level level, Player player, InteractionHand hand, ItemStack stack,
+			MovesetSlot slot) {
+		if (!level.isClientSide && isPlantingStaff(player)) return InteractionResultHolder.fail(stack);
+		MovesetHolds.begin(player, slot);
+		player.startUsingItem(hand);
+		if (player instanceof ServerPlayer serverPlayer) {
+			clearUtilityBloodHandled(player);
+			if (slot == MovesetSlot.GUARD && Moveset.held(player, MovesetSlot.GUARD).isEmpty()) GuardService.raise(serverPlayer);
+		}
 		return InteractionResultHolder.consume(stack);
 	}
 
@@ -417,9 +477,11 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 		return isLivingStaffVerbUse(living, stack, Verb.PROJECT);
 	}
 
+	/** A verb channel through the Staff: never a weapon-grip hold, which pours no stream (blood moveset, stage 1). */
 	private static boolean isLivingStaffVerbUse(LivingEntity living, ItemStack stack, Verb verb) {
 		return stack.getItem() instanceof LivingStaffItem
 				&& living.isUsingItem()
+				&& !(living instanceof Player player && Moveset.weaponGrip(player))
 				&& VerbChannel.verbOf(living, stack).map(channelled -> channelled == verb).orElse(false);
 	}
 

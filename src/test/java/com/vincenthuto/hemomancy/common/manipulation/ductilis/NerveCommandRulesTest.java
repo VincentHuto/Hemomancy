@@ -9,6 +9,14 @@ class NerveCommandRulesTest {
     @Test void modesAreDistinct() {
         assertTrue(rebuke(REBUKE));
         assertFalse(rebuke(IMPRESS));
+        assertFalse(rebuke(READ), "the Command's read is no seizure");
+        assertTrue(read(READ));
+        assertFalse(read(REBUKE));
+    }
+
+    @Test void theReadGlowsAsItsImpulseLandsAndStaysSoft() {
+        assertTrue(readGlow(0) < readGlow(IMPULSE_TICKS - 2));
+        assertTrue(readGlow(40) >= 0.35 && readGlow(40) < readGlow(IMPULSE_TICKS - 2));
     }
 
     @Test void impulseLandsThenFades() {

@@ -85,6 +85,11 @@ public final class MaterialsData {
                 "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.mnemonic_reliquary.get()),
                 true, UnlockPredicate.minDegree(3)));
 
+        list.add(new MaterialEntry("staff_cradle", "block.hemomancy.staff_cradle",
+                "material.hemomancy.staff_cradle.desc",
+                "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.staff_cradle.get()),
+                true, UnlockPredicate.minDegree(3)));
+
         list.add(new MaterialEntry("ghastly_alembic", "block.hemomancy.ghastly_alembic",
                 "material.hemomancy.ghastly_alembic.desc",
                 "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.ghastly_alembic.get()),

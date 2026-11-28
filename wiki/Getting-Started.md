@@ -282,14 +282,15 @@ Right-click an NPC to open its dialogue. Most NPCs open on four boxes:
 - **Conversation**: one card per thing to talk about. A card with the lore glyph is lore, and its dot stays until you've read it.
 - **Trade**: the NPC's want cards. Each card names what they want (an item, blood, or a house's custom) and what they give for it.
 
-The outpost Harbingers also teach the everyday work of blood as lore cards under Conversation: the Hermit the two verbs and what spilled blood draws, the Vicar the verb key, the day, the world's count and keeping creatures, the Alchemist living blood, fed ground, Temper, reading a creature and strain beds, the Mnemonist Sculptings, strands and the ground memories, the Artificer hot gouge runs, the Staff, the strand skills and climbing, and the Vein-Mason (from the fourth Degree) ground marks, carried crossings and walls. Asking any question in a lesson opens its Liber pages.
+The outpost Harbingers also teach the everyday work of blood as lore cards under Conversation: the Hermit the two verbs and what spilled blood draws, the Vicar the wheel's inner ring, the day, the world's count and keeping creatures, the Alchemist living blood, fed ground, Temper, reading a creature and strain beds, the Mnemonist Sculptings, strands and the ground memories, the Artificer hot gouge runs, the Staff, the strand skills and climbing, and the Vein-Mason (from the fourth Degree) ground marks, carried crossings and walls. Asking any question in a lesson opens its Liber pages.
 
 Click a card to see which of your stacks would pay it. NPCs appraise what you offer: a badly worn or empty offering is refused, and a fine one can earn more. Nothing is taken unless the whole trade goes through, including room for what you get. Trading builds rapport with that one NPC, which opens better cards and more Conversation lines. The Unstained won't trade with a Harbinger at the first Degree or above. The Brined Court never sells: its cards are its customs, and they earn standing. A trade never teaches a manipulation or counts as a step on either path.
 
 ### Keybinds (Default)
 - **`R`**: Use the selected manipulation
 - **`C`**: Cycle known manipulations
-- **`Y`**: Blood Verb (conjure the cell hand, switch Projection and Absorption)
+- **`G`**: flick the Living Staff into the weapon form of the Temper set at the Staff Cradle, and back
+- **`X`** (the wheel): its inner ring sets your verb, conjures and turns the cell hand, and changes the Staff's grip
 - **`J`**: Blood Formation; **`K`**: bloodcraft (start a Blood Structure or rite)
 - **`N`**: Morphling Jar; **`H`**: open or close the worn gourd
 - **`B`**: charm slot; **`X`**: vascular charm menu; **`V`**: drop a blood ball

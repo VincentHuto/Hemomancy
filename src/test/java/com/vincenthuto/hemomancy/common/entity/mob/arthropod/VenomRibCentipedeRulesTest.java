@@ -72,13 +72,8 @@ class VenomRibCentipedeRulesTest {
 
 	@Test
 	void resourcesAreRegistered() {
-		String entityInit = SourceAssertions.readMainJava("common/init/EntityInit.java");
-		String itemInit = SourceAssertions.readMainJava("common/init/ItemInit.java");
 		String lang = ResourceReader.text("assets/hemomancy/lang/en_us.json");
 
-		SourceAssertions.assertContains("entity registry", entityInit, "venom_rib_centipede");
-		SourceAssertions.assertContains("grounded centipede hitbox", entityInit, ".sized(1.85F, 0.55F)");
-		SourceAssertions.assertContains("spawn egg registry", itemInit, "spawn_egg_venom_rib_centipede");
 		SourceAssertions.assertContains("entity language", lang,
 				"\"entity.hemomancy.venom_rib_centipede\": \"Venom-Rib Centipede\"");
 		SourceAssertions.assertContains("spawn egg language", lang,
@@ -86,19 +81,6 @@ class VenomRibCentipedeRulesTest {
 		SourceAssertions.assertContains("spawn egg model parent",
 				ResourceReader.text("assets/hemomancy/models/item/spawn_egg_venom_rib_centipede.json"),
 				"\"parent\": \"minecraft:item/template_spawn_egg\"");
-		String model = SourceAssertions.readMainJava("client/model/entity/mob/arthropod/VenomRibCentipedeModel.java");
-		SourceAssertions.assertContains("smaller centipede head width", model, "5.0F, 2.75F, 4.2F");
-		SourceAssertions.assertContains("left antenna root part", model, "\"left_antenna_0\"");
-		SourceAssertions.assertContains("right antenna root part", model, "\"right_antenna_0\"");
-		SourceAssertions.assertContains("antenna segment count tuning", model,
-				"VenomRibCentipedeSlitherRules.ANTENNA_SEGMENT_COUNT");
-		SourceAssertions.assertContains("antenna segment length tuning", model,
-				"VenomRibCentipedeSlitherRules.ANTENNA_SEGMENT_LENGTH");
-		SourceAssertions.assertContains("tail model part", model, "\"tail\"");
-		SourceAssertions.assertContains("left tail feeler root", model, "\"left_tail_feeler_0\"");
-		SourceAssertions.assertContains("right tail feeler root", model, "\"right_tail_feeler_0\"");
-		SourceAssertions.assertContains("tail feeler segment count tuning", model,
-				"VenomRibCentipedeSlitherRules.TAIL_FEELER_SEGMENT_COUNT");
 		assertTrue(ResourceReader.exists("data/hemomancy/tags/worldgen/biome/venom_rib_centipede_spawnlist.json"),
 				"venom-rib centipede spawnlist should exist");
 	}

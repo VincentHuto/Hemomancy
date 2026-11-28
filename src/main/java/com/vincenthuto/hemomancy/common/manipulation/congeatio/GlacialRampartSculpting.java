@@ -1,7 +1,11 @@
 package com.vincenthuto.hemomancy.common.manipulation.congeatio;
 
+import com.vincenthuto.hemomancy.common.damage.SchoolState;
+import com.vincenthuto.hemomancy.common.damage.SchoolStates;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.HeldReadiness;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveReadiness;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SweepTrail;
@@ -31,14 +35,23 @@ import java.util.Set;
  * cast's does, sooner when the pulse ran dry. Aimed at the wall's own ice it raises nothing new, so the wall never
  * creeps back toward the player, and keeps that stretch standing instead. The R cast (an aimed wall, or a crouched
  * bastion) is unchanged.
+ *
+ * <p>As Congeatio's school guard (blood moveset, stage 3) each column it raises lays a Rime level on every body beside it
+ * that the caster may harm, so a wall swept across a charging pack chills the front of it. The Rime build limit holds.
  */
-public final class GlacialRampartSculpting implements VerbSculpting {
+public final class GlacialRampartSculpting implements VerbSculpting, HeldReadiness {
 	public static final double BLOOD_PER_PULSE = 12.0D;
 	public static final int CADENCE = 5;
 	public static final double REACH_SCALE = 1.5D;
 	public static final int HEIGHT = 3;
 	/** A sweep is joined up across at most this many cells. */
 	public static final int JOIN = 3;
+	/**
+	 * Each column raised chills what stands beside it (blood moveset, stage 3): every body the caster may harm within this
+	 * many blocks of the column takes a Rime level, for this long.
+	 */
+	public static final double CHILL_REACH = 1.5D;
+	public static final int CHILL_RIME_TICKS = 120;
 
 	@Override
 	public Set<VerbTargetKind> wants() {
@@ -51,6 +64,18 @@ public final class GlacialRampartSculpting implements VerbSculpting {
 		if (!(target instanceof VerbTarget.Block block) || StrandSculpting.takesBlood(player.level(), block)) return false;
 		return block.state().is(BlockInit.frozen_cruor.get()) || room(player.level(), base(block));
 	}
+
+	/**
+	 * The owner's decision, 2026-11-27: the rampart answers only a block face aimed in reach with room before it (or
+	 * Frozen Cruor); "aim at a block" otherwise, when the plain block stands in. The same reading as {@link #claims}.
+	 */
+	@Override
+	public MoveReadiness readiness(Player player, boolean claimsAim) {
+		return MoveReadiness.unless(claimsAim, AIM_AT_A_BLOCK);
+	}
+
+	/** The HUD's reason while no face the wall may rise from is aimed at. */
+	public static final String AIM_AT_A_BLOCK = "aim_at_a_block";
 
 	/** The cell in front of the struck face, where the column starts. */
 	static BlockPos base(VerbTarget.Block block) {
@@ -83,11 +108,14 @@ public final class GlacialRampartSculpting implements VerbSculpting {
 		}
 		int raised = 0;
 		for (BlockPos cell : SweepTrail.sweep(player, this, base(block), JOIN)) {
+			int column = 0;
 			for (int dy = 0; dy < HEIGHT; dy++) {
 				BlockPos at = cell.above(dy);
 				if (!room(level, at) || occupied(level, player, at)) continue;
-				if (TemporaryIceManager.placeFor(player, at, BlockInit.frozen_cruor.get().defaultBlockState(), lifetime)) raised++;
+				if (TemporaryIceManager.placeFor(player, at, BlockInit.frozen_cruor.get().defaultBlockState(), lifetime)) column++;
 			}
+			if (column > 0) chill(level, player, cell);
+			raised += column;
 		}
 		if (raised > 0) {
 			level.playSound(null, base(block), SoundEvents.GLASS_PLACE, SoundSource.PLAYERS, 0.8F, 0.6F);
@@ -107,6 +135,17 @@ public final class GlacialRampartSculpting implements VerbSculpting {
 		return kept;
 	}
 
+	/** A column raised from {@code cell} lays a Rime level on every body beside it the caster may harm. */
+	static int chill(ServerLevel level, ServerPlayer player, BlockPos cell) {
+		AABB beside = new AABB(cell).expandTowards(0.0D, HEIGHT - 1, 0.0D).inflate(CHILL_REACH);
+		int chilled = 0;
+		for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, beside,
+				body -> body != player && body.isAlive() && ManipulationCombatHelper.canHarm(player, body))) {
+			if (SchoolStates.apply(player, body, SchoolState.RIME, CHILL_RIME_TICKS, 1)) chilled++;
+		}
+		return chilled;
+	}
+
 	/** Whether a living body stands in the cell, the caster's own included. */
 	static boolean occupied(Level level, Player caster, BlockPos cell) {
 		AABB box = new AABB(cell);
@@ -122,6 +161,12 @@ public final class GlacialRampartSculpting implements VerbSculpting {
 	@Override
 	public int cadence() {
 		return CADENCE;
+	}
+
+	/** The wall is a guard: its first course rises on the tick the guard is raised, whatever was pulsed before (BM-86). */
+	@Override
+	public boolean opensAtOnce(ServerPlayer player) {
+		return true;
 	}
 
 	@Override

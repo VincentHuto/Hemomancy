@@ -89,11 +89,16 @@ public final class HeldWeaponPose {
         HumanoidArm arm = event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
         PoseStack poses = event.getPoseStack();
         poses.pushPose();
-        if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == event.getHand()
-                && event.getItemStack().getUseAnimation() == UseAnim.BOW)
-            applyBowDrawTransform(poses, player, arm, event.getItemStack(), event.getEquipProgress(), event.getPartialTick());
-        else
-            LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, event.getEquipProgress(), event.getSwingProgress());
+        // The open grip's hold is the same transform the Staff's hand extension draws it with.
+        boolean openGrip = com.vincenthuto.hemomancy.client.player.StaffGripPose.applyFirstPerson(poses, player, arm,
+                event.getItemStack(), event.getPartialTick(), event.getEquipProgress(), event.getSwingProgress());
+        if (!openGrip) {
+            if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == event.getHand()
+                    && event.getItemStack().getUseAnimation() == UseAnim.BOW)
+                applyBowDrawTransform(poses, player, arm, event.getItemStack(), event.getEquipProgress(), event.getPartialTick());
+            else
+                LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, event.getEquipProgress(), event.getSwingProgress());
+        }
         POSES.put(new Key(player.getUUID(), arm), new Posed(new Matrix4f(poses.last().pose()), true, System.nanoTime()));
         poses.popPose();
     }

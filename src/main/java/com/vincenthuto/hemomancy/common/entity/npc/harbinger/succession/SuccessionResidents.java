@@ -90,10 +90,19 @@ public final class SuccessionResidents {
             BloodVolumeEvents.syncVolume(player, volume);
         }
     }
+
+    /** How far an original may wander outside its outpost's bounds before it is sent home. */
+    static final int HOME_MARGIN = 16;
+
+    /**
+     * An outpost's own Harbinger always goes home (NQ-10-5 A, 2026-11-25). Checked on every residency tick, not once:
+     * whenever an original stands more than {@link #HOME_MARGIN} blocks outside its recorded outpost and that outpost's
+     * chunks are loaded, it is moved to the open standing spot nearest the outpost's middle. An outpost is never
+     * force-loaded and a missing origin is never guessed.
+     */
     private static void returnOriginalHome(ServerLevel level, ProfessionalHarbingerEntity npc) {
-        var tag = npc.getPersistentData();
-        String origin = tag.getString(HarbingerRecruitmentRules.NPC_OUTPOST_KEY);
-        if (origin.isBlank() || tag.getBoolean("SuccessionHomeChecked")) return;
+        String origin = npc.getPersistentData().getString(HarbingerRecruitmentRules.NPC_OUTPOST_KEY);
+        if (origin.isBlank()) return;
         String[] parts = origin.split("\\|");
         if (parts.length != 4) return;
         try {
@@ -102,25 +111,32 @@ public final class SuccessionResidents {
             int x1 = Integer.parseInt(max[0]), z1 = Integer.parseInt(max[2]);
             var home = level.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(parts[0])));
             if (home == null) return;
-            if (home == level && npc.getX() >= x0 && npc.getX() <= x1 + 1 && npc.getZ() >= z0 && npc.getZ() <= z1 + 1) {
-                tag.putBoolean("SuccessionHomeChecked", true); return;
-            }
-            // Never force-load an outpost or guess a missing origin. Retry when its chunks are loaded.
+            if (home == level && npc.getX() >= x0 - HOME_MARGIN && npc.getX() <= x1 + 1 + HOME_MARGIN
+                    && npc.getZ() >= z0 - HOME_MARGIN && npc.getZ() <= z1 + 1 + HOME_MARGIN) return;
+            double midX = (x0 + x1) / 2.0, midZ = (z0 + z1) / 2.0;
+            BlockPos best = null;
+            double bestDistance = Double.MAX_VALUE;
             for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
-                if (!home.hasChunk(x >> 4, z >> 4)) continue;
+                double distance = (x - midX) * (x - midX) + (z - midZ) * (z - midZ);
+                if (distance >= bestDistance || !home.hasChunk(x >> 4, z >> 4)) continue;
                 int y = home.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 var pos = new BlockPos(x, y, z);
                 if (!home.getBlockState(pos).isAir() || !home.getBlockState(pos.above()).isAir()
                         || !home.getBlockState(pos.below()).isSolid()) continue;
-                if (home != level) {
-                    tag.putBoolean("SuccessionHomeChecked", true);
-                    npc.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(home,
-                            new net.minecraft.world.phys.Vec3(x + .5, y, z + .5), net.minecraft.world.phys.Vec3.ZERO,
-                            npc.getYRot(), npc.getXRot(), net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));
-                    return;
-                }
-                npc.teleportTo(x + .5, y, z + .5); tag.putBoolean("SuccessionHomeChecked", true); return;
+                best = pos;
+                bestDistance = distance;
             }
-        } catch (IllegalArgumentException ignored) { tag.putBoolean("SuccessionHomeChecked", true); }
+            if (best == null) return;
+            npc.getNavigation().stop();
+            if (home != level) {
+                npc.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(home,
+                        net.minecraft.world.phys.Vec3.atBottomCenterOf(best), net.minecraft.world.phys.Vec3.ZERO,
+                        npc.getYRot(), npc.getXRot(), net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));
+                return;
+            }
+            npc.teleportTo(best.getX() + .5, best.getY(), best.getZ() + .5);
+        } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException ignored) {
+            // A malformed origin is left alone; the NPC stays where it is.
+        }
     }
 }

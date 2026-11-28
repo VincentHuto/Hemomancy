@@ -1,5 +1,39 @@
 # Playthrough Tests
 
+Status (2026-11-28, weapon forms in the moveset): 439 GameTests, "All 439 required tests passed", the same 10 optional
+failures by name as below. `PlaythroughPlayer.openGrip`, `pickVerb` and `castSelected` drive the radial's inner ring
+(`VerbSelection.choose`) now that the verb key Y is gone; no probe pressed Y, hot-swapped a form or used the pickaxe, and
+no probe's result moved.
+
+Status (2026-11-27, the moveset at the Staff Cradle, the owner's correction): 439 GameTests, "All 439 required tests
+passed", the same 10 optional failures by name (`courtleadlostforgood`, `firstprojectioninthegardens`, `gardenstravel`,
+`heartnoderespawntrap`, `recollectioncystcreativefullpack`, `relaychartfindsagarden`, `uniquenpclossisrecoverable`,
+`uniquenpclosslate`, `vespermemorystashedinachest`, `waybilllocatesacamp`), none about manipulations, the Reliquary or
+the Cradle. `PlaythroughPlayer.select` no longer pins or carries families: a heavy family is made the Staff's moveset
+at the Cradle (`CradleMoveset.request`, the `CradleMovesetPacket` service), a memory the Reliquary can equip is equipped
+(`EntryEquip.request`), and the cycle key (`RadialSelection.cycle`) makes it the one selection R casts; no probe's
+result moved.
+
+Status (2026-11-27, the Staff Cradle as first built): 439 GameTests, run twice: "All 439 required tests passed", the
+same 10 optional failures. `PlaythroughPlayer.select` then put a family on the Staff's ring before the Reliquary pin
+(both since removed).
+
+Status (2026-11-26, the blood moveset's closing pass): 439 GameTests, the first run since the moveset. Before the fix
+one required test (`silentiumAbsorption`) and two optional chains (`silentiumChainFromTheChoice`,
+`harbingerD5ToSilentium`) failed for one cause: they held the Living Staff on the Memory's brazier in the Staff's
+default weapon grip, where a held use is the moveset's heavy and never reaches the brazier. The probes now open the grip
+first (`PlaythroughPlayer.openGrip`, one verb-key press with the Staff in hand), and the harness picks verbs and (until 2026-11-27) pins as
+the moveset did (below). Two runs in a row: "All 439 required tests passed :)", the same 10 optional failures as the
+2026-11-25 baseline, none of them about manipulations. The Memory's refusal and guidance lines now name the open grip.
+
+Status (2026-11-25, the Chamber of Will loaded): 439 GameTests. Every test-grid launcher now loads the Chamber of
+Will (see [TESTING.md](TESTING.md) "Deterministic GameTests"), so the Chamber's probes run for real: `chamberReturn`,
+`guidedChamberRestoresEverything`, `guidedChamberLogoutAndLethalDamage`, `vesperOrdeal` and `chamberOfWillIsLoaded`
+(was `notRunNamesTheMissingChamber`) are required and pass, and `understudyMnemonistPuppet` passes again (its ordeal
+needs the Chamber since 2026-11-17). All 439 required tests pass; 10 optional tests fail. `harbingerD5ToApotheos`
+was a flake that day and is now seeded and passes every run (see [Other gaps](#other-gaps)). What the remaining
+optional failures wait on is under [Proof owed and known gaps](#proof-owed-and-known-gaps).
+
 Status (2026-11-14, final run of the overnight build): 432 GameTests. "All 432 required tests passed :)", 59 optional
 tests failed (`build/overnight/final-playthrough-latest.log`, names in `build/overnight/final-playthrough-optional.txt`).
 The morning baseline was 427 tests with 98 optional failures. All 59 are in the baseline list: 39 left it, most because
@@ -79,7 +113,7 @@ means another session's build collided. Wait and run again.
 | Brined Court (`brined_court`) | `PlaythroughBrinedCourtGameTests` | The Court found by every route (the Voyager's referral and Relay Chart, a D4's Brine-sealed letter read at the Voyager, the Alchemist's lead with a worn strain, a site visit), guest standing, the Gardener's hospitality, customs by dialogue and by trade card, the Lightkeeper's lesson and bonding, joining and the free switch, the inner-house sweep and the 18-role sweep (lang keys, dead ends, routes), transgressions and the Warden, the Kindled Champion won and lost (the retry wait named first, LF-13), Hydra's and Marimo's presences (the player in the world, `enterWorld`), Morphic Nectar primalizing only for a D8 Apotheos, a Seat lead lost for good (D-10 late). Probes: D-10 (late); BC-1 to BC-4, BC-8, BC-9, BC-12 and NPC-2 were ruled and fixed (2026-11-14), and BC-5, BC-6, BC-7 and BC-10 on 2026-11-15. |
 | Crimson Troupe (`crimson_troupe`) | `PlaythroughCrimsonTroupeGameTests` | Gated copies (2026-11-07): `CrimsonTroupePavilionGameTests` in `crimson_troupe_validation` runs both finales (Succession with acts 2-4 arranged), observation, the finale-reward claim and the lost-Ringmaster release through this class's bodies; "CT-n" labels name only decision probes. The D5 referral and the Scarlet Waybill, discovery and acclimation on the real pavilion template, first-talk milestones, the Crossbar attuned and charged, the Threadkeeper's inspect, report, claim and its cards (LF-7, LF-8), the school's refusals (LF-11), the Mnemonist practical and puppet, the Empty Ring, Wrong Audience and Missing Understudy investigations, the attention act and the route, a spectator owner (LF-9), faculty kept out of act 2 (LF-10), both finales, death and relog in a practical, an act and the finale, two pupils at one professor, the sweep and trades, the nine pomes blocking the Puppeteer ordeal. Probes: CT-1..CT-3, CT-5, CT-7, CT-8 (CT-6 logged). |
 | D6 Sanctified (`d6_sanctified`) | `PlaythroughSanctifiedGameTests` | The Rite of the Bloodline Covenant by play (and a member's route through their own deposit), the D6 Vicar's guidance through every order of the three Living Covenant parts, two Sanguine Monolith Working crafts and the D6 Monolith tree, the Covenant Throne craft, bind and trance, the Covenant Vigil with a recruit and with a member (helper walks off, helper lost, caster relogs), the Living Covenant completed by the Throne and by the Vigil as the last part, the Rite of the Chamber of Will (LF-12), the Rite of the Hematic Order sealed before the Living Covenant, the Vein-Mason D6 chain, the Vagrant Mind inquiry, Eternal Covenant, the D6 whisper memo, an expelled member founding a line and binding a Throne, the NPC sweep. Probes: D6-1..D6-3, D6-5..D6-8, NPC-4, CHAIN-3. |
-| D7 Archon (`d7_archon`) | `PlaythroughArchonGameTests` | The Rite of the Hematic Order with a recruit (and the helper dying), the Weight of the Frame by a real Armature cycle, the Monolith's press further and shatter (Seed and fragments), the Bloom of the Qliphoth with its refusals (a stranger's Bloom near, the cell blocked), pome picking, the nine pomes and the Spine, the first projection (degraded here), the revelation choice surviving death (LF-5), the Artificer's lineage recovery without the Silent Archon lineage at D7 (fix, was D7-7), `chain` for the late run. Probes: D7-1..D7-4, D7-6, CHAIN-2. |
+| D7 Archon (`d7_archon`) | `PlaythroughArchonGameTests` | The Rite of the Hematic Order with a successor as helper (and the helper dying), the Weight of the Frame by a real Armature cycle, the Monolith's press further and shatter (Seed and fragments), the Bloom of the Qliphoth with its refusals (a stranger's Bloom near, the cell blocked), pome picking, the nine pomes and the Spine, the first projection (degraded here), the revelation choice surviving death (LF-5), the Artificer's lineage recovery without the Silent Archon lineage at D7 (fix, was D7-7), `chain` for the late run. Probes: D7-1..D7-4, D7-6, CHAIN-2. |
 | D8 Endgame (`d8_endgame`) | `PlaythroughEndgameGameTests` | Both roads from the revelation choice: the Rite of Apotheos by play (its refusals, a death mid-rite), the Apotheos body, the heart-node refused outside the Gardens, the Mycophant fought in the test level, its Tendril and make-room line (LF-6); the Severance cut with a Living Arsenal weapon, the wound refusal, the Memory of Vesper delivered, reissued and drawn in at a lit Iron Brazier, Silentium absorption and restrictions; the Rite of Ancestral Communion with three recruits from three outposts (refused with two); the Visitation and Possession refusals; the teachers' ending lines, the ledger's Blood Beneath bar; the Saint mausoleums (ward, Chapels, ring door, tomb, Recollection cysts). Probes: D8-1..D8-5, CHAIN-1, D-16 and D-19 (late). |
 | Full run | `PlaythroughFullRunGameTests` | `harbingerD0ToD5`: one player from a fresh D0 to Degree 5 with nothing but play between the bands; at each boundary the player is compared with the fixture state the next band starts from. Optional until it has been stable for a few runs. |
 | Late full run (`chain`) | `PlaythroughLateRunGameTests` | `harbingerD5ToApotheos` and `harbingerD5ToSilentium` (batches `playthrough_late_run` and `playthrough_late_run_silentium`: each grows a Bloom, and two Blooms 37 blocks apart refuse each other): one player from where `harbingerD0ToD5` ends through the bands' own chains, Bloodline Founding, the ledger, the recruited Vicar, the Founding Fane and the summon (`PlaythroughIlluminatusGameTests.chain`), the Rite of the Bloodline Covenant (`PlaythroughSanctifiedGameTests.chain`), the Living Covenant (`livingCovenantChain`: two Monolith Working crafts, the Throne craft fed with one, set down and bound, the Covenant Vigil with the summoned recruit assigned by `interactOn`, the Rite of the Chamber of Will; only `chamber_returned` is ARRANGE, logged as owed), the Rite of the Hematic Order with that recruit, the shatter, the Bloom, nine pomes and the Spine (`PlaythroughArchonGameTests.chain(helper, p, clock, recruit)`), then `apotheosChain` or `silentiumChain` and a Saint mausoleum ward crossed. At each boundary the band's `Checkpoint` is asserted, the pack and pool logged, the outpost Vicar, Alchemist and Mnemonist talked to (lang keys, no dead ends), and the floor cleared keeping the Fane heart and the pledged recruit (`clearForNextBand(helper, keepBlocks, keepEntities)`). Optional until stable. |
@@ -95,9 +129,11 @@ Scriptorium enchant, pome ripening (random; ARRANGE through the saved data), and
 Each of these fails as `NOT RUN: <reason>` under `required = false` (or is labelled ARRANGE / DEGRADED in the log); the
 proof is owed by a client or a seeded world:
 
-- The guided Chamber's restore and logout branches, the Chamber of Will visit and return (`chamber_returned`, ARRANGE in
-  every Living Covenant), the Vesper ordeal (`vesperOrdeal`): `hemomancy:chamber_of_will` is not loaded. Owed by
-  `chamberReviewClient`, `vesperReviewClient`.
+- The Vesper fight itself (the throne anchors, the Evening Star, the drain on the downed body). Since 2026-11-25 the
+  Chamber of Will is loaded here: the ordeal's entry through the open wound and its victory (`vesperOrdeal`, and the
+  Silentium chain), the guided Chamber's restore and logout branches, and the Chamber visit and paired-chair return
+  (`chamberReturn`, and the Living Covenant chain of the late run) are played; `livingCovenantD6` and `vesperBeatenD7`
+  remain ARRANGE shortcuts for tests that start past them. Owed by `vesperReviewClient`.
 - The first projection's two minutes, hand lock and damage immunity (`firstProjectionInTheGardens`; here the return is
   forced on the next tick, DEGRADED), Gardens travel (`gardensTravel`), the heart-node respawn trap (`heartNodeRespawnTrap`,
   D-80 [D8-1]): `hemomancy:fungal_gardens` is not loaded. Owed by `heartNodeReviewClient` and a Fungal Gardens client.
@@ -114,7 +150,12 @@ Everything lives in `src/gameTest/java/com/vincenthuto/hemomancy/gametest/playth
 
 | Class | Role |
 | --- | --- |
-| `PlaythroughPlayer` | A captured server player that never joins the level. `create`, `moveTo`/`approach`/`aim`; `talkTo`/`tryTalkTo` (a right-click, returning a `DialogueView`), `choose` (the option payload, only when offered), `forge`/`forgeOption`/`forgeClaim` (negative tests), `openTopic`, `trade`; `use`, `useOn`, `sneakUseOn`, `place`, `attack`; `hold`/`holdUntil`/`startHold`/`holdTick`/`releaseHold` for channelled items; `castSelected`/`select`; `click`/`quickMove`/`closeMenu`; `pickUpNear`; `sleepThroughNight`/`leaveBed`; `damage`/`die`/`respawn`/`endReturn`/`relog`/`offline`; `fillInventory`, `creative`/`survival`, `tickPlayer`/`tickOnce`; readers `degree`, `blood`, `count`, `has`, `knows`, `chat`/`mark`/`chatSince`, `sent`. |
+| `PlaythroughPlayer` | A captured server player that never joins the level. `create`, `moveTo`/`approach`/`aim`; `talkTo`/`tryTalkTo` (a right-click, returning a `DialogueView`), `choose` (the option payload, only when offered), `forge`/`forgeOption`/`forgeClaim` (negative tests), `openTopic`, `trade`; `use`, `useOn`, `sneakUseOn`, `place`, `attack`; `hold`/`holdUntil`/`startHold`/`holdTick`/`releaseHold` for channelled items (a hold of the Staff held open sends the
+open grip's button verb, `StaffVerbPacket`, first); `openGrip` (a verb picked on the radial's inner ring with the Staff in hand, since 2026-11-28 when the verb key was removed); `pickVerb` (the inner ring); `select` (a verb
+through the open grip's button or the radial's inner ring; since 2026-11-27 a heavy family made the Staff's
+moveset at the Staff Cradle through `CradleMoveset.request`, a memory the Reliquary can equip equipped through
+`EntryEquip.request`, then made the one selection with the cycle key through `RadialSelection.cycle`) and
+`castSelected` (R, the selection); `click`/`quickMove`/`closeMenu`; `pickUpNear`; `sleepThroughNight`/`leaveBed`; `damage`/`die`/`respawn`/`endReturn`/`relog`/`offline`; `fillInventory`, `creative`/`survival`, `tickPlayer`/`tickOnce`; readers `degree`, `blood`, `count`, `has`, `knows`, `chat`/`mark`/`chatSince`, `sent`. |
 | `Outcome` | What one action did, measured around it: lines said (with their keys), advancements earned and lost, inventory delta, drops near the player and NPC, degree and blood before and after, payloads sent, the dialogue event and whether its reward was delivered. Fluent checks: `said`, `didNotSay`, `gave`, `gaveNothing`, `dropped`, `earned`, `degreeIs`, `deliveredIs`, `unchanged`. |
 | `DialogueView`, `Dialogue` | One served dialogue flattened: reachable nodes, offered and shown events, hub cards by box with their state and sigil, the Trade box; `missingLangKeys`/`assertLangKeys`, `deadEnds`/`assertNoDeadEnds`, `emptiedNodes`, `questState`, `attention`. A one-node statement tree (an idle or refusal line) is not a dead end: the screen's footer always offers Leave there. `Dialogue.attention` reads a speaker's sigil. |
 | `PlaythroughStates` | ARRANGE only: the documented end state of each band (`freshD0`, `charmBearerD0`, `neophyteD1`, `votaryD2`, `initiateD3`, `adeptD4`, `illuminatusD5`, `blood`), each built on the one before through the real grant and record helpers. The band chains and the full run check these states against play. |
@@ -171,7 +212,7 @@ Mod changes made because a playthrough test showed a documented behaviour broken
 - PT-78 and PT-79 (D-78 [D7-8], D-79 [D7-9], ruled 2026-11-13, built 2026-11-14): the Alchemist names the Fungal Spine after Communion, and the Vicar names the Severance to a D7 Silence. `springPointerAfterCommunion` and `severancePointerForSilence` are required; `endingLinesPerPath` counts 25 lines with the Alchemist's `communed`.
 - PT-82 (D-82 [D8-3], ruled 2026-11-13, built 2026-11-14): the Eighth Degree choice opens the Truth entry. `apotheosRiteInTheLiberAtTheChoice` (was `apotheosRiteNotInTheLiber`) is required and chooses through the real whisper.
 - PT-89 (D-89 [CHAIN-2], ruled 2026-11-13, built 2026-11-14): decision whispers open first. `revelationWhisperOpensFirst` is required, and `nextStepPointerSweep` now flags a choice that opens anywhere but first.
-- PT-67 (D-67 [D6-5], ruled 2026-11-13, built 2026-11-14): the Rite of the Chamber of Will refuses at the Focus when no visit can start, so it attunes nothing here. `chamberRiteAttunesWithoutVisit` is required and passes; `chamberRiteSaysWhyNoVisit` asserts the refusal, the kept Staff and the brazier's offering; `livingCovenantChain` asserts the refusal and then stands in for the rite (ARRANGE).
+- PT-67 (D-67 [D6-5], ruled 2026-11-13, built 2026-11-14): the Rite of the Chamber of Will refuses at the Focus when no visit can start, so it attunes nothing. `chamberRiteAttunesWithoutVisit` is required and passes; `chamberRiteSaysWhyNoVisit` asserts the refusal, the kept Staff and the brazier's offering, both planting with the Chamber taken out (`ChamberFixtures.withoutChamber`); since 2026-11-25 `livingCovenantChain` plays the rite, its visit and the paired-chair return.
 - PT-68 (D-68 [D6-6], ruled 2026-11-13, built 2026-11-14): a plain click seats a Formation where the floor wants one. `formationSeatsOnPlainClick` is required and passes; `formationDoesNotSeatWhereNoRiteWantsIt` is its Threshold control.
 - PT-81 (D-81 [D8-2], ruled 2026-11-13, built 2026-11-14): a Mycophant win is recorded by owner UUID at the killing blow and settled at the next login; a death in the yield settles it at once. `PlaythroughEndgameGameTests.mycophantYieldLogout` is required now and also checks one Tendril and the Nursery left.
 - PT-6 (D-6, ruled 2026-11-13, built 2026-11-14): any Blood Shot weave opens the Brotherhood; the Mnemonist's index is optional Side work, and the ledger card and the Mnemonist's archive line say so. `weaveWithoutMnemonistUnlocksD4` asserts that now and is required.
@@ -179,7 +220,7 @@ Mod changes made because a playthrough test showed a documented behaviour broken
 - PT-12 (D-12, ruled 2026-11-13, built 2026-11-14): the outpost alchemist template sets a lit campfire in the floor under its Alembic. `outpostAlembicDistillsOverItsTemplateHeat` (was `outpostAlembicHasNoHeat`) reads the block under the template's Alembic and distills over it; required.
 - PT-17 (D-17, ruled 2026-11-13, built 2026-11-14): a structure craft that closes while its crafter is offline records the proof by UUID in `OfflineCredits`, applied at the next login. New required `structureProofWaitsForTheNextLogin`; the Venous Stone half already waits for its infuser.
 - PT-20 (D-20, ruled 2026-11-13, built 2026-11-14): an offline weaver's Loom climax credit (Loom use, skill point, first-weave milestone) is applied at the next login through `OfflineCredits`. `weaverOfflineDuringClimax` is required.
-- PT-24 (D-24, ruled 2026-11-13, built 2026-11-14): a guided Chamber visit completes only when it runs out or ends at the paired chair; a logout, death protection, the gate or an admin return does not. `guidedChamberLogoutAndLethalDamage` still needs the Chamber-loaded client.
+- PT-24 (D-24, ruled 2026-11-13, built 2026-11-14): a guided Chamber visit completes only when it runs out or ends at the paired chair; a logout, death protection, the gate or an admin return does not. `guidedChamberLogoutAndLethalDamage` is required and passes since 2026-11-25 (the Chamber loads on the test grid); so does the Chamber branch of `HarbingerRepairGameTests.guidedChamberStartAndReturnDoNotGrantAttunement`.
 - PT-33 (D-33, ruled 2026-11-13, built 2026-11-14): the Specimen Jar lesson is offered on the Alchemist's greeting at D3 and above. New required `specimenJarLessonOfferedAtD3`; the unoffered-event sweep no longer carves the lesson out.
 - PT-39 (D-39 [D5-5], ruled 2026-11-13, built 2026-11-14): the Vicar's Monolith rumour names the Rite of Exsanguination as the source of Sanguine Quintessence. `quintessenceSourceIsNamed` (was `quintessenceHasNoPointer`) is required.
 - PT-43 (D-43 [D5-10], ruled 2026-11-13, built 2026-11-14): the Vicar offers the Monolith rumour and scrap at D5 and above, and the handler takes D5+. `monolithBlueprintFromD5` (was `monolithBlueprintOnlyAtD5`) is required.
@@ -189,7 +230,7 @@ Mod changes made because a playthrough test showed a documented behaviour broken
 - PT-14 (D-14, ruled 2026-11-13, built 2026-11-14): the scar of each Vein-Mason lesson (first, continuation, D5, D6) is stored when it is given, and the supervised carve, the replacement offer and the replacement read it. `temperDriftKeepsTheIssuedPattern` (was `temperDriftDuplicatesPatterns`) is required.
 - PT-22 (D-22, ruled 2026-11-13, built 2026-11-14): a section left Varicose by a Thelemic cast counts once as the Mason's strain, even one already Varicose at promotion. `preStrainedSectionCountsOnce` (was `preStrainedSectionNeverCounts`) is required. Only the section the cast strains counts today, and only if it ends Varicose, not Dead. Counting any Varicose section is remaining work.
 - PT-28 (D-28, ruled 2026-11-13, built 2026-11-14): a reward the speaker refuses says why: the Vein-Mason's D5 and D6 rewards and pattern replacements, the Vicar's structure blueprints, the Monolith scrap, the stained church map (Vicar and Zealot) and the Mnemonist's circus waybill. `refusedRewardSaysWhy` (was `refusedRewardNodeContradictsServer`) is required.
-- PT-86 (D-86 [NPC-3], ruled 2026-11-13, built 2026-11-14): each open D5 and D6 Living Covenant step is its own Vicar Quest Work card with a notice sigil. `mainStepsAreQuests` is required; the `complete_vigil` helper wording (the line names only a recruited Vicar) is remaining work and its check in the test is a log line.
+- PT-86 (D-86 [NPC-3], ruled 2026-11-13, built 2026-11-14): each open D5 and D6 Living Covenant step is its own Vicar Quest Work card with a notice sigil. `mainStepsAreQuests` is required. Since NQ-10-5 A (2026-11-25) it also checks that the `complete_vigil` line names a member of the line and a successor and promises no summoned outpost Harbinger.
 - PT-3 (D-3, ruled 2026-11-13, built in part 2026-11-14): the seven one-time NPC rewards that dropped at the NPC's feet (the Vicar's kit, the Hermit Road report, the Mnemonist starter, the Worn Vow, the Woven Vessel kit, the Mason's map, the Vein-Mason first lesson) are owed through the `PendingDelivery` claim `OwedRewards.CLAIM`. `rewardLandingSurvey`, `secondPlayerTakesTheKit` and `twoPlayersWovenVesselKit` are required. The late rewards (`rewardLandingSurveyLate`) and the shared station outputs (`twoPlayersOneCentrifuge`, `sharedEffigyChargeCredit`) are not built.
 - PT-88 (D-88 [CHAIN-1], ruled 2026-11-13, built 2026-11-14): Projection fills a dry anchor before it repairs it. The solo stall was the harness: it aimed at a full, damaged anchor before a dry one. It now aims at dry anchors first (B25, 2026-11-15). `apotheosRiteWithoutRescue` is required, and `apotheosRiteByPlay`, the Bloom rite and the late run have no rescue.
 - PT-21 (D-21, D-32, ruled 2026-11-13, built 2026-11-14): at the third Degree the Mnemonist's Circus card opens a teaser (`hemomancy.mnemonist.circus.teaser.line1`, `line2`) that names the open country the camps keep to and says the Waybill waits for the fourth Degree. `d3PuppetryHasAPointer` (was `d3PuppetryHasNoPointer`) is required; `mnemonistWovenTreeAtD3` now expects the Circus card at D3 and no Waybill.
@@ -305,6 +346,10 @@ Fixes from the final review (2026-11-02, committed in `8d01a316c`):
 - Harness: `attack` applies the held weapon's modifiers (three per-test copies removed; the Brined Court's Champion keeps a
   deliberate overwhelming blow), `enterWorld` (Marimo's sight and Morphic Nectar now run instead of `NOT RUN`, and the LF-1
   forged pledge at another player is asserted), `TemplateSite.ready`.
+- 2026-11-26 (the blood moveset's closing pass): the Memory of Vesper's refusal "Hold the Living Staff to receive the
+  memory" (and the limb's) and the Memory's rite guidance did not say the Staff must be held open, while the Staff's
+  default grip is now the weapon grip, whose held use is the heavy and reaches no brazier. They now name Blood
+  Absorption through the Staff in the open grip (`silentiumAbsorption`).
 
 ## Rulings that bind
 
@@ -314,7 +359,7 @@ the two that keep the mod as it is. The plans are in `docs/owner_answers/` (the 
 
 D0 to D6 (chunk 10):
 
-- PT-1 (D-1, 2026-11-13): the living absorption rate and the 500 mL proof stay. The Vicar's hint points at reservoirs. Not built yet.
+- PT-1 (D-1, 2026-11-13; NQ-10-1, 2026-11-25): no blood font; the D1 proof is 150 mL and the Vicar's hint points at living creatures. Built 2026-11-25. `livingCowAbsorptionRate` logs 150.0 mL from 18 cows in 1,492 ticks (2026-11-25; 500 mL took 53 cows); `reservoirAbsorptionReachesTheProof` (was `reservoirAbsorptionReachesFiveHundred`) caps at the constant.
 - PT-1b (D-1b, 2026-11-13): blood the player projected does not count toward the D1 absorption proof. Not built yet.
 - PT-2 (D-2, 2026-11-13): net counting stays, so absorption at a full vessel counts nothing. The hint that says everything counts is reworded. Not built yet.
 - PT-3 (D-3, 2026-11-13): one-time NPC rewards and shared station outputs become `PendingDelivery` claims. Built for the seven one-time rewards and the starter kit. The late rewards and the station outputs are not built yet.
@@ -329,9 +374,9 @@ D0 to D6 (chunk 10):
 - PT-23 (D-23, 2026-11-13): an outpost resident whose marker is obstructed spawns at a fallback spot. Not built yet.
 - PT-27 (D-27, 2026-11-13): the answer was one Monolith scrap per player. It clashes with PT-19, which keeps reissues as a safety net, so whether a lost scrap is given again is asked again (NQ-10-7). No reissue rule is decided. Not built yet.
 - PT-29 (D-29, 2026-11-13): with vascular degradation off, the Mason's D5 strain has a fallback route. Not built yet.
-- PT-30 (D-30, 2026-11-13): the Anchorite trades a replacement scar blank. Not built yet.
+- PT-30 (D-30, 2026-11-13, price 2026-11-25): the Anchorite trades a replacement scar blank for 4 bone blocks. Built 2026-11-25; `lostBlankBeforeCarve` buys one through the card and is required.
 - PT-41 (D-41 [D5-7], 2026-11-13): the Basin commission reads either hand, and the Alchemist's commissions pay a reward. Not built yet.
-- PT-85 (D-85 [NPC-1], 2026-11-13): a summoned outpost NPC is sent home after use. Not built yet.
+- PT-85 (D-85 [NPC-1], 2026-11-13; NQ-10-5 A, 2026-11-25): only successors are summoned and only successors hold rite stations; an original always goes home. Built 2026-11-25. `summonStripsTheOutpost` became the required `summonLeavesTheVicarAtTheOutpost` (two lines pledge one Vicar, the ledger says the line has no successors to call, and the newcomer finds him at the outpost). The probes that summoned an original as a rite helper now use a successor (`PlaythroughNpcs.riteHelper`, over `SuccessionTestFixtures.riteHelper`): `ledgerSummonRecallDisband`, the D5 `chain`, `covenantVigilWithSuccessor` (was `covenantVigilWithRecruit`) and the other Vigil probes, `archonRiteWithHelper`, `archonRiteHelperDies`, the Archon `chain`, the late run, and `ancestralCommunionWithThreeSuccessors` (was `ancestralCommunionWithThreeRecruits`; two successors, the refusal counts two of three, then a third is raised).
 
 Bloodlines and the Covenant Throne (chunk 11):
 
@@ -362,8 +407,7 @@ Rows held by other chunks:
 ## Open questions
 
 Open questions live in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). No question text is kept here. The ones that belong to
-this suite's D0 to D6 and bloodline probes: NQ-10-1 (PT-1, PT-1b), NQ-10-3 (PT-31, the Sporitic Thurible), NQ-10-5
-(PT-85), NQ-10-7 (PT-27 with PT-19, the Monolith scrap), PT-11, PT-30, NQ-10-8 (PT-41). From the other chunks' probes: NQ-04-15 (PT-25, the dispel refund), NQ-12-1 (PT-74), NQ-12-2 (PT-77), NQ-12-4
+this suite's D0 to D6 and bloodline probes: NQ-10-3 (PT-31, the Sporitic Thurible), NQ-10-7 (PT-27 with PT-19, the Monolith scrap), PT-11, NQ-10-8 (PT-41). From the other chunks' probes: NQ-04-15 (PT-25, the dispel refund), NQ-12-1 (PT-74), NQ-12-2 (PT-77), NQ-12-4
 (PT-80) and NQ-14-6 (the Primal half of PT-54).
 
 Six probe rows had no clear answer on the sheet and are not recorded as rulings above. Four are asked again: PT-25
@@ -413,8 +457,9 @@ What the GameTest server cannot run is listed under
 
 Ruled and not built. Each probe becomes required when its task is built:
 
-- Chunk 10 (2 left after B21, 2026-11-15): `lostBlankBeforeCarve` (PT-30, the ruled price clashes with the
-  one-card-per-want trade rule) and `summonStripsTheOutpost` (PT-85, held). B21 built the rest and made them required:
+- Chunk 10 (0 left): `summonStripsTheOutpost` (PT-85) was built as `summonLeavesTheVicarAtTheOutpost` and made required on
+  2026-11-25 (NQ-10-5 A). `lostBlankBeforeCarve` (PT-30) was built and made required on 2026-11-25, once the owner priced
+  the blank in bone blocks. B21 built the rest and made them required:
   `alchemistBasinSampleInMainHand` (PT-41), `awakenedPlayerAtUnclaimedDisplay` (PT-8b), `brokenMortalDisplayLeavesNoOath`,
   `twoPlayersOneTemple` and `wrongHermitClaimsAndSilentFarewell` (PT-8), `condenserRoundTripCountsAsAbsorption`
   (PT-1b), `fullVesselAbsorptionCounts` (PT-2), `hermitRoadAfterD2IsDeadEnd` (PT-15), `d5MonolithCannotSpeak` (PT-5),
@@ -439,9 +484,10 @@ Kept by ruling, probe not yet rewritten (1): `vesperMemoryStashedInAChest`, the 
 `stashedConcentratedVialIsReissued` and `droppedConcentratedVialIsReissued` were rewritten in B21 to pin the kept
 reissue and are required.
 
-NOT RUN, the dimension or seeded world is missing (10): `chamberReturn`, `guidedChamberLogoutAndLethalDamage`,
-`guidedChamberRestoresEverything`, `notRunNamesTheMissingChamber`, `vesperOrdeal` (the Chamber of Will),
-`firstProjectionInTheGardens`, `gardensTravel`, `heartNodeRespawnTrap` (the Fungal Gardens; PT-80 is built and the
+NOT RUN, the dimension or seeded world is missing (5 since 2026-11-25; the five Chamber of Will probes run and are
+required now): `firstProjectionInTheGardens`, `gardensTravel`, `heartNodeRespawnTrap` (the Fungal Gardens, which the
+test grid could load by `-PgameTestDimensions=hemomancy:chamber_of_will,hemomancy:fungal_gardens` but does not by
+default: a noise dimension generates terrain wherever a test loads chunks; PT-80 is built and the
 probe names its destination, proved outside the Gardens by `HeartNodeScreenGameTests.theWayHomeFindsTheBedElseTheWorldSpawn`),
 `relayChartFindsAGarden`, `waybillLocatesACamp` (seeded worldgen).
 
@@ -454,9 +500,38 @@ refill a skipped day later; the cause is not found (chunk 14).
 
 ### Other gaps
 
-- PT-24 has no test that runs here. `guidedChamberLogoutAndLethalDamage` and the Chamber branch of
-  `HarbingerRepairGameTests.guidedChamberStartAndReturnDoNotGrantAttunement` need the Chamber-loaded client
-  (`-PchamberLoadedValidation=true`). `chamberReviewClient`, named above, is not a row in `gradle/review-clients.gradle`.
+- PT-24 runs here since 2026-11-25 (`guidedChamberLogoutAndLethalDamage` and the Chamber branch of
+  `HarbingerRepairGameTests.guidedChamberStartAndReturnDoNotGrantAttunement`). `chamberReviewClient`, named in older
+  notes, is not a row in `gradle/review-clients.gradle`.
+- `harbingerD5ToApotheos` (optional) failed in five of eight Chamber-loaded runs on 2026-11-25. Fixed the same day; it
+  passed in each of six runs after, with the same hit log every run. Two things together made it a flake:
+  - The rolls were unseeded. The ordeal's wave deck was shuffled with `Collections.shuffle` (a hidden global random),
+    so the Rogue Wills came first in some runs and fourth in others; each Will's random, the rite's threat set
+    (`Set.copyOf` of a `HashSet` of random UUIDs) and the Wills' goal beat (vanilla runs a mob's full goal pass when
+    `tickCount + id` is even, and entity ids are a server-wide counter) all changed from run to run, and the
+    unseeded Covenant Vigil earlier in the run sometimes left the player at 17.6 health. Fixed: the deck is dealt from
+    the sealing player's random (`CardinalRiteInteractionHandler.prepareWaveDeck`), the rite keeps its threats in
+    spawn order (`ActiveCardinalRite`), and every played rite is seeded (`RitePlan.DEFAULT_SEED`): the caster before
+    the Staff is planted, every creature round the rite the tick it appears, the next entity id levelled to even each
+    tick, a tie between threats broken by position, and a rite planted by a player the level ticks waits until that
+    player's `tickCount` is a multiple of 1200 (`PlaythroughClock.rite`).
+  - Since the Living Covenant's real Chamber round trip the player is in the level's entity storage and loses hurt
+    grace as a real player does (vanilla's 10 ticks; a captured player that is never ticked keeps it for good and takes
+    only the difference of a bigger hit). An unarmoured player cannot survive the wave: in the seeded run the five
+    Will hits of 2.4, 2.4, 6.4, 6.4, 6.4 at ordeal ticks +74, +94, +107, +120, +140 kill a 20-health player at +140.
+    The harness player wore no armour because `setItemSlot` alone gives none (the living tick that adds armour
+    modifiers never runs). The run now wears the Blood Lust set a D5 has from the Crimson Vestment chain
+    (`PlaythroughPlayer.wear`, which adds the modifiers: 20 armour, 12 toughness, 22 health), and the same five hits
+    take 6.1 health. The numbers are in the "Rogue Will wave" row of [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+  `apotheosChainFromTheChoice`, `apotheosRiteByPlay` and `apotheosRiteWithoutRescue` start from a fresh captured player
+  that the level never ticks, so they keep the permanent hurt grace above and pass the Will wave easily; that is a
+  harness limit, not proof the wave is fair.
+- The paired chair's exit counted as a full night's sleep (Well Rested, the full-night first, Concentrated Blood
+  settling) because it woke the player with `stopSleepInBed(false, false)`. Fixed 2026-11-25: it wakes with
+  `stopSleepInBed(true, false)`, and `chamberReturn` asserts no Well Rested and no full-night first.
+- The One Probe (dev runtime) hands its readme note to a player's first login. The harness fires no login when it makes
+  a player, so a test's first `relog()` is that first login; `guidedChamberLogoutAndLethalDamage` logs the leaver in once
+  before its snapshot.
 - PT-88: fixed in B25 (2026-11-15). `PlaythroughClock.anchorAim` aimed at the first anchor needing anything, by
   index, so a full, damaged anchor came before a dry, damaged one and the dry one's deficit kept re-damaging the ring.
   It now aims at dry anchors first. The deadlock wrapper and its ARRANGE rescue are gone (`removed_assets/`).
@@ -494,7 +569,7 @@ so a caster who dies mid-rite gets the Staff back into the pack they drop and mu
 practical's "strike a threat yourself" needs the Crossbar moved to the off hand (a left-click with it is the focus command)
 and nothing says so; replanting the Staff on a spent `archon_rite` floor at D7 starts the Rite of Sanguine Attunement; a
 gated Downfall Chapel names its gate to a D7 before the degree; an unnoted or unwritten D6 whisper memo is queued again
-every 18000 ticks; the ledger summon leaves a recruit within 16 blocks where he is ("already nearby"); the Qliphoth Seed's
+every 18000 ticks; the ledger's call leaves a successor within 16 blocks where it is ("already nearby"); the Qliphoth Seed's
 item entity appears a tick after the shatter; the empty template's barrier ceiling needs `skyAccess = true` for a Bloom; in `courtLeadLostForGood` (D-10 late) even the two
 leads lost to void damage were not back after the skipped day (their `CourtVacancies` entries stay open past their due time
 with no player near; whether the refill tick or the time-skip arrangement is at fault is unverified, so a seeded Seat
@@ -505,8 +580,8 @@ owes the proof), and vacancies from earlier test runs pile up in the GameTest wo
 - Build the rulings listed under [Rulings that bind](#rulings-that-bind) and flip each probe to required with its task.
 - The owner's answers to the open questions in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 - Find why `courtLeadLostForGood` times out (its vacancies do not refill).
-- Proof owed by clients and seeded worlds (see "Proof owed" above): the Chamber of Will, the Fungal Gardens, seeded Court
-  Seats and Circus pavilions.
+- Proof owed by clients and seeded worlds (see "Proof owed" above): the Vesper fight itself, the Fungal Gardens, seeded
+  Court Seats and Circus pavilions.
 - Unstained playthroughs, once that path's design settles.
 - Client-driven runs with `GameplayCampaignDriver` for what the GameTest server cannot see: screens, sigils as drawn, the
   ceremony visuals.
@@ -519,6 +594,11 @@ owes the proof), and vacancies from earlier test runs pile up in the GameTest wo
 - 2026-11-11: core loop round two (P2) fixed the eight required failures. 427 tests, 98 optional failures.
 - 2026-11-13: the owner answered every probe row on the sheet. The answers were sorted into the chunk plans in
   `docs/owner_answers/` and are recorded above.
+- 2026-11-25: the test grid loads the Chamber of Will. Five Chamber probes run and are required, and
+  `understudyMnemonistPuppet` passes again. 439 tests, 10 optional failures. Later that day every played rite was
+  seeded and the late run's player wears the Blood Lust set, so `harbingerD5ToApotheos` no longer flakes.
+- 2026-11-26: the first run since the blood moveset. The three Silentium probes held the Staff in the weapon grip; they
+  open it now, and the harness selects and pinned as the moveset then did (since 2026-11-27 it sets the Cradle's moveset and selects for R). 439 tests, 10 optional failures, twice.
 - 2026-11-14: the overnight build (packages P02, P09, P10, P11, P12, P13, P14 and P15) built the rulings that waited on
   no open question and made their probes required. 432 tests, 59 optional failures.
   [owner_answers/BUILD_LOG_2026-11-14.md](owner_answers/BUILD_LOG_2026-11-14.md).

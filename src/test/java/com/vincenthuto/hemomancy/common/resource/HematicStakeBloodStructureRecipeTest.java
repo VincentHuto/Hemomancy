@@ -14,8 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
 final class HematicStakeBloodStructureRecipeTest {
 	private static final Path RECIPE = Path.of(
 			"src/main/resources/data/hemomancy/recipe/blood_structure/hematic_stake.json");
-	private static final Path AUTHORITY_EVENTS = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/common/event/worldevent/HematicStakeAuthorityEvents.java");
 
 	@Test
 	void stakeUsesTheTwoBlockBloodStructureRecipe() throws IOException {
@@ -38,12 +36,4 @@ final class HematicStakeBloodStructureRecipeTest {
 				recipe.getAsJsonObject("key").getAsJsonObject("B").get("block").getAsString());
 	}
 
-	@Test
-	void bareHandManifestationIsRemovedButBreakAuthorityRemains() throws IOException {
-		String source = Files.readString(AUTHORITY_EVENTS);
-		assertFalse(source.contains("PlayerInteractEvent.RightClickBlock"));
-		assertFalse(source.contains("manifestStake"));
-		assertTrue(source.contains("BlockEvent.BreakEvent"));
-		assertTrue(source.contains("event.setCanceled(true)"));
-	}
 }

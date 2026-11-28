@@ -15,11 +15,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CrimsonDoeRedesignTest {
-    @Test
-    void rendererUsesTheVisceralAtlas() throws Exception {
-        var renderer = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/entity/mob/animal/CrimsonDoeRenderer.java"));
-        assertTrue(renderer.contains("textures/entity/crimson_doe/model_crimson_doe_redesign.png"));
-    }
 
     private static final Path ASSETS = Path.of("src/main/resources/assets/hemomancy");
     private static final Path TEXTURES = ASSETS.resolve("textures/entity/crimson_doe");

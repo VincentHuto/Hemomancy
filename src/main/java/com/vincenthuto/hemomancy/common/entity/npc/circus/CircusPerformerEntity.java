@@ -472,7 +472,10 @@ public abstract class CircusPerformerEntity extends PathfinderMob
 			return InteractionResult.PASS;
 		if (!level().isClientSide && player instanceof ServerPlayer serverPlayer) {
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusSchoolKnowledge.discover(serverPlayer, "school");
-			boolean firstVisit = CircusPlayerProgress.awardMilestone(serverPlayer, "performer." + roleId(), 50);
+			// A first talk's acclimation and welcome are the troupe's to give; an Unstained visitor is turned away (D-31).
+			boolean firstVisit = com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.serves(serverPlayer,
+					roleId(), com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules.Service.ACCLIMATION)
+					&& CircusPlayerProgress.awardMilestone(serverPlayer, "performer." + roleId(), 50);
 			changeState(ActState.RECOVER);
 			PacketHandler.sendToPlayer(serverPlayer, new OpenDialoguePacket(
 					com.vincenthuto.hemomancy.common.entity.npc.dialogue.CircusSchoolDialogue.hub(this, serverPlayer, firstVisit)));

@@ -204,8 +204,8 @@ public final class PlaythroughArchonGameTests {
 	// =================================================================================================================
 
 	/**
-	 * The D7 Main replayed from {@code livingCovenantD6}: the Rite of the Hematic Order with a recruited Vicar at its
-	 * station, the Monolith's shatter and the Seed picked up, the Bloom of the Qliphoth on its own floor, nine pomes
+	 * The D7 Main replayed from {@code livingCovenantD6}: the Rite of the Hematic Order with a successor of the line at
+	 * its station, the Monolith's shatter and the Seed picked up, the Bloom of the Qliphoth on its own floor, nine pomes
 	 * picked and eaten, the Spine's first projection (degraded: forced back on the next tick), ending where
 	 * {@link PlaythroughStates#choicePendingD7} puts a fixture player. Optional until it has run stable a few times.
 	 */
@@ -220,8 +220,8 @@ public final class PlaythroughArchonGameTests {
 
 	/**
 	 * The D6 to D7-choice chain as steps on {@code clock}: lays the archon floor in the template and the Bloom floor
-	 * 48 blocks east (its own chunk, so the Bloom's 3-chunk radius stays clear of the template), recruits a Vicar
-	 * helper, then plays the Archon rite, the shatter, the Bloom rite, the nine pomes, the Spine and the forced return.
+	 * 48 blocks east (its own chunk, so the Bloom's 3-chunk radius stays clear of the template), raises a successor
+	 * helper in the Fane, then plays the Archon rite, the shatter, the Bloom rite, the nine pomes, the Spine and the forced return.
 	 * {@code p} must be at {@code LIVING_COVENANT_D6}; the batch must be the player's own (the Bloom).
 	 */
 	public static void chain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock) {
@@ -229,10 +229,10 @@ public final class PlaythroughArchonGameTests {
 	}
 
 	/**
-	 * As {@link #chain(GameTestHelper, PlaythroughPlayer, PlaythroughClock)}, with the line's own pledged
-	 * {@code recruit} as the helper when one is given (the late run's Vicar, pledged and summoned at D5): the ledger's
-	 * summon brings him to the rite before it starts, instead of a Vicar placed at the station and recruited by
-	 * ARRANGE. Checks {@code ARCHON_D7} after the rite and {@code COMMUNED_D7} after the ninth pome.
+	 * As {@link #chain(GameTestHelper, PlaythroughPlayer, PlaythroughClock)}, with the line's own successor
+	 * {@code recruit} as the helper when one is given (the late run's): the ledger's call brings it to the rite before
+	 * it starts, instead of a successor raised in the Fane by ARRANGE. Only successors hold rite stations (NQ-10-5 A).
+	 * Checks {@code ARCHON_D7} after the rite and {@code COMMUNED_D7} after the ninth pome.
 	 */
 	public static void chain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock, @Nullable Entity recruit) {
 		readyForRites(p);
@@ -240,8 +240,8 @@ public final class PlaythroughArchonGameTests {
 		BlockPos station = station(archonFloor);
 		Entity vicar;
 		if (recruit == null) {
-			vicar = PlaythroughNpcs.vicar(helper, station);
-			PlaythroughStates.recruited(p, vicar); // ARRANGE: recruited at D5 (the D5 band plays recruit_harbinger)
+			// ARRANGE: a successor of the line working in the Fane (the succession suite plays the Hematic Succession rite).
+			vicar = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 2, 22), p);
 		} else {
 			vicar = recruit;
 		}
@@ -251,12 +251,12 @@ public final class PlaythroughArchonGameTests {
 				p.moveTo(PlaythroughRites.riteStand(archonFloor));
 				Outcome summon = p.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
 				double after = recruit.distanceTo(p.player());
-				PlaythroughLog.note(helper, "the ledger summon before the Archon rite: " + summon.describe() + " recruit "
+				PlaythroughLog.note(helper, "the ledger call before the Archon rite: " + summon.describe() + " successor "
 						+ after + " blocks away");
-				// The summon leaves a recruit already within 16 blocks where he is ("already nearby"); the rite walks him to
-				// his station once assigned.
+				// The call leaves a successor already within 16 blocks where it is ("already nearby"); the rite walks it to
+				// its station once assigned.
 				helper.assertTrue(recruit.isAlive() && (after < 6.0D || summon.saidKeys().contains("hemomancy.ledger.summon.already_near")
-						&& after < 16.0D), "the ledger's summon brings the recruit or finds him near; " + summon);
+						&& after < 16.0D), "the ledger's call brings the successor or finds it near; " + summon);
 			});
 		}
 		clock.then(() -> p.wield(ItemInit.living_staff.get()))
@@ -310,7 +310,7 @@ public final class PlaythroughArchonGameTests {
 				PlaythroughRites.set(helper, bloomStation.below(), Blocks.STONE);
 				PlaythroughLog.note(helper, "ARRANGE gave the Bloom floor's Anchor station ground to stand on");
 			}
-			vicar.teleportTo(bloomStation.getX() + 0.5D, bloomStation.getY(), bloomStation.getZ() + 0.5D); // ARRANGE: the recruit walks over
+			vicar.teleportTo(bloomStation.getX() + 0.5D, bloomStation.getY(), bloomStation.getZ() + 0.5D); // ARRANGE: the helper walks over
 			PlaythroughRites.prepare(c, p, bloomFloor[0]);
 			c.then(() -> p.wield(ItemInit.living_staff.get()))
 					.step(() -> PlaythroughClock.rite(p, bloomFloor[0].focus(), ritePlan(p, assignNpc(p, vicar), null)
@@ -337,8 +337,8 @@ public final class PlaythroughArchonGameTests {
 	/**
 	 * From Sanctified: planting the Staff before the Living Covenant is refused with the chapter named; then, with the
 	 * Living Covenant (its Chamber part ARRANGE), the rite is played on threshold_grand with its five offerings, the
-	 * Bastion and Reservoir sigils traced, and a recruited Vicar assigned to a station at INSCRIPTION by right-clicking
-	 * him (EntityInteract). It ends at degree 7 with {@code degree_7_archon}, the offerings consumed and the Staff back.
+	 * Bastion and Reservoir sigils traced, and a successor of the line (only successors hold stations, NQ-10-5 A)
+	 * assigned to a station at INSCRIPTION by right-clicking it (EntityInteract). It ends at degree 7 with {@code degree_7_archon}, the offerings consumed and the Staff back.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = GRAND_TEST_TICKS, batch = RITES)
 	public static void archonRiteWithHelper(GameTestHelper helper) {
@@ -348,24 +348,24 @@ public final class PlaythroughArchonGameTests {
 		PlaythroughSites.RiteFloor floor = PlaythroughSites.riteFloor(p, helper.absolutePos(RITE_ORIGIN), "archon_rite");
 		PlaythroughClock clock = PlaythroughClock.start(helper);
 		PlaythroughRites.prepare(clock, p, floor);
-		// P13 flake: a Vicar spawned before the braziers wandered onto a socket, so the brazier was set inside him by
-		// hand and the rite stalled at INSCRIPTION. He arrives once the floor is built.
-		HarbingerVicarEntity[] vicarHolder = new HarbingerVicarEntity[1];
+		// P13 flake: a helper spawned before the braziers wandered onto a socket, so the brazier was set inside him by
+		// hand and the rite stalled at INSCRIPTION. It arrives once the floor is built, at its own workplace off the floor.
+		Entity[] vicarHolder = new Entity[1];
 		clock.then(() -> {
-			vicarHolder[0] = PlaythroughNpcs.vicar(helper, station(floor));
 			p.wield(ItemInit.living_staff.get());
 			Outcome sealed = p.useOn(floor.focus());
 			PlaythroughLog.note(helper, "archon rite before the Living Covenant: " + sealed.describe() + " keys=" + sealed.saidKeys());
 			sealed.said(RANK_SEALED);
 			helper.assertTrue(sealed.saidKeys().contains(LIVING_COVENANT), "the sealed line names the Living Covenant; " + sealed);
 			helper.assertTrue(rite(p) == null, "no rite starts before the Living Covenant");
-			PlaythroughStates.livingCovenantD6(p); // ARRANGE: chamber_returned cannot be earned here (Chamber not loaded)
-			PlaythroughStates.recruited(p, vicarHolder[0]); // ARRANGE: recruited at D5
+			PlaythroughStates.livingCovenantD6(p); // ARRANGE: chamber_returned (played by PlaythroughSanctifiedGameTests.chamberReturn)
+			// ARRANGE: a successor of the line (the succession suite plays the Hematic Succession rite).
+			vicarHolder[0] = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 2, 22), p);
 			p.wield(ItemInit.living_staff.get());
 		}).step(() -> PlaythroughClock.rite(p, floor.focus(), ritePlan(p, assignNpc(p, vicarHolder[0]), null)))
 				.then(() -> {
 					Outcome rite = p.last();
-					PlaythroughLog.note(helper, "archon rite with a Vicar at his station: " + rite.describe());
+					PlaythroughLog.note(helper, "archon rite with a successor at its station: " + rite.describe());
 					helper.assertTrue(p.degree() == 7, "the Archon rite promotes to degree 7; " + rite);
 					helper.assertTrue(p.has(HarbingerAdvancementGranter.ADV_DEGREE_7_ARCHON.getPath()), "degree_7_archon is earned");
 					helper.assertTrue(p.count(ItemInit.living_staff.get()) >= 1, "the Staff comes back to the player");
@@ -454,15 +454,14 @@ public final class PlaythroughArchonGameTests {
 				.run();
 	}
 
-	/** As {@link #archonRiteHelperLeaves}, with the only helper a recruited Vicar who dies after the seal. */
+	/** As {@link #archonRiteHelperLeaves}, with the only helper a successor of the line who dies after the seal. */
 	@GameTest(template = EMPTY, timeoutTicks = GRAND_TEST_TICKS, batch = RITES)
 	public static void archonRiteHelperDies(GameTestHelper helper) {
 		PlaythroughPlayer p = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 3, 3));
 		PlaythroughStates.livingCovenantD6(p); // ARRANGE
 		readyForRites(p);
 		PlaythroughSites.RiteFloor floor = PlaythroughSites.riteFloor(p, helper.absolutePos(RITE_ORIGIN), "archon_rite");
-		HarbingerVicarEntity vicar = PlaythroughNpcs.vicar(helper, station(floor));
-		PlaythroughStates.recruited(p, vicar); // ARRANGE
+		Entity vicar = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 2, 22), p); // ARRANGE
 		int mark = p.mark();
 		boolean[] killed = new boolean[1];
 		PlaythroughClock clock = PlaythroughClock.start(helper);
@@ -472,7 +471,7 @@ public final class PlaythroughArchonGameTests {
 					if (killed[0]) return;
 					killed[0] = true;
 					PlaythroughNpcs.kill(vicar); // ARRANGE: the helper dies (nothing the player did)
-					PlaythroughLog.note(helper, "the Vicar helper died mid-rite; alive=" + vicar.isAlive());
+					PlaythroughLog.note(helper, "the successor helper died mid-rite; alive=" + vicar.isAlive());
 				}).pauseWhen(() -> saidAny(p, mark, HELPERS_AT_SEAL, HELPERS_AT_FINALE, RITE_COLLAPSES))))
 				.then(() -> {
 					List<String> heard = keysSince(p, mark, "helper", "collapse", "falls_silent");

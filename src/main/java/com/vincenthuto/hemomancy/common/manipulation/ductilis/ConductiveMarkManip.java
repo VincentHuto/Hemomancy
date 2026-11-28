@@ -4,7 +4,6 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
-import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
@@ -27,7 +26,7 @@ import javax.annotation.Nullable;
 public class ConductiveMarkManip extends BloodManipulation {
 	private static final double BASE_RANGE = 14.0D;
 	private static final double TARGET_DOT = 0.86D;
-	private static final int DURATION_TICKS = 240;
+	private static final int DURATION_TICKS = DuctilisChargeRules.DURATION_TICKS;
 
 	@Override
 	protected boolean canPerformAction(Player player, ItemStack heldItem, float ticks) {
@@ -52,11 +51,12 @@ public class ConductiveMarkManip extends BloodManipulation {
 			return;
 		}
 
-		target.addEffect(new MobEffectInstance(EffectInit.conductive_mark, DURATION_TICKS, 0, false, true, true));
+		// The R cast lays two levels at once and fires the stronger arc from them (the owner's ruling of 2026-11-27).
+		if (!SchoolHitHelper.charge(player, target, DuctilisChargeRules.MARK_LEVELS)) return;
 		target.addEffect(new MobEffectInstance(MobEffects.GLOWING, DURATION_TICKS, 0, false, true, true));
-		SchoolHitHelper.markConductive(target, DURATION_TICKS);
 		DuctilisLightningEffects.conductiveMark(player, target);
         ManipulationVisuals.attached(target, ManipulationVisuals.Form.MARK, .6, DURATION_TICKS, 1);
+		SchoolHitHelper.markArc(player, target);
 		world.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS,
 				0.35F, 2.0F);
 	        }

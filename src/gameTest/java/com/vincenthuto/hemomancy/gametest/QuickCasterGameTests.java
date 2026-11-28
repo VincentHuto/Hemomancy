@@ -26,7 +26,10 @@ import net.neoforged.neoforge.network.handling.ServerPayloadContext;
 
 import java.util.UUID;
 
-/** Quick Caster: radial and cycle-key selection of a QUICK manipulation casts it through the R-key server path. */
+/**
+ * Quick Caster: radial and cycle-key selection of a QUICK manipulation casts it through the R-key server path. Only ring
+ * entries can be selected (blood moveset, stage 1), so the cases use ring memories.
+ */
 @GameTestHolder(Hemomancy.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class QuickCasterGameTests {
@@ -38,7 +41,9 @@ public final class QuickCasterGameTests {
         ServerPlayer p = player(h);
         try {
             BloodManipulation shot = ManipulationInit.blood_shot.get();
-            BloodManipulation cloud = ManipulationInit.blood_cloud.get();
+            // A ring entry with a QUICK R cast that needs no target: an entry that casts only on R (Blood Cloud) is
+            // pinned, never selected.
+            BloodManipulation cloud = ManipulationInit.blood_eclipse.get();
             equip(p, shot, cloud);
             var skills = HemoCapabilityAccess.getSkillProgress(p);
             skills.setSkill(SkillPointInit.skill_quick_caster, EnumSkillStates.UNLOCKED, 1);
@@ -51,7 +56,7 @@ public final class QuickCasterGameTests {
             skills.toggleEnabled(SkillPointInit.skill_quick_caster);
             double before = blood(p);
             radial(p, cloud);
-            h.assertTrue(selected(p) == cloud, "Radial selection did not select Blood Cloud");
+            h.assertTrue(selected(p) == cloud, "Radial selection did not select Blood Eclipse");
             h.assertTrue(cloud.getRemainingCooldownTicks(p) == 0L, "A disabled Quick Caster still cast on selection");
             h.assertTrue(blood(p) == before, "A disabled Quick Caster still spent blood");
             h.succeed();
@@ -63,14 +68,13 @@ public final class QuickCasterGameTests {
         ServerPlayer p = player(h);
         try {
             BloodManipulation shot = ManipulationInit.blood_shot.get();
-            BloodManipulation cloud = ManipulationInit.blood_cloud.get();
+            BloodManipulation cloud = ManipulationInit.blood_eclipse.get();
             equip(p, shot, cloud);
             HemoCapabilityAccess.getKnownManipulations(p).setSelectedManip(shot);
             HemoCapabilityAccess.getSkillProgress(p).setSkill(SkillPointInit.skill_quick_caster, EnumSkillStates.UNLOCKED, 1);
 
-            ChangeSelectedManipPacket.handle(new ChangeSelectedManipPacket(),
-                    new ServerPayloadContext(p.connection, ChangeSelectedManipPacket.TYPE.id()));
-            h.assertTrue(selected(p) == cloud, "The cycle key did not advance to Blood Cloud");
+            com.vincenthuto.hemomancy.common.manipulation.RadialSelection.cycle(p);
+            h.assertTrue(selected(p) == cloud, "The cycle key did not advance to Blood Eclipse");
             h.assertTrue(cloud.getRemainingCooldownTicks(p) > 0, "Quick Caster did not cast on a cycle-key selection");
             h.succeed();
         } finally { p.discard(); }
@@ -99,11 +103,14 @@ public final class QuickCasterGameTests {
     public static void chargedSelectionWaitsForTheCastKey(GameTestHelper h) {
         ServerPlayer p = player(h);
         try {
-            BloodManipulation storm = ManipulationInit.synaptic_storm.get();
+            // An equipped entry with a CHARGED R cast (Blood Needle, whose Synaptic Storm form is not used here). Since
+            // stage 3 the family is the entry its lance answers through.
+            BloodManipulation storm = ManipulationInit.blood_needle.get();
             equip(p, storm);
+            MovesetFixtures.learn(p, storm.getName());
             HemoCapabilityAccess.getSkillProgress(p).setSkill(SkillPointInit.skill_quick_caster, EnumSkillStates.UNLOCKED, 1);
             radial(p, storm);
-            h.assertTrue(selected(p) == storm, "Radial selection did not select Synaptic Storm");
+            h.assertTrue(selected(p) == storm, "Radial selection did not select Blood Needle");
             h.assertTrue(storm.getRemainingCooldownTicks(p) == 0L && blood(p) == 2000,
                     "Quick Caster cast a CHARGED manipulation on selection");
             h.succeed();
@@ -112,8 +119,7 @@ public final class QuickCasterGameTests {
 
     private static void radial(ServerPlayer p, BloodManipulation m) {
         int index = HemoCapabilityAccess.getKnownManipulations(p).getManipList().indexOf(m);
-        UpdateCurrentManipPacket.Handler.handle(new UpdateCurrentManipPacket(index),
-                new ServerPayloadContext(p.connection, UpdateCurrentManipPacket.TYPE.id()));
+        com.vincenthuto.hemomancy.common.manipulation.RadialSelection.choose(p, index);
     }
 
     private static BloodManipulation selected(ServerPlayer p) {

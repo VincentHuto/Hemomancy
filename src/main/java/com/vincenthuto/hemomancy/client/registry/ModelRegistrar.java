@@ -57,6 +57,10 @@ public final class ModelRegistrar {
         event.register(ModelResourceLocation.standalone(Hemomancy.rloc("block/clairaudiograph_feed")));
         CylinderRenderer.registerModels(event::register);
         LivingSyringeRenderer.registerModels(event::register);
+        // The Staff's fitting on each renderer-drawn weapon form (tools/model_export/living_form_fittings.py).
+        for (String form : com.vincenthuto.hemomancy.client.render.item.harbinger.FormFittingRenderer.RENDERED_FORMS)
+            for (String fitting : com.vincenthuto.hemomancy.client.render.item.harbinger.FormFittingRenderer.FITTINGS)
+                event.register(com.vincenthuto.hemomancy.client.render.item.harbinger.FormFittingRenderer.model(form, fitting));
         event.register(ModelResourceLocation.standalone(Hemomancy.rloc("block/ghastly_alembic_condenser")));
         event.register(ModelResourceLocation.standalone(Hemomancy.rloc("block/ghastly_alembic_athanor")));
         for (String part : ResonantForgeRenderer.PART_MODELS)

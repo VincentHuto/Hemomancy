@@ -70,9 +70,13 @@ public class LodestoneCollapseManip extends BloodManipulation {
 			// The point is clipped onto a surface; trace from just off it so the struck block cannot hide everyone.
 			Vec3 back = player.getEyePosition().subtract(center);
 			Vec3 origin = back.lengthSqr() > 0.01D ? center.add(back.normalize().scale(0.1D)) : center;
-			for (LivingEntity target : ManipulationCombatHelper.hostileTargets(player, level, AIM_RANGE + radius)) {
+			for (LivingEntity target : ManipulationCombatHelper.hostileTargets(player, level,
+					AIM_RANGE + radius + LodgedNeedleRules.COLLAPSE_REACH_MAX)) {
 				Vec3 toCenter = center.subtract(target.position());
-				if (toCenter.length() > radius || !reaches(level, origin, target, player)) continue;
+				// A needled body is caught a block further out a needle (blood moveset, stage 3), its needles spent.
+				int needles = LodgedNeedles.count(target);
+				if (toCenter.length() > radius + LodgedNeedleRules.collapseReach(needles) || !reaches(level, origin, target, player)) continue;
+				if (needles > 0) LodgedNeedles.spendAll(target);
 				if (toCenter.lengthSqr() > 0.01D) {
 					Vec3 pull = toCenter.normalize().scale(PULL * charge);
 					target.setDeltaMovement(pull.x, Math.max(0.15D, pull.y), pull.z);

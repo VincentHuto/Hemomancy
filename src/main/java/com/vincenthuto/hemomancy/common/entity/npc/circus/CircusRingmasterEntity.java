@@ -34,9 +34,8 @@ import com.vincenthuto.hemomancy.common.entity.summon.puppeteer.PuppeteerSummonD
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusPlayerProgress;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusProgressRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusRouteRules;
-import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
-import com.vincenthuto.hemomancy.common.capability.player.unstained.UnstainedAccessRules;
 import com.vincenthuto.hemomancy.common.mission.circus.CircusSchoolQuests;
+import com.vincenthuto.hemomancy.common.mission.circus.CircusTroupeRules;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -606,6 +605,14 @@ public final class CircusRingmasterEntity extends PathfinderMob
 	public void handleChoice(ServerPlayer player, String eventId) {
 		CircusCarouselEntity carousel = nearestCarousel();
 		if (carousel == null || player.distanceToSqr(carousel) > 24.0D * 24.0D) return;
+		CircusTroupeRules.Service asked = EVENT_FINALE.equals(eventId) ? CircusTroupeRules.Service.FINALE
+				: CircusTroupeRules.ringmasterAct(CircusPlayerProgress.challenges(player));
+		if (!CircusTroupeRules.serves(player, CircusTroupeRules.RINGMASTER, asked)) {
+			// D-31 widened: an Unstained visitor keeps only Liberation's attention act and finale; a forged act is refused.
+			player.displayClientMessage(Component.translatable(CircusTroupeRules.rejectionKey(CircusTroupeRules.RINGMASTER))
+					.withStyle(ChatFormatting.GRAY), false);
+			return;
+		}
 		if (EVENT_TRIAL.equals(eventId)) {
 			CircusPerformanceController.beginNext(player, carousel.encounterOrigin());
 		} else if (EVENT_FINALE.equals(eventId)) {
@@ -625,12 +632,12 @@ public final class CircusRingmasterEntity extends PathfinderMob
 	 */
 	public static CircusRouteRules.PactGate pactGate(ServerPlayer player) {
 		return CircusRouteRules.pactGate(ProgressionGates.hasDegree(player, CircusRouteRules.PACT_DEGREE),
-				CircusSchoolQuests.hasAnyReport(player), CircusSchoolQuests.hasUnderstudyReport(player),
-				UnstainedAccessRules.blocksHarbingerProgress(HemoCapabilityAccess.getUnstainedProgress(player)));
+				CircusSchoolQuests.hasAnyReport(player), CircusSchoolQuests.hasUnderstudyReport(player), unstained(player));
 	}
 
+	/** Whether the troupe turns {@code player} away as Unstained (read without creating their Unstained state). */
 	public static boolean unstained(ServerPlayer player) {
-		return UnstainedAccessRules.blocksHarbingerProgress(HemoCapabilityAccess.getUnstainedProgress(player));
+		return CircusTroupeRules.turnsAway(player);
 	}
 
 	private static String gateKey(CircusRouteRules.PactGate gate) {
@@ -694,7 +701,9 @@ public final class CircusRingmasterEntity extends PathfinderMob
 				&& !player.getUUID().equals(site.completionOwner()) ? site.holderName() : null;
 	}
 
-	private DialogueTree dialogue(ServerPlayer player) {
+	/** His dialogue for {@code player}, before the hub is laid over it. */
+	public DialogueTree dialogue(ServerPlayer player) {
+		if (unstained(player)) return turnedAway(player);
 		CircusRouteRules.Route route = CircusPlayerProgress.route(player);
 		java.util.ArrayList<DialogueOption> options = new java.util.ArrayList<>();
 		List<String> greeting = new java.util.ArrayList<>(List.of("hemomancy.circus.ringmaster.line." + route.serializedName()));
@@ -733,6 +742,33 @@ public final class CircusRingmasterEntity extends PathfinderMob
 				.theme(com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueTheme.CIRCUS)
 				.addNode(new DialogueNode("greeting", greeting, options))
 				.addNode(new DialogueNode("school", List.of("hemomancy.circus.school.ringmaster.curriculum", "hemomancy.circus.school.ringmaster.faculty", com.vincenthuto.hemomancy.common.entity.npc.dialogue.CircusSchoolDialogue.aftermathKey("ringmaster", route)), List.of(new DialogueOption("hemomancy.circus.school.back", "greeting", null))))
+				.build();
+	}
+
+	/**
+	 * D-31 widened (owner, 2026-11-25, option C): an Unstained visitor hears his one line turning them away, and under it
+	 * only Liberation's steps: the attention act until it is done, then the finale once the gate is open (or the gate's
+	 * own line naming what Liberation still asks). No conductor's account, no tenancy, no trade.
+	 */
+	private DialogueTree turnedAway(ServerPlayer player) {
+		java.util.ArrayList<DialogueOption> options = new java.util.ArrayList<>();
+		java.util.ArrayList<String> greeting = new java.util.ArrayList<>(
+				List.of(CircusTroupeRules.rejectionKey(CircusTroupeRules.RINGMASTER)));
+		if (!retired && CircusPlayerProgress.route(player) == CircusRouteRules.Route.NEUTRAL) {
+			int challenges = CircusPlayerProgress.challenges(player);
+			if (CircusTroupeRules.ringmasterAct(challenges) == CircusTroupeRules.Service.ATTENTION_ACT) {
+				options.add(new DialogueOption("hemomancy.circus.option.trial", null, EVENT_TRIAL).withQuest());
+			} else if (pactGate(player) != CircusRouteRules.PactGate.OPEN) {
+				greeting.add(gateKey(pactGate(player)));
+			} else if (!siteSettled(player)) {
+				options.add(new DialogueOption("hemomancy.circus.option.finale", null, EVENT_FINALE).withQuest());
+			}
+		}
+		options.add(new DialogueOption("hemomancy.dialogue.circus_performer.leave", null, null));
+		return DialogueTree.builder(getType().getDescriptionId(),
+				Hemomancy.rloc("textures/entity/npc/harbinger/circus/ringmaster.png"), getId())
+				.theme(com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueTheme.CIRCUS)
+				.addNode(new DialogueNode("greeting", greeting, options))
 				.build();
 	}
 

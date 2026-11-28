@@ -309,7 +309,7 @@ public final class ManipulationBalancePass2SchoolBGameTests {
                 circuit.getAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition(), 0);
                 float expected = 2 * (float) SkillPointHelper.getCrimsonMasteryMultiplier(p) * affinity(p, nearest, circuit);
                 near(h, expected, nearest.getMaxHealth() - nearest.getHealth(), "Circuit arc on the nearest hostile");
-                h.assertTrue(!SchoolStates.has(nearest, SchoolState.DISRUPTED) && !nearest.hasEffect(EffectInit.conductive_mark),
+                h.assertTrue(!SchoolStates.has(nearest, SchoolState.DISRUPTED) && !com.vincenthuto.hemomancy.common.damage.SchoolStates.charged(nearest),
                         "The circuit arc applied a school state");
                 near(h, second.getMaxHealth(), second.getHealth(), "A solo circuit arced twice");
                 near(h, distant.getMaxHealth(), distant.getHealth(), "The circuit arced past four blocks");

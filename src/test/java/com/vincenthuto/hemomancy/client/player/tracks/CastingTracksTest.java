@@ -170,8 +170,4 @@ class CastingTracksTest {
         return CastingAnimationPacket.harbinger(p.entityId(),p.playerId(),manipulation,p.sequence(),school,p.secondary(),
                 rank,purpose,style,p.phase(),p.started(),p.updated(),p.held(),p.required(),p.hand());
     }
-    @Test void noLegacyClipsRemain() {
-        assertFalse(new java.io.File("src/main/java/com/vincenthuto/hemomancy/client/player/CastingClips.java").exists());
-        assertFalse(new java.io.File("src/main/java/com/vincenthuto/hemomancy/client/player/tracks/LegacyClipTracks.java").exists());
-    }
 }

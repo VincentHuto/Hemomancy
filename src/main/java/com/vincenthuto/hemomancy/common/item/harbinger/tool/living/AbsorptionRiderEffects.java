@@ -102,10 +102,7 @@ public final class AbsorptionRiderEffects {
 			STRIPPED.put(target, target.level().getGameTime() + AbsorptionRiders.STRIP_TICKS);
 		}
 		if (rider.has(Effect.UNTARGET_AND_VEIL)) {
-			if (target instanceof Mob mob) {
-				mob.setTarget(null);
-				mob.setLastHurtByMob(null);
-			}
+			if (target instanceof Mob mob) ManipulationCombatHelper.untarget(mob);
 			SchoolStates.apply(player, player, SchoolState.VEILED, AbsorptionRiders.VEIL_TICKS);
 		}
 		if (rider.has(Effect.SPREAD_ON_KILL) && !target.isAlive()) {

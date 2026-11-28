@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.util.HemoText;
 import com.vincenthuto.hutoslib.client.HLTextUtils;
@@ -18,6 +19,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -78,7 +81,7 @@ public class LivingToolItem extends DiggerItem implements IDispellable, ITemperA
 	}
 
 	/**
-	 * Whether this form digs (the axe and the pickaxe): it mines at the tier the Staff's rings have earned and pays
+	 * Whether this form digs (the Axe): it mines at the tier the Staff's rings have earned and pays
 	 * blood for every block ({@link LivingDigRules}). The other forms only cut cobwebs and keep their old speed.
 	 */
 	public boolean digs() {
@@ -132,6 +135,32 @@ public class LivingToolItem extends DiggerItem implements IDispellable, ITemperA
 		if (digs() && !level.isClientSide && holder instanceof Player player && level.getGameTime() % 20L == slot % 20L) {
 			LivingStaffGrowth.refreshStamp(player, stack);
 		}
+	}
+
+	// A weapon form with no sneak-use of its own guards on sneak and use (blood moveset, stage 3): each hook asks
+	// FormGuard first, so a form's own use never runs under a guard. A form that overrides a hook asks it there too.
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(level, player, hand);
+		return guard != null ? guard : super.use(level, player, hand);
+	}
+
+	@Override
+	public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remainingUseDuration) {
+		if (FormGuard.tick(living)) return;
+		super.onUseTick(level, living, stack, remainingUseDuration);
+	}
+
+	@Override
+	public void onStopUsing(ItemStack stack, LivingEntity entity, int count) {
+		super.onStopUsing(stack, entity, count);
+		FormGuard.stop(entity);
+	}
+
+	@Override
+	public int getUseDuration(ItemStack stack, LivingEntity entity) {
+		return FormGuard.useDuration(entity, super.getUseDuration(stack, entity));
 	}
 
 	// A living form takes no enchantment by any route: no table, no anvil, no book (CL-16). Fortune and Silk Touch

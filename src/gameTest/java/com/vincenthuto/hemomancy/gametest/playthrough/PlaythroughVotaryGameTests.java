@@ -141,7 +141,7 @@ public final class PlaythroughVotaryGameTests {
 	private static final int[] CHAIN_STONE = {12, 5};
 	private static final int[] CHAIN_IRON = {15, 16};
 	private static final int[] CHAIN_CAULDRON = {6, 15};
-	private static final int[] CHAIN_FONT = {3, 12};
+	private static final int[] CHAIN_TANK = {3, 12};
 
 	private static final String BRIEF = HarbingerAlchemistDialogueTrees.EVENT_FIRST_SEPARATION_BRIEF;
 	private static final String CLAIM = HarbingerAlchemistDialogueTrees.EVENT_FIRST_SEPARATION_CLAIM;
@@ -159,7 +159,7 @@ public final class PlaythroughVotaryGameTests {
 	private static final String CLINICAL_NEXT_NODE = "clinical_assignment_next";
 	private static final String PROJECTION = "blood_projection";
 	private static final String ABSORPTION = "blood_absorption";
-	private static final double PROOF_ML = 500.0D;
+	private static final double PROOF_ML = FirstBloodcraftAssignment.PROOF_ML;
 
 	private static Map<String, String> english;
 
@@ -172,8 +172,8 @@ public final class PlaythroughVotaryGameTests {
 
 	/**
 	 * A fresh Neophyte earns the four First Bloodcraft proofs by play: Venous Stone projected out of a practice stone,
-	 * a Hematic Iron Block crafted by projection with the ink sac in the offhand, 500 mL absorbed back out of their own
-	 * Sanguine Cauldron, and a formation condensed and taken by hand. Then the Vicar's claim promotes them, and the
+	 * a Hematic Iron Block crafted by projection with the ink sac in the offhand, the absorption proof drawn from an
+	 * unowned filled Alembic, and a formation condensed and taken by hand. Then the Vicar's claim promotes them, and the
 	 * result matches {@code PlaythroughStates.votaryD2} (the state the rest of this band starts from).
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 4000, batch = BATCH)
@@ -234,17 +234,17 @@ public final class PlaythroughVotaryGameTests {
 					player.moveTo(cauldron.west(2));
 				})
 				.then(() -> {
-					// ARRANGE: an unowned, filled reservoir stands in for the D1 blood font (NQ-10-1, not built yet). The
-					// player's own poured blood does not count toward the proof (PT-1b), so the round trip cannot pay it.
-					fontReservoir(helper, at(helper, CHAIN_FONT));
-					PlaythroughStates.blood(player, 100.0D); // ARRANGE: room to take the font's blood
-					player.moveTo(at(helper, CHAIN_FONT).west(2));
+					// ARRANGE: an unowned, filled reservoir, the rare tank a D1 player may find (there is no blood font: NQ-10-1,
+					// 2026-11-25). The player's own poured blood does not count toward the proof (PT-1b), so the round trip cannot pay it.
+					unownedTank(helper, at(helper, CHAIN_TANK));
+					PlaythroughStates.blood(player, 100.0D); // ARRANGE: room to take the tank's blood
+					player.moveTo(at(helper, CHAIN_TANK).west(2));
 					player.select(ABSORPTION);
 				})
 				.step(() -> player.holdUntil(ItemInit.blood_absorption.get(), 400,
-						() -> Vec3.atCenterOf(at(helper, CHAIN_FONT)), () -> bloodcraft(player).absorbedMl() >= PROOF_ML))
+						() -> Vec3.atCenterOf(at(helper, CHAIN_TANK)), () -> bloodcraft(player).absorbedMl() >= PROOF_ML))
 				.then(() -> {
-					helper.assertTrue(bloodcraft(player).absorbedMl() >= PROOF_ML, "the font pays the 500 mL proof: "
+					helper.assertTrue(bloodcraft(player).absorbedMl() >= PROOF_ML, "the unowned tank pays the " + (int) PROOF_ML + " mL proof: "
 							+ bloodcraft(player));
 					PlaythroughStates.blood(player, maxBlood(player)); // ARRANGE: the vessel refilled for the condenser
 					player.select(PROJECTION);
@@ -1570,7 +1570,7 @@ public final class PlaythroughVotaryGameTests {
 	}
 
 	/**
-	 * Blood the player projects into their own cauldron and then absorbs back out does not count toward the 500 mL
+	 * Blood the player projects into their own cauldron and then absorbs back out does not count toward the
 	 * First Absorption proof, so a project-then-absorb loop cannot meet it. Logs the count and the ticks it took.
 	 */
 	// RULING PT-1b (2026-11-13): the player's own projected blood does not count toward the D1 proof.
@@ -2054,10 +2054,10 @@ public final class PlaythroughVotaryGameTests {
 
 	/**
 	 * Projects into the cauldron until it pools near its brim, switches the cell hand to Blood Absorption by selecting
-	 * it (the selection swaps the held form), and draws the pool back out, until the ledger counts 500 mL.
+	 * it (the selection swaps the held form), and draws the pool back out, until the ledger counts the proof.
 	 */
 	/**
-	 * Projects into the player's own cauldron and absorbs it back out, cycle after cycle, until 500 mL is counted.
+	 * Projects into the player's own cauldron and absorbs it back out, cycle after cycle, until the proof is counted.
 	 * With {@code mustReach} false the step ends after nine cycles instead of failing (PT-1b: it should not reach).
 	 */
 	private static PlaythroughClock.Step absorbFromOwnCauldron(PlaythroughPlayer player, BlockPos cauldron, boolean mustReach) {
@@ -2083,7 +2083,7 @@ public final class PlaythroughVotaryGameTests {
 						if (player.player().isUsingItem()) player.releaseHold();
 						return true;
 					}
-					helper.fail("500 mL was not counted after " + cycles + " project-and-absorb cycles: "
+					helper.fail((int) PROOF_ML + " mL was not counted after " + cycles + " project-and-absorb cycles: "
 							+ bloodcraft(player) + ", pool " + pool(level, cauldron));
 				}
 				switch (phase) {
@@ -2122,17 +2122,17 @@ public final class PlaythroughVotaryGameTests {
 
 			@Override
 			public String label() {
-				return "absorb 500 mL back from the cauldron at " + cauldron.toShortString();
+				return "absorb " + (int) PROOF_ML + " mL back from the cauldron at " + cauldron.toShortString();
 			}
 		};
 	}
 
-	/** ARRANGE: an unowned Ghastly Alembic holding 2,000 mL of fresh blood, as the D1 font would. */
-	private static void fontReservoir(GameTestHelper helper, BlockPos pos) {
+	/** ARRANGE: an unowned Ghastly Alembic holding 2,000 mL of fresh blood, the rare unowned tank a D1 player may find. */
+	private static void unownedTank(GameTestHelper helper, BlockPos pos) {
 		setBlock(helper, pos, BlockInit.ghastly_alembic.get().defaultBlockState());
 		BlockEntity reservoir = helper.getLevel().getBlockEntity(pos);
 		helper.assertTrue(reservoir != null && HemoCapabilityAccess.getBloodVolume(reservoir).isPresent(),
-				"the font holds blood: " + reservoir);
+				"the unowned tank holds blood: " + reservoir);
 		reservoir.onLoad();
 		HemoCapabilityAccess.getBloodVolume(reservoir).orElseThrow().setBloodVolume(2000.0D);
 	}

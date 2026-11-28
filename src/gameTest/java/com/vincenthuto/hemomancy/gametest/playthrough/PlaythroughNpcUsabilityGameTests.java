@@ -780,7 +780,7 @@ public final class PlaythroughNpcUsabilityGameTests {
 	/** ARRANGE: the four D1 proofs, through their recorders, unclaimed. */
 	private static void readyFirstBloodcraft(PlaythroughPlayer player) {
 		ServerPlayer server = player.player();
-		FirstBloodcraftAssignment.recordAbsorption(server, 500.0D);
+		FirstBloodcraftAssignment.recordAbsorption(server, FirstBloodcraftAssignment.PROOF_ML);
 		FirstBloodcraftAssignment.recordFormation(server);
 		FirstBloodcraftAssignment.recordVenousStone(server);
 		FirstBloodcraftAssignment.recordStructure(server, new ItemStack(ItemInit.liber_sanguinum.get()));

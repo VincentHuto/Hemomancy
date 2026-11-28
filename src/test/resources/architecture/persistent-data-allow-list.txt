@@ -50,7 +50,7 @@
 4	src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/tool/living/LivingStaffItem.java	player root keys not yet moved into an attachment (S-1)
 1	src/main/java/com/vincenthuto/hemomancy/common/manipulation/EntityCasts.java	entity, item-entity or NPC marker data, not player state
 5	src/main/java/com/vincenthuto/hemomancy/common/manipulation/HematicCommandManager.java	entity, item-entity or NPC marker data, not player state
-5	src/main/java/com/vincenthuto/hemomancy/common/manipulation/SchoolHitHelper.java	entity, item-entity or NPC marker data, not player state
+3	src/main/java/com/vincenthuto/hemomancy/common/manipulation/SchoolHitHelper.java	entity, item-entity or NPC marker data, not player state
 1	src/main/java/com/vincenthuto/hemomancy/common/manipulation/animus/BossBindings.java	entity, item-entity or NPC marker data, not player state (a boss's binding count, LP-16)
 10	src/main/java/com/vincenthuto/hemomancy/common/manipulation/ductilis/AxonalTransductionManager.java	player root keys not yet moved into an attachment (S-1)
 5	src/main/java/com/vincenthuto/hemomancy/common/manipulation/ferric/IronChoirManip.java	player root keys not yet moved into an attachment (S-1)

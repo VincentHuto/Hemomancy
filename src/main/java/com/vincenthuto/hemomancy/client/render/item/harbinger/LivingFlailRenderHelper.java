@@ -34,6 +34,9 @@ public final class LivingFlailRenderHelper {
 	private static final float CHAIN_FACE_AWAY_YAW_DEGREES = 180.0F;
 	private static final Map<Key, PhysicsState> STATES = new ConcurrentHashMap<>();
 
+	/** The flail's name among the fitted forms ({@link FormFittingRenderer}). */
+	private static final String FORM = "flail";
+
 	private LivingFlailRenderHelper() {
 	}
 
@@ -42,9 +45,10 @@ public final class LivingFlailRenderHelper {
 		if (LivingFlailDeployment.isDeployed(stack)) {
 			VertexConsumer base = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
 			model.renderHandle(poseStack, base, packedLight, packedOverlay, -1);
+			FormFittingRenderer.render(FORM, stack, poseStack, buffer, packedLight, packedOverlay);
 			return;
 		}
-		renderWithBob(model, poseStack, buffer, packedLight, packedOverlay, new Vec3(0.0, 0.62, 0.0), 0.0f);
+		renderWithBob(model, stack, poseStack, buffer, packedLight, packedOverlay, new Vec3(0.0, 0.62, 0.0), 0.0f);
 	}
 
 	public static void renderHeld(LivingFlailModel<?> model, LivingEntity holder, HumanoidArm arm, ItemStack stack,
@@ -56,6 +60,7 @@ public final class LivingFlailRenderHelper {
 		if (LivingFlailDeployment.isDeployed(stack)) {
 			VertexConsumer base = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
 			model.renderHandle(poseStack, base, packedLight, packedOverlay, -1);
+			FormFittingRenderer.render(FORM, stack, poseStack, buffer, packedLight, packedOverlay);
 			return;
 		}
 		if (holder.isUsingItem() && holder.getUseItem() == stack) {
@@ -66,13 +71,14 @@ public final class LivingFlailRenderHelper {
 		double chainLength = firstPerson ? 0.72 : 0.64;
 		Vec3 bob = state.update(holder, firstPerson, chainLength);
 		float tilt = (float) Mth.clamp(bob.x * 48.0 + bob.z * 28.0, -30.0, 30.0);
-		renderWithBob(model, poseStack, buffer, packedLight, packedOverlay, bob, tilt);
+		renderWithBob(model, stack, poseStack, buffer, packedLight, packedOverlay, bob, tilt);
 	}
 
 	private static void renderChargingOrbit(LivingFlailModel<?> model, LivingEntity holder, ItemStack stack,
 			PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, boolean firstPerson) {
 		VertexConsumer base = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
 		model.renderHandle(poseStack, base, packedLight, packedOverlay, -1);
+		FormFittingRenderer.render(FORM, stack, poseStack, buffer, packedLight, packedOverlay);
 		int usedTicks = holder.getTicksUsingItem();
 		float partialTick = AnimationTime.partialTick();
 		double phase = LivingFlailRules.orbitAngle(usedTicks, partialTick);
@@ -120,29 +126,31 @@ public final class LivingFlailRenderHelper {
 		Vec3 bob = state.update(holder, firstPerson, firstPerson ? 0.72D : 0.64D);
 		float tilt = (float) Mth.clamp(bob.x * 48.0D + bob.z * 28.0D, -30.0D, 30.0D);
 		poseStack.pushPose();
-		renderWithBob(model, poseStack, buffer,
+		renderWithBob(model, ItemStack.EMPTY, poseStack, buffer,
 				buffer.getBuffer(HemoRenderTypes.hermitFarewellDissolve(
 						TEXTURE, AnimationTime.age(holder, partialTick), progress, seed)),
 				packedLight, packedOverlay, bob, tilt, false);
 		poseStack.popPose();
 		poseStack.pushPose();
-		renderWithBob(model, poseStack, buffer,
+		renderWithBob(model, ItemStack.EMPTY, poseStack, buffer,
 				buffer.getBuffer(LivingStaffMorphRenderer.bloodMelt(
 						holder, arm, poseStack, progress, partialTick)),
 				packedLight, packedOverlay, bob, tilt, false);
 		poseStack.popPose();
 	}
 
-	private static void renderWithBob(LivingFlailModel<?> model, PoseStack poseStack, MultiBufferSource buffer,
-			int packedLight, int packedOverlay, Vec3 bob, float tiltDegrees) {
+	private static void renderWithBob(LivingFlailModel<?> model, ItemStack stack, PoseStack poseStack,
+			MultiBufferSource buffer, int packedLight, int packedOverlay, Vec3 bob, float tiltDegrees) {
 		VertexConsumer base = buffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
-		renderWithBob(model, poseStack, buffer, base, packedLight, packedOverlay, bob, tiltDegrees, true);
+		renderWithBob(model, stack, poseStack, buffer, base, packedLight, packedOverlay, bob, tiltDegrees, true);
 	}
 
-	private static void renderWithBob(LivingFlailModel<?> model, PoseStack poseStack, MultiBufferSource buffer,
-			VertexConsumer base, int packedLight, int packedOverlay, Vec3 bob, float tiltDegrees,
+	/** The handle (with the Staff's fitting on it; none for an empty {@code stack}), then the chain and the head. */
+	private static void renderWithBob(LivingFlailModel<?> model, ItemStack stack, PoseStack poseStack,
+			MultiBufferSource buffer, VertexConsumer base, int packedLight, int packedOverlay, Vec3 bob, float tiltDegrees,
 			boolean renderGlint) {
 		model.renderHandle(poseStack, base, packedLight, packedOverlay, -1);
+		FormFittingRenderer.render(FORM, stack, poseStack, buffer, packedLight, packedOverlay);
 		renderDroopingChainAndHead(model, poseStack, buffer, base, packedLight, packedOverlay, bob, tiltDegrees,
 				renderGlint);
 	}

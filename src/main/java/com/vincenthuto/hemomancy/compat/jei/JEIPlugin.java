@@ -74,6 +74,11 @@ public class JEIPlugin implements IModPlugin {
 	}
 
 	@Override
+	public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
+		WideScreenJeiRoom.register(registration);
+	}
+
+	@Override
 	public void registerCategories(IRecipeCategoryRegistration registry) {
 		registry.addRecipeCategories(new SuccessionRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
 		registry.addRecipeCategories(new DistillationRecipeCategory(registry.getJeiHelpers().getGuiHelper(), false));

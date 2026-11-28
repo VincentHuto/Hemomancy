@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.armor.ArmorSetHelper;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper;
 import com.vincenthuto.hemomancy.common.item.component.LivingWeaponForm;
 import com.vincenthuto.hemomancy.common.mission.shared.OwedRewards;
 import com.vincenthuto.hemomancy.common.recipe.ArmatureUpgradeRules;
@@ -516,6 +517,11 @@ public final class ArtificerAssignments {
 		};
 	}
 
+	/**
+	 * Whether the player still has {@code fitting}: loose in the pack or the equipment handler (the Vanity's old slot
+	 * waits there to be handed back), owed to them, or seated on their Staff wherever it is
+	 * ({@link LivingStaffFittingHelper#carriesFitted}). A fitting the player has put on is not lost.
+	 */
 	public static boolean hasFitting(ServerPlayer player, Item fitting) {
 		for (ItemStack stack : player.getInventory().items) if (stack.is(fitting)) return true;
 		for (ItemStack stack : player.getInventory().armor) if (stack.is(fitting)) return true;
@@ -524,7 +530,7 @@ public final class ArtificerAssignments {
 		for (int slot = 0; slot < equipment.getSlots(); slot++) {
 			if (equipment.getStackInSlot(slot).is(fitting)) return true;
 		}
-		return false;
+		return OwedRewards.carriesOrOwed(player, fitting) || LivingStaffFittingHelper.carriesFitted(player, fitting);
 	}
 
 	private static ForkFamily forkFamily(ItemStack stack) {

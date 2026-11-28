@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.echo;
 
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.NerveCommandRules;
+import com.vincenthuto.hemomancy.common.manipulation.ductilis.SaltatoryRun;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.world.phys.Vec3;
@@ -9,6 +10,8 @@ import net.minecraft.world.phys.Vec3;
 /** Ductilis memories: nerve lightning, commands over bodies, the gaze, the thread, the ward and the circuit. */
 final class DuctilisEchoCasts {
 	private static final ParticleColor SIGNAL_GOLD = new ParticleColor(255, 214, 92);
+	/** A signal-run leg's count with no caster id in it (the id -1, on the ground): an echo's leg has no rider. */
+	private static final int NO_RIDER = -2;
 
 	private DuctilisEchoCasts() {
 	}
@@ -29,6 +32,7 @@ final class DuctilisEchoCasts {
 		EchoCasts.register("thread_ripper", DuctilisEchoCasts::threadRipper);
 		EchoCasts.register("conjure_crossbow", ctx -> AnimusEchoCasts.conjure(ctx, Form.FERRIC_CONJURE));
 		EchoCasts.register("axonal_transduction", DuctilisEchoCasts::axonal);
+		EchoCasts.register("saltatory_conduction", DuctilisEchoCasts::saltatory);
 	}
 
 	private static void nervousImpact(EchoCast.EchoContext ctx, Vec3 at) {
@@ -43,6 +47,22 @@ final class DuctilisEchoCasts {
 		nervousImpact(ctx, target);
 		EchoFx.bolt(target, target.add(ctx.side().scale(ctx.scaled(0.3))).add(0, ctx.scaled(0.18), 0), 56F, 2F, 4, 5,
 				0.05F * ctx.figure(), 0.012F * ctx.figure());
+	}
+
+	/**
+	 * The signal rides its charge body to body (Saltatory Conduction): three of the run's own legs, each laid as a ridden
+	 * path behind its signal and struck as it passes. An echo has no rider, so each leg runs on its own clock.
+	 */
+	private static void saltatory(EchoCast.EchoContext ctx) {
+		EchoFx.activate(ctx);
+		Vec3[] nodes = EchoMoves.fan(ctx, 3, 1.2);
+		Vec3 previous = ctx.hands();
+		for (int i = 0; i < nodes.length; i++) {
+			Vec3 from = previous, to = nodes[i];
+			EchoScheduler.later(i * 6, () -> EchoFx.cue(Form.SALTATORY_STEP, from, to, ctx.scaled(0.6), SaltatoryRun.CUE_TICKS, NO_RIDER));
+			EchoScheduler.later(i * 6 + 3, () -> nervousImpact(ctx, to));
+			previous = to;
+		}
 	}
 
 	private static void activationPotential(EchoCast.EchoContext ctx) {

@@ -102,22 +102,19 @@ public final class LivingStaffMorphRenderer {
 
 	private static ResourceLocation textureFor(ItemStack stack) {
 		if (stack.getItem() instanceof LivingBladeItem) {
-			return Hemomancy.rloc("textures/entity/model_living_blade_hand.png");
+			return com.vincenthuto.hemomancy.client.model.item.LivingBladeMorphModel.TEXTURE;
 		}
 		if (stack.getItem() instanceof LivingAxeItem) {
 			return Hemomancy.rloc("textures/entity/model_living_axe_hand.png");
 		}
 		if (stack.getItem() instanceof LivingSpearItem) {
-			return Hemomancy.rloc("textures/entity/model_living_spear_hand.png");
+			return LivingSpearItemRenderer.TEXTURE;
 		}
 		if (stack.getItem() instanceof LivingTorchItem) {
 			return Hemomancy.rloc("textures/entity/model_living_torch.png");
 		}
 		if (stack.getItem() instanceof LivingSickleItem) {
 			return Hemomancy.rloc("textures/entity/model_living_sickle.png");
-		}
-		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingPickaxeItem) {
-			return Hemomancy.rloc("textures/entity/model_living_pickaxe.png");
 		}
 		return TextureAtlas.LOCATION_BLOCKS;
 	}

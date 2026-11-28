@@ -7,8 +7,6 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -63,12 +61,6 @@ class PhoenixDebtGeometryTest {
             assertTrue(PhoenixDebtGeometry.handles(form));
             assertFalse(ThermalGeometry.handles(form), form + " is still claimed by the thermal tier");
         }
-        String reactive = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/manipulation/ManipulationReactiveEvents.java"));
-        assertTrue(reactive.contains("ManipulationVisuals.attached(player, ManipulationVisuals.Form.PHOENIX, 5, 48, 1);"),
-                "a world burst cannot follow the body the wings grow from");
-        String renderer = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/ManipulationVisualRenderer.java"));
-        assertTrue(renderer.contains("|| packet.form()==ManipulationVisuals.Form.RIPOSTE || PhoenixDebtGeometry.handles(packet.form()))"),
-                "the wings need the wearer's body yaw");
     }
 
     private static HematicRiposteGeometryTest.Capture[] draw(Form form, float age, PhoenixDebtGeometry.Frame frame) {

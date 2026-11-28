@@ -8,7 +8,7 @@ import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationChannelManager;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationReactiveEvents;
-import com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper;
+import com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.ManipulationInterruptedPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,8 +41,86 @@ public final class SchoolStates {
             if (caster instanceof Player player && !ManipulationCombatHelper.canHarm(player, target)) return false;
             if (caster.isAlliedTo(target) || target.isAlliedTo(caster)) return false;
         }
-        if (state == SchoolState.PRESSURE && HemoEntityPredicates.NOBLOOD.test(target)) return false;
-        return state != SchoolState.DISRUPTED || !HemoEntityPredicates.isBoss(target);
+        // A boss carries Disrupted's levels and conducts the arc, but is never interrupted, slowed or paralysed by them.
+        return state != SchoolState.PRESSURE || !HemoEntityPredicates.NOBLOOD.test(target);
+    }
+
+    /**
+     * Whether {@code body} is in the short interrupt of a new Disrupted level (the owner's ruling of 2026-11-27): only
+     * the {@link DuctilisChargeRules#INTERRUPT_TICKS} after each level lands, never the whole state. A boss never is.
+     * Both sides; a body outside school combat is never read, so no attachment is made for it.
+     */
+    public static boolean interrupted(LivingEntity body) {
+        if (!body.isAlive() || !HemoCapabilityAccess.hasSchoolCombat(body)) return false;
+        if (!body.level().isClientSide && !body.hasEffect(EffectInit.disrupted)) return false;
+        SchoolCombatState.Entry entry = data(body).get(SchoolState.DISRUPTED);
+        long now = body.level().getGameTime();
+        return entry != null && entry.expires > now && DuctilisChargeRules.interrupted(now, entry.lastBuild)
+                && !HemoEntityPredicates.isBoss(body);
+    }
+
+    /**
+     * Whether a charged mob loses this swing to Disrupted's slow (2026-11-27): its debt, kept on the state's meter, grows
+     * by each level's slow and a swing that fills it is lost, so the body lands {@link DuctilisChargeRules#pace} of its
+     * swings. A player's attacks are slowed by the effect's attack speed instead; a boss is never slowed. Server side.
+     */
+    public static boolean losesSwing(LivingEntity body) {
+        if (body.level().isClientSide || body instanceof Player || !body.hasEffect(EffectInit.disrupted)
+                || HemoEntityPredicates.isBoss(body)) return false;
+        SchoolCombatState.Entry entry = data(body).get(SchoolState.DISRUPTED);
+        if (entry == null) return false;
+        DuctilisChargeRules.Swing swing = DuctilisChargeRules.swing(entry.stored, entry.levels);
+        entry.stored = swing.debt();
+        return swing.lost();
+    }
+
+    /** Whether {@code body} carries any level of Disrupted: the charge the signal run, the Current and the arc read. */
+    public static boolean charged(LivingEntity body) {
+        return has(body, SchoolState.DISRUPTED);
+    }
+
+    /** A body's deepest state and how deep it reads (SS-3). */
+    public record Deepest(SchoolState state, int depth) {}
+
+    /**
+     * The deepest hostile state on {@code target} as it stands now, a tie going to the state of {@code incoming}. Null
+     * when the body carries none. Server side.
+     */
+    @Nullable
+    public static Deepest deepest(LivingEntity target, @Nullable EnumBloodTemper incoming) {
+        java.util.Map<SchoolState, Integer> depths = depths(target);
+        SchoolState state = SchoolStateRules.deepest(depths, incoming == null ? null : primaryState(incoming));
+        return state == null ? null : new Deepest(state, depths.get(state));
+    }
+
+    /**
+     * Every hostile state {@code target} carries now and how deep each reads (SS-3). Veiled is never in it. Server
+     * side.
+     */
+    public static java.util.Map<SchoolState, Integer> depths(LivingEntity target) {
+        java.util.Map<SchoolState, Integer> depths = new java.util.EnumMap<>(SchoolState.class);
+        long now = target.level().getGameTime();
+        for (SchoolState state : SchoolStateRules.DEPTH_ORDER) {
+            if (!target.hasEffect(state.effect())) continue;
+            // The meters are read only for a state the body shows, so a body outside school combat gains no attachment.
+            SchoolCombatState.Entry entry = state == SchoolState.NECROSIS || state == SchoolState.SEARING
+                    ? data(target).get(state) : null;
+            depths.put(state, SchoolStateRules.depth(state, levels(target, state),
+                    entry == null ? 0 : entry.stored, entry == null ? 0 : entry.expires - now));
+        }
+        return depths;
+    }
+
+    /** Whether {@code caster} gorges: a player in a full Edacious set (SS-4). */
+    public static boolean gorges(@Nullable net.minecraft.world.entity.Entity caster) {
+        return caster instanceof Player player
+                && com.vincenthuto.hemomancy.common.armor.ArmorSetHelper.hasFullEdaciousBloodlust(player);
+    }
+
+    /** The levels {@code caster} builds {@code state} to: three, or five in a full Edacious set (SS-1, and Disrupted). */
+    public static int cap(@Nullable LivingEntity caster, SchoolState state) {
+        return SchoolStateRules.cap(state, caster instanceof Player player
+                && com.vincenthuto.hemomancy.common.armor.ArmorSetHelper.hasFullEdaciousBloodlust(player));
     }
 
     public static boolean apply(LivingEntity caster, LivingEntity target, SchoolState state, int duration) {
@@ -92,16 +170,20 @@ public final class SchoolStates {
         SchoolCombatState.Entry old = data.get(state);
         long now = target.level().getGameTime();
         data.observe(now);
-        int ticks = state == SchoolState.DISRUPTED ? 10 : duration > 0 ? duration : state.duration;
+        // Disrupted always holds its own span: the old callers' 10-tick durations meant the interrupt, which each level gives.
+        int ticks = state == SchoolState.DISRUPTED ? DuctilisChargeRules.DURATION_TICKS : duration > 0 ? duration : state.duration;
         SchoolCombatState.Entry entry = old == null ? new SchoolCombatState.Entry(hit, now, ticks) : old;
         int count = old == null ? 0 : old.levels;
         int next = switch (state) {
-            case PRESSURE -> SchoolStateRules.pressure(count, false);
+            case PRESSURE -> SchoolStateRules.pressure(count, false, cap(caster, state));
             case RIME -> hit.ability().getPath().equals("rimebound_sentence") && hit.charge() >= .99f
-                    ? 3 : SchoolStateRules.rime(count, added, now, entry.lastBuild);
+                    ? SchoolStateRules.sentenceLevels(count)
+                    : SchoolStateRules.rime(count, added, now, entry.lastBuild, cap(caster, state));
+            case DISRUPTED -> SchoolStateRules.build(count, Math.max(1, added), cap(caster, state));
             default -> 1;
         };
-        if (state == SchoolState.RIME && next == count && old != null) {
+        // A full stack (or a Rime too soon to build) is only refreshed: no new level, so no new interrupt.
+        if ((state == SchoolState.RIME || state == SchoolState.DISRUPTED) && next == count && old != null) {
             entry.expires = Math.max(entry.expires, now + ticks);
             target.addEffect(new MobEffectInstance(state.effect(), ticks, entry.levels - 1, false, false, true), caster);
             data.changed();
@@ -113,28 +195,38 @@ public final class SchoolStates {
         entry.levels = next;
         entry.expires = Math.max(entry.expires, now + ticks);
         entry.origin = hit;
-        if (state == SchoolState.RIME) entry.lastBuild = now;
+        if (state == SchoolState.RIME || state == SchoolState.DISRUPTED) entry.lastBuild = now;
         data.put(state, entry);
-        if (state == SchoolState.DISRUPTED) interrupt(target);
+        if (state == SchoolState.DISRUPTED) newCharge(caster, target, count, next, now);
         return true;
     }
 
+    /** A new Disrupted level landed: its short interrupt, and the paralysis of reaching a full stack. Never on a boss. */
+    private static void newCharge(@Nullable LivingEntity caster, LivingEntity target, int before, int after, long now) {
+        if (HemoEntityPredicates.isBoss(target)) return;
+        interrupt(target);
+        SchoolCombatState data = data(target);
+        if (DuctilisChargeRules.paralysesOnReaching(before, after, cap(caster, SchoolState.DISRUPTED), now,
+                data.fullStackParalysedAt)
+                && com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis.apply(target,
+                        DuctilisChargeRules.FULL_PARALYSIS_TICKS))
+            data.fullStackParalysedAt = now;
+    }
+
+    /** The interrupt of a new Disrupted level: the body lets go of what it was doing, and a player is told. */
     public static void interrupt(LivingEntity target) {
+        holdInterrupt(target);
+        if (target instanceof ServerPlayer player) PacketHandler.sendToPlayer(player, ManipulationInterruptedPacket.INSTANCE);
+    }
+
+    /** Keeps a body in its interrupt for a tick: nothing used, nothing swelled, no channel held. Sends nothing. */
+    public static void holdInterrupt(LivingEntity target) {
         target.stopUsingItem();
         if (target instanceof net.minecraft.world.entity.monster.Creeper creeper && !creeper.isIgnited()) creeper.setSwellDir(-1);
-        if (target instanceof ServerPlayer player) {
-            ManipulationChannelManager.stop(player, false);
-            if (target.getEffect(EffectInit.disrupted) != null
-                    && target.getEffect(EffectInit.disrupted).getDuration() == SchoolState.DISRUPTED.duration)
-                PacketHandler.sendToPlayer(player, ManipulationInterruptedPacket.INSTANCE);
-        }
+        if (target instanceof ServerPlayer player) ManipulationChannelManager.stop(player, false);
     }
 
     public static void applyPrimary(SchoolHitContext hit, @Nullable LivingEntity caster, LivingEntity target) {
-        if (hit.primary() == EnumBloodTemper.DUCTILIS && (hit.ability().getPath().startsWith("living_") || hit.ability().getPath().equals("will_melee"))) {
-            SchoolHitHelper.markConductive(target, 160);
-            return;
-        }
         SchoolState state = primaryState(hit.primary());
         apply(hit, caster, target, state, hit.duration(), hit.levels());
     }
@@ -162,6 +254,24 @@ public final class SchoolStates {
 
     public static void clear(LivingEntity target, SchoolState state) {
         if (target.removeEffect(state.effect()) || !target.hasEffect(state.effect())) data(target).remove(state);
+    }
+
+    /**
+     * Cuts {@code state} on {@code target} short by {@code ticks} (the vitric seed's chip, blood moveset stage 3): its
+     * end and the effect's duration come in together, and a state with nothing left is cleared.
+     */
+    public static void shorten(LivingEntity target, SchoolState state, int ticks) {
+        SchoolCombatState.Entry entry = data(target).get(state);
+        MobEffectInstance effect = target.getEffect(state.effect());
+        if (entry == null || effect == null || ticks <= 0) return;
+        int left = effect.getDuration() - ticks;
+        if (left <= 0) { clear(target, state); return; }
+        int amplifier = effect.getAmplifier();
+        // Replacing the effect is the only way to shorten it; removing it forgets the entry, so it is put back.
+        if (!target.removeEffect(state.effect())) return;
+        if (!target.addEffect(new MobEffectInstance(state.effect(), left, amplifier, false, false, true))) return;
+        entry.expires = target.level().getGameTime() + left;
+        data(target).put(state, entry);
     }
 
     public static void setLevels(LivingEntity target, SchoolState state, int levels) {

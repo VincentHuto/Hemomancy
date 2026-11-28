@@ -15,7 +15,7 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.BloodVerbKeyPacket;
+import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.BloodVerbChoicePacket;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -51,7 +51,7 @@ import java.util.function.Supplier;
  * into build/verb-client-review/screenshots, then stops: plain Projection into stone (nothing selected), a review
  * Sculpting that claims stone (the channel HUD's icon, price and bright reticle, the stream landing on the claim), the same
  * Sculpting aimed at dirt it does not claim (dim reticle, the plain stream), an Absorption Sculpting drawing on items, the
- * verb key turning a held Projection hand into Absorption, a claiming Sculpting in third person (its sustained cast
+ * inner ring turning a held Projection hand into Absorption, a claiming Sculpting in third person (its sustained cast
  * pose), and the Living Staff drawing from a pig on the active verb with nothing selected. The player is a real
  * survival player holding right-click through the use key. Run with verbReviewClient and drop
  * {"op":"create","name":"VerbReview","seed":"1"} into operator/inbox after startup. Excluded from release jars.
@@ -69,7 +69,7 @@ public final class VerbClientReview {
 
 	/** One staged moment: what is selected and held, where the player looks, and how the hand is used. */
 	private record Shot(String name, String manipulation, Verb verb, Supplier<Item> held, Vec3 aimOffset, boolean use,
-			boolean pressVerbKey, boolean thirdPerson) {
+			boolean pickOtherVerb, boolean thirdPerson) {
 	}
 
 	private static final Vec3 STONE = new Vec3(0.5, 1.5, 4.5);
@@ -82,7 +82,7 @@ public final class VerbClientReview {
 			new Shot("sculpting-claims-stone", "hematic_flare", Verb.PROJECT, ItemInit.blood_projection::get, STONE, true, false, false),
 			new Shot("sculpting-passes-dirt", "hematic_flare", Verb.PROJECT, ItemInit.blood_projection::get, DIRT, true, false, false),
 			new Shot("absorption-sculpting-items", "void_shroud", Verb.ABSORB, ItemInit.blood_absorption::get, SEEDS, true, false, false),
-			new Shot("verb-key-turns-hand", null, Verb.PROJECT, ItemInit.blood_projection::get, STONE, false, true, false),
+			new Shot("inner-ring-turns-hand", null, Verb.PROJECT, ItemInit.blood_projection::get, STONE, false, true, false),
 			new Shot("sculpting-third-person", "hematic_flare", Verb.PROJECT, ItemInit.blood_projection::get, STONE, true, false, true),
 			new Shot("staff-absorbs-pig", null, Verb.ABSORB, ItemInit.living_staff::get, PIG, true, false, false));
 
@@ -143,7 +143,7 @@ public final class VerbClientReview {
 		}
 		if (shot >= SHOTS.size()) return;
 		Shot current = SHOTS.get(shot);
-		if (local == 8 && current.pressVerbKey()) PacketHandler.sendToServer(BloodVerbKeyPacket.INSTANCE);
+		if (local == 8 && current.pickOtherVerb()) PacketHandler.sendToServer(new BloodVerbChoicePacket(current.verb().other()));
 		if (local == 12 && current.use()) {
 			KeyMapping.click(mc.options.keyUse.getKey());
 			KeyMapping.set(mc.options.keyUse.getKey(), true);

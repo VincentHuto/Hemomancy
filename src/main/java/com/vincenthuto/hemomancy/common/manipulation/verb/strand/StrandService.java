@@ -15,6 +15,7 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationCostLedger;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.impact.CastImpactRules.Delivery;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions;
@@ -42,8 +43,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowLedger;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -74,6 +74,8 @@ public final class StrandService {
 
 	/** A tap's blood: a one-off spend on the lash it is struck with. */
 	public static final BloodAccounting.Source TAP = BloodAccounting.Source.of("lash_tap", Category.CAST, false);
+	/** Blood a landed sweep gives back (the tether), named and labelled as income for the flow ledger. */
+	private static final BloodAccounting.Source SWEEP_RETURN = BloodAccounting.Source.of("lash_sweep_return", Category.CAST, false);
 
 	private static final Map<UUID, StrandSession> SESSIONS = new HashMap<>();
 	/** Player to the game time the attack button last cracked their lash: it outlives the session it was cracked in. */
@@ -440,7 +442,7 @@ public final class StrandService {
 			int tapStateTicks) {
 		if (!(player.level() instanceof ServerLevel level)) return false;
 		LashStyle style = session.sculpting.spec().lash().style();
-		boolean ambush = style.ambush() > 1.0F && ambushed(level, player, target);
+		boolean ambush = style.ambush() > 1.0F && ambushed(level, player, target, style);
 		float each = style.tailDamage(ambush ? damage * style.ambush() : damage);
 		boolean landed = tapStateTicks < 0 ? StrandHits.strike(player, session, target, each, true, Delivery.SWEEP, travel)
 				: StrandHits.tap(player, session, target, each, tapStateTicks, travel);
@@ -457,9 +459,18 @@ public final class StrandService {
 		return landed;
 	}
 
-	/** Whether a blow on {@code target} is an ambush: from outside its front, or in the dark. */
+	/** Whether a blow on {@code target} is an ambush: from outside its front, or in the dark (block light alone). */
 	public static boolean ambushed(ServerLevel level, Player player, LivingEntity target) {
-		return level.getMaxLocalRawBrightness(target.blockPosition()) <= LashStyle.AMBUSH_LIGHT
+		return ambushed(level, player, target, LashStyle.PLAIN);
+	}
+
+	/**
+	 * Whether a blow of a lash with {@code style} on {@code target} is an ambush: from outside its front, or with the
+	 * target in the dark as the lash reads it ({@link LashStyle#inTheDark}: its own shade test when it has one, else block
+	 * light at or under {@link LashStyle#AMBUSH_LIGHT}; blood moveset, stage 3).
+	 */
+	public static boolean ambushed(ServerLevel level, Player player, LivingEntity target, LashStyle style) {
+		return style.inTheDark(level, target.blockPosition())
 				|| LashStyle.behind(Vec3.directionFromRotation(0.0F, target.getYHeadRot()), player.position().subtract(target.position()));
 	}
 
@@ -488,13 +499,13 @@ public final class StrandService {
 		}
 	}
 
-	/** Gives {@code player} back up to {@code blood}, as far as they have room for it. */
+	/**
+	 * Gives {@code player} back up to {@code blood}, as far as they have room for it: income through the flow ledger,
+	 * which records it and sends the owner sync.
+	 */
 	private static void giveBack(ServerPlayer player, double blood) {
-		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
-		double back = Math.min(blood, volume.getMaxBloodVolume() - volume.getBloodVolume());
-		if (back <= 0.0D) return;
-		volume.addBloodVolume(back);
-		BloodVolumeEvents.syncVolume(player, volume);
+		BloodFlowLedger.applyDirectIncome(player, HemoCapabilityAccess.getBloodVolume(player), SWEEP_RETURN.id(),
+				SWEEP_RETURN.label(), SWEEP_RETURN.category(), blood, 1);
 	}
 
 	/** Whether nothing solid stands between a crack at {@code at} and {@code target}: a crack does not reach through a wall. */
@@ -577,36 +588,42 @@ public final class StrandService {
 
 	// ── The tap ──
 
-	/** A lash selected on a held Projection tool: what the attack button taps with. */
+	/** A lash and the memory that owns it: what the attack button taps with. */
 	public record Tap(BloodManipulation manipulation, StrandSculpting sculpting) {
 	}
 
 	/**
-	 * The lash {@code player}'s attack button would tap with now, or null: they hold the Projection hand or a Staff set
-	 * to Projection, are not channelling, and the Projection Sculpting their selected manipulation would claim on this aim
-	 * is a lash. Safe on both sides.
+	 * The lash {@code player}'s attack button would tap with now, or null: the Staff is in the main hand in the weapon
+	 * grip, nothing is being channelled, and the grip's light strike is a lash's tap (the active family's, or plain
+	 * blood's whip). A cell hand never taps (blood moveset, stage 1). Safe on both sides.
 	 */
 	@Nullable
 	public static Tap tapLash(Player player) {
 		if (player.isUsingItem()) return null;
-		if (VerbChannel.verbOf(player, player.getMainHandItem()).orElse(null) != Verb.PROJECT
-				&& VerbChannel.verbOf(player, player.getOffhandItem()).orElse(null) != Verb.PROJECT) return null;
-		return SculptingDispatcher.currentClaim(player, Verb.PROJECT).map(SculptingDispatcher.Claim::selected)
-				.filter(selected -> selected.sculpting() instanceof StrandSculpting strand && strand.form() == StrandForm.LASH)
-				.map(selected -> new Tap(selected.manipulation(), (StrandSculpting) selected.sculpting())).orElse(null);
+		return Moveset.light(player)
+				.filter(strike -> strike instanceof LashTapStrike)
+				.map(strike -> (LashTapStrike) strike)
+				.map(strike -> {
+					BloodManipulation owner = com.vincenthuto.hemomancy.common.init.ManipulationInit.getByName(strike.ownerId());
+					return owner == null ? null : new Tap(owner, (StrandSculpting) strike.lash());
+				}).orElse(null);
 	}
 
 	/**
-	 * The tap: one quick lash from the hand straight along the look, striking the first body on the line and no other.
-	 * Costs the profile's tap blood through the cost ledger and waits out the profile's cooldown. It wounds only, unless
+	 * The tap: one quick lash from the hand straight along the look, striking the first body on the line and no other,
+	 * unless the lash sears ({@link LashStyle#sears}), when it burns its whole length ({@link #sear}). Costs the profile's tap blood through the cost ledger and waits out the profile's cooldown. It wounds only, unless
 	 * the profile gives its tap a state. A lash with a tap chain keeps that state for the chain's last tap, which is a
 	 * small crack: harder, and on everything round where it lands. Returns false, paying nothing, when it cannot be
 	 * struck now.
 	 */
 	public static boolean tap(ServerPlayer player) {
-		if (!player.isAlive() || !(player.level() instanceof ServerLevel level)) return false;
 		Tap tap = tapLash(player);
-		if (tap == null) return false;
+		return tap != null && tap(player, tap);
+	}
+
+	/** {@link #tap(ServerPlayer)} with a given lash: the weapon grip's light strike ({@link LashTapStrike}). */
+	public static boolean tap(ServerPlayer player, Tap tap) {
+		if (!player.isAlive() || player.isUsingItem() || !(player.level() instanceof ServerLevel level)) return false;
 		LashProfile profile = tap.sculpting().spec().lash();
 		long now = level.getGameTime();
 		Long last = LAST_TAP.get(player.getUUID());
@@ -620,17 +637,25 @@ public final class StrandService {
 		LashStyle style = profile.style();
 		boolean finisher = false;
 		if (style.tapChain() > 1) {
-			int struck = last != null && now - last <= LashStyle.CHAIN_WINDOW ? TAP_CHAIN.getOrDefault(player.getUUID(), 0) + 1 : 1;
+			// A lash may open its chain at the finisher (blood moveset, stage 3: the first tap out of a school's own opening).
+			int struck = style.opensChainFor(player) ? style.tapChain()
+					: last != null && now - last <= LashStyle.CHAIN_WINDOW ? TAP_CHAIN.getOrDefault(player.getUUID(), 0) + 1 : 1;
 			finisher = struck >= style.tapChain();
 			TAP_CHAIN.put(player.getUUID(), finisher ? 0 : struck);
 		}
 		int state = style.tapChain() > 1 && !finisher ? 0 : profile.tapStateTicks();
+		// A lash whose tap lays nothing of its own may prime for its school all the same (plain blood's whip, BM-61).
+		if (state == 0 && style.tapChain() <= 1) state = style.primesFor(player);
 		// A tap opens no channel: it is struck with a strand of its own that lasts the one blow.
 		StrandSession session = new StrandSession(tap.sculpting(), tap.manipulation(), now, leftArm(player), false,
 				SkillPointHelper.getLongStrandLevel(player), SkillPointHelper.getTautLineLevel(player),
 				SkillPointHelper.getWhipcrackLevel(player), SkillPointHelper.getDeepBrandLevel(player));
 		Vec3 hand = hand(player, session);
 		Vec3 end = clip(player, hand, hand.add(player.getLookAngle().scale(length(player, session))));
+		if (style.sears()) {
+			sear(level, player, session, profile, hand, end, state);
+			return true;
+		}
 		LivingEntity met = nearest(hand, ManipulationCombatHelper.swept(player, List.<Vec3[]>of(new Vec3[] {hand, end}),
 				LashRules.STRAND_RADIUS));
 		if (met != null) {
@@ -652,6 +677,31 @@ public final class StrandService {
 		level.playSound(null, hand.x, hand.y, hand.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8F, 1.7F);
 		if (met != null) level.playSound(null, end.x, end.y, end.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.8F, 1.3F);
 		return true;
+	}
+
+	/**
+	 * A tap that sears (blood moveset, stage 3): the strand does not stop at the first body but runs straight to its
+	 * whole clipped length, a wall cutting it where it stands, and every body the line crosses is struck and given the
+	 * tap's state. The tip, the body nearest the line's end where the crack is, takes the whole tap; each other takes the
+	 * lash's {@link LashStyle#searsLength} share ({@link SearRules}). The tap was paid before it looked, so a line with no
+	 * one on it still burns its length. Read from the lash's style only: a tap without the trait stops at the first body.
+	 */
+	private static void sear(ServerLevel level, ServerPlayer player, StrandSession session, LashProfile profile, Vec3 hand,
+			Vec3 end, int state) {
+		List<LivingEntity> line = ManipulationCombatHelper.swept(player, List.<Vec3[]>of(new Vec3[] {hand, end}),
+				LashRules.STRAND_RADIUS);
+		int tip = SearRules.tip(line.stream().map(body -> body.getBoundingBox().getCenter()).toList(), end);
+		Vec3 look = player.getLookAngle();
+		for (int i = 0; i < line.size(); i++) {
+			cut(player, session, line.get(i), SearRules.damage(i == tip, profile.tapDamage(), profile.style()), look, state);
+		}
+		accent(level, player, session, StrandCue.Accent.SEAR, hand, end, hand.distanceTo(end));
+		level.playSound(null, hand.x, hand.y, hand.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8F, 1.5F);
+		level.playSound(null, end.x, end.y, end.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.5F, 1.6F);
+		if (tip >= 0) {
+			Vec3 at = line.get(tip).getBoundingBox().getCenter();
+			level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.8F, 1.3F);
+		}
 	}
 
 	// ── Jet ──
@@ -948,6 +998,7 @@ public final class StrandService {
 			case TELEGRAPH -> PlantRules.ERUPTION_DELAY;
 			case BRAND -> 20;
 			case TAP -> 11;
+			case SEAR -> SearRules.LIFE;
 			default -> 14;
 		};
 	}

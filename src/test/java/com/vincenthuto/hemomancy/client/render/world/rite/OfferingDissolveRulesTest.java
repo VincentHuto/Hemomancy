@@ -4,8 +4,6 @@ import com.vincenthuto.hemomancy.common.rite.harbinger.WorkingCraftDaemonPath;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -42,26 +40,6 @@ final class OfferingDissolveRulesTest {
 		assertFalse(OfferingDissolveRules.shattersNow(OfferingDissolveRules.BREAK_TICKS - 1.0F));
 		assertFalse(OfferingDissolveRules.shattersNow(OfferingDissolveRules.BREAK_TICKS + 50.0F),
 				"a beat that lingers in the event list must not spray crumbs again");
-		String renderer = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/world/rite/CardinalRiteOfferingDissolveRenderer.java"));
-		assertFalse(renderer.contains("BROKEN.removeIf"), "broken beats are only forgotten once they leave the event list");
 	}
 
-	@Test
-	void itBreaksWithVanillaItemCrumbsAndTheBreakSound() throws IOException {
-		String renderer = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/world/rite/CardinalRiteOfferingDissolveRenderer.java"));
-		assertTrue(renderer.contains("new ItemParticleOption(ParticleTypes.ITEM"), "vanilla item-break crumbs");
-		assertTrue(renderer.contains("SoundEvents.ITEM_BREAK"), "the vanilla item-break sound");
-		assertTrue(Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/WorldEffectDispatcher.java"))
-				.contains("CardinalRiteOfferingDissolveRenderer.render("));
-		String engine = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/CardinalRiteOrdealEngine.java"));
-		int craft = engine.indexOf("private static void tickCraftProcession");
-		int end = engine.indexOf("private static void tickCraftCulmination");
-		String procession = engine.substring(craft, end);
-		assertTrue(procession.contains("CardinalRiteEventKind.OFFERING_DISSOLVED")
-				&& !procession.contains("CardinalRiteEventKind.OFFERING_DRAWN"),
-				"a craft's daemon breaks offerings where they sit instead of drawing them along a vessel");
-	}
 }

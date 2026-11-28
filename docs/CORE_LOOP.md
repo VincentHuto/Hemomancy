@@ -8,7 +8,24 @@ the brood, fungal strain beds, the field of dark and carried crossings, 16 more 
 NPC lessons, seven visual fixes and the onlooker sync. On 2026-11-12 the lash was rebuilt as a tap and a charged whip,
 eight held manipulations were rebuilt with mechanics of their own and six lost their held form. On 2026-11-12 and
 2026-11-13 the living HUD, the Titration Bandolier, the Sanguine Vigil's model and joined vats were built.
-`PROTOCOL_VERSION` is 51 (the cleats toggle, 2026-11-15). The owner answered the question sheet on 2026-11-13, and the overnight build of 2026-11-14
+On 2026-11-25 the blood moveset, stage 1, was built (uncommitted): the Living Staff's weapon grip is an always-on
+moveset of plain blood that the active family overlays, R casts the selected memory (pins on R and G until 2026-11-27), and the open grip keeps the two
+verbs (see "The blood moveset" under "Rulings that bind"). Stage 2 (the target decides) followed the same day: in the
+open grip the known memory that works the aimed thing answers the held verb with no selection. On 2026-11-26 the
+framework of stage 3 followed, on the owner's standing instruction of that day: a Temper's school moves answer the
+slots its family leaves empty, and a family is one loadout entry (see "The blood moveset, stage 3" below). The
+same day batches A and B gave all eight Tempers a move of their own in every slot, and the closing pass finished
+stage 3: the Reliquary shows each family as it plays, and every move is proven learned at the Loom and the Brazier
+at its Degree. On 2026-11-27 the owner moved the moveset out of the Reliquary to a new Working station, the Staff Cradle,
+which also takes the Staff's fitting, and corrected it the same day: the Cradle sets the moveset (the active Temper,
+that Temper's heavy family, each family's variant) and it changes only there; the Reliquary sets which memories stand
+on the radial, the player selects one there or with the cycle key, and R casts it; no pins, no ring, no key bound to
+an entry (see "The moveset at the Staff Cradle" under "Rulings that bind"). No core-loop rule changed (the Cradle makes
+and keeps no blood). `PROTOCOL_VERSION` is 69 since the weapon forms' `FormFlickPacket` (2026-11-28, which also removed
+`BloodVerbKeyPacket`); 68 was the correction's `CradleMovesetPacket` (67 was the first Cradle's
+`StaffRingPacket`, removed with `PinAuxiliaryPacket`; 66 before it: the moveset, its review fixes, stage 2's synced tool selection, the leash's
+keeper mirrored to trackers, stage 3's family variant and `ChooseFamilyVariantPacket`, the shared hooks'
+`MovePressDeclinedPacket`, batch A's new visual forms and batch B's `DeadPledgeSyncPacket` and `GravewalkPacket`). The owner answered the question sheet on 2026-11-13, and the overnight build of 2026-11-14
 (packages P03, P04 and P05) built the core-loop answers that waited on nothing. The clear rulings for CL-1 to CL-28 and
 CQ-1 to CQ-63 are under "Rulings that bind" below. What still needs an answer, what is ruled but not built and what is
 owed in play are in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). The track files stay in [core_loop/](archive/tracks/core_loop/00-README.md)
@@ -19,20 +36,26 @@ deferred and learned. Start a play session from [CORE_LOOP_PLAYTEST.md](CORE_LOO
 
 The overhaul turns blood from a mana bar into a material that lives, moves and answers. Three rules carry it:
 
-1. **Two verbs.** Projection pushes blood into the world and Absorption pulls it back. They are set by the verb key,
-   not selected. A selected memory can be a **Sculpting**: it changes what the held verb does to the thing aimed at.
-   Rites, Saints and Wills claim first, then the Sculpting, then the plain verb. Since 2026-11-12 three combat memories
-   put out a **strand**, and every strand is a lash (Blood Lash, Searing Lash, Gloam Laceration): a left-click tap, or
-   a held orb thrown by a mouse flick. Eight more hold a mechanic of their own on held Projection (Blood Eclipse,
-   Glacial Grasp, Cruor Javelin, Ferric Spikes, Hematic Flare, Synaptic Jolt, Blood Needle Lance, Crimson Flame
-   Conjuration). Six lost their held form and cast on R only. R still casts.
+1. **Two verbs for the world, a moveset for the fight** (reworded 2026-11-25). Projection pushes blood into the world
+   and Absorption pulls it back. They are picked on the radial's inner ring, not selected (there is no verb key since
+   2026-11-28); with the Living Staff they are the open
+   grip, Projection on the use button and Absorption on the attack button. A memory can carry a **Sculpting**: it
+   changes what the held verb does to the thing aimed at. Since stage 2 (2026-11-25) a known memory answers on its own
+   when the target is its own (wood, ore, a crop, a drop, a furnace, water, a creature); only three any-face memories are
+   selected on the radial, and sneaking pours plainly. Rites, Saints and Wills claim first, then the selected or
+   answering Sculpting, then the plain verb; a block that receives blood is never taken unasked. Combat left the verbs: in the Staff's weapon grip four inputs always answer (light strike,
+   heavy strike, guard, movement), plain blood fills each slot once its memory is known, and the heavy family chosen
+   at the Staff Cradle for the active Temper replaces only the slots it has a move of its own for. The lashes (Blood Lash, Searing Lash, Gloam Laceration)
+   are the light and heavy strikes; the eight held mechanics, Blood Binding, Living Land and Blood Shot are heavy
+   strikes; the two Ramparts are guards. The weapon grip pours nothing into the world. R casts the one memory selected on
+   the radial, with or without the Staff.
 2. **Living blood.** Blood is fuel only while something alive holds it. A machine's tank stays fresh for five minutes
    after it was last fed, then clots; a top-up only blends the tank's age. Clot takes room and comes out as Sanguine
    Formations, or Projection and a suture's draw wake it: half of the pour goes to the clot. Gourds, kept creatures,
    living veins and the Gourdvine Tap never clot. A sutured machine drinks from its owner while they are near.
 3. **Temper is carried.** Beside Temperament (the permanent profile) each player carries **Temper**, a small pool per
-   school, burned by casts and Sculptings, filled by drawing from creatures, kept creatures, Wills, meals and dissolved
-   catalysts. Running dry is never a refusal: it costs more blood and lands softer. Scars slow the burn.
+   school, burned by casts and Sculptings, filled by drawing from creatures, kept creatures, Wills, meals, dissolved
+   catalysts and, a little, carrying a new school to a new enemy. Running dry is never a refusal: it costs more blood and lands softer. Scars slow the burn.
 
 Around them: the ground network (stains, gouges, living veins, basins and gutters, catalyst runs), farming and water
 (fed ground, scab drips, planting basins, the cloche, chum), the menagerie (leash, Specimen Vat and joined vats,
@@ -47,6 +70,10 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Area | Code | Data and assets | Tests and review |
 | --- | --- | --- | --- |
 | Verbs and Sculptings | `common/manipulation/verb/` (`SculptingDispatcher`, `SculptingSessions`, `VerbTargeting`, `VerbReach`, `Sculptings`, `CrawlSession`); `BloodManipulation.tryPerformVerbPulse` | `hemomancy.manipulation.<id>.sculpting.<verb>` lang | `SculptingGuardrailTest`, `sculpting_validation`, `verbReviewClient`, `sculptingsReviewClient` |
+| Blood moveset (2026-11-25; its pins removed 2026-11-27) | `common/manipulation/moveset/` (`StaffGrip`, `MovesetSlot`, `MovePart`, `MovesetKit`, `Moveset`, `MovesetDispatcher`, `MovesetHolds`, `MovesetTuning`, `GuardService` and `GuardRules`, `MoveService` and `MoveRules`); kits attached with `setKit` in `ManipulationInit`; `animus/BloodShotVolleySculpting`, `congeatio/CruorJavelinLight` (was `CruorJavelinRecallLight`); payloads `MovesetMovePacket`, `StaffVerbPacket`; client `client/event/MovesetMoveInput`, `OpenGripInput`, mixin `MixinOpenGripUse`, `client/screen/overlay/MovesetOverlay` and `MovesetHudLayout`, `client/render/world/BloodGuardGeometry`, poses `BloodGuardPlayerPose` and `StaffGripPose` | `hemomancy.manipulation.<id>.moveset.<slot>` lang; `moveset-tuning.json` in the tuning client's game directory | `MovesetGuardrailTest`, `MovesetKitTest`, `MovesetTuningTest`, `StaffGripTest`, `GuardRulesTest`, `MoveRulesTest`, `BloodShotVolleyRulesTest`, `MovesetHudLayoutTest`; GameTests `Moveset*GameTests` over `MovesetFixtures`; `movesetTuningClient` |
+| Blood moveset, stage 2 (2026-11-25; its tool ring removed 2026-11-27) | `common/manipulation/verb/UnaskedSculptings` (the order, registered by `ManipulationInit.registerUnaskedOrders` from `Hemomancy.commonSetup`), `ReceivesBlood` (the one rule for what receives blood), `VerbSculpting.answersUnasked`, `SculptingDispatcher.poursPlainly` / `preview` / `selectedTool` (the one radial selection since 2026-11-27), `UnaskedSculptings.selectedOnly`; client `client/screen/overlay/VerbPreviewOverlay` and `VerbPreviewLayout` (layer `hemomancy:verb_preview`); the floor rule `MoveRules.tendonTakes` | tag `block/effusion_needs_selecting`; `tendonFloorClearance` in `moveset-tuning.json` | `UnaskedSculptingsTest`, `VerbPreviewLayoutTest`, `MoveRulesTest`, `SculptingGuardrailTest`; GameTests `MovesetToolGameTests`, `MovesetUnaskedProjectionGameTests`, `MovesetUnaskedOtherGameTests` (`sculpting_validation`); the tool yard of `movesetTuningClient` (`-PmovesetOnly=yard,radial`) |
+| Blood moveset, stage 3 framework (2026-11-26; `AuxiliaryPins` removed 2026-11-27) | `common/manipulation/moveset/` (`SlotResolution`, `MoveStrike`, `FormGuard`, `KeepsItsSneakUse`, `FamilyEntries`, `MovesetPreview`; `Moveset.registerSchool` through the `school(...)` helper in `ManipulationInit`; `ReliquaryPool.Role.SCHOOL`; `GuardService.standIn`); the family variant on `IKnownManipulations`; payload `ChooseFamilyVariantPacket`; client `MnemonicReliquaryScreen`, `MovesetOverlay`, `RadialChooseManipScreen` | `screen.hemomancy.mnemonic_reliquary.*` and `message.hemomancy.moveset.variant.*` lang | `SlotResolutionTest`, `MovesetLoomCoverageTest`, `MovesetGuardrailTest`; GameTests `MovesetSchoolGameTests`, `MovesetFamilyEntryGameTests` (`strand_validation`); `movesetTuningClient -PmovesetOnly=hud-school,radial-weapon,reliquary` |
+| Blood moveset at the Staff Cradle (2026-11-27, corrected) | `common/manipulation/moveset/CradleMoveset`, `CradleMovesetRules`, `ReliquaryPool`, `EntryEquip`; `common/manipulation/RadialSelection`, `SelectedCasts`; payload `CradleMovesetPacket`; the Cradle's block, menu and screen (`StaffCradleScreen`, `StaffCradleLayout`); the ring, pins and tool ring (`StaffRing`, `AuxiliaryPin(s)`, `ToolRing`) removed to `removed_assets/2026-11-27-moveset-at-the-cradle/` | `screen.hemomancy.staff_cradle.*`, `screen.hemomancy.radial_choose_manip.*`, `screen.hemomancy.mnemonic_reliquary.*` lang; Liber `the_staff_cradle`, `mnemonic_reliquary` | `CradleMovesetStateTest`, `CradleMovesetRulesTest`, `ReliquaryPoolTest`, `StaffCradleLayoutTest`; GameTests `MovesetCradleGameTests`, `MovesetRadialGameTests`, `StaffCradleGameTests` |
 | Strands | `common/manipulation/verb/strand/` (`StrandService`, `StrandSkills`, `LashProfile`, `LashStyle`, `LashTuning`, the five rule classes; since 2026-11-12 only the lash kit is on a memory and the jet, spray and plant kits are reached by tests alone); `client/render/world/StrandRenderer`, `StrandSchoolGeometry` | `manipulations/pages/strand_forms`, `second_strands` | `strand_validation`, `strandReviewClient`, `lashTuningClient` |
 | Living blood | `common/tile/` (`BlockBloodVolume`, `ReservoirBlood`, `CoagulationRules`, `HeldFormations`, `BloodDrawRights`) | `hemomancy:bottled_at` | `living_blood_validation`, `livingBloodReviewClient` |
 | Temper | `common/capability/player/harbinger/temperament/` (`BloodTemper`, `TemperRules`, `TemperCharge`, `TemperCatalysts`) | `data/hemomancy/temper_catalyst/` | `TemperGuardrailTest`, `temper_validation`, `temperReviewClient` |
@@ -59,7 +86,7 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Second-wave Sculptings | `common/manipulation/{ferric,flammeus,congeatio,mortem}/*Sculpting`, `verb/SweepTrail`, `world/ground/SwitchableLights`, `mixin/core/FurnaceFuelAccessor` | tags `mendable_constructs`, `carrion_remains`, `carrion_blocks` | `SecondSculptingsGameTests` (`sculpting_validation`), `secondSculptingsReviewClient` |
 | Teaching | `LiberEntryDefinitions.CORE_LOOP_PAGES` and `OLDER_PAGES`, the "Core loop firsts" in `HarbingerAdvancementGranter`, `LiberKnowledgeHelper.unlockForMemory` / `unlockForUnstained` | 29 core-loop Liber pages plus the 40 older pages registered in round two P9, 27 advancements | `CoreLoopTeachingGuardrailTest`, `LiberPageRegistrationGuardrailTest`, `core_loop_validation`, `coreLoopTeachingReviewClient`, `liberPagesReviewClient` |
 | NPC lessons | `common/entity/npc/dialogue/CoreLoopLessons` (the table), `CoreLoopLessonDialogue` (the cards), `route/CoreLoopLessonRoutes` (the event's guard) | `hemomancy.<npcKey>.craft.*` lang and briefs; six round-two item inquiries | `CoreLoopLessonsTest`, `CoreLoopLessonGameTests` (`core_loop_validation`), 63 rows in `route-fingerprints.txt`, `lessonReviewClient` |
-| Onlookers | `common/manipulation/verb/VerbPresence` sending `PacketSyncVerbPresence`; `client/data/OnlookerVerbState`; `ClientBridge.onlookerReach`, `onlookerSelection`, `onlookerVerb`; `VerbRefusalPacket` and `client/data/VerbRefusalClientState` for the refused-claim mark | `payload-registry.txt` (protocol 49 when this was built, 51 today) | `OnlookerPayloadsTest`, `onlookerReviewClient` and `onlookerObserverClient` through `tools/review/review-onlooker.ps1` |
+| Onlookers | `common/manipulation/verb/VerbPresence` sending `PacketSyncVerbPresence`; `common/manipulation/moveset/StaffGripPresence` sending `PacketSyncStaffGrip` (an idle player's grip, since 2026-11-25); `client/data/OnlookerVerbState`; `ClientBridge.onlookerReach`, `onlookerSelection`, `onlookerVerb`, `onlookerGrip`, `onlookerHeldSlot`; `VerbRefusalPacket` and `client/data/VerbRefusalClientState` for the refused-claim mark | `payload-registry.txt` (protocol 49 when this was built, 51 today) | `OnlookerPayloadsTest`, `onlookerReviewClient` and `onlookerObserverClient` through `tools/review/review-onlooker.ps1` |
 | Living HUD | `client/screen/overlay/bloodhud/`, `client/screen/overlay/BloodVolumeOverlay`, `BloodHudLayout`, `HudVisibilityRules`; `common/item/harbinger/tool/TitrationBandolierItem` | `textures/gui/blood_hud/`; generators `tools/gui/living_hud_art.py` and `tools/gui/vessel_frame_seats.py`; the Gradle task `exportHudLayouts` | `HudAssemblyTest`, `HudBindingTest`, `HudHeartbeatTest`, `BloodHudLayoutTest`, `HudVisibilityRulesTest`, `temperRackReviewClient` |
 | Visual fixes | `TendonLineRenderer`, `PyreticForgeSculpting`, `HematicCleatsModel` with `HematicCleatsLayer`, `LivingStaffRingModel.withRings`, `ReservoirReadout.Link` with `BloodVolumeBarWidget`, `VerbChannelOverlay` | stain variants from `tools/model_export/ground_network.py`; cleats texture from `living_land_sprites.py` | `visualFixesReviewClient` |
 | Dev fixtures | `common/command/CoreLoopFixtures` with `TemperPoolSubcommand`, `TankSubcommand`, `VatSubcommand`, `GougeSubcommand` (`/hemo temperpool`, `tank`, `vat`, `gouge`) | `commands.hemomancy.<branch>.*` lang | `HemoCommandTreeTest`, `hemo_command_validation`, `CoreLoopClosingGameTests` |
@@ -75,23 +102,170 @@ A line that ends "Not built yet." is ruled and waits in [OPEN_QUESTIONS.md](OPEN
 no such ending is how the code stands today. The owner's answers for the core loop are in the chunk files
 `owner_answers/01-living-blood-and-containers.md` to `owner_answers/05-verbs-sculpting-and-strands.md`.
 
+- **The blood moveset (owner, 2026-11-25).** The design `superpowers/specs/2026-11-25-blood-moveset-design.md` was
+  approved and stage 1 built the same day. The moveset is a plain-blood base kit plus an overlay; the overlay's unit
+  is a family, one active at a time, picked by the cycle key and the radial; family forms customise a slot. Projection
+  and Absorption stay tools, not part of the arsenal. The Living Staff is the focus: no Staff in hand (or the Staff
+  planted in a rite), no moveset, and no moveset before the Staff bond. The input map of the spec's section 2 stands.
+  One pool of loadout slots, mix and match. Pins do not change with the active family. Build order: the combat slice,
+  then tools (stage 2), then families (stage 3). (Superseded in part by the owner's correction of 2026-11-27, below:
+  the active family is chosen at the Staff Cradle, never by the cycle key or the radial, and there are no pins.) The
+  rulings it changes:
+
+  | Ruling | Before | Since 2026-11-25 |
+  | --- | --- | --- |
+  | Core loop rule 1 | Two verbs; a selected memory sculpts the held verb | Two verbs for the world, a moveset for the fight |
+  | CL-20 | Held Projection stays a weapon | Reversed. Combat left the verbs |
+  | CL-2, RV-29 | Y sets the verb and conjures the hand | With the Staff in the main hand, Y flips the grip. Without it, as before (Y removed 2026-11-28: the inner ring) |
+  | CL-22, UN-30 | Left click is the tap, or the accent of what holds the channel | The same, in the weapon grip only. In the open grip it holds Absorption |
+  | RV-31 | A short Staff tap calls the Primal Morphling | In the open grip only, and only a use-button tap |
+  | CL-1 | R casts the selected memory | R, G and their sneak pair cast pinned memories |
+  | CL-23 | Blood Lash is the teaching lash | It is the base kit's strike, and needs the Staff |
+  | CL-4 | A claiming Sculpting runs ahead of machines | Holds in the open grip. The weapon grip pours nothing |
+
+  The numbers are in the reference's dated section "The blood moveset, stage 1"; the calls the builders made are in
+  [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Calls made without the user" and, one row each, in
+  [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) (BM rows).
+- **The blood moveset, stage 2: the target decides (owner, 2026-11-25).** The design
+  `superpowers/specs/2026-11-25-blood-moveset-stage2-tools-design.md` was approved and built the same day. The owner
+  decided two things: unambiguous targets (wood, ore, crops, dropped items, furnaces, water, creatures) answer on their
+  own, and a small ring is kept only for the memories that act on any block face (Vascular Dowsing, Hematic Beacon,
+  Hematic Hewing). Outside the weapon grip each tick asks rites, Saints and Wills, then the memory selected on the tool
+  ring by its full rule, then every known memory that answers unasked in a fixed order, then the plain verb. A block
+  that receives blood is never taken unasked, and sneaking with nothing selected pours plainly. (The small ring was
+  folded into the one radial selection by the owner's correction of 2026-11-27, below.) The rulings it changes:
+
+  | Ruling | Before | Since stage 2 |
+  | --- | --- | --- |
+  | Core loop rule 1 | A selected memory sculpts the held verb | A known memory answers its own target unasked; a selection overrides |
+  | CL-2 | A verb pick puts the selected memory down | It clears the tool ring's selection and leaves the weapon family |
+  | CL-4 | A claiming Sculpting runs ahead of machines | Only a selected one. Unasked, a block that receives blood is always fed |
+  | Stage 1 pins | A memory with a verb Sculpting sits on the ring | A tool memory takes no slot; one with an R cast is carried only pinned |
+
+  The same day the owner ruled one stage 1 change, built with this stage: **the movement key's tendon ignores the floor
+  underfoot** (BM-40). An upward face no higher than `tendonFloorClearance` (0.6) above the feet is floor the player
+  could run on, and the latch never throws a tendon at it; walls, ledges above the feet and ceilings still take it, and
+  the cling is unaffected (`MoveRules.tendonTakes`, asked by `MoveService`). A sprinting player on the shared Left
+  Control key is no longer thrown a line at the ground ahead. The numbers are in the reference's dated section "The
+  blood moveset, stage 2"; the builders' calls are BM-41 to BM-51 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+- **The blood moveset, stage 3 (owner's instruction, 2026-11-26).** The owner asked for stage 3 to run on until all
+  eight Tempers have complete movesets, shown properly in the Mnemonic Reliquary, with every move still learned at the
+  Somatic Loom at its Degree; there is no approval gate per school, so the design's calls are builder's calls. The
+  framework was built the same day (`superpowers/specs/2026-11-26-blood-moveset-stage3-families-design.md`; the model
+  in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "School moves and families"). A slot asks the active
+  family, then its Temper's school move once known, then plain blood; a school move takes no slot; the movement key can
+  be overlaid by a school; a weapon form takes its Temper's guard and movement; the plain block stands in for a guard
+  that claims nothing (BM-2, built as recommended); a family is one loadout entry and answers with the form chosen in
+  the Reliquary's fan (since 2026-11-27 no loadout entry: the heavy family and its variant are chosen at the Staff
+  Cradle). A slot still wakes only when its memory is known, and a form only when unlocked, so the Loom and
+  the Brazier stay the only way in. Nothing here pours blood into the world or makes Temper refuse. It changes one
+  line of the stage 1 ruling above:
+
+  | Ruling | Before | Since 2026-11-26 |
+  | --- | --- | --- |
+  | Stage 1: family forms customise a slot | A form could be equipped as its own ring entry | A family is one entry; a form answers through the chosen variant, and is carried alone only to pin its R cast |
+
+  The numbers are in the reference's dated section "The blood moveset, stage 3: the framework"; the builders' calls
+  are BM-53 to BM-60 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Batch A followed the same day (Animus, Flammeus,
+  Congeatio, Ferric; [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch A"): every slot of the four
+  schools has a move of its own and four memories were added, each learned at the Loom and the Brazier at its rank's
+  Degree. The three rules hold: every new move pays its owner on the pulse path and never refuses for want of Temper;
+  the Hematic Slab's soak is a guard's price paid through its own reserve-protected source with no Temper, as the plain
+  block's is; the ice and blades it places are the caster's block edits and melt or expire; nothing stores blood.
+  Its calls are BM-62 to BM-85, its sittings PR-34 to PR-37. Batch B followed (Ductilis, Lux, Mortem, Tenebris;
+  [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch B"), so every Temper now has a move of its own in
+  all four slots: four more memories, Radiant Wake re-ranked to Summa so Lux's movement is learnable at the third
+  Degree, and White Verdict, Exsanguinate and Eclipse Well made forms of their families. The three rules hold: every
+  move pays its owner on the pulse path or, like the plain block and the lash tap, through its own reserve-protected
+  source with no Temper (the arc tap, the glint, the sheath's points), and none refuses for want of Temper; the pledge
+  defers harm to the caster's own body and makes no blood; the walk places and breaks nothing. Its calls are BM-96 to
+  BM-115, its questions BM-89 and BM-90 (built to their recommendations in the closing pass), its sittings PR-38 to
+  PR-41. The closing pass the same day changed no rule: the Reliquary lists each family's gestures and the fan
+  chooses only a variant the play code reads; `MovesetUnlockGameTests` and `MovesetLoomCoverageTest` prove every
+  moveset owner is woven at a Loom that opens by its Degree and wakes only once known; the plain tap lays Pressure
+  only under Animus or nothing (BM-117). The whole map is [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md)
+  "Every Temper's moveset"; its calls are BM-116 to BM-123, its sitting PR-33 (sitting 25).
 - **CL-28 (2026-11-09):** the eight kinds are Tempers, a player's permanent profile is their Temperament, and the
   spendable pool is Temper. Pool and profile stay distinct in code and prose.
-- **CL-2 (2026-11-10):** the verb is player state set by the verb key (Y), and Projection and Absorption are also verb
+- **The moveset at the Staff Cradle, the radial for R (owner, 2026-11-27).** The first Staff Cradle (same day) carried
+  families on a ring and left the Reliquary to pin memories to keys. The owner corrected it
+  (`superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md`): "the Staff Cradle sets what the Staff does by
+  default", the moveset chosen by Temper with the unlocked variations tweaked there (Blood Needle against Blood Needle
+  Fan); "the Reliquary sets the manipulations usable by selecting them in the radial and tapping R"; "the radial menu
+  shouldn't be tied to any keys, it should be one selected manipulation the player has to select between and then cast
+  with R"; and the moveset changes only at the Cradle ("Cradle only. The Staff keeps one moveset until you go back and
+  change it"). Built the same day: `CradleMoveset` (the active Temper, each Temper's heavy family), `ReliquaryPool`,
+  `RadialSelection`, `SelectedCasts`; the ring, the four pins, the tool ring and the G cast removed. The three rules
+  hold: it makes and keeps no blood, the two verbs and their claim order are unchanged, and Temper still never refuses.
+  The rulings it changes:
+
+  | Ruling | Before | Since the correction |
+  | --- | --- | --- |
+  | CL-1 | R, G and their sneak pair cast pinned memories | R casts the one memory selected on the radial |
+  | CL-2 | A verb pick clears the tool ring's selection | A verb pick puts the one selection down |
+  | Stage 1, the active family | Chosen on the radial or with the cycle key | Chosen at the Staff Cradle, per Temper; the radial never changes it |
+  | Stage 2, the tool ring | Its own selection for the open grip | The one radial selection is the open grip's tool when it has a verb Sculpting |
+  | Stage 3, a form carried alone | Only to pin its R cast | Equipped at the Reliquary for its R cast, selected on the radial |
+  | The first Staff Cradle (same day) | Carries the Staff's ring of families, with its own count | Sets the Temper, each Temper's heavy family and each family's variant; no ring, no count |
+
+  The numbers are in the reference's dated section "The moveset at the Staff Cradle, the radial for R"; the builders'
+  calls are in `.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/` and, where they change play, in
+  [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+- **Weapon forms in the moveset, grips on the radial (owner, 2026-11-28).** The design
+  `superpowers/specs/2026-11-28-weapon-forms-in-the-moveset-design.md` was approved and built the same day. A weapon form
+  is the Temper's weapon: a second stance of the Temper set at the Staff Cradle. G flicks the active Temper's form out
+  of the held Staff and back (`FormFlick`, `FormFlickPacket`, numbers in `FormFlickRules`): out costs 20 mL and 1 Temper
+  of the school (Weapons Master 4 mL less a level to 4 mL, the fifth ring 2 mL less to 2 mL; dry it is dearer, never
+  refused), back is free, and a 10-tick lockout separates any two flicks. While a form is out its light and heavy are the
+  weapon's own, guard and movement stay the school's, and the Cradle's heavy family steps aside until the flick back.
+  Each form's heavy has a finisher that spends its Temper's state on the body it reaches (Blade rupture, Torch flare,
+  Flail shatter, Axe needle rip, Crossbow chain along Disrupted bodies, Spear lunge through Illuminated bodies, Sickle
+  drain, Claws blindside critical). Mortem's form stays the Sickle, Vesper's reward at Degree 7 to 8 (the owner: "to feel
+  special", "a bit of fun mystery"); until then the HUD says a Mortem moveset has no form yet and never names it. Forms
+  left the radial and the Reliquary (known, never equipped); the 250 mL hot swap and R toggling a form are gone. The verb
+  key (Y) is removed: the radial's inner ring sets the grip and the cell hands. The Living Pickaxe is retired (Ferric's
+  form is the Axe) and Hematic Hewing moved to Mediocritas (Degree 1). The three rules hold: the flick pays through
+  `BloodAccounting` and `TemperCharge` and never refuses, the finishers pour and keep no blood, and the two verbs and
+  their claim order are unchanged. The rulings it changes:
+
+  | Ruling | Before | Since 2026-11-28 |
+  | --- | --- | --- |
+  | CL-2, RV-29 | Y sets the verb and conjures the hand; with the Staff, Y flips the grip | No verb key. An inner-ring verb opens the Staff's grip, the Staff's slice takes the weapon grip and then dismisses it; without the Staff a verb conjures its hand, the other verb turns it, the same verb lets it go |
+  | Stage 3, a form carried alone | Equipped at the Reliquary for its R cast, selected on the radial; R puts it on for 250 mL | Known, never equipped; G flicks the Cradle Temper's form for 20 mL and 1 Temper |
+  | The active Temper with a form out | The form's own Temper | Always the Cradle's; the heavy family steps aside while a form is out |
+  | Track 8, the pickaxe form | Learned with the bond; digs stone and ore | Retired; Hematic Hewing is a Degree 1 memory |
+  | CB-25, the hot swap | A swap into a form costs 250 mL (Weapons Master and the fifth ring lower it) and burns 1 Temper | The flick: 20 mL and 1 Temper out, back free; Weapons Master and the fifth ring lower the flick; the Temper rule kept |
+
+  The builders' calls are in `.superpowers/sdd/2026-11-28-weapon-forms/ledger/` and, where they change play, in
+  [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+- **CL-2 (2026-11-10; its verb key superseded 2026-11-28):** the verb is player state set by the verb key (Y), and Projection and Absorption are also verb
   picks on the radial's inner ring, drawn with their hand item icons. A pick sends `BloodVerbChoicePacket` and
   `VerbSelection.choose` sets the active verb, puts the selected memory down (the plain verb) and conjures the hand if the main hand
-  is empty. The verbs are never equipped, so the cycle key steps past them (round two P3, task J).
+  is empty. The verbs are never equipped, so the cycle key steps past them (round two P3, task J). With the Staff in
+  the main hand Y flips the grip since 2026-11-25, and a verb pick sets the open grip (the blood moveset, above). Since
+  stage 2 a verb pick clears the tool ring's selection instead of the memory, and the weapon family stays. Since
+  2026-11-27 there is one selection again: a verb pick puts it down, and the moveset is the Cradle's.
+  Since 2026-11-28 there is no verb key: the inner ring alone sets the verb, the Staff's grip and the cell hands (the
+  weapon forms ruling, above).
 - **Held manipulations (2026-11-12):** a held manipulation is not bound to the five strand forms, and none may be a
   recolour of another. Each has its own mechanic. The same day the owner ruled the lash a left-click tap and a charged,
   flicked whip with a capped view, and approved the eight rebuilds. The detail is in
   [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md). (This ruling has no CL id yet; CL-29 is planned for it,
   UN-60.)
+- **SS-9 (2026-11-24, a builder's default the owner has not reviewed):** a sixth Temper source. A direct school hit on a
+  different enemy with a different school than the caster's last, within 100 ticks, fills 2 Temper of the new school,
+  once in 20 ticks and once an attack root (`TemperCharge.fillFromSwitch`, from `SchoolSwitches`). The owner asked for a
+  lesser reward "in efficiency or bonus stacks" for changing status between targets, so that a fast kill is not
+  punished; a fill was chosen over a discount. It keeps the three rules: it makes no blood, and Temper still never
+  refuses. Built 2026-11-24.
 - **CL-9, CL-10, CL-11 (2026-11-13):** the pool is Temper; one Temper rule for R casts and Sculptings, never refused;
   death keeps half. Kept as built. The Temper numbers ruled the same day (LP-13, CB-19, CB-25, CQ-16) are in
   [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md).
 - **RV-28 (2026-11-13):** round one's prices stay as first values and are tuned in play.
 - **Verbs, Sculptings and strands (2026-11-13):**
-  - **CL-1:** R stays for combat casts. A memory with a Sculpting keeps its R cast.
+  - **CL-1:** R stays for combat casts. A memory with a Sculpting keeps its R cast. Changed 2026-11-25: R, G and the
+    sneak pair cast pinned memories, not the selection (the blood moveset, above). Changed back 2026-11-27: R casts
+    the one memory selected on the radial; no pins.
   - **CN-1:** the cycle key keeps skipping the two verbs.
   - **CL-3:** "Shaping" is renamed "Sculpting", mod-wide. Built 2026-11-14 (B01): class names, ids, lang keys, the
     recipe field, the blood source id, the GameTest batch, the Gradle rows, the Liber page ids and the lesson ids all
@@ -103,12 +277,16 @@ no such ending is how the code stands today. The owner's answers for the core lo
     `SculptingGuardrailTest` and the rest); "narrow", "main", "claiming" and "held" keep their words; every id follows;
     only live docs are rewritten.
   - **CL-4:** a claiming Sculpting runs ahead of machines and reservoirs. A block that takes blood is never claimed by a
-    lash or the dome.
-  - **CL-20:** held Projection stays a weapon.
+    lash or the dome. Since 2026-11-25 this holds in the open grip; the weapon grip pours nothing. Since stage 2 it
+    holds only for a memory selected on the tool ring (the radial since 2026-11-27): a memory answering unasked never takes a block that receives
+    blood (`ReceivesBlood`), and the lash's own rule is that same predicate.
+  - **CL-20:** held Projection stays a weapon. Reversed 2026-11-25: combat left the verbs (the blood moveset, above).
   - **CL-21:** converted memories keep their R cast through the first play pass. The owner decides after that.
   - **CL-22:** left click snaps a strand, as built. (Since 2026-11-12 the same button is also the lash's tap and the
-    accent of a held manipulation; recording the ruling in that wider form is UN-30.)
-  - **CL-23:** Blood Lash is the first strand, the teaching lash.
+    accent of a held manipulation; recording the ruling in that wider form is UN-30.) Since 2026-11-25 in the weapon grip
+    only.
+  - **CL-23:** Blood Lash is the first strand, the teaching lash. Since 2026-11-25 it is the base kit's light and heavy
+    strike, and needs the Staff.
   - **CL-24:** Absorption damage names the drawer. A kill by draw pays no kill blood and no bounty.
   - **CL-26:** one Absorption rider table keyed by school state (`AbsorptionRiders`).
   - **CL-27:** the off-hand Second Strand stays. What it does is an open question (CQ-22).
@@ -120,7 +298,8 @@ no such ending is how the code stands today. The owner's answers for the core lo
   - **CQ-41:** a hung field of dark hides only its caster. Built 2026-11-14.
   - **FX-9:** other players see the Tendon Line cord (built in round two P11).
   - **The kept rows** RV-29 to RV-36, RV-40, RV-49 to RV-56, RV-68, RV-69 and RV-75 (the verb key, one reach, the
-    Staff tap, the Sculpting homes, the second-wave Sculptings' numbers, the field of dark's numbers) stay as built. They
+    Staff tap, the Sculpting homes, the second-wave Sculptings' numbers, the field of dark's numbers) stay as built, but
+    RV-29 (the verb key) and RV-35's pickaxe were superseded on 2026-11-28. They
     are recorded one by one in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md).
 - **Staff, Living Land and cling (2026-11-13):**
   - **CL-16:** the Living Staff digs at stone tier at the bond, iron at ring 2, diamond at ring 4.
@@ -415,6 +594,54 @@ package's "My calls", gathered in one list (with counts per package) in the clos
   clot is lost in the Alembic (no Formations come out). A kin stand-in draws at the plain owner rate (8 mL a tick, no
   suture skill) and never through a gourd or the bloodline pool; Blood Thralls drawing on that suture reach the same
   stand-in. The Lantern's 1,200 mL buffer is kept, so it now holds eight enzymes' worth.
+- **The blood moveset (2026-11-25).** The design's eighteen calls (spec "My calls, gathered") came with the approved
+  design; the builders' calls are gathered in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Calls made
+  without the user" and are one BM row each in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). The ones that change the core
+  loop most: the weapon grip's paid pulses still age the Staff; Living Land runs only from the Staff, so its dry raise
+  stands as tall as a full one (BM-1); the movement key works with a weapon form but not in the open grip; the parry's
+  cooldown starts at the raise; the guard's first second is paid at the raise.
+- **The blood moveset, stage 2 (2026-11-25).** The design's nine calls came with its approval (BM-41). The builders'
+  calls are one BM row each, BM-42 to BM-51; the ones that change the core loop most: every blood endpoint receives
+  blood lit or not, so a lash no longer claims an unlit Iron Brazier (BM-42); a selected memory still takes a block that
+  receives blood (BM-43); a creature the Tendon Line may not lead is still claimed unasked, so dosing an animal needs a
+  sneak (BM-46); a tool memory with an R cast is carried only pinned (BM-48, gone with the pins on 2026-11-27); Pyretic Forge fires floors of its recipe
+  blocks unasked (BM-51).
+- **The blood moveset, stage 3 framework (2026-11-26).** Built on the owner's standing instruction, so every call is a
+  builder's call: BM-2 (the plain block stands in, as recommended) and BM-53 to BM-60. The ones that change the core
+  loop most: eight of the nine weapon forms guard on sneak and use, the sickle keeping its mode cycle (BM-53); a family
+  change mid-hold ends the hold (BM-55); a form is carried alone only on a pin (BM-56, gone 2026-11-27); Blood Needle's heavy is plain
+  until its Lance is chosen (BM-57; superseded by batch A, where the baseline carries the burst, the Fan and the volley);
+  the two Ramparts no longer take a ring slot (BM-60, gone with the ring on 2026-11-27).
+- **The blood moveset, stage 3, batch A (2026-11-26).** Every call is a builder's call (BM-62 to BM-85), with one owner
+  question (BM-61: should Animus's plain tap lay Pressure; built as recommended in the closing pass, BM-117). The ones that touch the core loop most: Cautery prices its
+  upkeep on one tick a second so the guard rises on the tick it is raised (BM-70); any stop of the Staff's use counts
+  as a release, so switching items vents Cautery or blows a held seed (BM-73); the Grasp's quick-release window is
+  free and casts the Pulse through its own R cast (BM-77); the course and the Recoil fall to the plain rush when they
+  take nothing (BM-78, BM-84); a needle count rides the Lodestone entry and goes with it (BM-81).
+- **The blood moveset, stage 3, batch B (2026-11-26).** Every call is a builder's call (BM-96 to BM-115), with two owner
+  questions (BM-89: Dead Pledge's logout save under `PlayerPersisted`; BM-90: a pattern putting down its school
+  memories; both built as recommended in the closing pass, BM-118 and BM-119). The ones that touch the core loop most: the arc tap and the glint pay their own way with no Temper, as the
+  lash tap does, and take every click (BM-96, BM-102); the pane, the pledge and the slip pulse every tick and price
+  only their upkeep so a guard rises on the tick it is raised (BM-104, BM-109, BM-112); the Current holds its channel
+  against the design so its charge survives the aim's movement (BM-98); one shade rule
+  now counts domes and fields for every Tenebris reader (BM-112); an unpaid shade step or signal run uses up the press
+  rather than falling to the rush (BM-100, BM-113); the communion is chosen in the Reliquary's fan without being a
+  form (BM-108; at the Staff Cradle since 2026-11-27).
+- **The blood moveset, stage 3, closing pass (2026-11-26).** Every call is a builder's call (BM-116 to BM-123; the
+  full list is in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Calls made without the user"). The
+  ones that touch the core loop most: four questions taken at their recommendation, not the owner's rulings (the
+  plain tap's Pressure, BM-117; Dead Pledge's owed points on an attachment, BM-118; a pattern pinning its school
+  memories, BM-119, gone with the pins on 2026-11-27; the crouched overexertion pin, BM-122, sneak and R since); a guard or crest opens on the tick it is asked and a
+  re-aim inside a hold is no opening (BM-121); a form's guard walks at the guard's pace (BM-120); the fan chooses only
+  a real variant and a gesture form is pinned instead (BM-116); marker armour stands are never a target.
+- **The moveset at the Staff Cradle, the radial for R (2026-11-27).** The owner ruled the shape (above); the rest is
+  the builders' (BM-138 to BM-142 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); ledgers
+  `.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/`). The ones that touch the core loop most: a Temper with
+  two or more known heavy families and none chosen plays the first one learned, so a later learn never changes it (BM-139); a
+  selected weapon form goes on only when R is pressed (BM-140); sneak and R still arms a selected Thelemic memory's
+  overexertion (BM-140); the one selection is also the open grip's tool, so picking a verb on the inner ring puts it
+  down (BM-140); upkeep puts down only what the Reliquary could not equip now (BM-141). Superseded by the correction
+  (rows deleted): the first Cradle's ring (BM-126), its Reliquary refusals (BM-129, BM-130) and its pin teaching (BM-134).
 
 Now rulings, and no longer calls: the brood (CQ-27 to CQ-29), the older pages' floors (CQ-46), "crossing" (RV-37), the
 substrate split and Salt-Stained Timber (CQ-35, CQ-36), the flat 125 mL carried crossing (CQ-42), stone-tier harvest at
@@ -425,7 +652,8 @@ dark hides (CQ-41).
 
 Open questions live in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), section 1. The ids that belong to this doc: living
 blood none; ground, farming and the day CB-11; menagerie and the firsts CQ-45; Staff and mining NQ-04-5, NQ-04-14;
-the HUD none. The core-loop ids about the lashes and Temper are also in the pointer of
+the HUD none; the blood moveset BM-1 (BM-3 went with the pins on 2026-11-27; stage 2 raised no question; BM-2 was built with the stage 3
+framework; BM-4 was built to its recommendation in the closing pass, BM-122). The core-loop ids about the lashes and Temper are also in the pointer of
 [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md): LP-10, NQ-04-8, NQ-04-10, NQ-04-12, CQ-25, VX-18.
 
 ## Proof owed and known gaps
@@ -437,22 +665,67 @@ the HUD none. The core-loop ids about the lashes and Temper are also in the poin
   (PR-18), farming (PR-19: judge the 30 s feed run against the cloche), the lashes and held manipulations (PR-20), the
   Staff and mining (PR-21), Living Land and the cling (PR-22), the daily loop (PR-23) and the firsts and the Liber's
   pace (PR-24).
+- **The blood moveset (2026-11-25):** its feel is owed in `movesetTuningClient` (PR-31; sitting 15 of
+  [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md)). Proven so far: the JVM suite (6,447 tests) and the combined GameTest
+  run (2,075 required) green, and 50 review stills of every slot in both grips
+  (`build/moveset-tuning-client/screenshots/`). Seen from a second client in closing pass C7 (`review-onlooker.ps1`, BM-123).
+  Owed: any played session. The opt-in
+  playthrough suite ran in the closing pass (2026-11-26): 439 required green twice, the baseline's 10 optional failures.
+- **The blood moveset, stage 2 (2026-11-25):** its feel is owed in the PR-32 sitting (sitting 16 of
+  [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md)). Proven so far: the JVM suite (6,456 tests) and the combined GameTest
+  run (2,111 required, twice in a row) green, with a GameTest for each row of the spec's table, each guard, each order
+  note and the ring-only memories staying quiet; review stills of the preview on every yard target, sneaking, mid-hold,
+  the tool ring's radial and a sprint on open ground throwing no tendon. Owed: GUI scales 2 and 4 (the layout test
+  only), a cell hand's preview, (a watcher drew the answering memory's stream in closing pass C7, BM-123). (The opt-in playthrough suite ran in the closing pass.)
+- **The blood moveset, stage 3 framework (2026-11-26):** its feel is owed in the PR-33 sitting. Proven so far: the JVM
+  suite (6,470 tests) and the combined GameTest run (2,125 required) green, the eleven new GameTests passing on their
+  first run and again on a second strand-suite run, and nine review stills of the HUD with three school answers, the
+  weapon ring's family tooltip and the Reliquary's rows, tooltips and fan (`build/moveset-tuning-client/screenshots/`).
+  Owed: other GUI scales, a HUD with a chosen variant, a release on a form in the fan, the other radials after the
+  centre-text change, and every school's own moves (batches A and B). (The opt-in playthrough suite ran in the closing
+  pass.)
+- **The blood moveset, stage 3, batch A (2026-11-26):** its feel is owed in the PR-34 to PR-37 sittings, one a school.
+  Proven: JVM 6,667 tests, `runStrandGameTestServer` 282 of 282 and the combined GameTest run 2,279 of 2,279 twice, and
+  257 client stills of every new move in both views (`build/moveset-stage3-stills/`). Owed: a full `test` and GameTest
+  run after the client proofs' small play fixes, the sourced sounds' listen (UN-44); the second client came in closing pass C7 (BM-123). The full
+  runs were made after them by batch A's verification, green.
+- **The blood moveset, stage 3, batch B (2026-11-26):** its feel is owed in the PR-38 to PR-41 sittings, one a school.
+  Proven: JVM `test` green (6,863 at integration), `runStrandGameTestServer` 396 of 396 and the combined GameTest run
+  2,393 of 2,393 twice, and 262 client stills of every new move in both views (`build/moveset-stage3-stills/`). The
+  full runs after the client proofs' small play fixes were made by its review fixes and again by the closing pass;
+  the weapon forms with their school guard and movement were staged in closing pass C6. Owed: the four sourced
+  sounds' listen (UN-44) and the communion chosen by a click (BM-91).
+- **The blood moveset, stage 3, closing pass (2026-11-26):** its feel is owed in the PR-33 sitting (sitting 25 of
+  [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md)). Proven, each run alone and passing the first time: JVM `test`
+  6,877, `runStrandGameTestServer` 436, the combined GameTest run 2,433 at two random origins and at 487231, -312017,
+  `alphaCheck`, and the sculpting, cling, living land, menagerie, Somatic Loom, core loop, ground network, farming
+  and clinical suites; the playthrough suite 439 required green twice (its 10 optional failures are the baseline's);
+  106 closing stills (`build/moveset-stage3-stills/closing/`) and 78 two-client pairs (`onlooker/`). Owed: other
+  window sizes and GUI scales, a first-person Updraft slam, a played two-client session (PR-25).
+- **The moveset at the Staff Cradle, the radial for R (2026-11-27):** its feel is owed in the PR-42 sitting and PR-43
+  (sitting 26 of [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md)). Proven: JVM `test` 6,921, `runStrandGameTestServer`
+  449 required, the combined GameTest run 2,446 required, the playthrough suite 439 required (its 10 optional failures
+  the baseline's), and 31 client stills (`build/moveset-stage3-stills/moveset-at-the-cradle/`), among them the Cradle
+  set by real clicks (Temper, heavy, the needle Fan) and a heavy family picked on the radial with the moveset logged
+  unchanged. Owed: other window sizes and GUI scales, a played session, a second client.
 - **The lash:** its feel is owed in `lashTuningClient` (UN-41). Sitting 5 of the play script was rewritten for the
   tap, the charged whip, the three lashes and the eight held manipulations on 2026-11-15 (UN-59). The three lash profiles and the eight rebuilt held manipulations are first values and
   unplayed (UN-24, UN-28, UN-29), and eight single-player cases were never seen in a client (UN-42).
 - **Two clients:** round two P11's onlooker review (`tools/review/review-onlooker.ps1`) shows another player's
   streams landing where the caster's do (reach and selection synced), the cling with cleats, the Tendon Line and the
-  field of dark. Its strand scenes predate the 2026-11-12 work, and nothing of that work has been shown to a second
-  client (UN-43). A played multiplayer session (PR-25), latency and a dedicated server are still unseen.
+  field of dark. Since closing pass C7 it runs the moveset tuning client's own third-person shots and every pair
+  matches within a tick (BM-123); the lashes' whip aim and the 2026-11-12 held forms outside the moveset shots are
+  still unseen from a second client. A played multiplayer session (PR-25, with UN-43), latency and a dedicated server
+  are still unseen.
 - **Unplayed since the overnight build:** the Formation supply at D1 to D3 with no free recipes and the 0.02% mob drop
   (LP-1, LP-8); coal at 1 Temper (LP-15); the jug tincture, now cheaper per dose than a flask (CB-16); the new gourd
   and Alchemist lines (FX-1); the scale 3 Bestiary shots (FX-20); the stains (CQ-59).
 - **The HUD and 2026-11-13 builds:** the vivianite jar and polished vials (UN-33); vial hover and an F3+T reload in a
   real session (UN-46); the owner's own frame texture edits (UN-45); the Sanguine Vigil in a client (UN-34); joined
   vats in play (UN-35). Since 2026-11-15 `menagerieReviewClient` stages a dormant and a lit Vigil and a joined 2x2 and 2x2x2 vessel.
-- **Known test faults:** three frozen snapshot GameTests (registry ids, creative tab order, one dialogue
-  fingerprint) were never refreshed for the Titration Bandolier and the tenth equipment slot, so the combined run and
-  `alphaCheck` fail until they are.
+- **Known test faults:** none known. The three frozen snapshot GameTests once named here (registry ids, creative tab
+  order, one dialogue fingerprint) pass: the combined run and `alphaCheck` were green in closing pass C8
+  (2026-11-26).
 - **Text a player reads that is false today:** eight lesson lines are false and the Mnemonist's `strands.stain`
   branch teaches a cut form (16 T5). The Liber Temper page's phial line is true since the CQ-63 build of 2026-11-15.
 - **Deferred:** the first build log's closing section lists what round one left out, by track; the round-two closing
@@ -487,3 +760,11 @@ the HUD none. The core-loop ids about the lashes and Temper are also in the poin
 | 2026-11-13 | The owner answered the question sheet. The core-loop answers (chunks 01 to 05) are recorded under "Rulings that bind" | `owner_answers/01-living-blood-and-containers.md` to `owner_answers/05-verbs-sculpting-and-strands.md` |
 | 2026-11-14 | Overnight build. P03: the Temper and cast numbers, the tank half of the Staff ring rule (CQ-8), the hung field of dark hiding only its caster (CQ-41). P04: LP-1, LP-5, LP-8, LP-15, CB-16, FX-1, FX-2 and CB-24 built, the chunk 01 and 02 kept rows recorded. P05: the goal frames, the scale 3 Bestiary preview, the keeping tags, the last school-page price, CB-21, CN-13 and CQ-19 built, the chunk 03 kept rows recorded | [owner_answers/BUILD_LOG_2026-11-14.md](owner_answers/BUILD_LOG_2026-11-14.md) |
 | 2026-11-14 | Open questions consolidated into one list; this doc brought up to date with the chunk 01 to 05 rulings | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) |
+| 2026-11-25 | The blood moveset designed and approved; stage 1 built: the Staff's two grips, the base kit and family kits, the guard, the movement key, four pins, the open grip, Blood Shot and Ferric as families, the HUD panel and `movesetTuningClient` (protocol 59; 60 after the review fixes added `PacketSyncStaffGrip`). Rule 1 reworded; CL-20 reversed; CL-1, CL-2, CL-4, CL-22, CL-23, RV-29, RV-31 and UN-30 changed | [superpowers/specs/2026-11-25-blood-moveset-design.md](superpowers/specs/2026-11-25-blood-moveset-design.md), [superpowers/plans/2026-11-25-blood-moveset-stage1.md](superpowers/plans/2026-11-25-blood-moveset-stage1.md), `.superpowers/sdd/2026-11-25-blood-moveset/progress.md` |
+| 2026-11-25 | The blood moveset, stage 2 designed, approved and built: the target decides which known memory answers a held verb outside the weapon grip (`UnaskedSculptings`, `ReceivesBlood`), sneaking pours plainly, the tool ring and its three ring-only memories, tool memories out of the loadout, the crosshair preview (protocol 61). The owner ruled the tendon ignores the floor underfoot (BM-40). Rule 1, CL-2 and CL-4 changed | [superpowers/specs/2026-11-25-blood-moveset-stage2-tools-design.md](superpowers/specs/2026-11-25-blood-moveset-stage2-tools-design.md), [superpowers/plans/2026-11-25-blood-moveset-stage2.md](superpowers/plans/2026-11-25-blood-moveset-stage2.md), `.superpowers/sdd/2026-11-25-blood-moveset-stage2/progress.md` |
+| 2026-11-26 | The owner's standing instruction for stage 3 (complete movesets for all eight Tempers, in the Reliquary, learned at the Loom; no per-school gate). The stage 3 framework built: school moves, the `MOVE` overlay, the `SCHOOL` role, weapon forms' guard and movement, the plain block standing in (BM-2), families as one entry with a chosen variant, the Reliquary's moveset row and fan (protocol 63) | [superpowers/specs/2026-11-26-blood-moveset-stage3-families-design.md](superpowers/specs/2026-11-26-blood-moveset-stage3-families-design.md), [superpowers/plans/2026-11-26-blood-moveset-stage3-framework.md](superpowers/plans/2026-11-26-blood-moveset-stage3-framework.md), `.superpowers/sdd/2026-11-26-moveset-stage3/framework/progress.md` |
+| 2026-11-26 | The blood moveset, stage 3, batch A: Animus, Flammeus, Congeatio and Ferric get a move of their own in every slot; Hematic Tide, Hematic Slab, Glacial Course and Ferric Recoil added; protocol 65 | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch A", `.superpowers/sdd/2026-11-26-moveset-stage3/batch-a/progress.md` |
+| 2026-11-26 | The blood moveset, stage 3, batch B: Ductilis, Lux, Mortem and Tenebris get a move of their own in every slot, so all eight Tempers do; Saltatory Conduction, the Specular Pane, Dead Pledge and Gravewalk added; Radiant Wake re-ranked to Summa; White Verdict, Exsanguinate and Eclipse Well become forms; protocol 66 | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Batch B", `.superpowers/sdd/2026-11-26-moveset-stage3/batch-b/progress.md` |
+| 2026-11-26 | The blood moveset, stage 3, closing pass (defaults and cleanups): the recommended answers to BM-4, BM-61, BM-89 and BM-90 built as builder's calls (BM-117 to BM-122: the plain tap's Pressure under Animus or nothing, Dead Pledge's owed points on an attachment, a pattern pinning its school memories, the crouched overexertion pin); a form's guard paced and sent to onlookers; guard and crest openings that wait for no other pulse; the teaching sweep | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "closing pass: defaults and cleanups", `.superpowers/sdd/2026-11-26-moveset-stage3/closing/ledger/c2-defaults-cleanups.md` |
+| 2026-11-26 | The blood moveset, stage 3, closing pass (the rest): the Reliquary shows each family as it plays (gesture tables, real variants only), the Loom unlock walked with a real player for every moveset owner, the GameTests held to the designs' numbers (the pillar's pin, a re-aim inside a hold and a dry Gravewalk's length fixed), the playthrough suite moved to the open grip and the Memory of Vesper's lines with it, 106 closing stills and 78 two-client pairs (marker stands untargetable, a watcher no longer ends another player's use); every suite green in the final runs (`test` 6,877, strand 436, grid 2,433) | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Every Temper's moveset", `.superpowers/sdd/2026-11-26-moveset-stage3/progress.md` |
+| 2026-11-27 | The owner's correction of the Staff Cradle: the Cradle sets the moveset (Temper, heavy family, variants) and it changes only there; the Reliquary fills the radial, one selection, cast with R; the ring, the pins, the tool ring and the G cast removed (protocol 68). CL-1, CL-2 and the stage 1 and 2 selection rules changed; `test` 6,921; `runStrandGameTestServer` 449 of 449 required; `runGameTestServer` 2,446 of 2,446 required; the playthrough suite 439 of 439 required with the same 10 optional failures | [superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md](superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md), `.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/` |

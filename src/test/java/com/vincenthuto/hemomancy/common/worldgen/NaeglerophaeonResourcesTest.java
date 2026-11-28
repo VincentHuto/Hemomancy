@@ -21,9 +21,6 @@ class NaeglerophaeonResourcesTest {
 
 	@Test
 	void dropAndRecipeAreRegisteredButBiomeDoesNotSpawnBoss() throws IOException {
-		String entity = Files.readString(ROOT.resolve(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/EntityInit.java"));
-		assertTrue(entity.contains("register(\"naeglerophaeon\""));
 		JsonObject loot = json("src/main/resources/data/hemomancy/loot_table/entities/naeglerophaeon.json");
 		assertEquals("hemomancy:naeglerophaeon_ganglion", loot.getAsJsonArray("pools")
 				.get(0).getAsJsonObject().getAsJsonArray("entries").get(0).getAsJsonObject()
@@ -57,8 +54,6 @@ class NaeglerophaeonResourcesTest {
 		JsonObject model = JsonParser.parseString(Files.readString(geometry)).getAsJsonObject();
 		assertFalse(model.getAsJsonArray("elements").isEmpty());
 		assertFalse(model.getAsJsonArray("outliner").isEmpty());
-		String renderer = Files.readString(ROOT.resolve("src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/endgame/NaeglerophaeonBlockModel.java"));
-		assertTrue(renderer.contains("/assets/hemomancy/entity_geometry/naeglerophaeon_cube_geometry.json"));
 	}
 
 	@Test

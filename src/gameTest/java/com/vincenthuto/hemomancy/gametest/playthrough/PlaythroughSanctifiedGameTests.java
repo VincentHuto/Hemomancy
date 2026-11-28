@@ -208,13 +208,14 @@ public final class PlaythroughSanctifiedGameTests {
 	/**
 	 * The Living Covenant as steps on {@code clock}, for the late run, each part played: two Sanguine Monoliths raised
 	 * by their Working craft (the second is carried on for the D7 shatter), the Covenant Throne's Working craft fed with
-	 * the first, the Throne set down in the Fane and bound, the Covenant Vigil with {@code recruit} summoned by the
-	 * ledger and assigned to a station at INSCRIPTION, then the Rite of the Chamber of Will to attunement. Only the
-	 * Chamber return itself is ARRANGE (the Chamber of Will is not loaded here; logged as proof owed). {@code p} must
-	 * be at {@link PlaythroughStates.Checkpoint#SANCTIFIED_D6} with {@code recruit} pledged to the line;
-	 * {@code clearFloor} readies the template floor between rites (the late run keeps the Fane heart and recruit).
+	 * the first, the Throne set down in the Fane and bound, the Covenant Vigil with {@code successor} (a successor of the
+	 * line: only successors hold rite stations, NQ-10-5 A) called by the ledger and assigned to a station at
+	 * INSCRIPTION, then the Rite of the Chamber of Will to attunement, its visit, and the way home through the paired
+	 * chair ({@code chamber_returned}). {@code p} must be at
+	 * {@link PlaythroughStates.Checkpoint#SANCTIFIED_D6} with {@code successor} a successor of the line;
+	 * {@code clearFloor} readies the template floor between rites (the late run keeps the Fane heart and successor).
 	 */
-	public static void livingCovenantChain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock, Entity recruit,
+	public static void livingCovenantChain(GameTestHelper helper, PlaythroughPlayer p, PlaythroughClock clock, Entity successor,
 			Runnable clearFloor) {
 		ServerLevel level = helper.getLevel();
 		Item monolith = BlockInit.sanguine_monolith.get().asItem();
@@ -292,26 +293,26 @@ public final class PlaythroughSanctifiedGameTests {
 						PlaythroughStates.blood(p, 5000.0D); // ARRANGE
 						p.moveTo(PlaythroughRites.riteStand(floor));
 						Outcome summon = p.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
-						double after = recruit.distanceTo(p.player());
-						PlaythroughLog.note(helper, "livingCovenantChain", "the ledger summon before the Vigil: " + summon.describe()
-								+ " recruit " + after + " blocks away");
-						// The summon leaves a recruit already within 16 blocks where he is ("already nearby"); the rite walks him to
-						// his station once assigned.
-						helper.assertTrue(recruit.isAlive() && (after < 6.0D || summon.saidKeys().contains("hemomancy.ledger.summon.already_near")
-								&& after < 16.0D), "the ledger's summon brings the recruit or finds him near; " + summon);
+						double after = successor.distanceTo(p.player());
+						PlaythroughLog.note(helper, "livingCovenantChain", "the ledger call before the Vigil: " + summon.describe()
+								+ " successor " + after + " blocks away");
+						// The call leaves a successor already within 16 blocks where it is ("already nearby"); the rite walks it to
+						// its station once assigned.
+						helper.assertTrue(successor.isAlive() && (after < 6.0D || summon.saidKeys().contains("hemomancy.ledger.summon.already_near")
+								&& after < 16.0D), "the ledger's call brings the successor or finds it near; " + summon);
 						p.wield(ItemInit.living_staff.get());
 					})
 					.step(() -> PlaythroughClock.rite(p, floor.focus(), fighting(p).releaseOnStill()
 							.onPhase(CardinalRitePhase.INSCRIPTION, (rite, ticks) -> {
 								if (assignedAt[0] >= 0 || ticks % 20 != 0) return;
-								assignNpc(p, recruit);
-								if (rite.getAllyRoles().containsKey(recruit.getUUID())) assignedAt[0] = helper.getTick();
+								assignNpc(p, successor);
+								if (rite.getAllyRoles().containsKey(successor.getUUID())) assignedAt[0] = helper.getTick();
 							})))
 					.then(() -> {
 						returnStaff(p);
-						PlaythroughLog.note(helper, "livingCovenantChain", "Vigil: " + p.last().describe() + " recruit assigned at "
+						PlaythroughLog.note(helper, "livingCovenantChain", "Vigil: " + p.last().describe() + " successor assigned at "
 								+ assignedAt[0]);
-						helper.assertTrue(assignedAt[0] >= 0, "the summoned recruit was assigned to a station at INSCRIPTION");
+						helper.assertTrue(assignedAt[0] >= 0, "the called successor was assigned to a station at INSCRIPTION");
 						helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_COVENANT_VIGIL_COMPLETED)),
 								"the kept vigil earns covenant_vigil_completed; " + p.last());
 						clearFloor.run();
@@ -322,28 +323,6 @@ public final class PlaythroughSanctifiedGameTests {
 			PlaythroughSites.RiteFloor floor = PlaythroughSites.riteFloor(p, helper.absolutePos(RITE_ORIGIN), "chamber_of_will");
 			c.then(() -> PlaythroughStates.blood(p, 5000.0D)); // ARRANGE
 			PlaythroughRites.prepare(c, p, floor);
-			if (helper.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) == null) {
-				c.then(() -> {
-					// PT-67: with no Chamber to visit the rite is refused at the Focus and attunes nothing.
-					PlaythroughStates.blood(p, 5000.0D); // ARRANGE
-					p.moveTo(PlaythroughRites.riteStand(floor));
-					p.wield(ItemInit.living_staff.get());
-					Outcome planted = p.useOn(floor.focus());
-					PlaythroughLog.note(helper, "livingCovenantChain", "Chamber rite with no Chamber: " + planted.describe());
-					planted.said("message.hemomancy.chamber_visit.rite_unavailable");
-					helper.assertTrue(CardinalRiteSavedData.get(p.player().serverLevel()).getRite(p.uuid()) == null
-							&& !ChamberVisitService.isAttuned(p.player()), "the refused rite runs nothing and attunes nothing");
-					// ARRANGE (NOT RUN: Chamber of Will not loaded): the rite, its attunement, the visit and its paired
-					// exit, recorded as the rite and the return path record them.
-					PlaythroughLog.note(helper, "NOT RUN (ARRANGE stands in): the Chamber of Will rite, visit and return "
-							+ "(chamber_rite_attuned, chamber_returned); proof owed: " + PlaythroughNotRun.CHAMBER);
-					ChamberVisitService.attune(p.player());
-					HarbingerAdvancementGranter.grantIfNotDone(p.player(), HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED);
-					HarbingerChapterProgression.tryCompleteLivingCovenant(p.player());
-					clearFloor.run();
-				});
-				return;
-			}
 			c.then(() -> {
 						PlaythroughStates.blood(p, 5000.0D); // ARRANGE
 						mark[0] = p.mark();
@@ -358,11 +337,13 @@ public final class PlaythroughSanctifiedGameTests {
 								+ " said " + said);
 						helper.assertTrue(ChamberVisitService.isAttuned(p.player()), "the Chamber rite attunes the player; " + p.last());
 						helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_CHAMBER_RITE_ATTUNED)), "chamber_rite_attuned is earned");
-						// ARRANGE: the paired exit a client drives, recorded as the return path records it.
-						HarbingerAdvancementGranter.grantIfNotDone(p.player(), HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED);
-						HarbingerChapterProgression.tryCompleteLivingCovenant(p.player());
-						clearFloor.run();
 					});
+			// The rite's visit took the player into their room; the paired chair brings them home (chamber_returned).
+			PlaythroughChamber.pairedExit(c, p);
+			c.then(() -> {
+				helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED)), "the return earns chamber_returned");
+				clearFloor.run();
+			});
 		});
 	}
 
@@ -604,8 +585,9 @@ public final class PlaythroughSanctifiedGameTests {
 	// =================================================================================================================
 
 	/**
-	 * The Rite of the Chamber of Will at D6, its Grand Threshold floor laid (pillars, an echo shard). The GameTest
-	 * server has no Chamber level, so no visit can start: the Staff is refused at the Focus with a line that says why,
+	 * The Rite of the Chamber of Will at D6, its Grand Threshold floor laid (pillars, an echo shard), planted on a
+	 * server with no Chamber level (the grid's is taken out for the planting), so no visit can start: the Staff is
+	 * refused at the Focus with a line that says why,
 	 * no rite runs, and the player keeps the Staff and the brazier keeps its offering (PT-67, LF-12).
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 3000, batch = RITES)
@@ -632,18 +614,37 @@ public final class PlaythroughSanctifiedGameTests {
 		});
 	}
 
-	/** The Living Covenant's Chamber part: enter and come back out. The GameTest server has no Chamber of Will. */
-	@GameTest(template = EMPTY, timeoutTicks = 20, batch = BATCH, required = false)
+	/**
+	 * The Living Covenant's Chamber part: the rite's visit (ARRANGE: begun as the Rite of the Chamber of Will's
+	 * completion begins it; {@code livingCovenantChain} plays the rite itself) takes an attuned D6 player into their
+	 * room, and the paired chair brings them home with {@code chamber_returned}.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 400, batch = "playthrough_d6_chamber_return")
 	public static void chamberReturn(GameTestHelper helper) {
 		PlaythroughNotRun.require(helper, ChamberOfWillManager.CHAMBER_OF_WILL,
 				"the Chamber of Will entry and return (ADV_CHAMBER_RETURNED)", PlaythroughNotRun.CHAMBER);
-		PlaythroughNotRun.notRun(helper, "the Chamber return needs the paired exit a client drives (ADV_CHAMBER_RETURNED)",
-				PlaythroughNotRun.CHAMBER);
+		PlaythroughPlayer p = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
+		PlaythroughStates.sanctifiedD6(p); // ARRANGE
+		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> {
+			helper.assertTrue(ChamberVisitService.beginRiteVisit(p.player()), "the rite's visit begins");
+			helper.assertTrue(PlaythroughChamber.inChamber(p) && ChamberVisitService.isAttuned(p.player())
+					&& p.has(adv(HarbingerAdvancementGranter.ADV_CHAMBER_RITE_ATTUNED)), "the attuned player stands in their room");
+			helper.assertFalse(p.has(adv(HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED)), "no return is earned on the way in");
+		});
+		PlaythroughChamber.pairedExit(clock, p);
+		clock.then(() -> {
+			helper.assertTrue(p.player().level() == helper.getLevel(), "they come back to the level they left");
+			helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED)), "the return earns chamber_returned");
+			// The chair's two seconds of sleep are a way out, not a night: no Well Rested and no full-night first.
+			helper.assertFalse(p.player().hasEffect(com.vincenthuto.hemomancy.common.init.EffectInit.well_rested),
+					"the paired chair gives no Well Rested");
+			helper.assertFalse(p.has(adv(HarbingerAdvancementGranter.ADV_FULL_NIGHT)), "the paired chair is no full night");
+		}).run();
 	}
 
 	/**
-	 * Lays the Chamber of Will floor for a fresh Sanctified player and plants the Staff on it, then hands the player and
-	 * what the planting said to {@code check}. Where a Chamber is loaded the refusal premise does not hold, so it only logs.
+	 * Lays the Chamber of Will floor for a fresh Sanctified player and plants the Staff on it with the Chamber taken out
+	 * of the server, then hands the player and what the planting said to {@code check}.
 	 */
 	private static void plantChamberRite(GameTestHelper helper, BiConsumer<PlaythroughPlayer, Outcome> check) {
 		PlaythroughPlayer p = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 4, 4));
@@ -654,13 +655,10 @@ public final class PlaythroughSanctifiedGameTests {
 		PlaythroughClock clock = PlaythroughClock.start(helper);
 		PlaythroughRites.prepare(clock, p, floor);
 		clock.then(() -> {
-			if (helper.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) != null) {
-				PlaythroughLog.note(helper, "plantChamberRite", "the Chamber is loaded here; the refusal premise does not hold");
-				return;
-			}
 			p.moveTo(PlaythroughRites.riteStand(floor));
 			p.wield(ItemInit.living_staff.get());
-			Outcome planted = p.useOn(floor.focus());
+			Outcome planted = com.vincenthuto.hemomancy.gametest.ChamberFixtures.withoutChamber(helper.getLevel().getServer(),
+					() -> p.useOn(floor.focus()));
 			PlaythroughLog.note(helper, "plantChamberRite", "the Staff on the Chamber floor: " + planted.describe());
 			check.accept(p, planted);
 			helper.assertTrue(BlockPos.betweenClosedStream(floor.focus().offset(-8, -1, -8), floor.focus().offset(8, 6, 8))
@@ -842,11 +840,11 @@ public final class PlaythroughSanctifiedGameTests {
 
 	/**
 	 * The Vigil kept last: the Chamber and Throne parts are already done (ARRANGE, no chapter check), and the Covenant
-	 * Vigil played with its recruit assigned by {@code interactOn} completes the Living Covenant by itself.
+	 * Vigil played with its successor assigned by {@code interactOn} completes the Living Covenant by itself.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 11000, batch = RITES)
 	public static void livingCovenantByFinalVigil(GameTestHelper helper) {
-		Vigil vigil = Vigil.withRecruit(helper);
+		Vigil vigil = Vigil.withSuccessor(helper);
 		ServerPlayer leader = vigil.leader.player();
 		// ARRANGE: the Chamber and Throne parts as their own paths record them, without the chapter check.
 		HarbingerAdvancementGranter.grantIfNotDone(leader, HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED);
@@ -860,7 +858,7 @@ public final class PlaythroughSanctifiedGameTests {
 				.then(() -> {
 					returnStaff(vigil.leader);
 					PlaythroughLog.note(helper, "livingCovenantByFinalVigil", "the Vigil kept last: " + vigil.leader.last().describe());
-					helper.assertTrue(vigil.assignedAt[0] >= 0, "the recruit was assigned to a station during inscription");
+					helper.assertTrue(vigil.assignedAt[0] >= 0, "the successor was assigned to a station during inscription");
 					helper.assertTrue(vigil.leader.has(adv(HarbingerAdvancementGranter.ADV_COVENANT_VIGIL_COMPLETED)),
 							"the kept vigil earns covenant_vigil_completed");
 					helper.assertTrue(vigil.leader.has(adv(HarbingerAdvancementGranter.ADV_LIVING_COVENANT_COMPLETE)),
@@ -1017,23 +1015,24 @@ public final class PlaythroughSanctifiedGameTests {
 	// =================================================================================================================
 
 	/**
-	 * The Covenant Vigil with a recruited Vicar: the recruit stands far off in the Fane, the ledger's summon brings
-	 * them, the Staff is planted on the Greater Communion floor, the recruit is assigned to a station by an
-	 * {@code interactOn} during inscription, the waves are fought and the still intervals held still, and the daemon
-	 * seals the vigil: {@code covenant_vigil_completed} and the closing line.
+	 * The Covenant Vigil with a successor of the line (NQ-10-5 A: an outpost's own Harbinger never holds a station): the
+	 * successor works far off in the Fane, the ledger's call brings it, the Staff is planted on the Greater Communion
+	 * floor, the successor is assigned to a station by an {@code interactOn} during inscription, the waves are fought
+	 * and the still intervals held still, and the daemon seals the vigil: {@code covenant_vigil_completed} and the
+	 * closing line.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 11000, batch = RITES)
-	public static void covenantVigilWithRecruit(GameTestHelper helper) {
-		Vigil vigil = Vigil.withRecruit(helper);
+	public static void covenantVigilWithSuccessor(GameTestHelper helper) {
+		Vigil vigil = Vigil.withSuccessor(helper);
 		PlaythroughClock clock = PlaythroughClock.start(helper);
 		vigil.prepare(clock);
 		clock.step(() -> PlaythroughClock.rite(vigil.leader, vigil.floor.focus(), vigil.plan()))
 				.then(() -> {
 					returnStaff(vigil.leader);
 					Outcome rite = vigil.leader.last();
-					PlaythroughLog.note(helper, "covenantVigilWithRecruit", "vigil: " + rite.describe() + " helper assigned at "
+					PlaythroughLog.note(helper, "covenantVigilWithSuccessor", "vigil: " + rite.describe() + " helper assigned at "
 							+ vigil.assignedAt[0]);
-					helper.assertTrue(vigil.assignedAt[0] >= 0, "the recruit was assigned to a station during inscription");
+					helper.assertTrue(vigil.assignedAt[0] >= 0, "the successor was assigned to a station during inscription");
 					helper.assertTrue(vigil.leader.has(adv(HarbingerAdvancementGranter.ADV_COVENANT_VIGIL_COMPLETED)),
 							"the kept vigil earns covenant_vigil_completed; " + rite);
 					helper.assertTrue(vigil.leader.chat().stream().anyMatch(line -> line.has(VIGIL_CLOSES)), "the vigil's closing line is said");
@@ -1042,7 +1041,7 @@ public final class PlaythroughSanctifiedGameTests {
 	}
 
 	/**
-	 * The Covenant Vigil with a member player instead of a recruit: during inscription the member (a joined player of
+	 * The Covenant Vigil with a member player instead of a successor: during inscription the member (a joined player of
 	 * the line) stands on a station marker and right-clicks it with an empty hand, claiming the station, and holds it
 	 * to the end. Logged: whether the member, who is not in the level's entity storage here, shares the vigil's reward.
 	 */
@@ -1070,7 +1069,7 @@ public final class PlaythroughSanctifiedGameTests {
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 11000, batch = RITES)
 	public static void vigilHelperLost(GameTestHelper helper) {
-		Vigil vigil = Vigil.withRecruit(helper);
+		Vigil vigil = Vigil.withSuccessor(helper);
 		long[] lostAt = {-1L};
 		PlaythroughClock clock = PlaythroughClock.start(helper);
 		vigil.prepare(clock);
@@ -1105,7 +1104,7 @@ public final class PlaythroughSanctifiedGameTests {
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 11000, batch = RITES)
 	public static void vigilHelperWalksOff(GameTestHelper helper) {
-		Vigil vigil = Vigil.withRecruit(helper);
+		Vigil vigil = Vigil.withSuccessor(helper);
 		long[] walkedAt = {-1L};
 		double[] distanceAfter = {-1.0D};
 		PlaythroughClock clock = PlaythroughClock.start(helper);
@@ -1140,7 +1139,7 @@ public final class PlaythroughSanctifiedGameTests {
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 12000, batch = RITES)
 	public static void vigilCasterRelogs(GameTestHelper helper) {
-		Vigil vigil = Vigil.withRecruit(helper);
+		Vigil vigil = Vigil.withSuccessor(helper);
 		ServerLevel level = helper.getLevel();
 		boolean[] relogged = {false};
 		PlaythroughClock clock = PlaythroughClock.start(helper);
@@ -1174,7 +1173,7 @@ public final class PlaythroughSanctifiedGameTests {
 				.run();
 	}
 
-	/** A Covenant Vigil laid out: the leader in their Fane, the floor, and either a recruit or a member as helper. */
+	/** A Covenant Vigil laid out: the leader in their Fane, the floor, and either a successor or a member as helper. */
 	private static final class Vigil {
 		final GameTestHelper helper;
 		final PlaythroughPlayer leader;
@@ -1200,13 +1199,13 @@ public final class PlaythroughSanctifiedGameTests {
 			return leader;
 		}
 
-		/** A recruited Vicar standing far off in the Fane, more than 16 blocks from the rite, for the summon. */
-		static Vigil withRecruit(GameTestHelper helper) {
+		/** A successor of the line working far off in the Fane, more than 16 blocks from the rite, for the ledger's call. */
+		static Vigil withSuccessor(GameTestHelper helper) {
 			PlaythroughPlayer leader = leader(helper);
-			Entity vicar = PlaythroughNpcs.vicar(helper, PlaythroughSites.stand(helper, 2, 22));
-			PlaythroughStates.recruited(leader, vicar); // ARRANGE: recruit_harbinger is the D5 band's
+			// ARRANGE: the Hematic Succession rite is the succession suite's; only successors hold stations (NQ-10-5 A).
+			Entity successor = PlaythroughNpcs.riteHelper(helper, PlaythroughSites.stand(helper, 2, 22), leader);
 			PlaythroughSites.RiteFloor floor = PlaythroughSites.riteFloor(leader, helper.absolutePos(RITE_ORIGIN), "covenant_vigil");
-			return new Vigil(helper, leader, floor, vicar, null);
+			return new Vigil(helper, leader, floor, successor, null);
 		}
 
 		/** A member of the line, joined so the rite's station checks find them. */
@@ -1220,7 +1219,7 @@ public final class PlaythroughSanctifiedGameTests {
 			return new Vigil(helper, leader, floor, null, member);
 		}
 
-		/** The floor readied, the recruit summoned (when there is one), the Staff in hand. */
+		/** The floor readied, the successor called (when there is one), the Staff in hand. */
 		void prepare(PlaythroughClock clock) {
 			PlaythroughRites.prepare(clock, leader, floor);
 			clock.then(() -> {
@@ -1228,8 +1227,8 @@ public final class PlaythroughSanctifiedGameTests {
 					double before = helperNpc.distanceTo(leader.player());
 					Outcome summon = leader.ledgerAction(PacketLedgerAction.ACTION_SUMMON_NPCS);
 					double after = helperNpc.distanceTo(leader.player());
-					PlaythroughLog.note(helper, "the ledger summon: " + summon.describe() + " distance " + before + " -> " + after);
-					helper.assertTrue(after < 6.0D, "the ledger's summon brings the recruit to the caster; " + summon);
+					PlaythroughLog.note(helper, "the ledger call: " + summon.describe() + " distance " + before + " -> " + after);
+					helper.assertTrue(after < 6.0D, "the ledger's call brings the successor to the caster; " + summon);
 				}
 				leader.wield(ItemInit.living_staff.get());
 			});

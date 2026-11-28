@@ -1,14 +1,13 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.entity.projectile.DirectedBloodOrbEntity;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import com.vincenthuto.hutoslib.math.Vector3;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,11 +23,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
-
 public class LivingSpearItem extends LivingToolItem {
 
-	public static String TAG_STATE = "state";
 	public static final String TAG_LUX_CHARGE = "LuxChargeDamage";
 
 	public LivingSpearItem(float speedIn, float attackDamageIn, Tier tier, Properties builderIn) {
@@ -36,25 +32,14 @@ public class LivingSpearItem extends LivingToolItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-		super.appendHoverText(stack, context, tooltip, flagIn);
-		if (stack.has(DataComponents.CUSTOM_DATA)) {
-			if (stack.get(DataComponents.CUSTOM_DATA).copyTag().getBoolean(TAG_STATE)) {
-				tooltip.add(Component.translatable("tooltip.hemomancy.living_spear.state_unleashed").withStyle(ChatFormatting.RED));
-			} else {
-				tooltip.add(Component.translatable("tooltip.hemomancy.living_spear.state_tame").withStyle(ChatFormatting.GRAY));
-			}
-		}
-	}
-
-	@Override
 	public UseAnim getUseAnimation(ItemStack stack) {
 		return UseAnim.SPEAR;
 	}
 
+	/** The riptide's charge, or as long as the button is held while the use is the guard (blood moveset, stage 3). */
 	@Override
 	public int getUseDuration(ItemStack stack, LivingEntity entity) {
-		return 72000 / 2;
+		return FormGuard.useDuration(entity, 72000 / 2);
 	}
 
 	@Override
@@ -77,6 +62,7 @@ public class LivingSpearItem extends LivingToolItem {
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityLiving, int timeLeft) {
+		if (FormGuard.release(entityLiving)) return;
 		int i = this.getUseDuration(stack, entityLiving) - timeLeft;
 		if (i >= 10) {
 			if (entityLiving instanceof Player player) {
@@ -92,6 +78,8 @@ public class LivingSpearItem extends LivingToolItem {
 				f2 = f2 * (f5 / f4);
 				f3 = f3 * (f5 / f4);
 				player.push(f1, f2, f3);
+				// A new lunge, which passes through lit bodies (LivingSpearLunge, weapon forms in the moveset).
+				LivingSpearLunge.begin(player);
 				player.startAutoSpinAttack(20, this.getLivingAttackDamage(), stack);
 				if (player.onGround()) {
 					player.move(MoverType.SELF, new Vec3(0.0D, 1.1999999F, 0.0D));
@@ -120,20 +108,9 @@ public class LivingSpearItem extends LivingToolItem {
 	}
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
-		ItemStack stack = playerIn.getMainHandItem();
+		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
+		if (guard != null) return guard;
 		playerIn.startUsingItem(handIn);
-
-		if (stack.getItem() instanceof LivingSpearItem) {
-			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-			if (!compound.getBoolean(TAG_STATE)) {
-				playerIn.playSound(SoundEvents.BEACON_ACTIVATE, 0.40f, 1F);
-				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
-			} else {
-				playerIn.playSound(SoundEvents.BEACON_DEACTIVATE, 0.40f, 1F);
-				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
-			}
-			stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));
-		}
 		return super.use(worldIn, playerIn, handIn);
 	}
 }

@@ -34,7 +34,7 @@ public enum CreativeTabGroup {
 	STATIONS(List.of(
 			"gourd", "vial_centrifuge", "centrifugal_governor_kit", "fractionating_rotor_kit",
 			"phlebotomists_field_case", "phlebotomists_cabinet", "ghastly_alembic", "hematic_condenser_kit",
-			"sanguine_athanor_kit", "somatic_loom", "ganglionic_harness", "cortical_crown", "mnemonic_reliquary",
+			"sanguine_athanor_kit", "somatic_loom", "ganglionic_harness", "cortical_crown", "mnemonic_reliquary", "staff_cradle",
 			"clairaudiograph", "antecedent_vessel", "scar_station", "mason_effigy", "iron_brazier", "vacant_effigy",
 			"sanguine_condenser", "clotting_lattice", "druse_heart", "scarlet_vanity", "morphling_incubator", "morphling_cradle", "sanguine_vigil",
 			"specimen_jar", "specimen_vat", "enzymatic_scriptorium", "rubricators_quill", "palimpsest_burin", "resonant_forge",
@@ -72,7 +72,7 @@ public enum CreativeTabGroup {
 	ARSENAL(List.of(
 			"living_staff", "worn_vow_fitting", "barbed_fitting", "chitinite_fitting", "prismatic_fitting",
 			"crimson_vestment_fitting", "monolithic_frame_fitting", "assumed_limb_fitting", "living_weapon_graft",
-			"living_blade", "living_axe", "living_pickaxe", "living_spear", "living_baghnakh", "living_crossbow", "living_torch",
+			"living_blade", "living_axe", "living_spear", "living_baghnakh", "living_crossbow", "living_torch",
 			"living_flail", "hematic_iron_knapper", "vivianite_scalpel", "hematic_iron_sword", "barbed_blade",
 			"barbed_shield", "chitinite_mace", "chitinite_shield", "chitinite_arm_banner", "sanguis_lancea",
 			"annettas_sanguis_lancea")),

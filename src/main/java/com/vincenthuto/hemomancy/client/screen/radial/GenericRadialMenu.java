@@ -22,6 +22,8 @@ import java.util.List;
 
 public class GenericRadialMenu {
 	public static final float OPEN_ANIMATION_LENGTH = 2.5f;
+	/** The smallest the centre's text is drawn; below it a line is wrapped instead. */
+	private static final float CENTRAL_TEXT_MIN_SCALE = 0.5f;
 
 	public final IRadialMenuHost host;
 	private final List<RadialMenuItem> items = Lists.newArrayList();
@@ -266,11 +268,16 @@ public class GenericRadialMenu {
 			}
 
 			if (currentCentralText != null) {
-				int centralTextWidth = Math.max(24, Mth.floor(centerRadius * 2 - 8));
+				// Wrapped at the width the smallest scale allows, so a long word ("Sanguine") is shrunk rather than
+				// broken mid-word, then scaled down until the widest line and the block's height fit the centre.
+				float centralSpace = Math.max(24, centerRadius * 2 - 8);
+				int centralTextWidth = Mth.floor(centralSpace / CENTRAL_TEXT_MIN_SCALE);
 				List<FormattedCharSequence> lines = font.split(currentCentralText, centralTextWidth);
 				float textHeight = font.lineHeight * lines.size();
-				float centralTextScale = Math.min(1.0f, Math.max(0.65f,
-						(centerRadius * 2 - 8) / Math.max(font.lineHeight, textHeight)));
+				int widest = 1;
+				for (FormattedCharSequence line : lines) widest = Math.max(widest, font.width(line));
+				float centralTextScale = Mth.clamp(Math.min(centralSpace / widest,
+						centralSpace / Math.max(font.lineHeight, textHeight)), CENTRAL_TEXT_MIN_SCALE, 1.0f);
 				poseStack.pushPose();
 				poseStack.translate(owner.width / 2.0f, owner.height / 2.0f, 0);
 				poseStack.scale(centralTextScale, centralTextScale, 1.0f);

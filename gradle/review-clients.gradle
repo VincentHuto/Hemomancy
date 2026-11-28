@@ -43,6 +43,14 @@ def reviewClients = [
     // (TexelClientReview); drop {"op":"create","name":"TexelReview"} after startup
     texelReviewClient: [dir: 'build/texel-review', user: 'TexelReview', size: review,
                         props: ['hemomancy.texelReview': 'true']],
+    // The Living Blade's morph rig frozen at moments of each recurve, and armour stands holding each form
+    // (LivingBladeMorphClientReview); drop {"op":"create","name":"BladeMorph","seed":"1"} after startup
+    livingBladeMorphReviewClient: [dir: 'build/living-blade-morph-review', user: 'BladeMorph', size: review,
+                                   props: ['hemomancy.livingBladeMorphReview': 'true']],
+    // The long Living Axe held by armour stands (bare and fitted), in a frame, on the ground, in the hotbar and in first
+    // person (LivingAxeClientReview); drop {"op":"create","name":"AxeReview","seed":"1"} after startup
+    livingAxeReviewClient: [dir: 'build/living-axe-review', user: 'AxeReview', size: review,
+                            props: ['hemomancy.livingAxeReview': 'true']],
     // The Alembic drip, Suture Node seep, Engram bite and Armature wind-up and upgrade bursts (HarbingerStationClientReview)
     harbingerStationReviewClient: [dir: 'build/harbinger-station-review', user: 'StationReview', size: review,
                                    props: ['hemomancy.harbingerStationReview': 'true']],
@@ -181,6 +189,14 @@ def reviewClients = [
     // run: open or create any world and it stages itself.
     lashTuningClient: [dir: 'build/lash-tuning-client', user: 'LashTuning', size: review, driver: false,
                        props: ['hemomancy.lashTuning': 'true']],
+    // The blood moveset by hand (stage 1, MovesetTuningClient): the Staff in the weapon grip on a floored arena with
+    // still and wandering husks, helmeted skeletons, two walls to cling to and a ledge to zip to, and every moveset
+    // number re-read from moveset-tuning.json in the game directory while the game runs. Open or create any world and
+    // it stages itself. A world named MovesetTuning ({"op":"create","name":"MovesetTuning","seed":"1"} after startup)
+    // is a review run instead: stills of each slot in both grips, then MOVESET_REVIEW captured N and the client stops.
+    // -PmovesetOnly=a,b keeps only the shots whose names start with one of those words.
+    movesetTuningClient: [dir: 'build/moveset-tuning-client', user: 'MovesetTuning', size: review,
+                          props: ['hemomancy.movesetTuning': 'true', 'hemomancy.movesetTuning.only': gradleOr('movesetOnly', '')]],
     // The Living Staff and mining (core-loop Track 8): staffs in frames from no rings to five, the held Staff young and
     // old, the pickaxe form digging and from the side, the morph into it, Lode Draw held and released, and Hematic
     // Hewing's tunnel and its sneaking face round a chest.
@@ -278,6 +294,10 @@ def reviewClients = [
     // (EffectIconClientReview)
     effectIconReviewClient: [dir: 'build/effect-icon-review', user: 'EffectReview', size: review,
                              props: ['hemomancy.effectIconReview': 'true']],
+    // Five mobs carrying one to seven school states, for the icon rows over their heads (SchoolStateIconClientReview);
+    // drop {"op":"create","name":"StateIconReview","seed":"1"} after startup
+    schoolStateIconReviewClient: [dir: 'build/school-state-icon-review', user: 'StateIconReview', size: review,
+                                  props: ['hemomancy.schoolStateIconReview': 'true']],
     morphlingStrainReviewClient: [dir: 'build/morphling-strain-review', user: 'StrainReview', size: review,
                                   props: ['hemomancy.morphlingStrainReview': 'true',
                                           'hemomancy.morphlingStrainReview.only': gradleOr('morphlingStrainReviewOnly', '')]],
@@ -328,10 +348,11 @@ def reviewClients = [
                              props: ['hemomancy.successionReview': 'true']],
     successionObserverClient: [dir: 'build/succession-observer', user: 'SucObserver', memory: ['2G', '4G'],
                                args: ['--quickPlayMultiplayer', 'localhost:25568']],
-    // Core-loop round two P11: how another player sees a caster. The host publishes its world on port 25581 and the
-    // observer joins it; start both through tools/review/review-onlooker.ps1 (one Gradle call, then bare java).
+    // How another player sees a caster (round two P11; the blood moveset since closing pass C7: the host runs the moveset
+    // tuning client's shots). The host publishes its world on port 25581 and the observer joins it; start both through
+    // tools/review/review-onlooker.ps1 (one Gradle call, then bare java).
     onlookerReviewClient: [dir: 'build/onlooker-host', user: 'OnlookHost', size: review,
-                           bare: true, props: ['hemomancy.onlookerReview': 'true',
+                           bare: true, props: ['hemomancy.onlookerReview': 'true', 'hemomancy.movesetTuning': 'true',
                                    'hemomancy.onlookerReview.only': gradleOr('onlookerOnly', '')]],
     onlookerObserverClient: [dir: 'build/onlooker-observer', user: 'OnlookWatch', memory: ['2G', '4G'], size: review,
                              bare: true, props: ['hemomancy.onlookerObserver': 'true'],

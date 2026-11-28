@@ -59,6 +59,23 @@ public enum ManipulationMaterials {
             case EYE_CHARGE, EYE_BEAM, EYE_APERTURE, EYE_GROWTH -> LUX;
             case BLOOM_FIELD, BLOOM_IGNITION, BLOOM_COLONY -> MORTEM;
             case HOUR_FIELD, HOUR_PRESERVE, HOUR_STILL -> CONGEATIO;
+            // Blood moveset stage 3, Animus: Blood Binding's heave.
+            case BINDING_HEAVE -> ANIMUS;
+            // Blood moveset stage 3, Flammeus: Cautery, the vitric seed and the Updraft.
+            case CAUTERY_GUARD, CAUTERY_DRINK, CAUTERY_VENT, VITRIC_SEED, VITRIC_SEED_ANNEALED, VITRIC_SEED_BURST,
+                 UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM -> FLAMMEUS;
+            // Blood moveset stage 3, Congeatio: the rime string's burst, the Glacial Course, Crystalline Bloom's spend.
+            case RIME_SPLASH, GLACIAL_COURSE, CRYSTALLINE_BLOOM -> CONGEATIO;
+            // Blood moveset stage 3, Ferric: the flick, the Retort, Recoil, spent needles and a run's fork.
+            case NEEDLE_FLICK, RETORT_GUARD, RETORT_REPEL, FERRIC_RECOIL, NEEDLE_SPENT, IRON_FORK -> FERRIC;
+            // Blood moveset stage 3, Ductilis: the signal run's leg and the Current's web.
+            case SALTATORY_STEP, SYNAPTIC_WEB -> DUCTILIS;
+            // Blood moveset stage 3, Lux: the glint, the Specular Pane and its returns, the Wake glide.
+            case FLARE_GLINT, SPECULAR_PANE, PANE_RETURN, WAKE_GLIDE -> LUX;
+            // Blood moveset stage 3, Mortem: the cut, the Hunger's draw, bite and wrench, the pledge, the walk and the rise.
+            case REAPING_CUT, HUNGER_DRAW, HUNGER_BITE, HUNGER_WRENCH, PLEDGE, PLEDGE_OWED, GRAVEWALK, GRAVE_RISE -> MORTEM;
+            // Blood moveset stage 3, Tenebris: the slip and the shade step.
+            case VEIL_SLIP, SHADE_STEP -> TENEBRIS;
         };
     }
 }

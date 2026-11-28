@@ -48,10 +48,34 @@ public final class PlayerAnimationRegistry {
 			claims("living_torch_breath", PlayerAnimationRegistry::torchBreath),
 			claims("unstained_weapon_swing", PlayerAnimationRegistry::unstainedSwing),
 			claims("living_weapon_stroke", PlayerAnimationRegistry::livingStroke),
+			claims("animus_moveset", (entity, model, partialTick) ->
+					entity instanceof Player player && AnimusMovesetPlayerPose.apply(player, model, partialTick)),
+			claims("tenebris_moveset", (entity, model, partialTick) ->
+					entity instanceof Player player && TenebrisMovesetPlayerPose.apply(player, model, partialTick)),
+			claims("blood_guard", (entity, model, partialTick) ->
+					entity instanceof Player player && BloodGuardPlayerPose.apply(player, model, partialTick)),
+			claims("cautery_guard", (entity, model, partialTick) ->
+					entity instanceof Player player && CauteryGuardPlayerPose.apply(player, model, partialTick)),
+			claims("specular_pane", (entity, model, partialTick) ->
+					entity instanceof Player player && SpecularPanePlayerPose.apply(player, model, partialTick)),
+			claims("updraft", (entity, model, partialTick) ->
+					entity instanceof Player player && UpdraftPlayerPose.apply(player, model, partialTick)),
+			claims("wake_glide", (entity, model, partialTick) ->
+					entity instanceof Player player && WakeGlidePlayerPose.apply(player, model, partialTick)),
+			claims("ferric_moveset", (entity, model, partialTick) ->
+					entity instanceof Player player && FerricMovesetPlayerPose.apply(player, model, partialTick)),
+			claims("ductilis_moveset", (entity, model, partialTick) ->
+					entity instanceof Player player && DuctilisMovesetPlayerPose.apply(player, model, partialTick)),
+			claims("mortem_moveset", (entity, model, partialTick) ->
+					entity instanceof Player player && MortemMovesetPlayerPose.apply(player, model, partialTick)),
 			claims("strand_stroke", (entity, model, partialTick) ->
 					entity instanceof Player player && StrandPlayerPose.apply(player, model, partialTick)),
 			claims("venous_cling", (entity, model, partialTick) ->
 					entity instanceof Player player && ClingPlayerPose.apply(player, model, partialTick)),
+			claims("glacial_course", (entity, model, partialTick) ->
+					entity instanceof Player player && GlacialCoursePose.apply(player, model, partialTick)),
+			claims("staff_grip", (entity, model, partialTick) ->
+					entity instanceof Player player && StaffGripPose.apply(player, model, partialTick)),
 			always("somnolent_seat", (entity, model, partialTick) -> {
 				WarpChairPlayerPose.applyModelPose(entity, model);
 				return false;

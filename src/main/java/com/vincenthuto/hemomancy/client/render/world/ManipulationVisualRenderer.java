@@ -33,6 +33,13 @@ public final class ManipulationVisualRenderer {
 
     private ManipulationVisualRenderer() {}
 
+    /** Forgets every cue, mote and ambient particle on this client at once (a review scene's reset between shots). */
+    public static void clearAll() {
+        CUES.clear();
+        ManipulationMotes.clear();
+        ManipulationAmbientParticles.clear();
+    }
+
     public static void accept(ManipulationVisualPacket packet) {
         ClientLevel current = Minecraft.getInstance().level;
         if (world != current) { CUES.clear(); ManipulationMotes.clear(); ManipulationAmbientParticles.clear(); PuppetStringStates.clear();
@@ -49,6 +56,8 @@ public final class ManipulationVisualRenderer {
         PuppetStringStates.accept(packet,now);
         com.vincenthuto.hemomancy.client.render.layer.MortemSkinLayer.accept(packet,current);
         com.vincenthuto.hemomancy.client.render.layer.ThermalSkinLayer.accept(packet,current);
+        com.vincenthuto.hemomancy.client.data.GlacialCourseClientState.accept(packet,current);
+        com.vincenthuto.hemomancy.client.data.SpecularPaneClientState.accept(packet,current);
         boolean keyed = packet.entityId() >= 0 || packet.form() == ManipulationVisuals.Form.WELL
                 || packet.form() == ManipulationVisuals.Form.BEACON || packet.form() == ManipulationVisuals.Form.ORE
                 || packet.form() == ManipulationVisuals.Form.CRUOR_SURFACE || packet.form() == ManipulationVisuals.Form.UMBRAL_FIELD;
@@ -114,7 +123,7 @@ public final class ManipulationVisualRenderer {
         // Remote entities do not synchronize their full effect map to this client.
         if(entity==Minecraft.getInstance().player && entity instanceof net.minecraft.world.entity.LivingEntity living) {
             var required=switch(packet.form()) {
-                case MARK -> com.vincenthuto.hemomancy.common.init.EffectInit.conductive_mark;
+                case MARK -> com.vincenthuto.hemomancy.common.init.EffectInit.disrupted;
                 case RETORT -> com.vincenthuto.hemomancy.common.init.EffectInit.iron_retort;
                 case HUNGER -> com.vincenthuto.hemomancy.common.init.EffectInit.insatiable_hunger;
                 case GRAVE -> com.vincenthuto.hemomancy.common.init.EffectInit.grave_debt;
@@ -196,6 +205,22 @@ public final class ManipulationVisualRenderer {
         PutricielTelegraphPass.collect(world, poses, FLOWS, camera, right, up, time, partial, solids);
         if (!solids) SeraphaeRadianceGeometry.collect(world, poses, FLOWS, camera, right, up, time, partial);
         SeraphaeTelegraphPass.collect(world, poses, FLOWS, camera, right, up, time, partial, solids);
+        // The plain blood guard's shield, drawn from each bearer's hold rather than a cue (blood moveset, stage 1).
+        if (!solids) BloodGuardGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS), camera, right, up,
+                time, partial);
+        // The Current's live beads between pulses: the bodies its next sweep can link (blood moveset, stage 3).
+        if (!solids) SynapticCurrentGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS), camera, right, up,
+                time, partial);
+        // The magnetic pillar's placement ghost, the caster's own, while the Magnetism family's heavy is only the pillar.
+        MagnetismPillarGhost.collect(poses, solids ? buffers.getBuffer(FerricDuctilisRenderTypes.IRON) : FerricDuctilisGeometry.DISCARD,
+                solids ? FerricDuctilisGeometry.DISCARD : FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS), camera, time, solids);
+        // Animus's stage 3 moves, drawn from their synced entities: the tide's crest, the slab, the condensed cloud's feed.
+        if (!solids) {
+            HematicTideGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS), camera, right, up, time, partial);
+            HematicSlabGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS), camera, right, up, time, partial);
+            BloodCloudCondenseGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS), camera, right, up,
+                    time, partial);
+        }
         HemorathReliquaryGeometry.collect(world, poses, FLOWS,
                 solids ? buffers.getBuffer(HemorathRenderTypes.IRON) : FerricDuctilisGeometry.DISCARD,
                 camera, right, up, time, partial, solids);
@@ -207,6 +232,9 @@ public final class ManipulationVisualRenderer {
                     && !ForgedNeedleGeometry.handlesCharge(packet.form()) && !HemorathReliquaryGeometry.handles(packet.form())
                     && !StrandRenderer.handlesAccent(packet.form())
                     && !canonGift(packet.form())
+                    && !NeedleFlickGeometry.handles(packet.form()) && !IronRetortGuardGeometry.handles(packet.form())
+                    && !FerricRecoilGeometry.handles(packet.form()) && !IronForkGeometry.handles(packet.form())
+                    && !LodgedNeedleMarks.handles(packet.form())
                     && !CastImpactGeometry.handles(packet.form()))continue;
             Vec3 from = cue.lastFrom;
             if (!cue.life.retiring() && packet.entityId() >= 0) {
@@ -243,6 +271,10 @@ public final class ManipulationVisualRenderer {
                         if(selected!=null && held>0 && ManipulationVisuals.chargeForm(selected.getName())==packet.form())
                             progress=com.vincenthuto.hemomancy.common.manipulation.ManipulationCastingRules.chargeFraction(
                                     held-1+partial,selected.getRequiredChargeTicks());
+                        // The Rend family's Well carries its own progress from the hold (blood moveset, stage 3).
+                        else if(packet.form()==ManipulationVisuals.Form.WELL_CHARGE && packet.count()
+                                ==com.vincenthuto.hemomancy.common.manipulation.tenebris.UmbralRendFamilyRules.WELL_CUE_COUNT)
+                            progress=cue.chargeProgress.sample(time);
                         else if(cue.lastChargeFrame!=null) progress=cue.lastChargeFrame.radius();
                     }
                     Vec3 aim=from.add(entity.getViewVector(partial).scale(8+16*progress));
@@ -263,11 +295,60 @@ public final class ManipulationVisualRenderer {
                 // Body-anchored casts author their own timelines from the caster's pose, like the riposte swing.
                 float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
                 var source=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
-                if(source!=null && source.isInvisible()) {poses.popPose();continue;}
+                // The slip's own Veil hides its caster the moment it sheds; the shed shade is the slip, so it still shows.
+                if(source!=null && source.isInvisible() && !VeilSlipGeometry.showsWhileHidden(packet)) {poses.popPose();continue;}
                 CasterFrame frame=casterFrame(cue,source,partial,from);
                 Vec3 eye=camera.subtract(from);
                 var form=packet.form();
-                if(WeaponConjureGeometry.handles(form)) {
+                if(ReapingCutGeometry.handles(form) || HungerDrawGeometry.anchored(form)) {
+                    // Mortem's cut and tether root on the Staff's head as it is held (blood moveset, stage 3).
+                    Vec3 head=null;
+                    if(source instanceof net.minecraft.world.entity.player.Player player) {
+                        Vec3 top=com.vincenthuto.hemomancy.client.render.item.harbinger.HeldWeaponPose.top(player,player.getMainArm(),player.getMainHandItem());
+                        if(top!=null)head=top.subtract(from);
+                    }
+                    if(ReapingCutGeometry.handles(form))
+                        ReapingCutGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),
+                                eye,right,up,time,age,opacity,frame,head,from);
+                    else
+                        HungerDrawGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),
+                                eye,right,up,time,age,opacity,frame,head,from,world,partial);
+                }
+                else if(DeadPledgeGeometry.handles(form))
+                    // The pledge's veins and knots on the guarding forearm and chest (blood moveset, stage 3).
+                    DeadPledgeGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),
+                            eye,right,up,time,age,opacity,frame,
+                            !(source instanceof net.minecraft.world.entity.LivingEntity pledger)
+                                    || pledger.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT);
+                else if(NeedleFlickGeometry.handles(form)) {
+                    // The flick forges at the Staff's head as it is actually held, grip and head as offsets from the feet.
+                    Vec3 grip=null,head=null;
+                    if(source instanceof net.minecraft.world.entity.player.Player player) {
+                        var held=heldWeapon(player,player.getMainArm(),player.getMainHandItem(),from);
+                        if(held!=null)grip=held.grip();
+                        Vec3 top=com.vincenthuto.hemomancy.client.render.item.harbinger.HeldWeaponPose.top(player,player.getMainArm(),player.getMainHandItem());
+                        if(top!=null)head=top.subtract(from);
+                    }
+                    NeedleFlickGeometry.draw(packet,poses,solids?buffers.getBuffer(FerricDuctilisRenderTypes.IRON):FerricDuctilisGeometry.DISCARD,
+                            solids?FerricDuctilisGeometry.DISCARD:FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS),eye,right,up,time,age,opacity,frame,grip,head);
+                }
+                else if(SpecularPaneGeometry.anchored(form))
+                    // The Specular Pane in its own plane, grown off the guarding forearm (blood moveset, stage 3, Lux's guard).
+                    SpecularPaneGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.LUX),eye,right,up,time,age,opacity,frame,from,source);
+                else if(WakeGlideGeometry.handles(form))
+                    // The Wake glide's wings and falling streams, or a crown on a body its pulse lit (Lux's movement).
+                    WakeGlideGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.LUX),eye,right,up,time,age,opacity,frame,source);
+                else if(IronRetortGuardGeometry.anchored(form))
+                    // The Retort's collar of spines over chest and shoulders, aimed at needled strikers (blood moveset, stage 3).
+                    IronRetortGuardGeometry.draw(packet,poses,solids?buffers.getBuffer(FerricDuctilisRenderTypes.IRON):FerricDuctilisGeometry.DISCARD,
+                            solids?FerricDuctilisGeometry.DISCARD:FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS),eye,right,up,time,age,opacity,frame,
+                            source instanceof net.minecraft.world.entity.LivingEntity living?living:null,from);
+                else if(SynapticCurrentGeometry.handles(form))
+                    // The Current's web (blood moveset, stage 3): the trunk from the casting hand, keyed to the caster each
+                    // pulse; a link from the root to a charged body. The count is the struck body's id.
+                    SynapticCurrentGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS),eye,right,up,time,age,opacity,
+                            frame,world.getEntity(packet.count()),from);
+                else if(WeaponConjureGeometry.handles(form)) {
                     // Harden on the weapon as it is actually held; the paired claws harden in both hands.
                     WeaponConjureGeometry.Held main=null,off=null;
                     if(source instanceof net.minecraft.world.entity.player.Player player) {
@@ -299,6 +380,23 @@ public final class ManipulationVisualRenderer {
                     }
                     CellHandGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),eye,right,up,time,age,opacity,frame,targets,from);
                 }
+                else if(CauteryGuardGeometry.handles(form))
+                    // Cautery crusts the off forearm the pose raises (blood moveset, stage 3, Flammeus's guard).
+                    CauteryGuardGeometry.guard(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),
+                            FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),eye,right,up,time,age,opacity,frame);
+                else if(UpdraftLaunchGeometry.handles(form))
+                    // The Updraft's jet, hang and plunge ride the body (Flammeus's movement).
+                    UpdraftLaunchGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),
+                            FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),eye,right,up,time,age,opacity,frame);
+                else if(VeilSlipGeometry.handles(form))
+                    // The slip's sheath, shed strips and cut ride the body (blood moveset, stage 3, Tenebris's guard).
+                    VeilSlipGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.UMBRA),eye,right,up,time,age,opacity,frame,
+                            source!=null && source.isInvisible());
+                else if(GlacialCourseGeometry.handles(form))
+                    // The course authors its own bloom, glide, kick-off and fray; the track is the caster's last foot positions.
+                    GlacialCourseGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.CRUOR),FLOWS.vertices(LuxUmbraBatch.Material.RIME),
+                            buffers.getBuffer(ThermalRenderTypes.CORE),eye,right,up,time,age,opacity,frame,
+                            GlacialCourseGeometry.trail(world,packet,source,from,time,partial));
                 else
                     AvatarManifestGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),eye,right,up,time,age,opacity,frame);
                 poses.popPose();continue;
@@ -357,6 +455,46 @@ public final class ManipulationVisualRenderer {
                         camera.subtract(from),right,up,time,age,opacity);
                 poses.popPose();continue;
             }
+            if(CauteryGuardGeometry.handles(packet.form())) {
+                // Cautery's drink and vent author their own throw, splash, tongues and fray (blood moveset, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                CauteryGuardGeometry.burst(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),
+                        camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(UpdraftLaunchGeometry.handles(packet.form())) {
+                // The Updraft's slam authors its own splash, tongues and fray.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                UpdraftLaunchGeometry.slam(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),
+                        camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(VitricSeedGeometry.handles(packet.form())) {
+                // The vitric seed authors its forming, swell, anneal and burst; the held seed's tether runs from the Staff's head.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var source=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(source!=null && source.isInvisible()) {poses.popPose();continue;}
+                VitricSeedGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),
+                        FLOWS.vertices(LuxUmbraBatch.Material.GLASS),camera.subtract(from),right,up,from,time,age,opacity,partial);
+                poses.popPose();continue;
+            }
+            if(RimeFlurryGeometry.handles(packet.form())) {
+                // The rime string's burst authors its own crack, settle and flake; its crust reads the ground and the bodies round it.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                RimeFlurryGeometry.splash(world,packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.CRUOR),FLOWS.vertices(LuxUmbraBatch.Material.RIME),
+                        buffers.getBuffer(ThermalRenderTypes.CORE),from,camera.subtract(from),right,up,time,age,opacity,cue.life.born,partial);
+                poses.popPose();continue;
+            }
+            if(CrystallineBloomGeometry.handles(packet.form())) {
+                // The Bloom's spend authors its own cracks, eruption, hold and fall on each body.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var spent=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(spent!=null && spent.isInvisible()) {poses.popPose();continue;}
+                CrystallineBloomGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.CRUOR),FLOWS.vertices(LuxUmbraBatch.Material.RIME),
+                        buffers.getBuffer(ThermalRenderTypes.CORE),camera.subtract(from),right,up,time,age,opacity,cue.life.born,
+                        spent==null?1.8:spent.getBbHeight(),spent==null?.6:spent.getBbWidth());
+                poses.popPose();continue;
+            }
             if(CruorJavelinGeometry.handles(packet.form())) {
                 // The javelin authors its own forming, flight, impact and shatter; clots use the solid cruor core.
                 float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
@@ -402,6 +540,13 @@ public final class ManipulationVisualRenderer {
                 FruitingContagionGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),camera.subtract(from),right,up,time,age,opacity);
                 poses.popPose();continue;
             }
+            if(ShadeStepGeometry.handles(packet.form())) {
+                // The shade step authors its own sink, run, rise and fray (blood moveset, stage 3, Tenebris's movement).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                ShadeStepGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.UMBRA),camera.subtract(from),right,up,
+                        time,age,opacity,cue.life.born);
+                poses.popPose();continue;
+            }
             if(UmbralRendGeometry.handles(packet.form())) {
                 // The rend authors its own gather, tear and fray, like the riposte swing.
                 float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
@@ -414,6 +559,71 @@ public final class ManipulationVisualRenderer {
                 CastImpactGeometry.draw(packet,poses,FLOWS,
                         solids?buffers.getBuffer(FerricDuctilisRenderTypes.IRON):FerricDuctilisGeometry.DISCARD,solids,
                         camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(BloodBindingHeaveGeometry.handles(packet.form())) {
+                // The heave authors its own tear, reel, snap and drips over the bind's tendrils (blood moveset, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body==null || body.isInvisible()) {poses.popPose();continue;}
+                BloodBindingHeaveGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),camera.subtract(from),right,up,
+                        time,age,opacity,body,world.getEntity(packet.count()),from,partial);
+                poses.popPose();continue;
+            }
+            if(SaltatoryStepGeometry.handles(packet.form())) {
+                // The signal run's leg (blood moveset, stage 3): the path drawn as its caster rides it, read from the caster's
+                // own rendered position (the count carries the caster's id), so a predicted run is drawn as it moves.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var rider=world.getEntity(SaltatoryStepGeometry.caster(packet));
+                boolean firstPerson=rider==mc.player && mc.options.getCameraType().isFirstPerson();
+                SaltatoryStepGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS),camera.subtract(from),right,up,
+                        time,age,opacity,rider,firstPerson,partial);
+                poses.popPose();continue;
+            }
+            if(FerricRecoilGeometry.handles(packet.form()) || IronForkGeometry.handles(packet.form())
+                    || IronRetortGuardGeometry.handles(packet.form()) || LodgedNeedleMarks.handles(packet.form())) {
+                // Ferric's moveset (blood moveset, stage 3) authors its own timelines: Recoil's print, a run's fork, the
+                // Retort's repel at the striker, needles ripping out of a body. Iron in the solid pass, blood in the flow pass.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer ferricIron=solids?buffers.getBuffer(FerricDuctilisRenderTypes.IRON):FerricDuctilisGeometry.DISCARD;
+                VertexConsumer ferricFlow=solids?FerricDuctilisGeometry.DISCARD:FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS);
+                Vec3 eye=camera.subtract(from);
+                if(FerricRecoilGeometry.handles(packet.form()))
+                    FerricRecoilGeometry.draw(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity);
+                else if(IronForkGeometry.handles(packet.form()))
+                    IronForkGeometry.draw(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity);
+                else if(IronRetortGuardGeometry.handles(packet.form()))
+                    IronRetortGuardGeometry.burst(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity);
+                else {
+                    var body=world.getEntity(packet.entityId());
+                    LodgedNeedleMarks.spent(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity,
+                            body instanceof net.minecraft.world.entity.LivingEntity living?living:null,partial);
+                }
+                poses.popPose();continue;
+            }
+            if(FlareGlintGeometry.handles(packet.form()) || SpecularPaneGeometry.handles(packet.form())) {
+                // Lux's moveset bursts (blood moveset, stage 3) author their own strike, hold and fray: the glint's legs
+                // (the first rooted on the Staff's head as drawn), and a returned shot's two legs at the pane.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                if(FlareGlintGeometry.handles(packet.form()))
+                    FlareGlintGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.LUX),camera.subtract(from),right,up,
+                            time,age,opacity,from,world);
+                else
+                    SpecularPaneGeometry.ret(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.LUX),camera.subtract(from),right,up,
+                            time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(HungerDrawGeometry.handles(packet.form()) || GravewalkGeometry.handles(packet.form())) {
+                // Mortem's moveset bursts and the walk under the ground author their own timelines (blood moveset, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer mortemRot=FLOWS.vertices(LuxUmbraBatch.Material.MORTEM);
+                VertexConsumer mortemBlood=FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS);
+                if(GravewalkGeometry.handles(packet.form())) {
+                    var walker=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                    boolean firstPerson=walker!=null && walker==mc.player && mc.options.getCameraType().isFirstPerson();
+                    GravewalkGeometry.draw(packet,poses,mortemRot,mortemBlood,camera.subtract(from),right,up,time,age,opacity,walker,from,firstPerson);
+                }
+                else HungerDrawGeometry.burst(packet,poses,mortemRot,mortemBlood,camera.subtract(from),right,up,time,age,opacity,world,partial);
                 poses.popPose();continue;
             }
             if(HematicRiposteGeometry.handles(packet.form())) {
@@ -509,6 +719,24 @@ public final class ManipulationVisualRenderer {
                         time,age,opacity,source instanceof net.minecraft.world.entity.LivingEntity living?living:null);
                 poses.popPose();continue;
             }
+            if(MarionetteTetherGeometry.handles(packet.form())) {
+                // The Command's puppet (blood moveset, stage 3): a puppeteer's cross-bar over the caster's hand and four strings
+                // to the puppet's shoulders and knees, snapped by its orders. A menagerie leash and Vesper's borrowed threads
+                // share the two forms and keep the older thread in the legacy path below.
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                var puppet=MarionetteTetherGeometry.puppet(packet,body);
+                if(puppet!=null) {
+                    if(!puppet.isInvisible()) {
+                        float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                        var caster=world.getEntity(packet.count());
+                        CasterFrame frame=packet.form()==ManipulationVisuals.Form.MARIONETTE_TETHER && caster!=null
+                                ?giftChainFrame(caster,partial,from):null;
+                        MarionetteTetherGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS),camera.subtract(from),
+                                right,up,time,age,opacity,puppet,caster,frame,from,world);
+                    }
+                    poses.popPose();continue;
+                }
+            }
             if(DeadlyGazeGeometry.handles(packet.form())) {
                 // The charge follows the shared presence fade; the grip and slam author their own seize and release.
                 float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time)
@@ -594,6 +822,7 @@ public final class ManipulationVisualRenderer {
         BloodBindingTendrilRenderer.collect(poses,FLOWS,camera,partial);
         IchorianSigilFormGeometry.collect(world,poses,FLOWS,camera,right,up,partial);
         StrandRenderer.collect(poses,FLOWS,camera,right,up,time,partial);
+        RimeFlurryGeometry.collect(world,poses,FLOWS,buffers.getBuffer(ThermalRenderTypes.CORE),camera,right,up,time,partial);
         WorkingCraftSwallowGeometry.collect(poses,FLOWS,camera,partial);
         WorldRiteFinaleGeometry.collect(poses,FLOWS,camera,partial);
         LuxUmbraEffects.render(poses, FLOWS, camera, right, up, time, partial);
@@ -611,6 +840,30 @@ public final class ManipulationVisualRenderer {
         buffers.endBatch(HemoRenderTypes.MANIPULATION_LOCATOR);
         renderBoundaries(poses,buffers,camera,time,true);
         renderBoundaries(poses,buffers,camera,time,false);
+    }
+
+    /**
+     * {@code entityId}'s live keyed cue of {@code form}, or null. A third-person pose reads it so every viewer poses a
+     * move as it is drawn (blood moveset, stage 3: Cautery, the Updraft); a review still waits on it.
+     */
+    public static ManipulationVisualPacket liveCue(int entityId, ManipulationVisuals.Form form) {
+        for (Cue cue : CUES)
+            if (!cue.life.retiring() && cue.packet.entityId() == entityId && cue.packet.form() == form) return cue.packet;
+        return null;
+    }
+
+    /** How long {@code entityId}'s live keyed cue of {@code form} has run at {@code time}, in ticks, or -1 with none. */
+    public static float liveCueAge(int entityId, ManipulationVisuals.Form form, double time) {
+        for (Cue cue : CUES)
+            if (!cue.life.retiring() && cue.packet.entityId() == entityId && cue.packet.form() == form)
+                return (float) Math.max(0.0D, time - cue.life.born);
+        return -1.0F;
+    }
+
+    /** Whether any cue of {@code form} is live now; review stills wait on a burst with it. */
+    public static boolean showing(ManipulationVisuals.Form form) {
+        for (Cue cue : CUES) if (!cue.life.retiring() && cue.packet.form() == form) return true;
+        return false;
     }
 
     /**
@@ -648,7 +901,14 @@ public final class ManipulationVisualRenderer {
     /** Casts drawn from the caster's own pose: the early-game basics, the Living Arsenal, the cell hands and the avatar. */
     static boolean bodyAnchored(ManipulationVisuals.Form form) {
         return BloodRushGeometry.handles(form) || SanguineWardGeometry.handles(form) || SanguineMendingGeometry.handles(form)
-                || WeaponConjureGeometry.handles(form) || CellHandGeometry.handles(form) || AvatarManifestGeometry.handles(form);
+                || WeaponConjureGeometry.handles(form) || CellHandGeometry.handles(form) || AvatarManifestGeometry.handles(form)
+                || CauteryGuardGeometry.anchored(form) || UpdraftLaunchGeometry.anchored(form)
+                || GlacialCourseGeometry.handles(form)
+                || NeedleFlickGeometry.handles(form) || IronRetortGuardGeometry.anchored(form)
+                || SynapticCurrentGeometry.handles(form)
+                || SpecularPaneGeometry.anchored(form) || WakeGlideGeometry.handles(form)
+                || ReapingCutGeometry.handles(form) || HungerDrawGeometry.anchored(form) || DeadPledgeGeometry.handles(form)
+                || VeilSlipGeometry.handles(form);
     }
 
     private static WeaponConjureGeometry.Held heldWeapon(net.minecraft.world.entity.player.Player player,

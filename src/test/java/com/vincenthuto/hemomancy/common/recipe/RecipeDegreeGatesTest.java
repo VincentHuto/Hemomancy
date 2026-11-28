@@ -20,6 +20,9 @@ final class RecipeDegreeGatesTest {
 				ResourceLocation.parse("hemomancy:cardinal_rite/working/mnemonic_reliquary")));
 		assertFalse(RecipeDegreeGates.needsReliquaryLesson(
 				ResourceLocation.parse("hemomancy:cardinal_rite/working/somatic_loom")));
+		// The Staff Cradle unlocks beside the Reliquary, on the same lesson.
+		assertTrue(RecipeDegreeGates.needsReliquaryLesson(
+				ResourceLocation.parse("hemomancy:cardinal_rite/working/staff_cradle")));
 		assertFalse(RecipeDegreeGates.needsReliquaryLesson(
 				ResourceLocation.parse("other:cardinal_rite/working/mnemonic_reliquary")));
 		assertFalse(RecipeDegreeGates.needsReliquaryLesson(null));

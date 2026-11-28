@@ -60,6 +60,12 @@ public final class FurnaceVeinsSculpting implements VerbSculpting {
 				&& !StrandSculpting.takesBlood(player.level(), block);
 	}
 
+	/** Unasked, as selected: a furnace, smoker or blast furnace. */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	/**
 	 * Refused, unpaid, where the player may not use the furnace, or when no furnace in its bank has anything it can
 	 * cook into its output.

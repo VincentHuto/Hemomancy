@@ -8,6 +8,8 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.Manipu
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationUpkeep;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -43,6 +45,13 @@ public class KnownManipulationServerPacket implements CustomPacketPayload {
 	private List<ManipulationLoadout> loadouts = new ArrayList<>();
 	private Set<String> grandfatheredFamilyForms = new LinkedHashSet<>();
 	private Verb activeVerb = Verb.PROJECT;
+	private StaffGrip staffGrip = StaffGrip.DEFAULT;
+	/** The Staff's active Temper, set at the Staff Cradle; null for plain blood. */
+	private EnumBloodTemper movesetTemper = null;
+	/** The heavy family chosen at the Staff Cradle for each Temper. */
+	private java.util.Map<EnumBloodTemper, String> movesetHeavies = new java.util.EnumMap<>(EnumBloodTemper.class);
+	/** The chosen form of each mastery family, baseline to form. */
+	private java.util.Map<String, String> familyVariants = new java.util.LinkedHashMap<>();
 
 	public KnownManipulationServerPacket(IKnownManipulations known) {
 		KnownManipulationUpkeep.sanitizeKnownManipulations(known);
@@ -57,6 +66,10 @@ public class KnownManipulationServerPacket implements CustomPacketPayload {
 		this.loadouts = new ArrayList<>(known.getLoadouts());
 		this.grandfatheredFamilyForms = new LinkedHashSet<>(known.getGrandfatheredFamilyForms());
 		this.activeVerb = known.getActiveVerb();
+		this.staffGrip = known.getStaffGrip();
+		this.movesetTemper = known.getMovesetTemper();
+		this.movesetHeavies.putAll(known.getMovesetHeavies());
+		this.familyVariants = new java.util.LinkedHashMap<>(known.getFamilyVariants());
 	}
 
 	public KnownManipulationServerPacket(LinkedHashMap<BloodManipulation, ManipLevel> list, BloodManipulation selected,
@@ -139,6 +152,17 @@ public class KnownManipulationServerPacket implements CustomPacketPayload {
 		int grandfatheredCount = buf.readInt();
 		for (int i = 0; i < grandfatheredCount; i++) packet.grandfatheredFamilyForms.add(buf.readUtf());
 		packet.activeVerb = Verb.byId(buf.readUnsignedByte());
+		packet.staffGrip = buf.readEnum(StaffGrip.class);
+		int temper = buf.readByte();
+		packet.movesetTemper = temper < 0 || temper >= EnumBloodTemper.values().length ? null : EnumBloodTemper.values()[temper];
+		int heavyCount = buf.readVarInt();
+		for (int i = 0; i < heavyCount; i++) {
+			int heavyTemper = buf.readUnsignedByte();
+			String family = buf.readUtf();
+			if (heavyTemper < EnumBloodTemper.values().length) packet.movesetHeavies.put(EnumBloodTemper.values()[heavyTemper], family);
+		}
+		int variantCount = buf.readVarInt();
+		for (int i = 0; i < variantCount; i++) packet.familyVariants.put(buf.readUtf(), buf.readUtf());
 		return packet;
 	}
 	public static void encode(final FriendlyByteBuf buf, final KnownManipulationServerPacket msg) {
@@ -172,6 +196,18 @@ public class KnownManipulationServerPacket implements CustomPacketPayload {
 		buf.writeInt(msg.grandfatheredFamilyForms.size());
 		for (String id : msg.grandfatheredFamilyForms) buf.writeUtf(id);
 		buf.writeByte(msg.activeVerb.ordinal());
+		buf.writeEnum(msg.staffGrip);
+		buf.writeByte(msg.movesetTemper == null ? -1 : msg.movesetTemper.ordinal());
+		buf.writeVarInt(msg.movesetHeavies.size());
+		msg.movesetHeavies.forEach((temper, family) -> {
+			buf.writeByte(temper.ordinal());
+			buf.writeUtf(family);
+		});
+		buf.writeVarInt(msg.familyVariants.size());
+		msg.familyVariants.forEach((baseline, form) -> {
+			buf.writeUtf(baseline);
+			buf.writeUtf(form);
+		});
 
 	}
 	public static void handle(final KnownManipulationServerPacket msg, final IPayloadContext ctx) {
@@ -191,6 +227,13 @@ public class KnownManipulationServerPacket implements CustomPacketPayload {
 			known.setSelectedVein(msg.selectedVein);
 			known.setActiveAvatarForm(msg.avatarForm);
 			known.setActiveVerb(msg.activeVerb);
+			known.setStaffGrip(msg.staffGrip);
+			known.setMovesetTemper(msg.movesetTemper);
+			for (EnumBloodTemper temper : EnumBloodTemper.values()) {
+				known.setMovesetHeavy(temper, msg.movesetHeavies.getOrDefault(temper, ""));
+			}
+			for (String baseline : java.util.List.copyOf(known.getFamilyVariants().keySet())) known.setFamilyVariant(baseline, "");
+			msg.familyVariants.forEach(known::setFamilyVariant);
 			known.setLastVeinMineStart(msg.lastVeinMineStart);
 			known.setEquippedManipNames(msg.equippedManipNames);
 			known.setLoadouts(msg.loadouts);

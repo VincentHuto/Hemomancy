@@ -18,7 +18,6 @@ import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.client.render.RenderTypeInit;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper;
 import com.vincenthuto.hemomancy.common.recipe.CardinalRiteRecipe;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteBoundaryProgress;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteCancellationRules;
@@ -153,7 +152,6 @@ public class CardinalRiteBoundaryRenderer {
 	private static final float[] STAIN_SIN = new float[SOCKET_STAIN_SEGMENTS + 1];
 	private static final Map<ResourceLocation, CachedLayout> LAYOUTS = new HashMap<>();
 	private static WeakReference<Level> layoutLevel = new WeakReference<>(null);
-	private static final Map<UUID, Integer> OWNER_STAFF_VISUALS = new HashMap<>();
 	private static final Map<String, ModelResourceLocation> STAFF_MODELS = new HashMap<>();
 	private static ItemStack plantedStaffStack;
 
@@ -255,7 +253,6 @@ public class CardinalRiteBoundaryRenderer {
 	/** Forgets cached ceremony layouts and staff visuals, e.g. after a datapack reload. */
 	public static void clearCaches() {
 		LAYOUTS.clear();
-		OWNER_STAFF_VISUALS.clear();
 		layoutLevel = new WeakReference<>(null);
 	}
 
@@ -1360,8 +1357,8 @@ public class CardinalRiteBoundaryRenderer {
 		}
 		poseStack.scale(plantedPose.scale(), plantedPose.scale(), plantedPose.scale());
 		ItemStack staff = plantedStaffStack();
-		// The rite owner's fitting, not the viewer's.
-		BakedModel model = mc.getModelManager().getModel(staffModel(staffVisual(mc, rite.getOwner())));
+		// The planted Staff's own fitting, sent with the rite.
+		BakedModel model = mc.getModelManager().getModel(staffModel(rite.getStaffVisual()));
 		// The owner's growth rings, which the planted model's own overrides never add.
 		model = com.vincenthuto.hemomancy.client.render.item.harbinger.LivingStaffRingModel.withRings(model, rite.getStaffRings());
 		model = ClientHooks.handleCameraTransforms(poseStack, model, ItemDisplayContext.FIXED, false);
@@ -1395,15 +1392,6 @@ public class CardinalRiteBoundaryRenderer {
 	private static ItemStack plantedStaffStack() {
 		if (plantedStaffStack == null) plantedStaffStack = new ItemStack(ItemInit.living_staff.get());
 		return plantedStaffStack;
-	}
-
-	private static int staffVisual(Minecraft mc, UUID owner) {
-		if (owner == null || mc.level == null) return 0;
-		Player player = mc.level.getPlayerByUUID(owner);
-		if (player == null) return OWNER_STAFF_VISUALS.getOrDefault(owner, 0);
-		int visual = LivingStaffFittingHelper.staffVisualFor(player);
-		OWNER_STAFF_VISUALS.put(owner, visual);
-		return visual;
 	}
 
 	private static ModelResourceLocation staffModel(int visual) {

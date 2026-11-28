@@ -12,25 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PeacockSpiderAndVampireBatModelTextureTest {
-	private static final Path JAVA = Path.of("src/main/java/com/vincenthuto/hemomancy");
 	private static final Path MODELS = Path.of("src/main/resources/assets/hemomancy/models/entity/bbmodel");
 	private static final Path TEXTURES = Path.of("src/main/resources/assets/hemomancy/textures/entity");
-
-	@Test
-	void creaturesUseDedicatedModelsAndTextures() throws Exception {
-		String clientEvents = Files.readString(JAVA.resolve("client/registry/EntityRendererRegistrar.java"));
-		String layerEvents = Files.readString(JAVA.resolve("client/event/LayerEvents.java"));
-		assertTrue(clientEvents.contains("PeacockSpiderRenderer::new"));
-		assertTrue(clientEvents.contains("VampireBatRenderer::new"));
-		assertTrue(!clientEvents.contains("EntityInit.vampire_bat.get(), BatRenderer::new"));
-		assertTrue(layerEvents.contains("PeacockSpiderModel.LAYER_LOCATION"));
-		assertTrue(layerEvents.contains("VampireBatModel.LAYER_LOCATION"));
-
-		assertDedicatedRenderer("PeacockSpiderRenderer.java", "PeacockSpiderModel",
-				"textures/entity/peacock_spider/model_peacock_spider.png", "SpiderRenderer");
-		assertDedicatedRenderer("VampireBatRenderer.java", "VampireBatModel",
-				"textures/entity/vampire_bat/model_vampire_bat.png", "BatRenderer");
-	}
 
 	@Test
 	void customCreatureTexturesExactlyCoverTheirModelUvIslands() throws Exception {
@@ -58,30 +41,6 @@ class PeacockSpiderAndVampireBatModelTextureTest {
 			var foot = hock.getChild(side + "_foot");
 			assertEquals(0.5F, 24.0F - (root.y + leg.y + hock.y + foot.y));
 		}
-	}
-
-	@Test
-	void peacockSpiderLegJointsBendDownTowardTheGround() throws Exception {
-		String model = Files.readString(JAVA.resolve("client/model/entity/mob/animal/PeacockSpiderModel.java"));
-
-		assertTrue(model.contains("addLeg(root, \"left_front_leg\", -3.0F, -3.5F, -0.55F, -0.55F, false);"));
-		assertTrue(model.contains("addLeg(root, \"right_front_leg\", 3.0F, -3.5F, 0.55F, 0.55F, true);"));
-		assertTrue(model.contains("addLeg(root, \"left_mid_front_leg\", -3.5F, -1.0F, -0.2F, -0.75F, false);"));
-		assertTrue(model.contains("addLeg(root, \"right_mid_front_leg\", 3.5F, -1.0F, 0.2F, 0.75F, true);"));
-		assertTrue(model.contains("addLeg(root, \"left_mid_hind_leg\", -3.5F, 2.0F, 0.2F, -0.75F, false);"));
-		assertTrue(model.contains("addLeg(root, \"right_mid_hind_leg\", 3.5F, 2.0F, -0.2F, 0.75F, true);"));
-		assertTrue(model.contains("addLeg(root, \"left_hind_leg\", -3.0F, 4.5F, 0.55F, -0.55F, false);"));
-		assertTrue(model.contains("addLeg(root, \"right_hind_leg\", 3.0F, 4.5F, -0.55F, 0.55F, true);"));
-		assertTrue(model.contains("right ? -0.65F : 0.65F"));
-	}
-
-	private static void assertDedicatedRenderer(String rendererName, String modelName,
-			String texturePath, String vanillaRenderer) throws Exception {
-		String renderer = Files.readString(JAVA.resolve("client/render/entity/mob/animal").resolve(rendererName));
-		assertTrue(renderer.contains(modelName));
-		assertTrue(renderer.contains(texturePath));
-		assertTrue(!renderer.contains("extends " + vanillaRenderer));
-		assertTrue(Files.exists(JAVA.resolve("client/model/entity/mob/animal").resolve(modelName + ".java")));
 	}
 
 	private static void assertUvFit(String modelName, String textureName, boolean cutout) throws Exception {

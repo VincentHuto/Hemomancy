@@ -12,6 +12,7 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.JetRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.LashRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.PlantRules;
+import com.vincenthuto.hemomancy.common.manipulation.verb.strand.SearRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.SprayRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandCue;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandForm;
@@ -634,6 +635,7 @@ public final class StrandRenderer {
 			case GRASP, JAVELIN, DOME, BEAM, VOLLEY -> {
 			}
 			case TAP -> tap(p, flows, v, cards, school, packet, eye, right, up, seed, time, age, life, alpha);
+			case SEAR -> sear(p, flows, v, cards, school, packet, eye, right, up, seed, time, age, alpha);
 			case TELEGRAPH -> telegraph(p, v, flows.vertices(LuxUmbraBatch.Material.ANIMUS), Vec3.ZERO, packet.radius() * (0.4D + 0.6D * grow), eye, seed, time, fade, 0.2D);
 		}
 	}
@@ -670,6 +672,9 @@ public final class StrandRenderer {
 		card(p, light, end, right, up, 1.3D * flicker, 1.3D * flicker, WISP, seed + 5, WHITE, open * 0.45F);
 		card(p, light, end, right, up, 0.5D + 0.6D * heat, 0.5D + 0.6D * heat, FOCUS, seed + 6, WHITE, open);
 		card(p, light, start, right, up, 0.22D, 0.22D, FOCUS, seed + 7, WHITE, open);
+		// Primed (blood moveset, stage 3): a release now would loose the White Verdict. The core throbs on the heartbeat
+		// and the far end knots on the body being judged; the cue's far point carries the flag in its y.
+		if (packet.to().y > 0.5D) FlarePrimedBeamGeometry.draw(p, light, start, end, eye, right, up, time, open, seed, level, caster, feet);
 	}
 
 	/**
@@ -950,6 +955,113 @@ public final class StrandRenderer {
 		crack(p, flows, v, cards, school, dir, BloodShotGeometry.basis(dir), eye.subtract(tip).scale(1.0D / 0.7D), right, up, seed + 60,
 				time, landed, burst, spent);
 		p.popPose();
+	}
+
+	/**
+	 * The sear, Flammeus's light (blood moveset, stage 3): the strand leaves the hand straight and taut to its whole
+	 * length in two ticks, a rod and not the whip's curl. A pale seam then burns down it from the hand to the tip like a
+	 * fuse; behind the seam the flame sheath flares to full width, tongues stand up off the line and the molten core
+	 * brightens; the tip cracks as the tap's does, smaller. Then it frays: the strand sags and drops, the flame shrinks
+	 * along it from the hand outward and the molten darkens to clot. Each body it strikes draws its own impact. In first
+	 * person the near metre is drawn thin and bare of tongues. Its timeline is {@link SearRules}.
+	 */
+	private static void sear(PoseStack p, LuxUmbraBatch flows, VertexConsumer v, VertexConsumer cards, EnumBloodTemper school,
+			ManipulationVisualPacket packet, Vec3 eye, Vec3 right, Vec3 up, int seed, double time, float age, float alpha) {
+		double frayed = HemoEasing.clamp01((age - SearRules.SEAM_END) / (double) (SearRules.FRAY_END - SearRules.SEAM_END));
+		if (frayed >= 1.0D) return;
+		Vec3 start = tapPalm(packet).subtract(packet.from());
+		Vec3 span = packet.to().subtract(packet.from()).subtract(start);
+		double reach = span.length();
+		if (reach < 1.0E-3D) return;
+		Vec3 dir = span.scale(1.0D / reach);
+		double thrown = HemoEasing.smoothstep(HemoEasing.clamp01(age / (double) SearRules.THROW_TICKS));
+		double seam = HemoEasing.clamp01((age - SearRules.THROW_TICKS) / (double) (SearRules.SEAM_END - SearRules.THROW_TICKS));
+		Minecraft mc = Minecraft.getInstance();
+		var caster = mc.level == null ? null : mc.level.getNearestPlayer(packet.from().x, packet.from().y, packet.from().z, 2.5D, false);
+		boolean firstPerson = caster != null && caster == mc.player && mc.getCameraEntity() == caster
+				&& mc.options.getCameraType().isFirstPerson();
+		int segments = 24;
+		double length = reach * thrown;
+		List<Vec3> path = new ArrayList<>(segments + 1);
+		double[] body = new double[segments + 1], core = new double[segments + 1];
+		// How far down the strand the near metre runs, which first person keeps thin and bare.
+		int near = firstPerson ? Math.min(segments, (int) Math.ceil(segments / Math.max(1.0D, length))) : 0;
+		for (int i = 0; i <= segments; i++) {
+			double u = i / (double) segments;
+			// Taut while it burns; fraying, it sags in the middle and drops at the end, as a rope let go.
+			double drop = (0.35D * Math.sin(Math.PI * u) + 0.45D * u) * frayed * frayed * Math.min(1.0D, reach / 4.0D);
+			path.add(start.add(dir.scale(length * u)).add(0.0D, -drop, 0.0D));
+			double thin = i < near ? 0.35D : 1.0D;
+			body[i] = (0.085D - 0.025D * u) * thin;
+			core[i] = body[i] * 0.35D;
+		}
+		int behind = (int) Math.round(seam * segments);
+		int gone = (int) Math.round(frayed * segments);
+		int clot = lerpColor(TINT, CLOT, frayed);
+		VertexConsumer molten = flows.vertices(LuxUmbraBatch.Material.MOLTEN);
+		VertexConsumer flame = flows.vertices(LuxUmbraBatch.Material.FLAME);
+
+		// Molten ribbons: the strand's body, and its core brightening behind the seam.
+		ribbonPath(p, molten, path, eye, body, RIBBON, seed + 1, clot, alpha);
+		ribbonPath(p, molten, path, eye, core, RIBBON, seed + 2, frayed > 0.0D ? clot : CORE, alpha * 0.55F);
+		if (behind >= 1 && frayed <= 0.0D) {
+			ribbonPath(p, molten, path.subList(0, behind + 1), eye, java.util.Arrays.copyOfRange(core, 0, behind + 1), RIBBON,
+					seed + 3, CORE, alpha);
+		}
+		// The flame sheath: thin ahead of the seam, flared to full behind it, shrinking from the hand outward as it frays.
+		int from = Math.max(near, gone);
+		if (seam <= 0.0D) {
+			if (from < segments) ThermalGeometry.flameRibbon(p, flame, path.subList(from, segments + 1), eye, 0.09D, seed, alpha * 0.8F);
+		} else {
+			int flared = Math.max(from, Math.min(segments, frayed > 0.0D ? segments : behind));
+			if (flared - from >= 1)
+				ThermalGeometry.flameRibbon(p, flame, path.subList(from, flared + 1), eye, 0.3D * (1.0D - frayed), seed, alpha);
+			if (flared < segments)
+				ThermalGeometry.flameRibbon(p, flame, path.subList(flared, segments + 1), eye, 0.09D, seed + 4, alpha * 0.8F);
+		}
+		// Tongues standing up off the burnt length, every half block or so; none in the near metre in first person.
+		int every = Math.max(2, (int) Math.round(segments * 0.55D / Math.max(0.5D, length)));
+		int lastLit = frayed > 0.0D ? segments : behind;
+		for (int i = Math.max(from, every); i <= lastLit; i += every) {
+			double height = (0.32D + 0.26D * Math.abs(Math.sin(i * 1.7D + seed))) * (1.0D - frayed);
+			if (height < 0.02D) continue;
+			ThermalGeometry.flameRibbon(p, flame, ThermalGeometry.tongue(path.get(i), dir.scale(-0.08D), height, time, seed + 20 + i),
+					eye, 0.085D, seed + 20 + i, alpha);
+		}
+		// The fuse: a pale spark running down the strand with the seam, and the seam's hot line just behind it.
+		if (seam > 0.0D && seam < 1.0D) {
+			Vec3 spark = path.get(behind);
+			card(p, cards, spark, right, up, 0.26D, 0.26D, FOCUS, seed + 5, CORE, alpha);
+			card(p, cards, spark, right, up, 0.5D, 0.5D, FOCUS, seed + 6, TINT, alpha * 0.55F);
+			int tail = Math.max(0, behind - 3);
+			if (behind - tail >= 1)
+				ribbonPath(p, molten, path.subList(tail, behind + 1), eye, 0.02D, 0.045D, RIBBON, seed + 7, CORE, alpha);
+		}
+		// The tip: a glow while the strand is out, and the tap's crack, smaller, once it is there.
+		Vec3 tip = path.getLast();
+		float out = (float) thrown * (1.0F - (float) frayed);
+		card(p, cards, tip, right, up, 0.12D + 0.14D * out, 0.12D + 0.14D * out, FOCUS, seed + 8, TINT, alpha * out);
+		float landed = age - SearRules.THROW_TICKS;
+		if (landed < 0.0F) return;
+		float crackLife = SearRules.FRAY_END - SearRules.THROW_TICKS;
+		float burst = HemoEasing.smoothstep(Math.min(1.0F, landed / Math.max(1.0F, crackLife * 0.45F)));
+		float spent = alpha * (1.0F - HemoEasing.smoothstep(Math.max(0.0F, (landed - crackLife * 0.2F) / (crackLife * 0.4F))));
+		if (spent <= 0.003F) return;
+		p.pushPose();
+		p.translate(tip.x, tip.y, tip.z);
+		p.scale(0.55F, 0.55F, 0.55F);
+		crack(p, flows, v, cards, school, dir, BloodShotGeometry.basis(dir), eye.subtract(tip).scale(1.0D / 0.55D), right, up, seed + 60,
+				time, landed, burst, spent);
+		p.popPose();
+	}
+
+	/** {@code from} blended toward {@code to} by {@code t}: the sear's molten darkening to clot as it frays. */
+	private static int lerpColor(int from, int to, double t) {
+		double k = HemoEasing.clamp01(t);
+		int r = (int) Math.round(((from >> 16) & 255) + (((to >> 16) & 255) - ((from >> 16) & 255)) * k);
+		int g = (int) Math.round(((from >> 8) & 255) + (((to >> 8) & 255) - ((from >> 8) & 255)) * k);
+		int b = (int) Math.round((from & 255) + ((to & 255) - (from & 255)) * k);
+		return r << 16 | g << 8 | b;
 	}
 
 	/**

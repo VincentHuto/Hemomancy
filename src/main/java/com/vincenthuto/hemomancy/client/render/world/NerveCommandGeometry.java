@@ -18,8 +18,10 @@ import java.util.List;
  * Hematic Rebuke and Impressment: a command carried down another body's nerves. Rebuke fires a crackling impulse from
  * the caster's eyes, clamps a jittering net over the skull that recoils on arrival, and drives fearful pulses down the
  * spine into twitching legs. Impressment sends a calm impulse, then holds a steady conducted leash from the caster to
- * a sigil at the nape, with slow loyal pulses travelling along it and down the spine. Everything is on the Ductilis
- * nerve material; points are world-axis offsets from the commanded body's feet.
+ * a sigil at the nape, with slow loyal pulses travelling along it and down the spine. The Command family's read (blood
+ * moveset, stage 3) is quieter than either: a thin impulse finds the nape and leaves a soft glow and one slow pulse down
+ * the spine, no net and no seizure. Everything is on the Ductilis nerve material; points are world-axis offsets from the
+ * commanded body's feet.
  */
 final class NerveCommandGeometry {
     private static final int NERVE = 0xFFE8A0, BLOOD = 0x9C263B, CORE = 0xFFD2C4;
@@ -36,6 +38,10 @@ final class NerveCommandGeometry {
     static void draw(ManipulationVisualPacket packet, PoseStack p, VertexConsumer v, Vec3 camera, Vec3 right, Vec3 up,
             double time, float age, float alpha, LivingEntity body) {
         if (alpha <= 0) return;
+        if (NerveCommandRules.read(packet.count())) {
+            read(packet, p, v, camera, right, up, time, age, alpha, body);
+            return;
+        }
         boolean rebuke = NerveCommandRules.rebuke(packet.count());
         int seed = Math.floorMod(packet.entityId(), 113);
         double h = Math.max(0.6, packet.radius());
@@ -106,6 +112,34 @@ final class NerveCommandGeometry {
             Vec3 at = leash.get((int) Math.min(12, Math.round(t * 12)));
             card(p, v, at, right, up, 0.07, 0.07, SPARK, seed + 51, CORE, alpha * (float) Math.sin(t * Math.PI));
         }
+    }
+
+    /** The Command's read: a calm, thin impulse to the nape, a soft glow there and one slow pulse down the spine. */
+    private static void read(ManipulationVisualPacket packet, PoseStack p, VertexConsumer v, Vec3 camera, Vec3 right, Vec3 up,
+            double time, float age, float alpha, LivingEntity body) {
+        int seed = Math.floorMod(packet.entityId(), 113);
+        double h = Math.max(0.6, packet.radius());
+        double w = body != null ? Math.max(0.3, body.getBbWidth()) : 0.6;
+        double yaw = body != null ? Math.toRadians(body.yBodyRot) : 0;
+        Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        Vec3 nape = UP.scale(h * 0.84).subtract(forward.scale(w * 0.35));
+        Vec3 hips = UP.scale(h * 0.45).subtract(forward.scale(w * 0.3));
+        float glow = (float) NerveCommandRules.readGlow(age);
+        card(p, v, nape, right, up, 0.1 + 0.06 * glow, 0.1 + 0.06 * glow, GLOW, seed + 10, NERVE, alpha * glow * 0.8f);
+        // The spine is found, not seized: a thin line and one slow pulse.
+        ribbonPath(p, v, List.of(nape, nape.lerp(hips, 0.5).subtract(forward.scale(w * 0.05)), hips), camera, 0.012, 0.008,
+                LINE, seed + 20, NERVE, alpha * 0.35f * glow);
+        double phase = NerveCommandRules.spinePulse(time, false, seed);
+        card(p, v, nape.lerp(hips, phase), right, up, 0.045, 0.045, SPARK, seed + 21, CORE, alpha * glow);
+        Vec3 toward = packet.to().subtract(packet.from()).subtract(nape);
+        double reach = toward.length();
+        if (reach < 0.5) return;
+        Vec3 start = nape.add(toward.scale(Math.max(0, 1 - 1.2 / reach)));
+        double fade = NerveCommandRules.impulseFade(age);
+        if (fade <= 0) return;
+        List<Vec3> line = jagged(start, nape, 0.04, time, seed, NerveCommandRules.impulse(age));
+        ribbonPath(p, v, line, camera, 0.02, 0.012, LINE, seed + 40, NERVE, alpha * (float) fade * 0.8f);
+        card(p, v, line.getLast(), right, up, 0.07, 0.07, SPARK, seed + 41, CORE, alpha * (float) fade);
     }
 
     /** A seeded tremor that re-rolls a few times a second, so nerves twitch rather than drift. */

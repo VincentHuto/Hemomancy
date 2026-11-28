@@ -129,7 +129,7 @@ public final class PlaythroughStates {
 	}
 
 	/**
-	 * The Vicar's First Bloodcraft claimed: the four D1 proofs recorded through their recorders (500 mL absorbed, a
+	 * The Vicar's First Bloodcraft claimed: the four D1 proofs recorded through their recorders (the absorption proof, a
 	 * formation, the venous stone, a Liber Sanguinum structure), the claim marked, the promotion to degree 2 through
 	 * {@code FirstBloodcraftAssignment.promote}, and the reward kit put in the inventory. Runs {@link #neophyteD1}
 	 * first when the player is below degree 1.
@@ -137,7 +137,7 @@ public final class PlaythroughStates {
 	public static void votaryD2(PlaythroughPlayer player) {
 		ServerPlayer server = player.player();
 		if (player.degree() < 1) neophyteD1(player);
-		FirstBloodcraftAssignment.recordAbsorption(server, 500.0D);
+		FirstBloodcraftAssignment.recordAbsorption(server, FirstBloodcraftAssignment.PROOF_ML);
 		FirstBloodcraftAssignment.recordFormation(server);
 		FirstBloodcraftAssignment.recordVenousStone(server);
 		FirstBloodcraftAssignment.recordStructure(server, new ItemStack(ItemInit.liber_sanguinum.get()));
@@ -352,15 +352,15 @@ public final class PlaythroughStates {
 	}
 
 	/**
-	 * The Living Covenant at D6: {@code chamber_returned} (ARRANGE: the Chamber of Will is not loaded on the GameTest
-	 * server; proof owed by {@code chamberReviewClient}), {@code chamber_rite_attuned} and the visit service's
+	 * The Living Covenant at D6: {@code chamber_returned} (ARRANGE: the return is played by
+	 * {@code PlaythroughSanctifiedGameTests.chamberReturn}), {@code chamber_rite_attuned} and the visit service's
 	 * attunement, {@code covenant_throne_bound} and {@code covenant_vigil_completed}, then
 	 * {@code living_covenant_complete} through {@code HarbingerChapterProgression.tryCompleteLivingCovenant}.
 	 */
 	public static void livingCovenantD6(PlaythroughPlayer player) {
 		ServerPlayer server = player.player();
 		if (player.degree() < 6) sanctifiedD6(player);
-		grant(server, HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED); // ARRANGE (NOT RUN: Chamber of Will not loaded)
+		grant(server, HarbingerAdvancementGranter.ADV_CHAMBER_RETURNED); // ARRANGE (played by chamberReturn)
 		grant(server, HarbingerAdvancementGranter.ADV_CHAMBER_RITE_ATTUNED);
 		ChamberVisitService.access(server).setAttuned(true);
 		grant(server, HarbingerAdvancementGranter.ADV_COVENANT_THRONE_BOUND);
@@ -448,7 +448,7 @@ public final class PlaythroughStates {
 
 	/**
 	 * Vesper beaten at D7 on the Silent path, as {@code VesperOrdealManager.completeVictory} leaves it (ARRANGE: the
-	 * ordeal runs in the Chamber of Will; proof owed by {@code vesperReviewClient}): {@code vesper_defeated}, the
+	 * ordeal is played by {@code PlaythroughEndgameGameTests.vesperOrdeal}): {@code vesper_defeated}, the
 	 * owner's Bloom severed then sealed when they have one, and the Memory of Vesper claim
 	 * ({@code hemomancy:vesper_memory_pending} under PlayerPersisted) queued, not yet delivered. Runs
 	 * {@link #silentPendingD7} first.

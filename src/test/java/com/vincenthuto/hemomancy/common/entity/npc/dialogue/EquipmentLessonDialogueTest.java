@@ -20,12 +20,13 @@ class EquipmentLessonDialogueTest {
     }
 
     @Test
-    void staffLessonNamesTheVerbKeyAndTheEarnedBond() throws Exception {
+    void staffLessonNamesTheInnerRingAndTheEarnedBond() throws Exception {
         var language = JsonParser.parseString(Files.readString(Path.of(
                 "src/main/resources/assets/hemomancy/lang/en_us.json"))).getAsJsonObject();
         String lesson = language.get("hemomancy.artificer.living_staff.use").getAsString();
-        assertTrue(lesson.contains("verb key") && lesson.contains("Projection") && lesson.contains("Absorption"),
-                "Staff lesson must explain that the verb key, not a selected memory, sets what the Staff channels");
+        assertTrue(lesson.contains("inner ring") && lesson.contains("Projection") && lesson.contains("Absorption"),
+                "Staff lesson must explain that the wheel's inner ring, not a selected memory, sets the Staff's grip");
+        assertTrue(!lesson.contains("verb key"), "Staff lesson still names the removed verb key");
         assertTrue(lesson.contains("Conjure Staff"), "Staff lesson must explain how to recall the earned bond");
     }
 

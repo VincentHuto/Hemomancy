@@ -66,8 +66,12 @@ public final class BlackVeilCovenantManager {
 		return false;
 	}
 
+	/**
+	 * Whether {@code pos} is dark enough for a Tenebris reader that names its light limit. Since the blood moveset (stage
+	 * 3) the synthetic part is {@link TenebrisShade}'s, so a hung field and a carried dome count as a veil or a well does.
+	 */
 	public static boolean isDarkEnough(Level level, BlockPos pos, int maxLightLevel) {
-		return isSyntheticDarkness(level, pos) || level.getMaxLocalRawBrightness(pos) <= maxLightLevel;
+		return ShadeRules.dark(level.getMaxLocalRawBrightness(pos), maxLightLevel, TenebrisShade.synthetic(level, pos));
 	}
 
 	@SubscribeEvent

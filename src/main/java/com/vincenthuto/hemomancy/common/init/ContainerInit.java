@@ -79,6 +79,8 @@ public class ContainerInit {
 
 	public static final DeferredHolder<MenuType<?>, MenuType<MnemonicReliquaryMenu>> mnemonic_reliquary = CONTAINERS
 			.register("mnemonic_reliquary", () -> IMenuTypeExtension.create(MnemonicReliquaryMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<com.vincenthuto.hemomancy.common.menu.tile.functional.StaffCradleMenu>> staff_cradle = CONTAINERS
+			.register("staff_cradle", () -> IMenuTypeExtension.create(com.vincenthuto.hemomancy.common.menu.tile.functional.StaffCradleMenu::new));
 
 	public static final DeferredHolder<MenuType<?>, MenuType<MycelialCrucibleMenu>> mycelial_crucible = CONTAINERS
 			.register("mycelial_crucible", () -> IMenuTypeExtension.create(MycelialCrucibleMenu::new));

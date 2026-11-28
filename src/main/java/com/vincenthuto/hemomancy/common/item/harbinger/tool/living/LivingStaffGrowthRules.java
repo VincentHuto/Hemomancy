@@ -18,7 +18,7 @@ public final class LivingStaffGrowthRules {
 	public enum Harvest { STONE, IRON, DIAMOND }
 
 	/**
-	 * What a digging form (axe, pickaxe) mines like: its harvest tier and its speed on what it is made for. At the
+	 * What the digging form (the Axe) mines like: its harvest tier and its speed on what it is made for. At the
 	 * bond it already takes iron ore; diamonds wait for the second ring and obsidian for the fourth, and it never
 	 * reaches a netherite tool's tier or speed.
 	 */
@@ -91,16 +91,6 @@ public final class LivingStaffGrowthRules {
 		if (ring >= 4) return DigTier.DIAMOND;
 		if (ring >= 2) return DigTier.IRON;
 		return DigTier.BONDED;
-	}
-
-	/** The least a hot swap between forms can cost: 50 mL, 25 mL once ring 5 is laid. */
-	public static double hotSwapFloor(int ring) {
-		return ring >= 5 ? 25.0D : LivingStaffWeaponFormRules.MIN_HOT_SWAP_COST_ML;
-	}
-
-	/** Ring 5 takes 25 mL off every hot swap, down to its lower floor. */
-	public static double hotSwapRingDiscount(int ring) {
-		return ring >= 5 ? 25.0D : 0.0D;
 	}
 
 	/** Clamps a stamped or synced ring count into range. */

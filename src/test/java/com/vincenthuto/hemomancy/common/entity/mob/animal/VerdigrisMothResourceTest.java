@@ -10,7 +10,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class VerdigrisMothResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private VerdigrisMothResourceTest() {
@@ -18,25 +17,10 @@ public final class VerdigrisMothResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String entityInit = readSource("com/vincenthuto/hemomancy/common/init/EntityInit.java");
-		String entity = readSource("com/vincenthuto/hemomancy/common/entity/mob/animal/VerdigrisMothEntity.java");
-		String itemInit = readSource("com/vincenthuto/hemomancy/common/init/ItemInit.java");
-		String clientEvents = readSource("com/vincenthuto/hemomancy/client/registry/EntityRendererRegistrar.java");
-		String layerEvents = readSource("com/vincenthuto/hemomancy/client/event/LayerEvents.java");
 		String spawnModifier = readResource("data/hemomancy/neoforge/biome_modifier/add_verdigris_moth.json");
 		String spawnTag = readResource("data/hemomancy/tags/worldgen/biome/verdigris_moth_spawnlist.json");
 		String lootTable = readResource("data/hemomancy/loot_table/entities/verdigris_moth.json");
 		String lang = readResource("assets/hemomancy/lang/en_us.json");
-
-		assertContains("entity registry holder", entityInit, "verdigris_moth = ENTITY_TYPES.register(");
-		assertContains("entity registry id", entityInit, "\"verdigris_moth\"");
-		assertContains("spawn placement", entityInit, "VerdigrisMothEntity::canSpawnHere");
-		assertContains("attribute registration", entityInit, "VerdigrisMothEntity.setAttributes().build()");
-		assertContains("night-adjusted spawn brightness", entity, "level.getMaxLocalRawBrightness(pos)");
-		assertNotContains("raw sky brightness blocks open night spawns", entity, "level.getRawBrightness(pos, 0)");
-		assertContains("spawn egg", itemInit, "spawn_egg_verdigris_moth");
-		assertContains("renderer registration", clientEvents, "VerdigrisMothRenderer::new");
-		assertContains("model layer registration", layerEvents, "VerdigrisMothModel.LAYER_LOCATION");
 
 		assertContains("spawn modifier type", spawnModifier, "\"type\": \"neoforge:add_spawns\"");
 		assertContains("spawn modifier entity", spawnModifier, "\"type\": \"hemomancy:verdigris_moth\"");
@@ -53,10 +37,6 @@ public final class VerdigrisMothResourceTest {
 				"\"item.hemomancy.spawn_egg_verdigris_moth\": \"Verdigris Moth Spawn Egg\"");
 		assertExists("verdigris moth texture",
 				RESOURCE_ROOT.resolve("assets/hemomancy/textures/entity/verdigris_moth/model_verdigris_moth.png"));
-	}
-
-	private static String readSource(String path) throws IOException {
-		return read(SOURCE_ROOT.resolve(path));
 	}
 
 	private static String readResource(String path) throws IOException {

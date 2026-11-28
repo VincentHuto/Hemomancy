@@ -36,8 +36,8 @@ import java.util.UUID;
 
 /**
  * The husk as a gateway: the Seed bound to whoever took it, the third eye woken by its owner's blood, the walk into the
- * Chamber and out of it, and the path's theme. The GameTest server has no Chamber dimension, so the arrival itself is
- * proved by the review client; here a crossing that cannot start a visit steps its player back out.
+ * Chamber and out of it, and the path's theme. The test grid loads the Chamber of Will, so the walk in ends on a
+ * visit in the owner's room.
  */
 @GameTestHolder("chamber_gateway_validation")
 @PrefixGameTestTemplate(false)
@@ -297,9 +297,11 @@ public final class ChamberGatewayGameTests {
             f.forward(ticks);
             h.assertFalse(f.crossing(), "reached the end");
             h.assertFalse(stone.gateOpen(), "the eye closes behind them");
-            if (h.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) == null) {
-                h.assertTrue(f.standingAt(f.entryCell()), "with no Chamber to enter they step back out, at " + f.player().blockPosition());
-            }
+            ChamberFixtures.require(h);
+            h.assertTrue(f.player().level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL)
+                    && ChamberVisitService.isActive(f.player()), "the walk ends in the Chamber, on a visit");
+            ChamberVisitService.returnFromVisit(f.player());
+            h.assertTrue(f.player().level() == h.getLevel(), "and the visit brings them back out");
             manager(h).clearGateway(f.player().getUUID(), h.getLevel().dimension().location(), base);
             h.succeed();
         }
@@ -531,7 +533,7 @@ public final class ChamberGatewayGameTests {
         try (var f = new MonolithWalkGameTests.Fixture(h, base, 1.9)) {
             SanguineMonolithBlockEntity stone = emptied(h, f);
             h.assertTrue(stone.proxy() != null, "linked, so the eye has a room to show");
-            h.assertTrue(stone.proxy().blocks().length == 0, "this server has no Chamber level, so no blocks");
+            h.assertTrue(stone.proxy().blocks().length == 0, "the owner has never stood in their room, so no blocks");
             h.assertTrue(stone.proxy().degree() >= 7, "the owner's arbor as an Archon's");
             CompoundTag saved = stone.saveWithoutMetadata(h.getLevel().registryAccess());
             var reloaded = new SanguineMonolithBlockEntity(base, h.getLevel().getBlockState(base));

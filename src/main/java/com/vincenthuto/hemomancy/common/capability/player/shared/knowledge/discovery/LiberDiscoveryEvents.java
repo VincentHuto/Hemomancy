@@ -158,7 +158,6 @@ public final class LiberDiscoveryEvents {
 			BookEntryRegistry.registerItemUnlock(Hemomancy.rloc(memory), LiberEntryDefinitions.SECOND_STRANDS);
 		}
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("living_staff"), LiberEntryDefinitions.THE_STAFF_GROWS);
-		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("living_pickaxe"), LiberEntryDefinitions.THE_STAFF_GROWS);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("iron_brazier"), LiberEntryDefinitions.BRAZIER_TRANSMUTATION);
 		// The memories whose selection decides what the brazier makes (round two P9: learning one opens the page too).
 		for (String memory : java.util.List.of("memory_pyretic_forge", "memory_glacial_grasp", "memory_vital_effusion")) {
@@ -227,6 +226,12 @@ public final class LiberDiscoveryEvents {
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_ARTIFICER_ARMATURE_PLACED, LiberEntryDefinitions.ARMATURE_RACK);
 		for (LiberEntryDefinitions.CraftPage craft : LiberEntryDefinitions.CRAFT_PAGES) {
 			BookEntryRegistry.registerItemUnlock(Hemomancy.rloc(craft.item()), craft.page());
+		}
+		// The Staff Cradle (2026-11-27): the Cradle itself, and any Living Staff Fitting, opens the page that reads its screen.
+		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("staff_cradle"), LiberEntryDefinitions.THE_STAFF_CRADLE);
+		for (String fitting : List.of("worn_vow_fitting", "barbed_fitting", "chitinite_fitting", "prismatic_fitting",
+				"crimson_vestment_fitting", "monolithic_frame_fitting", "assumed_limb_fitting")) {
+			BookEntryRegistry.registerItemUnlock(Hemomancy.rloc(fitting), LiberEntryDefinitions.THE_STAFF_CRADLE);
 		}
 
 		// ── Advancement → page unlocks ────────────────────────────────────────

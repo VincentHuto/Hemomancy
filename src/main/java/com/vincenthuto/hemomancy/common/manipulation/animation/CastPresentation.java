@@ -14,7 +14,7 @@ public record CastPresentation(CastPurpose purpose, CastStyle style) {
             case "summon_avatar", "summon_avatar_arms", "summon_avatar_armor", "summon_avatar_legs",
                     "summon_avatar_complete" -> CastStyle.AVATAR;
             case "conjure_staff", "conjure_blade", "conjure_axe", "conjure_spear", "conjure_claws",
-                    "conjure_crossbow", "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_pickaxe" -> CastStyle.STAFF;
+                    "conjure_crossbow", "conjure_torch", "conjure_flail", "conjure_sickle" -> CastStyle.STAFF;
             case "crimson_tithe" -> CastStyle.CRIMSON_TITHE;
             case "unclosing_eye" -> CastStyle.UNCLOSING_EYE;
             case "bloom_of_rot" -> CastStyle.BLOOM_OF_ROT;
@@ -67,7 +67,7 @@ public record CastPresentation(CastPurpose purpose, CastStyle style) {
                     "canopy_mortis", "worked_lignum", "exsanguinate", "rimebound_sentence" -> TARGETED;
             case "sanguine_magnetism", "ferric_rampart", "ferric_spikes", "glacial_rampart" -> CONSTRUCTION;
             case "conjure_blade", "conjure_axe", "conjure_spear", "conjure_claws", "conjure_crossbow",
-                    "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_pickaxe", "conjure_staff", "crimson_flame_conjuration" -> CONJURATION;
+                    "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_staff", "crimson_flame_conjuration" -> CONJURATION;
             case "umbral_step", "umbral_reversal", "penumbral_drift", "scalding_updraft", "soaring_updraft",
                     "suspended_updraft", "expulsive_updraft", "radiant_wake" -> TRAVEL;
             default -> null;

@@ -288,6 +288,11 @@ public class BlockEntityInit {
 			.register("mnemonic_reliquary", () -> BlockEntityType.Builder
 					.of(MnemonicReliquaryBlockEntity::new, BlockInit.mnemonic_reliquary.get()).build(null));
 
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.vincenthuto.hemomancy.common.tile.harbinger.functional.StaffCradleBlockEntity>> staff_cradle = TILES
+			.register("staff_cradle", () -> BlockEntityType.Builder
+					.of(com.vincenthuto.hemomancy.common.tile.harbinger.functional.StaffCradleBlockEntity::new,
+							BlockInit.staff_cradle.get()).build(null));
+
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DictationTableBlockEntity>> dictation_table = TILES
 			.register("dictation_table", () -> BlockEntityType.Builder
 					.of(DictationTableBlockEntity::new, BlockInit.dictation_table.get()).build(null));

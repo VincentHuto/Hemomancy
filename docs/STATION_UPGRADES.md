@@ -15,6 +15,7 @@ Current contract: 2026-10-20 (Sanguine Condenser added as the seventh station). 
 - Ordinary operation gates, armor lineage/ending requirements, enchanting enzymes, recipe reagents, and degree promotion remain separate from station-upgrade eligibility. Do not merge them into kit claims without an explicit design change.
 - A Hematic Cleats fitting at the Armature (CN-10) is an ordinary operation. It needs only the base Armature and gives no `ARMOR_UPGRADE` or `ARMOR_UPGRADE_CONSECRATED` practice, so it is never the cheapest proof toward the Consecration kits (NQ-05-11 A, 2026-11-14). Only a real armor upgrade records that practice.
 - Base-machine access is its own gate and stays (PT-13, 2026-11-13, kept as built): an outpost's stations keep needing a personal craft. A player who has never crafted that station is refused with `hemomancy.machine_access.locked` (`MachineAccessEvents`).
+- Not every Working station has tiers. The Staff Cradle (2026-11-27, a Degree 3 Working craft behind the Mnemonist's Reliquary lesson; `HEMOMANCY_REFERENCE.md` "The Staff Cradle") has none and is not in `StationUpgradeCatalog`; it keeps the crafted-stat machine gate. A tier for it would be a new catalog entry under this contract.
 
 ### Living blood (core-loop Track 3, 2026-11-10)
 

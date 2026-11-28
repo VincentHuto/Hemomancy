@@ -17,11 +17,13 @@ import com.vincenthuto.hemomancy.common.entity.summon.EntityIronWall;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetDispatcher;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot;
 import com.vincenthuto.hemomancy.common.manipulation.congeatio.GlacialFreezeSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.congeatio.TemporaryIceManager;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricBarrierManip;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricConstructShapes;
-import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRampartSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.SanguineMendingSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingRules;
@@ -119,11 +121,17 @@ public final class SecondSculptingsGameTests {
 	}
 
 	private static void assertUnpaidRefusal(GameTestHelper helper, CapturedPlayer captured, String manipulation, String line) {
+		assertUnpaidRefusal(helper, captured, manipulation, line, FirstConversionsGameTests::project);
+	}
+
+	/** As above, the refused pulse run by {@code pulse} (held Projection, or the Staff's guard for a rampart). */
+	private static void assertUnpaidRefusal(GameTestHelper helper, CapturedPlayer captured, String manipulation, String line,
+			java.util.function.ToDoubleFunction<ServerPlayer> pulse) {
 		ServerPlayer player = captured.player;
 		helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isPresent(),
 				manipulation + " did not claim, so the guard was never reached");
 		float[] temper = HemoCapabilityAccess.getBloodTemper(player).snapshot();
-		double spent = project(player);
+		double spent = pulse.applyAsDouble(player);
 		helper.assertTrue(spent == 0.0D && blood(player) == BLOOD, manipulation + " was paid for where it was refused: " + blood(player));
 		helper.assertTrue(Arrays.equals(temper, HemoCapabilityAccess.getBloodTemper(player).snapshot()),
 				manipulation + " spent Temper where it was refused");
@@ -300,12 +308,14 @@ public final class SecondSculptingsGameTests {
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player, "glacial_grasp", 1000.0D);
+			// The verbs keep only the narrow freeze; the hand of ice is the weapon grip's heavy (blood moveset, stage 1).
 			var sculptings = SculptingDispatcher.sculptings(player, Verb.PROJECT);
-			helper.assertTrue(sculptings.size() == 2, "Glacial Grasp has " + sculptings.size() + " Sculptings of Projection, not 2");
+			helper.assertTrue(sculptings.size() == 1, "Glacial Grasp has " + sculptings.size() + " Sculptings of Projection, not 1");
 			VerbSculpting freeze = sculptings.getFirst().sculpting();
-			helper.assertTrue(freeze instanceof GlacialFreezeSculpting, "the freeze is not tried first");
-			helper.assertTrue(sculptings.get(1).sculpting() == SculptingDispatcher.selected(player, Verb.PROJECT).orElseThrow().sculpting(),
-					"the plant is no longer the main Sculpting");
+			helper.assertTrue(freeze instanceof GlacialFreezeSculpting, "the freeze is not the verb's Sculpting");
+			helper.assertTrue(ManipulationInit.getByName("glacial_grasp").getKit()
+							.flatMap(kit -> kit.held(MovesetSlot.HEAVY)).map(move -> move.sculpting() != freeze).orElse(false),
+					"the hand of ice is not the weapon grip's heavy");
 			double perSecond = SculptingRules.bloodPerSecond(freeze.bloodPerPulse(), freeze.cadence());
 			helper.assertTrue(Math.abs(perSecond - 10.0D) < 1.0E-6D && freeze.cadence() == 10 && freeze.reachScale() == 1.5D,
 					"the freeze drifted: " + perSecond + " mL/s, cadence " + freeze.cadence() + ", reach " + freeze.reachScale());
@@ -703,14 +713,28 @@ public final class SecondSculptingsGameTests {
 		return stand;
 	}
 
-	/** Holds Projection: four ticks on the floor at x 4, then on the floor at x 7, a sweep three cells long. */
+	/**
+	 * The Staff's guard raised in the weapon grip (a sneaking hold), which runs a rampart's swept wall (blood moveset,
+	 * stage 1: the ramparts fill the guard slot and left the Projection chain). Raised on the first call.
+	 */
+	private static double guard(ServerPlayer player) {
+		if (!MovesetHolds.holding(player) || MovesetHolds.held(player) != MovesetSlot.GUARD) MovesetFixtures.raiseGuard(player);
+		return MovesetDispatcher.runHeld(player).bloodPaid();
+	}
+
+	/** The guard goes up without a pulse: a sneaking press of the Staff. */
+	private static void raise(ServerPlayer player) {
+		MovesetFixtures.raiseGuard(player);
+	}
+
+	/** Holds the Staff's guard: four ticks on the floor at x 4, then on the floor at x 7, a sweep three cells long. */
 	private static void sweep(GameTestHelper helper, ServerPlayer player, int[] tick, int until) {
 		Vec3 feet = feet(helper, 5, 0);
 		helper.onEachTick(() -> {
 			int t = tick[0]++;
 			if (t > until) return;
 			aim(player, feet, floorTop(helper, t < 5 ? 4 : 7, 4));
-			project(player);
+			guard(player);
 		});
 	}
 
@@ -720,6 +744,7 @@ public final class SecondSculptingsGameTests {
 		CapturedPlayer captured = CapturedPlayer.create(helper);
 		ServerPlayer player = captured.player;
 		prepare(player, "glacial_rampart", BLOOD);
+		raise(player);
 		double pulse = price(player, "glacial_rampart", Verb.PROJECT);
 		int[] tick = {0};
 		sweep(helper, player, tick, 7);
@@ -764,12 +789,13 @@ public final class SecondSculptingsGameTests {
 						"the fixture wall was not raised at " + pos);
 			}
 			aim(player, feet(helper, 1, 2), Vec3.atCenterOf(column.get(1)).add(-0.49D, 0.0D, 0.0D));
+			raise(player);
 			var claim = SculptingDispatcher.currentClaim(player, Verb.PROJECT).orElse(null);
 			helper.assertTrue(claim != null && claim.target() instanceof VerbTarget.Block block && block.state().is(BlockInit.frozen_cruor.get()),
 					"the rampart did not claim its own ice: " + claim);
 			double pulse = price(player, "glacial_rampart", Verb.PROJECT);
 			long now = helper.getLevel().getGameTime();
-			project(player);
+			guard(player);
 			assertWholePulses(helper, "holding the ice wall", BLOOD - blood(player), pulse, 1);
 			for (BlockPos pos : column) {
 				var entry = com.vincenthuto.hemomancy.common.manipulation.congeatio.TemporaryIceSavedData.get(helper.getLevel()).get(pos);
@@ -786,74 +812,16 @@ public final class SecondSculptingsGameTests {
 		helper.succeed();
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 60)
-	public static void ferricRampartSweepsAJoinedWallAndRaisesNothingOnABody(GameTestHelper helper) {
-		ArmorStand body = sweepFloor(helper);
-		CapturedPlayer captured = CapturedPlayer.create(helper);
-		ServerPlayer player = captured.player;
-		prepare(player, "ferric_rampart", BLOOD);
-		double pulse = price(player, "ferric_rampart", Verb.PROJECT);
-		int[] tick = {0};
-		AABB room = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(16.0D);
-		sweep(helper, player, tick, 12);
-		helper.runAtTickTime(16, () -> {
-			List<EntityIronWall> segments = helper.getLevel().getEntitiesOfClass(EntityIronWall.class, room,
-					wall -> wall.constructKind() == FerricConstructShapes.Kind.SEGMENT
-							&& wall.ownerId().map(player.getUUID()::equals).orElse(false));
-			try {
-				helper.assertTrue(segments.size() == 3, "a three-cell sweep raised " + segments.size() + " segments, not 3");
-				for (int x = 4; x <= 6; x++) {
-					BlockPos cell = helper.absolutePos(new BlockPos(x, 1, 4));
-					helper.assertTrue(segments.stream().anyMatch(wall -> wall.blockPosition().equals(cell)), "no segment at x " + x);
-				}
-				helper.assertTrue(segments.stream().allMatch(wall -> wall.constructFacing().getAxis() == Direction.Axis.Z
-								&& Math.abs(wall.getBoundingBox().getXsize() - 1.0D) < 1.0E-6D),
-						"a segment's long side does not lie along the sweep");
-				assertWholePulses(helper, "the iron wall", BLOOD - blood(player), pulse, 2);
-				helper.assertTrue(FerricRampartSculpting.standing(player) == 3, "the standing count is not the player's three");
-			} finally {
-				SculptingSessions.end(player, true);
-				segments.forEach(Entity::discard);
-				body.discard();
-				captured.close();
-			}
-			helper.succeed();
-		});
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void ferricRampartRefusesUnpaidPastTwelveSegments(GameTestHelper helper) {
-		room(helper, 0, 9, 0, 9, 4);
-		ServerLevel level = helper.getLevel();
-		List<EntityIronWall> standing = new java.util.ArrayList<>();
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			prepare(player, "ferric_rampart", BLOOD);
-			for (int i = 0; i < FerricRampartSculpting.MAX_SEGMENTS; i++) {
-				EntityIronWall wall = new EntityIronWall(EntityInit.ferric_rampart.get(), level, player);
-				Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(i % 6 + 2, 1, 8 + i / 6)));
-				wall.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
-				wall.configure(player, FerricConstructShapes.Kind.SEGMENT, Direction.SOUTH, FerricBarrierManip.RAMPART_DURATION_TICKS);
-				level.addFreshEntity(wall);
-				standing.add(wall);
-			}
-			aim(player, feet(helper, 1, 2), floorTop(helper, 4, 2));
-			assertUnpaidRefusal(helper, captured, "ferric_rampart", FerricRampartSculpting.MAX_SEGMENTS + " blocks of your iron already stand.");
-		} finally {
-			standing.forEach(Entity::discard);
-		}
-		helper.succeed();
-	}
-
 	@GameTest(template = EMPTY, timeoutTicks = 40)
 	public static void bothRampartsRefuseBeforeAnyBloodWhereThePlayerMayNotBuild(GameTestHelper helper) {
 		room(helper, 0, 7, 0, 5, 4);
-		for (String rampart : List.of("glacial_rampart", "ferric_rampart")) {
+		for (String rampart : List.of("glacial_rampart")) {
 			try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 				prepare(captured.player, rampart, BLOOD);
 				captured.player.setGameMode(GameType.ADVENTURE);
 				aim(captured.player, feet(helper, 1, 2), floorTop(helper, 4, 2));
-				assertUnpaidRefusal(helper, captured, rampart, StaffMiningGameTests.REFUSED);
+				raise(captured.player);
+				assertUnpaidRefusal(helper, captured, rampart, StaffMiningGameTests.REFUSED, SecondSculptingsGameTests::guard);
 			}
 		}
 		helper.assertTrue(helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(4, 1, 2))).isAir(), "a refused wall rose");
@@ -1054,18 +1022,6 @@ public final class SecondSculptingsGameTests {
 					helper.getLevel().setBlock(floor, Blocks.STONE.defaultBlockState(), 3);
 				},
 				player -> !helper.getLevel().getBlockState(at[0].above()).is(BlockInit.frozen_cruor.get()));
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void anAwakenedSigilStillTakesTheFerricRampart(GameTestHelper helper) {
-		BlockPos[] at = new BlockPos[1];
-		assertTheSigilWins(helper, "ferric_rampart",
-				floor -> {
-					if (at[0] == null) at[0] = floor;
-					helper.getLevel().setBlock(floor, Blocks.STONE.defaultBlockState(), 3);
-				},
-				player -> FerricRampartSculpting.standing(player) == 0);
 		helper.succeed();
 	}
 }

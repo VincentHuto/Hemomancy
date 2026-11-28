@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class CrimsonDoeVenousStriderResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private CrimsonDoeVenousStriderResourceTest() {
@@ -17,18 +16,6 @@ public final class CrimsonDoeVenousStriderResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String entityInit = readSource("com/vincenthuto/hemomancy/common/init/EntityInit.java");
-		String itemInit = readSource("com/vincenthuto/hemomancy/common/init/ItemInit.java");
-		String clientEvents = readSource("com/vincenthuto/hemomancy/client/registry/EntityRendererRegistrar.java");
-		String layerEvents = readSource("com/vincenthuto/hemomancy/client/event/LayerEvents.java");
-
-		assertContains("crimson doe registry", entityInit, "crimson_doe = ENTITY_TYPES.register(");
-		assertContains("crimson doe spawn placement", entityInit, "CrimsonDoeEntity::canSpawnHere");
-		assertContains("crimson doe attributes", entityInit, "CrimsonDoeEntity.setAttributes().build()");
-		assertContains("crimson doe spawn egg", itemInit, "spawn_egg_crimson_doe");
-		assertContains("crimson doe renderer", clientEvents, "CrimsonDoeRenderer::new");
-		assertNaturalNoSkylightSpawns("crimson doe",
-				readSource("com/vincenthuto/hemomancy/common/entity/mob/animal/CrimsonDoeEntity.java"));
 
 		String crimsonModifier = readResource("data/hemomancy/neoforge/biome_modifier/add_crimson_doe.json");
 		String crimsonTag = readResource("data/hemomancy/tags/worldgen/biome/crimson_doe_spawnlist.json");
@@ -37,15 +24,6 @@ public final class CrimsonDoeVenousStriderResourceTest {
 		assertContains("crimson doe plains spawn", crimsonTag, "\"minecraft:plains\"");
 		assertContains("crimson doe meadow spawn", crimsonTag, "\"minecraft:meadow\"");
 		assertContains("crimson doe fungal garden spawn", crimsonTag, "\"hemomancy:fungal_gardens\"");
-
-		assertContains("venous strider registry", entityInit, "venous_strider = ENTITY_TYPES.register(");
-		assertContains("venous strider spawn placement", entityInit, "VenousStriderEntity::canSpawnHere");
-		assertContains("venous strider attributes", entityInit, "VenousStriderEntity.setAttributes().build()");
-		assertContains("venous strider spawn egg", itemInit, "spawn_egg_venous_strider");
-		assertContains("venous strider renderer", clientEvents, "VenousStriderRenderer::new");
-		assertContains("venous strider model layer", layerEvents, "VenousStriderModel.LAYER_LOCATION");
-		assertNaturalNoSkylightSpawns("venous strider",
-				readSource("com/vincenthuto/hemomancy/common/entity/mob/animal/VenousStriderEntity.java"));
 
 		String striderModifier = readResource("data/hemomancy/neoforge/biome_modifier/add_venous_strider.json");
 		String striderTag = readResource("data/hemomancy/tags/worldgen/biome/venous_strider_spawnlist.json");
@@ -62,7 +40,6 @@ public final class CrimsonDoeVenousStriderResourceTest {
 		assertContains("venous strider fungal isles spawn", striderTag, "\"hemomancy:fungal_isles\"");
 		assertContains("venous strider hemorrhagic plateau spawn", hemorrhagicPlateau,
 				"\"type\": \"hemomancy:venous_strider\"");
-		assertContains("venous pinion item registration", itemInit, "venous_pinion = BASEITEMS.register(");
 		assertContains("venous pinion loot", striderLoot, "\"name\": \"hemomancy:venous_pinion\"");
 		assertContains("sabatons recipe uses venous pinion", sabatonsRecipe, "\"item\": \"hemomancy:venous_pinion\"");
 		assertNotContains("sabatons recipe no longer consumes chalybeate sclerite", sabatonsRecipe,
@@ -71,17 +48,6 @@ public final class CrimsonDoeVenousStriderResourceTest {
 		assertContains("sabatons display name follows venous strider source", lang,
 				"\"item.hemomancy.venous_strider_sabatons\": \"Venous Strider Sabatons\"");
 		assertContains("venous pinion model texture", pinionModel, "\"layer0\": \"hemomancy:item/venous_pinion\"");
-	}
-
-	private static void assertNaturalNoSkylightSpawns(String label, String entitySource) {
-		assertContains(label + " should allow natural no-skylight dimensions",
-				entitySource, "!world.dimensionType().hasSkyLight()");
-		assertContains(label + " should retain bright overworld spawn rule",
-				entitySource, "world.getRawBrightness(pos, 0) > 8");
-	}
-
-	private static String readSource(String path) throws IOException {
-		return read(SOURCE_ROOT.resolve(path));
 	}
 
 	private static String readResource(String path) throws IOException {

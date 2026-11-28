@@ -169,6 +169,15 @@ public final class TemperCharge {
 	}
 
 	/**
+	 * Temper from carrying a different school to a different enemy (SS-9, {@code SchoolSwitches}): a little of the
+	 * new hit's school, held to the player's cap. Returns what was added.
+	 */
+	public static float fillFromSwitch(ServerPlayer player, @Nullable EnumBloodTemper school, float amount) {
+		if (school == null || !(amount > 0.0F)) return 0.0F;
+		return HemoCapabilityAccess.getBloodTemper(player).add(school, amount, cap(player, school));
+	}
+
+	/**
 	 * Mortem Temper drawn from the dead by Carrion Communion's Sculpting (core-loop round two P4): flesh and bone hold no
 	 * living blood, only this. Held to the player's cap. Returns what was added.
 	 */

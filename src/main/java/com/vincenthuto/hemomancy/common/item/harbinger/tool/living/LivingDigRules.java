@@ -1,9 +1,9 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 /**
- * What a digging form of the Living Staff (the axe and the pickaxe) costs to use (core-loop Track 8). Each block it
+ * What the digging form of the Living Staff (the Axe; the pickaxe was retired 2026-11-28) costs to use (core-loop Track 8). Each block it
  * breaks costs blood by the block's hardness; a player who cannot pay in full digs at a bare hand's speed and gets a
- * bare hand's drops. The forms have no durability, so blood is the only thing they wear.
+ * bare hand's drops. The form has no durability, so blood is the only thing it wears.
  */
 public final class LivingDigRules {
 	/** mL per point of hardness: stone (1.5) costs 3 mL, deepslate and ores (3) cost 6. */

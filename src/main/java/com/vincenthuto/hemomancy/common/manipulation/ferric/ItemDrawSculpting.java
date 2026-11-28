@@ -51,6 +51,12 @@ public final class ItemDrawSculpting implements VerbSculpting {
 		return target instanceof VerbTarget.Items items && !items.items().isEmpty();
 	}
 
+	/** Unasked (blood moveset, stage 2), the same as selected: any dropped items. */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	@Override
 	public void pulse(ServerPlayer player, VerbTarget target, SculptingPulse pulse) {
 		if (!(player.level() instanceof ServerLevel level)) return;

@@ -300,7 +300,9 @@ public final class ChamberVisitService {
 			int ticks = data.getInt(EXIT_SLEEP_TICKS) - 1;
 			if (ticks <= 0) {
 				data.remove(EXIT_SLEEP_TICKS);
-				player.stopSleepInBed(false, false);
+				// Woken by the chair, not by a night: the wake handlers read an unhurried wake with no level update as a
+				// full night's sleep (Well Rested, the full-night first, Concentrated Blood settling).
+				player.stopSleepInBed(true, false);
 				returnFromVisit(player, true);
 			} else {
 				data.putInt(EXIT_SLEEP_TICKS, ticks);

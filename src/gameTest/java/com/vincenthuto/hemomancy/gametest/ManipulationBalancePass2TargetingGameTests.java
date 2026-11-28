@@ -108,6 +108,9 @@ public final class ManipulationBalancePass2TargetingGameTests {
             h.getLevel().addFreshEntity(victim);
             try {
                 var exsanguinate = ManipulationInit.exsanguinate.get();
+                // A Hunger form since blood moveset stage 3: Insatiable Hunger must be known at level 2 or more.
+                HemoCapabilityAccess.getKnownManipulations(p).getKnownManips().put(ManipulationInit.insatiable_hunger.get(),
+                        new ManipLevel(4, 185));
                 select(p, exsanguinate);
                 double cost = ManipulationCostLedger.collect(p, exsanguinate, 1).effectiveCost();
                 h.assertTrue(exsanguinate.tryPerformAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition(), 0),
@@ -249,6 +252,7 @@ public final class ManipulationBalancePass2TargetingGameTests {
             warden.setNoAi(true);
             warden.setPos(p.position().add(0, 0, 3));
             h.getLevel().addFreshEntity(warden);
+            SchoolStates.apply(p, warden, SchoolState.RIME, 200, 3);
             try {
                 float before = warden.getHealth();
                 h.assertTrue(bloom.tryPerformAction(p, h.getLevel(), ItemStack.EMPTY, p.blockPosition(), 0), "Bloom refused a Warden");

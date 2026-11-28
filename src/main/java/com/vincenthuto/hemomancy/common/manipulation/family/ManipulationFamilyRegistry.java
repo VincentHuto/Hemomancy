@@ -26,7 +26,11 @@ public final class ManipulationFamilyRegistry {
 			family("umbral_step", form("umbral_reversal", 2)),
 			family("synaptic_jolt", form("activation_potential", 2), form("synaptic_storm", 4)),
 			family("sanguine_magnetism", form("ferric_rampart", 1), form("ferric_spikes", 2)),
-			family("glacial_grasp", form("cryogenic_pulse", 1), form("rimebound_sentence", 4)));
+			family("glacial_grasp", form("cryogenic_pulse", 1), form("rimebound_sentence", 4)),
+			family("hematic_flare", form("white_verdict", 4)),
+			family("insatiable_hunger", form("exsanguinate", 2)),
+			// The Rend (blood moveset, stage 3): Umbral Rend's spender and its pit in one entry.
+			family("umbral_rend", form("eclipse_well", 3)));
 
 	private static final Map<String, ManipulationFamilyDefinition> BY_ID = new LinkedHashMap<>();
 	private static final Map<String, ManipulationFormDefinition> FORMS_BY_ID = new LinkedHashMap<>();

@@ -65,6 +65,7 @@ public final class ActiveRiteData {
 		private int escalationTotal;
 		private int openRings = -1;
 		private int staffRings;
+		private int staffVisual;
 		private int[] anchorRequirements = new int[0];
 		private List<com.vincenthuto.hemomancy.common.rite.CardinalRiteProblems.RiteProblem> problems = List.of();
 		private List<SocketMarker> socketMarkers = List.of();
@@ -303,6 +304,12 @@ public final class ActiveRiteData {
 		public int getStaffRings() { return staffRings; }
 		public RiteEntry withStaffRings(int rings) {
 			staffRings = Math.max(0, rings);
+			return this;
+		}
+		/** The planted Staff's fitting look, read from the Staff itself; 0 for none. Synced, never saved. */
+		public int getStaffVisual() { return staffVisual; }
+		public RiteEntry withStaffVisual(int visual) {
+			staffVisual = Math.max(0, visual);
 			return this;
 		}
 		public RiteEntry withEscalation(int stage, int total) {

@@ -45,7 +45,7 @@ public final class CardinalRiteStaffEscrow {
 
 	/**
 	 * Once the staff is planted, the hand that held it becomes a Blood Projection hand and Projection becomes the
-	 * active verb, so the caster can feed anchors and segments without reaching for the verb key. An occupied hand is
+	 * active verb, so the caster can feed anchors and segments without reaching for the radial. An occupied hand is
 	 * left alone; only the verb changes. The selected manipulation is never touched.
 	 */
 	public static void armProjectionHand(ServerPlayer player) {

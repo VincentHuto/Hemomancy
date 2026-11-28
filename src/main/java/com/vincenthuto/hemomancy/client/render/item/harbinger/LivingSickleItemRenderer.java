@@ -50,6 +50,7 @@ public final class LivingSickleItemRenderer extends BlockEntityWithoutLevelRende
 		}
 		VertexConsumer base = buffers.getBuffer(model.renderType(TEXTURE));
 		model.renderToBuffer(poseStack, base, light, OverlayTexture.NO_OVERLAY, -1);
+		FormFittingRenderer.render("sickle", stack, poseStack, buffers, light, OverlayTexture.NO_OVERLAY);
 		if (!LivingStaffMorphRenderer.isMorphBuffer(buffers)) {
 			VertexConsumer glint = buffers.getBuffer(RenderTypeInit.getCrimsonGlint());
 			model.renderToBuffer(poseStack, glint, light, OverlayTexture.NO_OVERLAY, -1);

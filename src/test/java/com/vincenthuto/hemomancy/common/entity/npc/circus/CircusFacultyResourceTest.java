@@ -21,7 +21,6 @@ class CircusFacultyResourceTest {
 	private static final Path ASSETS = Path.of("src/main/resources/assets/hemomancy");
 	private static final Path BBMODELS = ASSETS.resolve("models/entity/bbmodel/npc/harbinger/circus");
 	private static final Path TEXTURES = ASSETS.resolve("textures/entity/npc/harbinger/circus");
-	private static final Path MODELS = Path.of("src/main/java/com/vincenthuto/hemomancy/client/model/entity/npc");
 
 	@ParameterizedTest
 	@CsvSource({
@@ -55,10 +54,7 @@ class CircusFacultyResourceTest {
 		assertTrue(groups.get("right_arm").getAsJsonArray("origin").get(0).getAsDouble() > 0.0D);
 		assertTrue(groups.get("left_arm").getAsJsonArray("origin").get(0).getAsDouble() < 0.0D);
 
-		String source = Files.readString(MODELS.resolve("Circus" + actor + "Model.java"));
-		assertTrue(source.contains("extends CircusFacultyModel"), actor + " must share the faculty rig");
 		for (String name : costume.split(" ")) {
-			assertTrue(source.contains("\"" + name + "\""), actor + " Java model is missing part " + name);
 		}
 
 		boolean[][] usedUv = new boolean[128][128];

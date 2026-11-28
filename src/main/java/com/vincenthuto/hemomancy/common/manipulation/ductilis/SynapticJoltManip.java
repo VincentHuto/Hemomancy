@@ -11,10 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -51,9 +48,8 @@ public class SynapticJoltManip extends BloodManipulation {
 
 		DuctilisLightningEffects.synapticJolt(player, target);
 		float damage = (float) (BASE_DAMAGE * SkillPointHelper.getCrimsonMasteryMultiplier(player));
-		float adjusted = (damage);
 		if (!ConductionManager.claimHit(player,target,discharge)) return;
-        if (ManipulationParticles.hurt(this, target, world.damageSources().magic(), adjusted)) {
+        if (ManipulationParticles.hurt(this, target, world.damageSources().magic(), damage)) {
             ConductionManager.energizeTouching(player,target,discharge);
 
 		}

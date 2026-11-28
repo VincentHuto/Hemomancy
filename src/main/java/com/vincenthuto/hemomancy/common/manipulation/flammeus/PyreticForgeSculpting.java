@@ -86,6 +86,12 @@ public final class PyreticForgeSculpting implements VerbSculpting {
 		return target instanceof VerbTarget.Block block && blockRecipe(level, block.pos()).isPresent();
 	}
 
+	/** Unasked, as selected: dropped items that smelt, and the blocks its infusion recipes name. */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	@Override
 	public double bloodPerPulse() {
 		return PyreticForgeRules.BLOOD_PER_PULSE;

@@ -4,7 +4,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingR
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperRules;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowthRules;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
-import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRampartSculpting;
+import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricBarrierManip;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandSkills;
 import com.vincenthuto.hemomancy.common.world.vein.EarthenVeinTravelRules;
 import com.vincenthuto.hemomancy.support.EnglishText;
@@ -33,7 +33,7 @@ class CoreLoopLessonNumbersTest {
 		List<String> problems = new ArrayList<>();
 		says(problems, "hemomancy.anchorite.craft.carried.price.line1",
 				word(EarthenVeinTravelRules.LIVING_VEIN_COST) + " millilitres");
-		says(problems, "hemomancy.anchorite.craft.walls.iron.line2", word(FerricRampartSculpting.MAX_SEGMENTS) + " blocks");
+		says(problems, "hemomancy.anchorite.craft.walls.iron.line2", word(FerricBarrierManip.RAMPART_DURATION_TICKS / 20.0D) + " seconds");
 		says(problems, "hemomancy.artificer.craft.staff.line2", String.format(Locale.ROOT,
 				"%,.0f mL, then %,.0f, %,.0f, %,.0f and %,.0f", LivingStaffGrowthRules.threshold(1),
 				LivingStaffGrowthRules.threshold(2), LivingStaffGrowthRules.threshold(3),

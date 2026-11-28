@@ -133,9 +133,9 @@ class BloodPaymentRulesTest {
 
 	@Test
 	void sourcesAreLabelledByTheirIdKey() {
-		BloodAccounting.Source source = BloodAccounting.Source.of("living_staff_hot_swap", Category.TOOL, false);
-		assertEquals("blood_source.hemomancy.living_staff_hot_swap", source.label());
-		assertEquals("Living Staff Hot Swap", EnglishText.of(source.label()));
+		BloodAccounting.Source source = BloodAccounting.Source.of("living_staff_flick", Category.TOOL, false);
+		assertEquals("blood_source.hemomancy.living_staff_flick", source.label());
+		assertEquals("Living Staff Flick", EnglishText.of(source.label()));
 		assertFalse(source.reserveProtected());
 	}
 }

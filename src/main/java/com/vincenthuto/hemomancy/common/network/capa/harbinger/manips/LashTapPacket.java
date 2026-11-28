@@ -1,7 +1,8 @@
 package com.vincenthuto.hemomancy.common.network.capa.harbinger.manips;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandService;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetDispatcher;
 import com.vincenthuto.hemomancy.common.network.ServerboundGuards;
 import com.vincenthuto.hemomancy.common.util.ServerboundRateLimiter;
 import net.minecraft.network.FriendlyByteBuf;
@@ -11,9 +12,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Client to server: the attack button went down with a lash selected on a held Projection tool and nothing being
- * channelled. Carries nothing: the server decides from its own record of the player's tool, selection, look, blood and
- * tap cooldown, through {@link StrandService#tap}. Paced to one every four ticks.
+ * Client to server: the attack button went down with the Living Staff in the weapon grip and nothing being held: the
+ * light strike (blood moveset, stage 1). Carries nothing: the server decides from its own record of the player's grip,
+ * family, look, blood and tap cooldown, through {@link MovesetDispatcher#light}; a cell hand or an empty hand never
+ * strikes, whatever the client sent. Paced to one every four ticks.
  */
 public record LashTapPacket() implements CustomPacketPayload {
 	public static final LashTapPacket INSTANCE = new LashTapPacket();
@@ -25,10 +27,11 @@ public record LashTapPacket() implements CustomPacketPayload {
 	public static void handle(LashTapPacket packet, IPayloadContext context) {
 		context.enqueueWork(() -> {
 			if (!(context.player() instanceof ServerPlayer player) || !ServerboundGuards.activePlayer(player)
-					|| player.isUsingItem() || !ServerboundRateLimiter.tryAcquire(player, RATE_KEY, RATE_INTERVAL_TICKS)) {
+					|| player.isUsingItem() || !Moveset.weaponGrip(player)
+					|| !ServerboundRateLimiter.tryAcquire(player, RATE_KEY, RATE_INTERVAL_TICKS)) {
 				return;
 			}
-			StrandService.tap(player);
+			MovesetDispatcher.light(player);
 		});
 	}
 

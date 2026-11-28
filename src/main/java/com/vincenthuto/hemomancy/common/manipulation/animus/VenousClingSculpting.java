@@ -18,12 +18,13 @@ import net.minecraft.world.entity.player.Player;
 import java.util.Set;
 
 /**
- * Venous Cling as a Projection Sculpting (core-loop Track 9): Projection into a wall or ceiling the player is touching
- * roots them to it, veins from hands and feet into the face. One pulse roots; {@link ClingService} keeps it, for blood
- * each second, until it lets go. It is a Sculpting, not plain Projection, so plain Projection at a wall still stains it.
+ * Venous Cling's root (core-loop Track 9): veins from hands and feet into a wall or ceiling the player is touching. One
+ * pulse roots; {@link ClingService} keeps it, for blood each second, until it lets go. Since the blood moveset (stage 1)
+ * it answers no verb: the movement key, still held against a face, latches it ({@code MoveService.latch}), which pays
+ * this one pulse through Venous Cling the way a Sculpting pulse pays. Plain Projection at a wall still stains it.
  *
- * <p>While the player clings, the Sculpting keeps the claim on any block and pays nothing, so holding Projection does not
- * pour blood into the wall they hang from. A Saint's ward refuses the root, with the ward's mark.
+ * <p>Nothing roots twice: while the player clings it claims any face but admits none. A Saint's ward refuses the root,
+ * with the ward's mark.
  */
 public final class VenousClingSculpting implements VerbSculpting {
 	@Override

@@ -204,7 +204,11 @@ public final class ClientboundEffectHandlers {
 	}
 
 	static void handle(ManipulationVisualPacket p, IPayloadContext context) {
-		context.enqueueWork(() -> ManipulationVisualRenderer.accept(p));
+		context.enqueueWork(() -> {
+			// Tenebris's shade mirror reads the veils', wells', fields' and domes' cues, and the owner's slip (stage 3).
+			com.vincenthuto.hemomancy.client.player.ShadeMirror.accept(p);
+			ManipulationVisualRenderer.accept(p);
+		});
 	}
 
 	static void handle(NerveLinkPacket packet, IPayloadContext context) {
@@ -307,7 +311,10 @@ public final class ClientboundEffectHandlers {
 	}
 
 	static void handle(SpawnBlackVeilPacket msg, IPayloadContext ctx) {
-		ctx.enqueueWork(() -> BlackVeilRenderer.addVeil(msg.pos(), msg.radius(), msg.durationTicks(), msg.seed()));
+		ctx.enqueueWork(() -> {
+			BlackVeilRenderer.addVeil(msg.pos(), msg.radius(), msg.durationTicks(), msg.seed());
+			com.vincenthuto.hemomancy.client.player.ShadeMirror.veil(msg.pos(), msg.radius(), msg.durationTicks());
+		});
 	}
 
 	static void handle(SpawnBrazierItemAbsorptionParticlesPacket packet, IPayloadContext ctx) {

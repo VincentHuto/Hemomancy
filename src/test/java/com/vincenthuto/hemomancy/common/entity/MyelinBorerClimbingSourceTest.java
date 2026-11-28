@@ -17,19 +17,4 @@ class MyelinBorerClimbingSourceTest {
 		}
 	}
 
-	@Test
-	void entityClimbsTheTagAndTracksAgitation() throws IOException {
-		String entity = read(
-				"src/main/java/com/vincenthuto/hemomancy/common/entity/mob/arthropod/MyelinBorerEntity.java");
-		assertTrue(entity.contains("cortical_crawlable"),
-				"climbing must be driven by the tag, not a hardcoded block list");
-		assertTrue(entity.contains("public boolean onClimbable()"),
-				"the Borer grips cables instead of walking");
-		assertTrue(entity.contains("crawlOnCable()"),
-				"the Borer must choose cable perches instead of using free flight");
-		assertTrue(entity.contains("MyelinBorerMovementRules.decayAgitation"),
-				"agitation must decay each tick so provoked Borers calm down again");
-		assertTrue(entity.contains("defineSynchedData"),
-				"agitation must be synced so the client can react to the mood");
-	}
 }

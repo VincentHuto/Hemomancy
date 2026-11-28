@@ -19,14 +19,16 @@ public final class ManipulationCastSounds {
 	public static final List<String> CAST_EVENTS = List.of(
 			"absolute_stillness", "activation_potential", "blood_absorption", "blood_aneurysm", "blood_cloud",
 			"blood_eclipse", "blood_needle", "blood_needle_fan", "blood_needle_lance", "blood_projection", "blood_rush",
-			"blood_shot", "carrion_communion", "conductive_mark", "conjure_staff", "crimson_coronation",
-			"crimson_flame_conjuration", "cruor_javelin", "cryogenic_pulse", "deadly_gaze", "eclipse_well",
-			"exsanguinate", "fruiting_contagion", "funeral_bell", "furnace_veins", "glacial_grasp", "glacial_rampart",
-			"gloam_laceration", "grave_debt", "guided_blood_shot", "hematic_beacon", "hematic_flare", "hematic_mortar",
+			"blood_shot", "carrion_communion", "cauterizing_rebuke", "conductive_mark", "conjure_staff", "crimson_coronation",
+			"crimson_flame_conjuration", "cruor_javelin", "cryogenic_pulse", "dead_pledge", "deadly_gaze", "eclipse_well",
+			"exsanguinate", "ferric_recoil", "fruiting_contagion", "funeral_bell", "furnace_veins", "glacial_course", "glacial_grasp",
+			"glacial_rampart",
+			"gloam_laceration", "grave_debt", "gravewalk", "guided_blood_shot", "hematic_beacon", "hematic_flare", "hematic_mortar",
+			"hematic_slab", "hematic_tide",
 			"hemolymphal_pulse", "hemorrhage", "insatiable_hunger", "iron_choir", "iron_retort", "living_circuit",
 			"lodestone_collapse", "penumbral_drift", "prismatic_reproof", "pyretic_forge", "radiant_wake",
-			"rimebound_sentence", "sanguine_halo", "sanguine_ignition", "sanguine_ward", "scalding_updraft",
-			"searing_lash", "summon_avatar", "summon_avatar_armor", "summon_avatar_arms", "summon_avatar_complete",
+			"rimebound_sentence", "saltatory_conduction", "sanguine_halo", "sanguine_ignition", "sanguine_ward", "scalding_updraft",
+			"searing_lash", "specular_pane", "summon_avatar", "summon_avatar_armor", "summon_avatar_arms", "summon_avatar_complete",
 			"summon_avatar_legs", "synaptic_jolt", "synaptic_storm", "umbral_rend", "umbral_step", "vitric_combustion",
 			"void_shroud", "white_verdict");
 
@@ -39,7 +41,7 @@ public final class ManipulationCastSounds {
 			"sanguine_ward", "white_verdict", "furnace_veins", "absolute_stillness", "rimebound_sentence", "iron_choir",
 			"conjure_staff", "blood_absorption", "blood_projection", "funeral_bell", "carrion_communion",
 			"penumbral_drift", "eclipse_well", "searing_lash", "radiant_wake", "lodestone_collapse", "cruor_javelin",
-			"fruiting_contagion");
+			"fruiting_contagion", "glacial_course", "ferric_recoil", "saltatory_conduction", "dead_pledge", "gravewalk");
 
 	private ManipulationCastSounds() {
 	}

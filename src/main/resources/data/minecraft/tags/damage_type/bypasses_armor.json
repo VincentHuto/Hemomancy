@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "hemomancy:blood_absorption",
+    "hemomancy:dead_pledge",
     "hemomancy:decay_release",
     "hemomancy:hallowed_burn",
     "hemomancy:mycophant_refusal",

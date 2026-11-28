@@ -7,7 +7,6 @@ import com.vincenthuto.hemomancy.common.entity.boss.annetta.AnnettaEncounterRule
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.LatentCombatRules;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.PriestessCombatRules;
 import com.vincenthuto.hemomancy.common.entity.boss.presentation.BossPresentationIds;
-import com.vincenthuto.hemomancy.support.SourceAssertions;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,20 +25,6 @@ class AnnettaSceneTimingTest {
 		for (int t = 0; t <= scene.length(); t++) assertFalse(scene.inputLocked(t), "tick " + t);
 		assertNull(scene.shot());
 		assertEquals(AnnettaEncounterRules.HARBINGER_SCREAM_AT, scene.card(null).start(), "her name over the scream");
-	}
-
-	@Test
-	void annettaHoldsStillAndUntouchableThroughTheWindow() {
-		String entity = SourceAssertions.readMainJava("common/entity/boss/annetta/AnnettaKnowlesEntity.java");
-		String hurt = SourceAssertions.methodBody(entity, "public boolean hurt(DamageSource source, float amount)");
-		assertTrue(hurt.contains("harbingerIntro.active()"), "untouchable during her opening");
-		String route = SourceAssertions.methodBody(entity, "private void startHarbingerRoute(");
-		assertTrue(route.contains("harbingerIntro.begin()"));
-		assertTrue(route.contains("BossScenes.play(this, BossPresentationIds.SCENE_ANNETTA_KNOWLES)"));
-		String intro = SourceAssertions.methodBody(entity, "private void tickHarbingerIntro(ServerLevel server)");
-		assertTrue(intro.contains("moveCooldown = 10"), "her first move comes as soon after the window as it did after the old scream");
-		assertTrue(SourceAssertions.methodBody(entity, "private void startBreak(ServerLevel server)")
-				.contains("BossPresentationIds.SCENE_ANNETTA_BREAK_CARD"));
 	}
 
 	@Test

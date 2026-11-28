@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Locale;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -16,11 +17,11 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** UN-70 and UN-18: every shipped sound file has one credits row, with a licence the owner allowed. */
+/** UN-70 and UN-18 (amended 2026-11-25): every shipped sound file has one credits row, with a licence the owner allowed. */
 class SoundCreditsTest {
 	private static final Path SOUNDS = RepoPaths.ASSETS.resolve("sounds");
 	private static final Pattern ROW = Pattern.compile("(?m)^\\| `([^`]+)` \\|([^|]*)\\|([^|]*)\\|([^|]*)\\|([^|]*)\\|\\s*$");
-	private static final Set<String> LICENCES = Set.of("CC0 1.0", "Sonniss GDC");
+	private static final Set<String> LICENCES = Set.of("Game Audio Pro", "CC0 1.0", "Sonniss GDC");
 	private static final String UNRECORDED = "source not recorded";
 
 	@Test
@@ -57,6 +58,8 @@ class SoundCreditsTest {
 				incomplete.put(row.group(1), "source and an allowed licence (" + LICENCES + ")");
 			} else if (licence.equals("CC0 1.0") && (author.isEmpty() || !link.startsWith("https://freesound.org/"))) {
 				incomplete.put(row.group(1), "a Freesound author and link");
+			} else if (licence.equals("Game Audio Pro") && !source.toLowerCase(Locale.ROOT).contains(".wav")) {
+				incomplete.put(row.group(1), "the Game Audio Pro library file it was edited from");
 			}
 		}
 		assertEquals(new TreeMap<>(), incomplete);

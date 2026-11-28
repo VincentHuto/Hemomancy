@@ -39,14 +39,13 @@ public final class FerricDuctilisObserverGameTests {
         observer.setPos(h.absoluteVec(new Vec3(2,3,2)));var players=players(level);players.add(observer);
         var target=EntityType.HUSK.create(level);target.setPos(observer.position().add(0,0,3));target.setNoAi(true);level.addFreshEntity(target);
         try {
-            target.addEffect(new MobEffectInstance(EffectInit.conductive_mark,60));
             com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis.apply(target,12);
             FerricDuctilisStatusVisuals.link(observer,target,25);packets.clear();
             FerricDuctilisStatusVisuals.tracking(new PlayerEvent.StartTracking(observer,target));
-            h.assertTrue(has(packets,Form.MARK,60)&&has(packets,Form.PARALYSIS,12),"Late tracker lost active mark/paralysis");
+            h.assertTrue(has(packets,Form.PARALYSIS,12),"Late tracker lost active paralysis");
             h.assertTrue(packets.stream().anyMatch(p->p instanceof NerveLinkPacket link&&link.ticks()==25),"Late tracker lost the moving connection");
-            packets.clear();target.removeEffect(EffectInit.conductive_mark);target.removeEffect(EffectInit.paralysis);ManipulationStatusVisuals.tick(null);
-            h.assertTrue(has(packets,Form.MARK,0)&&has(packets,Form.PARALYSIS,0),"Dispel did not remove remote nerve states");
+            packets.clear();com.vincenthuto.hemomancy.common.damage.SchoolStates.clear(target, com.vincenthuto.hemomancy.common.damage.SchoolState.DISRUPTED);target.removeEffect(EffectInit.paralysis);ManipulationStatusVisuals.tick(null);
+            h.assertTrue(has(packets,Form.PARALYSIS,0),"Dispel did not remove remote nerve states");
             packets.clear();FerricDuctilisStatusVisuals.tracking(new PlayerEvent.StartTracking(observer,target));
             h.assertTrue(packets.stream().noneMatch(p->p instanceof ManipulationVisualPacket cue&&(cue.form()==Form.MARK||cue.form()==Form.PARALYSIS)),"Dispelled nerves replayed to a new observer");
             ManipulationVisuals.attached(observer,Form.WARD,1,25,8);ManipulationVisuals.attached(observer,Form.WARD,1,25,3);packets.clear();

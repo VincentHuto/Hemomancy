@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
-import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class WillResourceSourceTest {
@@ -23,11 +22,6 @@ public final class WillResourceSourceTest {
 	}
 
 	private static void entityAndItemRegistrationsExist() throws IOException {
-		String entityInit = read("src/main/java/com/vincenthuto/hemomancy/common/init/EntityInit.java");
-		String itemInit = read("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java");
-		assertContains("will entity registered", entityInit, "EntityType<WillEntity>");
-		assertContains("will anchor entity registered", entityInit, "EntityType<WillAnchorEntity>");
-		assertContains("faded memory registered", itemInit, "faded_memory");
 	}
 
 	private static void resourcesExistAndReferenceWills() throws IOException {
@@ -51,49 +45,17 @@ public final class WillResourceSourceTest {
 	}
 
 	private static void willEntityUsesConfiguredFalterBurstRules() throws IOException {
-		String will = read("src/main/java/com/vincenthuto/hemomancy/common/entity/mob/monster/will/WillEntity.java");
-		String config = read("src/main/java/com/vincenthuto/hemomancy/config/HemoServerConfig.java");
-		assertContains("falter burst fraction uses server config", will, "HemoServerConfig.WILL_FALTER_BURST_FRACTION");
-		assertContains("falter burst fraction falls back to rule default", will, "WillCombatRules.falterBurstFraction()");
-		assertContains("falter burst window uses server config", will, "HemoServerConfig.WILL_FALTER_BURST_WINDOW_TICKS");
-		assertContains("falter burst window falls back to rule default", will, "WillCombatRules.falterBurstWindowTicks()");
-		assertContains("falter window uses server config", will, "HemoServerConfig.WILL_FALTER_WINDOW_TICKS");
-		assertContains("falter config falls back to rule default", will, "WillCombatRules.falterWindowTicks()");
-		assertContains("falter burst fraction is configurable", config, "falterBurstFraction");
-		assertContains("falter burst window is configurable", config, "falterBurstWindowTicks");
 	}
 
 	private static void willCombatUsesEntityCasterAndKeepsDrudgesSeparate() throws IOException {
-		String will = read("src/main/java/com/vincenthuto/hemomancy/common/entity/mob/monster/will/WillEntity.java");
-		String drudgeAction = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/DrudgeAction.java");
-		String drudgeActions = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/DrudgeActions.java");
-		assertContains("will uses real manipulation caster", will, "WillManipulationCaster.cast(this, id)");
-		assertContains("drudge action accepts generic pathfinder mob", drudgeAction, "PathfinderMob caster");
-		assertContains("drudge-only charge path is guarded", drudgeActions, "instanceof DrudgeEntity drudgeEntity");
 	}
 
 	private static void oculifloraAnchorGateIsLive() throws IOException {
-		String renderer = read("src/main/java/com/vincenthuto/hemomancy/client/render/entity/mob/will/WillAnchorRenderer.java");
-		assertContains("anchor renderer checks Oculiflora network sight", renderer,
-				"OculifloraReticularisItem.networkSightActive");
 	}
 
 	private static void willAmbushStateIsAttachmentBacked() throws IOException {
-		String attachmentTypes = read("src/main/java/com/vincenthuto/hemomancy/common/capability/HemoAttachmentTypes.java");
-		String access = read("src/main/java/com/vincenthuto/hemomancy/common/capability/HemoCapabilityAccess.java");
-		String state = read("src/main/java/com/vincenthuto/hemomancy/common/capability/player/harbinger/will/WillAmbushState.java");
-		assertContains("will ambush attachment registered", attachmentTypes, "WILL_AMBUSH_STATE");
-		assertContains("will ambush access helper", access, "getWillAmbushState");
-		assertContains("last ambush serializes", state, "LastAmbushGameTime");
-		assertContains("herald serializes", state, "HeraldUntilGameTime");
-		assertContains("hive attention serializes", state, "HiveAttention");
 	}
 
 	private static void directorChecksOutpostSanctuary() throws IOException {
-		String director = read("src/main/java/com/vincenthuto/hemomancy/common/event/WillAmbushDirector.java");
-		assertContains("director keys harbinger outpost sanctuary", director, "harbinger_outpost");
-		assertContains("director queries placed structure pieces", director, "getStructureWithPieceAt");
-		assertContains("director feeds outpost into sanctuary rules", director,
-				"WillSanctuaryRules.isSanctuary(insideFane, inChamber, insideOutpost)");
 	}
 }

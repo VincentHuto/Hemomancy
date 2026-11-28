@@ -91,7 +91,7 @@ public class ThelemicMemoryTinctureItem extends Item {
             state.learnAndAddReserve(memory, ThelemicMemoryPrimingRules.TICKS_PER_DOSE);
             var known = HemoCapabilityAccess.getKnownManipulations(player);
                             MemoryEquipRules.autoEquipThelemicMemory(known.getEquippedManipNames(), memory,
-                                    ManipSlotHelper.getMaxSlots(player));
+                                    com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipSlotHelper.getMaxSlots(player));
             				MnemonicReliquaryProgression.onCapacityChanged(player, known);
                             KnownManipulationEvents.syncPlayerEvent(player);
             ThelemicMemoryEvents.sync(player);

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.client.model.entity.mob.monster;
 
+import com.vincenthuto.hemomancy.common.util.HemoEasing;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.common.entity.mob.monster.ExcoriatedEntity;
@@ -75,13 +76,13 @@ public final class ExcoriatedModel extends HierarchicalModel<ExcoriatedEntity> {
               boolean wading, boolean clotted, float deathTime) {
         root.getAllParts().forEach(ModelPart::resetPose);
         float ready = switch (state) {
-            case ExcoriatedEntity.DRAW -> smooth(time / 8);
-            case ExcoriatedEntity.FIRE -> 1 - smooth((time - 2) / 6);
+            case ExcoriatedEntity.DRAW -> HemoEasing.smoothstep(time / 8);
+            case ExcoriatedEntity.FIRE -> 1 - HemoEasing.smoothstep((time - 2) / 6);
             default -> 0;
         };
         float rear = switch (state) {
-            case ExcoriatedEntity.REAR -> smooth(time / 20);
-            case ExcoriatedEntity.BREATH -> 1 - smooth(time / 12);
+            case ExcoriatedEntity.REAR -> HemoEasing.smoothstep(time / 20);
+            case ExcoriatedEntity.BREATH -> 1 - HemoEasing.smoothstep(time / 12);
             default -> 0;
         };
         float stride = amount * (clotted ? .22F : wading ? .37F : .56F) * (1 - rear);
@@ -105,7 +106,7 @@ public final class ExcoriatedModel extends HierarchicalModel<ExcoriatedEntity> {
             torso.xRot += .13F;
             head.xRot += .22F;
         }
-        float collapse = smooth(deathTime / 12);
+        float collapse = HemoEasing.smoothstep(deathTime / 12);
         torso.xRot += collapse * .28F;
         head.xRot += collapse * .62F;
         animateArms(ready, state, time, age, cycle, stride);
@@ -125,8 +126,8 @@ public final class ExcoriatedModel extends HierarchicalModel<ExcoriatedEntity> {
         blend(bow, lowBow, new Quaternionf().rotationX(-recoil), ready);
 
         float draw = switch (state) {
-            case ExcoriatedEntity.DRAW -> smooth((time - 4) / 16);
-            case ExcoriatedEntity.FIRE -> 1 - smooth(time / 2.25F);
+            case ExcoriatedEntity.DRAW -> HemoEasing.smoothstep((time - 4) / 16);
+            case ExcoriatedEntity.FIRE -> 1 - HemoEasing.smoothstep(time / 2.25F);
             default -> 0;
         };
         Vector3f relaxed = new Vector3f(TOP_TIP).lerp(BOTTOM_TIP, .5F);
@@ -139,7 +140,7 @@ public final class ExcoriatedModel extends HierarchicalModel<ExcoriatedEntity> {
         arrow.setPos(nock.x, nock.y, nock.z);
         arrow.visible = state == ExcoriatedEntity.DRAW && ready >= .72F;
 
-        float handWeight = smooth(ready);
+        float handWeight = HemoEasing.smoothstep(ready);
         Vector3f handTarget = transform(nock, leftArm, leftForearm, bow);
         Quaternionf rightRest = aiming(upperBind, new Vector3f(-.42F, 1, .14F - sway));
         Quaternionf rightForeRest = aiming(lowerBind,
@@ -194,11 +195,6 @@ public final class ExcoriatedModel extends HierarchicalModel<ExcoriatedEntity> {
             lower.xRot = -lift * (wading ? 1.15F : .64F) + rear * .82F;
             hoof.xRot = -lower.xRot * .37F;
         }
-    }
-
-    private static float smooth(float value) {
-        float t = Mth.clamp(value, 0, 1);
-        return t * t * (3 - 2 * t);
     }
 
     private static Vector3f bowPoint(float x, float y, float z) {

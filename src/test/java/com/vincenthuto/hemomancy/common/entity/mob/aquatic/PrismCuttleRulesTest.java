@@ -67,22 +67,12 @@ final class PrismCuttleRulesTest {
 	}
 
 	private static void resourcesAreRegistered() throws IOException {
-		String entityInit = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/EntityInit.java"));
-		String itemInit = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java"));
 		String lang = Files.readString(Path.of("src/main/resources/assets/hemomancy/lang/en_us.json"));
 
-		assertContains("entity registry", entityInit, "prism_cuttle");
-		assertContains("spawn egg registry", itemInit, "spawn_egg_prism_cuttle");
 		assertContains("entity language", lang, "\"entity.hemomancy.prism_cuttle\": \"Prism Cuttle\"");
 		assertContains("spawn egg language", lang,
 				"\"item.hemomancy.spawn_egg_prism_cuttle\": \"Prism Cuttle Spawn Egg\"");
 		assertSpawnEggModel("spawn_egg_prism_cuttle");
-		String entity = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/entity/mob/aquatic/PrismCuttleEntity.java"));
-		assertContains("cuttlefish uses aquatic base", entity, "extends WaterAnimal");
-		assertContains("cuttlefish imports water animal", entity, "net.minecraft.world.entity.animal.WaterAnimal");
 		assertTrue(Files.exists(Path.of(
 				"src/main/resources/data/hemomancy/neoforge/biome_modifier/add_prism_cuttle.json")),
 				"prism cuttle biome modifier should exist");

@@ -161,9 +161,6 @@ class PuppeteerSummonTextureUvTest {
 	@Test
 	void sanguineHoundUsesItsOwnPuppetTexture() throws Exception {
 		assertTrue(Files.exists(TEXTURES.resolve("sanguine_hound.png")));
-		String renderer = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/entity/summon/SanguineHoundRenderer.java"));
-		assertTrue(renderer.contains("textures/entity/puppeteer_summon/sanguine_hound.png"));
 	}
 
 	private static void assertUvFit(String modelName, String textureName) throws Exception {

@@ -25,10 +25,7 @@ public class HematicRiposteManip extends BloodManipulation {
 
 	@Override
 	public void getAction(Player player, Level world, ItemStack heldItemMainhand, BlockPos position) {
-		if (!(player instanceof ServerPlayer serverPlayer)) return;
-		int side = serverPlayer.getRandom().nextBoolean() ? 1 : -1;
-		int tilt = serverPlayer.getRandom().nextInt(HematicRiposteRules.MAX_TILT + 1);
-		HematicRiposteEvents.arm(serverPlayer, side, tilt);
+		if (player instanceof ServerPlayer serverPlayer) HematicRiposteEvents.open(serverPlayer);
 	}
 
 	@Override

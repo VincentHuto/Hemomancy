@@ -238,6 +238,14 @@ public final class PlaythroughClock {
 	 */
 	/** Past this many blocks from the eye a rite target is walked up to before projecting (Projection reaches 5.5). */
 	private static final double WALK_IN_RANGE = 5.0D;
+	/**
+	 * A seeded rite waits to be planted until a player the level ticks (one in its entity storage, as after a real
+	 * Chamber round trip) has a {@code tickCount} that is a multiple of this. That clock drives the player's periodic
+	 * work (blood regeneration every 20 ticks, set and charm pulses) and how many level ticks pass before a rite
+	 * depends on chunk loading, so without the wait the same seeded ordeal plays out differently. A captured player the
+	 * level does not tick keeps {@code tickCount} 0 and never waits.
+	 */
+	private static final int LIVING_CLOCK_PHASE = 1200;
 
 	public static Step rite(PlaythroughPlayer player, BlockPos focusPos, RitePlan plan) {
 		GameTestHelper helper = player.helper();
@@ -255,6 +263,23 @@ public final class PlaythroughClock {
 			private java.util.Map<BlockPos, net.minecraft.world.level.block.Block> ground;
 			private int groundNotes;
 			private ActiveCardinalRite lastRite;
+			private int waited;
+
+			/** Whether the level ticks the player itself (after a real round trip it holds them in its entity storage). */
+			private boolean ticking() {
+				return riteLevel().getEntity(player.uuid()) == player.player();
+			}
+
+			/**
+			 * The level the rite was planted in. A Chamber ordeal takes the player to another level while the rite runs
+			 * on, so the rite is read here, never from wherever the player stands.
+			 */
+			private net.minecraft.server.level.ServerLevel riteLevel;
+
+			private net.minecraft.server.level.ServerLevel riteLevel() {
+				if (riteLevel == null) riteLevel = player.player().serverLevel();
+				return riteLevel;
+			}
 
 			/**
 			 * Diagnostic: the blocks round the focus when the rite starts, so a floor disturbed while the rite runs is
@@ -262,7 +287,7 @@ public final class PlaythroughClock {
 			 * Vascular Mending floor).
 			 */
 			private void watchGround(ActiveCardinalRite rite, int ticks) {
-				var level = player.player().serverLevel();
+				var level = riteLevel();
 				BlockPos centre = rite.getCenterPos();
 				if (ground == null) {
 					ground = new java.util.HashMap<>();
@@ -292,18 +317,50 @@ public final class PlaythroughClock {
 				projecting = false;
 			}
 
+			private final java.util.Set<java.util.UUID> seeded = new java.util.HashSet<>();
+
+			/**
+			 * Seeds the random of every creature that appears round the rite (its threats, what they summon, the
+			 * daemon, a helper) the first tick it is seen; the ordeal spawns after the level's entities have ticked, so
+			 * that is before their first tick. The seed comes from the plan, the wave, the kind and the offset from the
+			 * centre: never from a UUID or a set's order, which differ from run to run.
+			 *
+			 * <p>Then the next entity id is made even. Vanilla runs a mob's full goal pass only on ticks where
+			 * {@code tickCount + id} is even ({@code Mob.serverAiStep}), and the id is a server-wide counter: without
+			 * this a wave's Wills start on one beat in one run and the other beat in the next, and hit on different
+			 * ticks. Two throwaway Markers (never added to the level) are enough to set the parity.
+			 */
+			private void seedNewEntities(ActiveCardinalRite rite) {
+				var level = riteLevel();
+				net.minecraft.world.phys.AABB around = new net.minecraft.world.phys.AABB(rite.getCenterPos())
+						.inflate(rite.getRiteSize() / 2.0D + 16.0D);
+				for (Entity entity : level.getEntities((Entity) null, around, e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+					if (!seeded.add(entity.getUUID())) continue;
+					BlockPos offset = entity.blockPosition().subtract(rite.getCenterPos());
+					long kind = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).hashCode();
+					entity.getRandom().setSeed(plan.seed() ^ (31L * rite.getCurrentWave() + offset.asLong()) ^ (kind << 32));
+				}
+				Entity marker = net.minecraft.world.entity.EntityType.MARKER.create(level);
+				if (marker != null && (marker.getId() & 1) == 0) net.minecraft.world.entity.EntityType.MARKER.create(level);
+			}
+
 			@Override
 			public boolean tick(int ticks) {
-				CardinalRiteSavedData saved = CardinalRiteSavedData.get(player.player().serverLevel());
+				CardinalRiteSavedData saved = CardinalRiteSavedData.get(riteLevel());
 				if (!planted && !plan.plant()) {
 					planted = true;
 					probe = Outcome.begin(player, null, "rite at " + focusPos.toShortString() + " (taken up)");
+				}
+				if (!planted && plan.seed() != null && ticking() && player.player().tickCount % LIVING_CLOCK_PHASE != 0) {
+					waited++; // the level's own player clock is brought to the same phase every run
+					return false;
 				}
 				if (!planted) {
 					planted = true;
 					probe = Outcome.begin(player, null, "rite at " + focusPos.toShortString());
 					helper.assertTrue(player.player().getMainHandItem().is(ItemInit.living_staff.get()),
 							"the player holds a Living Staff to plant on the focus");
+					if (plan.seed() != null) player.player().getRandom().setSeed(plan.seed());
 					Outcome use = player.useOn(focusPos);
 					helper.assertTrue(saved.getRite(player.uuid()) != null,
 							"planting the Staff starts a rite at " + focusPos.toShortString() + "; " + use.describe());
@@ -317,6 +374,7 @@ public final class PlaythroughClock {
 					return true;
 				}
 				lastRite = rite;
+				if (plan.seed() != null) seedNewEntities(rite);
 				if (plan.pauseWhen().getAsBoolean()) {
 					release();
 					probe.finish();
@@ -325,8 +383,8 @@ public final class PlaythroughClock {
 				watchGround(rite, ticks);
 				CardinalRiteRecipe recipe = CardinalRiteRecipe.getRiteByLocation(player.player().level(), rite.getRecipeId());
 				if (limit <= 0) limit = PlaythroughRites.defaultTicks(recipe);
-				if (ticks > limit) {
-					HumanitySpriteEntity daemon = HumanitySpriteEntity.findBoundToRite(player.player().serverLevel(),
+				if (ticks - waited > limit) {
+					HumanitySpriteEntity daemon = HumanitySpriteEntity.findBoundToRite(riteLevel(),
 							player.uuid(), rite.getCenterPos());
 					helper.fail("The rite at " + focusPos.toShortString() + " is still running after " + limit
 							+ " ticks, phase " + rite.getPhase() + " (anchors consecrated=" + rite.areAnchorsConsecrated()
@@ -392,7 +450,7 @@ public final class PlaythroughClock {
 				}
 				if (aim == null) aim = extraAim.apply(rite, recipe);
 				if (aim == null) {
-					HumanitySpriteEntity daemon = HumanitySpriteEntity.findBoundToRite(player.player().serverLevel(),
+					HumanitySpriteEntity daemon = HumanitySpriteEntity.findBoundToRite(riteLevel(),
 							player.uuid(), rite.getCenterPos());
 					aim = daemon == null ? null : daemon.position();
 				}
@@ -447,7 +505,10 @@ public final class PlaythroughClock {
 				rite.getWaveDeck().get(rite.getCurrentWave())) == CardinalRiteWaveRules.Objective.DEFEAT;
 	}
 
-	/** The live rite threat nearest the player, or null. */
+	/**
+	 * The live rite threat nearest the player, or null. A tie goes to the lower x, then z: the threat set's order changes
+	 * from run to run.
+	 */
 	private static Entity nearestThreat(PlaythroughPlayer player, ActiveCardinalRite rite) {
 		var level = player.player().serverLevel();
 		Entity nearest = null;
@@ -456,7 +517,8 @@ public final class PlaythroughClock {
 			Entity entity = level.getEntity(id);
 			if (entity == null || !entity.isAlive()) continue;
 			double distance = entity.distanceToSqr(player.player());
-			if (distance < best) {
+			if (distance < best || (distance == best && (entity.getX() < nearest.getX()
+					|| (entity.getX() == nearest.getX() && entity.getZ() < nearest.getZ())))) {
 				best = distance;
 				nearest = entity;
 			}
@@ -504,7 +566,8 @@ public final class PlaythroughClock {
 	}
 
 	private static void clearRite(PlaythroughPlayer player) {
-		var level = player.player().serverLevel();
+		// The rite stands in the test's level even when an ordeal has the player elsewhere.
+		var level = player.helper().getLevel();
 		CardinalRiteSavedData saved = CardinalRiteSavedData.get(level);
 		ActiveCardinalRite rite = saved.getRite(player.uuid());
 		if (rite == null) return;

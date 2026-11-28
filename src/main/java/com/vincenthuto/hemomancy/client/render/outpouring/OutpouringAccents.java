@@ -14,6 +14,8 @@ import java.util.List;
 final class OutpouringAccents {
     /** Ticks between Ductilis strikes; one branching tree per strike rather than a spray of separate bolts. */
     static final int BOLT_EVERY = 4;
+    /** Flammeus's licks are not born closer than this to a first-person eye. */
+    private static final double EYE_CLEAR = 1.6D;
 
     private OutpouringAccents() {}
 
@@ -28,11 +30,17 @@ final class OutpouringAccents {
             case FLAMMEUS -> {
                 for (int i = 0; i < exitCount; i++) {
                     Vec3 at = point(exits, i), out = point(outward, i);
+                    // A lick born at the eye's own arm in first person rises through the middle of the view as a wall of
+                    // fire over whatever the cast is doing; the caster sees their arm's fire only from a step off.
+                    if (atTheEye(at)) continue;
                     if (now % (2L * every) == 0) OutpouringBrushes.lick(at, out.scale(.04).add(0, .07, 0), (int) now + i, 14, .12 + .03 * rank);
                     if (burst) OutpouringBrushes.flames(at, out, Math.min(10, (4 + 2 * rank) / every), false);
                 }
             }
             case CONGEATIO -> {
+                // The frost powder swells to a block wide where the drops land a step ahead: from the caster's own eye
+                // it is a wall of grey blocks over the view, so the caster sees it only from a step off.
+                if (ownView(cast)) break;
                 for (int i = 0; i < Math.min(3, contacts.size()); i++) {
                     var c = contacts.get(i);
                     OutpouringBrushes.frost(new Vec3(c.hx(), c.hy(), c.hz()), OutpouringGeometry.faceNormal(c.face()).scale(.02), 2, true);
@@ -123,6 +131,19 @@ final class OutpouringAccents {
         }
         cast.sparks.clear();
         cast.lastBolt = now;
+    }
+
+    /** Whether {@code at} is within {@link #EYE_CLEAR} of a first-person camera. */
+    private static boolean atTheEye(Vec3 at) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (!mc.options.getCameraType().isFirstPerson()) return false;
+        return mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(at) < EYE_CLEAR * EYE_CLEAR;
+    }
+
+    /** Whether {@code cast} is this client's own, seen in first person. */
+    private static boolean ownView(OutpouringTracker.Cast cast) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        return mc.player != null && cast.player.equals(mc.player.getUUID()) && mc.options.getCameraType().isFirstPerson();
     }
 
     private static Vec3 point(double[] xyz, int i) { return new Vec3(xyz[i * 3], xyz[i * 3 + 1], xyz[i * 3 + 2]); }

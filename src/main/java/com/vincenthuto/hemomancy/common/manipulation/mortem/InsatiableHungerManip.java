@@ -36,6 +36,11 @@ public class InsatiableHungerManip extends BloodManipulation {
 	}
 
 	private static LivingEntity target(Player player) {
+		// The Hunger's bite (blood moveset, stage 3) casts this at the body its tether snapped to, never the nearest.
+		if (MortemAim.aiming()) {
+			LivingEntity aimed = MortemAim.current();
+			return aimed != null && ManipulationCombatHelper.canHarm(player, aimed) ? aimed : null;
+		}
 		double range = BASE_RANGE * SkillPointHelper.getSanguineReachMultiplier(player);
 		return player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range),
 						entity -> ManipulationCombatHelper.canHarm(player, entity) && ManipulationCombatHelper.visible(player, entity)

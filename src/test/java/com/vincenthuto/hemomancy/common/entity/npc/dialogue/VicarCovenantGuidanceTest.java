@@ -1,11 +1,14 @@
 package com.vincenthuto.hemomancy.common.entity.npc.dialogue;
 
+import com.vincenthuto.hemomancy.support.EnglishText;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class VicarCovenantGuidanceTest {
     @Test
@@ -68,5 +71,25 @@ class VicarCovenantGuidanceTest {
             boolean faneComplete, boolean chamberReturned, boolean throneBound, boolean vigilComplete) {
         return HarbingerVicarDialogueTrees.withCovenantGuidance(base, degree, foundedBloodline,
                 faneComplete, chamberReturned, throneBound, vigilComplete).getNode("degree_hint").lines();
+    }
+
+    /**
+     * NQ-10-5 A (2026-11-25): only successors are summoned, so the Vigil's teachers say who may help (a member of the
+     * line or a successor), that the outpost's people stay at the outpost, and what a player working alone needs.
+     */
+    @Test
+    void vigilLinesNameSuccessorsAndKeepTheOutpostWhole() {
+        for (String key : List.of("hemomancy.vicar.covenant.complete_vigil", "hemomancy.monolith.counsel.complete_vigil")) {
+            String line = EnglishText.of(key);
+            String lower = line.toLowerCase(java.util.Locale.ROOT);
+            assertTrue(lower.contains("successor") && lower.contains("member"), key + " names who helps: " + line);
+            assertTrue(lower.contains("outpost") && lower.contains("alone"), key + " keeps the outpost and warns a solo player: " + line);
+            assertFalse(lower.contains("summon") || lower.contains("recruited") || lower.contains("ancestral ledger"),
+                    key + " promises no summoned outpost Harbinger: " + line);
+        }
+        assertTrue(EnglishText.of("hemomancy.vicar.covenant.perform_bloodline_rite").contains("successor"),
+                "the fifth-Degree step warns a solo player before the Vigil");
+        assertTrue(EnglishText.of("message.hemomancy.cardinal_rite_interaction_handler.required_bloodline_helpers_must_take_their")
+                .startsWith("%s of %s"), "the seal refusal counts the helpers a player still lacks");
     }
 }

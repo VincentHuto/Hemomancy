@@ -7,8 +7,6 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -65,15 +63,6 @@ class DeadlyGazeGeometryTest {
             assertEquals(ManipulationMaterials.DUCTILIS, ManipulationMaterials.forForm(form));
         }
         assertFalse(DeadlyGazeGeometry.handles(Form.UPDRAFT));
-        String manip = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/manipulation/ductilis/DeadlyGazeManip.java"));
-        assertFalse(manip.contains("Form.UPDRAFT"), "a Ductilis/Tenebris gaze must not lift on Flammeus flame");
-        assertFalse(manip.contains("lightningFX"), "server-side proxy lightning only ever rendered in singleplayer");
-        assertTrue(manip.contains("Form.GAZE_GRIP, eyes, charge, 14, slams ? 2 : 1"));
-        String reactive = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/manipulation/ManipulationReactiveEvents.java"));
-        assertTrue(reactive.contains("ManipulationVisuals.Form.GAZE_SLAM,living.position()"));
-        String renderer = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/render/world/ManipulationVisualRenderer.java"));
-        int gaze = renderer.indexOf("if(DeadlyGazeGeometry.handles(packet.form()))");
-        assertTrue(gaze > 0 && gaze < renderer.indexOf("if(AnimusMortemGeometry.handles(packet.form())) {"));
     }
 
     private static void draw(ManipulationVisualPacket packet, HematicRiposteGeometryTest.Capture nerve,

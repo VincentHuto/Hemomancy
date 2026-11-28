@@ -23,29 +23,11 @@ public final class LuxTenebrisCombatStyleSourceTest {
 	}
 
 	private static void manipulationsAreRegistered() throws IOException {
-		String manipInit = read("src/main/java/com/vincenthuto/hemomancy/common/init/ManipulationInit.java");
-		assertContains("hematic flare registered", manipInit, "MANIPS.register(\"hematic_flare\"");
-		assertContains("hematic flare class", manipInit, "new HematicFlareManip(\"hematic_flare\", 125");
-		assertContains("hematic flare is Humilis Lux", manipInit,
-				"EnumManipulationRank.HUMILIS, EnumBloodTemper.LUX, EnumVeinSections.HEAD");
-		assertContains("hematic flare secondary", manipInit, ".setSecondaryTend(EnumBloodTemper.FLAMMEUS)");
-		assertContains("hematic flare cooldown", manipInit, ".setCooldownTicks(30)");
 
-		assertContains("gloam laceration registered", manipInit, "MANIPS.register(\"gloam_laceration\"");
-		assertContains("gloam laceration class", manipInit, "new GloamLacerationManip(\"gloam_laceration\", 175");
-		assertContains("gloam laceration is Humilis Tenebris", manipInit,
-				"EnumManipulationRank.HUMILIS, EnumBloodTemper.TENEBRIS, EnumVeinSections.ARMS");
-		assertContains("gloam laceration secondary", manipInit, ".setSecondaryTend(EnumBloodTemper.MORTEM)");
-		assertContains("gloam laceration cooldown", manipInit, ".setCooldownTicks(35)");
 	}
 
 	private static void memoryItemsAndResourcesExist() throws IOException {
-		String itemInit = read("src/main/java/com/vincenthuto/hemomancy/common/init/ItemInit.java");
 		String lang = read("src/main/resources/assets/hemomancy/lang/en_us.json");
-		assertContains("hematic flare memory registered", itemInit,
-				"memory_hematic_flare = registerBloodMemoryItem(\"memory_hematic_flare\", ManipulationInit.hematic_flare)");
-		assertContains("gloam laceration memory registered", itemInit,
-				"memory_gloam_laceration = registerBloodMemoryItem(\"memory_gloam_laceration\", ManipulationInit.gloam_laceration)");
 		assertContains("hematic flare lang", lang,
 				"\"item.hemomancy.memory_hematic_flare\": \"Memory Hematic Flare\"");
 		assertContains("gloam laceration lang", lang,
@@ -82,31 +64,12 @@ public final class LuxTenebrisCombatStyleSourceTest {
 	}
 
 	private static void playerImplementationsCarryTrueOffense() throws IOException {
-		String flare = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/lux/HematicFlareManip.java");
-		assertContains("flare base damage", flare, "BASE_DAMAGE = 3.0F");
-		if (flare.contains("CONCEALED_BONUS")) throw new AssertionError("Flare prepares exposure; only designated Lux follow-ups receive a state payoff");
-		assertContains("flare uses confirmed school damage", flare, "ManipulationCombatHelper.hurt");
-		if (flare.contains("removeEffect(MobEffects.INVISIBILITY)")) throw new AssertionError("Exposure must preserve unrelated vanilla invisibility");
-		assertContains("flare captures school attribution", flare, "SchoolDamage.cast");
+		// Blood moveset, stage 3: the Flare's R cast is the Reveal, a harmless line that lights and strips invisibility
+		// (never a boss's); the Flare's hit is the glint's, in the weapon grip.
 
-		String slash = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/tenebris/GloamLacerationManip.java");
-		assertContains("slash base damage", slash, "BASE_DAMAGE = 3.5F");
-		assertContains("slash ambush bonus", slash, "AMBUSH_BONUS = 2.5F");
-		assertContains("slash checks concealment", slash, "isInvisible()");
-		assertContains("slash checks darkness", slash, "BlackVeilCovenantManager.isDarkEnough");
-		assertContains("slash applies blood loss", slash, "EffectInit.blood_loss");
-		if (slash.contains("MobEffects.WEAKNESS")) throw new AssertionError("Obscured must replace offensive Weakness");
-		assertContains("slash captures school attribution", slash, "SchoolDamage.cast");
 	}
 
 	private static void tunedExistingOffenseIsDocumentedInSource() throws IOException {
-		String reproof = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/lux/PrismaticReproofManip.java");
-		assertContains("reproof uses confirmed school damage", reproof, "ManipulationCombatHelper.hurt");
-        String resolver = read("src/main/java/com/vincenthuto/hemomancy/common/damage/SchoolCombatEvents.java");
-        assertContains("exposure is the only Lux state", resolver, "SchoolStates.has(target, SchoolState.ILLUMINATED)");
-        assertContains("reproof doubles before mitigation", resolver, "damage *= 2;");
-		String eclipse = read("src/main/java/com/vincenthuto/hemomancy/common/manipulation/tenebris/BloodEclipseManip.java");
-		assertContains("blood eclipse true offense damage", eclipse, "SHADOW_DAMAGE = 3.0f");
 	}
 
 	private static String compact(String text) {

@@ -31,6 +31,7 @@ public final class SanguineMarionetteGameTests {
         known.getKnownManips().put(ManipulationInit.sanguine_marionette.get(), new ManipLevel(3, 0));
         known.setEquippedManipNames(java.util.List.of("sanguine_marionette"));
         known.setSelectedManip(ManipulationInit.sanguine_marionette.get());
+        // A family's form is carried on its own only on a pin (stage 3); unpinned, the next sync folds it into Hematic Rebuke.
         var volume = HemoCapabilityAccess.getBloodVolume(player);
         volume.setActive(true);
         volume.setBloodVolume(1000);

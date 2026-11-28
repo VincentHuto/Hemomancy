@@ -15,21 +15,30 @@ search phrases; it is a dated snapshot and is not edited.
   `ManipulationCastSounds.CAST_EVENTS` and registered as `SoundInit.MANIPULATION_CAST`. `ManipulationCastSounds` plays it for player casts (the ids in `PLAYER_CASTS`; the rest
   sound from their own code) and `EntityCasts` plays it for a Will's or Vesper's cast, through `playEntityCast`. In
   `sounds.json` each event aliases the vanilla cue it used before, with that cue's volume and pitch, so a sourced file
-  replaces the cue with a data change only. All share the subtitle `subtitle.hemomancy.manipulation.cast`.
+  replaces the cue with a data change only. Since the blood moveset's batch A (2026-11-26) five cast events play a
+  sourced file (`hematic_tide`, `hematic_slab`, `cauterizing_rebuke`, `glacial_course`, `ferric_recoil`), and since its
+  batch B the same day four more (`saltatory_conduction`, `specular_pane`, `dead_pledge`, `gravewalk`), nine in all; each
+  is listed in `ManipulationCastSoundsTest.SOURCED`, which every other event's vanilla alias is still checked against. All share
+  the subtitle `subtitle.hemomancy.manipulation.cast`.
   `ManipulationCastSoundsTest` and `EntityCastGuardrailTest` pin this.
 - **Credits.** [SOUND_CREDITS.md](SOUND_CREDITS.md) has one row per file under `assets/hemomancy/sounds/`.
   `SoundCreditsTest` fails on a file with no row, a row with no file, or a sourced row with no allowed licence.
 - **Audit tools.** `tools/sound_audit/` (local, untracked): `inventory.py` rebuilds the raw inventory,
-  `render.py` the audit files, `candidates/audition.html` plays the 763 CC0 candidate clips.
+  `render.py` the audit files. The candidates come from the purchased Gamemaster Audio Pro Sound Collection in
+  `game_audio_pro/` (gitignored, never committed): `gap_index.py` groups its wavs into name families
+  (`gap/families.txt`), `gap/match_*.json` holds the matched families per priority 1 event, and `gap_audition.py`
+  builds `gap/audition.html` (the area list) and one `gap/audition_<area>.html` page per audit area; they play the library files in place, share one store of picks and export `gap_picks.json`. The older Freesound
+  pull (`pull_candidates.py`, `candidates/audition.html`) is kept for the library's gaps.
 - `removed_assets/` (untracked) keeps every file a sound change replaced, under its old path.
 
 ## Sourcing routine
 
 1. Re-run `python tools/sound_audit/inventory.py`, so the audit rows point at today's lines.
-2. Take the owner's pick for the event (UN-44, from `audition.html`). Only Freesound CC0 and Sonniss GDC files may go
-   in (UN-18).
-3. Fetch the original file. A Sonniss file is always edited before it goes in (trimmed, layered or processed), never
-   committed raw, because the repository is public.
+2. Take the owner's pick for the event (UN-44, from `gap/audition.html`, saved as `gap_picks.json`). Game Audio Pro is
+   the source; a Freesound CC0 or Sonniss GDC file comes in only where the library has nothing that fits (UN-18, as
+   amended 2026-11-25).
+3. Work from the original file. A Game Audio Pro or Sonniss file is always edited before it goes in (trimmed, layered
+   or processed), never committed raw, because the repository is public.
 4. Downmix a positional sound to mono OGG Vorbis. Music and non-positional UI may stay stereo.
 5. Trim to the length the moment needs, at the pitch the code plays it (a cue played at pitch 0.6 lasts 1/0.6 times
    its file).
@@ -47,6 +56,11 @@ search phrases; it is a dated snapshot and is not edited.
   bell until its iron file arrives.
 - **UN-18 A (2026-11-14).** Sound files come from Sonniss GDC bundles and Freesound CC0, every file with a credits row.
   Sonniss files go in edited, never raw, because the repo is on GitHub.
+- **UN-18 amended (2026-11-25, owner).** The owner bought the Gamemaster Audio Pro Sound Collection because the
+  Freesound clips were too inconsistent. It is the source for every new sound; Freesound CC0 and Sonniss GDC fill only
+  what it lacks. The library lives in `game_audio_pro/`, is gitignored and is never committed or redistributed; its
+  files go in edited, never raw, with a `Game Audio Pro` credits row naming the library file. Files already shipped
+  from Freesound stay.
 - **UN-14 A (2026-11-14).** Putriciel has no voice. His body gets non-vocal sounds of his own (mould tearing, a sac
   creak). Not built yet (Sound S5).
 - **UN-12 (2026-11-14, accepted default).** One `manipulation.<id>.cast` event per manipulation, read by player casts and
@@ -68,6 +82,8 @@ search phrases; it is a dated snapshot and is not edited.
 ## Calls made without the user
 
 - B35: the shared cast subtitle reads "Blood manipulation cast".
+- 2026-11-25: Game Audio Pro files follow the Sonniss rule (edited, never raw) because the repository is public; the
+  library's licence was not read for this. The matcher skipped the Retro, cartoon, music, announcer and toy folders.
 - B35: the death file is cut to 3.6 s, not 6 s. The code plays it at pitch 0.6, so 3.6 s of file lasts 6 s in game. The
   last 0.8 s fades out.
 - B35: the four thorns of the ring round the plunging spear are silent too; the line's first and last thorn and the
@@ -76,14 +92,49 @@ search phrases; it is a dated snapshot and is not edited.
 - B35: two doubled cues the audit marked as droppable were dropped: the flint-and-steel over Crimson Flame's TNT
   priming (TNT plays its own primed sound) and Umbral Rend's cast-table sweep on top of its own sweep (its own sweep now
   plays `manipulation.umbral_rend.cast`).
+- Blood moveset (2026-11-25): no new sound file. A blocked hit on the blood guard plays Hematic Riposte's parry event
+  (melee) or swat event (a projectile) at volume 0.55 and pitch 0.75 to 0.85, quieter and lower than the parry; the
+  guard's raise is silent. The movement key's rush plays Blood Rush's cast event through `ManipulationCastSounds`.
+  Blood Shot's Mortar-ready cue is vanilla `HONEY_BLOCK_SLIDE` at 0.8, pitch 0.6, a stand-in for the sound pass
+  (BM-10 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)).
 - B35: entity casts that had no sound (Blood Shot, Blood Needle, Deadly Gaze) now play the player's cue; Blood Cloud's
   entity cast plays `manipulation.blood_cloud.cast` (the ghast shot at volume 1) instead of level event 1016 (the ghast
   shot at volume 10).
+- Blood moveset stage 3 (2026-11-26): Hematic Tide's and Hematic Slab's cast events are the first files sourced from Game
+  Audio Pro without an owner pick (no `gap_picks.json` row existed for new events): a wet surge for the tide's release
+  and a heavy wet lift for the slab's raise, edited as their credits rows say. The owner's listen may replace them. The
+  condensed Blood Cloud, the heave and the slab's fall and burst have no sound of their own yet (a play-and-tune row).
+- Blood moveset stage 3 (2026-11-26): Cautery's vent plays a sourced file
+  (`manipulation/cauterizing_rebuke/cast1.ogg`: a flame ignite layered with a fireball sizzle, so the throw and the
+  splash are one sound). No owner pick in `gap_picks.json` covered it; it waits on UN-44's listening like the rest.
+  The Updraft's jet and slam and the vitric seed still play their R casts' vanilla aliases.
+- Blood moveset stage 3 (2026-11-26): Glacial Course's cast is a skate hiss edited from two Game Audio Pro ice slides, at
+  volume 0.8; it plays on the press and on the R cast, never on the paving pulses.
+- Blood moveset stage 3 (Ferric, 2026-11-26): Ferric Recoil's cast event is a Game Audio Pro file, a dull iron thud with a
+  wet tail. The flick plays Blood Needle's cast event at pitch 1.35; the Retort guard's turned blow and repel play Iron
+  Retort's at 0.9 and 0.7; the guard's raise is silent, as the plain block's is.
+- Blood moveset stage 3 (Ductilis, 2026-11-26): Saltatory Conduction's cast event is a Game Audio Pro file, a short high
+  electric crack over a fast swish (volume 0.7, 16 blocks), played on each of the movement key's legs; the pinned R cast
+  sounds once, through the cast path. The arc tap, the sheath, the Current, the Command and the Stare keep their
+  memories' own events and cues.
+- Blood moveset stage 3 (Lux, 2026-11-26): the Specular Pane's cast event is a Game Audio Pro file, a wet glassy stretch
+  (forming shards over a slurp of blood and a leather creak, volume 0.75), no bell or chime, played at the raise. The
+  glint plays Hematic Flare's cast event at pitch 1.6 and the glide Radiant Wake's at 1.2; the Reveal keeps its
+  amethyst alias.
+- Blood moveset stage 3 (Mortem, 2026-11-26): Dead Pledge's cast event is a Game Audio Pro file, a muffled knock into
+  the chest with a tightening leather creak under it; it plays on the held guard's raise and on the R cast, never on a
+  pledged blow or an instalment. Gravewalk's is a soil churn edited from three dirt footsteps; it plays on the key's
+  press and on the R cast. Both at volume 0.8. The reaping cut, the bite, the tether, the wrench and the rise have no
+  sound of their own yet (a play-and-tune row, BM-111).
+- Blood moveset stage 3 (Tenebris, 2026-11-26): no new file. The slip plays Void Shroud's cast event at the caster, the
+  shade step Umbral Step's at the landing, and the back press's Reversal its own cast sound and the Enderman teleport,
+  as its R does. Whether either wants a file of its own waits on UN-44 (BM-115).
 
 ## Open questions
 
 The open sound rows are under Sound in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md): Sound S3 to S6 (the
-work of UN-11, UN-13, UN-14 and UN-18, whose answers are recorded above) and UN-44 (listening to the candidates).
+work of UN-11, UN-13, UN-14 and UN-18, whose answers are recorded above) and UN-44 (listening to the candidates); the
+blood moveset's Mortar-ready stand-in is BM-10.
 
 ## Proof owed and known gaps
 

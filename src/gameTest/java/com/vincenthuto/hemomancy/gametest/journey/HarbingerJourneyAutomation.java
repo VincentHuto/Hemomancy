@@ -357,7 +357,7 @@ public final class HarbingerJourneyAutomation {
 		touchDrop(player, origin, BlockInit.venous_stone.get().asItem());
 		Cow cow = player.serverLevel().getEntitiesOfClass(Cow.class, HemoJourneyFixtures.bounds(origin),
 				entity -> entity.getTags().contains(HemoJourneyFixtures.entityMarker(origin))).getFirst();
-		if (BloodAbsorptionItem.absorbFromTarget(player.serverLevel(), player, cow, 500.0D) <= 0.0D) {
+		if (BloodAbsorptionItem.absorbFromTarget(player.serverLevel(), player, cow, com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.PROOF_ML) <= 0.0D) {
 			throw new IllegalStateException("The practice cow yielded no Blood Absorption proof");
 		}
 	}

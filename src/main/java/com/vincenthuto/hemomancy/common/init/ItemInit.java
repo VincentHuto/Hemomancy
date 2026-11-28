@@ -420,6 +420,8 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> memory_tendon_line = registerBloodMemoryItem("memory_tendon_line", ManipulationInit.tendon_line);
     public static final DeferredHolder<Item, Item> memory_blood_lash = registerBloodMemoryItem("memory_blood_lash", ManipulationInit.blood_lash);
     public static final DeferredHolder<Item, Item> memory_living_land = registerBloodMemoryItem("memory_living_land", ManipulationInit.living_land);
+    public static final DeferredHolder<Item, Item> memory_hematic_tide = registerBloodMemoryItem("memory_hematic_tide", ManipulationInit.hematic_tide);
+    public static final DeferredHolder<Item, Item> memory_hematic_slab = registerBloodMemoryItem("memory_hematic_slab", ManipulationInit.hematic_slab);
     public static final DeferredHolder<Item, Item> memory_venous_cling = registerBloodMemoryItem("memory_venous_cling", ManipulationInit.venous_cling);
     public static final DeferredHolder<Item, Item> memory_blood_aneurysm = registerBloodMemoryItem("memory_blood_aneurysm", ManipulationInit.blood_aneurysm);
     public static final DeferredHolder<Item, Item> memory_blood_rush = registerBloodMemoryItem("memory_blood_rush", ManipulationInit.blood_rush);
@@ -489,6 +491,7 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> memory_ironhearted = registerBloodMemoryItem("memory_ironhearted", ManipulationInit.ironhearted);
     public static final DeferredHolder<Item, Item> memory_sanguine_magnetism = registerBloodMemoryItem("memory_sanguine_magnetism", ManipulationInit.sanguine_magnetism);
     public static final DeferredHolder<Item, Item> memory_lode_draw = registerBloodMemoryItem("memory_lode_draw", ManipulationInit.lode_draw);
+    public static final DeferredHolder<Item, Item> memory_ferric_recoil = registerBloodMemoryItem("memory_ferric_recoil", ManipulationInit.ferric_recoil);
     public static final DeferredHolder<Item, Item> memory_hematic_hewing = registerBloodMemoryItem("memory_hematic_hewing", ManipulationInit.hematic_hewing);
     public static final DeferredHolder<Item, Item> memory_ferric_rampart = registerBloodMemoryItem("memory_ferric_rampart", ManipulationInit.ferric_rampart);
     public static final DeferredHolder<Item, Item> memory_ferric_spikes = registerBloodMemoryItem("memory_ferric_spikes", ManipulationInit.ferric_spikes);
@@ -499,6 +502,7 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> memory_searing_lash = registerBloodMemoryItem("memory_searing_lash", ManipulationInit.searing_lash);
     public static final DeferredHolder<Item, Item> memory_umbral_rend = registerBloodMemoryItem("memory_umbral_rend", ManipulationInit.umbral_rend);
     public static final DeferredHolder<Item, Item> memory_radiant_wake = registerBloodMemoryItem("memory_radiant_wake", ManipulationInit.radiant_wake);
+    public static final DeferredHolder<Item, Item> memory_specular_pane = registerBloodMemoryItem("memory_specular_pane", ManipulationInit.specular_pane);
     public static final DeferredHolder<Item, Item> memory_lodestone_collapse = registerBloodMemoryItem("memory_lodestone_collapse", ManipulationInit.lodestone_collapse);
     public static final DeferredHolder<Item, Item> memory_cruor_javelin = registerBloodMemoryItem("memory_cruor_javelin", ManipulationInit.cruor_javelin);
     public static final DeferredHolder<Item, Item> memory_fruiting_contagion = registerBloodMemoryItem("memory_fruiting_contagion", ManipulationInit.fruiting_contagion);
@@ -507,6 +511,8 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> memory_cryogenic_pulse = registerBloodMemoryItem("memory_cryogenic_pulse", ManipulationInit.cryogenic_pulse);
     public static final DeferredHolder<Item, Item> memory_glacial_rampart = registerBloodMemoryItem("memory_glacial_rampart", ManipulationInit.glacial_rampart);
     public static final DeferredHolder<Item, Item> memory_osseous_bloom = registerBloodMemoryItem("memory_osseous_bloom", ManipulationInit.osseous_bloom);
+    public static final DeferredHolder<Item, Item> memory_glacial_course = registerBloodMemoryItem("memory_glacial_course", ManipulationInit.glacial_course);
+    public static final DeferredHolder<Item, Item> memory_saltatory_conduction = registerBloodMemoryItem("memory_saltatory_conduction", ManipulationInit.saltatory_conduction);
     public static final DeferredHolder<Item, Item> memory_sanguine_ignition = registerBloodMemoryItem("memory_sanguine_ignition", ManipulationInit.sanguine_ignition);
     public static final DeferredHolder<Item, Item> memory_vitric_combustion = registerBloodMemoryItem("memory_vitric_combustion", ManipulationInit.vitric_combustion);
     public static final DeferredHolder<Item, Item> memory_cauterizing_rebuke = registerBloodMemoryItem("memory_cauterizing_rebuke", ManipulationInit.cauterizing_rebuke);
@@ -523,6 +529,8 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> memory_lignum_mortis = registerBloodMemoryItem("memory_lignum_mortis", ManipulationInit.lignum_mortis);
     public static final DeferredHolder<Item, Item> memory_exsanguinate = registerBloodMemoryItem("memory_exsanguinate", ManipulationInit.exsanguinate);
     public static final DeferredHolder<Item, Item> memory_insatiable_hunger = registerBloodMemoryItem("memory_insatiable_hunger", ManipulationInit.insatiable_hunger);
+    public static final DeferredHolder<Item, Item> memory_dead_pledge = registerBloodMemoryItem("memory_dead_pledge", ManipulationInit.dead_pledge);
+    public static final DeferredHolder<Item, Item> memory_gravewalk = registerBloodMemoryItem("memory_gravewalk", ManipulationInit.gravewalk);
     public static final DeferredHolder<Item, Item> memory_grave_debt = registerBloodMemoryItem("memory_grave_debt", ManipulationInit.grave_debt);
     public static final DeferredHolder<Item, Item> memory_blackhearted = registerBloodMemoryItem("memory_blackhearted", ManipulationInit.blackhearted);
     // Saint Canon Memories  imprinted from Sainted Mausoleums via Hallowed Residuum
@@ -614,8 +622,6 @@ public class ItemInit {
             () -> new LivingTorchItem(25f, 1, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredHolder<Item, Item> living_flail = SPECIALITEMS.register("living_flail",
             () -> new LivingFlailItem(25f, 2, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> living_pickaxe = SPECIALITEMS.register("living_pickaxe",
-            () -> new LivingPickaxeItem(25f, -1, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> living_sickle = SPECIALITEMS.register("living_sickle",
             () -> new LivingSickleItem(25f, 2, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> blood_bolt = BASEITEMS.register("blood_bolt",

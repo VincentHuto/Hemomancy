@@ -37,18 +37,18 @@ class SessionStateRegistryTest {
 			"each session ends with its channel, which ManipulationChannelManager clears");
 
 	/** Classes whose logout handler does gameplay work, not session-map cleanup. */
-	private static final Map<String, String> LOGOUT_HANDLERS = Map.of(
-			"common/event/ChamberVisitEvents.java", "returns the player from an interrupted Chamber visit",
-			"common/capability/player/harbinger/morphling/EquippedMorphlingEvents.java", "persists the equipped morphling",
-			"common/event/PossessionEvents.java", "returns a possessing will to its body",
-			"common/item/harbinger/tool/living/LivingStaffWeaponFormEvents.java", "restores the staff's held form",
-			"common/item/harbinger/tool/living/LivingTorchChannelEvents.java", "stops a breathing channel",
-			"common/entity/summon/puppeteer/PuppeteerCommandEvents.java", "rotates the owner's puppet session",
-			"common/manipulation/ductilis/Paralysis.java", "lifts paralysis, as on login, respawn and dimension change",
-			"common/entity/boss/court/KindledChampionTrial.java", "ends a usurpation the challenger left and records the wait",
-			"common/encounter/ordeal/OrdealDirector.java", "ends a Chamber ordeal its caster left, failing the rite",
-			"common/encounter/ordeal/finale/RingmasterFinaleDirector.java",
-			"breaks off the Ringmaster's finale its player left, releasing the real site");
+	private static final Map<String, String> LOGOUT_HANDLERS = Map.ofEntries(
+			Map.entry("common/event/ChamberVisitEvents.java", "returns the player from an interrupted Chamber visit"),
+			Map.entry("common/capability/player/harbinger/morphling/EquippedMorphlingEvents.java", "persists the equipped morphling"),
+			Map.entry("common/event/PossessionEvents.java", "returns a possessing will to its body"),
+			Map.entry("common/item/harbinger/tool/living/LivingStaffWeaponFormEvents.java", "restores the staff's held form"),
+			Map.entry("common/item/harbinger/tool/living/LivingTorchChannelEvents.java", "stops a breathing channel"),
+			Map.entry("common/event/StaffCradleEvents.java", "hands a seated Living Staff back before the player's data is saved"),
+			Map.entry("common/entity/summon/puppeteer/PuppeteerCommandEvents.java", "rotates the owner's puppet session"),
+			Map.entry("common/manipulation/ductilis/Paralysis.java", "lifts paralysis, as on login, respawn and dimension change"),
+			Map.entry("common/entity/boss/court/KindledChampionTrial.java", "ends a usurpation the challenger left and records the wait"),
+			Map.entry("common/encounter/ordeal/OrdealDirector.java", "ends a Chamber ordeal its caster left, failing the rite"),
+			Map.entry("common/encounter/ordeal/finale/RingmasterFinaleDirector.java", "breaks off the Ringmaster's finale its player left, releasing the real site"));
 
 	@Test
 	void everyUuidKeyedCollectionIsRegisteredWithTheHub() throws Exception {

@@ -25,6 +25,17 @@ public interface VerbSculpting {
 	/** Whether this Sculpting takes {@code target}; if not, the plain verb's chain goes on as if nothing were selected. */
 	boolean claims(Player player, VerbTarget target);
 
+	/**
+	 * The narrowed claim used when nothing is selected: whether this Sculpting answers {@code target} unasked (blood
+	 * moveset, stage 2). Only a memory in {@link UnaskedSculptings}' order is asked, and a block that receives blood is
+	 * never taken this way ({@link ReceivesBlood}). Claim only what is unambiguous (wood, ore, a crop, a drop, a furnace,
+	 * water, a creature); a Sculpting that acts on any face claims nothing here and answers only when selected on the radial. Decidable on
+	 * both sides, as {@link #claims} is. Read only by {@link SculptingDispatcher} and {@link UnaskedSculptings}.
+	 */
+	default boolean answersUnasked(Player player, VerbTarget target) {
+		return false;
+	}
+
 	/** One paid pulse. The blood is already paid when this runs; {@code pulse} says how much and how hard to work. */
 	void pulse(ServerPlayer player, VerbTarget target, SculptingPulse pulse);
 
@@ -48,9 +59,30 @@ public interface VerbSculpting {
 	default void end(ServerPlayer player, boolean released) {
 	}
 
+	/**
+	 * Server only: a pulse of this Sculpting was due and was refused (a cast gate, its own {@link #admits}, or blood
+	 * short), once a refusal, after the dispatcher has dealt with the session (a held channel has already ended). A guard
+	 * move that must drop or hand its hold to the plain block on an unpaid pulse does it here
+	 * ({@code GuardService.dropHold}, {@code MovesetHolds.standDown}).
+	 */
+	default void refused(ServerPlayer player) {
+	}
+
 	/** Ticks between pulses. */
 	default int cadence() {
 		return DEFAULT_CADENCE;
+	}
+
+	/**
+	 * Server only: whether a session not yet opened may pay its first pulse now, without waiting out the cadence since
+	 * the player's last pulse of any Sculpting. Only for an opening that is free and works nothing itself (a gesture's
+	 * quick window, whose release casts another memory at that memory's own price and cooldown), so a tap straight
+	 * after another pulse still reaches its release; or for an opening that raises a guard or the move itself, whose
+	 * re-raise its own cooldown or upkeep already prices, so it is up on the tick it is asked for (BM-86: the slab, the
+	 * tide, the sheath, the Retort, the rampart). Every later pulse keeps the cadence.
+	 */
+	default boolean opensAtOnce(ServerPlayer player) {
+		return false;
 	}
 
 	/** The blood one pulse costs before the manipulation cost ledger's multipliers. */
@@ -106,15 +138,16 @@ public interface VerbSculpting {
 	}
 
 	/**
-	 * Whether the attack button means something to this Sculpting while it holds the channel. Read on the client, which
-	 * then sends the press; the server decides in {@link #accent}.
+	 * Whether the attack button means something to this Sculpting while it is held: read on the client, which then sends
+	 * the press, and on the server, which hands the press to any open session whose Sculpting takes it, whether or not it
+	 * holds the channel ({@code SculptingSessions.accent}, blood moveset stage 3); the server decides in {@link #accent}.
 	 */
 	default boolean takesAccent() {
 		return false;
 	}
 
 	/**
-	 * Server only: the attack button went down while this Sculpting held the channel. A strand snaps; a dome of dark ends
+	 * Server only: the attack button went down while this Sculpting's session was open. A strand snaps; a dome of dark ends
 	 * in its flash; an ice hand closes. Returns whether anything was done; a refusal pays nothing.
 	 */
 	default boolean accent(ServerPlayer player) {

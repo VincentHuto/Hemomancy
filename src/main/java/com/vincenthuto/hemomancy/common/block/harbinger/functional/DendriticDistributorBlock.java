@@ -4,7 +4,6 @@ import com.vincenthuto.hemomancy.common.util.ClientBridge;
 import com.mojang.serialization.MapCodec;
 import com.vincenthuto.hemomancy.common.block.shared.ModelShapes;
 import com.vincenthuto.hemomancy.common.block.shared.WaterloggedBlockSupport;
-import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.DendriticDistributorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,8 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -31,18 +28,18 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import javax.annotation.Nullable;
 import java.util.Map;
 
 public class DendriticDistributorBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 	public static final MapCodec<DendriticDistributorBlock> CODEC = simpleCodec(DendriticDistributorBlock::new);
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	/** Stepped plinth, stem, the bouton tray and the selector knob rising behind it. */
+	/** Root bed, trunk and three tiers of the flared dendritic crown. */
 	private static final Map<Direction, VoxelShape> SHAPES = ModelShapes.horizontal(ModelShapes.of(
-			new double[] {2.5, 0, 2.5, 13.5, 2, 13.5}, new double[] {4, 2, 5, 12, 4, 13},
-			new double[] {6.5, 4, 7.5, 9.5, 7, 10.5}, new double[] {2, 7, 3, 14, 10, 11.25},
-			new double[] {6, 10, 7, 10.25, 12, 11.25}, new double[] {6.5, 12, 10.5, 9.5, 16.25, 12.5}));
+			new double[] {1, 0, 2, 15, 3, 14}, new double[] {3, 3, 4, 13, 4.25, 12},
+			new double[] {6.5, 4, 5.5, 10, 11, 10}, new double[] {0, 11, 6, 16, 14.75, 10},
+			new double[] {0.95, 14.75, 6, 15.2, 17.5, 9.5}, new double[] {3.9, 17.5, 6.25, 12.5, 20.35, 9.5},
+			new double[] {7.05, 20.35, 6.36, 9.05, 21.25, 8.36}));
 
 	public DendriticDistributorBlock(Properties properties) {
 		super(properties);
@@ -97,14 +94,6 @@ public class DendriticDistributorBlock extends BaseEntityBlock implements Simple
 	@Override
 	public BlockState rotate(BlockState state, Rotation rot) {
 		return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
-	}
-
-	@Nullable
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level p_153189_, BlockState p_153190_,
-			BlockEntityType<T> p_153191_) {
-		return createTickerHelper(p_153191_, BlockEntityInit.dendritic_distributor.get(),
-				p_153189_.isClientSide ? DendriticDistributorBlockEntity::clientTick
-						: DendriticDistributorBlockEntity::serverTick);
 	}
 
 	private InteractionResult handleUse(Level worldIn, BlockPos pos) {

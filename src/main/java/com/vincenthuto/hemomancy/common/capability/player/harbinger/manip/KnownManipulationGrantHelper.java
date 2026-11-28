@@ -9,6 +9,7 @@ import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationRankGates;
 import com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.ReliquaryPool;
 import com.vincenthuto.hemomancy.common.mission.mnemonist.MnemonicReliquaryProgression;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import net.minecraft.server.level.ServerPlayer;
@@ -126,7 +127,11 @@ public final class KnownManipulationGrantHelper {
 		}
 		known.getKnownManips().put(manipulation, new ManipLevel(0, 0));
 		ManipulationFamilyRegistry.normalizeKnown(known.getKnownManips());
-		boolean equipped = known.equipManip(manipulation.getName(), ManipSlotHelper.getMaxSlots(player));
+		// A learned memory the Reliquary can equip (an R cast, a weapon form, a selection-only tool) joins the radial's pool
+		// while it has room; one with only an unasked tool half works once known and takes no slot (stage 2).
+		MemorySlotRef learned = MemorySlotRef.manipulation(manipulation.getName());
+		boolean equipped = ReliquaryPool.equippable(learned)
+				&& known.equipManip(manipulation.getName(), ManipSlotHelper.getMaxSlots(player));
 		MnemonicReliquaryProgression.onCapacityChanged(player, known);
 		KnownManipulationEvents.syncPlayerEvent(player);
 		LiberKnowledgeHelper.unlockForMemory(player, manipulation);

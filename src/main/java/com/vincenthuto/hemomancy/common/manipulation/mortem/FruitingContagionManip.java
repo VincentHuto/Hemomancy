@@ -77,6 +77,12 @@ public class FruitingContagionManip extends BloodManipulation {
 	}
 
 	private static List<LivingEntity> carriers(Player player, Level world) {
+		// The Hunger's open accent (blood moveset, stage 3) fruits only the body it is aimed at, and only a carrier.
+		if (MortemAim.aiming()) {
+			LivingEntity aimed = MortemAim.current();
+			return aimed != null && ManipulationCombatHelper.canHarm(player, aimed) && SchoolStates.has(aimed, SchoolState.NECROSIS)
+					? List.of(aimed) : List.of();
+		}
 		return ManipulationCombatHelper.hostileTargets(player, world, RADIUS).stream()
 				.filter(target -> target.distanceTo(player) <= RADIUS)
 				.filter(target -> SchoolStates.has(target, SchoolState.NECROSIS))

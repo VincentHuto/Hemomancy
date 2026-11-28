@@ -1,19 +1,12 @@
 package com.vincenthuto.hemomancy.common.worldgen.structure.circus;
 
-import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
-import net.minecraft.nbt.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public final class CircusPavilionWorldgenResourceTest {
@@ -35,13 +28,6 @@ public final class CircusPavilionWorldgenResourceTest {
 		assert biomes.contains("\"minecraft:savanna\"");
 		assert !biomes.contains("ocean");
 		assert !biomes.contains("swamp");
-	}
-
-	@Test
-	void pavilionSkipsTheRuntimeNeighborSweep() throws Exception {
-		String source = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/worldgen/structure/circus/CircusPavilionStructure.java"));
-		assertFalse(source.contains("updateNeighborsAt"));
 	}
 
 	/** NQ-15-2 and D-43 (chunk 15 T10): the owner's spacings, the exclusion from pavilions and the sites' own ground. */

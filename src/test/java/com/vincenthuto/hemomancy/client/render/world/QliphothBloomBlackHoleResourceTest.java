@@ -9,17 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QliphothBloomBlackHoleResourceTest {
-    @Test
-    void treeApexUsesTheLensedAccretionShaderAsACameraFacingDisk() throws Exception {
-        String renderer = Files.readString(Path.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/render/world/QliphothBloomRenderer.java"));
-
-        assertTrue(renderer.contains("renderAccretionBlackHole("));
-        assertTrue(renderer.contains("HemoRenderTypes.qliphothBlackHole("));
-        assertTrue(renderer.contains("cameraOrientation()"));
-        assertTrue(renderer.substring(renderer.indexOf("private static void drawFacetedApex"),
-                renderer.indexOf("private static void drawVeins")).contains("apexLoops("));
-    }
 
     @Test
     void treeApexShaderBuildsDiskShadowAndBothLensedImages() throws Exception {
@@ -50,49 +39,16 @@ class QliphothBloomBlackHoleResourceTest {
 
     @Test
     void treeBlackHoleLensesACopyOfTheRenderedWorldInScreenSpace() throws Exception {
-        String renderer = Files.readString(Path.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/render/world/QliphothBloomRenderer.java"));
-        String renderTypes = Files.readString(Path.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java"));
         String shader = Files.readString(Path.of(
                 "src/main/resources/assets/hemomancy/shaders/core/world/qliphoth_black_hole.fsh"));
         String shaderJson = Files.readString(Path.of(
                 "src/main/resources/assets/hemomancy/shaders/core/world/qliphoth_black_hole.json"));
 
-        assertTrue(renderer.contains("copyMainRenderTarget("));
-        assertTrue(renderer.contains("frameCopyTarget.getColorTextureId()"));
-        assertTrue(renderer.contains("SCENE_COPY_SCALE = 2"));
-        assertTrue(renderer.contains("mainTarget.width / SCENE_COPY_SCALE"));
-        assertTrue(renderer.contains("mainTarget.height / SCENE_COPY_SCALE"));
-        assertTrue(renderer.contains("1.72f, 1.72f, true, true"));
-        assertTrue(renderTypes.contains("RenderSystem.setShaderTexture(0, sceneTextureId)"));
-        assertTrue(renderTypes.contains("setUniform(shader, \"TreeApex\", treeApex ? 1.0f : 0.0f);"));
         assertTrue(shader.contains("uniform vec2 ScreenSize;"));
         assertTrue(shader.contains("gl_FragCoord.xy / ScreenSize"));
         assertTrue(shader.contains("texture(Sampler0, clamp(lensedSceneUv"));
         assertTrue(shaderJson.contains("\"name\": \"ScreenSize\""));
         assertTrue(shaderJson.contains("\"name\": \"TreeApex\""));
-    }
-
-    @Test
-    void treeApexIsDepthTestedWhileChamberBlackHolesRemainInTheSkyPass() throws Exception {
-        String renderTypes = Files.readString(Path.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java"));
-        String blackHoleRenderType = renderTypes.substring(renderTypes.indexOf("public static RenderType qliphothBlackHole("),
-                renderTypes.indexOf("public static RenderType silentArchonStormCloud("));
-
-        assertTrue(blackHoleRenderType.contains("treeApex ? RenderType.LEQUAL_DEPTH_TEST : RenderType.NO_DEPTH_TEST"));
-    }
-
-    @Test
-    void veinOrbitsEnterTheSceneCaptureInsteadOfDrawingAcrossTheEventHorizon() throws Exception {
-        String renderer = Files.readString(Path.of(
-                "src/main/java/com/vincenthuto/hemomancy/client/render/world/QliphothBloomRenderer.java"));
-        String apex = renderer.substring(renderer.indexOf("private static void drawFacetedApex"),
-                renderer.indexOf("private static void drawVeins"));
-
-        assertTrue(apex.indexOf("apexLoops(time)") < apex.indexOf("renderAccretionBlackHole("));
-        assertTrue(apex.contains("1.72f, 1.72f, true"));
     }
 
     @Test

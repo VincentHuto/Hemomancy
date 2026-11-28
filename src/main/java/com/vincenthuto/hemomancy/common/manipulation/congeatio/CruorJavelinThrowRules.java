@@ -3,7 +3,8 @@ package com.vincenthuto.hemomancy.common.manipulation.congeatio;
 /**
  * Cruor Javelin under held Projection, as plain numbers: a javelin of frozen cruor is drawn into the hand through three
  * stages and thrown when Projection is let go. A longer draw throws a longer, faster, harder javelin. It sticks in the
- * block it lands in for a while, and its caster's Absorption takes part of its blood back.
+ * block it lands in for a while, and its caster takes part of its blood back with a click on it in the Staff's
+ * weapon grip.
  */
 public final class CruorJavelinThrowRules {
 	public static final int STAGES = 3;
@@ -19,12 +20,14 @@ public final class CruorJavelinThrowRules {
 	public static final int RIME_TICKS = 120;
 	/** Ticks a javelin stays stuck in a block before it shatters. */
 	public static final int STUCK_TICKS = 200;
-	/** The share of the blood drawn into a javelin that Absorption takes back from it. */
+	/** The share of the blood drawn into a javelin that a recall takes back from it. */
 	public static final double REFUND_SHARE = 0.5D;
-	/** How near the look must pass a stuck javelin for Absorption to take it. */
+	/** How near the look must pass a stuck javelin for a click to recall it. */
 	public static final double RECALL_AIM = 0.75D;
 	/** How fast the caster walks while drawing, as a share of their pace. */
 	public static final double PACE = 0.7D;
+	/** The share of its speed a drawn javelin keeps when it goes through a Set body (blood moveset, stage 3). */
+	public static final double PIERCE_KEEP = 0.7D;
 
 	private CruorJavelinThrowRules() {
 	}
@@ -61,7 +64,7 @@ public final class CruorJavelinThrowRules {
 		return LENGTH[index(stage)];
 	}
 
-	/** Blood Absorption takes back from a stuck javelin that {@code paid} was drawn into. */
+	/** Blood a recall takes back from a stuck javelin that {@code paid} was drawn into. */
 	public static double refund(double paid) {
 		return Math.max(0.0D, paid) * REFUND_SHARE;
 	}

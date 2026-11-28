@@ -859,10 +859,11 @@ public final class ClinicalBloodProgressionGameTests {
                     && !com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.isAttuned(actor),
                     "D5 must not start the independent D6 rite, lose its Staff, or gain attunement");
             HemoCapabilityAccess.getInitiatoryDegree(actor).setDegreeNumber(6);
-            var started = com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivation
-                    .tryStart(actor, origin.above(),
-                            com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivationRules.Trigger.LIVING_STAFF_BLOCK_USE);
-            // PT-67: this server has no Chamber destination, so the D6 rite is refused before anything is escrowed.
+            // PT-67: on a server with no Chamber destination (the grid's is taken out for the attempt) the D6 rite is
+            // refused before anything is escrowed.
+            var started = ChamberFixtures.withoutChamber(actor.server,
+                    () -> com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivation.tryStart(actor, origin.above(),
+                            com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivationRules.Trigger.LIVING_STAFF_BLOCK_USE));
             h.assertTrue(started != com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivationRules.ActivationAttempt.STARTED
                     && saved.getRite(actor.getUUID()) == null && actor.getMainHandItem() == staff,
                     "With no Chamber to visit the D6 rite must not start or take the Staff");
@@ -960,7 +961,7 @@ public final class ClinicalBloodProgressionGameTests {
 
     @net.minecraft.gametest.framework.GameTestGenerator
     public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> loadedChamberEntryTests() {
-        if (!Boolean.getBoolean("hemomancy.chamberLoadedValidation")) return List.of();
+        // The test grid loads the Chamber of Will (GameTestIsolation.DIMENSIONS), so these run with the suite.
         return List.of(
                 new net.minecraft.gametest.framework.TestFunction("chamber_loaded_entry", "loaded_chamber_active_visit",
                         "clinical_validation:empty", 40, 0, true, h -> {
@@ -1004,9 +1005,7 @@ public final class ClinicalBloodProgressionGameTests {
     }
 
     private static net.minecraft.server.level.ServerLevel requireLoadedChamber(GameTestHelper h) {
-        var chamber = h.getLevel().getServer().getLevel(ChamberOfWillManager.CHAMBER_OF_WILL);
-        h.assertTrue(chamber != null, "Loaded-entry acceptance requires the real Chamber destination");
-        return chamber;
+        return ChamberFixtures.require(h);
     }
 
     private static void loadedObservationalSnapshotRecovery(GameTestHelper h, ChamberVisitMode mode, boolean outsideRecovery) {
@@ -1289,10 +1288,9 @@ public final class ClinicalBloodProgressionGameTests {
     @GameTest(template = "empty") public static void unavailableChairDestinationDoesNotGrantBinding(GameTestHelper h) {
         var actor = player(h, 3);
         try {
-            h.assertTrue(actor.server.getLevel(ChamberOfWillManager.CHAMBER_OF_WILL) == null,
-                    "This failed-start fixture requires an unloaded Chamber destination");
             var before = actor.getPersistentData().copy();
-            h.assertTrue(!com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.beginChairVisit(actor),
+            h.assertTrue(!ChamberFixtures.withoutChamber(actor.server,
+                            () -> com.vincenthuto.hemomancy.common.encounter.ChamberVisitService.beginChairVisit(actor)),
                     "Chair entry succeeded without its destination");
             h.assertTrue(before.equals(actor.getPersistentData()),
                     "Missing Chamber destination still granted chair binding");
@@ -1513,7 +1511,7 @@ public final class ClinicalBloodProgressionGameTests {
             fillObservationalDropInventory(actor, new ItemStack(ItemInit.living_staff.get()), "GUIDED");
             HemoCapabilityAccess.getBloodVolume(actor).setActive(true);
             HemoCapabilityAccess.getBloodVolume(actor).setBloodVolume(1000);
-            h.assertTrue(LivingStaffWeaponFormHelper.applySelection(actor, ManipulationInit.conjure_claws.get())
+            h.assertTrue(LivingStaffWeaponFormHelper.takeForm(actor, ManipulationInit.conjure_claws.get())
                             && actor.getOffhandItem().is(ItemInit.living_baghnakh.get()),
                     "Fixture did not form paired claws from its Staff");
             var before = actor.getInventory().save(new net.minecraft.nbt.ListTag());
@@ -2273,6 +2271,8 @@ public final class ClinicalBloodProgressionGameTests {
         try {
             var known = HemoCapabilityAccess.getKnownManipulations(p);
             known.setActiveVerb(verb);
+            // The Staff channels the verbs in the open grip (blood moveset, stage 1).
+            known.setStaffGrip(com.vincenthuto.hemomancy.common.manipulation.moveset.StaffGrip.OPEN);
             var staff = new ItemStack(ItemInit.living_staff.get());
             p.setItemInHand(InteractionHand.MAIN_HAND, staff);
             staff.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
@@ -2377,9 +2377,9 @@ public final class ClinicalBloodProgressionGameTests {
                 var context = new net.neoforged.neoforge.network.handling.ServerPayloadContext(
                         p.connection, UseManipKeyPacket.TYPE.id());
                 var state = HemoCapabilityAccess.thelemicMemory(p);
-                UseManipKeyPacket.handle(new UseManipKeyPacket(), context);
+                com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(p, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 0.0F);
                 h.assertTrue(state.isEnabled(ThelemicMemory.LABORING_ARMS), "Use did not activate the selected Thelemic memory");
-                UseManipKeyPacket.handle(new UseManipKeyPacket(), context);
+                com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(p, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 0.0F);
                 h.assertTrue(!state.isEnabled(ThelemicMemory.LABORING_ARMS), "Second use did not deactivate the memory");
                 h.assertTrue(state.reserveTicks(ThelemicMemory.LABORING_ARMS) == 6000,
                         "Selection toggle spent reserve without a running tick");
@@ -2462,7 +2462,7 @@ public final class ClinicalBloodProgressionGameTests {
             HemoJourneyFixtures.prepare(actor, proofStage.orElseThrow(), origin);
             HarbingerJourneyAutomation.perform(actor, proofStage.orElseThrow().id(), origin);
             var progress = FirstBloodcraftAssignment.progress(actor);
-            h.assertTrue(progress.absorbedMl() >= 500.0D && progress.venousStoneProjected()
+            h.assertTrue(progress.absorptionDone() && progress.venousStoneProjected()
                             && progress.readyForVicar(),
                     "The proof checkpoint did not earn absorption and Stone infusion through gameplay paths: " + progress);
             HemoJourneyFixtures.cleanup(actor, origin);
@@ -3058,15 +3058,15 @@ public final class ClinicalBloodProgressionGameTests {
 					"Pruning must yield an open wound to portal entry while the restored weapon is held");
 			h.assertTrue(ItemStack.matches(restoredWeapon, owner.getMainHandItem()),
 					"Using an open wound must not reshape or lose the restored weapon");
-            h.getLevel().getBlockState(root).useItemOn(owner.getMainHandItem(), h.getLevel(),
-                    owner, InteractionHand.MAIN_HAND, hit);
-            h.assertTrue(h.getLevel().getServer().getLevel(
-                            com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL) == null,
-                    "This focused test expects the GameTest server's absent Chamber dimension");
-            owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            stranger.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            h.getLevel().getBlockState(root).useWithoutItem(h.getLevel(), stranger, hit);
-            h.getLevel().getBlockState(root).useWithoutItem(h.getLevel(), owner, hit);
+            // The arena transfer is tried on a server with no Chamber (the grid loads one; it is taken out for the call).
+            ChamberFixtures.withoutChamber(h.getLevel().getServer(), () -> {
+                h.getLevel().getBlockState(root).useItemOn(owner.getMainHandItem(), h.getLevel(),
+                        owner, InteractionHand.MAIN_HAND, hit);
+                owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                stranger.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                h.getLevel().getBlockState(root).useWithoutItem(h.getLevel(), stranger, hit);
+                h.getLevel().getBlockState(root).useWithoutItem(h.getLevel(), owner, hit);
+            });
             h.assertTrue(blooms.getState(bloom) == com.vincenthuto.hemomancy.common.rite.harbinger.SeveredQliphothState.OPEN
                             && degree.getArchonPath() == com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.EnumArchonPath.SILENT_PENDING
                             && !VesperOrdealManager.isActive(owner),
@@ -3542,13 +3542,13 @@ public final class ClinicalBloodProgressionGameTests {
         var station = center.offset(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
                 .markers(recipe).get(role));
         level.setBlock(station.below(), Blocks.STONE.defaultBlockState(), 3);
-        var helper = EntityInit.harbinger_vicar.get().create(level);
+        var helper = EntityInit.harbinger_alchemist.get().create(level);
         h.assertTrue(helper != null, "Bloom rite helper could not be created");
         helper.setPos(station.getX() + 0.5, station.getY(), station.getZ() + 0.5);
         helper.setNoAi(true);
         h.assertTrue(level.addFreshEntity(helper), "Bloom rite helper could not be spawned");
-        bloodlines.addNpcMember(line.getBloodlineUUID(), helper.getUUID(),
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(helper.getType()));
+        // Only a successor of the line holds a rite station (NQ-10-5 A); its workplace sits under the station's floor.
+        com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(level, line, helper, station.below(2));
         rite.assignAlly(helper.getUUID(), role);
         level.setBlock(center, BlockInit.cardinal_focus.get().defaultBlockState(), 3);
         var focus = (com.vincenthuto.hemomancy.common.tile.harbinger.functional.CardinalFocusBlockEntity)
@@ -3592,6 +3592,8 @@ public final class ClinicalBloodProgressionGameTests {
             level.removeBlock(center.above(2), false);
             level.removeBlock(center, false);
             helper.discard();
+            level.removeBlock(station.below(2), false);
+            com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(level).remove(actor.getUUID());
             bloodlines.disbandBloodline(line.getBloodlineUUID());
             actor.discard();
         }
@@ -4721,7 +4723,11 @@ public final class ClinicalBloodProgressionGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty") public static void recruitedOutpostNpcCanHoldVigilStationWithoutSuccession(GameTestHelper h) {
+    /**
+     * NQ-10-5 A (2026-11-25): only successors hold rite stations. An unrecruited outpost Vicar is refused, a pledged
+     * one is refused too (the pledge is a pool bond), and a successor of the line takes the station and counts.
+     */
+    @GameTest(template = "empty") public static void pledgedOutpostNpcNeverHoldsVigilStation(GameTestHelper h) {
         var p = player(h, 6);
         var data = com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodlineSavedData
                 .get(h.getLevel().getServer().overworld());
@@ -4744,10 +4750,10 @@ public final class ClinicalBloodProgressionGameTests {
         h.getLevel().setBlock(station, Blocks.AIR.defaultBlockState(), 3);
         h.getLevel().setBlock(station.above(), Blocks.AIR.defaultBlockState(), 3);
         var npc = EntityInit.harbinger_vicar.get().create(h.getLevel());
-        h.assertTrue(npc != null, "Vicar helper could not be created");
+        h.assertTrue(npc != null, "Vicar could not be created");
         npc.setPos(station.getX() + 0.5, station.getY(), station.getZ() + 0.5);
         npc.setNoAi(true);
-        h.assertTrue(h.getLevel().addFreshEntity(npc), "Vicar helper could not be spawned");
+        h.assertTrue(h.getLevel().addFreshEntity(npc), "Vicar could not be spawned");
         h.assertTrue(!npc.isSuccessor(), "Test NPC unexpectedly entered Succession");
         h.assertTrue(!com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
                 .tryAssignNpc(h.getLevel(), p, rite, npc), "Unrecruited outpost Vicar was accepted");
@@ -4755,23 +4761,32 @@ public final class ClinicalBloodProgressionGameTests {
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(npc.getType()));
         h.assertTrue(updated != null, "Recruitment fixture failed");
         HemoCapabilityAccess.getBloodVolume(p).setBloodLine(updated);
-        h.assertTrue(h.getLevel().hasChunkAt(station), "Vigil station chunk was not loaded");
-        h.assertTrue(h.getLevel().getBlockState(station.below()).isFaceSturdy(
-                h.getLevel(), station.below(), net.minecraft.core.Direction.UP),
-                "Vigil station lacked sturdy support");
         h.assertTrue(h.getLevel().noCollision(npc, npc.getBoundingBox()),
-                "Vigil station collided with the recruited Vicar");
-        h.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
-                .tryAssignNpc(h.getLevel(), p, rite, npc), "Recruited outpost Vicar could not take the station");
-        h.assertTrue(rite.getAllyRoles().containsKey(npc.getUUID()),
-                "Recruited Vicar passed interaction but was not assigned to a role");
-        h.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
-                .isAvailable(h.getLevel(), rite, npc.getUUID()),
-                "Recruited Vicar did not count as a live helper at " + npc.blockPosition()
-                        + " for marker " + station);
-        npc.discard();
+                "Vigil station collided with the pledged Vicar");
         h.assertTrue(!com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
-                .hasRequiredHelpers(h.getLevel(), rite), "Lost Vicar still satisfied the Vigil helper requirement");
+                .tryAssignNpc(h.getLevel(), p, rite, npc), "A pledged outpost Vicar took a rite station");
+        h.assertTrue(!rite.getAllyRoles().containsKey(npc.getUUID())
+                        && !com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
+                                .hasRequiredHelpers(h.getLevel(), rite),
+                "A pledged outpost Vicar counted as a Vigil helper");
+        npc.discard();
+        var successor = EntityInit.harbinger_alchemist.get().create(h.getLevel());
+        h.assertTrue(successor != null, "Successor helper could not be created");
+        successor.setPos(station.getX() + 0.5, station.getY(), station.getZ() + 0.5);
+        successor.setNoAi(true);
+        h.assertTrue(h.getLevel().addFreshEntity(successor), "Successor helper could not be spawned");
+        com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(h.getLevel(), line, successor, station.below(2));
+        h.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
+                .tryAssignNpc(h.getLevel(), p, rite, successor), "A successor of the line could not take the station");
+        h.assertTrue(rite.getAllyRoles().containsKey(successor.getUUID()),
+                "The successor passed interaction but was not assigned to a role");
+        h.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
+                .isAvailable(h.getLevel(), rite, successor.getUUID()),
+                "The successor did not count as a live helper at " + successor.blockPosition()
+                        + " for marker " + station);
+        successor.discard();
+        h.assertTrue(!com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
+                .hasRequiredHelpers(h.getLevel(), rite), "Lost successor still satisfied the Vigil helper requirement");
         var guest = player(h, 5);
         data.addMember(line.getBloodlineUUID(), guest.getUUID());
         guest.setPos(station.getCenter());
@@ -4779,51 +4794,44 @@ public final class ClinicalBloodProgressionGameTests {
                 .tryClaimPlayerRole(h.getLevel(), guest, rite, station), "Guest could not claim the lost helper's station");
         h.assertTrue(rite.getAllyRoles().get(guest.getUUID())
                         == com.vincenthuto.hemomancy.common.rite.CardinalRiteAllyRole.ANCHOR
-                        && !rite.getAllyRoles().containsKey(npc.getUUID()),
+                        && !rite.getAllyRoles().containsKey(successor.getUUID()),
                 "Lost helper kept its station when a bloodline player claimed it");
         rite.removeAlly(guest.getUUID());
-        data.removeNpcMember(line.getBloodlineUUID(), npc.getUUID());
+        data.removeNpcMember(line.getBloodlineUUID(), successor.getUUID());
         for (var role : com.vincenthuto.hemomancy.common.rite.CardinalRiteAllyRole.values()) {
             var missing = UUID.randomUUID();
             data.addNpcMember(line.getBloodlineUUID(), missing);
             rite.assignAlly(missing, role);
         }
-        var replacement = EntityInit.harbinger_vicar.get().create(h.getLevel());
-        h.assertTrue(replacement != null, "Replacement Vicar could not be created");
+        var replacement = EntityInit.harbinger_alchemist.get().create(h.getLevel());
+        h.assertTrue(replacement != null, "Replacement successor could not be created");
         replacement.setPos(station.getX() + 0.5, station.getY(), station.getZ() + 0.5);
         replacement.setNoAi(true);
-        h.assertTrue(h.getLevel().addFreshEntity(replacement), "Replacement Vicar could not be spawned");
-        h.assertTrue(data.addNpcMember(line.getBloodlineUUID(), replacement.getUUID(),
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(replacement.getType())) != null,
-                "Replacement Vicar could not join the bloodline");
+        h.assertTrue(h.getLevel().addFreshEntity(replacement), "Replacement successor could not be spawned");
+        com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(h.getLevel(), line, replacement, station.below(3));
         h.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
-                .tryAssignNpc(h.getLevel(), p, rite, replacement), "Replacement Vicar interaction was rejected");
+                .tryAssignNpc(h.getLevel(), p, rite, replacement), "Replacement successor interaction was rejected");
         h.assertTrue(rite.getAllyRoles().containsKey(replacement.getUUID()),
                 "Missing NPC reservations blocked a legitimate replacement at full quota");
         com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteAllyService
                 .returnNpcAlliesToFane(h.getLevel(), rite);
-        h.assertTrue(rite.getAllyRoles().isEmpty(), "Lost original helper retained an assignment after cleanup");
+        h.assertTrue(rite.getAllyRoles().isEmpty(), "Lost helper retained an assignment after cleanup");
         replacement.discard();
         guest.discard();
+        h.getLevel().removeBlock(station.below(2), false);
+        h.getLevel().removeBlock(station.below(3), false);
+        com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(h.getLevel()).remove(p.getUUID());
         h.succeed();
     }
 
-    @GameTest(template = "empty") public static void ledgerSummonUsesOriginalAndNeverInventsMissingRecruit(GameTestHelper h) {
-        var outpost = com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerRecruitmentRules
-                .createOutpostKey(Hemomancy.rloc("test_dimension"),
-                        new net.minecraft.world.level.levelgen.structure.BoundingBox(-17, 60, 32, 30, 90, 79));
-        var origin = com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerRecruitmentRules
-                .outpostOrigin(outpost).orElseThrow();
-        h.assertTrue(origin.minChunkX() == -2 && origin.maxChunkX() == 1
-                        && origin.minChunkZ() == 2 && origin.maxChunkZ() == 4,
-                "Saved outpost bounds did not resolve to their covered chunks");
-        h.assertTrue(com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerRecruitmentRules
-                .outpostOrigin("minecraft:overworld|harbinger_outpost|0,0,0|9999,0,9999").isEmpty(),
-                "Unbounded outpost origin could force-load arbitrary chunks");
+    /**
+     * NQ-10-5 A (2026-11-25): the ledger calls successors only. A pledged outpost Vicar is never moved and his recorded
+     * outpost is never loaded; with no successor the ledger says the line has none to call. A successor working far
+     * off in the Fane is called to the player's side.
+     */
+    @GameTest(template = "empty") public static void ledgerSummonCallsSuccessorsAndLeavesOutpostsAlone(GameTestHelper h) {
         var p = player(h, 6);
         setServerPlayerLookup(p, true);
-        h.assertTrue(p.server.getPlayerList().getPlayer(p.getUUID()) == p,
-                "Ledger fixture was not visible in the server player lookup");
         var overworld = h.getLevel().getServer().overworld();
         var data = com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodlineSavedData
                 .get(overworld);
@@ -4832,78 +4840,58 @@ public final class ClinicalBloodProgressionGameTests {
         data.registerBloodline(line);
         var volume = HemoCapabilityAccess.getBloodVolume(p);
         volume.setBloodLine(line);
-        com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(h.getLevel())
-                .consecrateHeart(p.getUUID(), p.blockPosition());
+        var fanes = com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(h.getLevel());
+        fanes.consecrateHeart(p.getUUID(), p.blockPosition());
         var vicar = EntityInit.harbinger_vicar.get().create(h.getLevel());
-        h.assertTrue(vicar != null, "Recruited Vicar could not be created");
+        h.assertTrue(vicar != null, "Pledged Vicar could not be created");
         vicar.setPos(p.getX() + 2, p.getY() + 25, p.getZ() + 2);
         vicar.setNoAi(true);
-        vicar.addTag("original-ledger-recruit");
-        h.assertTrue(h.getLevel().addFreshEntity(vicar), "Recruited Vicar could not be spawned");
-        UUID vicarId = vicar.getUUID();
-        UUID missingId = UUID.randomUUID();
-        line.addNpcMember(vicarId);
+        vicar.setNoGravity(true);
+        h.assertTrue(h.getLevel().addFreshEntity(vicar), "Pledged Vicar could not be spawned");
         BlockPos remote = p.blockPosition().offset(1024, 0, 1024);
         String remoteOutpost = com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerRecruitmentRules
                 .createOutpostKey(h.getLevel().dimension().location(),
                         new net.minecraft.world.level.levelgen.structure.BoundingBox(
                                 remote.getX(), remote.getY(), remote.getZ(),
                                 remote.getX(), remote.getY(), remote.getZ()));
-        line.addNpcMember(missingId, null, remoteOutpost);
+        line.addNpcMember(vicar.getUUID(), null, remoteOutpost);
+        UUID missingId = UUID.randomUUID();
+        line.addNpcMember(missingId, null, remoteOutpost + "-missing");
         h.assertTrue(!h.getLevel().hasChunkAt(remote), "Remote outpost chunk was already loaded");
-        h.runAfterDelay(2, () -> {
-            h.assertTrue(h.getLevel().getEntity(vicarId) == vicar, "Original Vicar was not loaded");
+        Vec3 vicarAt = vicar.position();
+        try {
             invokeLedgerSummon(p, volume);
-            var arrived = h.getLevel().getEntity(vicarId);
-            h.assertTrue(arrived == vicar && arrived.getType() == vicar.getType()
-                            && arrived.getTags().contains("original-ledger-recruit")
-                            && arrived.distanceTo(p) < 8.0,
-                    "Ledger did not bring the original recruited Vicar to the Fane");
+            h.assertTrue(vicar.position().distanceToSqr(vicarAt) < 1.0E-4,
+                    "The ledger moved a pledged outpost Vicar");
             h.assertTrue(h.getLevel().getEntity(missingId) == null,
-                    "Ledger manufactured a replacement for a missing recruited NPC");
-            h.assertTrue(h.getLevel().hasChunkAt(remote),
-                    "Ledger did not inspect the recorded outpost chunk for an unloaded recruit");
-            var late = EntityInit.harbinger_vicar.get().create(h.getLevel());
-            h.assertTrue(late != null, "Delayed outpost Vicar could not be created");
-            late.setUUID(missingId);
-            late.setPos(p.getX() + 2, p.getY() + 25, p.getZ() + 2);
-            late.setNoAi(true);
-            late.setNoGravity(true);
-            late.addTag("late-ledger-recruit");
-            h.assertTrue(h.getLevel().addFreshEntity(late), "Delayed outpost Vicar could not be spawned");
-            h.runAfterDelay(5, () -> {
-                var delayedArrival = h.getLevel().getEntity(missingId);
-                h.assertTrue(delayedArrival == late && delayedArrival.getTags().contains("late-ledger-recruit")
-                                && delayedArrival.distanceTo(p) < 8.0,
-                        "Ledger did not finish the pending summon when the original NPC loaded");
-                UUID cancelledId = UUID.randomUUID();
-                h.assertTrue(line.removeNpcMember(missingId), "Completed recruit could not leave the test bloodline");
-                h.assertTrue(line.addNpcMember(cancelledId, null, remoteOutpost),
-                        "Cancellation recruit was not added to the bloodline");
+                    "The ledger manufactured a replacement for a missing pledged NPC");
+            h.assertTrue(!h.getLevel().hasChunkAt(remote), "The ledger loaded a pledged NPC's recorded outpost");
+            BlockPos workplace = p.blockPosition().offset(20, -2, 0);
+            var successor = EntityInit.harbinger_alchemist.get().create(h.getLevel());
+            h.assertTrue(successor != null, "Successor could not be created");
+            successor.setPos(workplace.getX() + 1.5, workplace.getY() + 2, workplace.getZ() + 0.5);
+            successor.setNoAi(true);
+            successor.setNoGravity(true);
+            h.assertTrue(h.getLevel().addFreshEntity(successor), "Successor could not be spawned");
+            try {
+                com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.riteHelper(h.getLevel(), line, successor, workplace);
+                volume.setBloodLine(line);
+                h.assertTrue(successor.distanceTo(p) > 16.0F, "The successor did not start away from the player");
                 invokeLedgerSummon(p, volume);
-                p.setPos(p.getX() + 100, p.getY(), p.getZ());
-                var cancelled = EntityInit.harbinger_vicar.get().create(h.getLevel());
-                h.assertTrue(cancelled != null, "Cancellation Vicar could not be created");
-                cancelled.setUUID(cancelledId);
-                cancelled.setPos(arrived.getX(), arrived.getY() + 25, arrived.getZ());
-                cancelled.setNoAi(true);
-                cancelled.setNoGravity(true);
-                h.assertTrue(h.getLevel().addFreshEntity(cancelled), "Cancellation Vicar could not be spawned");
-                Vec3 originalPosition = cancelled.position();
-                h.runAfterDelay(3, () -> {
-                    h.assertTrue(cancelled.position().distanceToSqr(originalPosition) < 1.0,
-                            "Pending ledger summon moved an NPC after the player left the Fane");
-                    arrived.discard();
-                    delayedArrival.discard();
-                    cancelled.discard();
-                    data.disbandBloodline(line.getBloodlineUUID());
-                    com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData.get(h.getLevel())
-                            .remove(p.getUUID());
-                    setServerPlayerLookup(p, false);
-                    h.succeed();
-                });
-            });
-        });
+                h.assertTrue(successor.distanceTo(p) < 4.0F, "The ledger did not call the successor to the player");
+                h.assertTrue(vicar.position().distanceToSqr(vicarAt) < 1.0E-4,
+                        "Calling the successor moved the pledged outpost Vicar");
+            } finally {
+                successor.discard();
+                h.getLevel().removeBlock(workplace, false);
+            }
+        } finally {
+            vicar.discard();
+            data.disbandBloodline(line.getBloodlineUUID());
+            fanes.remove(p.getUUID());
+            setServerPlayerLookup(p, false);
+        }
+        h.succeed();
     }
 
     private static void invokeLedgerSummon(ServerPlayer player,

@@ -61,8 +61,7 @@ public final class FerricDuctilisStatusVisuals {
     @SubscribeEvent public static void added(MobEffectEvent.Added event) {
         var effect=event.getEffectInstance();
         var form=effect.getEffect().value()==EffectInit.paralysis.get()?ManipulationVisuals.Form.PARALYSIS:
-                effect.getEffect().value()==EffectInit.conductive_mark.get()?ManipulationVisuals.Form.MARK:
-                effect.getEffect().value()==EffectInit.iron_retort.get()?ManipulationVisuals.Form.RETORT:null;
+                                effect.getEffect().value()==EffectInit.iron_retort.get()?ManipulationVisuals.Form.RETORT:null;
         if(form!=null)ManipulationVisuals.attached(event.getEntity(),form,1,effect.getDuration(),1);
     }
     @SubscribeEvent public static void tracking(PlayerEvent.StartTracking event) {
@@ -71,8 +70,7 @@ public final class FerricDuctilisStatusVisuals {
         if(event.getTarget() instanceof LivingEntity living) {
             for(var effect:living.getActiveEffects()) {
                 var form=effect.getEffect().value()==EffectInit.paralysis.get()?ManipulationVisuals.Form.PARALYSIS:
-                        effect.getEffect().value()==EffectInit.conductive_mark.get()?ManipulationVisuals.Form.MARK:
-                        effect.getEffect().value()==EffectInit.iron_retort.get()?ManipulationVisuals.Form.RETORT:null;
+                                                effect.getEffect().value()==EffectInit.iron_retort.get()?ManipulationVisuals.Form.RETORT:null;
                 if(form!=null)PacketHandler.sendToPlayer(observer,new ManipulationVisualPacket(form,living.getId(),living.position(),living.position(),1,effect.getDuration(),1));
             }
         }

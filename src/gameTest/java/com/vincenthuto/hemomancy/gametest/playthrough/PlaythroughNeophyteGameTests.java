@@ -85,7 +85,7 @@ import java.util.regex.Pattern;
 /**
  * Band d1_neophyte: a Harbinger Neophyte from the end of the Vicar's ceremony to the First Bloodcraft claim and
  * Degree 2. The player reads the ledger, asks the Vicar for blueprints, conjures the two cell hands, earns the four
- * proofs by playing them (500 mL absorbed, a Sanguine Formation condensed in a cauldron, a Venous Stone projected, a
+ * proofs by playing them (the absorption proof's mL absorbed, a Sanguine Formation condensed in a cauldron, a Venous Stone projected, a
  * blood-structure craft), and claims through the acknowledged dialogue path. The edge cases are the ones a server
  * sees: premature, repeated and out-of-reach claims, proofs earned at D0, a death mid-band, a renamed ledger, a
  * bystander collecting a formation or picking up the kit, a logout during the stone's collapse, and the Hermit Road
@@ -138,7 +138,9 @@ public final class PlaythroughNeophyteGameTests {
 	private static final String ADV_REMNANT = HarbingerAdvancementGranter.ADV_HERMIT_ROAD_FIRST_REMNANT.getPath();
 	private static final String ADV_REPORTED = HarbingerAdvancementGranter.ADV_HERMIT_ROAD_REPORTED.getPath();
 
-	private static final double PROOF_ML = 500.0D;
+	private static final double PROOF_ML = FirstBloodcraftAssignment.PROOF_ML;
+	/** ARRANGE: the blood a test tops the player up to before projecting; the work, not the proof. */
+	private static final double WORK_BLOOD = 500.0D;
 	/** ARRANGE: what a test tops the player up to before a conjuration; casting is not what it is about. */
 	private static final double CONJURE_BLOOD = 2000.0D;
 	/** One bare cauldron formation's worth, so a spent cauldron (collected or collapsed) goes back to iron. */
@@ -378,7 +380,7 @@ public final class PlaythroughNeophyteGameTests {
 	}
 
 	/**
-	 * The verb key with an item in hand switches the verb and conjures nothing (CL-2); with an empty hand and no blood
+	 * A verb picked on the inner ring with an item in hand switches the verb and conjures nothing (CL-2); with an empty hand and no blood
 	 * the conjuring is refused for want of blood; after a flask it conjures Blood Absorption into the hand and pays.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 60, batch = BATCH)
@@ -390,11 +392,11 @@ public final class PlaythroughNeophyteGameTests {
 		player.give(new ItemStack(Items.STICK)); // ARRANGE: something to hold
 		player.wield(Items.STICK);
 		player.select(ManipulationInit.blood_absorption.get().getName());
-		Outcome busyHand = player.pressVerbKey();
+		Outcome busyHand = player.pickVerb(Verb.PROJECT);
 		helper.assertTrue(player.player().getMainHandItem().is(Items.STICK) && busyHand.bloodSpent() == 0.0D,
 				"a full hand conjures nothing and costs nothing; " + busyHand);
 		helper.assertTrue(VerbChannel.activeVerb(player.player()) == Verb.PROJECT,
-				"the verb key with something in hand switches the verb; " + busyHand);
+				"a verb picked with something in hand switches the verb; " + busyHand);
 		player.select(ManipulationInit.blood_absorption.get().getName());
 
 		emptyHand(player);
@@ -415,9 +417,9 @@ public final class PlaythroughNeophyteGameTests {
 		helper.succeed();
 	}
 
-	/** Holding Blood Absorption on a filled reservoir earns the 500 mL proof, and the count stops at 500. */
+	/** Holding Blood Absorption on a filled reservoir earns the absorption proof, and the count stops at the proof. */
 	@GameTest(template = EMPTY, timeoutTicks = 400, batch = BATCH)
-	public static void reservoirAbsorptionReachesFiveHundred(GameTestHelper helper) {
+	public static void reservoirAbsorptionReachesTheProof(GameTestHelper helper) {
 		PlaythroughPlayer player = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 10, 8));
 		BlockPos reservoir = reservoir(helper, PlaythroughSites.stand(helper, 12, 8), 2000.0D);
 		int[] started = new int[1];
@@ -433,11 +435,11 @@ public final class PlaythroughNeophyteGameTests {
 					Outcome hold = player.last();
 					PlaythroughLog.note(helper, "reservoir absorption reached " + progress(player).absorbedMl() + " mL in "
 							+ (helper.getTick() - started[0]) + " ticks; " + hold.describe());
-					helper.assertTrue(progress(player).absorbedMl() >= PROOF_ML, "a reservoir pays the 500 mL proof; " + hold);
+					helper.assertTrue(progress(player).absorbedMl() >= PROOF_ML, "a reservoir pays the " + (int) PROOF_ML + " mL proof; " + hold);
 				})
 				.step(absorbFrom(player, reservoir, 10, () -> false))
 				.then(() -> helper.assertTrue(progress(player).absorbedMl() == PROOF_ML,
-						"the absorption count caps at 500: " + progress(player)))
+						"the absorption count caps at " + (int) PROOF_ML + ": " + progress(player)))
 				.run();
 	}
 
@@ -445,7 +447,7 @@ public final class PlaythroughNeophyteGameTests {
 	 * D-1: a Neophyte without a reservoir absorbs from living cows. The proof should be reachable within the cap; the
 	 * cows killed and the ticks spent are logged either way.
 	 */
-	// DECISION: D-1 living-creature absorption is 1 mL per 10-tick pulse (about 50 cows for the 500 mL proof).
+	// DECISION: D-1 living-creature absorption is 1 mL per 10-tick pulse; the proof is 150 mL since NQ-10-1 (2026-11-25).
 	@GameTest(template = EMPTY, timeoutTicks = COW_CAP_TICKS + 400, batch = SLOW, required = false)
 	public static void livingCowAbsorptionRate(GameTestHelper helper) {
 		PlaythroughPlayer player = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 12, 12));
@@ -465,7 +467,7 @@ public final class PlaythroughNeophyteGameTests {
 					int ticks = (int) helper.getTick() - started[0];
 					PlaythroughLog.note(helper, "D-1 living absorption: " + absorbed + " mL from " + cows[0]
 							+ " cows in " + ticks + " ticks (cap " + COW_CAP_TICKS + "); vessel " + player.blood() + " mL");
-					helper.assertTrue(absorbed >= PROOF_ML, "living cows pay the 500 mL proof within " + COW_CAP_TICKS
+					helper.assertTrue(absorbed >= PROOF_ML, "living cows pay the " + (int) PROOF_ML + " mL proof within " + COW_CAP_TICKS
 							+ " ticks; got " + absorbed + " mL from " + cows[0] + " cows");
 				})
 				.run();
@@ -514,7 +516,7 @@ public final class PlaythroughNeophyteGameTests {
 					player.place(cobble, Items.COBBLESTONE);
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
-				.then(() -> topUp(player, PROOF_ML)) // ARRANGE
+				.then(() -> topUp(player, WORK_BLOOD)) // ARRANGE
 				.step(projectInto(player, stone, 200, () -> air(helper, stone)))
 				.then(() -> {
 					Outcome feed = player.last();
@@ -622,7 +624,7 @@ public final class PlaythroughNeophyteGameTests {
 					player.player().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.INK_SAC)); // ARRANGE: the catalyst in the offhand
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
-				.then(() -> topUp(player, PROOF_ML)) // ARRANGE
+				.then(() -> topUp(player, WORK_BLOOD)) // ARRANGE
 				.step(projectInto(player, centre, 200, () -> !helper.getLevel().getBlockState(centre).is(Blocks.IRON_BLOCK)))
 				.idle(5)
 				.then(() -> {
@@ -644,7 +646,7 @@ public final class PlaythroughNeophyteGameTests {
 	// --- The claim -------------------------------------------------------------------------------------------------
 
 	/**
-	 * The four proofs played in order (Venous Stone, a cauldron formation, the Hematic Iron craft, 500 mL from a
+	 * The four proofs played in order (Venous Stone, a cauldron formation, the Hematic Iron craft, the absorption proof from a
 	 * reservoir), the ledger reads ready, and the Vicar's claim goes through the acknowledged path: delivered, degree 2,
 	 * both advancements, and the kit (4 scrap, 8 ash, 2 formations) picked up from the Vicar's feet.
 	 */
@@ -666,7 +668,7 @@ public final class PlaythroughNeophyteGameTests {
 					player.place(stone, Items.STONE);
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
-				.then(() -> topUp(player, PROOF_ML)) // ARRANGE
+				.then(() -> topUp(player, WORK_BLOOD)) // ARRANGE
 				.step(projectInto(player, stone, 200, () -> air(helper, stone)))
 				.then(() -> player.pickUpNear(stone, BlockInit.venous_stone.get()).gave(BlockInit.venous_stone.get(), 1))
 				// A formation
@@ -684,7 +686,7 @@ public final class PlaythroughNeophyteGameTests {
 					player.player().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.INK_SAC)); // ARRANGE: the catalyst
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
-				.then(() -> topUp(player, PROOF_ML)) // ARRANGE
+				.then(() -> topUp(player, WORK_BLOOD)) // ARRANGE
 				.step(projectInto(player, centre, 200, () -> !helper.getLevel().getBlockState(centre).is(Blocks.IRON_BLOCK)))
 				.idle(5)
 				.then(() -> {
@@ -693,7 +695,7 @@ public final class PlaythroughNeophyteGameTests {
 					}
 					helper.assertTrue(progress(player).structureCrafted(), "the structure proof is recorded: " + progress(player));
 				})
-				// 500 mL absorbed
+				// The absorption proof
 				.then(() -> {
 					player.moveTo(PlaythroughSites.stand(helper, 18, 4));
 					dispel(player);
@@ -811,7 +813,7 @@ public final class PlaythroughNeophyteGameTests {
 							new ItemStack(ItemInit.blood_projection.get())); // ARRANGE: a cell hand handed to a D0 player
 					player.player().setItemInHand(InteractionHand.OFF_HAND,
 							new ItemStack(ItemInit.sanguine_formation.get())); // ARRANGE: the Liber's catalyst
-					topUp(player, PROOF_ML); // ARRANGE
+					topUp(player, WORK_BLOOD); // ARRANGE
 				})
 				.step(projectInto(player, shelf, 60, () -> !helper.getLevel().getBlockState(shelf).is(Blocks.BOOKSHELF)))
 				.idle(5)
@@ -857,7 +859,7 @@ public final class PlaythroughNeophyteGameTests {
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
 				.then(() -> {
-					topUp(player, PROOF_ML); // ARRANGE
+					topUp(player, WORK_BLOOD); // ARRANGE
 					start[0] = player.blood();
 				})
 				.step(projectInto(player, stone, 100, () -> start[0] - player.blood() >= 50.0D - 1.0E-6D))
@@ -892,7 +894,7 @@ public final class PlaythroughNeophyteGameTests {
 					player.player().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.INK_SAC)); // ARRANGE
 				})
 				.step(conjure(player, ManipulationInit.blood_projection, ItemInit.blood_projection.get()))
-				.then(() -> topUp(player, PROOF_ML)) // ARRANGE
+				.then(() -> topUp(player, WORK_BLOOD)) // ARRANGE
 				.step(projectInto(player, centre, 200, () -> player.player().getOffhandItem().isEmpty()))
 				.then(() -> {
 					helper.assertTrue(helper.getLevel().getBlockState(centre).is(Blocks.IRON_BLOCK),
@@ -991,7 +993,7 @@ public final class PlaythroughNeophyteGameTests {
 		HarbingerVicarEntity vicar = PlaythroughNpcs.vicar(helper, PlaythroughSites.stand(helper, 8, 8));
 		PlaythroughPlayer player = PlaythroughPlayer.create(helper, PlaythroughSites.stand(helper, 10, 8));
 		PlaythroughStates.neophyteD1(player); // ARRANGE
-		arrangeProof(player, 0); // ARRANGE: 500 mL absorbed
+		arrangeProof(player, 0); // ARRANGE: the absorption proof
 		arrangeProof(player, 2); // ARRANGE: the Venous Stone
 		FirstBloodcraftLedgerProgress before = progress(player);
 		Outcome death = player.die();
@@ -1200,7 +1202,7 @@ public final class PlaythroughNeophyteGameTests {
 		};
 	}
 
-	/** Holds Blood Absorption among a penned herd of cows, replacing each one that dies, until 500 mL is counted. */
+	/** Holds Blood Absorption among a penned herd of cows, replacing each one that dies, until the proof is counted. */
 	private static PlaythroughClock.Step cowAbsorption(PlaythroughPlayer player, int maxTicks, List<Cow> herd, int[] cows) {
 		GameTestHelper helper = player.helper();
 		PlaythroughClock.Step hold = player.holdUntil(ItemInit.blood_absorption.get(), maxTicks,

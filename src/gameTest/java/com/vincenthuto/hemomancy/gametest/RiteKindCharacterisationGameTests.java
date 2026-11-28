@@ -882,10 +882,15 @@ public final class RiteKindCharacterisationGameTests {
 
 	/** The Hulk's trial handed to its ordeal: the caster on the Strongman's stage with the true-self Hulk. */
 	private static Rite ordeal(GameTestHelper helper) {
-		if (helper.getLevel().getServer().getLevel(com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL) == null)
-			throw new net.minecraft.gametest.framework.GameTestAssertException("NOT RUN: the GameTest world has no Chamber of Will;"
-					+ " the ordeal's flow is proved by the circusReviewClient ordeal scene");
+		ChamberFixtures.require(helper);
 		Rite rite = trial(helper, HULK_TRIAL);
+		// However the test ends, no ordeal is left running on the shared Chamber.
+		com.vincenthuto.hemomancy.gametest.playthrough.PlaythroughCleanup.onEnd(helper, () -> {
+			com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.end(rite.caster().player,
+					com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealRules.Outcome.LEFT);
+			com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.admission(rite.uuid());
+			rite.close();
+		});
 		var professor = com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealProfessor.STRONGMAN;
 		var definition = com.vincenthuto.hemomancy.common.entity.summon.puppeteer.PuppeteerSummonDefinitions
 				.byName("gorebound_hulk").orElseThrow();
@@ -901,6 +906,7 @@ public final class RiteKindCharacterisationGameTests {
 		helper.assertTrue(rite.caster().player.level().dimension()
 				.equals(com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL),
 				"The caster is drawn into the Strongman's Chamber");
+		ChamberFixtures.arrived(rite.caster().player);
 		helper.assertTrue(puppet.get() instanceof com.vincenthuto.hemomancy.common.entity.npc.circus.TrueSelf self
 				&& self.isTrueSelf(), "The Hulk is its true self there");
 		return rite;
@@ -916,29 +922,109 @@ public final class RiteKindCharacterisationGameTests {
 		// The Hulk's rite still loads with the Strongman's blood as a strict component ingredient among its offerings.
 		CardinalRiteRecipe hulk = CardinalRiteRecipe.getRiteByLocation(helper.getLevel(), HULK_TRIAL);
 		helper.assertTrue(hulk != null && hulk.isPuppeteerTrial(), HULK_TRIAL + " must load with its blood key");
-		if (helper.getLevel().getServer().getLevel(com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL) != null) {
-			helper.succeed();
-			return;
-		}
 		CapturedPlayer caster = caster(helper, 4);
-		var refusal = com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.refusal(caster.player);
+		helper.assertTrue(com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.refusal(caster.player) == null,
+				"With the Chamber loaded the ordeal may begin");
+		var refusal = ChamberFixtures.withoutChamber(helper.getLevel().getServer(),
+				() -> com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.refusal(caster.player));
 		helper.assertTrue(refusal != null && refusal.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
 				&& t.getKey().equals("hemomancy.circus.ordeal.refused.no_stage"), "No Chamber, no ordeal: " + refusal);
 		caster.close();
 		helper.succeed();
 	}
 
-	@GameTest(template = ROOM, timeoutTicks = 600, batch = "rite_kind_ordeal_won", required = false)
+	/**
+	 * The Hulk's trial with the key the Strongman really gives ({@code OrdealKey.vial}): a drawn vial of his blood does
+	 * not fit, the key does and the activation reaches the trial's own gates, and the running trial survives a save
+	 * and reload and completes, binding the Hulk to the seated Crossbar. The started trial is set aside and the running
+	 * rite raised as {@link #trial} does, so the reload is proved without an ordeal in the Chamber.
+	 */
+	@GameTest(template = ROOM, timeoutTicks = 400, batch = "rite_kind_trial_key")
+	public static void puppeteerTrialTakesItsKeyVialReloadsAndCompletes(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos focus = helper.absolutePos(FOCUS);
+		CardinalRiteRecipe recipe = CardinalRiteRecipe.getRiteByLocation(level, HULK_TRIAL);
+		helper.assertTrue(recipe != null && recipe.isPuppeteerTrial(), HULK_TRIAL + " must load");
+		CapturedPlayer caster = caster(helper, recipe.getRequiredDegree());
+		ServerPlayer player = caster.player;
+		clear(level, focus);
+		helper.assertTrue(PlaceStructurePacket.placeLayeredCardinalRite(level, focus, recipe, player) > 0, "trial floor");
+		com.vincenthuto.hemomancy.common.tile.harbinger.rite.IronBrazierBlockEntity keyBrazier = null;
+		for (BlockPos pos : BlockPos.betweenClosed(focus.offset(-8, 0, -8), focus.offset(8, 5, 8))) {
+			if (level.getBlockEntity(pos) instanceof com.vincenthuto.hemomancy.common.tile.harbinger.rite.IronBrazierBlockEntity brazier
+					&& brazier.getOfferingForMatching().is(ItemInit.bloody_vial.get())) keyBrazier = brazier;
+		}
+		helper.assertTrue(keyBrazier != null, "The trial floor holds a vial offering");
+		var key = com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealKey.vial("circus_strongman");
+		ItemStack drawn = new ItemStack(ItemInit.bloody_vial.get());
+		CompoundTag drawnData = new CompoundTag();
+		drawnData.putString("entity_type", "hemomancy:circus_strongman");
+		drawn.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(drawnData));
+
+		keyBrazier.extractOffering();
+		keyBrazier.insertOffering(null, drawn);
+		helper.assertTrue(CardinalRiteStationMatcher.find(level, focus, recipe).isEmpty(),
+				"A vial of the Strongman's blood drawn any other way is no key");
+		keyBrazier.extractOffering();
+		keyBrazier.insertOffering(null, key);
+		var station = CardinalRiteStationMatcher.find(level, focus, recipe).orElse(null);
+		helper.assertTrue(station != null, "The Strongman's key fits the Hulk's brazier");
+
+		// The player's own attuned Crossbar in the Focus, and the Strongman's lesson taken.
+		var crossbarItem = new ItemStack(ItemInit.marionette_crossbar.get());
+		helper.assertTrue(com.vincenthuto.hemomancy.common.item.harbinger.tool.MarionetteCrossbarItem.bindCrossbar(crossbarItem, player),
+				"The Crossbar attunes");
+		UUID crossbar = com.vincenthuto.hemomancy.common.item.harbinger.tool.MarionetteCrossbarItem.ensureCrossbarId(crossbarItem);
+		var focusEntity = (com.vincenthuto.hemomancy.common.tile.harbinger.functional.CardinalFocusBlockEntity) level.getBlockEntity(focus);
+		focusEntity.extractMedium();
+		helper.assertTrue(focusEntity.insertMedium(null, crossbarItem), "The Crossbar seats");
+		com.vincenthuto.hemomancy.common.capability.player.harbinger.circus.CircusApprenticeshipProgress.state(player)
+				.putBoolean("taught.gorebound_hulk", true);
+
+		player.setPos(Vec3.atCenterOf(focus).add(0.0D, 1.0D, 0.0D));
+		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemInit.living_staff.get()));
+		caster.chat.clear();
+		var start = CardinalRiteActivation.tryStart(player, focus, CardinalRiteActivationRules.Trigger.LIVING_STAFF_BLOCK_USE);
+		String noMatch = net.minecraft.network.chat.Component.translatable(
+				"message.hemomancy.cardinal_rite_activation.the_floor_answers_but_no_structure").getString();
+		helper.assertTrue(!caster.said().contains(noMatch), "The key's floor answers the Hulk's trial: " + caster.said());
+		CardinalRiteSavedData saved = CardinalRiteSavedData.get(level);
+		ChamberFixtures.require(helper);
+		helper.assertTrue(start == CardinalRiteActivationRules.ActivationAttempt.STARTED, "The trial starts: " + caster.said());
+		saved.removeRite(player.getUUID());
+
+		ActiveCardinalRite raised = ActiveCardinalRite.puppeteerTrial(player.getUUID(), focus, HULK_TRIAL,
+				recipe.getRiteType().getSize());
+		raised.setMatchedFloor(station.floor().id(), station.floorMatch().getForwards(), station.floorMatch().getUp());
+		saved.startRite(raised);
+		UUID puppet = UUID.randomUUID();
+		raised.beginPuppeteerTrial("gorebound_hulk", puppet, crossbar);
+		Rite rite = new Rite(caster, focus, restart(helper, raised), saved);
+		helper.assertTrue(rite.active().puppeteerTrial().isManifested()
+				&& crossbar.equals(rite.active().puppeteerTrial().crossbarId()), "The reloaded trial keeps its puppet and Crossbar");
+		helper.assertTrue(rite.active().markPuppeteerTrialDefeated(puppet), "The reloaded trial knows its puppet");
+		helper.startSequence()
+				.thenWaitUntil(() -> helper.assertTrue(!saved.hasActiveRite(rite.uuid()),
+						"The trial ends, in phase " + rite.active().getPhase()))
+				.thenExecute(() -> {
+					helper.assertTrue(rite.active().isComplete(), "The reloaded trial completes: " + caster.said());
+					helper.assertTrue(HemoCapabilityAccess.getKnownSummons(player).getKnownSummonNames().contains("gorebound_hulk"),
+							"The Hulk is bound to the player's Crossbar: " + caster.said());
+					rite.close();
+				})
+				.thenSucceed();
+	}
+
+	@GameTest(template = ROOM, timeoutTicks = 600, batch = "rite_kind_ordeal_won")
 	public static void wonOrdealCompletesTheRite(GameTestHelper helper) {
 		Rite rite = ordeal(helper);
-		var chamber = helper.getLevel().getServer().getLevel(com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.CHAMBER_OF_WILL);
+		var chamber = ChamberFixtures.require(helper);
 		helper.assertTrue(com.vincenthuto.hemomancy.common.rite.harbinger.RiteKind.of(rite.active(), null) != null, "kind");
 		helper.startSequence()
-				.thenExecuteAfter(5, () -> {
-					var puppet = chamber.getEntity(rite.active().puppeteerTrial().entityId());
-					helper.assertTrue(puppet != null, "The Hulk stands on the stage");
-					puppet.kill();
-				})
+				// The stage's chunk loads its entities a few ticks after the caster arrives.
+				.thenWaitUntil(() -> helper.assertTrue(chamber.getEntity(rite.active().puppeteerTrial().entityId()) != null,
+						"The Hulk stands on the stage"))
+				.thenExecute(() -> chamber.getEntity(rite.active().puppeteerTrial().entityId()).kill())
 				.thenWaitUntil(() -> helper.assertTrue(home(helper, rite), "The caster comes home"))
 				.thenWaitUntil(() -> helper.assertTrue(!rite.saved().hasActiveRite(rite.uuid()),
 						"The won ordeal's rite runs to its end, in phase " + rite.active().getPhase()))
@@ -950,7 +1036,7 @@ public final class RiteKindCharacterisationGameTests {
 				.thenSucceed();
 	}
 
-	@GameTest(template = ROOM, timeoutTicks = 600, batch = "rite_kind_ordeal_caught", required = false)
+	@GameTest(template = ROOM, timeoutTicks = 600, batch = "rite_kind_ordeal_caught")
 	public static void caughtBlowFailsTheRite(GameTestHelper helper) {
 		Rite rite = ordeal(helper);
 		var player = rite.caster().player;
@@ -973,7 +1059,7 @@ public final class RiteKindCharacterisationGameTests {
 				.thenSucceed();
 	}
 
-	@GameTest(template = ROOM, timeoutTicks = 400, batch = "rite_kind_ordeal_second", required = false)
+	@GameTest(template = ROOM, timeoutTicks = 400, batch = "rite_kind_ordeal_second")
 	public static void secondOrdealRefused(GameTestHelper helper) {
 		Rite rite = ordeal(helper);
 		helper.assertTrue(com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.refusal(rite.caster().player) != null,
@@ -989,7 +1075,7 @@ public final class RiteKindCharacterisationGameTests {
 				.thenSucceed();
 	}
 
-	@GameTest(template = ROOM, timeoutTicks = 400, batch = "rite_kind_ordeal_floor", required = false)
+	@GameTest(template = ROOM, timeoutTicks = 400, batch = "rite_kind_ordeal_floor")
 	public static void brokenFocusPullsBack(GameTestHelper helper) {
 		Rite rite = ordeal(helper);
 		helper.startSequence()

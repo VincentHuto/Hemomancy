@@ -740,12 +740,12 @@ public final class JourneyAutomationGameTests {
 
 	@GameTest(templateNamespace = "minecraft", template = EMPTY_TEMPLATE, timeoutTicks = 80,
 			batch = "journeyAutomationCovenantVigil")
-	public static void recruitedVicarFixtureSurvivesResidencyTick(GameTestHelper helper) {
+	public static void successorHelperFixtureSurvivesResidencyTick(GameTestHelper helper) {
 		ServerPlayer player = connectedPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 3, 14));
 		UUID lineId = UUID.randomUUID();
 		try {
-			Bloodline line = new Bloodline("Recruited Vigil Helper", player.getUUID(), lineId, new ArrayList<>());
+			Bloodline line = new Bloodline("Successor Vigil Helper", player.getUUID(), lineId, new ArrayList<>());
 			BloodlineSavedData.get(helper.getLevel().getServer().overworld()).registerBloodline(line);
 			HemoCapabilityAccess.getBloodVolume(player).setBloodLine(line);
 			HemoCapabilityAccess.getBloodVolume(player).setActive(true);
@@ -757,15 +757,16 @@ public final class JourneyAutomationGameTests {
 					"Prepared Covenant Vigil must start");
 			helper.assertTrue(HemoJourneyWorldState.assignSwornHelper(player, origin.above(),
 					Hemomancy.rloc("cardinal_rite/covenant_vigil")),
-					"Recruited fixture Vicar must take the Vigil station");
+					"Fixture successor must take the Vigil station");
 			var rite = CardinalRiteSavedData.get(helper.getLevel()).getRite(player.getUUID());
-			HarbingerVicarEntity vicar = helper.getLevel().getEntitiesOfClass(HarbingerVicarEntity.class,
+			com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity successor = helper.getLevel().getEntitiesOfClass(com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity.class,
 					HemoJourneyFixtures.bounds(origin), entity -> entity.getTags().contains(
 							HemoJourneyFixtures.entityMarker(origin))).getFirst();
-			com.vincenthuto.hemomancy.common.entity.npc.harbinger.succession.SuccessionResidents.tick(helper.getLevel(), vicar);
-			helper.assertTrue(!vicar.isSuccessor() && line.hasNpcMember(vicar.getUUID())
-					&& CardinalRiteAllyService.isAvailable(helper.getLevel(), rite, vicar.getUUID()),
-					"Recruited Vicar must remain a valid Vigil helper after its residency tick");
+			com.vincenthuto.hemomancy.common.entity.npc.harbinger.succession.SuccessionResidents.tick(helper.getLevel(), successor);
+			// NQ-10-5 A (2026-11-25): only a successor of the line holds a rite station.
+			helper.assertTrue(successor.isSuccessor() && line.hasNpcMember(successor.getUUID())
+					&& CardinalRiteAllyService.isAvailable(helper.getLevel(), rite, successor.getUUID()),
+					"The successor helper must remain a valid Vigil helper after its residency tick");
 			helper.succeed();
 		} finally {
 			CardinalRiteSavedData.get(helper.getLevel()).removeRite(player.getUUID());
@@ -789,10 +790,9 @@ public final class JourneyAutomationGameTests {
 			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(6);
 			FoundingFaneSavedData.get(helper.getLevel()).consecrateHeart(player.getUUID(), origin.above());
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.COVENANT_VIGIL, origin);
-			HarbingerVicarEntity successor = helper.getLevel().getEntitiesOfClass(HarbingerVicarEntity.class,
+			com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity successor = helper.getLevel().getEntitiesOfClass(com.vincenthuto.hemomancy.common.entity.npc.harbinger.ProfessionalHarbingerEntity.class,
 					HemoJourneyFixtures.bounds(origin), entity -> entity.getTags().contains(
 							HemoJourneyFixtures.entityMarker(origin))).getFirst();
-			com.vincenthuto.hemomancy.gametest.SuccessionTestFixtures.resident(player, successor, origin.above());
 			helper.assertTrue(CardinalRiteActivation.tryStart(player, origin.above(),
 					CardinalRiteActivationRules.Trigger.LIVING_STAFF_BLOCK_USE)
 					== CardinalRiteActivationRules.ActivationAttempt.STARTED,

@@ -64,6 +64,26 @@ public final class CapturedPlayer implements AutoCloseable {
 		if (packet instanceof ClientboundSystemChatPacket text) chat.add(text.content().getString());
 	}
 
+	/**
+	 * Ends the player's spawn protection: a fresh player shrugs off every blow for its first 60 ticks, and a captured
+	 * player is never ticked, so without this no hit on it ever lands.
+	 */
+	public CapturedPlayer vulnerable() {
+		endSpawnProtection(player);
+		return this;
+	}
+
+	/** {@link #vulnerable()} for a player a fixture holds without its capture. */
+	public static void endSpawnProtection(ServerPlayer player) {
+		try {
+			var field = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+			field.setAccessible(true);
+			field.setInt(player, 0);
+		} catch (ReflectiveOperationException exception) {
+			throw new IllegalStateException("Could not reach the player's spawn protection", exception);
+		}
+	}
+
 	/** Everything said to the player, joined for assertion messages. */
 	public String said() {
 		return String.join(" | ", chat);

@@ -1,0 +1,10 @@
+{
+  "type": "hutoslib:page",
+  "decal": false,
+  "ordinality": 108,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "The Staff Cradle",
+  "subtitle": "The bench for your Staff",
+  "text": "The Cradle is the Living Staff's own bench. Seat your Staff in it to set its moveset (the Temper it fights with and the family that takes its heavy strike), to choose a family's variant, and to fit a Living Staff Fitting to its head. The Staff Cradle, in the Blood Manipulation chapter, reads its screen. While the Staff sits in the Cradle you have no moveset; close the Cradle and it comes back to you, fighting as you set it until you change it here. The craft waits for the Mnemonist's lesson at the third Degree, as the Reliquary does. At Degree 3 it is raised as a Working craft. Build its frame beside the Cardinal Focus of a Greater Working floor or larger, seat a Sanguine Formation in the Focus and lay two Bones in the braziers. Feed the frame 100 mL and the floor takes it.",
+  "icon": "hemomancy:staff_cradle"
+}

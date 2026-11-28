@@ -18,10 +18,16 @@ import java.util.List;
  * rends rip across it on a seeded diagonal facing the caster, the wounds gape over a void with blood spitting out of
  * them, then the lips fray into rising smoke. Everything is ink on the Umbra material; points are offsets from the
  * victim's middle.
+ *
+ * <p>The cue attached to a body is the Rend family's seam instead (blood moveset, stage 3): a dark stitched seam on the
+ * body facing the caster, its cross-stitches pulled in one by one, and a sagging thread of ink run from it back toward
+ * the caster's hand, a knot of dark travelling down it. Its points are offsets from the body's feet.
  */
 final class UmbralRendGeometry {
     private static final int INK = 0xFFFFFF, CORE = 0xFFD2C4, CLOT = 0x7A1020;
-    private static final int SAMPLES = 10;
+    private static final int SAMPLES = 10, THREAD_SAMPLES = 8;
+    /** The seam's thread stops this far short of the caster's hand, so it never crosses their own view. */
+    private static final double THREAD_SHORT = 0.8;
     private static final Vec3 UP = new Vec3(0, 1, 0);
 
     private UmbralRendGeometry() {}
@@ -33,6 +39,10 @@ final class UmbralRendGeometry {
     static void draw(ManipulationVisualPacket packet, PoseStack p, VertexConsumer v, Vec3 camera, Vec3 right, Vec3 up,
             double time, float age, float alpha) {
         if (alpha <= 0) return;
+        if (packet.entityId() >= 0) {
+            stitch(packet, p, v, camera, right, up, time, age, alpha);
+            return;
+        }
         int seed = Math.floorMod(packet.from().hashCode(), 113);
         double r = Math.max(0.5, packet.radius());
         Vec3 toward = packet.to().subtract(packet.from());
@@ -104,5 +114,65 @@ final class UmbralRendGeometry {
                 double width = 0.18 * r * (1 + fray);
                 card(p, v, at, right, up, width, width * 1.3, WISP, seed + 60 + i, INK, alpha * (float) ((1 - fray) * 0.5));
             }
+    }
+
+    /**
+     * The seam on a stitched body: a vertical seam of ink on the side facing the caster at its chest ({@code radius} up),
+     * three cross-stitches pulled in over the first ticks, and a thread back toward the caster's eyes ({@code to}).
+     */
+    private static void stitch(ManipulationVisualPacket packet, PoseStack p, VertexConsumer v, Vec3 camera, Vec3 right, Vec3 up,
+            double time, float age, float alpha) {
+        int order = Math.max(1, packet.count());
+        int seed = Math.floorMod(packet.entityId() * 17 + order, 113);
+        double r = Math.max(0.4, packet.radius());
+        Vec3 caster = packet.to().subtract(packet.from());
+        Vec3 toward = new Vec3(caster.x, 0, caster.z);
+        toward = toward.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : toward.normalize();
+        Vec3 side = toward.cross(UP).normalize();
+        // Each body's seam leans its own way, by the order it was stitched in.
+        double lean = ((order % 3) - 1) * 0.25;
+        Vec3 along = UP.scale(Math.cos(lean)).add(side.scale(Math.sin(lean)));
+        Vec3 centre = UP.scale(r).add(toward.scale(0.34));
+        double in = HemoEasing.smoothstep(age / 4.0);
+        float pulse = (float) Math.pow(Math.max(0, Math.sin(time * 0.6 + seed)), 4);
+        double half = 0.36 * r;
+
+        // The seam: drawn down from the top as it is stitched, an ink lip over a line of clot.
+        List<Vec3> seam = new ArrayList<>(SAMPLES + 1);
+        for (int i = 0; i <= SAMPLES; i++) {
+            double t = in * i / SAMPLES;
+            seam.add(centre.add(along.scale(half * (1 - 2 * t))).add(side.scale(Math.sin(t * Math.PI * 3 + seed) * 0.02)));
+        }
+        ribbonPath(p, v, seam, camera, 0.13 * (0.9 + 0.2 * pulse), 0.08, RIBBON, seed, INK, alpha);
+        ribbonPath(p, v, seam, camera, 0.05, 0.03, POOL, seed + 1, CLOT, alpha * 0.8f);
+        // The cross-stitches, pulled in one by one.
+        for (int k = 0; k < 3; k++) {
+            double shown = HemoEasing.smoothstep(in * 3 - k);
+            if (shown <= 0.01) continue;
+            Vec3 at = centre.add(along.scale(half * (0.6 - 0.6 * k)));
+            Vec3 a = at.subtract(side.scale(0.13 * shown)).add(along.scale(0.05));
+            Vec3 b = at.add(side.scale(0.13 * shown)).subtract(along.scale(0.05));
+            ribbon(p, v, a, b, camera, 0.06, SLASH, seed + 2 + k, INK, alpha, 0, 1);
+        }
+        card(p, v, centre.add(toward.scale(0.03)), right, up, 0.12 * r * (1 + 0.25 * pulse), 0.12 * r * (1 + 0.25 * pulse),
+                UMBRA_FOCUS, seed + 5, INK, alpha);
+
+        // The thread back toward the caster's hand, sagging, a knot of dark travelling down it to the seam.
+        Vec3 hand = caster.add(0, -0.45, 0);
+        Vec3 span = hand.subtract(centre);
+        double length = span.length();
+        if (length <= THREAD_SHORT + 0.3) return;
+        Vec3 end = centre.add(span.scale((length - THREAD_SHORT) / length * in));
+        List<Vec3> thread = new ArrayList<>(THREAD_SAMPLES + 1);
+        for (int i = 0; i <= THREAD_SAMPLES; i++) {
+            double t = i / (double) THREAD_SAMPLES;
+            thread.add(centre.lerp(end, t).add(UP.scale(-Math.sin(t * Math.PI) * 0.06 * length * in)));
+        }
+        ribbonPath(p, v, thread, camera, 0.07, 0.035, RIBBON, seed + 6, INK, alpha * 0.85f);
+        // A violet glint along the thread, so it reads across a dark floor.
+        ribbonPath(p, v, thread, camera, 0.02, 0.01, SLASH, seed + 8, INK, alpha * 0.6f);
+        double travel = 1 - (time * 0.08 + order * 0.17) % 1.0;
+        Vec3 knot = thread.get((int) Math.round(travel * THREAD_SAMPLES));
+        card(p, v, knot, right, up, 0.16, 0.16, UMBRA_FOCUS, seed + 7, INK, alpha * 0.8f);
     }
 }

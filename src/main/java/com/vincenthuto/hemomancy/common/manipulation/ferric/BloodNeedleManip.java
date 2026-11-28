@@ -67,8 +67,12 @@ public class BloodNeedleManip extends BloodManipulation {
 			case LANCE -> LANCE_BASE_DAMAGE;
 			default -> VOLLEY_BASE_DAMAGE;
 		} * SkillPointHelper.getCrimsonMasteryMultiplier(player);
+		// A player's R volley lodges at most one needle in each body it reaches (blood moveset, stage 3).
+		LodgedNeedles.Volley volley = player instanceof net.minecraft.server.level.ServerPlayer server
+				? LodgedNeedles.volley(server, false) : null;
 		for (int i = 0; i < count; i++) {
 			BloodNeedleEntity needle = BloodNeedleEntity.fromManipulation(world, player, heldItemMainhand);
+			LodgedNeedles.tag(needle, volley);
 			needle.setBaseDamage(baseDamage);
 			needle.setForged(true);
 			needle.setDamageTemper(getTend());

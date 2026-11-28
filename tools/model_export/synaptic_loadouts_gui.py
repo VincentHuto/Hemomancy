@@ -5,8 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from dendritic_distributor import NERVE, SPECIAL
-from fixture_atlas import ROOT, clamp, paint
+from fixture_atlas import ROOT, clamp, noise, paint
 
 ASSET = ROOT / "src/main/resources/assets/hemomancy/textures/gui/synaptic_loadouts.png"
 SIZE = (404, 238)
@@ -14,6 +13,24 @@ SOCKETS = [(77, 61), (119, 49), (160, 41), (202, 38), (244, 41), (285, 49), (327
 IRON_DARK = "#211925"
 IRON_EDGE = "#817378"
 BONE = "#b19c77"
+
+
+NERVE = (230, 218, 178)          # nerve is a yellowed white, not pink
+CAPILLARY = (136, 22, 34)
+FLESH = (212, 186, 116)          # ganglion and membrane: waxy yellow tissue
+
+
+def ganglion(face, lx, ly, w, h, key):
+    """The root plexus: matted flesh threaded with nerve and a dense capillary mesh."""
+    n = noise('ganglion', key, face, lx, ly)
+    if noise('mesh', key, face, (lx + ly) // 2, (lx - ly) // 3) < .09:
+        return clamp(CAPILLARY, int(n * 20) - 10) + (255,)
+    if noise('thread', key, face, lx // 2, ly) > .85:
+        return clamp(NERVE, int(n * 10) - 5) + (255,)
+    return clamp(FLESH, int(n * 18) - 12 - (10 if ly == h - 1 and face not in ('up', 'down') else 0)) + (255,)
+
+
+SPECIAL = {"ganglion": ganglion}
 
 
 def material(image, kind, box, shade, shape=None):

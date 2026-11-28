@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCling;
 import com.vincenthuto.hemomancy.common.util.HeldTraveller;
@@ -88,13 +89,18 @@ public final class ClingService {
 	 * lets go first and then tells the owner.
 	 */
 	public static void resync(ServerPlayer player) {
+		// A movement key held across the change lets its line go too, and a move's running work ends.
+		MoveService.moved(player);
 		HemoCapabilityAccess.getCling(player).clear();
 		PacketHandler.sendToPlayer(player, PacketSyncCling.loose(player.getId()));
 	}
 
 	@SubscribeEvent
 	public static void onPlayerTick(PlayerTickEvent.Post event) {
-		if (event.getEntity() instanceof ServerPlayer player) serverTick(player);
+		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+		// The movement key's held latch first: a haul that reaches a wall roots here, and this tick then keeps it.
+		MoveService.tick(player);
+		serverTick(player);
 	}
 
 	/** One server tick of a cling: whether it still holds, its anchor as the body crawls, and the upkeep. */

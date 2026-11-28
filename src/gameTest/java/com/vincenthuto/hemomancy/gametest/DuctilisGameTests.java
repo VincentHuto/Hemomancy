@@ -45,12 +45,10 @@ public final class DuctilisGameTests {
         try {
             boolean active=known.isPassiveActive(passive.getName());
             h.assertTrue(Paralysis.apply(player,20),"Packet fixture paralysis rejected");
-            com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.UseManipKeyPacket.handle(
-                    new com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.UseManipKeyPacket(),context);
+            com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(player, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 0.0F);
             h.assertTrue(known.isPassiveActive(passive.getName())==active,"Paralyzed use packet toggled a passive before the cast guard");
             Paralysis.onLogin(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(player));
-            com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.UseManipKeyPacket.handle(
-                    new com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.UseManipKeyPacket(),context);
+            com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.use(player, com.vincenthuto.hemomancy.common.manipulation.SelectedCasts.Action.CAST, 0.0F);
             h.assertTrue(known.isPassiveActive(passive.getName())!=active,"Unparalyzed alternate packet fixture did not toggle");
             var ward=ManipulationInit.sanguine_ward.get();
             var blood=com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodVolume(player);
@@ -146,7 +144,7 @@ public final class DuctilisGameTests {
         var owner=player(h); owner.setPos(h.absoluteVec(new Vec3(5.5,2,5.5)));
         var hidden=mob(h,new Vec3(8.5,2,5.5)); hidden.setNoGravity(true);
         var marked=mob(h,new Vec3(6,2,5.5)); marked.setNoGravity(true);
-        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(marked,80);
+        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, marked, 1);
         for (int y=1;y<=5;y++) for (int z=3;z<=7;z++) h.setBlock(new BlockPos(7,y,z),Blocks.STONE);
         h.setBlock(new BlockPos(8,1,5),Blocks.IRON_BLOCK);
         h.setBlock(new BlockPos(4,1,8),Blocks.IRON_BLOCK);
@@ -196,7 +194,7 @@ public final class DuctilisGameTests {
     public static void markedStormCannotExceedItsChargedVictimCap(GameTestHelper h) {
         var caster=player(h); var first=mob(h,new Vec3(4,2,2)); var branch=mob(h,new Vec3(5,2,2));
         try {
-            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(first,80);
+            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, first, 1);
             ManipulationInit.synaptic_storm.get().getAction(caster,h.getLevel(),ItemStack.EMPTY,caster.blockPosition(),1);
             h.assertTrue(first.getHealth()<first.getMaxHealth(),"Primary marked victim missed");
             h.assertTrue(branch.getHealth()==branch.getMaxHealth(),"Mark exceeded a one-victim Storm charge");
@@ -210,7 +208,7 @@ public final class DuctilisGameTests {
         var first=mob(h,new Vec3(6,2,5)); var hidden=mob(h,new Vec3(8.5,2,5));
         for (int y=1;y<=5;y++) for (int z=3;z<=7;z++) h.setBlock(new BlockPos(7,y,z),Blocks.STONE);
         try {
-            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(first,80);
+            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, first, 1);
             ManipulationInit.synaptic_storm.get().getAction(caster,h.getLevel(),ItemStack.EMPTY,caster.blockPosition(),60);
             h.assertTrue(first.getHealth()<first.getMaxHealth(),"Primary marked victim missed");
             h.assertTrue(hidden.getHealth()==hidden.getMaxHealth(),"Mark branched around Storm air line of sight");
@@ -304,7 +302,7 @@ public final class DuctilisGameTests {
         h.getLevel().addFreshEntity(relay);
         ConductionManager.energizeRelay(caster,relay,new Discharge());
         // Both relay and marked victim are conductive; relay is nearer and should lead the path.
-        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(marked,100);
+        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, marked, 1);
         try {
             ManipulationInit.synaptic_storm.get().getAction(caster,h.getLevel(),ItemStack.EMPTY,caster.blockPosition(),1);
             h.assertTrue(marked.getHealth()<marked.getMaxHealth(),"Relay consumed the sole victim slot or did not extend range");
@@ -358,7 +356,7 @@ public final class DuctilisGameTests {
             var discharge=new Discharge();
             h.assertTrue(ConductionManager.claimHit(caster,first,discharge),"Direct victim was not claimable");
             h.assertTrue(!ConductionManager.claimHit(caster,first,new Discharge()),"Separate relay multiplied a direct hit");
-            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(first,80);
+            com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, first, 1);
             h.assertTrue(com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.tryTriggerConductiveArc(caster,first,
                     com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper.DUCTILIS,null,3,discharge),"Mark did not arc");
             h.assertTrue(second.getHealth()<second.getMaxHealth(),"Marked arc had no damage");
@@ -436,7 +434,7 @@ public final class DuctilisGameTests {
             h.getLevel().setBlockAndUpdate(seed.east(x),Blocks.WATER.defaultBlockState());
             var victim=mob(h,new Vec3(5.5+x,1,5.5)); victim.setNoGravity(true); victims.add(victim);
         }
-        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.markConductive(victims.getFirst(),80);
+        com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper.charge(null, victims.getFirst(), 1);
         h.assertTrue(ConductionManager.energizeAt(caster,seed,new Discharge()),"Water did not conduct");
         h.runAfterDelay(11,()-> {
             long hits=victims.stream().filter(v->v.getHealth()<v.getMaxHealth()).count();

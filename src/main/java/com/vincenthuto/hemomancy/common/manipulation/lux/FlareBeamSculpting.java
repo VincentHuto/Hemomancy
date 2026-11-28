@@ -9,6 +9,10 @@ import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetTuning;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.PulsePrice;
 import com.vincenthuto.hemomancy.common.manipulation.verb.HeldSkills;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions;
@@ -41,18 +45,22 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Hematic Flare under held Projection: a searchlight. A beam of light runs from the hand along the look to the first
- * block in its way, and goes wherever the caster turns. Every body it passes over that the caster may harm is
- * Illuminated, which strips concealment, and stays outlined for a few seconds after the beam has moved on. Held steady
- * on one body the beam builds heat there; the attack button spends the heat as a flash that wounds and blinds that
- * body. The beam itself does not wound.
+ * Hematic Flare under held Projection: a searchlight, the Flare family's hold. A beam of light runs from the hand along
+ * the look to the first block in its way, and goes wherever the caster turns. Every body it passes over that the caster
+ * may harm is Illuminated, which strips concealment, and stays outlined for a few seconds after the beam has moved on.
+ * Held on one body the beam heats Lux's focus ({@link LuxFocus}), the one body the glint and the pane warm as well; the
+ * attack button spends the heat as a flash that wounds and blinds the focus. The beam itself does not wound.
+ *
+ * <p>Blood moveset, stage 3: held to full heat, the beam on the focus for the last {@link FlareBeamRules#VERDICT_FOCUS_TICKS}
+ * ticks, and let go, it looses the White Verdict down its line, paid through the Verdict as one pulse at its own price,
+ * when the Verdict is known (a form of the Flare at level 4) and off its cooldown. Anything short keeps the heat.
  */
 public final class FlareBeamSculpting implements VerbSculpting {
-	/** One caster's beam: the body it is heating, how hot, and when it last marked each body and last flashed. */
+	/** One caster's beam: when it last marked each body, its last flash, how long it has held, and its run on the focus. */
 	private static final class Beam {
-		int focus = -1;
-		double heat;
 		long lastFlash = Long.MIN_VALUE / 2;
+		int heldTicks;
+		int onFocus;
 		final Map<Integer, Long> marked = new HashMap<>();
 	}
 
@@ -109,6 +117,7 @@ public final class FlareBeamSculpting implements VerbSculpting {
 	public void hold(ServerPlayer player, VerbTarget aimed) {
 		Beam beam = BEAMS.get(player.getUUID());
 		if (beam == null) return;
+		beam.heldTicks++;
 		long now = player.level().getGameTime();
 		List<LivingEntity> lit = lit(player);
 		for (LivingEntity body : lit) {
@@ -118,12 +127,13 @@ public final class FlareBeamSculpting implements VerbSculpting {
 			SchoolStates.apply(player, body, SchoolState.ILLUMINATED, FlareBeamRules.ILLUMINATED_TICKS, 1);
 			body.addEffect(new MobEffectInstance(MobEffects.GLOWING, FlareBeamRules.OUTLINE_TICKS, 0, false, false, false), player);
 		}
-		// Heat builds on the nearest body in the beam while it stays the same one.
-		LivingEntity nearest = lit.stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
-		if (nearest != null && (beam.focus == -1 || beam.heat <= 0.0D)) beam.focus = nearest.getId();
-		boolean same = nearest != null && nearest.getId() == beam.focus;
-		beam.heat = FlareBeamRules.heat(beam.heat, same);
-		if (beam.heat <= 0.0D && !same) beam.focus = -1;
+		// The focus is heated by the beam on the body it rests on: the focus itself while it is in the beam, else the
+		// nearest body, which takes the focus only once the old one has gone cold.
+		LivingEntity focus = LuxFocus.focus(player);
+		LivingEntity on = focus != null && lit.contains(focus) ? focus
+				: lit.stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
+		boolean landed = on != null && LuxFocus.feed(player, on, LuxFocusRules.Feed.BEAM);
+		beam.onFocus = landed ? beam.onFocus + 1 : 0;
 	}
 
 	@Override
@@ -132,9 +142,14 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		if (beam != null) show(player, beam, CUE_TICKS);
 	}
 
-	/** The beam: a keyed cue on the caster. Its size is the beam's reach; the heat rides in the cue's far point. */
+	/**
+	 * The beam: a keyed cue on the caster. Its size is the beam's reach; the focus's heat rides in the cue's far point's
+	 * x, and its y is 1 while the beam is primed (the release would loose the Verdict).
+	 */
 	private static void show(ServerPlayer player, Beam beam, int ticks) {
-		ManipulationVisuals.attached(player, ManipulationVisuals.Form.STRAND_ACCENT, new Vec3(beam.heat, 0.0D, 0.0D), reach(player), ticks,
+		double heat = LuxFocus.heat(player);
+		ManipulationVisuals.attached(player, ManipulationVisuals.Form.STRAND_ACCENT,
+				new Vec3(heat, FlareBeamRules.primed(beam.onFocus, heat) ? 1.0D : 0.0D, 0.0D), reach(player), ticks,
 				StrandCue.encodeAccent(StrandCue.Accent.BEAM, EnumBloodTemper.LUX, EnumBloodTemper.FLAMMEUS));
 	}
 
@@ -144,10 +159,12 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		BloodManipulation flare = manipulation(player);
 		if (beam == null || flare == null || !(player.level() instanceof ServerLevel level)) return false;
 		long now = level.getGameTime();
-		if (now - beam.lastFlash < FlareBeamRules.FLASH_COOLDOWN || !FlareBeamRules.mayFlash(beam.heat)) return false;
-		if (!(level.getEntity(beam.focus) instanceof LivingEntity target) || !target.isAlive() || !lit(player).contains(target)) return false;
+		double heat = LuxFocus.heat(player);
+		if (now - beam.lastFlash < FlareBeamRules.FLASH_COOLDOWN || !FlareBeamRules.mayFlash(heat)) return false;
+		LivingEntity target = LuxFocus.focus(player);
+		if (target == null || !target.isAlive() || !lit(player).contains(target)) return false;
 		float damage = HeldSkills.accentDamage(player,
-				(float) (FlareBeamRules.flash(beam.heat) * SkillPointHelper.getCrimsonMasteryMultiplier(player)));
+				(float) (FlareBeamRules.flash(heat) * SkillPointHelper.getCrimsonMasteryMultiplier(player)));
 		target.invulnerableTime = 0;
 		try (var cast = SchoolDamage.cast(flare, player, 1)) {
 			ManipulationCombatHelper.hurt(flare, player, target, level, damage,
@@ -155,19 +172,44 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		}
 		target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, FlareBeamRules.BLIND_TICKS, 0, false, true, true), player);
 		Vec3 at = target.getBoundingBox().getCenter();
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, at, at.add(player.getLookAngle()), 1.0D + beam.heat, 14,
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, at, at.add(player.getLookAngle()), 1.0D + heat, 14,
 				StrandCue.encodeAccent(StrandCue.Accent.PIERCE, EnumBloodTemper.LUX, EnumBloodTemper.FLAMMEUS));
 		level.playSound(null, target.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8F, 1.7F);
-		beam.heat = 0.0D;
+		LuxFocus.spend(player);
 		beam.lastFlash = now;
+		beam.onFocus = 0;
 		show(player, beam, CUE_TICKS);
 		return true;
 	}
 
+	/**
+	 * The beam goes out. Let go after a full-heat hold on the focus, it looses the White Verdict down its line (paid
+	 * through the Verdict); otherwise, a quick release included, it only closes, and the heat stays for a flash.
+	 */
 	@Override
 	public void end(ServerPlayer player, boolean released) {
 		Beam beam = BEAMS.remove(player.getUUID());
-		if (beam != null) show(player, beam, 0);
+		if (beam == null) return;
+		show(player, beam, 0);
+		if (released) judge(player, beam);
+	}
+
+	/** The release's one rule ({@link FlareBeamRules#loosesVerdict}); paid, the Verdict leaves the Staff's head. */
+	private static void judge(ServerPlayer player, Beam beam) {
+		BloodManipulation verdict = ManipulationInit.getByName(WhiteVerdictManip.ID);
+		LivingEntity focus = LuxFocus.focus(player);
+		int held = MovesetHolds.heldTicks(player) >= 0 ? Math.max(beam.heldTicks, MovesetHolds.heldTicks(player)) : beam.heldTicks;
+		boolean ready = verdict != null && Moveset.knows(player, verdict) && !verdict.isOnCooldown(player);
+		if (!FlareBeamRules.loosesVerdict(held, MovesetTuning.quickRelease(beam.heldTicks), beam.onFocus, LuxFocus.heat(player),
+				focus != null && lit(player).contains(focus), ready)) return;
+		OptionalDouble paid = PulsePrice.pay(player, verdict, FlareBeamRules.VERDICT_PRICE, FlareBeamRules.VERDICT_CADENCE, 1);
+		// Blood short: the beam simply ends, and the heat is kept.
+		if (paid.isEmpty()) return;
+		Vec3 look = player.getLookAngle();
+		WhiteVerdictManip.loose(player, verdict, FlareBeamRules.VERDICT_CHARGE * (float) Math.min(1.0D, paid.getAsDouble()),
+				player.getEyePosition(), look);
+		verdict.restartCooldown(player);
+		LuxFocus.spend(player);
 	}
 
 	public static double reach(Player player) {
@@ -186,10 +228,15 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		return ManipulationCombatHelper.swept(player, List.<Vec3[]>of(new Vec3[] {player.getEyePosition(), end(player)}), FlareBeamRules.RADIUS);
 	}
 
-	/** The heat {@code player}'s beam has built, 0 to 1, and the body it is building on (or null). */
+	/** The heat on {@code player}'s focus, 0 to 1 ({@link LuxFocus#heat}). */
 	public static double heat(Player player) {
+		return LuxFocus.heat(player);
+	}
+
+	/** Ticks the beam has rested on the focus without a break; 0 with no beam. For tests. */
+	public static int ticksOnFocus(Player player) {
 		Beam beam = BEAMS.get(player.getUUID());
-		return beam == null ? 0.0D : beam.heat;
+		return beam == null ? 0 : beam.onFocus;
 	}
 
 	@Nullable

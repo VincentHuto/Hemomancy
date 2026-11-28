@@ -43,7 +43,10 @@ public final class VesperManipulationCoverage {
 		excluded("tendon_line", "a traversal line worked through the verbs; nothing to cast in a duel");
 		excluded("blood_lash", "a strand swung through held Projection; nothing to cast in a duel");
 		excluded("living_land", "a patch of ground woken by held Projection; nothing to cast in a duel");
+		excluded("hematic_tide", "a crest gathered and rolled through the Staff's heavy; nothing to cast in a duel");
+		excluded("hematic_slab", "a slab raised by the Staff's guard at the floor; nothing to cast in a duel");
 		excluded("venous_cling", "a root to a wall through held Projection; nothing to cast in a duel");
+		excluded("ferric_recoil", "a movement move that pushes off a face or a needled body; nothing to cast in a duel");
 		excluded("sanguine_marionette", "needs a player's sustained aim to steer its victim");
 		variant("blood_lattice", ANIMUS, Kind.DEBUFF, Form.THREAD, 0.0F);
 		castable("deadly_gaze", DUCTILIS);
@@ -68,9 +71,10 @@ public final class VesperManipulationCoverage {
 		castable("synaptic_jolt", DUCTILIS);
 		castable("conductive_mark", DUCTILIS);
 		variant("sanguine_ward", DUCTILIS, Kind.SELF_BUFF, Form.WARD, 0.0F);
+		excluded("saltatory_conduction", "a player's movement key: a run through the player's own charge");
 		castable("hemolymphal_pulse", DUCTILIS);
 		for (String conjure : List.of("conjure_blade", "conjure_axe", "conjure_spear", "conjure_claws",
-				"conjure_crossbow", "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_pickaxe", "conjure_staff")) {
+				"conjure_crossbow", "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_staff")) {
 			excluded(conjure, "a weapon form; his own weapons already morph between these");
 		}
 		excluded("blood_absorption", "the player's channel; his wounds and defeat answer it instead");
@@ -96,6 +100,8 @@ public final class VesperManipulationCoverage {
 		castable("cryogenic_pulse", CONGEATIO);
 		variant("glacial_rampart", CONGEATIO, Kind.WALL, Form.ICE, 0.0F);
 		variant("osseous_bloom", CONGEATIO, Kind.AREA, Form.BONE, 8.0F);
+		excluded("glacial_course", "a movement move; Vesper keeps his own burrow");
+		excluded("specular_pane", "a guard; Vesper's Lux stance defends with the spear");
 		castable("sanguine_ignition", FLAMMEUS);
 		castable("vitric_combustion", FLAMMEUS);
 		variant("cauterizing_rebuke", FLAMMEUS, Kind.BURN, Form.CAUTERIZE, 6.0F);
@@ -134,6 +140,8 @@ public final class VesperManipulationCoverage {
 		variant("searing_lash", FLAMMEUS, Kind.LINE, Form.SEARING_LASH, 8.0F);
 		variant("cruor_javelin", CONGEATIO, Kind.LINE, Form.CRUOR_JAVELIN, 10.0F);
 		variant("fruiting_contagion", MORTEM, Kind.POISON, Form.CONTAGION, 4.0F);
+		excluded("dead_pledge", "a moveset guard; his Mortem stance has no deferral");
+		excluded("gravewalk", "he has his own burrow");
 		variant("umbral_rend", TENEBRIS, Kind.STRIKE, Form.UMBRAL_REND, 9.0F);
 		variant("radiant_wake", LUX, Kind.LINE, Form.RADIANT_WAKE, 8.0F);
 		variant("lodestone_collapse", FERRIC, Kind.PULL, Form.LODESTONE_COLLAPSE, 8.0F);

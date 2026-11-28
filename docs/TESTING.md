@@ -189,7 +189,31 @@ settings in `gametest/GameTestIsolation`):
   The random place is folded into 1,000,000 blocks of 0 (`ORIGIN_RANGE`, 2026-11-14): vanilla's 15,000,000 put
   some runs where floats round coordinates to whole blocks.
 - **Ruling (RV-39, 2026-11-13):** the owner kept the random, chunk-aligned origin with 2 margin chunks.
+- **The Chamber of Will (2026-11-25).** The GameTest server builds its worlds from the flat preset over an empty
+  level-stem registry, so no datapack dimension existed. `GameTestDimensionsMixin` hands that bake the datapack stems
+  named in `GameTestIsolation.DIMENSIONS`, by default `hemomancy:chamber_of_will`, so every test-grid launcher has the
+  real Chamber beside the Overworld, Nether and End. It is empty void until a test enters it and cost no measurable
+  time. `-PgameTestDimensions=a:b,c:d` sets the list (an empty value loads none). Loading another dimension needs only
+  its id there; the Fungal Gardens are left out because they are a noise dimension that generates terrain wherever a
+  test loads chunks. The registry snapshot `frozen/registry-ids.txt` lists the Chamber's stem, so a run with a
+  different list fails `everyHemomancyRegistryIdMatchesTheFrozenSnapshot`.
 A full combined run takes about 2.2 minutes with the harness, against about 1.4 without.
+
+**Chamber of Will tests.** Enter the Chamber the way the game does (`ChamberVisitService`, `OrdealDirector.begin`,
+`VesperOrdealManager.enter`, a finale or a gateway), never by a bare `changeDimension`, and bring the player back the
+same way. Use `ChamberFixtures` (`gametest/ChamberFixtures`):
+- `require(helper)` returns the Chamber level and fails with the reason when a launcher was started without it.
+- `withoutChamber(server, body)` runs `body` with the Chamber taken out of the server's level map and puts it back,
+  in order, before returning. It is how the missing-destination refusals (`no_stage`, `rite_unavailable`, the chair's
+  and the wound's refusals) are still proved. Keep the call synchronous: nothing ticks inside it.
+- `arrived(player)` ends a captured or mock player's arrival invulnerability (`ServerPlayer.isChangingDimension`),
+  which a real client ends by accepting the teleport. A test that hurts a player after a transfer calls it first;
+  `PlaythroughPlayer.tickOnce` calls it every tick.
+The Chamber and its visits are server-wide: a test that enters it runs in its own `batch` and cleans up the visit,
+ordeal, finale or rite however it ends (`PlaythroughCleanup.onEnd`). A transfer puts a captured player into the
+destination's entity storage, so the arrival's chunk shows its entities a few ticks later: wait for the entity with
+`thenWaitUntil`, never a fixed delay. After a real round trip a playthrough player is in the level's entity storage
+and ticked by it, as a real player is; the harness otherwise keeps players out of it.
 
 **Writing a test that stays deterministic:**
 - **Stay inside your template.** Use a template that holds everything the test places and spawns. For a fixture
@@ -208,6 +232,11 @@ A full combined run takes about 2.2 minutes with the harness, against about 1.4 
   (`player.getRandom().setSeed(...)`, `RandomSource.create(seed)` passed in) or is written so every roll passes (drip
   from the spike's lowest block, not the tip that a growth roll may have moved). A count of successes over N tries
   compared with a threshold is a binomial draw: roll it on a fixed-seed `RandomSource` (`FarmingGameTests.growths`).
+  A playthrough rite (`PlaythroughClock.rite`) is seeded by default (`RitePlan.DEFAULT_SEED`, `RitePlan.seeded`): the
+  caster before the Staff is planted (the wave deck is dealt from the sealing player's random), each creature round
+  the rite the tick it appears, and the next entity id made even each tick, because vanilla runs a mob's full goal
+  pass only when `tickCount + id` is even and ids are a server-wide counter. A player the level ticks (after a real
+  Chamber round trip) plants only when its `tickCount` is a multiple of 1200, so its periodic work keeps one phase.
 - **Count your own entities.** Filter by owner, loom, UUID or the entity you spawned, not by everything in a box.
 - **Wait on conditions, not fixed delays.** Prefer `thenWaitUntil` over `runAfterDelay(n)` when the thing checked
   needs entity ticks to happen; give it a timeout that covers a slow server.
@@ -496,7 +525,7 @@ Voyager vessel bearings run as bounded server-tick chart work. Loaded fixtures c
 
 ## Loaded Chamber entry
 
-The default headless clinical world has no Chamber level. Its overlap rejections cannot independently establish the overlap predicates. To register eleven additional destination-required checks, start `./gradlew.bat runBookKitReviewClient -PchamberLoadedValidation=true`, create a disposable world, and run these commands one at a time, waiting for each completion:
+Since 2026-11-25 every test-grid launcher loads the Chamber (see "Deterministic GameTests", the Chamber of Will), so the clinical suite's eleven destination-required checks are generated with it and run in their own batch, `chamber_loaded_entry`, on every `runClinicalGameTestServer`. The old `-PchamberLoadedValidation` flag is gone. The missing-destination fixtures (`unavailableChairDestinationDoesNotGrantBinding`, `refusalPortalRemainsRetryableWithoutChamber`, `chamberRiteNeedsNoMnemonistButRefusesWithoutAChamber`) take the Chamber out for their one synchronous call with `ChamberFixtures.withoutChamber`. The checks, by `/test run` name in a client world:
 
 ```text
 /test run loaded_chamber_active_visit
@@ -518,7 +547,7 @@ All eight restoration cases hold temporary tickets, wait for every origin/privat
 
 The four pending-gift cases additionally create real entry snapshots before freeing a temporary slot and calling production retries. Dream cases cover D1 First Draws; first-guided D7 cases supply all six earned pending claims. No gift may insert during observation, and the explicit legacy Memory claim must still migrate. Timer return or outside recovery must restore the snapshot first, then free-space retries deliver exact counts, initialized rack components and no duplicates without changing degree.
 
-Actors, eligibility, pending claims, timer shortening, direct retry hooks, equipment mutation, interrupted transfer, and temporary chunk forcing are fixture assists, not natural player journeys or connected-client inventory-sync checks. Without the opt-in flag, these generated tests are absent and the clinical suite remains unchanged. `runClinicalGameTestServer -PchamberLoadedValidation=true` is a negative control: all eleven must fail on the absent destination. Do not enable that flag for ordinary alpha runs. See the progression handoff for dated results and remaining live acceptance limits.
+Actors, eligibility, pending claims, timer shortening, direct retry hooks, equipment mutation, interrupted transfer, and temporary chunk forcing are fixture assists, not natural player journeys or connected-client inventory-sync checks. `runClinicalGameTestServer -PgameTestDimensions=` is a negative control: all eleven fail on the absent destination. On 2026-11-25 the clinical suite ran 143 of 143 required passing with them. See the progression handoff for dated results and remaining live acceptance limits.
 
 ## GameTest suite catalog
 
@@ -930,7 +959,7 @@ The modular archive now uses a one-block-wide, two-block-high doorway with deeps
 
 `./gradlew.bat runMycophantReviewClient` (add `-PmycophantReviewOnly=<scene,...>` to run selected scenes) opens a client with `MycophantClientReview`. After `"kind":"startup"` appears in `build/mycophant-client-review/operator/journal.jsonl`, drop `{"op":"create","name":"MycophantReview","seed":1}` (or `{"op":"open","name":"MycophantReview"}` once the save exists) into `build/mycophant-client-review/operator/inbox/`. Scenes: held stills from the front, side, rear, three-quarter, top and head; the tending, roar, embrace, hold, spawn, siphon, pluck and yield poses; the opened head with guard, sweep and bloom; the drag cycle; every phase-1 and phase-2 move forced in turn against an invulnerable dummy; the split; the yielding; the waking from the player's own eyes (`intro_pov`, GUI shown); and `hold_live`, which fights the real survival player: caught and torn free by hits, half health crossed while held, a fusion broken, a meter left to fill at Hard (then the landing from her push, which must cost nothing), then a siphon latch. The scene builds a walled, floored platform and force-loads its chunks, and respawns a player the save left dead. Each check logs `MYCOPHANT_HOLD PASS|FAIL ...` and the scene ends with `MYCOPHANT_HOLD_RESULT all=PASS|FAIL`. Shots land in `build/mycophant-client-review/screenshots/mycophant-<scene>[-<tick>].png`, and the log ends with `MYCOPHANT_REVIEW captured N`.
 
-JVM coverage: `MycophantControllerRulesTest`, `MycophantMotionRulesTest`, `MycophantClaimRulesTest`, `MycophantIntroRulesTest`, `MycophantSplitYieldRulesTest`, `MycophantVisualRulesTest`, `MycophantCombatRulesTest`, `MycophantImplementationSourceTest`, `MycophantModelSourceTest`, `MycophantIntroClientStateTest` and `BossTelegraphsSourceTest`.
+JVM coverage: `MycophantControllerRulesTest`, `MycophantMotionRulesTest`, `MycophantClaimRulesTest`, `MycophantIntroRulesTest`, `MycophantSplitYieldRulesTest`, `MycophantVisualRulesTest`, `MycophantCombatRulesTest`, `MycophantImplementationSourceTest`, `MycophantModelSourceTest` and `MycophantIntroClientStateTest`.
 
 
 ## Saint combat kit
@@ -1004,19 +1033,20 @@ on ore in first and third person; the Tendon Line thrown, slack from the side, s
 log ends with `VISUAL_FIXES_REVIEW captured 20`.
 
 **Onlookers (two clients).** `powershell -NoProfile -ExecutionPolicy Bypass -File tools/review/review-onlooker.ps1
-[-Only <scene prefix>]`. It kills any leftover `onlooker-host`/`onlooker-observer` java, makes one Gradle call that
+[-Only <shot prefix>[,<prefix>]]`. It kills any leftover `onlooker-host`/`onlooker-observer` java, makes one Gradle call that
 exits (`compileGameTestJava`, `prepareOnlooker*Run` and `writeOnlooker*Classpath`, `--no-daemon`), then starts the
 host as bare java (`java @<run>RunVmArgs.txt @<run>RunClasspath.txt net.neoforged.devlaunch.Main
 @<run>RunProgramArgs.txt` from `build/moddev`, in `build/onlooker-host`), drops the op file after its startup line,
 waits for `ONLOOKER_SERVER_READY port=25581` and starts the observer the same way in `build/onlooker-observer`. No
-Gradle is alive while the two clients run. The host is the caster; the server moves the spectator observer beside and
-then in front of it for each scene and tells it when to grab (`ONLOOKER_SHOT <name>`, `ONLOOKER_DONE`). Scenes:
-`reach-bare`, `reach-staff` (five rings and Sanguine Reach onto a stone 10 blocks off), `lignum-log`,
-`brazier-absorb`, the 2026-11-12 held forms at Taut Line 2 (`lash-blood` and `lash-gloam-faint`, flicked and
-swept through `LashCamera` as a mouse would; `flare-beam`, `jolt-creature`, `eclipse-dome`, `javelin-flight`,
-`needle-volley`), `cling-wall` (crawling, with cleats), `cling-ceiling`, `tendon-throw`, `tendon-haul`, `dark-field`.
-The observer's frames are in `build/onlooker-observer/screenshots`; the host logs `ONLOOKER_REVIEW host finished`,
-the observer `ONLOOKER_REVIEW captured 32` for a full run. The `write<Run>Classpath` tasks exist for table rows marked `bare: true`
+Gradle is alive while the two clients run. The host runs the moveset tuning client's review (`hemomancy.movesetTuning`)
+through a `MovesetTuningClient.Watcher`: only the shots in `OnlookerClientReview.SHOTS` (37 third-person shots of the
+blood moveset), the first one after the observer has joined. For each the server makes the observer a spectator standing
+at the host's side camera with its look, and tells it to take a still the moment the host takes one (`ONLOOKER_SHOT
+<name> <host game time>`, `ONLOOKER_POSE` to clear both clients' cues before a shot is staged, `ONLOOKER_DONE`). With
+its camera on the side stand a client sends no position, so a watched run sends the caster's each tick. Both clients log
+the cues they hold for the caster at each still. The host's stills are in `build/onlooker-host/screenshots`, the
+observer's in `build/onlooker-observer/screenshots`; the host logs `ONLOOKER_REVIEW host finished`, both
+`... captured 78` for a full run. The `write<Run>Classpath` tasks exist for table rows marked `bare: true`
 in `gradle/review-clients.gradle`: the run task adds its classpath and `-Dfml.modFolders` only when it executes, so the
 argument files alone do not launch a client.
 

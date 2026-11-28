@@ -22,7 +22,7 @@ public record SchoolHitContext(ResourceLocation ability, EnumBloodTemper primary
             throw new IllegalArgumentException("School hits require an ability, school, root and role");
         charge = Math.clamp(charge, 0, 1);
         duration = Math.max(0, duration);
-        levels = Math.clamp(levels, 1, 3);
+        levels = Math.clamp(levels, 1, SchoolStateRules.MAX_LEVELS);
         strength = Float.isFinite(strength) ? Math.clamp(strength, 0, 1) : 1;
     }
 

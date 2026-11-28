@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.manipulation;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.manipulation.ductilis.SanguineMarionetteRules;
 import com.vincenthuto.hemomancy.common.manipulation.HematicCommandState.Command;
 import com.vincenthuto.hemomancy.common.manipulation.HematicCommandState.Mode;
 import com.vincenthuto.hemomancy.common.damage.SchoolState;
@@ -131,6 +132,24 @@ public final class HematicCommandManager {
         if (previousBody != null) release(previousBody);
         target.removeEffect(com.vincenthuto.hemomancy.common.init.EffectInit.blood_binding);
         return apply(caster, target, Mode.MARIONETTE, SanguineMarionetteRules.MAX_TICKS, null);
+    }
+
+    /** The game tick {@code caster}'s Marionette hold runs out, or -1 with no puppet. */
+    public static long marionetteUntil(ServerPlayer caster) {
+        Mob mob = marionette(caster);
+        Command state = mob == null ? null : command(mob);
+        return state == null ? -1L : state.until();
+    }
+
+    /**
+     * Takes back a puppet let go a moment ago for a cast that was then refused, its span kept: it runs out at
+     * {@code until}, as it would have, and no reach is asked (the hold kept it, however far). False when the body is
+     * gone or will not be taken.
+     */
+    public static boolean retakeMarionette(ServerPlayer caster, Mob mob, long until) {
+        long left = until - caster.level().getGameTime();
+        if (left <= 0L || !mob.isAlive() || !availableForMarionette(caster, mob)) return false;
+        return apply(caster, mob, Mode.MARIONETTE, (int) Math.min(Integer.MAX_VALUE, left), null);
     }
 
     public static boolean maintainMarionette(ServerPlayer caster) {

@@ -68,6 +68,8 @@ public final class ManipulationCombatHelper {
 	 */
 	public static boolean canHarm(LivingEntity caster, LivingEntity target, Reach reach) {
 		if (target == caster || !reach.dying() && !target.isAlive() || !reach.spectators() && target.isSpectator()) return false;
+		// A marker armour stand (a map's hologram or anchor) has no body: vanilla never lets it be hurt, and nothing here may.
+		if (marker(target)) return false;
 		if (target instanceof Player other && !reach.creative() && other.isCreative()) return false;
 		if (!reach.relational()) return true;
 		if (!(caster instanceof Player player)) {
@@ -85,7 +87,7 @@ public final class ManipulationCombatHelper {
 	 * {@code canAttack} decide.
 	 */
 	public static boolean canHarmFor(LivingEntity source, LivingEntity target) {
-		if (target instanceof BloodConstructEntity || target == source || !target.isAlive() || target.isSpectator()) return false;
+		if (target instanceof BloodConstructEntity || target == source || !target.isAlive() || target.isSpectator() || marker(target)) return false;
 		Boolean saintSide = saintSide(source, target);
 		if (saintSide != null) return saintSide;
 		LivingEntity controller = controller(source);
@@ -93,6 +95,11 @@ public final class ManipulationCombatHelper {
 		if (target instanceof Player player && player.isCreative()) return false;
 		if (source.isAlliedTo(target) || target.isAlliedTo(source)) return false;
 		return !(source instanceof net.minecraft.world.entity.Mob mob) || mob.getTarget() == target || mob.canAttack(target);
+	}
+
+	/** A marker armour stand: no hitbox, never hurt (vanilla's {@code ArmorStand.hurt}). */
+	private static boolean marker(LivingEntity target) {
+		return target instanceof net.minecraft.world.entity.decoration.ArmorStand stand && stand.isMarker();
 	}
 
 	/**
@@ -222,6 +229,19 @@ public final class ManipulationCombatHelper {
 	public static boolean hostileProjectile(Player player, net.minecraft.world.entity.projectile.Projectile projectile) {
 		Entity owner = projectile.getOwner();
 		return owner != player && (!(owner instanceof LivingEntity living) || canHarm(player, living));
+	}
+
+	/**
+	 * The one way a move makes a creature forget whom it was after (blood moveset, stage 3): its target and its last
+	 * attacker are dropped, and a brain-driven creature's attack-target memory is erased with them. It may pick a target
+	 * again on its next look round; a move that keeps it from doing so (a window in which it cannot take the caster
+	 * again) keeps that rule itself.
+	 */
+	public static void untarget(net.minecraft.world.entity.Mob mob) {
+		if (mob == null) return;
+		mob.setTarget(null);
+		mob.setLastHurtByMob(null);
+		mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
 	}
 
 	public static double distanceToSegment(Vec3 point, Vec3 start, Vec3 end) {

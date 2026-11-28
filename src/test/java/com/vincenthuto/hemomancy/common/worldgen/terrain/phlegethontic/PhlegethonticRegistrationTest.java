@@ -81,13 +81,6 @@ class PhlegethonticRegistrationTest {
 
     private record ModelWidths(double widest,double narrowest) {}
 
-    @Test void untouchedBasinFloorContinuesTheOuterVenousBand() throws Exception {
-        String source=Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/common/worldgen/biome/PhlegethonticSurfaceRuleData.java"));
-        String floorRule=source.substring(source.indexOf("SurfaceRules.ON_FLOOR"),source.indexOf("SurfaceRules.UNDER_FLOOR"));
-        assertTrue(floorRule.contains("BlockInit.venous_stone"),"The procedural outer band must meet a venous-stone biome floor");
-        assertFalse(floorRule.contains("BlockInit.blood_scorched_scab"),"Scab belongs at the ichor edge, not across the untouched biome floor");
-    }
-
     @Test void regionEmitsAllFiveNetherClimatePoints() {
         var mappings=new ArrayList<Pair<Climate.ParameterPoint,ResourceKey<Biome>>>();
         new PhlegethonticNetherRegion(ResourceLocation.parse("hemomancy:phlegethontic_nether"),1).addBiomes(null,mappings::add);

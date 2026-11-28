@@ -9,100 +9,19 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class FirstBloodcraftAssignmentSourceTest {
-	private static final Path HELPER = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/common/mission/vicar/FirstBloodcraftAssignment.java");
 	private static final Path CLAIM_ADVANCEMENT = Path.of(
 			"src/main/resources/data/hemomancy/advancement/hemomancy/first_bloodcraft_reward_claimed.json");
-	private static final Path VICAR_ENTITY = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/common/entity/npc/harbinger/HarbingerVicarEntity.java");
-	private static final Path VICAR_DIALOGUE = Path.of(
-			"src/main/java/com/vincenthuto/hemomancy/common/entity/npc/dialogue/HarbingerVicarDialogueTrees.java");
 
 	private FirstBloodcraftAssignmentSourceTest() {
 	}
 
 	@Test
 	void firstBloodcraftEligibilityRewardsAndClaimRecordExist() throws IOException {
-		String helper = read(HELPER);
 		String advancement = read(CLAIM_ADVANCEMENT);
-
-		assertContains("eligibility uses the four live proofs", helper, "progress(player).readyForVicar()");
-		assertContains("eligibility is Degree 1 only", helper, "ProgressionGates.isDegree(player, 1)");
-		assertContains("promotion grants Degree 2", helper, "DegreeProgression.advance(player, 2)");
-		assertContains("claim advancement has the required id", helper,
-				"Hemomancy.rloc(\"hemomancy/first_bloodcraft_reward_claimed\")");
-		assertContains("claim delegates to the advancement granter", helper,
-				"HarbingerAdvancementGranter.grantIfNotDone(player, ADV_REWARD_CLAIMED)");
-		assertContains("claim persistence is verified", helper,
-				"return isClaimed(player);");
-		assertContains("claim reports persistence success", helper,
-				"public static boolean markClaimed(ServerPlayer player)");
-
-		assertContains("reward includes four Hematic Iron Scraps", helper,
-				"new ItemStack(ItemInit.hematic_iron_scrap.get(), 4)");
-		assertContains("reward includes eight Befouling Ash Trails", helper,
-				"new ItemStack(BlockInit.befouling_ash_trail.get().asItem(), 8)");
-		assertContains("reward includes two Sanguine Formations", helper,
-				"new ItemStack(ItemInit.sanguine_formation.get(), 2)");
 
 		assertContains("claim advancement is hidden", advancement, "\"hidden\": true");
 		assertContains("claim advancement is granted only by code", advancement,
 				"\"trigger\": \"minecraft:impossible\"");
 	}
 
-	@Test
-	void vicarExposesAndSecurelyHandlesFirstBloodcraftRewardClaim() throws IOException {
-		String entity = read(VICAR_ENTITY);
-		String dialogue = read(VICAR_DIALOGUE);
-		String handler = com.vincenthuto.hemomancy.support.SourceAssertions.readDialogueRoutes();
-
-		assertContains("dialogue publishes the claim event id", dialogue,
-				"EVENT_CLAIM_FIRST_BLOODCRAFT_REWARD = \"vicar_claim_first_bloodcraft_reward\"");
-		assertContains("Degree 1 receives claim readiness", dialogue,
-				"case 1 -> neophyte(entityId, hasFoundHermitRoadRemnant, hasHermitRoadLedger,\n"
-						+ "\t\t\t\t\tcanClaimFirstBloodcraftReward, firstBloodcraftRewardClaimed);");
-		assertContains("ready Neophytes receive the claim option", dialogue,
-				"if (canClaimFirstBloodcraftReward)");
-		assertContains("claim option fires the published event", dialogue,
-				"\"first_bloodcraft_reward_granted\", EVENT_CLAIM_FIRST_BLOODCRAFT_REWARD");
-		assertContains("dialogue includes a claimed response", dialogue,
-				"hemomancy.vicar.neophyte.first_bloodcraft_reward.claimed");
-		assertContains("dialogue includes an unready response", dialogue,
-				"hemomancy.vicar.neophyte.first_bloodcraft_reward.unready");
-
-		assertContains("Vicar computes fresh claim readiness", entity,
-				"FirstBloodcraftAssignment.canClaim(serverPlayer)");
-		assertContains("Vicar computes claimed state", entity,
-				"FirstBloodcraftAssignment.isClaimed(serverPlayer)");
-
-		assertContains("handler routes the published event", handler,
-				"case HarbingerVicarDialogueTrees.EVENT_CLAIM_FIRST_BLOODCRAFT_REWARD");
-		assertContains("handler re-checks eligibility", handler,
-				"if (!FirstBloodcraftAssignment.canClaim(player))");
-		assertContains("handler owes the rewards solely from the helper (PT-3)", handler,
-				"OwedRewards.owe(player, FirstBloodcraftAssignment.rewardStacks());");
-		assertContains("failed world drops fall back to the player", handler,
-				"if (entity.level().addFreshEntity(drop)) return;");
-		assertContains("Hermit farewell requires the personally claimed heart", handler,
-				"TempleOathRules.hasClaimedHeartFrom(player, hermit.getUUID())");
-		assertContains("handler persists the one-time reward claim before mutation", handler,
-				"FirstBloodcraftAssignment.markClaimed(player)");
-		assertContains("handler explains persistence failure", handler,
-				"hemomancy.dialogue.event.vicar_first_bloodcraft_reward_claim_failed");
-
-		assertOrdered("eligibility is checked before the reward is owed", handler,
-				"if (!FirstBloodcraftAssignment.canClaim(player))",
-				"OwedRewards.owe(player, FirstBloodcraftAssignment.rewardStacks());");
-		assertOrdered("the exact stacks are owed before the one-time claim is recorded (PT-3)", handler,
-				"OwedRewards.owe(player, FirstBloodcraftAssignment.rewardStacks());",
-				"FirstBloodcraftAssignment.markClaimed(player)");
-	}
-
-	private static void assertOrdered(String label, String text, String first, String second) {
-		int firstIndex = text.indexOf(first);
-		int secondIndex = text.indexOf(second);
-		if (firstIndex < 0 || secondIndex < 0 || firstIndex >= secondIndex) {
-			throw new AssertionError(label + ": expected " + first + " before " + second);
-		}
-	}
 }

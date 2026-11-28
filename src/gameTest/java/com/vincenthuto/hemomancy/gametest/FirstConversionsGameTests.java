@@ -7,7 +7,6 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnownManipulations;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationCostLedger;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.tendon.TendonAnchor;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
@@ -15,6 +14,8 @@ import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodProjectionItem;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetSlot;
 import com.vincenthuto.hemomancy.common.manipulation.animus.TendonLineRules;
 import com.vincenthuto.hemomancy.common.manipulation.flammeus.PyreticForgeRules;
 import com.vincenthuto.hemomancy.common.manipulation.flammeus.PyreticForgeSculpting;
@@ -87,7 +88,10 @@ public final class FirstConversionsGameTests {
 							com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry.baselineId(manipulation)),
 							new ManipLevel(form.requiredLevel(), 0)));
 			known.setEquippedManipNames(new ArrayList<>(List.of(manipulation)));
-			known.setSelectedManip(registered);
+			// The conversion reads the one selected memory (2026-11-27), so it stays selected.
+			MovesetFixtures.selectTool(player, manipulation);
+			// A weapon-grip memory (a guard, a heavy) is the Staff's moveset, set as the Cradle would.
+			MovesetFixtures.moveset(player, manipulation);
 			// Meet the alignment gate (Pyretic Forge asks for 10 Flammeus).
 			var temperament = HemoCapabilityAccess.getBloodTemperament(player);
 			if (temperament.getAlignmentByTemper(registered.getTend()) < registered.getAlignLevel()) {
@@ -95,6 +99,7 @@ public final class FirstConversionsGameTests {
 			}
 		} else {
 			known.setSelectedManip(BloodManipulation.BLANK);
+			known.setMovesetTemper(null);
 		}
 		// Carry Temper, so each pulse costs and works at its pinned rate (core loop Track 4).
 		TemperFixtures.carry(player);
@@ -114,6 +119,23 @@ public final class FirstConversionsGameTests {
 
 	static double project(ServerPlayer player) {
 		return BloodProjectionItem.projectFromEntity(player.level(), player, 5.0D, 100.0D);
+	}
+
+	/**
+	 * One tick of the Staff's held heavy in the weapon grip (blood moveset, stage 1): the held mechanics and Blood
+	 * Binding run there now, never through the Projection chain. Puts the Staff in the main hand when it is not there.
+	 */
+	static double heavy(ServerPlayer player) {
+		return MovesetFixtures.heavy(player).bloodPaid();
+	}
+
+	/**
+	 * The movement key held past the latch delay with the Staff in the weapon grip: the server roots a cling on a face
+	 * the body touches, or throws the Tendon Line at the aimed face (blood moveset, stage 1).
+	 */
+	static void latch(ServerPlayer player) {
+		if (!player.getMainHandItem().is(ItemInit.living_staff.get())) MovesetFixtures.holdStaff(player);
+		MoveService.latch(player);
 	}
 
 	/** One tick of held Absorption through the hand the player is really using. */
@@ -145,7 +167,9 @@ public final class FirstConversionsGameTests {
 	static double price(ServerPlayer player, String manipulation, Verb verb) {
 		BloodManipulation registered = ManipulationInit.getByName(manipulation);
 		VerbSculpting sculpting = SculptingDispatcher.currentClaim(player, verb).map(claim -> claim.selected().sculpting())
-				.orElseGet(() -> SculptingDispatcher.selected(player, verb).orElseThrow().sculpting());
+				.or(() -> SculptingDispatcher.selected(player, verb).map(SculptingDispatcher.Selected::sculpting))
+				// Stage 2: a memory that answers unasked is not selected, so with no claim open its own Sculpting prices.
+				.orElseGet(() -> registered.getSculpting(verb).orElseThrow());
 		return sculpting.bloodPerPulse(player) * ManipulationCostLedger.collect(player, registered, 1.0D).totalMultiplier();
 	}
 
@@ -589,8 +613,12 @@ public final class FirstConversionsGameTests {
 
 	// ── Tendon Line: a block for the throw, anything for the haul ──
 
+	/**
+	 * The movement key throws the line at the aimed face for its price and, still held, hauls the player toward it,
+	 * clearing fall distance; arriving lets it go (blood moveset, stage 1: the face line left the verbs).
+	 */
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void theTendonLineIsThrownByProjectionAndHauledByAbsorption(GameTestHelper helper) {
+	public static void theTendonLineIsThrownAndHauledByTheMovementKey(GameTestHelper helper) {
 		clear(helper, 1, 8, 2, 4);
 		BlockPos wall = helper.absolutePos(new BlockPos(8, 2, 2));
 		helper.getLevel().setBlock(wall, Blocks.STONE.defaultBlockState(), 3);
@@ -609,18 +637,18 @@ public final class FirstConversionsGameTests {
 		helper.onEachTick(() -> {
 			int t = tick[0]++;
 			if (t == 0) {
-				project(player);
+				latch(player);
 				afterThrow[0] = blood(player);
 			} else if (t == 2) {
 				// The pulse clock is per player: the haul's first pulse comes on a later tick than the throw's.
 				player.fallDistance = 6.0F;
 				toward[0] = anchor.target().subtract(player.position()).normalize();
-				absorbTick(player);
+				MoveService.tick(player);
 				pull[0] = player.getDeltaMovement();
 				fall[0] = player.fallDistance;
 			} else if (t == 4) {
 				aim(player, Vec3.atCenterOf(wall).add(-0.5D - 1.2D, -0.9D, 0.0D), Vec3.atCenterOf(wall));
-				absorbTick(player);
+				MoveService.tick(player);
 				arrived[0] = !anchor.isSet();
 			}
 		});
@@ -630,11 +658,11 @@ public final class FirstConversionsGameTests {
 						"the owner was not told where the line is rooted");
 				helper.assertTrue(Math.abs(1000.0D - afterThrow[0] - throwPrice) < 1.0E-6D,
 						"the throw did not cost its price: paid " + (1000.0D - afterThrow[0]));
-				helper.assertTrue(pull[0].dot(toward[0]) > 0.25D, "held Absorption did not haul toward the anchor: " + pull[0]);
+				helper.assertTrue(pull[0].dot(toward[0]) > 0.25D, "the held key did not haul toward the anchor: " + pull[0]);
 				helper.assertTrue(fall[0] == 0.0F, "the haul did not clear fall distance: " + fall[0]);
 				helper.assertTrue(blood(player) < afterThrow[0], "the haul pulses paid nothing");
 				helper.assertTrue(arrived[0], "arriving at the anchor did not loosen the line");
-				player.stopUsingItem();
+				MoveService.release(player);
 			} finally {
 				captured.close();
 			}
@@ -684,10 +712,13 @@ public final class FirstConversionsGameTests {
 			ServerPlayer player = captured.player;
 			prepare(player, "tendon_line", 1000.0D);
 			aim(player, feet(helper, 1, 2), Vec3.atCenterOf(wall).add(-0.5D, 0.0D, 0.0D));
-			project(player);
+			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isEmpty(),
+					"held Projection still claims a face for the line; the throw is the movement key's");
+			latch(player);
 			TendonAnchor anchor = HemoCapabilityAccess.getTendonAnchor(player);
 			helper.assertTrue(anchor.isSet() && anchor.pos().equals(wall) && anchor.face() == Direction.WEST,
-					"Projection did not root the line on the wall's near face: " + anchor.pos() + " " + anchor.face());
+					"the movement key did not root the line on the wall's near face: " + anchor.pos() + " " + anchor.face());
+			MoveService.release(player);
 		}
 		helper.succeed();
 	}
@@ -701,12 +732,14 @@ public final class FirstConversionsGameTests {
 			ServerPlayer player = captured.player;
 			prepare(player, "tendon_line", 1000.0D);
 			TendonAnchor anchor = HemoCapabilityAccess.getTendonAnchor(player);
-			anchor.set(wall, Direction.WEST, helper.getLevel().dimension());
+			aim(player, feet(helper, 1, 2), Vec3.atCenterOf(wall).add(-0.5D, 0.0D, 0.0D));
+			latch(player);
+			helper.assertTrue(anchor.isSet() && MoveService.hauling(player), "the fixture line was not thrown");
 			double snap = TendonLineRules.detachRange(5.5D * TendonLineRules.REACH_SCALE);
 			aim(player, Vec3.atCenterOf(wall).add(-snap - 3.0D, -1.0D, 0.0D), Vec3.atCenterOf(wall));
-			absorbTick(player);
+			MoveService.tick(player);
 			helper.assertTrue(!anchor.isSet(), "the line held past " + snap + " blocks");
-			player.stopUsingItem();
+			MoveService.release(player);
 		}
 		helper.succeed();
 	}
@@ -743,7 +776,7 @@ public final class FirstConversionsGameTests {
 			ServerPlayer player = captured.player;
 			prepare(player, "blood_binding", 1000.0D);
 			aim(player, feet(helper, 1, 2), pig.getBoundingBox().getCenter());
-			project(player);
+			heavy(player);
 			var hold = pig.getEffect(EffectInit.blood_binding);
 			var tail = pig.getEffect(EffectInit.constricted);
 			helper.assertTrue(hold != null && hold.getDuration() <= 20, "the pig was not held for one pulse: " + hold);
@@ -781,7 +814,7 @@ public final class FirstConversionsGameTests {
 
 			prepare(player, "blood_binding", 1000.0D);
 			aim(player, feet(helper, 1, 2), warden.getBoundingBox().getCenter());
-			project(player);
+			heavy(player);
 			helper.assertTrue(!warden.hasEffect(EffectInit.blood_binding), "the held form bound a spent boss");
 			helper.assertTrue(!warden.hasEffect(EffectInit.constricted), "a spent boss was still slowed (NQ-04-4)");
 		} finally {
@@ -799,9 +832,10 @@ public final class FirstConversionsGameTests {
 			ServerPlayer player = captured.player;
 			wolf.tame(player);
 			prepare(player, "blood_binding", 1000.0D);
+			MovesetFixtures.holdStaff(player);
 			aim(player, feet(helper, 1, 2), wolf.getBoundingBox().getCenter());
 			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isEmpty(), "the binding claimed the caster's own wolf");
-			project(player);
+			heavy(player);
 			helper.assertTrue(!wolf.hasEffect(EffectInit.blood_binding), "the caster's own wolf was bound");
 		} finally {
 			wolf.discard();
@@ -822,7 +856,7 @@ public final class FirstConversionsGameTests {
 			ServerPlayer player = captured.player;
 			prepare(player, "chain_blood_binding", 1000.0D);
 			aim(player, feet(helper, 1, 2), pigs.getFirst().getBoundingBox().getCenter());
-			project(player);
+			heavy(player);
 			helper.assertTrue(pigs.stream().allMatch(pig -> pig.hasEffect(EffectInit.blood_binding)),
 					"the chain did not run on into the two pigs beside the first: bound "
 							+ pigs.stream().map(pig -> pig.hasEffect(EffectInit.blood_binding)).toList()
@@ -841,7 +875,9 @@ public final class FirstConversionsGameTests {
 	/**
 	 * Stands an awakened sigil, puts {@code target} on its aim, and holds Projection there with {@code manipulation}
 	 * selected: the Sculpting must claim the aim (or the test proves nothing), yet the rite takes the channel and no
-	 * blood moves. {@code untouched} says the Sculpting's work did not happen.
+	 * blood moves. {@code untouched} says the Sculpting's work did not happen. For a memory whose held move is a
+	 * weapon-grip kit move (blood moveset, stage 1) no verb Sculpting can claim at all: the test then asserts that
+	 * held Projection with it selected claims nothing, and the rite still takes the channel.
 	 */
 	static void assertTheSigilWins(GameTestHelper helper, String manipulation, Consumer<BlockPos> target,
 			Predicate<ServerPlayer> untouched) {
@@ -874,6 +910,9 @@ public final class FirstConversionsGameTests {
 			var saved = com.vincenthuto.hemomancy.common.rite.CardinalRiteSavedData.get(level);
 			saved.startRite(rite);
 			prepare(actor, manipulation, 2000.0D);
+			// The rite claims ahead of even a selected memory, so the memory is selected: unasked, a ground mark's
+			// guard would keep it off the sigil and the test would prove nothing.
+			MovesetFixtures.selectTool(actor, manipulation);
 			HemoCapabilityAccess.getInitiatoryDegree(actor).setDegreeNumber(7);
 			var floor = center.offset(placement.getX() + (int) Math.round(node.x()), socket.y(),
 					placement.getZ() + (int) Math.round(node.z()));
@@ -887,8 +926,13 @@ public final class FirstConversionsGameTests {
 			actor.setPos(aim.x, aim.y - actor.getEyeHeight(), aim.z - 2);
 			actor.lookAt(EntityAnchorArgument.Anchor.EYES, aim);
 			try {
-				helper.assertTrue(SculptingDispatcher.currentClaim(actor, Verb.PROJECT).isPresent(),
-						manipulation + " would not claim what stands at the sigil, so the test proves nothing");
+				if (kitMove(manipulation)) {
+					helper.assertTrue(SculptingDispatcher.currentClaim(actor, Verb.PROJECT).isEmpty(),
+							manipulation + "'s held move still answers held Projection at the sigil");
+				} else {
+					helper.assertTrue(SculptingDispatcher.currentClaim(actor, Verb.PROJECT).isPresent(),
+							manipulation + " would not claim what stands at the sigil, so the test proves nothing");
+				}
 				for (int tick = 0; tick < 3; tick++) project(actor);
 				helper.assertTrue(HemoCapabilityAccess.getBloodVolume(actor).getBloodVolume() == 2000.0D,
 						"the rite's claim moved blood under " + manipulation);
@@ -900,6 +944,19 @@ public final class FirstConversionsGameTests {
 				level.getEntitiesOfClass(Pig.class, new AABB(floor).inflate(3.0D)).forEach(Pig::discard);
 			}
 		}
+	}
+
+	/**
+	 * Whether {@code manipulation} has no verb Sculpting left to claim a block: its held move is a weapon-grip kit move
+	 * (the heavy or the guard) and it keeps nothing on Projection, or it is the Tendon Line, whose face throw is the
+	 * movement key's and whose verb half takes only creatures. A memory that keeps a narrow verb Sculpting (Glacial
+	 * Grasp's freeze, Crimson Flame Conjuration's kindling) still has to claim.
+	 */
+	static boolean kitMove(String manipulation) {
+		if (manipulation.equals("tendon_line")) return true;
+		BloodManipulation registered = ManipulationInit.getByName(manipulation);
+		return registered.getSculptings(Verb.PROJECT).isEmpty() && registered.getKit()
+				.map(kit -> kit.fills(MovesetSlot.HEAVY) || kit.fills(MovesetSlot.GUARD)).orElse(false);
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
@@ -1045,7 +1102,20 @@ public final class FirstConversionsGameTests {
 
 	// ── Balance pins: blood and work per second ──
 
+	/** A {@code null} verb pins the weapon grip's held move: the memory's kit heavy, or its guard for a rampart. */
 	private record Pin(String manipulation, Verb verb, double bloodPerSecond, int cadence, double reachScale) {
+	}
+
+	private static VerbSculpting pinned(ServerPlayer player, Pin pin) {
+		if (pin.verb() == null) {
+			var kit = ManipulationInit.getByName(pin.manipulation()).getKit()
+					.orElseThrow(() -> new AssertionError(pin.manipulation() + " has no moveset kit"));
+			return kit.held(MovesetSlot.HEAVY).or(() -> kit.held(MovesetSlot.GUARD))
+					.orElseThrow(() -> new AssertionError(pin.manipulation() + " has no held kit move")).sculpting();
+		}
+		// Stage 2: the pin is the memory's own Sculpting, read whether or not the radial selects it.
+		return ManipulationInit.getByName(pin.manipulation()).getSculpting(pin.verb()).orElseThrow(
+				() -> new AssertionError(pin.manipulation() + " has no Sculpting of " + pin.verb()));
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
@@ -1055,12 +1125,13 @@ public final class FirstConversionsGameTests {
 				new Pin("canopy_mortis", Verb.PROJECT, 16.0D, 10, 2.2D),
 				new Pin("worked_lignum", Verb.PROJECT, 16.0D, 10, 2.2D),
 				new Pin("pyretic_forge", Verb.PROJECT, 40.0D, 10, 1.0D),
+				// The verbs' half of the Tendon Line leads a creature and reels it in, at the face line's numbers.
 				new Pin("tendon_line", Verb.PROJECT, 10.0D, 20, 3.0D),
 				new Pin("tendon_line", Verb.ABSORB, 12.0D, 1, 1.0D),
-				new Pin("blood_binding", Verb.PROJECT, 20.0D, 10, 1.0D),
-				new Pin("lingering_blood_binding", Verb.PROJECT, 24.0D, 10, 1.0D),
-				new Pin("chain_blood_binding", Verb.PROJECT, 32.0D, 10, 1.0D),
-				new Pin("blood_lattice", Verb.PROJECT, 44.0D, 10, 1.0D),
+				new Pin("blood_binding", null, 20.0D, 10, 1.0D),
+				new Pin("lingering_blood_binding", null, 24.0D, 10, 1.0D),
+				new Pin("chain_blood_binding", null, 32.0D, 10, 1.0D),
+				new Pin("blood_lattice", null, 44.0D, 10, 1.0D),
 				// Core-loop Track 6: the ground network's Sculptings.
 				new Pin("vascular_dowsing", Verb.PROJECT, 15.0D, 4, 1.0D),
 				new Pin("hematic_beacon", Verb.PROJECT, 12.0D, 10, 1.5D),
@@ -1069,46 +1140,47 @@ public final class FirstConversionsGameTests {
 				// Core-loop Track 7: growth on demand.
 				new Pin("vital_effusion", Verb.PROJECT, 15.0D, 20, 1.0D),
 				// Core-loop Track 12: strands, two pulses a second; the reach scale is the form's.
-				new Pin("blood_lash", Verb.PROJECT, 15.0D, 10, 1.0D),
-				new Pin("searing_lash", Verb.PROJECT, 60.0D, 10, 1.0D),
-				new Pin("hematic_flare", Verb.PROJECT, 40.0D, 10, 1.0D),
-				new Pin("blood_eclipse", Verb.PROJECT, 60.0D, 10, 1.0D),
-				new Pin("glacial_grasp", Verb.PROJECT, 40.0D, 10, 1.0D),
+				new Pin("blood_lash", null, 15.0D, 10, 1.0D),
+				new Pin("searing_lash", null, 60.0D, 10, 1.0D),
+				new Pin("hematic_flare", null, 40.0D, 10, 1.0D),
+				new Pin("blood_eclipse", null, 60.0D, 10, 1.0D),
+				new Pin("glacial_grasp", null, 40.0D, 10, 1.0D),
 				// Core loop Track 8: the Staff's projection mining.
 				new Pin("lode_draw", Verb.PROJECT, 24.0D, 10, 1.0D),
 				new Pin("hematic_hewing", Verb.PROJECT, 36.0D, 20, 1.0D),
-				// Core-loop Track 9: Living Land wakes ground; Venous Cling's root (its upkeep is ClingRules').
-				new Pin("living_land", Verb.PROJECT, 30.0D, 10, 1.5D),
-				new Pin("venous_cling", Verb.PROJECT, 6.0D, 20, 1.0D),
+				// Core-loop Track 9: Living Land wakes ground. Venous Cling's root is the movement key's now (MoveService).
+				new Pin("living_land", null, 30.0D, 10, 1.5D),
 				// Core-loop round two P4: the second wave (Glacial Grasp's narrow freeze is pinned in SecondSculptingsGameTests).
 				new Pin("sanguine_mending", Verb.PROJECT, 40.0D, 10, 1.0D),
 				// Round two P5: Crimson Flame Conjuration's main Sculpting is its plant strand; the kindling is pinned below.
-				new Pin("crimson_flame_conjuration", Verb.PROJECT, 35.0D, 10, 1.0D),
+				new Pin("crimson_flame_conjuration", null, 35.0D, 10, 1.0D),
 				new Pin("furnace_veins", Verb.PROJECT, 12.0D, 10, 1.0D),
-				new Pin("glacial_rampart", Verb.PROJECT, 48.0D, 5, 1.5D),
-				new Pin("ferric_rampart", Verb.PROJECT, 40.0D, 10, 1.5D),
+				new Pin("glacial_rampart", null, 48.0D, 5, 1.5D),
 				new Pin("glacial_grasp", Verb.ABSORB, 4.0D, 10, 1.5D),
 				new Pin("carrion_communion", Verb.ABSORB, 8.0D, 10, 1.5D),
 				// Core-loop round two P5: the second wave of strands; the reach scale is the form's.
-				new Pin("gloam_laceration", Verb.PROJECT, 40.0D, 10, 1.0D),
-				new Pin("cruor_javelin", Verb.PROJECT, 50.0D, 10, 1.0D),
-				new Pin("blood_needle_lance", Verb.PROJECT, 35.0D, 10, 1.0D),
-				new Pin("synaptic_jolt", Verb.PROJECT, 40.0D, 10, 1.0D),
-				new Pin("ferric_spikes", Verb.PROJECT, 50.0D, 10, 1.0D));
+				new Pin("gloam_laceration", null, 40.0D, 10, 1.0D),
+				new Pin("cruor_javelin", null, 50.0D, 10, 1.0D),
+				new Pin("blood_needle", null, 0.0D, 1, 1.0D),
+				new Pin("synaptic_jolt", null, 30.0D, 10, 1.0D),
+				new Pin("sanguine_magnetism", null, 0.0D, 1, 1.0D),
+				// Blood moveset, stage 3: Ferric's school guard, 2 mL a pulse at the default cadence; each turned blow is its own pulse.
+				new Pin("iron_retort", null, 4.0D, 10, 1.0D));
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			for (Pin pin : pins) {
 				prepare(player, pin.manipulation(), 1000.0D);
-				VerbSculpting sculpting = SculptingDispatcher.selected(player, pin.verb()).orElseThrow(
-						() -> new AssertionError(pin.manipulation() + " has no Sculpting of " + pin.verb())).sculpting();
+				VerbSculpting sculpting = pinned(player, pin);
 				double perSecond = SculptingRules.bloodPerSecond(sculpting.bloodPerPulse(), sculpting.cadence());
 				helper.assertTrue(Math.abs(perSecond - pin.bloodPerSecond()) < 1.0E-6D,
-						pin.manipulation() + " " + pin.verb() + " costs " + perSecond + " mL/s, pinned " + pin.bloodPerSecond());
+						pin.manipulation() + " " + (pin.verb() == null ? "held" : pin.verb()) + " costs " + perSecond + " mL/s, pinned " + pin.bloodPerSecond());
 				helper.assertTrue(sculpting.cadence() == pin.cadence() && sculpting.reachScale() == pin.reachScale(),
-						pin.manipulation() + " " + pin.verb() + " cadence or reach drifted");
+						pin.manipulation() + " " + (pin.verb() == null ? "held" : pin.verb()) + " cadence or reach drifted");
 			}
-			// The kindling is Crimson Flame Conjuration's narrow Sculpting, tried ahead of its plant (round two P5).
+			// The kindling is Crimson Flame Conjuration's narrow Sculpting, the one it keeps on the verb (round two P5).
 			prepare(player, "crimson_flame_conjuration", 1000.0D);
+			// Selected, so the list is this memory's own claim order and not every known memory's unasked one.
+			MovesetFixtures.selectTool(player, "crimson_flame_conjuration");
 			VerbSculpting kindling = SculptingDispatcher.sculptings(player, Verb.PROJECT).getFirst().sculpting();
 			helper.assertTrue(kindling instanceof com.vincenthuto.hemomancy.common.manipulation.flammeus.FlameKindleSculpting,
 					"the kindling is not tried first");

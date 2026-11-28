@@ -122,6 +122,7 @@ public final class MaterialAtlasSpec {
 		entryAt("earthen_vein", h, "vascular_craft", d(2), 845, 725);
 		entryAt("somatic_loom", h, "vascular_craft", d(2), 540, 170, "iron_brazier");
 		entryAt("mnemonic_reliquary", h, "vascular_craft", d(3), 540, 100);
+		entryAt("staff_cradle", h, "vascular_craft", d(3), 500, 100, "mnemonic_reliquary");
 		entryAt("harbinger_escritoire", h, "idols_fixtures", d(3), 659, 883);
 		entryAt("mortal_display", h, "vascular_craft", d(3), 463, 470);
 		entryAt("scarlet_vanity", h, "vascular_craft", d(3), 580, 230, "sanguine_conduit");

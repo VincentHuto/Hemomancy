@@ -77,6 +77,12 @@ public final class LodeDrawSculpting implements VerbSculpting {
 				&& !StrandSculpting.takesBlood(player.level(), block);
 	}
 
+	/** Unasked, as selected: ore the Staff's rings can take. */
+	@Override
+	public boolean answersUnasked(Player player, VerbTarget target) {
+		return claims(player, target);
+	}
+
 	@Override
 	public int cadence() {
 		return StaffMiningRules.LODE_CADENCE;

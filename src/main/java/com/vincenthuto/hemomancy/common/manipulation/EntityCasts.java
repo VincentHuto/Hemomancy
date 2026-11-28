@@ -235,10 +235,12 @@ public final class EntityCasts {
 	public static boolean conductiveMark(ManipulationCastContext context) {
 		LivingEntity target = preferredTarget(context, context.scaleRange(14.0D));
 		if (target == null) return false;
-		SchoolHitHelper.markConductive(target, ManipulationStatusRules.CONDUCTIVE_MARK_TICKS);
-		target.addEffect(new MobEffectInstance(MobEffects.GLOWING, ManipulationStatusRules.CONDUCTIVE_MARK_TICKS,
-				0, false, true, true));
+		if (!SchoolHitHelper.charge(context.caster(), target,
+				com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.MARK_LEVELS)) return false;
+		target.addEffect(new MobEffectInstance(MobEffects.GLOWING,
+				com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.DURATION_TICKS, 0, false, true, true));
 		DuctilisLightningEffects.conductiveMark(context.caster(), target);
+		SchoolHitHelper.markArc(context.caster(), target);
 		ManipulationCastSounds.playEntityCast(context, target.blockPosition(), "conductive_mark");
 		return true;
 	}

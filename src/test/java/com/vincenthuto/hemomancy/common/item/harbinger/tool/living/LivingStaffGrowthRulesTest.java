@@ -73,12 +73,6 @@ class LivingStaffGrowthRulesTest {
 	}
 
 	@Test
-	void theFifthRingLowersTheSwapFloor() {
-		assertEquals(50.0D, LivingStaffGrowthRules.hotSwapFloor(4), EPSILON);
-		assertEquals(25.0D, LivingStaffGrowthRules.hotSwapFloor(5), EPSILON);
-	}
-
-	@Test
 	void diggingCostsBloodByHardness() {
 		assertEquals(3.0D, LivingDigRules.bloodPerBlock(1.5F), EPSILON, "stone");
 		assertEquals(6.0D, LivingDigRules.bloodPerBlock(3.0F), EPSILON, "an ore");

@@ -87,6 +87,29 @@ public final class ManipulationReactiveEvents {
                 && level.getGameTime() < well.until && Vec3.atCenterOf(pos).distanceToSqr(well.center) <= well.radius * well.radius);
     }
 
+    /**
+     * Lapses {@code owner}'s own Eclipse Wells now (blood moveset, stage 3: the Rend family's accent): each goes as it
+     * would at its end, a full-charge well caving in on its heart ({@link #collapseEclipseWell} only when it
+     * {@code collapses}), and its cue retires on every client. Returns whether any stood.
+     */
+    public static boolean lapseEclipseWell(ServerPlayer owner) {
+        if (owner == null || !(owner.level() instanceof ServerLevel current)) return false;
+        boolean lapsed = false;
+        Iterator<EclipseWell> iterator = ECLIPSE_WELLS.iterator();
+        while (iterator.hasNext()) {
+            EclipseWell well = iterator.next();
+            if (!well.owner.equals(owner.getUUID())) continue;
+            iterator.remove();
+            ServerLevel level = current.getServer().getLevel(well.dimension);
+            if (level != null) {
+                if (well.collapses) collapseEclipseWell(level, well);
+                ManipulationVisuals.burst(level, ManipulationVisuals.Form.WELL, well.center, well.center, 0, 0);
+            }
+            lapsed = true;
+        }
+        return lapsed;
+    }
+
     /** A well without its pulse bite or collapse, as the visual reviews place it. */
     public static void createEclipseWell(ServerLevel level, Vec3 center, double radius, int duration, UUID owner) {
         createEclipseWell(level, center, radius, duration, owner, 0, false);
@@ -121,6 +144,15 @@ public final class ManipulationReactiveEvents {
 	public static final int SANGUINE_WARD_RESUME_TICKS = 100;
 
 	public static void refreshSanguineWard(Player player) {
+		refreshSanguineWard(player, 1.0F);
+	}
+
+	/**
+	 * {@link #refreshSanguineWard(Player)} landing at {@code work} (0 to 1): a fresh pool and a refill are that share of
+	 * their whole, as a dry Sculpting pulse lands softer (blood moveset, stage 3: the sheath, Ductilis's school guard).
+	 */
+	public static void refreshSanguineWard(Player player, float work) {
+		float scale = Math.max(0.0F, Math.min(1.0F, work));
 		long now = player.level().getGameTime();
 		Ward current = SANGUINE_WARDS.get(player.getUUID());
 		if (current != null && current.until < now) {
@@ -131,9 +163,22 @@ public final class ManipulationReactiveEvents {
 			Ward remnant = WARD_REMNANTS.remove(player.getUUID());
 			if (remnant != null && now - remnant.until <= SANGUINE_WARD_RESUME_TICKS) current = remnant;
 		}
-		float pool = current == null ? SANGUINE_WARD_POOL : Math.min(SANGUINE_WARD_POOL, current.pool + SANGUINE_WARD_REFILL);
+		float pool = current == null ? SANGUINE_WARD_POOL * scale
+				: Math.min(SANGUINE_WARD_POOL, current.pool + SANGUINE_WARD_REFILL * scale);
 		SANGUINE_WARDS.put(player.getUUID(), new Ward(pool, now + 25));
         ManipulationVisuals.attached(player, ManipulationVisuals.Form.WARD, 1, 25, (int)Math.ceil(pool));
+	}
+
+	/**
+	 * Whether a Sanguine Ward pulse now would raise a fresh pool: no ward is up, and none lapsed recently enough to be
+	 * resumed. Read by the sheath to price its pulse as the R cast's first (blood moveset, stage 3).
+	 */
+	public static boolean sanguineWardFresh(Player player) {
+		long now = player.level().getGameTime();
+		Ward current = SANGUINE_WARDS.get(player.getUUID());
+		if (current != null && current.until >= now) return false;
+		Ward remnant = current != null ? current : WARD_REMNANTS.get(player.getUUID());
+		return remnant == null || now - remnant.until > SANGUINE_WARD_RESUME_TICKS;
 	}
 
 	/** Remaining Sanguine Ward pool, or 0 when no ward is up. */
@@ -157,6 +202,10 @@ public final class ManipulationReactiveEvents {
 			if (now > ward.until) WARD_REMNANTS.put(player.getUUID(), SANGUINE_WARDS.remove(player.getUUID()));
 			else {
 				float absorbed = Math.min(ward.pool, event.getAmount());
+				// While the sheath (Ductilis's school guard) holds the ward up, the pool takes only the points that can be
+				// paid for, at the plain block's rate, and whoever struck it carries the school's charge away.
+				boolean sheathed = absorbed > 0 && com.vincenthuto.hemomancy.common.manipulation.ductilis.SanguineSheathSculpting.sheathed(player);
+				if (sheathed) absorbed = com.vincenthuto.hemomancy.common.manipulation.ductilis.SanguineSheathSculpting.absorb(player, absorbed);
 				event.setAmount(event.getAmount() - absorbed);
 				SANGUINE_WARDS.put(player.getUUID(), new Ward(ward.pool - absorbed, ward.until));
                 ManipulationVisuals.attached(player, ManipulationVisuals.Form.WARD, 1,
@@ -170,6 +219,8 @@ public final class ManipulationReactiveEvents {
                     com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisLightningEffects.synapticJolt(player, striker);
                     com.vincenthuto.hemomancy.common.manipulation.ductilis.SynapticJoltManip.staggerTarget(striker);
                 }
+                if (sheathed && absorbed > 0)
+                    com.vincenthuto.hemomancy.common.manipulation.ductilis.SanguineSheathSculpting.struck(player, event.getSource());
 			}
 		}
 
@@ -301,9 +352,10 @@ public final class ManipulationReactiveEvents {
         Long armedUntil = CIRCUIT_HITS.remove(player.getUUID());
         if (armedUntil == null || player.level().getGameTime() > armedUntil) return;
         LivingEntity target = event.getEntity();
-        SchoolHitHelper.markConductive(target, 160);
+        SchoolHitHelper.charge(player, target, 1);
         ManipulationVisuals.attached(player, ManipulationVisuals.Form.CIRCUIT, 0, 0, 0);
-        ManipulationVisuals.attached(target, ManipulationVisuals.Form.MARK, 1, 160, 1);
+        ManipulationVisuals.attached(target, ManipulationVisuals.Form.MARK, 1,
+                com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisChargeRules.DURATION_TICKS, 1);
         com.vincenthuto.hemomancy.common.manipulation.ductilis.DuctilisLightningEffects.conductiveArc(player, target, 0);
     }
 
@@ -473,7 +525,8 @@ public final class ManipulationReactiveEvents {
 	}
 
 	private static boolean selected(ServerPlayer player, String name) {
-		return HemoCapabilityAccess.getKnownManipulations(player).getSelectedManip() != null && name.equals(HemoCapabilityAccess.getKnownManipulations(player).getSelectedManip().getName());
+		var known = HemoCapabilityAccess.getKnownManipulations(player);
+		return known.getSelectedManip() != null && name.equals(known.getSelectedManip().getName());
 	}
 
 	private static void clear(Player entity) {

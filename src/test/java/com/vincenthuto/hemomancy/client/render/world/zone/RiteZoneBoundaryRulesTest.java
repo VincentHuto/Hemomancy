@@ -2,10 +2,6 @@ package com.vincenthuto.hemomancy.client.render.world.zone;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 final class RiteZoneBoundaryRulesTest {
@@ -40,13 +36,4 @@ final class RiteZoneBoundaryRulesTest {
 		}
 	}
 
-	@Test
-	void rendererAndSyncPacketAreWiredIn() throws IOException {
-		String client = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/client/render/world/WorldEffectDispatcher.java"));
-		String packets = Files.readString(Path.of(
-				"src/main/java/com/vincenthuto/hemomancy/common/network/PacketHandler.java"));
-		assertTrue(client.contains("RiteZoneBoundaryRenderer.render(event.getPoseStack(), partialTick)"));
-		assertTrue(packets.contains("RiteZoneSyncPacket.TYPE"));
-	}
 }

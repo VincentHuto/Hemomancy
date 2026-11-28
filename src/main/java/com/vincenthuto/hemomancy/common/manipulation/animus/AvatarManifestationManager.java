@@ -7,6 +7,9 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnown
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationEvents;
 import com.vincenthuto.hemomancy.common.capability.player.unstained.UnstainedAccessRules;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
+import com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.util.AttributeModifiers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +23,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -38,23 +42,39 @@ public final class AvatarManifestationManager {
 	private AvatarManifestationManager() {
 	}
 
+	/**
+	 * The Avatar's pin (blood moveset, stage 3): with any stage manifest it dismisses it, whatever is pinned or chosen
+	 * now. Otherwise it manifests the stage chosen at the Reliquary for the family ({@code Moveset.variant}), or the
+	 * baseline with no choice or a lost unlock; a form pinned on its own manifests itself. A choice changed while
+	 * manifest takes effect at the next manifest. Returns whether a stage is manifest now.
+	 */
 	public static boolean toggle(ServerPlayer player, SummonAvatarManip avatar) {
 		IKnownManipulations known = HemoCapabilityAccess.getKnownManipulations(player);
-		if (known == null || !isKnownAndEquipped(known, avatar.getName())) return false;
-		if (avatar.getName().equals(known.getActiveAvatarForm())) {
+		if (known == null || !carried(known, avatar.getName())) return false;
+		if (!known.getActiveAvatarForm().isBlank()) {
 			dismiss(player);
 			return false;
 		}
-		if (!avatar.tryPerformSustainedPassivePulse(player)) return false;
-		known.setActiveAvatarForm(avatar.getName());
+		SummonAvatarManip stage = chosenStage(player, known, avatar);
+		if (!stage.tryPerformSustainedPassivePulse(player)) return false;
+		known.setActiveAvatarForm(stage.getName());
 		long now = player.level().getGameTime();
 		STATES.put(player.getUUID(), new State(now + 20, now + 100));
-		applyAttributes(player, avatar.getName());
+		applyAttributes(player, stage.getName());
 		sync(player, known);
-		AvatarManifestationRules.stats(avatar.getName()).ifPresent(stats -> ManipulationVisuals.replay(player,
+		AvatarManifestationRules.stats(stage.getName()).ifPresent(stats -> ManipulationVisuals.replay(player,
 				ManipulationVisuals.Form.AVATAR_MANIFEST, 1, AvatarManifestRules.VISUAL_TICKS, AvatarManifestRules.manifest(stats.stage())));
-        com.vincenthuto.hemomancy.common.manipulation.ManipulationCastSounds.play(player.level(), player, avatar);
+        com.vincenthuto.hemomancy.common.manipulation.ManipulationCastSounds.play(player.level(), player, stage);
 		return true;
+	}
+
+	/** The stage a press of {@code pinned} manifests: the family's chosen variant when the baseline is pinned. */
+	private static SummonAvatarManip chosenStage(ServerPlayer player, IKnownManipulations known, SummonAvatarManip pinned) {
+		String baseline = ManipulationFamilyRegistry.baselineId(pinned.getName());
+		if (!baseline.equals(pinned.getName())) return pinned;
+		String chosen = Moveset.variant(player, baseline);
+		return ManipulationInit.getByName(chosen) instanceof SummonAvatarManip stage && carried(known, stage.getName())
+				? stage : pinned;
 	}
 
 	public static void dismiss(ServerPlayer player) {
@@ -86,7 +106,7 @@ public final class AvatarManifestationManager {
 		SummonAvatarManip avatar = ManipulationInit.getByName(active) instanceof SummonAvatarManip current
 				? current : null;
 		boolean blocked = UnstainedAccessRules.blocksKnownBloodPowerUse(HemoCapabilityAccess.getUnstainedProgress(player));
-		if (!player.isAlive() || blocked || avatar == null || !isKnownAndEquipped(known, active)) {
+		if (!player.isAlive() || blocked || avatar == null || !carried(known, active)) {
 			dismiss(player);
 			return;
 		}
@@ -131,9 +151,15 @@ public final class AvatarManifestationManager {
 		STATES.clear();
 	}
 
-	private static boolean isKnownAndEquipped(IKnownManipulations known, String id) {
-		return known.getEquippedManipNames().contains(id) && known.getManipList().stream()
-				.anyMatch(manipulation -> manipulation != null && id.equals(manipulation.getName()));
+	/**
+	 * Whether stage {@code id} is carried: known and available, and equipped itself or through its family's one entry
+	 * (blood moveset, stage 3: a family is equipped as its baseline).
+	 */
+	private static boolean carried(IKnownManipulations known, String id) {
+		BloodManipulation registered = ManipulationInit.getByName(id);
+		if (registered == null || !known.isManipulationAvailable(registered)) return false;
+		List<String> equipped = known.getEquippedManipNames();
+		return equipped.contains(id) || equipped.contains(ManipulationFamilyRegistry.baselineId(id));
 	}
 
 	private static void applyAttributes(ServerPlayer player, String avatarForm) {

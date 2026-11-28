@@ -37,10 +37,23 @@ public final class HematicRiposteRules {
     public static final double SWAT_MIN_SPEED = 0.6D;
 
     public static final int MAX_TILT = 4;
+    /** How long the Sanguine Pressure a landed parry lays on its attacker lasts (blood moveset, stage 3). */
+    public static final int PARRY_PRESSURE_TICKS = 120;
+    /** How long the Sanguine Pressure plain blood's whip tap lays on what it strikes lasts (BM-61, as the parry's). */
+    public static final int TAP_PRESSURE_TICKS = PARRY_PRESSURE_TICKS;
 
     public enum Kind { MELEE, PROJECTILE, NONE }
 
     private HematicRiposteRules() {
+    }
+
+    /**
+     * Whether plain blood's landed parry or whip tap lays a level of Sanguine Pressure (blood moveset, stage 3; the tap
+     * since BM-61): only when nothing is active or the active family's Temper is Animus, so plain blood standing in for
+     * another school's move never primes Animus's state. A bloodless body takes none (the state's own rule).
+     */
+    public static boolean plainLaysPressure(boolean nothingActive, boolean animusActive) {
+        return nothingActive || animusActive;
     }
 
     public static boolean inWindow(long castTick, long now) {

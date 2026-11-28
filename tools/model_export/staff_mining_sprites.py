@@ -1,4 +1,5 @@
-"""Memory overlays for the Living Staff's mining (core-loop Track 8): the pickaxe form, Lode Draw, Hematic Hewing.
+"""Memory overlays for the Living Staff's mining (core-loop Track 8): Lode Draw and Hematic Hewing (the pickaxe form
+was retired on 2026-11-28; the Axe is Ferric's form).
 
 Each is a 16x16 glyph inside the frame the other memory overlays keep to (columns and rows 4 to 11, corners clear), in the palette of its family:
 bone and clotted flesh for the Living Arsenal forms, pale iron for Ferric memories.
@@ -18,16 +19,6 @@ ARSENAL = {'A': (243, 217, 191), 'B': (191, 165, 154), 'C': (140, 86, 91), 'D': 
 FERRIC = {'A': (227, 235, 223), 'B': (161, 180, 188), 'C': (100, 115, 129), 'D': (234, 60, 60)}
 
 GLYPHS = {
-    # A bone pick head curving down at both points, on a haft running down to a blood pommel.
-    'memory_living_pickaxe_overlay': (ARSENAL, [
-        '.....AAAAA......',
-        '....B..CB.B.....',
-        '.......CB.......',
-        '.......B........',
-        '......B.........',
-        '.....D..........',
-        '....C...........',
-    ]),
     # Two nuggets of one lode joined by a drawn line, the far one struck.
     'memory_lode_draw_overlay': (FERRIC, [
         '.....AA.........',

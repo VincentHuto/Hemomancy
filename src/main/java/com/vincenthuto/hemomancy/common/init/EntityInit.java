@@ -126,6 +126,30 @@ public class EntityInit {
                             .noSummon()
                             .build(Hemomancy.rloc("living_land_strike").toString()));
 
+    /** Blood moveset, stage 3 (Animus): the Hematic Tide's crest, gathered at the feet and rolled; server-driven, never saved. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.manipulation.HematicTideEntity>> hematic_tide =
+            ENTITY_TYPES.register("hematic_tide",
+                    () -> EntityType.Builder.<com.vincenthuto.hemomancy.common.entity.manipulation.HematicTideEntity>of(
+                                    com.vincenthuto.hemomancy.common.entity.manipulation.HematicTideEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 1.0F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSummon()
+                            .noSave()
+                            .build(Hemomancy.rloc("hematic_tide").toString()));
+
+    /** Blood moveset, stage 3 (Animus): the Hematic Slab, solid to bodies and projectiles while fed; never saved. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.manipulation.HematicSlabEntity>> hematic_slab =
+            ENTITY_TYPES.register("hematic_slab",
+                    () -> EntityType.Builder.<com.vincenthuto.hemomancy.common.entity.manipulation.HematicSlabEntity>of(
+                                    com.vincenthuto.hemomancy.common.entity.manipulation.HematicSlabEntity::new, MobCategory.MISC)
+                            .sized(3.0F, 2.5F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSummon()
+                            .noSave()
+                            .build(Hemomancy.rloc("hematic_slab").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<AwakenedIchorianSigilEntity>> awakened_ichorian_sigil =
             ENTITY_TYPES.register("awakened_ichorian_sigil",
                     () -> EntityType.Builder.<AwakenedIchorianSigilEntity>of(

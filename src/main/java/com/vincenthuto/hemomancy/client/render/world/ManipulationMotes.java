@@ -30,19 +30,35 @@ final class ManipulationMotes {
         if(VelorumRimeGeometry.handles(form))return;
         if(AnimusMortemGeometry.handles(form))return;
         if(FerricDuctilisGeometry.handles(form))return;
+        // Ferric's moveset bursts shed their own plates and droplets (blood moveset, stage 3).
+        if(FerricRecoilGeometry.handles(form) || IronForkGeometry.handles(form) || IronRetortGuardGeometry.handles(form)
+                || LodgedNeedleMarks.handles(form))return;
+        // The signal run's laid path frays on its own (blood moveset, stage 3); the web is body-anchored.
+        if(SaltatoryStepGeometry.handles(form))return;
+        // Mortem's moveset bursts and the walk author their own fray (blood moveset, stage 3).
+        if(HungerDrawGeometry.handles(form) || GravewalkGeometry.handles(form))return;
         if(ThermalGeometry.handles(form))return;
         if(PhoenixDebtGeometry.handles(form))return;
+        // Flammeus's moveset looks author their own fray (blood moveset, stage 3).
+        if(CauteryGuardGeometry.handles(form) || VitricSeedGeometry.handles(form) || UpdraftLaunchGeometry.handles(form))return;
+        // Lux's moveset bursts author their own fray (blood moveset, stage 3).
+        if(FlareGlintGeometry.handles(form) || SpecularPaneGeometry.handles(form))return;
         // Impacts author their own fray; expiry must not rain the default blood motes for every school.
         if(CastImpactGeometry.handles(form))return;
         if(UmbralTearGeometry.handles(form))return;
+        // The shade step authors its own fray (blood moveset, stage 3); the slip is body-anchored, caught below.
+        if(ShadeStepGeometry.handles(form))return;
         if(CrimsonCoronationGeometry.handles(form))return;
         if(FuneralBellGeometry.handles(form))return;
         if(PuppetStringsGeometry.handles(form))return;
         if(VesperRecallGeometry.handles(form))return;
+        // The heave sheds its own drips and splash.
+        if(BloodBindingHeaveGeometry.handles(form))return;
         // Body-anchored casts shed their own drops as they fray.
         if(ManipulationVisualRenderer.bodyAnchored(form))return;
         if (LuxUmbraGeometry.handles(form)) {
-            if (expiry) LuxUmbraEffects.mist(packet.from(), new Vec3(0, .012, 0),
+            // The Reveal's line starts at the caster's eye; its fade is its own, so no mist puffs in their face.
+            if (expiry && !(form == Form.FLARE && FlareRevealGeometry.line(packet))) LuxUmbraEffects.mist(packet.from(), new Vec3(0, .012, 0),
                     LuxUmbraGeometry.umbra(form), Math.min(.45f, packet.radius() * .18f), 18);
             return;
         }

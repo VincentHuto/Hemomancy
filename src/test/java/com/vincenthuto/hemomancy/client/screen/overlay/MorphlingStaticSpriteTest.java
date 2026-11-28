@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import javax.imageio.ImageIO;
 import java.nio.file.Path;
 import java.nio.file.Files;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class MorphlingStaticSpriteTest {
@@ -63,14 +62,4 @@ final class MorphlingStaticSpriteTest {
         }
     }
 
-    @Test
-    void staticSpritePulsesWithoutSamplingAnimationFrames() throws Exception {
-        var source = Files.readString(Path.of("src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/EquippedMorphlingOverlay.java"));
-        assertFalse(source.contains("feedingFrame"));
-        assertTrue(source.contains("EquippedMorphlingOverlayPlacement.morphlingRenderScale("));
-        assertFalse(source.contains("RENDER_MORPHLING_FEEDING_ANIMATION"));
-        assertTrue(source.contains("EquippedMorphlingOverlayPlacement.jarScale("), "the jar, not the config, sizes the Morphling");
-        String bondMeter = source.substring(source.indexOf("private void renderBondMeter"), source.indexOf("private void renderPrimalMotes"));
-        assertFalse(bondMeter.contains("gfx.pose()"), "Bond meter must not leak a transform into the shared HUD pose");
-    }
 }

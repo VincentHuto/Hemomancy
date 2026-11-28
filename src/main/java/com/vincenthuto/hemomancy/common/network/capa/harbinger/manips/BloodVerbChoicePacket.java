@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Client to server: a verb was picked on the inner wheel. Paced like the verb key; the pick is {@link VerbSelection#choose}. */
+/** Client to server: a verb was picked on the inner wheel. Paced to one pick per four ticks; the pick is {@link VerbSelection#choose}. */
 public record BloodVerbChoicePacket(Verb verb) implements CustomPacketPayload {
 	public static final Type<BloodVerbChoicePacket> TYPE = new Type<>(Hemomancy.rloc("blood_verb_choice"));
 	public static final StreamCodec<FriendlyByteBuf, BloodVerbChoicePacket> STREAM_CODEC = StreamCodec.composite(

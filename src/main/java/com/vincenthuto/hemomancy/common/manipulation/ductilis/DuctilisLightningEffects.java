@@ -19,6 +19,9 @@ public final class DuctilisLightningEffects {
 	private static final double GOLDEN_ANGLE = Math.PI * (3.0D - Math.sqrt(5.0D));
 	private record Restrike(ServerLevel level, LivingEntity source, Vec3 start, Vec3 end, long at, long seed) {}
 	private static final java.util.List<Restrike> RESTRIKES=new java.util.ArrayList<>();
+	/** A cue held back a few ticks: a Living Crossbow chain's hops shown one after another. */
+	private record Later(ServerLevel level, long at, Runnable cue) {}
+	private static final java.util.List<Later> LATER = new java.util.ArrayList<>();
 
 	private DuctilisLightningEffects() {
 	}
@@ -101,6 +104,83 @@ public final class DuctilisLightningEffects {
 		spawn(level, source, start, end, seed(level, source, target.getId() * 97L + index), 62.0F, 2.1F, 6, 7,
 				0.085F, 0.014F);
 		restrike(level,source,start,end);
+	}
+
+	/**
+	 * The plain arc of a Living Crossbow chain hop, shown {@code delay} ticks from now so the chain is seen to run body to
+	 * body (presentation only; the hop has already struck).
+	 */
+	public static void conductiveArc(LivingEntity source, LivingEntity target, int index, int delay) {
+		if (!(source.level() instanceof ServerLevel level)) return;
+		if (delay <= 0) {
+			conductiveArc(source, target, index);
+			return;
+		}
+		Vec3 start = source.position().add(0.0D, source.getBbHeight() * 0.58D, 0.0D);
+		Vec3 end = target.position().add(0.0D, target.getBbHeight() * 0.55D, 0.0D);
+		link(source, target, 10 + delay);
+		long seed = seed(level, source, target.getId() * 97L + index);
+		later(level, delay, () -> {
+			spawn(level, source, start, end, seed, 62.0F, 2.1F, 6, 7, 0.085F, 0.014F);
+			restrike(level, source, start, end);
+		});
+	}
+
+	/**
+	 * A hop the Living Crossbow's chain buys by spending a Disrupted body (the form's finisher), shown {@code delay} ticks
+	 * from now so the chain is seen to travel body to body: a twin-stranded bolt, thicker and longer-lived than the plain
+	 * arc, struck again three ticks on, with a fork off the struck body and its nerves lit. Positions are taken now, so a
+	 * body the hop killed still shows the bolt that killed it. {@code caster} seeds the bolts.
+	 */
+	public static void conductedArc(LivingEntity caster, LivingEntity source, LivingEntity target, int index, int delay) {
+		if (!(source.level() instanceof ServerLevel level)) {
+			return;
+		}
+
+		Vec3 start = source.position().add(0.0D, source.getBbHeight() * 0.58D, 0.0D);
+		Vec3 end = target.position().add(0.0D, target.getBbHeight() * 0.55D, 0.0D);
+		link(source, target, 16 + delay);
+		long seed = seed(level, caster, target.getId() * 131L + index);
+		Vec3 fork = end.add(randomSigned(level.random, 0.7D), 0.55D, randomSigned(level.random, 0.7D));
+		Vec3 ground = new Vec3(end.x + randomSigned(level.random, 0.5D), target.getY(), end.z + randomSigned(level.random, 0.5D));
+		later(level, delay, () -> {
+			spawn(level, caster, start, end, seed, 70.0F, 2.6F, 16, 8, 0.22F, 0.1F);
+			spawn(level, caster, start, end, seed ^ 0x2545F4914F6CDD1DL, 64.0F, 2.4F, 14, 7, 0.32F, 0.055F);
+			restrike(level, caster, start, end);
+			spawn(level, caster, end, fork, seed ^ 0x5DEECE66DL, 56.0F, 2.0F, 10, 5, 0.1F, 0.026F);
+			// The spent charge earthing: a short bolt from the chest into the ground at the body's feet.
+			spawn(level, caster, end, ground, seed ^ 0x9E3779B97F4A7C15L, 56.0F, 2.0F, 10, 5, 0.12F, 0.03F);
+		});
+	}
+
+	/**
+	 * A Disrupted body discharging the chain's charge (the Living Crossbow's finisher): a bolt struck down onto it from
+	 * above and a star of bolts thrown out of its chest, as Hemolymphal Pulse throws them from the caster, the more the
+	 * more levels it spent. Server side, at {@code chest} over {@code feet}; {@code caster} seeds the bolts.
+	 */
+	public static void discharge(ServerLevel level, LivingEntity caster, Vec3 chest, Vec3 feet, int levels) {
+		long seed = seed(level, caster, (long) chest.hashCode() * 7919L);
+		Vec3 sky = chest.add(randomSigned(level.random, 0.4D), 5.5D, randomSigned(level.random, 0.4D));
+		spawn(level, caster, sky, feet, seed, 80.0F, 3.0F, 12, 8, 0.22F, 0.08F);
+		restrike(level, caster, sky, feet);
+		int count = 6 + 2 * Math.min(4, Math.max(1, levels));
+		double rotation = level.random.nextDouble() * Math.PI * 2.0D;
+		for (int i = 0; i < count; i++) {
+			Vec3 direction = sphericalDirection(i, count, rotation);
+			Vec3 out = new Vec3(direction.x, Math.abs(direction.y) * 0.6D, direction.z).normalize();
+			double distance = 1.6D + level.random.nextDouble() * 1.1D;
+			spawn(level, caster, chest.add(out.scale(0.3D)), chest.add(out.scale(distance)), seed + i * 31L, 40.0F, 2.0F, 10,
+					5, 0.12F, 0.035F);
+		}
+	}
+
+	/** {@code cue} played on the server tick {@code delay} ticks from now (presentation only). */
+	public static void later(ServerLevel level, int delay, Runnable cue) {
+		if (delay <= 0) {
+			cue.run();
+			return;
+		}
+		if (LATER.size() < 64) LATER.add(new Later(level, level.getGameTime() + delay, cue));
 	}
 
 	public static void hemolymphalPulse(Player player) {
@@ -190,9 +270,17 @@ public final class DuctilisLightningEffects {
 			if(strike.source.isAlive() && strike.source.level()==strike.level)
 				spawn(strike.level,strike.source,strike.start,strike.end,strike.seed,72,3,3,6,.055f,.009f);
 		}
+		if (LATER.isEmpty()) return;
+		java.util.List<Later> due = new java.util.ArrayList<>();
+		LATER.removeIf(later -> {
+			if (later.level.getGameTime() < later.at) return false;
+			due.add(later);
+			return true;
+		});
+		for (Later later : due) later.cue.run();
 	}
 	/** Called by {@code TransientServerStateEvents} when a server starts and stops. */
-	public static void clearSessionState() {RESTRIKES.clear();}
+	public static void clearSessionState() {RESTRIKES.clear(); LATER.clear();}
 
 	private static Vec3 castOrigin(LivingEntity source,double down) {
 		// Keep a player's luminous core in front of the first-person near plane.

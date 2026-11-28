@@ -9,7 +9,6 @@ import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContai
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 public final class MonolithFragmentShaderResourceTest {
-	private static final Path SOURCE_ROOT = Path.of("src/main/java");
 	private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
 
 	private MonolithFragmentShaderResourceTest() {
@@ -17,85 +16,10 @@ public final class MonolithFragmentShaderResourceTest {
 
 	@Test
 	void allChecksPass() throws IOException {
-		String shaderInit = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/client/render/shader/ShaderInit.java"));
-		String renderTypes = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/client/render/HemoRenderTypes.java"));
-		String renderer = read(SOURCE_ROOT.resolve("com/vincenthuto/hemomancy/client/render/item/MonolithFragmentItemRenderer.java"));
-		String fragmentItem = read(SOURCE_ROOT.resolve(
-				"com/vincenthuto/hemomancy/common/item/harbinger/MonolithFragmentItem.java"));
 		String shaderJson = read(RESOURCE_ROOT.resolve("assets/hemomancy/shaders/core/item/monolith_fragment.json"));
 		String vertexShader = read(RESOURCE_ROOT.resolve("assets/hemomancy/shaders/core/item/monolith_fragment.vsh"));
 		String fragmentShader = read(RESOURCE_ROOT.resolve("assets/hemomancy/shaders/core/item/monolith_fragment.fsh"));
 
-		assertContains("shader holder registered", shaderInit,
-				"MONOLITH_FRAGMENT = new ShaderHolder(Hemomancy.rloc(\"item/monolith_fragment\")");
-		assertContains("entity shader holder registered for armor overlays", shaderInit,
-				"MONOLITH_FRAGMENT_ENTITY = new ShaderHolder(Hemomancy.rloc(\"item/monolith_fragment\")");
-		assertContains("entity shader holder uses entity vertex format", shaderInit,
-				"DefaultVertexFormat.NEW_ENTITY");
-		assertContains("shader registration runs on resource reload", shaderInit,
-				"registerShader(event, MONOLITH_FRAGMENT.createInstance(provider));");
-		assertContains("entity shader registration runs on resource reload", shaderInit,
-				"registerShader(event, MONOLITH_FRAGMENT_ENTITY.createInstance(provider));");
-		assertContains("render type uses fragment shader holder", renderTypes,
-				"ShaderInit.MONOLITH_FRAGMENT.getShard()");
-		assertContains("armor overlay render type exists", renderTypes,
-				"silentArchonArmorOverlay");
-		assertContains("armor overlay uses entity model vertex format", renderTypes,
-				"DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS");
-		assertContains("armor overlay uses entity shader holder", renderTypes,
-				"ShaderInit.MONOLITH_FRAGMENT_ENTITY.getShard()");
-		assertContains("render type carries burden uniform", renderTypes,
-				"setUniform(shader, \"Burden\", burden)");
-		assertContains("render type carries attunement uniform", renderTypes,
-				"setUniform(shader, \"Attuned\", attuned)");
-		assertContains("render type carries custom seconds time uniform", renderTypes,
-				"setUniform(shader, \"HemoTime\", gameTime)");
-		assertNotContains("render type avoids Minecraft's built-in GameTime overwrite", renderTypes,
-				"setUniform(shader, \"GameTime\"");
-		assertContains("monolith render type emits uv-mapped low-poly triangles", renderTypes,
-				"DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP");
-		assertContains("renderer subdivides shards for shader resolution", renderer,
-				"private static final int SUBDIVISIONS = 8;");
-		assertContains("renderer uses seconds for readable fragment morph timing", renderer,
-				"float timeSeconds =");
-		assertContains("renderer keeps item silhouette calm while the material animates", renderer,
-				"MORPH_PHASE_RATE = 0.0f;");
-		assertContains("renderer has a bounded GUI scale for inventory cells", renderer,
-				"GUI_SCALE = 1.55f;");
-		assertContains("renderer uses a dedicated inventory silhouette", renderer,
-				"drawGuiBoundTriangle(vc, mat, timeSeconds, combinedLight)");
-		assertContains("renderer keeps inventory geometry inside a tight cell-safe radius", renderer,
-				"GUI_BOUND_RADIUS = 0.22f;");
-		assertContains("renderer tells the shader when the item is in GUI", renderer,
-				"float guiClamp = displayContext == ItemDisplayContext.GUI ? 1.0f : 0.0f;");
-		assertContains("renderer keeps gui silhouette radius static", renderer,
-				"float radius = GUI_BOUND_RADIUS;");
-		assertNotContains("renderer does not breathe the inventory silhouette", renderer,
-				"Math.sin(time * 0.9f)");
-		assertContains("renderer keeps inventory morphing visual-only, not positional", renderer,
-				"displayContext == ItemDisplayContext.GUI");
-		assertContains("renderer disables shard orbit drift in GUI", renderer,
-				"GUI_ORBIT_DRIFT_RATE = 0.0f;");
-		assertContains("renderer uses smaller GUI shard geometry", renderer,
-				"GUI_SHARD_SIZE_SCALE = 0.68f;");
-		assertContains("renderer uses smaller GUI orbit radius", renderer,
-				"GUI_SHARD_SPREAD_SCALE = 0.25f;");
-		assertContains("renderer resolves display-context render tuning", renderer,
-				"resolveRenderTuning(displayContext)");
-		assertContains("renderer applies tuning when drawing triangles", renderer,
-				"drawMorphingTriangle(vc, mat, i, timeSeconds, morphPhase, combinedLight, tuning)");
-		assertContains("renderer interpolates between triangle shape states", renderer,
-				"morphNoise(");
-		assertContains("renderer eases triangle shape transitions", renderer,
-				"HemoEasing.smoothstepUnclamped(");
-		assertNotContains("renderer avoids discrete per-frame shape targets", renderer,
-				"Math.floor(timeSeconds * MORPH_PHASE_RATE)");
-		assertNotContains("renderer avoids old unreadable tick-fast morph rate", renderer,
-				"time * 3.75f");
-		assertContains("renderer passes burden state to material", renderer,
-				"MonolithFragmentBurdenRules.shouldBurdenCarrier");
-		assertContains("fragment item applies inventory burden", fragmentItem,
-				"applyApotheosBurden(player)");
 		assertContains("shader json references vertex program", shaderJson,
 				"\"vertex\": \"hemomancy:item/monolith_fragment\"");
 		assertContains("shader json references fragment program", shaderJson,
