@@ -1,0 +1,4454 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "Phlebotomist's Cabinet",
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Stepped bloodwood plinth",
+      "type": "cube",
+      "uuid": "fe979872-a920-5045-874b-48b181686df7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        1,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            1.0,
+            89.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            17.0,
+            31.0,
+            18.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            1.0,
+            107.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            33.0,
+            17.0,
+            47.0,
+            18.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            1.0,
+            17.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            19.0,
+            1.0,
+            35.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lower molding",
+      "type": "cube",
+      "uuid": "bda9731a-2576-5dcc-b944-b881a9181aa5",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            17.0,
+            63.0,
+            18.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            101.0,
+            35.0,
+            113.0,
+            36.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            89.0,
+            18.0,
+            103.0,
+            19.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            115.0,
+            35.0,
+            127.0,
+            36.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            4.0,
+            105.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            107.0,
+            4.0,
+            121.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upper molding",
+      "type": "cube",
+      "uuid": "edd84edc-5d37-5df3-9f33-3b6ca65f94a9",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        14,
+        2
+      ],
+      "to": [
+        15,
+        15,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            105.0,
+            18.0,
+            119.0,
+            19.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            37.0,
+            27.0,
+            38.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            20.0,
+            31.0,
+            21.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            29.0,
+            37.0,
+            41.0,
+            38.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            7.0,
+            87.0,
+            19.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            17.0,
+            15.0,
+            29.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Overhanging cabinet cornice",
+      "type": "cube",
+      "uuid": "f0062a65-91ad-5e0d-ae48-ef52e8b27a11",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        15,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            109.0,
+            1.0,
+            125.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            33.0,
+            20.0,
+            47.0,
+            21.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            4.0,
+            89.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            20.0,
+            63.0,
+            21.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            1.0,
+            53.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            55.0,
+            1.0,
+            71.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recessed rear panel",
+      "type": "cube",
+      "uuid": "4af362f7-c158-514c-884f-d6cfad16f9c7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        2,
+        12
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            65.0,
+            21.0,
+            77.0,
+            33.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            123.0,
+            4.0,
+            125.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            79.0,
+            21.0,
+            91.0,
+            33.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            121.0,
+            18.0,
+            123.0,
+            30.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            35.0,
+            85.0,
+            37.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            87.0,
+            35.0,
+            99.0,
+            37.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left full-depth stile",
+      "type": "cube",
+      "uuid": "c47c7149-02d2-5ec8-abec-f45bbd9997e0",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        2,
+        14,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            125.0,
+            18.0,
+            126.0,
+            30.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            93.0,
+            21.0,
+            105.0,
+            33.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            101.0,
+            38.0,
+            102.0,
+            50.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            107.0,
+            21.0,
+            119.0,
+            33.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            104.0,
+            38.0,
+            105.0,
+            50.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            107.0,
+            38.0,
+            108.0,
+            50.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left inset side panel",
+      "type": "cube",
+      "uuid": "4bf68eff-4e0a-5f17-8873-4894f15cf770",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        4,
+        4
+      ],
+      "to": [
+        1,
+        12,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            65.0,
+            92.0,
+            73.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            61.0,
+            64.0,
+            69.0,
+            72.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            94.0,
+            65.0,
+            95.0,
+            73.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            71.0,
+            64.0,
+            79.0,
+            72.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            47.0,
+            66.0,
+            48.0,
+            74.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            50.0,
+            66.0,
+            51.0,
+            74.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left side panel cap",
+      "type": "cube",
+      "uuid": "c4a5bfd2-aa60-5e95-b4d0-87f226a426d1",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        12,
+        4
+      ],
+      "to": [
+        1,
+        13,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            106.0,
+            84.0,
+            107.0,
+            85.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            67.0,
+            9.0,
+            68.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            109.0,
+            84.0,
+            110.0,
+            85.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            67.0,
+            19.0,
+            68.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            53.0,
+            66.0,
+            54.0,
+            74.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            56.0,
+            66.0,
+            57.0,
+            74.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left side panel sill",
+      "type": "cube",
+      "uuid": "40b0aabf-2316-574b-bea9-19527b04de86",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        3,
+        4
+      ],
+      "to": [
+        1,
+        4,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            28.0,
+            85.0,
+            29.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            21.0,
+            67.0,
+            29.0,
+            68.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            31.0,
+            85.0,
+            32.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            70.0,
+            9.0,
+            71.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            31.0,
+            67.0,
+            32.0,
+            75.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            34.0,
+            67.0,
+            35.0,
+            75.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left lower iron corner",
+      "type": "cube",
+      "uuid": "64eb60f3-7178-5ca1-a0b1-55142eda3ee3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        2,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            34.0,
+            85.0,
+            35.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            55.0,
+            85.0,
+            56.0,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            58.0,
+            85.0,
+            59.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            61.0,
+            85.0,
+            62.0,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            64.0,
+            85.0,
+            65.0,
+            86.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            67.0,
+            85.0,
+            68.0,
+            86.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left upper iron corner",
+      "type": "cube",
+      "uuid": "ce5a655b-743e-52aa-9ea9-12a151da898d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        2,
+        15,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            70.0,
+            85.0,
+            71.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            85.0,
+            74.0,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            92.0,
+            85.0,
+            93.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            95.0,
+            85.0,
+            96.0,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            98.0,
+            85.0,
+            99.0,
+            86.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            101.0,
+            85.0,
+            102.0,
+            86.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right full-depth stile",
+      "type": "cube",
+      "uuid": "6cddfbb0-ca8a-57a9-bc68-7fedcfafa61b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        14,
+        2,
+        2
+      ],
+      "to": [
+        15,
+        14,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            110.0,
+            38.0,
+            111.0,
+            50.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            23.0,
+            29.0,
+            35.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            113.0,
+            38.0,
+            114.0,
+            50.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            31.0,
+            23.0,
+            43.0,
+            35.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            116.0,
+            38.0,
+            117.0,
+            50.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            119.0,
+            38.0,
+            120.0,
+            50.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right inset side panel",
+      "type": "cube",
+      "uuid": "257d32dc-8fa9-505b-9702-4ee6adad5123",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        4,
+        4
+      ],
+      "to": [
+        16,
+        12,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            70.0,
+            12.0,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            65.0,
+            45.0,
+            73.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            14.0,
+            70.0,
+            15.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            81.0,
+            65.0,
+            89.0,
+            73.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            70.0,
+            18.0,
+            78.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            20.0,
+            70.0,
+            21.0,
+            78.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right side panel cap",
+      "type": "cube",
+      "uuid": "be75e285-11e8-5ad4-b676-608969a861d5",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        12,
+        4
+      ],
+      "to": [
+        16,
+        13,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            112.0,
+            85.0,
+            113.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            73.0,
+            9.0,
+            74.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            104.0,
+            87.0,
+            105.0,
+            88.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            59.0,
+            74.0,
+            67.0,
+            75.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            23.0,
+            70.0,
+            24.0,
+            78.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            26.0,
+            70.0,
+            27.0,
+            78.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right side panel sill",
+      "type": "cube",
+      "uuid": "df96eb81-5c00-557a-b81d-1570b376bda7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        3,
+        4
+      ],
+      "to": [
+        16,
+        4,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            107.0,
+            87.0,
+            108.0,
+            88.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            69.0,
+            74.0,
+            77.0,
+            75.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            115.0,
+            87.0,
+            116.0,
+            88.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            97.0,
+            74.0,
+            105.0,
+            75.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            107.0,
+            74.0,
+            108.0,
+            82.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            110.0,
+            74.0,
+            111.0,
+            82.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right lower iron corner",
+      "type": "cube",
+      "uuid": "40c17c78-b09f-5f8c-b2eb-90a5937833ea",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        14,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            118.0,
+            87.0,
+            119.0,
+            88.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            121.0,
+            87.0,
+            122.0,
+            88.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            124.0,
+            87.0,
+            125.0,
+            88.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            88.0,
+            2.0,
+            89.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            4.0,
+            88.0,
+            5.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            7.0,
+            88.0,
+            8.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right upper iron corner",
+      "type": "cube",
+      "uuid": "f84d9947-89c8-548c-a3e7-a29c1373ecd3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        14,
+        14,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            88.0,
+            11.0,
+            89.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            88.0,
+            14.0,
+            89.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            16.0,
+            88.0,
+            17.0,
+            89.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            19.0,
+            88.0,
+            20.0,
+            89.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            88.0,
+            23.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            25.0,
+            88.0,
+            26.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lower shelf",
+      "type": "cube",
+      "uuid": "0d0d8005-7095-5ae4-8a05-c6f53418c57c",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        5,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            39.0,
+            85.0,
+            40.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            60.0,
+            59.0,
+            61.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            87.0,
+            39.0,
+            99.0,
+            40.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            61.0,
+            61.0,
+            71.0,
+            62.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            45.0,
+            23.0,
+            57.0,
+            33.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            31.0,
+            13.0,
+            41.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upper shelf",
+      "type": "cube",
+      "uuid": "bcb4ce6c-7600-5910-8c8a-32807afd22ef",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        9,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            40.0,
+            27.0,
+            41.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            61.0,
+            83.0,
+            62.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            29.0,
+            40.0,
+            41.0,
+            41.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            85.0,
+            62.0,
+            95.0,
+            63.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            45.0,
+            35.0,
+            57.0,
+            45.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            59.0,
+            35.0,
+            71.0,
+            45.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bottom left divider",
+      "type": "cube",
+      "uuid": "8b006dd2-353d-55cc-8c69-b84eba961e24",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5.5,
+        2,
+        2
+      ],
+      "to": [
+        6.5,
+        5,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            119.0,
+            74.0,
+            120.0,
+            77.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            49.0,
+            11.0,
+            52.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            122.0,
+            74.0,
+            123.0,
+            77.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            93.0,
+            52.0,
+            103.0,
+            55.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            59.0,
+            23.0,
+            60.0,
+            33.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            62.0,
+            23.0,
+            63.0,
+            33.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bottom right divider",
+      "type": "cube",
+      "uuid": "97628f57-73e8-556c-9c47-99da067f8054",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        9.5,
+        2,
+        2
+      ],
+      "to": [
+        10.5,
+        5,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            125.0,
+            74.0,
+            126.0,
+            77.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            105.0,
+            52.0,
+            115.0,
+            55.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            75.0,
+            38.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            117.0,
+            52.0,
+            127.0,
+            55.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            97.0,
+            62.0,
+            98.0,
+            72.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            100.0,
+            62.0,
+            101.0,
+            72.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Middle left divider",
+      "type": "cube",
+      "uuid": "16525d1e-6204-5406-852e-7a905efc3d19",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5.5,
+        6,
+        2
+      ],
+      "to": [
+        6.5,
+        9,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            40.0,
+            75.0,
+            41.0,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            54.0,
+            11.0,
+            57.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            43.0,
+            75.0,
+            44.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            93.0,
+            57.0,
+            103.0,
+            60.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            103.0,
+            62.0,
+            104.0,
+            72.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            106.0,
+            62.0,
+            107.0,
+            72.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Middle right divider",
+      "type": "cube",
+      "uuid": "74cf5846-2dd9-570c-a7f1-83f8a6cc5dd1",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        9.5,
+        6,
+        2
+      ],
+      "to": [
+        10.5,
+        9,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            79.0,
+            75.0,
+            80.0,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            105.0,
+            57.0,
+            115.0,
+            60.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            82.0,
+            75.0,
+            83.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            117.0,
+            57.0,
+            127.0,
+            60.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            109.0,
+            62.0,
+            110.0,
+            72.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            112.0,
+            62.0,
+            113.0,
+            72.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Top left divider",
+      "type": "cube",
+      "uuid": "0efa7709-f8b5-53a7-b4ac-ec9c8ed65d5a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5.5,
+        10,
+        2
+      ],
+      "to": [
+        6.5,
+        13,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            85.0,
+            75.0,
+            86.0,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            59.0,
+            11.0,
+            62.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            88.0,
+            75.0,
+            89.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            59.0,
+            23.0,
+            62.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            115.0,
+            62.0,
+            116.0,
+            72.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            118.0,
+            62.0,
+            119.0,
+            72.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Top right divider",
+      "type": "cube",
+      "uuid": "fce16d57-c152-57b2-93fc-d15329515946",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        9.5,
+        10,
+        2
+      ],
+      "to": [
+        10.5,
+        13,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            75.0,
+            92.0,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            25.0,
+            59.0,
+            35.0,
+            62.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            94.0,
+            75.0,
+            95.0,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            60.0,
+            47.0,
+            63.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121.0,
+            62.0,
+            122.0,
+            72.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            124.0,
+            62.0,
+            125.0,
+            72.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left door stile",
+      "type": "cube",
+      "uuid": "16e91982-4988-5393-8fde-e3ff96af746e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        2,
+        1
+      ],
+      "to": [
+        3,
+        13,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            122.0,
+            38.0,
+            123.0,
+            49.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            125.0,
+            38.0,
+            126.0,
+            49.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            63.0,
+            47.0,
+            64.0,
+            58.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            66.0,
+            47.0,
+            67.0,
+            58.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            28.0,
+            88.0,
+            29.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            31.0,
+            88.0,
+            32.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right door stile",
+      "type": "cube",
+      "uuid": "d967aff9-7e28-5645-87f8-3135fb28ed94",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        2,
+        1
+      ],
+      "to": [
+        14,
+        13,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            69.0,
+            47.0,
+            70.0,
+            58.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            72.0,
+            48.0,
+            73.0,
+            59.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            75.0,
+            48.0,
+            76.0,
+            59.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            78.0,
+            48.0,
+            79.0,
+            59.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            34.0,
+            88.0,
+            35.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            88.0,
+            38.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Scarlet upper rail",
+      "type": "cube",
+      "uuid": "73011265-0ddd-5c39-bb44-f592eab92faf",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        13,
+        1
+      ],
+      "to": [
+        14,
+        14,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            42.0,
+            85.0,
+            43.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            40.0,
+            88.0,
+            41.0,
+            89.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            87.0,
+            42.0,
+            99.0,
+            43.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            43.0,
+            88.0,
+            44.0,
+            89.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            43.0,
+            13.0,
+            44.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            43.0,
+            27.0,
+            44.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Scarlet lower rail",
+      "type": "cube",
+      "uuid": "1247ab33-6b3e-5bc1-ba72-fec3ce7613c6",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        14,
+        2,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            29.0,
+            43.0,
+            41.0,
+            44.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            46.0,
+            88.0,
+            47.0,
+            89.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            45.0,
+            85.0,
+            46.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            88.0,
+            50.0,
+            89.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            87.0,
+            45.0,
+            99.0,
+            46.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            46.0,
+            13.0,
+            47.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Iron label plate",
+      "type": "cube",
+      "uuid": "9004af72-7787-5cca-920f-1f61bf908289",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        6,
+        13,
+        0
+      ],
+      "to": [
+        10,
+        14,
+        1
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            65.0,
+            17.0,
+            69.0,
+            18.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            52.0,
+            88.0,
+            53.0,
+            89.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            121.0,
+            32.0,
+            125.0,
+            33.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            55.0,
+            88.0,
+            56.0,
+            89.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            93.0,
+            48.0,
+            97.0,
+            49.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            113.0,
+            74.0,
+            117.0,
+            75.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hematic iron latch",
+      "type": "cube",
+      "uuid": "3f7e805d-7e9b-5689-9daa-43957abb0f2e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        7,
+        0
+      ],
+      "to": [
+        3,
+        9,
+        1
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            25.0,
+            84.0,
+            26.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            84.0,
+            38.0,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            40.0,
+            84.0,
+            41.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            43.0,
+            84.0,
+            44.0,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            58.0,
+            88.0,
+            59.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            61.0,
+            88.0,
+            62.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lower iron hinge",
+      "type": "cube",
+      "uuid": "763a2fd7-34d4-5f2c-9d51-051c62df7df7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        3,
+        0
+      ],
+      "to": [
+        14,
+        5,
+        1
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            46.0,
+            84.0,
+            47.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            84.0,
+            50.0,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            52.0,
+            84.0,
+            53.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            77.0,
+            84.0,
+            78.0,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            64.0,
+            88.0,
+            65.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            67.0,
+            88.0,
+            68.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Upper iron hinge",
+      "type": "cube",
+      "uuid": "49fb3bce-0fcc-5ad1-83ff-619594bd9441",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        11,
+        0
+      ],
+      "to": [
+        14,
+        13,
+        1
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            80.0,
+            84.0,
+            81.0,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            83.0,
+            84.0,
+            84.0,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            86.0,
+            84.0,
+            87.0,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            89.0,
+            84.0,
+            90.0,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            70.0,
+            88.0,
+            71.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            88.0,
+            74.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clear glass",
+      "type": "cube",
+      "uuid": "32d8ab25-5e30-5ce9-9228-ab4c07d11948",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        2,
+        1.5
+      ],
+      "to": [
+        13,
+        13,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            46.0,
+            25.0,
+            57.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            81.25,
+            48.0,
+            81.75,
+            59.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            27.0,
+            46.0,
+            37.0,
+            57.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            84.25,
+            48.0,
+            84.75,
+            59.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            63.25,
+            59.0,
+            63.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            64.25,
+            11.0,
+            64.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raised scarlet panel",
+      "type": "cube",
+      "uuid": "d560f553-c9d1-5e6d-b284-81b4b9117af6",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        2,
+        1.25
+      ],
+      "to": [
+        13,
+        13,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": false,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            39.0,
+            47.0,
+            49.0,
+            58.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            87.125,
+            48.0,
+            87.875,
+            59.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            51.0,
+            47.0,
+            61.0,
+            58.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            90.125,
+            48.0,
+            90.875,
+            59.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            64.125,
+            23.0,
+            64.875
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            25.0,
+            64.125,
+            35.0,
+            64.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 1 filled glass vial",
+      "type": "cube",
+      "uuid": "4f4af507-0987-5b54-9361-498ce19b2bfd",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.25,
+        10,
+        4
+      ],
+      "to": [
+        12.75,
+        12,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1.25,
+            76.0,
+            2.75,
+            78.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            76.0,
+            6.75,
+            78.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            46.25,
+            76.0,
+            47.75,
+            78.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            50.25,
+            76.0,
+            51.75,
+            78.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            54.25,
+            76.25,
+            55.75,
+            77.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            29.25,
+            77.25,
+            30.75,
+            78.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 1 iron stopper",
+      "type": "cube",
+      "uuid": "36c33b2e-ea94-5771-a2b7-961097419e66",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.5,
+        12,
+        4.25
+      ],
+      "to": [
+        12.5,
+        12.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            76.0,
+            88.25,
+            77.0,
+            88.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            79.0,
+            88.25,
+            80.0,
+            88.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            82.0,
+            88.25,
+            83.0,
+            88.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            85.0,
+            88.25,
+            86.0,
+            88.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            88.0,
+            88.0,
+            89.0,
+            89.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            88.0,
+            92.0,
+            89.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 2 filled glass vial",
+      "type": "cube",
+      "uuid": "9e64fef5-cf1d-56c2-a9d9-242e327cad80",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.25,
+        10,
+        4
+      ],
+      "to": [
+        8.75,
+        12,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            33.25,
+            77.0,
+            34.75,
+            79.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            58.25,
+            77.0,
+            59.75,
+            79.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            62.25,
+            77.0,
+            63.75,
+            79.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            66.25,
+            77.0,
+            67.75,
+            79.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            70.25,
+            77.25,
+            71.75,
+            78.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            74.25,
+            77.25,
+            75.75,
+            78.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 2 iron stopper",
+      "type": "cube",
+      "uuid": "74dedee8-a743-5b32-afad-df6dbb174a4b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.5,
+        12,
+        4.25
+      ],
+      "to": [
+        8.5,
+        12.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            94.0,
+            88.25,
+            95.0,
+            88.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            97.0,
+            88.25,
+            98.0,
+            88.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            100.0,
+            88.25,
+            101.0,
+            88.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            110.0,
+            88.25,
+            111.0,
+            88.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            103.0,
+            90.0,
+            104.0,
+            91.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            106.0,
+            90.0,
+            107.0,
+            91.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 3 filled glass vial",
+      "type": "cube",
+      "uuid": "a65e1007-9309-53b7-8de7-fafa36703fef",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.25,
+        10,
+        4
+      ],
+      "to": [
+        4.75,
+        12,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            97.25,
+            77.0,
+            98.75,
+            79.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            101.25,
+            77.0,
+            102.75,
+            79.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            113.25,
+            77.0,
+            114.75,
+            79.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            117.25,
+            79.0,
+            118.75,
+            81.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121.25,
+            79.25,
+            122.75,
+            80.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            125.25,
+            79.25,
+            126.75,
+            80.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 3 iron stopper",
+      "type": "cube",
+      "uuid": "2be6413a-284f-59c7-a181-0dca47b9ee24",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.5,
+        12,
+        4.25
+      ],
+      "to": [
+        4.5,
+        12.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            113.0,
+            90.25,
+            114.0,
+            90.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            116.0,
+            90.25,
+            117.0,
+            90.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            119.0,
+            90.25,
+            120.0,
+            90.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            122.0,
+            90.25,
+            123.0,
+            90.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            125.0,
+            90.0,
+            126.0,
+            91.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1.0,
+            91.0,
+            2.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 4 filled glass vial",
+      "type": "cube",
+      "uuid": "f0c51be4-5543-5dae-bb50-b7386755063a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.25,
+        6,
+        4
+      ],
+      "to": [
+        12.75,
+        8,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1.25,
+            80.0,
+            2.75,
+            82.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            80.0,
+            6.75,
+            82.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            9.25,
+            80.0,
+            10.75,
+            82.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            13.25,
+            80.0,
+            14.75,
+            82.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            17.25,
+            80.25,
+            18.75,
+            81.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            21.25,
+            80.25,
+            22.75,
+            81.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 4 iron stopper",
+      "type": "cube",
+      "uuid": "0fe2190d-4a9a-5e93-9628-c96d781913cb",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.5,
+        8,
+        4.25
+      ],
+      "to": [
+        12.5,
+        8.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4.0,
+            91.25,
+            5.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            7.0,
+            91.25,
+            8.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            91.25,
+            11.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            91.25,
+            14.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            16.0,
+            91.0,
+            17.0,
+            92.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            19.0,
+            91.0,
+            20.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 5 filled glass vial",
+      "type": "cube",
+      "uuid": "4f2dc583-e458-52c9-8de6-cc370277ce72",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.25,
+        6,
+        4
+      ],
+      "to": [
+        8.75,
+        8,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            25.25,
+            80.0,
+            26.75,
+            82.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            37.25,
+            80.0,
+            38.75,
+            82.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            41.25,
+            80.0,
+            42.75,
+            82.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            45.25,
+            80.0,
+            46.75,
+            82.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            49.25,
+            80.25,
+            50.75,
+            81.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            53.25,
+            80.25,
+            54.75,
+            81.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 5 iron stopper",
+      "type": "cube",
+      "uuid": "a17413f0-be82-5642-bac4-f31a173f5312",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.5,
+        8,
+        4.25
+      ],
+      "to": [
+        8.5,
+        8.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            91.25,
+            23.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            25.0,
+            91.25,
+            26.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            28.0,
+            91.25,
+            29.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            31.0,
+            91.25,
+            32.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            34.0,
+            91.0,
+            35.0,
+            92.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            37.0,
+            91.0,
+            38.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 6 filled glass vial",
+      "type": "cube",
+      "uuid": "832e0e5b-0411-54a9-9cbf-6561f31a3a46",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.25,
+        6,
+        4
+      ],
+      "to": [
+        4.75,
+        8,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            78.25,
+            80.0,
+            79.75,
+            82.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            82.25,
+            80.0,
+            83.75,
+            82.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            86.25,
+            80.0,
+            87.75,
+            82.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            90.25,
+            80.0,
+            91.75,
+            82.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            29.25,
+            81.25,
+            30.75,
+            82.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            33.25,
+            81.25,
+            34.75,
+            82.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 6 iron stopper",
+      "type": "cube",
+      "uuid": "bd398c2c-2ebc-5929-84a1-369b6b46b3ef",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.5,
+        8,
+        4.25
+      ],
+      "to": [
+        4.5,
+        8.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            40.0,
+            91.25,
+            41.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            43.0,
+            91.25,
+            44.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            46.0,
+            91.25,
+            47.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            49.0,
+            91.25,
+            50.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            52.0,
+            91.0,
+            53.0,
+            92.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            55.0,
+            91.0,
+            56.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 7 filled glass vial",
+      "type": "cube",
+      "uuid": "17a68e5c-4b95-5aa8-a95a-1c2645491230",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.25,
+        2,
+        4
+      ],
+      "to": [
+        12.75,
+        4,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            57.25,
+            81.0,
+            58.75,
+            83.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            61.25,
+            81.0,
+            62.75,
+            83.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            65.25,
+            81.0,
+            66.75,
+            83.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            69.25,
+            81.0,
+            70.75,
+            83.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73.25,
+            81.25,
+            74.75,
+            82.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            94.25,
+            81.25,
+            95.75,
+            82.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 7 iron stopper",
+      "type": "cube",
+      "uuid": "68a39812-72bf-5208-9d9f-d2b9453f4d53",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11.5,
+        4,
+        4.25
+      ],
+      "to": [
+        12.5,
+        4.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            58.0,
+            91.25,
+            59.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            61.0,
+            91.25,
+            62.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            64.0,
+            91.25,
+            65.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            67.0,
+            91.25,
+            68.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            70.0,
+            91.0,
+            71.0,
+            92.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            73.0,
+            91.0,
+            74.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 8 filled glass vial",
+      "type": "cube",
+      "uuid": "4d97b031-5ff7-5faa-8c3f-f570ccfb8b15",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.25,
+        2,
+        4
+      ],
+      "to": [
+        8.75,
+        4,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            98.25,
+            81.0,
+            99.75,
+            83.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            102.25,
+            81.0,
+            103.75,
+            83.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            113.25,
+            81.0,
+            114.75,
+            83.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            117.25,
+            83.0,
+            118.75,
+            85.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121.25,
+            83.25,
+            122.75,
+            84.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            125.25,
+            83.25,
+            126.75,
+            84.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 8 iron stopper",
+      "type": "cube",
+      "uuid": "e759bfbd-c6eb-55aa-a476-86d6e8b51f16",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7.5,
+        4,
+        4.25
+      ],
+      "to": [
+        8.5,
+        4.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            76.0,
+            91.25,
+            77.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            79.0,
+            91.25,
+            80.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            82.0,
+            91.25,
+            83.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            85.0,
+            91.25,
+            86.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            88.0,
+            91.0,
+            89.0,
+            92.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            91.0,
+            91.0,
+            92.0,
+            92.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 9 filled glass vial",
+      "type": "cube",
+      "uuid": "fdeb0238-8a21-5c7c-9a8f-a6cc71c546e7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.25,
+        2,
+        4
+      ],
+      "to": [
+        4.75,
+        4,
+        5.5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1.25,
+            84.0,
+            2.75,
+            86.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            5.25,
+            84.0,
+            6.75,
+            86.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            9.25,
+            84.0,
+            10.75,
+            86.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            13.25,
+            84.0,
+            14.75,
+            86.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            17.25,
+            84.25,
+            18.75,
+            85.75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            21.25,
+            84.25,
+            22.75,
+            85.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Specimen 9 iron stopper",
+      "type": "cube",
+      "uuid": "2357d2be-1b90-5f44-a6c4-8df3be992b4b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3.5,
+        4,
+        4.25
+      ],
+      "to": [
+        4.5,
+        4.5,
+        5.25
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            94.0,
+            91.25,
+            95.0,
+            91.75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            97.0,
+            91.25,
+            98.0,
+            91.75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            100.0,
+            91.25,
+            101.0,
+            91.75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            109.0,
+            91.25,
+            110.0,
+            91.75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            103.0,
+            93.0,
+            104.0,
+            94.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            106.0,
+            93.0,
+            107.0,
+            94.0
+          ]
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Bloodwood case",
+      "uuid": "9d284bc1-4596-520d-a05c-0f11cbb05532",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "fe979872-a920-5045-874b-48b181686df7",
+        "bda9731a-2576-5dcc-b944-b881a9181aa5",
+        "edd84edc-5d37-5df3-9f33-3b6ca65f94a9",
+        "f0062a65-91ad-5e0d-ae48-ef52e8b27a11",
+        "4af362f7-c158-514c-884f-d6cfad16f9c7",
+        "c47c7149-02d2-5ec8-abec-f45bbd9997e0",
+        "4bf68eff-4e0a-5f17-8873-4894f15cf770",
+        "c4a5bfd2-aa60-5e95-b4d0-87f226a426d1",
+        "40b0aabf-2316-574b-bea9-19527b04de86",
+        "64eb60f3-7178-5ca1-a0b1-55142eda3ee3",
+        "ce5a655b-743e-52aa-9ea9-12a151da898d",
+        "6cddfbb0-ca8a-57a9-bc68-7fedcfafa61b",
+        "257d32dc-8fa9-505b-9702-4ee6adad5123",
+        "be75e285-11e8-5ad4-b676-608969a861d5",
+        "df96eb81-5c00-557a-b81d-1570b376bda7",
+        "40c17c78-b09f-5f8c-b2eb-90a5937833ea",
+        "f84d9947-89c8-548c-a3e7-a29c1373ecd3"
+      ]
+    },
+    {
+      "name": "Nine lined pigeonholes",
+      "uuid": "271029dd-fce1-587f-865c-5432d5d7713e",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "0d0d8005-7095-5ae4-8a05-c6f53418c57c",
+        "bcb4ce6c-7600-5910-8c8a-32807afd22ef",
+        "8b006dd2-353d-55cc-8c69-b84eba961e24",
+        "97628f57-73e8-556c-9c47-99da067f8054",
+        "16525d1e-6204-5406-852e-7a905efc3d19",
+        "74cf5846-2dd9-570c-a7f1-83f8a6cc5dd1",
+        "0efa7709-f8b5-53a7-b4ac-ec9c8ed65d5a",
+        "fce16d57-c152-57b2-93fc-d15329515946"
+      ]
+    },
+    {
+      "name": "Door frame and iron fittings",
+      "uuid": "047409b9-6067-5784-b17c-a84768f8b03f",
+      "origin": [
+        14,
+        8,
+        1.5
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "16e91982-4988-5393-8fde-e3ff96af746e",
+        "d967aff9-7e28-5645-87f8-3135fb28ed94",
+        "73011265-0ddd-5c39-bb44-f592eab92faf",
+        "1247ab33-6b3e-5bc1-ba72-fec3ce7613c6",
+        "9004af72-7787-5cca-920f-1f61bf908289",
+        "3f7e805d-7e9b-5689-9daa-43957abb0f2e",
+        "763a2fd7-34d4-5f2c-9d51-051c62df7df7",
+        "49fb3bce-0fcc-5ad1-83ff-619594bd9441"
+      ]
+    },
+    {
+      "name": "Clear viewing pane",
+      "uuid": "5944d827-efde-54f9-b232-36883530b574",
+      "origin": [
+        14,
+        8,
+        1.5
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "32d8ab25-5e30-5ce9-9228-ab4c07d11948"
+      ]
+    },
+    {
+      "name": "Solid scarlet door inset",
+      "uuid": "ccea6f9e-f3b6-5eea-bcad-28feea6585bf",
+      "origin": [
+        14,
+        8,
+        1.5
+      ],
+      "visibility": false,
+      "isOpen": false,
+      "children": [
+        "d560f553-c9d1-5e6d-b284-81b4b9117af6"
+      ]
+    },
+    {
+      "name": "Specimen 1",
+      "uuid": "2b1f2d8f-011a-5fb8-ac65-59375be77e31",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "4f4af507-0987-5b54-9361-498ce19b2bfd",
+        "36c33b2e-ea94-5771-a2b7-961097419e66"
+      ]
+    },
+    {
+      "name": "Specimen 2",
+      "uuid": "aacb4521-c1bc-55d9-9b7c-1e3e5741f841",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "9e64fef5-cf1d-56c2-a9d9-242e327cad80",
+        "74dedee8-a743-5b32-afad-df6dbb174a4b"
+      ]
+    },
+    {
+      "name": "Specimen 3",
+      "uuid": "e800a914-f48d-5c6a-a685-7bcdbf53857e",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "a65e1007-9309-53b7-8de7-fafa36703fef",
+        "2be6413a-284f-59c7-a181-0dca47b9ee24"
+      ]
+    },
+    {
+      "name": "Specimen 4",
+      "uuid": "3a75e00a-a746-5036-9553-da31dfcfc364",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "f0c51be4-5543-5dae-bb50-b7386755063a",
+        "0fe2190d-4a9a-5e93-9628-c96d781913cb"
+      ]
+    },
+    {
+      "name": "Specimen 5",
+      "uuid": "875b3e67-0d41-577c-89a8-8d6652ccfa98",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "4f2dc583-e458-52c9-8de6-cc370277ce72",
+        "a17413f0-be82-5642-bac4-f31a173f5312"
+      ]
+    },
+    {
+      "name": "Specimen 6",
+      "uuid": "f3063cc6-0ae3-53d5-8b10-468fcb9be343",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "832e0e5b-0411-54a9-9cbf-6561f31a3a46",
+        "bd398c2c-2ebc-5929-84a1-369b6b46b3ef"
+      ]
+    },
+    {
+      "name": "Specimen 7",
+      "uuid": "5fcae6d6-81a2-56a0-8f3a-f49373907c72",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "17a68e5c-4b95-5aa8-a95a-1c2645491230",
+        "68a39812-72bf-5208-9d9f-d2b9453f4d53"
+      ]
+    },
+    {
+      "name": "Specimen 8",
+      "uuid": "9153ec03-9af8-55d5-8b3e-b8e761bb1cbf",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "4d97b031-5ff7-5faa-8c3f-f570ccfb8b15",
+        "e759bfbd-c6eb-55aa-a476-86d6e8b51f16"
+      ]
+    },
+    {
+      "name": "Specimen 9",
+      "uuid": "a98d4486-5871-52c3-bfd3-1184e761a071",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "visibility": true,
+      "isOpen": false,
+      "children": [
+        "fdeb0238-8a21-5c7c-9a8f-a6cc71c546e7",
+        "2357d2be-1b90-5f44-a6c4-8df3be992b4b"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "phlebotomists_cabinet.png",
+      "relative_path": "phlebotomists_cabinet.png",
+      "id": "0",
+      "uuid": "d518fa3a-5cc7-5602-ba54-0161a7177724",
+      "mode": "bitmap",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "saved": true,
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

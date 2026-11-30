@@ -1,95 +1,28 @@
 {
-	"type": "hemomancy:scar_recipe",
-	"tier": 2,
-	"scartype": "SCAR",
-	"ingredient1": {
-		"item": "hemomancy:scar_blank"
-	},
-	"ingredient2": {
-		"item": "minecraft:slime_ball"
-	},
-	"pattern": [
-		[
-			0,
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0
-		],
-		[
-			0,
-			0,
-			1,
-			0,
-			0,
-			0,
-			0,
-			1
-		],
-		[
-			0,
-			1,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0
-		],
-		[
-			1,
-			0,
-			0,
-			1,
-			0,
-			0,
-			1,
-			0
-		],
-		[
-			0,
-			1,
-			0,
-			0,
-			1,
-			0,
-			0,
-			1
-		],
-		[
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			1,
-			0
-		],
-		[
-			1,
-			0,
-			0,
-			0,
-			0,
-			1,
-			0,
-			0
-		],
-		[
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0,
-			0
-		]
-	],
-	"result": "hemomancy:scar_flux",
-	"count": 1
+  "type": "hemomancy:scar_recipe",
+  "tier": 2,
+  "scartype": "SCAR",
+  "layers": [
+    {
+      "item": "hemomancy:neurotic_enzyme"
+    },
+    {
+      "item": "hemomancy:sanguine_formation"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    }
+  ],
+  "pattern": [
+    [1, 1, 0, 0, 1, 1, 0, 0],
+    [0, 0, 1, 1, 0, 0, 1, 1],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 2, 0, 0, 2, 2],
+    [2, 2, 0, 0, 2, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [3, 3, 0, 0, 3, 3, 0, 0],
+    [0, 0, 3, 3, 0, 0, 3, 3]
+  ],
+  "result": "hemomancy:scar_flux",
+  "count": 1
 }

@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.common.block.harbinger.crafting.ResonantForgeBl
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import com.vincenthuto.hemomancy.common.enchanting.ResonantForgeTransfer;
 import com.vincenthuto.hemomancy.common.enchanting.ResonantPattern;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
@@ -17,6 +18,7 @@ import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.tile.shared.FillerBlockEntity;
 import com.vincenthuto.hemomancy.common.init.DataComponentInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.CylinderMedia;
 import com.vincenthuto.hemomancy.common.menu.tile.crafting.ResonantForgeMenu;
 import com.vincenthuto.hemomancy.common.tile.IBloodReservoir;
@@ -191,6 +193,8 @@ public class ResonantForgeBlockEntity extends HemoContainerBlockEntity implement
         totalTicks = ticks;
         reservedBlood = blood;
         status = Status.WORKING;
+        level.playSound(null, worldPosition, SoundInit.STATION_RESONANT_FORGE_START.get(),
+                SoundSource.BLOCKS, 0.9F, 1.0F);
         BlockEntitySync.markAndSync(this);
         return true;
     }
@@ -212,6 +216,8 @@ public class ResonantForgeBlockEntity extends HemoContainerBlockEntity implement
             operation = Operation.NONE;
             progress = totalTicks = reservedBlood = 0;
             status = Status.IDLE;
+            level.playSound(null, worldPosition, SoundInit.STATION_RESONANT_FORGE_COMPLETE.get(),
+                    SoundSource.BLOCKS, 0.9F, 1.0F);
             BlockEntitySync.markAndSync(this);
         }
     }

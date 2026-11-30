@@ -11,7 +11,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -33,9 +32,6 @@ public class FargoneEntity extends Monster {
 	private static final String VARIANT_TAG = "FargoneVariant";
 	private static final EntityDataAccessor<Integer> VARIANT =
 			SynchedEntityData.defineId(FargoneEntity.class, EntityDataSerializers.INT);
-
-	public final AnimationState idleAnimationState = new AnimationState();
-	public final AnimationState walkAnimationState = new AnimationState();
 
 	public static AttributeSupplier.Builder setAttributes() {
 		// A quick mosquito-like castle guard; every Dynasty variant shares this block.
@@ -143,30 +139,6 @@ public class FargoneEntity extends Monster {
 						: pLevel.getMaxLocalRawBrightness(pPos);
 				return j <= dimensiontype.monsterSpawnLightTest().sample(pRandom);
 			}
-		}
-	}
-
-	public boolean isMovingOnLand() {
-		return this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D
-				&& !this.isInWaterOrBubble();
-	}
-
-	public boolean isMovingInWater() {
-		return this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D && this.isInWaterOrBubble();
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-		if (this.level().isClientSide()) {
-			if (this.isMovingOnLand()) {
-				this.walkAnimationState.startIfStopped(this.tickCount);
-			} else {
-				this.walkAnimationState.stop();
-				this.idleAnimationState.startIfStopped(this.tickCount);
-
-			}
-
 		}
 	}
 }

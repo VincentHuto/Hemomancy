@@ -37,7 +37,6 @@ final class WorkingCraftRosterDataTest {
 			Map.entry("staff_cradle", new Craft(3, "greater", "hemomancy:sanguine_formation", 100)),
 			Map.entry("somnolent_seat", new Craft(3, "greater", "hemomancy:sanguine_formation", 250)),
 			Map.entry("mason_effigy", new Craft(4, "greater", "hemomancy:runic_motif_paper", 150)),
-			Map.entry("runic_chisel_station", new Craft(4, "greater", "hemomancy:sanguine_formation", 100)),
 			Map.entry("dendritic_distributor", new Craft(5, "greater", "hemomancy:sanguine_formation", 500)),
 			Map.entry("morphling_incubator", new Craft(5, "greater", "hemomancy:morphling_polyp", 200)),
 			Map.entry("morphling_cradle", new Craft(4, "lesser", "hemomancy:sanguine_formation", 200)),

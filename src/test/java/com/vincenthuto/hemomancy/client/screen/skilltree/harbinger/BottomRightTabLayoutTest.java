@@ -15,9 +15,15 @@ final class BottomRightTabLayoutTest {
 	}
 
 	@Test
-	void groupsSummonsBesideBestiaryAtTheBottomRight() {
-		assertEquals(List.of("Summons", "Bestiary"),
-				HarbingerProgressScreen.bottomRightTabLabelKeys(2).stream().map(EnglishText::of).toList());
+	void groupsPuppeteeringBesideBestiaryAtTheBottomRight() {
+		assertEquals(List.of("Puppeteering", "Bestiary"),
+				HarbingerProgressScreen.bottomRightTabLabelKeys(2, true).stream().map(EnglishText::of).toList());
+	}
+
+	@Test
+	void hidesPuppeteeringUntilASummonIsKnown() {
+		assertEquals(List.of("Bestiary"),
+				HarbingerProgressScreen.bottomRightTabLabelKeys(2, false).stream().map(EnglishText::of).toList());
 	}
 
 	@Test

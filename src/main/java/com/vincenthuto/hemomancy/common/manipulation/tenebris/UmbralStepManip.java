@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.tenebris;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationParticles;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.armor.ArmorSetHelper;
@@ -12,7 +13,6 @@ import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -103,7 +103,7 @@ public class UmbralStepManip extends BloodManipulation {
 		player.fallDistance = 0.0F;
 		player.resetFallDistance();
 
-		world.playSound(null, landingPos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.2f);
+		world.playSound(null, landingPos, SoundInit.MANIPULATION_UMBRAL_STEP_ARRIVE.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
 
 		if (world instanceof ServerLevel sLevel) {
 			ManipulationParticles.accent(sLevel, EnumBloodTemper.TENEBRIS, new Vec3(destX, destY + 1, destZ), net.minecraft.world.phys.Vec3.ZERO);

@@ -1,5 +1,14 @@
 {
-  "textures": {
-    "particle": "hemomancy:block/venous_stone"
-  }
+ "parent": "minecraft:block/block",
+ "loader": "neoforge:obj",
+ "model": "hemomancy:models/block/mason_effigy/mason_effigy.obj",
+ "automatic_culling": false,
+ "shade_quads": true,
+ "flip_v": true,
+ "emissive_ambient": false,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "hemomancy:block/mason_effigy"
+ }
 }

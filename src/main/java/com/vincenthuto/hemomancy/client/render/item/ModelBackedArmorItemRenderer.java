@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.client.model.armor.BloodLustArmorModel;
 import com.vincenthuto.hemomancy.client.model.armor.EdaciousBloodLustArmorModel;
+import com.vincenthuto.hemomancy.client.model.armor.UnstainedArmorModel;
 import com.vincenthuto.hemomancy.client.render.armor.ArmorItemDisplayTransformHelper;
 import com.vincenthuto.hemomancy.client.render.armor.ArmorItemModelPoseHelper;
 import com.vincenthuto.hemomancy.client.render.armor.ModelBackedArmorItemRenderHelper;
@@ -79,6 +80,7 @@ public class ModelBackedArmorItemRenderer extends BlockEntityWithoutLevelRendere
 				model.leftArm.visible = true;
 			}
 			case LEGS -> {
+				if (model instanceof UnstainedArmorModel<?>) model.body.visible = true;
 				model.rightLeg.visible = true;
 				model.leftLeg.visible = true;
 			}

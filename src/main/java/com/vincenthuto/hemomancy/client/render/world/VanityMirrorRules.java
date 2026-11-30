@@ -6,14 +6,16 @@ package com.vincenthuto.hemomancy.client.render.world;
  *
  * <p>The glass rectangle is in block pixels for a north-facing vanity, the desk's frame: x {@link #GLASS_X0} to
  * {@link #GLASS_X1}, y {@link #GLASS_Y0} up to at most {@link #GLASS_Y1} (the shader cuts its arched top), at depth
- * {@link #GLASS_Z} from the front. tools/model_export/scarlet_vanity_mirror.py builds the frame around it.
+ * {@link #GLASS_Z} from the front. The numbers are the painted art's "Sanguine mirror" group (its front face, one pixel
+ * behind the frame's posts and arch rails); tools/model_export/scarlet_vanity_mirror.py prints them and fails if these
+ * drift from the art.
  */
 public final class VanityMirrorRules {
 	public static final float GLASS_X0 = 3.0F;
 	public static final float GLASS_X1 = 13.0F;
-	public static final float GLASS_Y0 = 17.0F;
-	public static final float GLASS_Y1 = 30.5F;
-	public static final float GLASS_Z = 14.35F;
+	public static final float GLASS_Y0 = 16.0F;
+	public static final float GLASS_Y1 = 29.0F;
+	public static final float GLASS_Z = 13.0F;
 	/** How far in front of the glass the eye must be to see itself in it. */
 	public static final double MIN_IN_FRONT = 0.05D;
 

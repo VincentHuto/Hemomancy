@@ -1,7 +1,7 @@
 package com.vincenthuto.hemomancy.gametest;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.menu.tile.crafting.ScarStationMenu;
+import com.vincenthuto.hemomancy.common.menu.tile.functional.MasonsEffigyMenu;
 import com.vincenthuto.hemomancy.common.network.ServerboundGuards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -28,7 +28,7 @@ public final class ServerboundGuardsGameTests {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         helper.assertTrue(ServerboundGuards.menu(player, InventoryMenu.class) == player.inventoryMenu,
                 "The player's own open inventory must pass the menu guard");
-        helper.assertTrue(ServerboundGuards.menu(player, ScarStationMenu.class) == null,
+        helper.assertTrue(ServerboundGuards.menu(player, MasonsEffigyMenu.class) == null,
                 "A menu the player does not have open must fail the guard");
         helper.succeed();
     }

@@ -120,7 +120,6 @@ public final class ScreenChromeReview {
             Scene.server("spore_implant", "tile.functional.SporeImplantScreen", p -> p.openMenu(new FungalImplantMenuProvider())),
             item("morphling_jar", "item.living.MorphlingJarScreen", ItemInit.morphling_jar),
             item("structure_spawner", "item.StructureSpawnerScreen", ItemInit.structure_spawner),
-            block("scar_station", "tile.crafting.scar.ScarStationScreen", BlockInit.scar_station),
             block("vial_centrifuge", "tile.crafting.VialCentrifugeScreen", BlockInit.vial_centrifuge),
             block("ghastly_alembic", "tile.crafting.GhastlyAlembicScreen", BlockInit.ghastly_alembic),
             block("pallid_retort", "tile.crafting.PallidRetortScreen", BlockInit.pallid_retort),

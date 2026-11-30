@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookBinding;
-import com.vincenthuto.hemomancy.client.model.item.book.HemoBookLayers;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookModel;
 import com.vincenthuto.hemomancy.common.block.harbinger.crafting.EnzymaticScriptoriumBlock;
 import com.vincenthuto.hemomancy.client.render.RenderTypeInit;
@@ -51,7 +50,7 @@ public final class EnzymaticScriptoriumRenderer implements BlockEntityRenderer<E
     private final HemoBookModel book;
 
     public EnzymaticScriptoriumRenderer(BlockEntityRendererProvider.Context context) {
-        book = new HemoBookModel(context.bakeLayer(BOOK.layer));
+        book = BOOK.bake();
     }
 
     @Override public boolean shouldRenderOffScreen(EnzymaticScriptoriumBlockEntity station) {
@@ -71,12 +70,15 @@ public final class EnzymaticScriptoriumRenderer implements BlockEntityRenderer<E
         pose.translate(-0.5D, 0, -0.5D);
         float time = AnimationTime.gameTime(station.getLevel(), partialTick);
         pose.pushPose();
-        pose.translate(0.5D, 0.97D + Math.sin(time * 0.045D) * 0.015D, 0.375D);
+        // The grimoire floats where the art's "Floating Liber reference" stands, bobbing a little.
+        pose.translate(ScriptoriumGeometry.BOOK_X, ScriptoriumGeometry.BOOK_Y + Math.sin(time * 0.045D) * 0.015D,
+                ScriptoriumGeometry.BOOK_Z);
         pose.mulPose(Axis.YP.rotationDegrees(90));
         pose.mulPose(Axis.ZP.rotationDegrees(45));
-        float bookScale = 0.8F * HemoBookLayers.MODEL_SCALE;
+        pose.mulPose(Axis.XP.rotationDegrees(180));
+        float bookScale = 0.8F * HemoBookBinding.MODEL_SCALE;
         pose.scale(bookScale, bookScale, bookScale);
-        book.setupAnim(time, 0.15F, 0.85F, 1.0F);
+        book.setupAnim(1.0F);
         book.renderToBuffer(pose, buffers.getBuffer(BOOK.solid()), light, overlay, -1);
         pose.popPose();
         Matrix4f matrix = pose.last().pose();

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.lux;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -7,6 +8,7 @@ import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
 import com.vincenthuto.hemomancy.common.manipulation.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,10 +59,16 @@ public class WhiteVerdictManip extends BloodManipulation {
 			double width = BASE_WIDTH + CHARGE_WIDTH * clamped;
 			Vec3 dir = look.lengthSqr() < 1.0E-8D ? player.getLookAngle() : look.normalize();
 			Vec3 end = ManipulationCombatHelper.clipToGeometry(player, origin.add(dir.scale(range)));
+			LivingEntity first = null;
 			for (LivingEntity target : ManipulationCombatHelper.hostileTargets(player, level, range)) {
 				if (!ManipulationCombatHelper.visible(player, target) || target.getEyePosition().subtract(origin).dot(dir) <= 0) continue;
 				if (ManipulationCombatHelper.distanceToSegment(target.getEyePosition(), origin, end) > width) continue;
 				ManipulationCombatHelper.hurt(owner, player, target, level, (BASE_DAMAGE + CHARGE_DAMAGE * clamped) * mastery);
+				if (first == null) first = target;
+			}
+			// One judgement heard where it first lands, however many it strikes.
+			if (first != null) {
+				level.playSound(null, first.blockPosition(), SoundInit.MANIPULATION_WHITE_VERDICT_STRIKE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
 			ManipulationVisuals.burst(level, ManipulationVisuals.Form.WHITE_VERDICT, origin, end, width, CUE_TICKS);
 		}

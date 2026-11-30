@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -12,7 +13,6 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationScalingRules;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -89,8 +89,7 @@ public class LodestoneCollapseManip extends BloodManipulation {
 				}
 			}
 			BlockPos sound = BlockPos.containing(center);
-			level.playSound(null, sound, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.9F, 0.5F);
-			level.playSound(null, sound, SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.PLAYERS, 0.8F, 0.6F);
+			level.playSound(null, sound, SoundInit.MANIPULATION_LODESTONE_COLLAPSE_IMPACT.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
 		}
 	}
 }

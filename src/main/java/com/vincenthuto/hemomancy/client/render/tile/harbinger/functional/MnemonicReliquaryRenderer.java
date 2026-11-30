@@ -20,12 +20,16 @@ import net.minecraft.world.phys.AABB;
 /**
  * Draws the moving parts over the Mnemonic Reliquary's baked casket: the gabled lid swinging back on its
  * rear hinge, and the preserved relic lifting off its cushion while its memory veins kindle full-bright.
- * Parts come from tools/model_export/mnemonic_reliquary.py; the anchors below mirror it.
+ * Parts are the painted art's groups (docs/art/stations/mnemonic_reliquary), exported by
+ * tools/model_export/mnemonic_reliquary.py; the anchors below mirror it.
  */
 public class MnemonicReliquaryRenderer implements BlockEntityRenderer<MnemonicReliquaryBlockEntity> {
 	public static final String[] PART_MODELS = {"lid", "relic", "veins"};
 
-	/** Lid hinge axis in block pixels, north-facing frame; the lid turns back about +x. */
+	/**
+	 * Lid hinge axis in block pixels, north-facing frame (the "Hinged gabled lid" group origin); the lid turns back
+	 * about +x, and its part model is written relative to this point.
+	 */
 	private static final float[] HINGE = {8F, 9F, 12.5F};
 	private static final float LID_OPEN = 100F, RELIC_RISE = 4.5F, RELIC_BOB = .5F;
 
@@ -50,7 +54,7 @@ public class MnemonicReliquaryRenderer implements BlockEntityRenderer<MnemonicRe
 		pose.pushPose();
 		pose.translate(HINGE[0] / 16F, HINGE[1] / 16F, HINGE[2] / 16F);
 		pose.mulPose(Axis.XP.rotationDegrees(LID_OPEN * eased));
-		pose.translate(-HINGE[0] / 16F, -HINGE[1] / 16F, -HINGE[2] / 16F);
+		// The lid part model is written relative to the hinge.
 		renderPart(mc, "lid", pose, buffers, light, overlay, 1F);
 		pose.popPose();
 

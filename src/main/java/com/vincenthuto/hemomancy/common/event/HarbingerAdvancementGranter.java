@@ -131,8 +131,6 @@ public final class HarbingerAdvancementGranter {
 			Hemomancy.rloc("hemomancy/vicar_masons_respite_directive");
 	public static final ResourceLocation ADV_VEIN_MASON_FIRST_LESSON =
 			Hemomancy.rloc("hemomancy/vein_mason_first_lesson");
-	public static final ResourceLocation ADV_VEIN_MASON_FIRST_SCAR_CARVED =
-			Hemomancy.rloc("hemomancy/vein_mason_first_scar_carved");
 	public static final ResourceLocation ADV_VEIN_MASON_FIRST_SCAR_LEARNED =
 			Hemomancy.rloc("hemomancy/vein_mason_first_scar_learned");
 	public static final ResourceLocation ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN =
@@ -431,10 +429,6 @@ public final class HarbingerAdvancementGranter {
 
 	public static boolean isVeinMasonFirstLesson(ServerPlayer player) {
 		return hasAdvancement(player, ADV_VEIN_MASON_FIRST_LESSON);
-	}
-
-	public static boolean isVeinMasonFirstScarCarved(ServerPlayer player) {
-		return hasAdvancement(player, ADV_VEIN_MASON_FIRST_SCAR_CARVED);
 	}
 
 	public static boolean isVeinMasonFirstScarLearned(ServerPlayer player) {

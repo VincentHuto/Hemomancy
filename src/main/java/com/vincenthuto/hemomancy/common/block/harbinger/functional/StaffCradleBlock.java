@@ -59,12 +59,12 @@ public class StaffCradleBlock extends Block implements EntityBlock, SimpleWaterl
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	/**
-	 * The generated model's plinth, its bone uprights and collar, and the ribs leaning back behind the Staff
-	 * (tools/model_export/staff_cradle.py), north-facing.
+	 * The painted model's plinth, its bone uprights and collar, and the ribs raked back behind the Staff (the bounds of
+	 * the art's groups, docs/art/stations/staff_cradle, exported by tools/model_export/staff_cradle.py), north-facing.
 	 */
 	private static final Map<Direction, VoxelShape> SHAPES = ModelShapes.horizontal(ModelShapes.of(
-			new double[] {0.6, 0, 0.8, 15.4, 3.3, 14.4}, new double[] {2.2, 3, 6.8, 13.8, 13.3, 9.2},
-			new double[] {4.2, 3, 9.6, 11.8, 14, 15}));
+			new double[] {1, 0, 0.75, 15, 3.5, 14.5}, new double[] {2.25, 3, 6, 13.75, 13.5, 9.75},
+			new double[] {4, 3.5, 10, 12, 13.8, 14.7}));
 
 	public StaffCradleBlock() {
 		super(BlockBehaviour.Properties.of()

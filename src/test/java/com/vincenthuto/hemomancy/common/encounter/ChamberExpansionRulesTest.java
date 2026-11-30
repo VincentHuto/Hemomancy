@@ -44,4 +44,34 @@ final class ChamberExpansionRulesTest {
 			}
 		}
 	}
+
+	@Test
+	void brazierOffsetsAreFourAndInsideTheRoom() {
+		for (int radius = 3; radius <= 10; radius++) {
+			var offsets = ChamberExpansionRules.brazierOffsets(radius);
+			assertEquals(4, offsets.size(), "radius " + radius);
+			Set<ChamberExpansionRules.Offset> distinct = new java.util.HashSet<>();
+			for (int[] offset : offsets) {
+				assertEquals(2, offset.length);
+				assertTrue(ChamberRoomShape.contains(offset[0], offset[1], radius), "radius " + radius);
+				distinct.add(new ChamberExpansionRules.Offset(offset[0], offset[1]));
+			}
+			assertEquals(4, distinct.size(), "four different cells at radius " + radius);
+		}
+	}
+
+	@Test
+	void brazierOffsetsAvoidMarkersGateLineAndArbor() {
+		for (int radius = 3; radius <= 10; radius++) {
+			Set<ChamberExpansionRules.Offset> markers = ChamberExpansionRules.markerOffsets(radius);
+			for (int[] offset : ChamberExpansionRules.brazierOffsets(radius)) {
+				String where = "radius " + radius + " at " + offset[0] + "," + offset[1];
+				assertFalse(markers.contains(new ChamberExpansionRules.Offset(offset[0], offset[1])), where);
+				assertFalse(offset[0] == 0 && offset[1] >= 0, "on the walk to the gate: " + where);
+				assertTrue(offset[0] * offset[0] + offset[1] * offset[1] >= 4, "too near the Arbor: " + where);
+				// The paired Somnolent Seat stands one block north of the Arbor.
+				assertFalse(offset[0] == 0 && offset[1] == -1, "on the paired seat: " + where);
+			}
+		}
+	}
 }

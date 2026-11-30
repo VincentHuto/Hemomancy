@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.client.data.ChamberOfWillClientData;
 import com.vincenthuto.hemomancy.client.data.MycophantFightClientData;
 import com.vincenthuto.hemomancy.client.data.RingmasterFinaleClientData;
 import com.vincenthuto.hemomancy.client.data.VesperFightClientData;
+import com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveView;
 import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
 import net.minecraft.resources.ResourceLocation;
 
@@ -24,6 +25,12 @@ public final class ChamberSkyThemeRegistry {
 			Hemomancy.rloc("textures/environment/qliphoth_communion_sky.png");
 	public static final ResourceLocation QLIPHOTH_COMMUNION_CLOUDS =
 			Hemomancy.rloc("textures/environment/qliphoth_communion_clouds.png");
+
+	/**
+	 * The deep crimson void the scar carve's view hangs in (2026-11-29). Never stored on a room: {@link #activeTheme}
+	 * puts it over the stored theme while the owner's carve is open.
+	 */
+	public static final ResourceLocation SCAR_VOID = Hemomancy.rloc("scar_void");
 
 	private static final Map<ResourceLocation, ChamberSkyTheme> THEMES = new LinkedHashMap<>();
 	private static final Map<ResourceLocation, ChamberThemeEffects> EFFECTS = new LinkedHashMap<>();
@@ -141,6 +148,16 @@ public final class ChamberSkyThemeRegistry {
 				.build();
 		register(ringmaster, new RingmasterChamberEffects(ringmaster));
 		register(RINGMASTER_VEIL, new WillDefaultChamberEffects(RINGMASTER_VEIL));
+		ChamberSkyTheme scarVoid = ChamberSkyTheme.builder(SCAR_VOID)
+				.skybox(0xFF3A0610, 0xFF5A0C18)
+				.nebula(0x5A0612, 0xA0142A, 0x3A0408)
+				.tints(0xE02040, 0xC01830, 0x601020, 0xF0A0A0)
+				.pulse(0.8F)
+				.motion(0.5F)
+				.layers(2, 0, 2, 1)
+				.toggles(true, false, true, true)
+				.build();
+		register(scarVoid, new ScarVoidChamberEffects(scarVoid));
 	}
 
 	private ChamberSkyThemeRegistry() {
@@ -164,6 +181,8 @@ public final class ChamberSkyThemeRegistry {
 		return byId(RingmasterFinaleClientData.isActive() ? ChamberOfWillManager.THEME_RINGMASTER_MASK
 				: MycophantFightClientData.isActive() ? ChamberOfWillManager.THEME_MYCOPHANT_NURSERY
 				: VesperFightClientData.isActive() ? ChamberOfWillManager.THEME_VESPER_FIGHT
+				// the void is the sky only once the carve's view is past the crack's mouth; until then it shows through it
+				: ScarCarveView.inside() ? SCAR_VOID
 				: ChamberOfWillClientData.skyTheme());
 	}
 
@@ -179,6 +198,26 @@ public final class ChamberSkyThemeRegistry {
 		} finally {
 			drawing = before;
 		}
+	}
+
+	/** Fight, nursery and Ringmaster skies: the Mind Spike's crack is never drawn over them. */
+	private static final java.util.Set<ResourceLocation> HIDES_CRACK = java.util.Set.of(
+			ChamberOfWillManager.THEME_VESPER_FIGHT,
+			ChamberOfWillManager.THEME_MYCOPHANT_NURSERY,
+			ChamberOfWillManager.THEME_RINGMASTER_MASK,
+			ChamberOfWillManager.THEME_RINGMASTER,
+			RINGMASTER_VEIL.id());
+
+	/**
+	 * Whether the active sky shows the Mind Spike's crack: every ordinary theme does, the fight, nursery and Ringmaster
+	 * themes do not, and neither does a room drawn for someone else through {@link #withTheme}. The carve's void shows
+	 * it only just inside its mouth, while the crack's inside thins away over the void's own sky.
+	 */
+	public static boolean showsCrack() {
+		if (drawing != null) return false;
+		ResourceLocation theme = activeTheme().id();
+		if (theme.equals(SCAR_VOID)) return ScarCarveView.passing();
+		return !HIDES_CRACK.contains(theme);
 	}
 
 	public static ChamberThemeEffects effectsById(ResourceLocation id) {

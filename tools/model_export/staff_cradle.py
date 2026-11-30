@@ -1,47 +1,40 @@
-"""Author the Staff Cradle: the bench where a Harbinger seats their Living Staff to set its ring and its fitting.
+"""Export the Staff Cradle from the owner's painted art: docs/art/stations/staff_cradle/.
 
-A dark lacquer plinth on hematic iron cleats carries an iron bed. In the bed's middle is the foot socket, an iron cup
-the Staff stands in. Two bone uprights rise either side, strapped in iron, and reach in with bone arms to an iron
-collar that holds the shaft upright below its grip. Behind the Staff three bone ribs lean back from the plinth like
-the ribs of a chest, so the seated Staff stands in a cage of bone; an empty Cradle reads as that cage round nothing.
-The front carries a bone sill with an iron ring-plate, the ring of families the Cradle sets.
+The bench where a Harbinger seats their Living Staff to set its ring and its fitting: a lacquered plinth on hematic
+iron feet, an open iron foot socket the Staff stands in, two bone uprights reaching in to an open iron collar round the
+shaft, and three bone ribs raked back behind it, so the seated Staff stands in a cage of bone. Hematic iron, bone and
+lacquer only (no copper, brass or bronze).
 
-Hematic iron, bone and lacquer only: copper and its alloys are Unstained, so no brass, bronze or copper tones.
-
-Emits:
-- `staff_cradle`, the cutout body, and its item model;
-- the facing blockstate and an editable Blockbench project.
+The art project is the source; this script reads it through blockbench_art and writes:
+- block/staff_cradle: the whole body. The ribs lean back 19 degrees, off vanilla's 22.5 degree steps, so the model is
+  an OBJ (models/block/staff_cradle/staff_cradle.obj) rather than snapping them;
+- item/staff_cradle: the same OBJ with held and inventory transforms;
+- the four-way facing blockstate and textures/block/staff_cradle.png, the atlas unchanged.
 
 StaffCradleRenderer draws the seated Staff upright with its foot at SOCKET, scaled by STAFF_SCALE, so keep its
-constants in step. `--preview` writes build/staff_cradle_preview.png with the real Living Staff model standing in.
+constants in step; `check_anchors` reads SOCKET and COLLAR from the art and proves the scaled Staff's foot fits the
+socket and its shaft the collar. `--preview` writes build/staff_cradle_preview.png with the real Living Staff model
+standing in.
 
-Model space is the north-facing block: the player stands at z = 0. Python 3 + Pillow + NumPy.
+Model space is the north-facing block: the player stands at z = 0.
 """
 import argparse
 import json
 
-import station_kit as kit
-from station_kit import Model
+import numpy as np
+from PIL import Image, ImageDraw
 
-TEXTURES = {
-    'lacquer': 'hemomancy:block/dark_lacquer_planks',
-    'plating': 'hemomancy:block/hematic_iron_plating',
-    'iron': 'hemomancy:block/hematic_iron_block',
-    'chisel': 'hemomancy:block/chiseled_hematic_iron_block',
-    'bold': 'hemomancy:block/bold_chiseled_hematic_iron_block',
-    'pillar': 'hemomancy:block/hematic_iron_pillar',
-    'pillartop': 'hemomancy:block/hematic_iron_pillar_top',
-    'bone': 'minecraft:block/bone_block_side',
-    'bonecap': 'minecraft:block/bone_block_top',
-    'bonebrick': 'hemomancy:block/chiseled_bone_bricks',
-}
-CAPS = {'bone': 'bonecap', 'pillar': 'pillartop'}
+import blockbench_art as bb
+
+ART = bb.ART / 'stations/staff_cradle/staff_cradle.bbmodel'
 NAME = 'staff_cradle'
+SOCKET_GROUP = 'Open foot socket'
+COLLAR_GROUP = 'Open upper collar'
 
 # Shared with StaffCradleRenderer (model pixels, north-facing).
-SOCKET = (8.0, 4.5, 8.0)     # the Staff's foot: the shaft's axis stands on this point
+SOCKET = (8.0, 4.5, 8.0)     # "Open foot socket" origin: the bone floor the shaft's foot stands on
 STAFF_SCALE = 0.8            # the seated Staff is drawn at four fifths of its held size
-COLLAR = (10.8, 12.4)        # the collar's height, round the shaft under its grip
+COLLAR = (10.75, 12.5)       # "Open upper collar" walls' height, round the shaft under its grip
 STAFF_AXIS = (8.0, 8.5)      # the Living Staff model's own shaft axis (x, z), in its item model
 
 DISPLAY = {
@@ -56,118 +49,87 @@ DISPLAY = {
 }
 
 
-# ---------------------------------------------------------------- body
-
-def plinth(m):
-    """Lacquer plinth on four iron cleats, an iron bed on it, and a bone sill with the ring-plate at the front."""
-    m.box('plinth', (1.0, 0, 2.0), (15.0, 2.0, 14.0), 'lacquer')
-    for x0, z0 in ((.6, 1.6), (12.6, 1.6), (.6, 11.6), (12.6, 11.6)):
-        m.box('corner_cleat', (x0, 0, z0), (x0 + 2.8, 2.6, z0 + 2.8), 'bold')
-    m.box('bed', (3.6, 2.0, 3.0), (12.4, 3.0, 13.0), 'plating')
-    m.box('bed_lip', (3.4, 2.0, 2.6), (12.6, 3.3, 3.0), 'chisel')
-    m.box('sill', (3.0, 0, .8), (13.0, 1.4, 2.0), 'bone')
-    m.box('ring_plate', (6.6, .4, .5), (9.4, 2.6, .8), 'chisel', faces=('north', 'up', 'east', 'west'))
-    m.box('ring_boss', (7.5, 1.1, .3), (8.5, 2.0, .5), 'bonecap', faces=('north', 'up', 'east', 'west'))
+def staff_elements():
+    return json.loads((bb.MODELS / 'item/living_staff.json').read_text(encoding='utf-8'))
 
 
-def socket(m):
-    """The iron cup the Staff's foot stands in: a bold-chiselled collar round a bone floor."""
-    cx, cy, cz = SOCKET
-    m.octo('socket_floor', 'y', (cx, 0, cz), 1.2, 3.0, cy, 'bonebrick')
-    m.shell('socket_cup', (cx, cz), 1.75, 3.0, cy + .9, .55, 'bold', ends=True)
-    m.shell('socket_band', (cx, cz), 2.0, 3.0, 3.8, .3, 'chisel', ends=True)
+def check_anchors(project):
+    """SOCKET and COLLAR are the art's; the Staff at STAFF_SCALE must stand in the socket and pass the collar."""
+    assert tuple(project.pivot(SOCKET_GROUP)) == SOCKET, project.pivot(SOCKET_GROUP)
+    floor = next(c for c in project.elements([SOCKET_GROUP]) if c['name'].startswith('Bone floor'))
+    assert floor['to'][1] == SOCKET[1], floor
+    walls = project.elements([COLLAR_GROUP], names=lambda n: 'collar wall' in n)
+    assert (min(c['from'][1] for c in walls), max(c['to'][1] for c in walls)) == COLLAR, walls
+    ax, az = STAFF_AXIS
+    staff = staff_elements()['elements']
+
+    def half_width(y_lo, y_hi):
+        """Widest half-extent from the shaft axis of the Staff's parts between two of its own heights."""
+        parts = [e for e in staff if e['from'][1] < y_hi and e['to'][1] > y_lo]
+        return max(max(abs(e['from'][0] - ax), abs(e['to'][0] - ax), abs(e['from'][2] - az), abs(e['to'][2] - az))
+                   for e in parts) * STAFF_SCALE
+
+    sx, sy, _ = SOCKET
+
+    def opening(cubes):
+        """Half-width of the square opening between a part's left and right walls, about the socket axis."""
+        left = next(c for c in cubes if c['name'].startswith('Left'))
+        right = next(c for c in cubes if c['name'].startswith('Right'))
+        return min(sx - left['to'][0], right['from'][0] - sx)
+
+    socket = project.elements([SOCKET_GROUP])
+    wall_top = max(c['to'][1] for c in socket)
+    foot = half_width(0, (wall_top - sy) / STAFF_SCALE)
+    assert foot <= opening(socket), f'the Staff foot ({foot:.2f}) is wider than the socket ({opening(socket):.2f})'
+    hole = opening(walls)
+    shaft = half_width((COLLAR[0] - sy) / STAFF_SCALE, (COLLAR[1] - sy) / STAFF_SCALE)
+    assert shaft <= hole, f'the Staff shaft ({shaft:.2f}) is wider than the collar ({hole:.2f})'
 
 
-def uprights(m):
-    """Two bone uprights strapped in iron, reaching in with bone arms to the collar round the shaft."""
-    cx, cy, cz = SOCKET
-    low, high = COLLAR
-    for x0, x1, inward in ((2.4, 4.2, 1), (11.8, 13.6, -1)):
-        m.box('upright', (x0, 3.0, cz - .9), (x1, high + .6, cz + .9), 'bone')
-        for y in (4.6, 9.2):
-            m.box('upright_strap', (x0 - .2, y, cz - 1.1), (x1 + .2, y + .8, cz + 1.1), 'chisel')
-        m.box('upright_cap', (x0 - .25, high + .6, cz - 1.15), (x1 + .25, high + 1.2, cz + 1.15), 'bold')
-        # The arm reaches from the upright's inner face to the collar's rim.
-        inner, rim = (x1, cx - 1.7) if inward > 0 else (cx + 1.7, x0)
-        m.box('arm', (min(inner, rim), low + .25, cz - .45), (max(inner, rim), high - .25, cz + .45), 'bone')
-        knuckle = x1 + .5 if inward > 0 else x0 - .5
-        m.box('arm_knuckle', (knuckle - .55, low - .1, cz - .7), (knuckle + .55, high + .1, cz + .7), 'bonecap')
-    m.shell('collar', (cx, cz), 1.6, low, high, .55, 'iron', ends=True)
-    m.shell('collar_band', (cx, cz), 1.9, low + .5, high - .5, .35, 'chisel', ends=True)
+def export(project):
+    check_anchors(project)
+    texture = bb.copy_atlas(project, NAME)
+    cubes = project.elements()
+    model = bb.block_model(NAME, cubes, project, texture)
+    model['textures']['particle'] = 'hemomancy:block/dark_lacquer_planks'
+    bb.write_json(bb.MODELS / 'block' / f'{NAME}.json', model)
+    item = dict(model, gui_light='front', display=DISPLAY)
+    bb.write_json(bb.MODELS / 'item' / f'{NAME}.json', item)
+    bb.facing_blockstate(NAME)
+    return cubes
 
 
-def ribs(m):
-    """Three bone ribs leaning back from the plinth behind the Staff, the outer two lower, tied by an iron spine."""
-    lean = ('x', 22.5, [8.0, 2.6, 10.0])
-    for x, top in ((5.0, 11.5), (8.0, 14.0), (11.0, 11.5)):
-        m.box('rib', (x - .6, 2.6, 10.0), (x + .6, top, 11.1), 'bone', rot=lean)
-        m.box('rib_tip', (x - .8, top, 9.8), (x + .8, top + .9, 11.3), 'bonecap', rot=lean)
-    m.box('rib_spine', (4.2, 7.0, 11.1), (11.8, 7.8, 11.9), 'iron', rot=lean)
-    m.box('rib_foot', (4.0, 2.0, 9.6), (12.0, 3.4, 11.6), 'chisel')
+# ---------------------------------------------------------------- preview
 
+def preview(project):
+    from clairaudiograph import render
 
-def cradle():
-    m = Model((), CAPS)
-    plinth(m)
-    socket(m)
-    uprights(m)
-    ribs(m)
-    return m
-
-
-# ---------------------------------------------------------------- export
-
-def export():
-    body = cradle()
-    kit.separate([body], TEXTURES, set(), 'Staff Cradle')
-    kit.write_json(kit.MODELS / (NAME + '.json'), kit.to_json(body, TEXTURES, 'plating'))
-    kit.write_json(kit.ASSETS / 'models/item' / (NAME + '.json'), kit.to_json(body, TEXTURES, 'plating', DISPLAY))
-    states = {'variants': {}}
-    for facing, angle in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-        variant = {'model': 'hemomancy:block/' + NAME}
-        if angle:
-            variant['y'] = angle
-        states['variants']['facing=' + facing] = variant
-    kit.write_json(kit.ASSETS / 'blockstates' / (NAME + '.json'), states, indent=2)
-    kit.BBMODEL.mkdir(parents=True, exist_ok=True)
-    (kit.BBMODEL / (NAME + '.bbmodel')).write_text(
-        json.dumps(kit.bbmodel(NAME, [('cradle', body)], TEXTURES, DISPLAY)), encoding='utf-8')
-    return body
-
-
-def seated_staff(textures):
-    """The real Living Staff item model, scaled and stood on the socket as StaffCradleRenderer draws it."""
-    source = json.loads((kit.ASSETS / 'models/item/living_staff.json').read_text(encoding='utf-8'))
+    textures = {'atlas': np.array(project.atlas)}
+    body = bb.json_model(project.elements(), project.size, '#atlas')['elements']
+    source = staff_elements()
     for key, location in source['textures'].items():
-        textures['staff_' + key] = location
-    m = Model()
-    for e in source['elements']:
-        faces = {side: ('staff_' + face['texture'].lstrip('#'), face['uv']) for side, face in e['faces'].items()}
-        rot = None
-        if e.get('rotation') and e['rotation'].get('angle'):
-            r = e['rotation']
-            rot = (r['axis'], r['angle'], r['origin'])
-        m.elements.append(dict(name='staff', a=e['from'], b=e['to'], rot=rot, faces=faces, extra=None))
+        ns, path = location.split(':')
+        image = Image.open(bb.ROOT / f'src/main/resources/assets/{ns}/textures/{path}.png').convert('RGBA')
+        textures['staff_' + key] = np.array(image.crop((0, 0, image.width, image.width)))
     ax, az = STAFF_AXIS
     sx, sy, sz = SOCKET
 
-    def place(p, n):
-        out = p.copy()
-        out[:, 0] = (p[:, 0] - ax) * STAFF_SCALE + sx
-        out[:, 1] = p[:, 1] * STAFF_SCALE + sy
-        out[:, 2] = (p[:, 2] - az) * STAFF_SCALE + sz
-        return out, n
-    return m, place
-
-
-def preview():
-    textures = dict(TEXTURES)
-    body = cradle()
-    staff, place = seated_staff(textures)
-    seated = [(body, kit.identity), (staff, place)]
-    panels = [('Seated', 200, 20, seated), ('Empty', 200, 20, [(body, kit.identity)]),
-              ('East flank', 110, 14, seated), ('Behind', 20, 24, seated)]
-    return kit.preview(panels, 4, kit.ROOT / 'build/staff_cradle_preview.png', (420, 640), 16, (8, 13, 8), textures)
+    def place(p):
+        return [(p[0] - ax) * STAFF_SCALE + sx, p[1] * STAFF_SCALE + sy, (p[2] - az) * STAFF_SCALE + sz]
+    staff = []
+    for e in source['elements']:
+        faces = {side: {'uv': f['uv'], 'texture': '#staff_' + f['texture'].lstrip('#')} for side, f in e['faces'].items()}
+        staff.append({'from': place(e['from']), 'to': place(e['to']), 'faces': faces})
+    panels = [('Seated, front', 20, 24, body + staff), ('Empty, front', 20, 24, body),
+              ('East flank', 110, 14, body + staff), ('Behind', 200, 20, body + staff)]
+    sheet = Image.new('RGBA', (360 * len(panels), 390), (30, 24, 28, 255))
+    for i, (label, yaw, pitch, model) in enumerate(panels):
+        sheet.paste(render(model, textures, yaw, pitch, scale=13), (360 * i, 30))
+        ImageDraw.Draw(sheet).text((360 * i + 10, 8), label, fill=(220, 200, 200))
+    out = bb.ROOT / 'build/staff_cradle_preview.png'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.convert('RGB').save(out)
+    return out
 
 
 if __name__ == '__main__':
@@ -175,8 +137,8 @@ if __name__ == '__main__':
     parser.add_argument('--preview', action='store_true')
     parser.add_argument('--no-export', action='store_true')
     args = parser.parse_args()
+    art = bb.Project.load(ART)
     if not args.no_export:
-        model = export()
-        print('Exported Staff Cradle: %d elements' % len(model.elements))
+        print('Exported Staff Cradle: %d cubes' % len(export(art)))
     if args.preview:
-        print(preview())
+        print(preview(art))

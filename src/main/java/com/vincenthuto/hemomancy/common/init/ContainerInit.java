@@ -18,9 +18,6 @@ public class ContainerInit {
 	public static final DeferredRegister<MenuType<?>> CONTAINERS = DeferredRegister.create(Registries.MENU,
 			Hemomancy.MOD_ID);
 
-	public static final DeferredHolder<MenuType<?>, MenuType<ScarStationMenu>> scar_station = CONTAINERS
-			.register("scar_station", () -> IMenuTypeExtension.create(ScarStationMenu::new));
-
 	public static final DeferredHolder<MenuType<?>, MenuType<MnemonicFolioMenu>> mnemonic_folio = CONTAINERS
 			.register("mnemonic_folio", () -> IMenuTypeExtension.create(MnemonicFolioMenu::new));
 

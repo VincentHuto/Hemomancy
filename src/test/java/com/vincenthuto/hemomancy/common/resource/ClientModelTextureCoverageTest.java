@@ -69,12 +69,12 @@ class ClientModelTextureCoverageTest {
         assertEquals(List.of(), missing, "Runtime inventory models reference missing authored textures");
     }
 
-    @Test void fieldCaseVialTexturesHaveExplicitAvailableNamespaces() throws Exception {
+    @Test void fieldCaseItemTexturesHaveExplicitAvailableNamespaces() throws Exception {
         var model = JsonParser.parseString(Files.readString(ASSETS.resolve("models/item/phlebotomists_field_case.json")))
                 .getAsJsonObject();
-        for (String key : List.of("5", "6", "7")) {
+        for (String key : model.getAsJsonObject("textures").keySet()) {
             String reference = model.getAsJsonObject("textures").get(key).getAsString();
-            assertTrue(reference.startsWith("hemomancy:"), "Custom vial texture needs the Hemomancy namespace: " + reference);
+            assertTrue(reference.startsWith("hemomancy:"), "The painted field case atlas needs the Hemomancy namespace: " + reference);
             assertTrue(exists(reference), reference);
         }
     }

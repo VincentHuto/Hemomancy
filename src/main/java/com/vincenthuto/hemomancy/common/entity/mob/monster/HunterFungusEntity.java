@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.mob.monster;
 
 import com.vincenthuto.hemomancy.common.event.ApotheosBodyEvents;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -53,7 +54,11 @@ public class HunterFungusEntity extends Monster {
 		for (HunterFungusEntity hunter : player.level().getEntitiesOfClass(HunterFungusEntity.class,
 				player.getBoundingBox().inflate(HunterFungusRules.CONVERGE_RADIUS), Entity::isAlive)) {
 			switch (HunterFungusRules.respond(hunter.getTarget() != null, hunter.distanceToSqr(player))) {
-				case TARGET -> hunter.setTarget(player);
+				case TARGET -> {
+					hunter.setTarget(player);
+					hunter.playSound(SoundInit.ENTITY_HUNTER_FUNGUS_POUNCE.get(), 0.8F,
+							0.9F + hunter.getRandom().nextFloat() * 0.2F);
+				}
 				case CONVERGE -> hunter.hearAlarm(player.blockPosition(), now);
 				case IGNORE -> { }
 			}

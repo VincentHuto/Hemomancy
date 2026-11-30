@@ -20,7 +20,6 @@ import com.vincenthuto.hemomancy.common.mission.artificer.ArtificerProgressionRu
 import com.vincenthuto.hemomancy.common.mission.cicatrix_anchorite.VeinMasonAssignments;
 import com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment;
 import com.vincenthuto.hemomancy.common.rite.harbinger.QliphothBloomSavedData;
-import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.ScarStationBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.VialCentrifugeBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.MortalDisplayBlockEntity;
 import com.vincenthuto.hemomancy.common.encounter.FungalGardenTravelHelper;
@@ -259,17 +258,10 @@ public final class HemoJourneyChecks {
 				require(unmet, outputPresent(player, stage, origin, claimOutputs),
 						"The Vein-Mason's complete first scar kit was not received.");
 			}
-			case FIRST_SCAR_CARVED -> {
-				ScarStationBlockEntity station = scarStation(player, origin);
-				require(unmet, HarbingerAdvancementGranter.isVeinMasonFirstScarCarved(player),
-						"The first scar has not been carved through the station.");
-				require(unmet, station != null && station.getItem(2).is(VeinMasonScarLesson.forPlayer(player).scar().get()),
-						"The station did not produce the lesson's carved scar.");
-			}
 			case FIRST_SCAR_LEARNED -> {
 				var scarId = VeinMasonScarLesson.forPlayer(player).patternScarId();
 				require(unmet, HarbingerAdvancementGranter.isVeinMasonFirstScarLearned(player),
-						"The carved scar has not burned into memory.");
+						"The lesson's scar has not been carved in the Chamber.");
 				require(unmet, HemoCapabilityAccess.getScarState(player).knowsCerebralScar(scarId),
 						"The lesson's cerebral scar is not known.");
 			}
@@ -384,16 +376,10 @@ public final class HemoJourneyChecks {
 			case VEIN_MASON_D6_FIRST_ROUTE -> require(unmet,
 					VeinMasonAssignments.has(player, VeinMasonAssignments.D6_FIRST_ROUTE),
 					"Cast the selected manipulation through its matching active cerebral scar.");
-			case VEIN_MASON_D6_SCAR_CARVED -> {
-				var lesson = VeinMasonScarLesson.strongestForPlayer(player, 2);
-				ScarStationBlockEntity station = scarStation(player, origin);
-				require(unmet, station != null && station.getItem(2).is(lesson.scar().get()),
-						"Carve the supplied degree-five scar at the prepared station.");
-			}
 			case VEIN_MASON_D6_SCAR_LEARNED -> require(unmet,
 					HemoCapabilityAccess.getScarState(player).knowsCerebralScar(
 							VeinMasonScarLesson.strongestForPlayer(player, 2).patternScarId()),
-					"Burn the newly carved scar into memory at the lit brazier.");
+					"Carve the supplied degree-five scar in the Chamber.");
 			case VEIN_MASON_D6_LOADOUT -> require(unmet,
 					VeinMasonAssignments.has(player, VeinMasonAssignments.D6_LOADOUT)
 							&& HemoCapabilityAccess.getScarState(player).getActiveCerebralScars().contains(
@@ -600,10 +586,5 @@ public final class HemoJourneyChecks {
 
 	private static VialCentrifugeBlockEntity centrifuge(ServerPlayer player, BlockPos origin) {
 		return HemoJourneyFixtures.fixtureLevel(player).getBlockEntity(origin.above(2)) instanceof VialCentrifugeBlockEntity value ? value : null;
-	}
-
-	private static ScarStationBlockEntity scarStation(ServerPlayer player, BlockPos origin) {
-		return HemoJourneyFixtures.fixtureLevel(player).getBlockEntity(origin.above()) instanceof ScarStationBlockEntity value
-				? value : null;
 	}
 }

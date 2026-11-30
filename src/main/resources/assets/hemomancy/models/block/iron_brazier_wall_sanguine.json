@@ -3,1108 +3,518 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "vein": "hemomancy:block/hemorrhagic_crust"
+  "particle": "hemomancy:block/iron_brazier",
+  "atlas": "hemomancy:block/iron_brazier"
  },
  "elements": [
   {
-   "name": "bowl_drip_lit",
+   "name": "Wall vein glow 01",
    "from": [
-    13.92,
-    6.86,
-    7.66
+    7.83,
+    2.75,
+    14.45
    ],
    "to": [
-    14.2,
-    8.58,
-    8.34
+    8.17,
+    5.2,
+    14.57
    ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     6.86,
-     8.0
-    ]
-   },
    "faces": {
     "north": {
      "uv": [
-      13.92,
-      3.42,
-      14.2,
-      5.14
+      15.83313,
+      2.90937,
+      15.85438,
+      3.21562
      ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      5.14
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
+      0.09,
+      3.78437,
+      0.0975,
+      4.09063
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.83313,
+      2.90937,
+      15.85438,
+      3.21562
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
+      0.09,
+      3.78437,
+      0.0975,
+      4.09063
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      13.92,
-      7.66,
-      14.2,
-      8.34
+      9.52063,
+      7.93,
+      9.54188,
+      7.945
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      13.92,
-      7.66,
-      14.2,
-      8.34
+      9.70813,
+      7.93,
+      9.72938,
+      7.945
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "bowl_drip_lit",
+   "name": "Wall vein glow 02",
    "from": [
-    13.92,
-    7.71,
-    6.91
+    7.83,
+    5.87,
+    14.45
    ],
    "to": [
-    14.2,
-    8.58,
-    7.44
+    8.17,
+    10.27,
+    14.57
    ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.71,
-     8.0
-    ]
-   },
    "faces": {
     "north": {
      "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.29
+      1.95812,
+      2.9125,
+      1.97937,
+      3.4625
      ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.29
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.29
+      2.1525,
+      2.9125,
+      2.16,
+      3.4625
      ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      13.92,
-      6.91,
-      14.2,
-      7.44
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      13.92,
-      6.91,
-      14.2,
-      7.44
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    13.92,
-    7.31,
-    8.56
-   ],
-   "to": [
-    14.2,
-    8.58,
-    9.09
-   ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.31,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.69
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.69
+      2.33312,
+      2.9125,
+      2.35438,
+      3.4625
      ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.69
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.69
+      2.5275,
+      2.9125,
+      2.535,
+      3.4625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      13.92,
-      8.56,
-      14.2,
-      9.09
+      9.52063,
+      7.93,
+      9.54188,
+      7.945
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      13.92,
-      8.56,
-      14.2,
-      9.09
+      9.70813,
+      7.93,
+      9.72938,
+      7.945
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "bowl_drip_lit",
+   "name": "Bowl glyph glow 01",
    "from": [
-    1.8,
-    6.86,
-    7.66
+    14.17,
+    7.16,
+    7.8
    ],
    "to": [
-    2.08,
-    8.58,
-    8.34
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     6.86,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      7.66,
-      2.08,
-      8.34
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      7.66,
-      2.08,
-      8.34
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    1.8,
-    7.71,
-    8.56
-   ],
-   "to": [
-    2.08,
-    8.58,
-    9.09
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.71,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      8.56,
-      2.08,
-      9.09
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      8.56,
-      2.08,
-      9.09
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    1.8,
-    7.31,
-    6.91
-   ],
-   "to": [
-    2.08,
-    8.58,
-    7.44
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.31,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      6.91,
-      2.08,
-      7.44
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      6.91,
-      2.08,
-      7.44
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    1.8,
-    6.86,
-    7.66
-   ],
-   "to": [
-    2.08,
-    8.58,
-    8.34
-   ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     6.86,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      7.66,
-      2.08,
-      8.34
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      7.66,
-      2.08,
-      8.34
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    1.8,
-    7.71,
-    8.56
-   ],
-   "to": [
-    2.08,
-    8.58,
-    9.09
-   ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.71,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      8.56,
-      2.08,
-      9.09
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      8.56,
-      2.08,
-      9.09
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    1.8,
-    7.31,
-    6.91
-   ],
-   "to": [
-    2.08,
-    8.58,
-    7.44
-   ],
-   "rotation": {
-    "angle": 45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.31,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      1.8,
-      3.42,
-      2.08,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      1.8,
-      6.91,
-      2.08,
-      7.44
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      1.8,
-      6.91,
-      2.08,
-      7.44
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    13.92,
-    6.86,
-    7.66
-   ],
-   "to": [
-    14.2,
-    8.58,
-    8.34
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     6.86,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      7.66,
-      3.42,
-      8.34,
-      5.14
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      13.92,
-      7.66,
-      14.2,
-      8.34
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      13.92,
-      7.66,
-      14.2,
-      8.34
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    13.92,
-    7.71,
-    6.91
-   ],
-   "to": [
-    14.2,
-    8.58,
-    7.44
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.71,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      6.91,
-      3.42,
-      7.44,
-      4.29
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      13.92,
-      6.91,
-      14.2,
-      7.44
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      13.92,
-      6.91,
-      14.2,
-      7.44
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "bowl_drip_lit",
-   "from": [
-    13.92,
-    7.31,
-    8.56
-   ],
-   "to": [
-    14.2,
-    8.58,
-    9.09
-   ],
-   "rotation": {
-    "angle": -45,
-    "axis": "y",
-    "origin": [
-     8.0,
-     7.31,
-     8.0
-    ]
-   },
-   "faces": {
-    "north": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      13.92,
-      3.42,
-      14.2,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "east": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "west": {
-     "uv": [
-      8.56,
-      3.42,
-      9.09,
-      4.69
-     ],
-     "texture": "#vein"
-    },
-    "up": {
-     "uv": [
-      13.92,
-      8.56,
-      14.2,
-      9.09
-     ],
-     "texture": "#vein"
-    },
-    "down": {
-     "uv": [
-      13.92,
-      8.56,
-      14.2,
-      9.09
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "spout_channel_lit",
-   "from": [
-    7.5,
-    8.7,
-    0.55
-   ],
-   "to": [
-    8.5,
-    8.87,
-    2.4
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      7.5,
-      0.55,
-      8.5,
-      2.4
-     ],
-     "texture": "#vein"
-    }
-   },
-   "shade": false,
-   "neoforge_data": {
-    "block_light": 15,
-    "sky_light": 15
-   }
-  },
-  {
-   "name": "wall_vein_lit",
-   "from": [
+    14.29,
     7.56,
-    2.36,
-    14.46
+    8.2
    ],
-   "to": [
-    8.44,
-    10.64,
-    14.62
-   ],
+   "rotation": {
+    "angle": 45.0,
+    "axis": "y",
+    "origin": [
+     8,
+     7.16,
+     8
+    ]
+   },
    "faces": {
     "north": {
      "uv": [
-      7.56,
-      5.36,
-      8.44,
-      13.64
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
      ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      7.56,
-      5.36,
-      8.44,
-      13.64
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      14.46,
-      5.36,
-      14.62,
-      13.64
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.465,
+      7.9125,
+      7.4725,
+      7.9625
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      14.46,
-      5.36,
-      14.62,
-      13.64
+      7.64375,
+      7.9125,
+      7.66875,
+      7.9625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.56,
-      14.46,
-      8.44,
-      14.62
+      7.84,
+      7.9125,
+      7.8475,
+      7.9625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.56,
-      14.46,
-      8.44,
-      14.62
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
+  },
+  {
+   "name": "Bowl glyph glow 02",
+   "from": [
+    1.71,
+    7.16,
+    7.8
+   ],
+   "to": [
+    1.83,
+    7.56,
+    8.2
+   ],
+   "rotation": {
+    "angle": -45.0,
+    "axis": "y",
+    "origin": [
+     8,
+     7.16,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      7.465,
+      7.9125,
+      7.4725,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Bowl glyph glow 03",
+   "from": [
+    1.71,
+    7.16,
+    7.8
+   ],
+   "to": [
+    1.83,
+    7.56,
+    8.2
+   ],
+   "rotation": {
+    "angle": 45.0,
+    "axis": "y",
+    "origin": [
+     8,
+     7.16,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      7.465,
+      7.9125,
+      7.4725,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Bowl glyph glow 04",
+   "from": [
+    14.17,
+    7.16,
+    7.8
+   ],
+   "to": [
+    14.29,
+    7.56,
+    8.2
+   ],
+   "rotation": {
+    "angle": -45.0,
+    "axis": "y",
+    "origin": [
+     8,
+     7.16,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      7.26875,
+      7.9125,
+      7.29375,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.465,
+      7.9125,
+      7.4725,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      7.64375,
+      7.9125,
+      7.66875,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      7.84,
+      7.9125,
+      7.8475,
+      7.9625
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      7.09,
+      7.9125,
+      7.0975,
+      7.9625
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Pour glow 01",
+   "from": [
+    7.69,
+    8.77,
+    0.58
+   ],
+   "to": [
+    8.31,
+    8.86,
+    2.37
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      9.13687,
+      4.38812,
+      9.17563,
+      4.61187
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
   }
  ]
 }

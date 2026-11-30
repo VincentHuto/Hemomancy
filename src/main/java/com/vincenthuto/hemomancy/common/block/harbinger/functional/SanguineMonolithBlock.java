@@ -9,6 +9,7 @@ import com.vincenthuto.hemomancy.common.entity.npc.dialogue.MonolithDialogueCont
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.FungalWhisperDialogueTrees;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.SanguineMonolithDialogueTrees;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.dialogue.OpenDialoguePacket;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.SanguineMonolithBlockEntity;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -205,6 +205,7 @@ public class SanguineMonolithBlock extends Block implements EntityBlock, IMultiB
 			placeFillers(level, pos, state);
 			if (level.getBlockEntity(pos) instanceof SanguineMonolithBlockEntity be) {
 				be.startRise(level.getGameTime());
+				level.playSound(null, pos, SoundInit.BLOCK_SANGUINE_MONOLITH_RISE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 				if (placer instanceof Player player) be.setBuilder(player.getUUID());
 			}
 		}
@@ -331,8 +332,7 @@ public class SanguineMonolithBlock extends Block implements EntityBlock, IMultiB
 	}
 
 	private static void explodeIntoBlackShards(Level level, BlockPos pos) {
-		level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0f, 0.8f);
-		level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0f, 0.6f);
+		level.playSound(null, pos, SoundInit.BLOCK_SANGUINE_MONOLITH_SHATTER.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
 		if (!level.isClientSide) {
 			PacketHandler.sendMonolithShatterBurst(
 					new net.minecraft.world.phys.Vec3(pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5),

@@ -1,6 +1,5 @@
 package com.vincenthuto.hemomancy.common.recipe;
 
-import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarType;
 import com.vincenthuto.hemomancy.common.init.RecipeInit;
 import net.minecraft.core.HolderLookup;
@@ -10,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-import java.lang.reflect.MalformedParametersException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -19,22 +17,24 @@ public class ScarRecipe extends StationRecipe {
 	protected ResourceLocation[] requiredItems = new ResourceLocation[0];
 	protected int tier = 1;
 	protected ScarType scarType = ScarType.CEREBRAL;
-	private byte[][] pattern;
-	protected final Ingredient ingredient1;
-	protected final Ingredient ingredient2;
+	private final ScarLayers layers;
+	private final List<Ingredient> offerings;
 	public static final int xBound = 8;
 	public static final int yBound = 8;
 	protected ItemStack outputItem = null;
 	protected int outputQuantity;
 
-	public ScarRecipe(ResourceLocation resourceLocation, int tier, ScarType scarType, Ingredient ingredient1,
-                      Ingredient ingredient2, byte[][] pattern, ItemStack result) {
+	/**
+	 * A layered scar: {@code grid} holds 0 or a 1-based layer number, and {@code offerings} holds one ingredient per
+	 * layer in layer order. Throws {@link IllegalArgumentException} when the grid is malformed.
+	 */
+	public ScarRecipe(ResourceLocation resourceLocation, int tier, ScarType scarType, List<Ingredient> offerings,
+			byte[][] grid, ItemStack result) {
 		this.id = resourceLocation;
-		this.ingredient1 = ingredient1;
-		this.ingredient2 = ingredient2;
 		this.tier = tier;
 		this.scarType = scarType;
-		this.pattern = pattern;
+		this.layers = ScarLayers.of(grid);
+		this.offerings = List.copyOf(offerings);
 		this.outputItem = result;
 	}
 
@@ -42,22 +42,6 @@ public class ScarRecipe extends StationRecipe {
 
 	public void setId(ResourceLocation id) {
 		this.id = id;
-	}
-
-	private void initializePattern() {
-		if (this.pattern.length == 0) {
-			Hemomancy.LOGGER.error("Chisel pattern {0} has a length of 0 - this won't work right!",
-					(Object) this.getId());
-			return;
-		}
-		if (this.pattern.length != 8) {
-			throw new MalformedParametersException("Chisel Pattern Array Bounds must be 8x8");
-		}
-		for (int i = 1; i < this.pattern.length; ++i) {
-			if (this.pattern[i].length == 8)
-				continue;
-			throw new MalformedParametersException("Chisel Pattern Array Bounds must be 8x8");
-		}
 	}
 
 	public static final byte[][] blank() {
@@ -68,13 +52,22 @@ public class ScarRecipe extends StationRecipe {
 		return comp;
 	}
 
-	public void setPatternBytes(byte[][] value) {
-		this.pattern = value;
-		this.initializePattern();
+	public ScarLayers layers() {
+		return layers;
 	}
 
+	/** The offering burned when the given 1-based layer closes. */
+	public Ingredient offering(int layer) {
+		return offerings.get(layer - 1);
+	}
+
+	public List<Ingredient> offerings() {
+		return offerings;
+	}
+
+	/** The whole pattern as a 0/1 grid (every layer's cells), for readers that show the scar entire. */
 	public byte[][] getPattern() {
-		return pattern;
+		return layers.union();
 	}
 
 	public final int getTier() {
@@ -86,11 +79,11 @@ public class ScarRecipe extends StationRecipe {
 		return true;
 	}
 
+	/** Every layer's offering, in layer order. */
 	@Override
 	public NonNullList<Ingredient> getIngredients() {
-		NonNullList<Ingredient> list = super.getIngredients();
-		list.add(ingredient1);
-		list.add(ingredient2);
+		NonNullList<Ingredient> list = NonNullList.create();
+		list.addAll(offerings);
 		return list;
 	}
 
@@ -134,14 +127,6 @@ public class ScarRecipe extends StationRecipe {
 
 	public ScarType getScarType() {
 		return scarType;
-	}
-
-	public Ingredient getIngredient1() {
-		return ingredient1;
-	}
-
-	public Ingredient getIngredient2() {
-		return ingredient2;
 	}
 
 }

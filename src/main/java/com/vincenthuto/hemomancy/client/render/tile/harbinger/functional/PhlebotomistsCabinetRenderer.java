@@ -14,6 +14,15 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 
 public class PhlebotomistsCabinetRenderer implements BlockEntityRenderer<PhlebotomistsCabinetBlockEntity> {
+    /**
+     * The door's hinge axis in block pixels of the north-facing cabinet: the front right edge of the art's "Door frame
+     * and iron fittings" (x 14, z 0), where its hinges sit. The door part models are written relative to it
+     * (tools/model_export/phlebotomists_cabinet.py), so every part swings forward of the case.
+     */
+    static final float HINGE_X = 14.0F, HINGE_Z = 0.0F;
+    /** How far the door swings open, degrees; at full travel its latch side stands clear of the case's right side. */
+    static final float OPEN_DEGREES = 100.0F;
+
     public PhlebotomistsCabinetRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override public void render(PhlebotomistsCabinetBlockEntity cabinet, float partialTick, PoseStack pose,
@@ -26,9 +35,8 @@ public class PhlebotomistsCabinetRenderer implements BlockEntityRenderer<Phlebot
         pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(PhlebotomistsCabinetBlock.FACING).toYRot()));
         pose.translate(-0.5, 0, -0.5);
         float eased = progress * progress * (3 - 2 * progress);
-        pose.translate(14.0 / 16, 0, 1.5 / 16);
-        pose.mulPose(Axis.YP.rotationDegrees(-100 * eased));
-        pose.translate(-14.0 / 16, 0, -1.5 / 16);
+        pose.translate(HINGE_X / 16, 0, HINGE_Z / 16);
+        pose.mulPose(Axis.YP.rotationDegrees(-OPEN_DEGREES * eased));
         draw(glazed ? "door_glazed" : "door_solid", pose, buffers, light, overlay, false);
         if (glazed) draw("glass", pose, buffers, light, overlay, true);
         pose.popPose();

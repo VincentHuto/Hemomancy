@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "ember": "hemomancy:block/iron_brazier_embers"
+  "particle": "hemomancy:block/iron_brazier",
+  "atlas": "hemomancy:block/iron_brazier"
  },
  "elements": [
   {
-   "name": "ember_bed",
+   "name": "Ember bed 01",
    "from": [
     3.15,
     5.1,
@@ -22,22 +22,22 @@
    "faces": {
     "up": {
      "uv": [
-      3.15,
-      5.991,
-      12.85,
-      10.009
+      0.82188,
+      2.93639,
+      1.42813,
+      3.43861
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember_bed",
+   "name": "Ember bed 02",
    "from": [
     5.9911,
     5.14,
@@ -51,22 +51,22 @@
    "faces": {
     "up": {
      "uv": [
-      5.991,
-      3.15,
-      10.009,
-      12.85
+      6.96819,
+      0.14375,
+      7.21931,
+      1.35625
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember_bed",
+   "name": "Ember bed 03",
    "from": [
     3.15,
     5.18,
@@ -78,7 +78,7 @@
     10.0089
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -89,22 +89,22 @@
    "faces": {
     "up": {
      "uv": [
-      3.15,
-      5.991,
-      12.85,
-      10.009
+      0.82188,
+      2.93639,
+      1.42813,
+      3.43861
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember_bed",
+   "name": "Ember bed 04",
    "from": [
     3.15,
     5.22,
@@ -116,7 +116,7 @@
     10.0089
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -127,22 +127,22 @@
    "faces": {
     "up": {
      "uv": [
-      3.15,
-      5.991,
-      12.85,
-      10.009
+      0.82188,
+      2.93639,
+      1.42813,
+      3.43861
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember",
+   "name": "Ember 01",
    "from": [
     5.7,
     5.9,
@@ -154,60 +154,60 @@
     7.5
    ],
    "faces": {
-    "up": {
-     "uv": [
-      5.7,
-      6.5,
-      6.7,
-      7.5
-     ],
-     "texture": "#ember"
-    },
     "north": {
      "uv": [
-      5.7,
-      3.85,
-      6.7,
-      4.1
+      14.375,
+      7.92188,
+      14.4375,
+      7.95312
      ],
-     "texture": "#ember"
-    },
-    "south": {
-     "uv": [
-      5.7,
-      3.85,
-      6.7,
-      4.1
-     ],
-     "texture": "#ember"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.5,
-      3.85,
-      7.5,
-      4.1
+      14.375,
+      7.92188,
+      14.4375,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.375,
+      7.92188,
+      14.4375,
+      7.95312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.5,
-      3.85,
-      7.5,
-      4.1
+      14.375,
+      7.92188,
+      14.4375,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      14.5625,
+      7.875,
+      14.625,
+      8.0
+     ],
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember",
+   "name": "Ember 02",
    "from": [
     9.0,
     5.8,
@@ -219,60 +219,60 @@
     7.0
    ],
    "faces": {
-    "up": {
-     "uv": [
-      9.0,
-      6.2,
-      9.8,
-      7.0
-     ],
-     "texture": "#ember"
-    },
     "north": {
      "uv": [
-      9.0,
-      3.95,
-      9.8,
-      4.2
+      5.00625,
+      7.92188,
+      5.05625,
+      7.95312
      ],
-     "texture": "#ember"
-    },
-    "south": {
-     "uv": [
-      9.0,
-      3.95,
-      9.8,
-      4.2
-     ],
-     "texture": "#ember"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.2,
-      3.95,
-      7.0,
-      4.2
+      5.00625,
+      7.92188,
+      5.05625,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.75625,
+      7.92188,
+      14.80625,
+      7.95312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.2,
-      3.95,
-      7.0,
-      4.2
+      14.75625,
+      7.92188,
+      14.80625,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      14.94375,
+      7.8875,
+      14.99375,
+      7.9875
+     ],
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember",
+   "name": "Ember 03",
    "from": [
     7.8,
     6.0,
@@ -284,60 +284,60 @@
     10.2
    ],
    "faces": {
-    "up": {
-     "uv": [
-      7.8,
-      9.0,
-      9.0,
-      10.2
-     ],
-     "texture": "#ember"
-    },
     "north": {
      "uv": [
-      7.8,
-      3.75,
-      9.0,
-      4.0
+      4.8375,
+      7.54688,
+      4.9125,
+      7.57812
      ],
-     "texture": "#ember"
-    },
-    "south": {
-     "uv": [
-      7.8,
-      3.75,
-      9.0,
-      4.0
-     ],
-     "texture": "#ember"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.0,
-      3.75,
-      10.2,
-      4.0
+      12.8375,
+      7.54688,
+      12.9125,
+      7.57812
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.0875,
+      7.54688,
+      13.1625,
+      7.57812
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.0,
-      3.75,
-      10.2,
-      4.0
+      13.3375,
+      7.54688,
+      13.4125,
+      7.57812
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      6.0875,
+      4.425,
+      6.1625,
+      4.575
+     ],
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   },
   {
-   "name": "ember",
+   "name": "Ember 04",
    "from": [
     5.25,
     5.75,
@@ -349,57 +349,57 @@
     9.75
    ],
    "faces": {
-    "up": {
-     "uv": [
-      5.25,
-      9.05,
-      5.95,
-      9.75
-     ],
-     "texture": "#ember"
-    },
     "north": {
      "uv": [
-      5.25,
-      4.0,
-      5.95,
-      4.25
+      5.57188,
+      7.92188,
+      5.61563,
+      7.95312
      ],
-     "texture": "#ember"
-    },
-    "south": {
-     "uv": [
-      5.25,
-      4.0,
-      5.95,
-      4.25
-     ],
-     "texture": "#ember"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.05,
-      4.0,
-      9.75,
-      4.25
+      5.57188,
+      7.92188,
+      5.61563,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.94688,
+      7.92188,
+      5.99063,
+      7.95312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.05,
-      4.0,
-      9.75,
-      4.25
+      5.75938,
+      7.92188,
+      5.80313,
+      7.95312
      ],
-     "texture": "#ember"
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      15.13438,
+      7.89375,
+      15.17812,
+      7.98125
+     ],
+     "texture": "#atlas"
     }
    },
-   "shade": false,
    "neoforge_data": {
     "block_light": 15,
     "sky_light": 15
-   }
+   },
+   "shade": false
   }
  ]
 }

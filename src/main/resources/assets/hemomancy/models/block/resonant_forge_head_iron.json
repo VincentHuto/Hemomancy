@@ -1,287 +1,285 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "chisel": "hemomancy:block/bold_chiseled_hematic_iron_block",
-  "iron": "hemomancy:block/hematic_iron_block",
-  "anvil": "minecraft:block/anvil",
-  "vein": "hemomancy:block/hemorrhagic_crust"
+  "particle": "hemomancy:block/resonant_forge",
+  "atlas": "hemomancy:block/resonant_forge"
  },
  "elements": [
   {
-   "name": "head_eye",
+   "name": "Head eye 01",
    "from": [
-    -9.0,
-    16.0,
-    20
+    -2.5,
+    -2.0,
+    8.0
    ],
    "to": [
+    2.5,
+    2.0,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.1875,
+      4.875,
+      1.34375,
+      5.125
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      1.1875,
+      4.875,
+      1.34375,
+      5.125
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.40625,
+      4.875,
+      1.5625,
+      5.125
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      1.40625,
+      4.875,
+      1.5625,
+      5.125
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.0,
+      4.4375,
+      10.15625,
+      4.75
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      9.34375,
+      4.4375,
+      9.5,
+      4.75
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Head 01",
+   "from": [
+    -2.0,
     -4.0,
-    20.0,
-    25
+    8.5
+   ],
+   "to": [
+    2.0,
+    -2.0,
+    12.5
    ],
    "faces": {
     "north": {
      "uv": [
-      7.0,
-      12.0,
-      12.0,
-      16.0
+      8.625,
+      7.25,
+      8.75,
+      7.375
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      7.0,
-      12.0,
-      12.0,
-      16.0
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4,
-      12.0,
-      9,
-      16.0
+      8.625,
+      7.25,
+      8.75,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.625,
+      7.25,
+      8.75,
+      7.375
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4,
-      12.0,
-      9,
-      16.0
+      8.625,
+      7.25,
+      8.75,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.0,
-      4,
-      12.0,
-      9
+      2.75,
+      4.875,
+      2.875,
+      5.125
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.0,
-      4,
-      12.0,
-      9
+      2.9375,
+      4.875,
+      3.0625,
+      5.125
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "head",
+   "name": "Head face 01",
    "from": [
-    -8.5,
-    14,
-    20.5
+    -2.5,
+    -5.25,
+    8.0
    ],
    "to": [
-    -4.5,
-    16.0,
-    24.5
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      0.0,
-      11.5,
-      2.0
-     ],
-     "texture": "#iron"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      0.0,
-      11.5,
-      2.0
-     ],
-     "texture": "#iron"
-    },
-    "east": {
-     "uv": [
-      4.5,
-      0.0,
-      8.5,
-      2.0
-     ],
-     "texture": "#iron"
-    },
-    "west": {
-     "uv": [
-      4.5,
-      0.0,
-      8.5,
-      2.0
-     ],
-     "texture": "#iron"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      4.5,
-      11.5,
-      8.5
-     ],
-     "texture": "#iron"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      4.5,
-      11.5,
-      8.5
-     ],
-     "texture": "#iron"
-    }
-   }
-  },
-  {
-   "name": "head_face",
-   "from": [
-    -9.0,
-    12.75,
-    20
-   ],
-   "to": [
+    2.5,
     -4.0,
-    14,
-    25
+    13.0
    ],
    "faces": {
     "north": {
      "uv": [
-      7.0,
-      2,
-      12.0,
-      3.25
+      4.59375,
+      7.27344,
+      4.75,
+      7.35156
      ],
-     "texture": "#anvil"
-    },
-    "south": {
-     "uv": [
-      7.0,
-      2,
-      12.0,
-      3.25
-     ],
-     "texture": "#anvil"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4,
-      2,
-      9,
-      3.25
+      4.8125,
+      7.27344,
+      4.96875,
+      7.35156
      ],
-     "texture": "#anvil"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.03125,
+      7.27344,
+      5.1875,
+      7.35156
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4,
-      2,
-      9,
-      3.25
+      4.59375,
+      7.27344,
+      4.75,
+      7.35156
      ],
-     "texture": "#anvil"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.0,
-      4,
-      12.0,
-      9
+      9.5625,
+      4.4375,
+      9.71875,
+      4.75
      ],
-     "texture": "#anvil"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.0,
-      4,
-      12.0,
-      9
+      9.78125,
+      4.4375,
+      9.9375,
+      4.75
      ],
-     "texture": "#anvil"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "head_crest",
+   "name": "Head crest 01",
    "from": [
-    -7.0,
-    20.0,
-    21.5
+    -0.5,
+    2.0,
+    9.5
    ],
    "to": [
-    -6.0,
-    21.0,
-    23.5
+    0.5,
+    3.0,
+    11.5
    ],
    "faces": {
     "north": {
      "uv": [
-      9.0,
-      11.0,
-      10.0,
-      12.0
+      12.0625,
+      8.75,
+      12.09375,
+      8.8125
      ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      9.0,
-      11.0,
-      10.0,
-      12.0
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.5,
-      11.0,
-      7.5,
-      12.0
+      4.375,
+      8.75,
+      4.4375,
+      8.8125
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.0625,
+      8.75,
+      12.09375,
+      8.8125
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.5,
-      11.0,
-      7.5,
-      12.0
+      4.375,
+      8.75,
+      4.4375,
+      8.8125
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      9.0,
-      5.5,
-      10.0,
-      7.5
+      7.0625,
+      7.75,
+      7.09375,
+      7.875
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      9.0,
-      5.5,
-      10.0,
-      7.5
+      7.15625,
+      7.75,
+      7.1875,
+      7.875
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     }
    }
   }

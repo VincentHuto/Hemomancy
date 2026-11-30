@@ -1,16 +1,135 @@
-"""Paint the Reliquary GUI atlas from the block fixture's materials.
+"""Paint the Reliquary GUI atlas from the casket's materials.
 
 The top 424 x 344 pixels are the open casket. The remaining strips hold the
 isolated relic, drawer materials and socket rim for the screen's live layers.
+The material painters below (grille, velvet, shingle, ...) were the generated
+block's; the block now comes from the owner's painted art
+(tools/model_export/mnemonic_reliquary.py), so they live here with the screen.
 """
 
 import argparse
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from fixture_atlas import ROOT, clamp, paint
-from mnemonic_reliquary import SPECIAL
+from clairaudiograph import noise
+from fixture_atlas import PALETTE, ROOT, clamp, paint
+
+BONE_PALE = (226, 212, 184)
+VELVET = (112, 16, 30)
+TISSUE = (172, 118, 110)
+SULCUS = (116, 66, 66)
+VEIN_CORE = (236, 52, 64)
+VEIN_HOT = (255, 170, 150)
+
+
+# --- special faces --------------------------------------------------------------------------
+
+def grille(face, lx, ly, w, h, key):
+    """Bone fretwork across the window: a diamond lattice, see-through between the bars.
+
+    At block density the window is only a few texels across, so the lattice is a bone checker inside the iron frame.
+    """
+    small = w <= 8 or h <= 8
+    if (lx + ly) % 2 == 0 if small else             lx in (0, w - 1) or ly in (0, h - 1) or (lx + ly) % 6 == 2 or (lx - ly) % 6 == 2:
+        return clamp(PALETTE['bone'], int(noise('fret', key, face, lx, ly) * 12) - 14) + (255,)
+    return (0, 0, 0, 0)
+
+
+def velvet(face, lx, ly, w, h, key):
+    """Crimson velvet tufted with a bone button, bone stitching round the top."""
+    n = noise('velvet', key, face, lx, ly)
+    if face == 'up':
+        if (lx in (0, w - 1) or ly in (0, h - 1)) and (lx + ly) % 2 == 0:
+            return clamp(PALETTE['bone'], -24) + (255,)
+        if abs(lx - (w - 1) / 2) < 1 and abs(ly - (h - 1) / 2) < 1:
+            return BONE_PALE + (255,)
+    return clamp(VELVET, int(n * 10) - 5 + (6 if (lx + ly) % 2 else -6) - (16 if ly == h - 1 else 0)) + (255,)
+
+
+def shingle(face, lx, ly, w, h, key):
+    """Lacquered scale shingles, each course offset from the last, darker at its lower lip."""
+    row = ly // 3
+    n = noise('shingle', key, face, lx, ly)
+    if (lx + (row % 2) * 2) % 4 == 0:
+        return clamp(PALETTE['lacquer_deep'], -16) + (255,)
+    if ly % 3 == 2:
+        return clamp(PALETTE['lacquer_deep'], int(n * 6)) + (255,)
+    return clamp(PALETTE['lacquer'], (14 if ly % 3 == 0 else 0) + int(n * 8) - 4) + (255,)
+
+
+def lining(face, lx, ly, w, h, key):
+    """The lid's underside: crimson lining with a band of bone inscription across its middle."""
+    n = noise('lining', key, face, lx, ly)
+    band = abs(ly - h / 2) < 1.5
+    if band and lx % 3 != 2 and noise('glyph', key, lx // 3, ly) > .4 and 1 < lx < w - 2:
+        return clamp((196, 176, 146), int(n * 10) - 5) + (255,)
+    if band and abs(ly - h / 2) >= 1:
+        return clamp(PALETTE['lacquer_deep'], -12) + (255,)
+    return clamp(VELVET, int(n * 8) - 10) + (255,)
+
+
+def sigil(face, lx, ly, w, h, key):
+    """A lacquered panel bordered in bone, a witnessing eye drawn in bone at its centre."""
+    n = noise('sigil', key, face, lx, ly)
+    if lx in (0, w - 1) or ly in (0, h - 1):
+        return clamp(PALETTE['bone'], int(n * 10) - 18) + (255,)
+    u, v = (lx + .5 - w / 2) / (w * .36), (ly + .5 - h / 2) / (h * .2)
+    lens = abs(v) - (1 - u * u)
+    r = math.hypot(u * w * .36, v * h * .2)
+    if abs(u) <= 1 and -.45 < lens <= 0:
+        return clamp(PALETTE['bone'], int(n * 10) - 8) + (255,)
+    if r < 1.1:
+        return (24, 6, 10, 255)
+    if r < 2.1 and lens < 0:
+        return clamp(PALETTE['blood'], int(n * 16)) + (255,)
+    return clamp(PALETTE['lacquer_deep'], (h / 2 - ly) / max(h, 1) * 16 + int(n * 6)) + (255,)
+
+
+def brain_tex(face, lx, ly, w, h, key):
+    """Preserved tissue: winding gyri cut by darker sulci, lit along each fold's crest."""
+    phase = noise('gyri', key, face) * 6
+    wave = math.sin(lx * .55 + phase) * 1.8 + math.sin(lx * .21 + phase * 2) * 1.2
+    n = noise('tissue', key, face, lx, ly)
+    fold = (ly + int(round(wave))) % 4
+    if fold == 0:
+        return clamp(SULCUS, int(n * 8) - 4) + (255,)
+    if fold == 1:
+        return clamp(TISSUE, 16 + int(n * 6)) + (255,)
+    return clamp(TISSUE, int(n * 8) - 4 - (8 if fold == 3 else 0) + (6 if face == 'up' else 0)) + (255,)
+
+
+def fissure(face, lx, ly, w, h, key):
+    return clamp((82, 40, 44), int(noise('fissure', key, lx, ly) * 10) - 5) + (255,)
+
+
+def veins_tex(face, lx, ly, w, h, key):
+    """Memory veins kindling under the tissue: sparse branching crimson threads, clear between them."""
+    lane = lx * 2 + ly + int(noise('trunk', key, face) * 13)
+    trunk = lane % 13 == 0 and noise('run', key, face, lane // 13, ly // 4) < .5
+    twig = noise('twig', key, face, lx, ly // 3) < .02
+    if trunk or twig:
+        return (VEIN_HOT if noise('hot', key, face, lx, ly) > .82 else VEIN_CORE) + (255,)
+    return (0, 0, 0, 0)
+
+
+def drip(face, lx, ly, w, h, key):
+    n = noise('drip', key, face, lx, ly)
+    if n > .93:
+        return (166, 152, 112, 255)
+    return clamp((150, 138, 102), int(n * 10) - 5 + (16 if lx == 0 else 0) - (14 if ly == h - 1 and h > 2 else 0)) \
+        + (255,)
+
+
+def keyhole(face, lx, ly, w, h, key):
+    if face == 'north' and abs(lx - (w - 1) / 2) < 1 and 0 < ly < h - 1:
+        return (24, 10, 12, 255)
+    return clamp(PALETTE['ferric'], int(noise('plate', key, face, lx, ly) * 10) + (18 if ly == 0 else 0)) + (255,)
+
+
+SPECIAL = dict(grille=grille, velvet=velvet, shingle=shingle, lining=lining, sigil=sigil, brain=brain_tex,
+               fissure=fissure, veins=veins_tex, drip=drip, keyhole=keyhole)
 
 ASSET = ROOT / "src/main/resources/assets/hemomancy/textures/gui/mnemonic_reliquary.png"
 W, H = 424, 512

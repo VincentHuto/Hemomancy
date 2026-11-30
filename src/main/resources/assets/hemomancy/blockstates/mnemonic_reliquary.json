@@ -1,19 +1,19 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "hemomancy:block/mnemonic_reliquary"
-    },
-    "facing=east": {
-      "model": "hemomancy:block/mnemonic_reliquary",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "hemomancy:block/mnemonic_reliquary",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "hemomancy:block/mnemonic_reliquary",
-      "y": 270
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hemomancy:block/mnemonic_reliquary"
+  },
+  "facing=east": {
+   "model": "hemomancy:block/mnemonic_reliquary",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hemomancy:block/mnemonic_reliquary",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hemomancy:block/mnemonic_reliquary",
+   "y": 270
   }
+ }
 }

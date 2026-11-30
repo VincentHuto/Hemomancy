@@ -23,17 +23,18 @@ class ModelFirstTileRendererResourceTest {
 		assertContains("somatic loom body should bake into the cutout layer under its ritual effects", loomModel,
 				"\"render_type\": \"minecraft:cutout\"");
 		assertElementBounds("somatic_loom", loomModel);
-		for (String part : new String[]{"warp_thread", "heddle", "reed_dent", "fell", "ganglion", "warp_roll",
-				"cloth_roll", "treadle", "pirn_spindle", "upright_vein"})
-			assertContains("somatic loom should keep its " + part, loomModel, "\"name\": \"" + part + "\"");
+		// Part names come from the painted project, docs/art/stations/somatic_loom/somatic_loom.bbmodel.
+		for (String part : new String[]{"Warp thread", "Heddle", "Reed dent", "Fell", "Ganglion", "Warp roll",
+				"Cloth roll", "Treadle", "Pirn spindle", "Upright vein"})
+			assertContains("somatic loom should keep its " + part, loomModel, "\"name\": \"" + part + " 001\"");
 		for (String temper : new String[]{"animus", "flammeus", "ductilis", "lux", "mortem", "congeatio", "ferric",
 				"tenebris"}) {
 			assertContains("somatic loom should wind a dyed " + temper + " cop by stored enzyme",
 					read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_cop_" + temper + ".json")),
-					"\"name\": \"cop_" + temper + "\"");
+					"\"name\": \"Cop " + temper + " 001\"");
 			assertContains("somatic loom item should show the " + temper + " pirn wound",
 					read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/somatic_loom.json")),
-					"\"name\": \"cop_" + temper + "\"");
+					"\"name\": \"Cop " + temper + " 001\"");
 		}
 		assertContains("somatic loom vials bake into a translucent glass layer",
 				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_glass.json")),
@@ -50,14 +51,14 @@ class ModelFirstTileRendererResourceTest {
 					"\"elements\"");
 		}
 		assertContains("ganglionic looms grow feelers toward the echo",
-				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_ganglionic.json")), "\"name\": \"feeler\"");
+				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_ganglionic.json")), "\"name\": \"Feeler 001\"");
 		assertContains("cortical looms wear a cortex crown",
-				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_cortical.json")), "\"name\": \"cortex_lobe\"");
+				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_cortical.json")), "\"name\": \"Cortex lobe 001\"");
 		for (String temper : new String[]{"animus", "flammeus", "ductilis", "lux", "mortem", "congeatio", "ferric",
 				"tenebris"})
 			assertContains("somatic loom vial liquid part for " + temper,
 					read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/somatic_loom_vial_" + temper + ".json")),
-					"\"name\": \"vial_" + temper + "\"");
+					"\"name\": \"Vial " + temper + " 001\"");
 		assertNotContains("somatic loom should not reference its retired converted atlas", loomModel,
 				"model_somatic_loom");
 		assertDoesNotExist("somatic loom should not keep its retired converted atlas",
@@ -70,13 +71,13 @@ class ModelFirstTileRendererResourceTest {
 		assertElementBounds("mycelial_lantern", lanternModel);
 		String lanternGlass = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/mycelial_lantern_glass.json"));
 		assertContains("mycelial lantern should keep a glass cloche the culture shows through", lanternGlass,
-				"\"name\": \"bell_wall\"");
+				"\"name\": \"Bell wall 01\"");
 		assertContains("mycelial lantern glass should bake translucent", lanternGlass, "\"render_type\": \"translucent\"");
 		assertContains("mycelial lantern blockstate should apply its glass layer",
 				read(RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/mycelial_lantern.json")),
 				"\"hemomancy:block/mycelial_lantern_glass\"");
 		String lanternItem = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/mycelial_lantern.json"));
-		assertContains("mycelial lantern item should carry body and glass together", lanternItem, "\"name\": \"bell_wall\"");
+		assertContains("mycelial lantern item should carry body and glass together", lanternItem, "\"name\": \"Bell wall 01\"");
 		assertNotContains("mycelial lantern item should not request a custom item renderer", lanternItem,
 				"\"builtin/entity\"");
 		assertDoesNotExist("mycelial lantern should not keep its retired converted atlas",
@@ -87,45 +88,25 @@ class ModelFirstTileRendererResourceTest {
 		assertContains("mycelial lantern block model should light inventory preview from the front",
 				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/mycelial_lantern.json")),
 				"\"gui_light\": \"front\"");
-		assertContains("mycelial lantern Blockbench source should expose display transforms",
-				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/mycelial_lantern.bbmodel")),
-				"\"display\"");
+		assertContains("mycelial lantern should bake the painted art atlas",
+				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/mycelial_lantern.json")),
+				"\"hemomancy:block/mycelial_lantern\"");
+		assertDoesExist("mycelial lantern painted atlas should be exported",
+				RESOURCE_ROOT.resolve("assets/hemomancy/textures/block/mycelial_lantern.png"));
+		assertDoesExist("mycelial lantern Blockbench source is the painted art project",
+				Path.of("docs/art/stations/mycelial_lantern/mycelial_lantern.bbmodel"));
 		assertBlockAndBlockbenchDisplayTransforms("ghastly_alembic");
 		assertBlockAndBlockbenchDisplayTransforms("pallid_retort");
 		assertBlockAndBlockbenchDisplayTransforms("somatic_loom");
 		assertBlockAndBlockbenchDisplayTransforms("altar_of_cleansing");
-		assertBlockAndBlockbenchDisplayTransforms("morphling_incubator");
-		String scarModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/scar_station.json"));
-		assertElementBounds("scar_station", scarModel);
-		assertContains("scar station body should bake into the cutout layer", scarModel,
-				"\"render_type\": \"minecraft:cutout\"");
-		assertContains("scar station should disable baked-model AO", scarModel, "\"ambientocclusion\": false");
-		assertContains("scar station block model should expose GUI transforms for Blockbench editing", scarModel,
-				"\"display\"");
-		assertContains("scar station block model should light inventory preview from the front", scarModel,
-				"\"gui_light\": \"front\"");
-		assertContains("scar station should carve on a bone lattice matching the 8x8 scar grid", scarModel,
-				"\"name\": \"grid_bar\"");
-		assertEquals("scar station grid should draw nine bars each way for eight cells", 18,
-				countOccurrences(scarModel, "\"name\": \"grid_bar\""));
-		assertContains("scar station carving bed should stay pitched toward the mason",
-				elementBlock(scarModel, "bed_slab"), "\"angle\": -22.5");
-		assertContains("scar station should keep the cortex it carves into", scarModel,
-				"\"name\": \"cortex_hemisphere\"");
-		assertDoesExist("scar station cortex texture should be authored by its generator",
-				RESOURCE_ROOT.resolve("assets/hemomancy/textures/block/scar_station_cortex.png"));
-		String scarGlass = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/scar_station_glass.json"));
-		assertContains("scar station should keep the cortex under a glass bell", scarGlass, "\"name\": \"bell\"");
-		assertContains("scar station glass should bake translucent", scarGlass, "\"render_type\": \"translucent\"");
-		String scarItem = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/scar_station.json"));
-		assertContains("scar station item should carry body and glass together", scarItem, "\"name\": \"bell\"");
-		assertNotContains("scar station item should not request a custom item renderer", scarItem,
-				"\"builtin/entity\"");
-		assertBlockAndBlockbenchDisplayTransforms("scar_station");
-		for (String retired : new String[]{"textures/block/model_scar_station.png", "textures/entity/model_scar_station.png"})
-			assertDoesNotExist("scar station should not keep its retired converted atlas",
+		assertArtDisplayTransforms("morphling_incubator");
+		// The Cerebral Scarring Station is retired (2026-11-29): scars are carved in the Chamber of Will.
+		for (String retired : new String[]{"models/block/scar_station.json", "models/block/scar_station_glass.json",
+				"models/item/scar_station.json", "blockstates/scar_station.json", "textures/block/scar_station.png",
+				"textures/gui/scar_station.png"})
+			assertDoesNotExist("the retired scar station should leave no asset behind",
 					RESOURCE_ROOT.resolve("assets/hemomancy/" + retired));
-		for (String id : new String[]{"ghastly_alembic", "pallid_retort", "altar_of_cleansing", "morphling_cradle", "specimen_jar"})
+		for (String id : new String[]{"ghastly_alembic", "pallid_retort", "altar_of_cleansing", "morphling_cradle"})
 			assertModelFirstBlock(id);
 		String alembicModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/ghastly_alembic.json"));
 		assertContains("ghastly alembic should keep a glass cucurbit the fluid shows through", alembicModel,
@@ -141,15 +122,15 @@ class ModelFirstTileRendererResourceTest {
 				"\"render_type\": \"minecraft:cutout\"");
 		String incubatorGlass = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/morphling_incubator_glass.json"));
 		assertContains("morphling incubator should keep a glass tank the blood shows through", incubatorGlass,
-				"\"name\": \"tank_glass\"");
+				"\"name\": \"Tank glass 01\"");
 		assertContains("morphling incubator glass should bake translucent", incubatorGlass,
-				"\"render_type\": \"translucent\"");
+				"\"render_type\": \"minecraft:translucent\"");
 		String incubatorState = read(RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/morphling_incubator.json"));
 		assertContains("morphling incubator blockstate should apply its glass layer", incubatorState,
 				"\"hemomancy:block/morphling_incubator_glass\"");
 		String incubatorItem = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/morphling_incubator.json"));
 		assertContains("morphling incubator item should carry body and glass together", incubatorItem,
-				"\"name\": \"tank_glass\"");
+				"\"name\": \"Tank glass 01\"");
 		assertNotContains("morphling incubator item should not request a custom item renderer", incubatorItem,
 				"\"builtin/entity\"");
 		assertNotContains("morphling incubator should not reference its retired converted atlas", incubatorModel,
@@ -173,11 +154,15 @@ class ModelFirstTileRendererResourceTest {
 				"\"hemomancy:block/mycelial_crucible_glass\"");
 		assertDoesExist("mycelial crucible cistern blood part should exist",
 				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/mycelial_crucible_blood.json"));
+		assertContains("mycelial crucible should bake the painted art atlas", crucibleModel,
+				"\"hemomancy:block/mycelial_crucible\"");
+		assertDoesExist("mycelial crucible painted atlas should be exported",
+				RESOURCE_ROOT.resolve("assets/hemomancy/textures/block/mycelial_crucible.png"));
 		assertDoesNotExist("mycelial crucible should not keep the stale entity-format Blockbench source",
 				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/MycelialCrucibleModel.bbmodel"));
 		String brazierModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/iron_brazier.json"));
 		assertElementBounds("iron_brazier", brazierModel);
-		assertContains("iron brazier should cradle the offering in talons", brazierModel, "\"name\": \"talon_tip\"");
+		assertContains("iron brazier should cradle the offering in talons", brazierModel, "\"name\": \"Talon tip 01\"");
 		String brazierState = read(RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/iron_brazier.json"));
 		assertContains("iron brazier flames should show in both lit phases", brazierState, "\"ritual_phase\": \"1|2\"");
 		assertContains("iron brazier sanguine veins should show only while awaiting the echo", brazierState,
@@ -197,6 +182,10 @@ class ModelFirstTileRendererResourceTest {
 				read(RESOURCE_ROOT.resolve("assets/hemomancy/models/item/iron_brazier.json")), "\"parent\": \"hemomancy:");
 		assertDoesNotExist("iron brazier should not keep its stale duplicate Blockbench source",
 				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/brazier.bbmodel"));
+		assertDoesExist("iron brazier should keep its painted Blockbench art for each mount",
+				Path.of("docs/art/stations/iron_brazier/iron_brazier_hanging.bbmodel"));
+		assertDoesNotExist("iron brazier should not keep a stale generated Blockbench source beside the art",
+				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/iron_brazier.bbmodel"));
 		String bloodwellModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/consecrated_bloodwell.json"));
 		assertElementBounds("consecrated_bloodwell", bloodwellModel);
 		assertContains("consecrated bloodwell body should bake into the cutout layer under the fountain",
@@ -217,10 +206,24 @@ class ModelFirstTileRendererResourceTest {
 				"gothic_arch_17");
 		assertConvertedBlockModel("morphling_cradle", "MorphlingCradleModel", 7, "arms_2",
 				"retainer_1");
-		assertConvertedBlockModel("specimen_jar", "SpecimenJarModel", 8, "frame_6",
-				"glass_0");
+		// The specimen jar is the owner's painted art (tools/model_export/specimen_jar.py): a cutout body and its
+		// vivianite panes in a translucent layer, so the kept creature reads through the glass.
+		String jarModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/specimen_jar.json"));
+		assertElementBounds("specimen_jar", jarModel);
+		assertContains("specimen jar body should bake into the cutout layer", jarModel,
+				"\"render_type\": \"minecraft:cutout\"");
+		assertContains("specimen jar should draw from its painted atlas", jarModel, "\"hemomancy:block/specimen_jar\"");
+		String jarGlass = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/specimen_jar_glass.json"));
+		assertContains("specimen jar should keep vivianite panes the creature shows through", jarGlass,
+				"\"name\": \"North vivianite pane\"");
+		assertContains("specimen jar glass should bake translucent", jarGlass, "\"render_type\": \"minecraft:translucent\"");
+		assertContains("specimen jar blockstate should apply its glass layer",
+				read(RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/specimen_jar.json")),
+				"\"hemomancy:block/specimen_jar_glass\"");
+		assertDoesNotExist("specimen jar should not keep its retired converted atlas",
+				RESOURCE_ROOT.resolve("assets/hemomancy/textures/block/model_specimen_jar.png"));
 		assertBlockAndBlockbenchDisplayTransforms("morphling_cradle");
-		assertBlockAndBlockbenchDisplayTransforms("specimen_jar");
+		assertArtDisplayTransforms("specimen_jar");
 		assertDoesNotExist("somatic loom should not keep the stale entity-format Blockbench source",
 				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/SomaticLoomModel.bbmodel"));
 		assertDoesNotExist("scar station should not keep the stale entity-format Blockbench source",
@@ -250,20 +253,6 @@ class ModelFirstTileRendererResourceTest {
 				"\"apply\":{\"model\":\"hemomancy:block/altar_of_cleansing\",\"y\":180},\"when\":{\"facing\":\"north\"}");
 		assertContains("altar model should leave south-facing placement unrotated", compactAltarBlockstate,
 				"\"apply\":{\"model\":\"hemomancy:block/altar_of_cleansing\"},\"when\":{\"facing\":\"south\"}");
-
-		// The generator authors the north-facing model, so its blockstate turns like the other scripted stations.
-		String compactScarBlockstate = read(RESOURCE_ROOT.resolve("assets/hemomancy/blockstates/scar_station.json"))
-				.replaceAll("\\s+", "");
-		assertContains("scar station model should leave north-facing placement unrotated", compactScarBlockstate,
-				"\"apply\":{\"model\":\"hemomancy:block/scar_station\"},\"when\":{\"facing\":\"north\"}");
-		assertContains("scar station model should rotate 180 degrees for south-facing placement", compactScarBlockstate,
-				"\"apply\":{\"model\":\"hemomancy:block/scar_station\",\"y\":180},\"when\":{\"facing\":\"south\"}");
-		assertContains("scar station east-facing placement should rotate 90 degrees", compactScarBlockstate,
-				"\"apply\":{\"model\":\"hemomancy:block/scar_station\",\"y\":90},\"when\":{\"facing\":\"east\"}");
-		assertContains("scar station west-facing placement should rotate 270 degrees", compactScarBlockstate,
-				"\"apply\":{\"model\":\"hemomancy:block/scar_station\",\"y\":270},\"when\":{\"facing\":\"west\"}");
-		assertContains("scar station blockstate should apply its glass layer", compactScarBlockstate,
-				"\"hemomancy:block/scar_station_glass\"");
 	}
 
 	private static void assertModelFirstBlock(String id) throws IOException {
@@ -295,6 +284,19 @@ class ModelFirstTileRendererResourceTest {
 				"\"scale\"");
 		assertContains(id + " Blockbench source should expose display transforms", bbModel,
 				"\"display\"");
+	}
+
+	/** A station exported from the owner's painted art: the block model keeps its display, the art its project. */
+	private static void assertArtDisplayTransforms(String id) throws IOException {
+		String blockModel = read(RESOURCE_ROOT.resolve("assets/hemomancy/models/block/" + id + ".json"));
+		assertContains(id + " block model should expose GUI transforms", blockModel, "\"display\"");
+		assertContains(id + " block model should light inventory preview from the front", blockModel,
+				"\"gui_light\": \"front\"");
+		assertContains(id + " block model should include editable scale data", blockModel, "\"scale\"");
+		assertDoesExist(id + " should keep its painted Blockbench art",
+				Path.of("docs/art/stations/" + id + "/" + id + ".bbmodel"));
+		assertDoesNotExist(id + " should not keep a stale generated Blockbench source beside the art",
+				RESOURCE_ROOT.resolve("assets/hemomancy/models/block/bbmodel/" + id + ".bbmodel"));
 	}
 
 	private static void assertConvertedBlockModel(String id, String sourceModelName, int elementCount, String... names)

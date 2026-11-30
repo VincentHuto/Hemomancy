@@ -21,6 +21,11 @@ public final class CardinalRiteImpactClientEvents {
 		STATE.start(durationTicks, seed);
 	}
 
+	/** A lighter (or heavier) impulse: {@code strength} is a share of the full shake. */
+	public static void start(int durationTicks, int seed, float strength) {
+		STATE.start(durationTicks, seed, strength);
+	}
+
 	public static void clear() {
 		STATE.clear();
 	}

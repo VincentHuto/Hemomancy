@@ -1203,7 +1203,7 @@ public final class PlaythroughInitiateGameTests {
 		// ARRANGE: a timed visit still on the books (the state a visit leaves while the player is between dimensions).
 		CompoundTag data = player.player().getPersistentData();
 		data.putBoolean("hemomancy:chamber_visit_active", true);
-		data.putString("hemomancy:chamber_visit_mode", "TIMED_CHAIR");
+		data.putString("hemomancy:chamber_visit_mode", "CHAIR");
 		PlaythroughCleanup.onEnd(helper, () -> {
 			data.remove("hemomancy:chamber_visit_active");
 			data.remove("hemomancy:chamber_visit_mode");
@@ -1828,7 +1828,7 @@ public final class PlaythroughInitiateGameTests {
 	}
 
 	/**
-	 * ARRANGE: the Living Staff (crafted at D1 in the previous band) and a conjured Blood Projection, which a rite's
+	 * ARRANGE: the Living Staff (crafted at D2) and a conjured Blood Projection, which a rite's
 	 * player plants and projects with; given only when the player does not carry one already.
 	 */
 	private static void riteTools(PlaythroughPlayer player) {

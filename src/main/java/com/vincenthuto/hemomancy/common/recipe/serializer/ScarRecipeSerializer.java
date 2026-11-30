@@ -7,48 +7,58 @@ import com.google.gson.JsonSyntaxException;
 import com.mojang.serialization.*;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarType;
+import com.vincenthuto.hemomancy.common.recipe.ScarLayers;
 import com.vincenthuto.hemomancy.common.recipe.ScarRecipe;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ScarRecipeSerializer implements RecipeSerializer<ScarRecipe> {
 	// ---- JSON helpers (reused by codec) ----
 
 	private static ScarRecipe fromJsonObject(ResourceLocation id, JsonObject pJson, DynamicOps<JsonElement> jsonOps) {
-		int tier = 0;
-		ScarType scarType = ScarType.CEREBRAL;
-		Ingredient ingredient1 = Ingredient.CODEC_NONEMPTY
-				.parse(jsonOps, GsonHelper.getAsJsonObject(pJson, "ingredient1"))
-				.getOrThrow(err -> new JsonSyntaxException("Invalid ingredient1: " + err));
-		Ingredient ingredient2 = Ingredient.CODEC_NONEMPTY
-				.parse(jsonOps, GsonHelper.getAsJsonObject(pJson, "ingredient2"))
-				.getOrThrow(err -> new JsonSyntaxException("Invalid ingredient2: " + err));
-		byte[][] pattern;
+		int tier = pJson.has("tier") ? pJson.get("tier").getAsInt() : 0;
+		ScarType scarType = pJson.has("scartype")
+				? ScarType.fromString(pJson.get("scartype").getAsString())
+				: ScarType.CEREBRAL;
 
-		if (pJson.has("tier")) {
-			tier = pJson.get("tier").getAsInt();
+		if (!pJson.has("layers") || !pJson.get("layers").isJsonArray()) {
+			throw new JsonSyntaxException("Scar recipe " + id + " has no \"layers\" array");
 		}
-		if (pJson.has("scartype")) {
-			scarType = ScarType.fromString(pJson.get("scartype").getAsString());
+		JsonArray layerArr = pJson.getAsJsonArray("layers");
+		List<Ingredient> offerings = new ArrayList<>(layerArr.size());
+		for (int i = 0; i < layerArr.size(); ++i) {
+			int layer = i + 1;
+			offerings.add(Ingredient.CODEC_NONEMPTY.parse(jsonOps, layerArr.get(i))
+					.getOrThrow(err -> new JsonSyntaxException(
+							"Scar recipe " + id + " has an invalid offering for layer " + layer + ": " + err)));
+		}
+
+		if (!pJson.has("pattern") || !pJson.get("pattern").isJsonArray()) {
+			throw new JsonSyntaxException("Scar recipe " + id + " has no \"pattern\" array");
 		}
 		JsonArray arr = pJson.getAsJsonArray("pattern");
-		pattern = new byte[arr.size()][];
+		byte[][] grid = new byte[arr.size()][];
 		for (int i = 0; i < arr.size(); ++i) {
 			JsonElement elem = arr.get(i);
-			if (!elem.isJsonArray())
-				continue;
+			if (!elem.isJsonArray()) {
+				throw new JsonSyntaxException("Scar recipe " + id + " pattern row " + i + " is not an array");
+			}
 			JsonArray subArr = elem.getAsJsonArray();
-			pattern[i] = new byte[subArr.size()];
+			grid[i] = new byte[subArr.size()];
 			for (int j = 0; j < subArr.size(); ++j) {
-				pattern[i][j] = subArr.get(j).getAsByte();
+				grid[i][j] = subArr.get(j).getAsByte();
 			}
 		}
+		ScarLayers layers = readLayers(id, grid);
+		checkLayers(id, tier, layers, offerings.size());
 
 		ItemStack itemstack = RecipeResultStackParser.parseResultStack(pJson, "result", jsonOps);
 
@@ -57,26 +67,43 @@ public class ScarRecipeSerializer implements RecipeSerializer<ScarRecipe> {
 			itemstack = new ItemStack(Items.BARRIER);
 		}
 
-		return new ScarRecipe(id, tier, scarType, ingredient1, ingredient2, pattern, itemstack);
+		return new ScarRecipe(id, tier, scarType, offerings, layers.grid(), itemstack);
+	}
+
+	private static ScarLayers readLayers(ResourceLocation id, byte[][] grid) {
+		try {
+			return ScarLayers.of(grid);
+		} catch (IllegalArgumentException e) {
+			throw new JsonSyntaxException("Scar recipe " + id + ": " + e.getMessage());
+		}
+	}
+
+	/** A tier-N scar has N+1 layers and one offering per layer; anything else fails with the recipe's id. */
+	static void checkLayers(ResourceLocation id, int tier, ScarLayers layers, int offeringCount) {
+		if (offeringCount != layers.count()) {
+			throw new JsonSyntaxException("Scar recipe " + id + " lists " + offeringCount
+					+ " layer offerings but its pattern has " + layers.count() + " layers");
+		}
+		if (layers.count() != tier + 1) {
+			throw new JsonSyntaxException("Scar recipe " + id + " is tier " + tier + " and needs " + (tier + 1)
+					+ " layers, found " + layers.count());
+		}
 	}
 
 	private static <T> void encodeToBuilder(ScarRecipe recipe, DynamicOps<T> ops, RecordBuilder<T> prefix) {
 		prefix.add("id", ops.createString(recipe.getId().toString()));
-		// ingredient1/ingredient2
-		prefix.add("ingredient1", Ingredient.CODEC_NONEMPTY.encodeStart(ops, recipe.getIngredient1()));
-		prefix.add("ingredient2", Ingredient.CODEC_NONEMPTY.encodeStart(ops, recipe.getIngredient2()));
+		prefix.add("layers", Ingredient.CODEC_NONEMPTY.listOf().encodeStart(ops, recipe.offerings()));
 		prefix.add("tier", ops.createInt(recipe.getTier()));
 		prefix.add("scartype", ops.createString(recipe.getScarType().toString()));
-		// pattern
-		byte[][] pat = recipe.getPattern();
-		com.google.gson.JsonArray patArr = new com.google.gson.JsonArray();
+		// the layered grid, not the union the readers show
+		byte[][] pat = recipe.layers().grid();
+		JsonArray patArr = new JsonArray();
 		for (byte[] row : pat) {
-			com.google.gson.JsonArray rowArr = new com.google.gson.JsonArray();
+			JsonArray rowArr = new JsonArray();
 			for (byte b : row) rowArr.add(b);
 			patArr.add(rowArr);
 		}
 		prefix.add("pattern", JsonOps.INSTANCE.convertTo(ops, patArr));
-		// result
 		prefix.add("result", ItemStack.CODEC.encodeStart(ops, recipe.getResultItem()));
 	}
 
@@ -84,7 +111,7 @@ public class ScarRecipeSerializer implements RecipeSerializer<ScarRecipe> {
 
 	private static final MapCodec<ScarRecipe> CODEC = RecipeCodecJson.bridge("ScarRecipe", "scar/unknown",
 			ScarRecipeSerializer::fromJsonObject, ScarRecipeSerializer::encode,
-			"id", "ingredient1", "ingredient2", "tier", "scartype", "pattern", "result", "count");
+			"id", "layers", "tier", "scartype", "pattern", "result", "count");
 
 	private static <T> RecordBuilder<T> encode(ScarRecipe input, DynamicOps<T> ops, RecordBuilder<T> prefix) {
 		encodeToBuilder(input, ops, prefix);
@@ -104,22 +131,20 @@ public class ScarRecipeSerializer implements RecipeSerializer<ScarRecipe> {
 	private static ScarRecipe fromNetwork(RegistryFriendlyByteBuf pBuffer) {
 		try {
 			ResourceLocation id = pBuffer.readResourceLocation();
-			boolean hasInput1 = pBuffer.readBoolean();
-			Ingredient input1 = hasInput1 ? Ingredient.CONTENTS_STREAM_CODEC.decode(pBuffer) : Ingredient.EMPTY;
-			boolean hasInput2 = pBuffer.readBoolean();
-			Ingredient input2 = hasInput2 ? Ingredient.CONTENTS_STREAM_CODEC.decode(pBuffer) : Ingredient.EMPTY;
+			int offeringCount = pBuffer.readVarInt();
+			List<Ingredient> offerings = new ArrayList<>(offeringCount);
+			for (int i = 0; i < offeringCount; ++i) {
+				offerings.add(Ingredient.CONTENTS_STREAM_CODEC.decode(pBuffer));
+			}
 			int tier = pBuffer.readInt();
 			ScarType scarType = ScarType.fromString(pBuffer.readUtf());
-			int len = pBuffer.readInt();
-			byte[][] pattern = new byte[len][];
-			for (int i = 0; i < len; ++i) {
-				pattern[i] = pBuffer.readByteArray();
+			byte[][] grid = new byte[ScarLayers.SIZE][];
+			for (int i = 0; i < ScarLayers.SIZE; ++i) {
+				grid[i] = pBuffer.readByteArray(ScarLayers.SIZE);
 			}
 			boolean hasResult = pBuffer.readBoolean();
 			ItemStack result = hasResult ? ItemStack.STREAM_CODEC.decode(pBuffer) : new ItemStack(Items.BARRIER);
-			ScarRecipe recipe = new ScarRecipe(id, tier, scarType, input1, input2, pattern, result);
-			recipe.setPatternBytes(pattern);
-			return recipe;
+			return new ScarRecipe(id, tier, scarType, offerings, grid, result);
 		} catch (Exception e) {
 			Hemomancy.LOGGER.error("Error reading scar recipe from packet.", (Throwable) e);
 			throw e;
@@ -129,24 +154,16 @@ public class ScarRecipeSerializer implements RecipeSerializer<ScarRecipe> {
 	private static void toNetwork(RegistryFriendlyByteBuf pBuffer, ScarRecipe pRecipe) {
 		try {
 			pBuffer.writeResourceLocation(pRecipe.getId());
-			Ingredient ingredient1 = pRecipe.getIngredient1();
-			boolean hasInput1 = ingredient1 != null && !ingredient1.isEmpty();
-			pBuffer.writeBoolean(hasInput1);
-			if (hasInput1) {
-				Ingredient.CONTENTS_STREAM_CODEC.encode(pBuffer, ingredient1);
-			}
-			Ingredient ingredient2 = pRecipe.getIngredient2();
-			boolean hasInput2 = ingredient2 != null && !ingredient2.isEmpty();
-			pBuffer.writeBoolean(hasInput2);
-			if (hasInput2) {
-				Ingredient.CONTENTS_STREAM_CODEC.encode(pBuffer, ingredient2);
+			List<Ingredient> offerings = pRecipe.offerings();
+			pBuffer.writeVarInt(offerings.size());
+			for (Ingredient offering : offerings) {
+				Ingredient.CONTENTS_STREAM_CODEC.encode(pBuffer, offering);
 			}
 			pBuffer.writeInt(pRecipe.getTier());
 			pBuffer.writeUtf(pRecipe.getScarType().toString());
-			byte[][] pattern = pRecipe.getPattern();
-			pBuffer.writeInt(pattern.length);
-			for (int i = 0; i < pattern.length; ++i) {
-				pBuffer.writeByteArray(pattern[i]);
+			byte[][] grid = pRecipe.layers().grid();
+			for (byte[] row : grid) {
+				pBuffer.writeByteArray(row);
 			}
 			ItemStack result = pRecipe.getResultItem();
 			if (result == null || result.isEmpty()) {

@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/orange_stained_glass",
-  "liq_flammeus": "minecraft:block/orange_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_flammeus",
+   "name": "Vial flammeus 001",
    "from": [
     -7.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     -5.3,
-    4.7,
+    6.1,
     4.3
    ],
    "faces": {
     "north": {
      "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
+      13.0625,
+      4.51875,
+      13.1875,
+      4.66875
      ],
-     "texture": "#liq_flammeus"
-    },
-    "south": {
-     "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
-     ],
-     "texture": "#liq_flammeus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.3,
-      11.3,
-      4.3,
-      12.3
+      13.0625,
+      4.51875,
+      13.1875,
+      4.66875
      ],
-     "texture": "#liq_flammeus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.0625,
+      4.51875,
+      13.1875,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.3,
-      11.3,
-      4.3,
-      12.3
+      13.0625,
+      4.51875,
+      13.1875,
+      4.66875
      ],
-     "texture": "#liq_flammeus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.7,
-      2.3,
-      10.7,
-      4.3
+      11.875,
+      6.125,
+      12.0,
+      6.25
      ],
-     "texture": "#liq_flammeus"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      8.7,
-      2.3,
-      10.7,
-      4.3
+      12.125,
+      6.125,
+      12.25,
+      6.25
      ],
-     "texture": "#liq_flammeus"
+     "texture": "#atlas"
     }
    }
   }

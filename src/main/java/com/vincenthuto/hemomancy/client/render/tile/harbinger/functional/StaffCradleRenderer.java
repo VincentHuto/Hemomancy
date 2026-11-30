@@ -17,12 +17,14 @@ import net.minecraft.world.phys.AABB;
 /**
  * Draws the Living Staff seated in a Staff Cradle (2026-11-27): the real Staff model, its fitting and its growth rings
  * read from the seated stack as every other viewer of the Staff reads them, standing upright in the cradle's foot socket
- * and through its collar. The cradle itself is the baked block model from {@code tools/model_export/staff_cradle.py},
- * whose {@code SOCKET}, {@code STAFF_SCALE} and {@code STAFF_AXIS} these constants mirror. Nothing is drawn while no
+ * and through its collar. The cradle itself is the baked block model exported from the painted art
+ * (docs/art/stations/staff_cradle) by {@code tools/model_export/staff_cradle.py}, whose {@code SOCKET},
+ * {@code STAFF_SCALE} and {@code STAFF_AXIS} these constants mirror; the exporter checks that at this scale the Staff's
+ * foot fits the open socket and its shaft passes the open collar (walls 10.75 to 12.5 px). Nothing is drawn while no
  * Staff is seated.
  */
 public class StaffCradleRenderer implements BlockEntityRenderer<StaffCradleBlockEntity> {
-	/** The Staff's foot, in model pixels of the north-facing block. */
+	/** The Staff's foot, in model pixels of the north-facing block: the "Open foot socket" origin, its bone floor. */
 	static final float SOCKET_X = 8.0F, SOCKET_Y = 4.5F, SOCKET_Z = 8.0F;
 	/** The seated Staff is drawn at this share of its held size. */
 	static final float STAFF_SCALE = 0.8F;

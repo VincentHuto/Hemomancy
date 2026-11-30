@@ -196,9 +196,9 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 			float fill = SomaticLoomEffectRules.spunFill(te.displayedSpun(tempers[t]));
 			if (fill <= 0.01f) continue;
 			stack.pushPose();
-			// The part is one pixel tall on the pirn floor; stretch it to the wound height.
+			// The part is the art's full cop ("Stocked <Temper>"), standing on the pirn floor; wind it up by fill.
 			stack.translate(0, PIRN_FLOOR / 16f, 0);
-			stack.scale(1, PIRN_HEIGHT * fill, 1);
+			stack.scale(1, fill, 1);
 			stack.translate(0, -PIRN_FLOOR / 16f, 0);
 			mc.getBlockRenderer().getModelRenderer().renderModel(stack.last(),
 					buffer.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS)), null,
@@ -215,9 +215,9 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 			float fill = SomaticLoomEffectRules.vialFill(te.displayedStock(tempers[t]), SomaticLoomBlockEntity.ENZYME_CAPACITY);
 			if (fill <= 0.01f) continue;
 			stack.pushPose();
-			// One pixel of liquid on the vial floor, stretched to the stock it holds.
+			// The art's full vial of liquid ("Stocked <Temper>") on the vial floor, lowered to the stock it holds.
 			stack.translate(0, VIAL_FLOOR / 16f, 0);
-			stack.scale(1, VIAL_DEPTH * fill, 1);
+			stack.scale(1, fill, 1);
 			stack.translate(0, -VIAL_FLOOR / 16f, 0);
 			mc.getBlockRenderer().getModelRenderer().renderModel(stack.last(),
 					buffer.getBuffer(RenderType.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS)), null,
@@ -334,9 +334,11 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 		}
 		// Upgraded looms grow a larger ganglion; the glow follows the stage's knot.
 		int stage = Mth.clamp(te.upgradeTier(), 0, GANGLION_RADII.length - 1);
-		float radius = GANGLION_RADII[stage], foot = GANGLION_FEET[stage], top = GANGLION_TOPS[stage];
-		octagon(vc, px, GANGLION_X, GANGLION_Z, radius + swell, foot - swell * 0.5f, top + swell * 0.5f, BLOOD, alpha);
-		octagon(vc, px, GANGLION_X, GANGLION_Z, radius + swell + 0.35f, foot - swell, top + swell,
+		float radius = GANGLION_RADII[stage], depth = GANGLION_DEPTHS[stage];
+		float foot = GANGLION_FEET[stage], top = GANGLION_TOPS[stage];
+		octagon(vc, px, GANGLION_X, GANGLION_Z, radius + swell, depth + swell, foot - swell * 0.5f, top + swell * 0.5f,
+				BLOOD, alpha);
+		octagon(vc, px, GANGLION_X, GANGLION_Z, radius + swell + 0.35f, depth + swell + 0.35f, foot - swell, top + swell,
 				te.isWeaving() || dissolving ? HOT : BLOOD, alpha * 0.35f);
 	}
 
@@ -356,7 +358,7 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 			float r = listening ? 0.42f + 0.18f * beat : 0.3f;
 			// Listening, they droop toward the engram.
 			float droop = listening ? 1.4f + 0.5f * beat : 0f;
-			octagon(vc, px, tip[0], tip[2], r, tip[1] - r - droop, tip[1] + r - droop, listening ? HOT : BLOOD, alpha * fade);
+			octagon(vc, px, tip[0], tip[2], r, r, tip[1] - r - droop, tip[1] + r - droop, listening ? HOT : BLOOD, alpha * fade);
 		}
 	}
 
@@ -391,7 +393,7 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 			float alpha = SomaticLoomEffectRules.threadGlow(completed, shortStock, time, k);
 			float[] colour = ThreadKnotGeometry.vivid(tempers[t].getColor());
 			if (shortStock) colour = ThreadKnotGeometry.mix(colour, CLOT, 0.7f);
-			float x = WARP_X[k], top = k % 2 == 0 ? UPPER_TOP : LOWER_TOP;
+			float x = WARP_X[k], top = WARP_TOP[k];
 			// A core over the thread's top and sides, then a faint halo either side of it.
 			shell(vc, px, x - THREAD_HALF, top - 0.25f, FELL_Z, x + THREAD_HALF, top, WARP_END_Z, 0.02f, colour, alpha);
 			flat(vc, px, x - 0.45f, x + 0.45f, top + 0.04f, FELL_Z, WARP_END_Z, colour, alpha * 0.3f);
@@ -442,15 +444,15 @@ public class SomaticLoomRenderer implements BlockEntityRenderer<SomaticLoomBlock
 		ThreadKnotGeometry.emitQuad(vc, px, x1, y0, z0, r, g, b, a, x1, y1, z0, r, g, b, a, x1, y1, z1, r, g, b, a, x1, y0, z1, r, g, b, a);
 	}
 
-	/** Upright octagonal glow with a lid, its flats `radius` from (cx, cz). */
-	private static void octagon(VertexConsumer vc, Matrix4f px, float cx, float cz, float radius, float y0, float y1,
+	/** Upright octagonal glow with a lid, its flats `rx` from (cx, cz) across x and `rz` along z. */
+	private static void octagon(VertexConsumer vc, Matrix4f px, float cx, float cz, float rx, float rz, float y0, float y1,
 			float[] c, float a) {
 		float r = c[0], g = c[1], b = c[2];
-		float corner = radius / Mth.cos(Mth.PI / 8);
+		float cornerX = rx / Mth.cos(Mth.PI / 8), cornerZ = rz / Mth.cos(Mth.PI / 8);
 		for (int i = 0; i < 8; i++) {
 			float a0 = Mth.PI / 8 + i * Mth.PI / 4, a1 = a0 + Mth.PI / 4;
-			float xa = cx + Mth.cos(a0) * corner, za = cz + Mth.sin(a0) * corner;
-			float xb = cx + Mth.cos(a1) * corner, zb = cz + Mth.sin(a1) * corner;
+			float xa = cx + Mth.cos(a0) * cornerX, za = cz + Mth.sin(a0) * cornerZ;
+			float xb = cx + Mth.cos(a1) * cornerX, zb = cz + Mth.sin(a1) * cornerZ;
 			ThreadKnotGeometry.emitQuad(vc, px, xa, y0, za, r, g, b, a, xb, y0, zb, r, g, b, a, xb, y1, zb, r, g, b, a, xa, y1, za, r, g, b, a);
 			ThreadKnotGeometry.emitQuad(vc, px, cx, y1, cz, r, g, b, a, xa, y1, za, r, g, b, a, xb, y1, zb, r, g, b, a, cx, y1, cz, r, g, b, a);
 		}

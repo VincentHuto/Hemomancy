@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.block.harbinger.crafting.EnzymaticScript
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hutoslib.common.block.entity.DictationTableBlockEntity;
+import com.vincenthuto.hutoslib.common.item.ItemGuideBook;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -85,7 +86,31 @@ public final class BookModelClientReview {
             }
             if (local == 20) mc.player.getInventory().selected = book;
             if (local == 60 && !thirdPerson) grab(mc, "held-" + book + "-opening");
+            if (!thirdPerson && local >= 98 && local <= 114
+                    && BOOKS.get(book).get() instanceof ItemGuideBook guide) {
+                // Hold the same phase before each capture so the rendered frame shows the bent leaf.
+                var state = ItemGuideBook.getOrCreateState(mc.player.getUUID(), guide);
+                float phase = local < 105 ? 0.46F : 1.46F;
+                state.oFlip = state.flip = state.flipT = phase;
+                state.flipA = 0;
+                if (local == 102) grab(mc, "held-" + book + "-page-forward");
+                if (local == 112) grab(mc, "held-" + book + "-page-backward");
+            }
+            if (thirdPerson && local >= 116 && local <= 120 && BOOKS.get(book).get() instanceof ItemGuideBook guide) {
+                // Keep the held crease visible without a loose leaf crossing the spine.
+                var state = ItemGuideBook.getOrCreateState(mc.player.getUUID(), guide);
+                state.oFlip = state.flip = state.flipT = 0;
+                state.flipA = 0;
+            }
             if (local == 120) grab(mc, (thirdPerson ? "third-" : "held-") + book + "-open");
+            if (!thirdPerson) {
+                if (local == 121 && BOOKS.get(book).get() instanceof ItemGuideBook guide) {
+                    // The first-person renderer retains the old stack during the equip transition.
+                    ItemGuideBook.getOrCreateState(mc.player.getUUID(), guide).close = 0.55F;
+                    mc.player.getInventory().selected = 8;
+                }
+                if (local == 122) grab(mc, "held-" + book + "-closing");
+            }
             return;
         }
         t -= held * HELD;
@@ -120,12 +145,12 @@ public final class BookModelClientReview {
         level.setBlock(row, BlockInit.harbinger_escritoire.get().defaultBlockState(), 3);
         if (level.getBlockEntity(row) instanceof DictationTableBlockEntity table)
             table.setBook(new ItemStack(ItemInit.liber_immaculatus.get()));
-        // A second Escritoire facing east, for the desk pose under rotation.
+        // A second Escritoire facing east shows the broad Folio under rotation.
         var east = row.offset(4, 0, -4);
         level.setBlock(east, BlockInit.harbinger_escritoire.get().defaultBlockState()
                 .setValue(com.vincenthuto.hutoslib.common.block.DictationTableBlock.FACING, Direction.EAST), 3);
         if (level.getBlockEntity(east) instanceof DictationTableBlockEntity table)
-            table.setBook(new ItemStack(ItemInit.liber_sanguinum.get()));
+            table.setBook(new ItemStack(ItemInit.mnemonic_folio.get()));
         level.setBlock(row.offset(3, 0, 0), BlockInit.enzymatic_scriptorium.get().defaultBlockState()
                 .setValue(EnzymaticScriptoriumBlock.FACING, Direction.NORTH), 3);
         for (int i = 0; i < BOOKS.size(); i++) {

@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.ICellHand;
 import com.vincenthuto.hemomancy.common.world.ground.GroundNetwork;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationCostLedger;
@@ -86,6 +87,8 @@ public final class StrandService {
 	private static final Map<UUID, Long> LAST_TAP = new HashMap<>();
 	/** Player to how many taps of a chain they have struck in a row. */
 	private static final Map<UUID, Integer> TAP_CHAIN = new HashMap<>();
+	/** Held strand loops, in ticks: each file's length less a little, so they overlap rather than gap; and the swish's gap. */
+	private static final int LASH_CHARGE_LOOP = 36, JET_LOOP = 28, SPRAY_LOOP = 36, SWISH_GAP = 5;
 	/** Plants set off and waiting out their beat. */
 	private static final List<Eruption> ERUPTIONS = new ArrayList<>();
 	/** The later tails of many-tailed blows, waiting their turn. */
@@ -274,6 +277,9 @@ public final class StrandService {
 			case PLANT -> trigger(player, session);
 			case BRAND -> setBrand(player, session, harmable(player, aimed));
 		}
+		Vec3 snapped = hand(player, session);
+		player.level().playSound(null, snapped.x, snapped.y, snapped.z, SoundInit.MANIPULATION_STRAND_SNAP.get(), SoundSource.PLAYERS,
+				0.8F, 0.95F + player.level().random.nextFloat() * 0.1F);
 		return true;
 	}
 
@@ -296,6 +302,7 @@ public final class StrandService {
 			case THROWING, LIVE -> session.outTicks++;
 			case FADING -> session.fadingTicks++;
 		}
+		if (before == LashRules.Phase.CHARGING) loopSound(player, session, hand, SoundInit.MANIPULATION_LASH_CHARGE.get(), LASH_CHARGE_LOOP, 0.7F);
 		// An aim that has not come this step is late, not still, until it has been late a while.
 		boolean aimKnown = session.aimAge == 0 || session.aimAge > AIM_GRACE_STEPS;
 		LashProfile profile = session.sculpting.spec().lash();
@@ -339,6 +346,7 @@ public final class StrandService {
 		} else if (step.phase() == LashRules.Phase.LIVE) {
 			float damage = LashRules.sweepDamage(step.tipSpeed(), step.tired());
 			Vec3 travel = lash.tip().subtract(lash.previous(LashRules.NODES - 1));
+			swish(player, session, lash.tip(), step.tipSpeed(), now);
 			if (damage > 0.0F) {
 				boolean landed = false;
 				for (LivingEntity target : ManipulationCombatHelper.swept(player, LashRules.sweeps(lash), LashRules.STRAND_RADIUS)) {
@@ -429,8 +437,28 @@ public final class StrandService {
 		}
 		accent(level, player, session, StrandCue.Accent.CRACK, at, at.add(travel.lengthSqr() < 1e-6 ? player.getLookAngle() : travel.normalize()),
 				(1.0D + 0.5D * charge) * (radius / LashRules.CRACK_RADIUS) * (1.0D + 0.12D * row));
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.9F, 1.5F);
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.7F, 0.8F);
+		// A row of cracks climbs in pitch with its heat.
+		level.playSound(null, at.x, at.y, at.z, SoundInit.MANIPULATION_LASH_CRACK.get(), SoundSource.PLAYERS, 0.9F,
+				Math.min(1.3F, 1.0F + 0.06F * row));
+	}
+
+	/** Lays a held strand's loop again once the last has nearly run out (its file is {@code every} ticks and a little). */
+	private static void loopSound(ServerPlayer player, StrandSession session, Vec3 at, net.minecraft.sounds.SoundEvent sound, int every,
+			float volume) {
+		long now = player.level().getGameTime();
+		if (now < session.nextLoopSound) return;
+		session.nextLoopSound = now + every;
+		player.level().playSound(null, at.x, at.y, at.z, sound, SoundSource.PLAYERS, volume, 1.0F);
+	}
+
+	/** The live lash's whoosh, louder and higher the faster its tip runs; silent while it hangs slack. */
+	private static void swish(ServerPlayer player, StrandSession session, Vec3 tip, double tipSpeed, long now) {
+		LashTuning tuning = LashRules.tuning();
+		if (!(tipSpeed >= tuning.slackSpeed()) || now < session.nextSwishSound) return;
+		session.nextSwishSound = now + SWISH_GAP;
+		float f = (float) Math.min(1.0D, (tipSpeed - tuning.slackSpeed()) / (tuning.fullSpeed() - tuning.slackSpeed()));
+		player.level().playSound(null, tip.x, tip.y, tip.z, SoundInit.MANIPULATION_LASH_SWISH.get(), SoundSource.PLAYERS,
+				0.3F + 0.5F * f, 0.85F + 0.3F * f);
 	}
 
 	/**
@@ -583,6 +611,9 @@ public final class StrandService {
 		session.aimBaseYaw = session.aimYaw;
 		session.aimBasePitch = session.aimPitch;
 		cue(player, session);
+		Vec3 thrownFrom = hand(player, session);
+		player.level().playSound(null, thrownFrom.x, thrownFrom.y, thrownFrom.z, SoundInit.MANIPULATION_LASH_THROW.get(),
+				SoundSource.PLAYERS, 0.8F, 0.95F + player.level().random.nextFloat() * 0.1F);
 		return true;
 	}
 
@@ -674,8 +705,9 @@ public final class StrandService {
 		}
 		accent(level, player, session, StrandCue.Accent.TAP, hand, end, hand.distanceTo(end));
 		if (finisher) accent(level, player, session, StrandCue.Accent.CRACK, end, end.add(player.getLookAngle()), 0.8D);
-		level.playSound(null, hand.x, hand.y, hand.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8F, 1.7F);
-		if (met != null) level.playSound(null, end.x, end.y, end.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.8F, 1.3F);
+		level.playSound(null, hand.x, hand.y, hand.z, SoundInit.MANIPULATION_LASH_TAP.get(), SoundSource.PLAYERS, 0.8F,
+				0.95F + player.level().random.nextFloat() * 0.1F);
+		if (met != null) level.playSound(null, end.x, end.y, end.z, SoundInit.MANIPULATION_LASH_TAP_HIT.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		return true;
 	}
 
@@ -712,6 +744,7 @@ public final class StrandService {
 			return;
 		}
 		LivingEntity first = creature.living();
+		if (!snap) loopSound(player, session, hand(player, session), SoundInit.MANIPULATION_STRAND_JET.get(), JET_LOOP, 0.8F);
 		double pressure = session.jet.pressure;
 		// Two jets held on one body hit harder (Second Strand).
 		float twin = session.twin ? StrandSkills.TWIN_JET : 1.0F;
@@ -745,6 +778,7 @@ public final class StrandService {
 	// ── Spray ──
 
 	private static void sprayPulse(ServerPlayer player, StrandSession session, boolean drench) {
+		if (!drench) loopSound(player, session, hand(player, session), SoundInit.MANIPULATION_STRAND_SPRAY.get(), SPRAY_LOOP, 0.8F);
 		double range = length(player, session) * (drench ? SprayRules.DRENCH_REACH : 1.0D);
 		Vec3 eye = player.getEyePosition();
 		float damage = SprayRules.PULSE_DAMAGE * (drench ? SprayRules.DRENCH_MULTIPLIER : 1.0F);
@@ -829,8 +863,9 @@ public final class StrandService {
 		// A run along a stain spends the stain's wet blood as it passes.
 		if (run) GroundNetwork.spendStain(player, eruption.stain());
 		accent(level, player, eruption.session(), StrandCue.Accent.ERUPTION, point, point.add(0, 1, 0), radius);
-		level.playSound(null, point.x, point.y, point.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
-				run ? 0.25F : 0.6F, run ? 1.8F : 1.4F);
+		// A run along a stain is thinner and quicker: quieter and higher.
+		level.playSound(null, point.x, point.y, point.z, SoundInit.MANIPULATION_STRAND_PLANT_ERUPT.get(), SoundSource.PLAYERS,
+				run ? 0.25F : 0.6F, run ? 1.25F : 1.0F);
 	}
 
 	private static double horizontal(Vec3 a, Vec3 b) {

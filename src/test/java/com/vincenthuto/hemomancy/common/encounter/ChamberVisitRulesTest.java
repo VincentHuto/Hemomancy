@@ -17,10 +17,9 @@ final class ChamberVisitRulesTest {
 	void durationsFollowDegreeAndAttunement() {
 		assertEquals(1_200, ChamberVisitRules.durationTicks(1, ChamberVisitMode.DREAM, false));
 		assertEquals(2_400, ChamberVisitRules.durationTicks(2, ChamberVisitMode.DREAM, false));
-		assertEquals(6_000, ChamberVisitRules.durationTicks(3, ChamberVisitMode.TIMED_CHAIR, false));
-		assertEquals(12_000, ChamberVisitRules.durationTicks(4, ChamberVisitMode.TIMED_CHAIR, false));
-		assertEquals(24_000, ChamberVisitRules.durationTicks(5, ChamberVisitMode.TIMED_CHAIR, false));
-		assertEquals(24_000, ChamberVisitRules.durationTicks(6, ChamberVisitMode.TIMED_CHAIR, false));
+		for (int degree = 3; degree <= 8; degree++)
+			assertEquals(0, ChamberVisitRules.durationTicks(degree, ChamberVisitMode.CHAIR, false), "a Seat visit has no clock");
+		assertFalse(ChamberVisitMode.CHAIR.timed());
 		assertEquals(0, ChamberVisitRules.durationTicks(6, ChamberVisitMode.ATTUNED, true));
 	}
 
@@ -41,9 +40,9 @@ final class ChamberVisitRulesTest {
 		assertFalse(ChamberVisitRules.canMoveItems(ChamberVisitMode.DREAM));
 		assertTrue(ChamberVisitRules.isProtected(ChamberVisitMode.DREAM));
 
-		assertTrue(ChamberVisitRules.canBuild(ChamberVisitMode.TIMED_CHAIR));
-		assertTrue(ChamberVisitRules.canMoveItems(ChamberVisitMode.TIMED_CHAIR));
-		assertTrue(ChamberVisitRules.isProtected(ChamberVisitMode.TIMED_CHAIR));
+		assertTrue(ChamberVisitRules.canBuild(ChamberVisitMode.CHAIR));
+		assertTrue(ChamberVisitRules.canMoveItems(ChamberVisitMode.CHAIR));
+		assertTrue(ChamberVisitRules.isProtected(ChamberVisitMode.CHAIR));
 
 		assertTrue(ChamberVisitRules.canBuild(ChamberVisitMode.ATTUNED));
 		assertFalse(ChamberVisitRules.isProtected(ChamberVisitMode.ATTUNED));

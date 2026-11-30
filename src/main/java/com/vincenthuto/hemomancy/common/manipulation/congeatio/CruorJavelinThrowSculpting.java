@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.congeatio;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.entity.projectile.CruorJavelinEntity;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
@@ -92,8 +93,8 @@ public final class CruorJavelinThrowSculpting implements VerbSculpting {
 		draw.ticks++;
 		// Each stage sets with a sound, so the hand can count them without watching.
 		if (CruorJavelinThrowRules.stage(draw.ticks) > before) {
-			player.level().playSound(null, player.blockPosition(), SoundEvents.GLASS_HIT, SoundSource.PLAYERS, 0.7F,
-					0.8F + 0.25F * CruorJavelinThrowRules.stage(draw.ticks));
+			player.level().playSound(null, player.blockPosition(), SoundInit.MANIPULATION_CRUOR_JAVELIN_STAGE.get(), SoundSource.PLAYERS, 0.7F,
+					0.5F + 0.25F * CruorJavelinThrowRules.stage(draw.ticks));
 			show(player, draw);
 		}
 	}
@@ -122,7 +123,7 @@ public final class CruorJavelinThrowSculpting implements VerbSculpting {
 		if (!CruorJavelinThrowRules.throwable(draw.ticks) || !player.isAlive() || !(player.level() instanceof ServerLevel level)) return;
 		Vec3 from = StrandCue.hand(player.getEyePosition(), player.getLookAngle(), player.getYRot(), false).add(0.0D, 0.25D, 0.0D);
 		CruorJavelinEntity.thrown(level, player, from, CruorJavelinThrowRules.stage(draw.ticks), draw.paid);
-		level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.8F, 0.8F);
+		level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_CRUOR_JAVELIN_THROW.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 	}
 
 	/** Ticks {@code player} has drawn their javelin, or 0 with none in hand. */

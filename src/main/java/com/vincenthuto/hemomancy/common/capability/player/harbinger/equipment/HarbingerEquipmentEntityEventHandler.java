@@ -135,7 +135,8 @@ public class HarbingerEquipmentEntityEventHandler {
                         equipment.isRenderLayerVisible(IScars.FUNGAL_SLOT),
                         equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.JAR_SLOT_INDEX),
                         equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.CHARM_SLOT_INDEX),
-                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.GOURD_SLOT_INDEX)));
+                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.GOURD_SLOT_INDEX),
+                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX)));
     }
 
     public static void syncLayerVisibilityToPlayer(ServerPlayer source, ServerPlayer receiver) {
@@ -145,7 +146,8 @@ public class HarbingerEquipmentEntityEventHandler {
                         equipment.isRenderLayerVisible(IScars.FUNGAL_SLOT),
                         equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.JAR_SLOT_INDEX),
                         equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.CHARM_SLOT_INDEX),
-                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.GOURD_SLOT_INDEX)));
+                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.GOURD_SLOT_INDEX),
+                        equipment.isRenderLayerVisible(com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX)));
     }
 
     @SubscribeEvent

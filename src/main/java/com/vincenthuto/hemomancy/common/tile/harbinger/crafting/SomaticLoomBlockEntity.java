@@ -100,6 +100,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 
 import com.vincenthuto.hemomancy.common.init.RecipeInit;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
+
 import com.vincenthuto.hemomancy.common.item.harbinger.memories.BloodMemoryItem;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationGrantHelper;
@@ -1127,7 +1129,7 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 				ChatFormatting.DARK_PURPLE, true);
 
-		playSound(SoundEvents.END_PORTAL_FRAME_FILL, 0.8f, 0.55f);
+		playSound(SoundInit.STATION_SOMATIC_LOOM_WEAVE_START.get(), 0.8f, 1.0f);
 
 		if (level instanceof ServerLevel serverLevel)
 
@@ -1383,9 +1385,9 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 		else
 
-			server.playSound(null, at.x, at.y, at.z, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.BLOCKS, 0.45F,
+			server.playSound(null, at.x, at.y, at.z, SoundInit.STATION_SOMATIC_LOOM_TRACE_STEP.get(), SoundSource.BLOCKS, 0.45F,
 
-					0.7F + server.random.nextFloat() * 0.3F);
+					0.85F + server.random.nextFloat() * 0.3F);
 
 		for (EngramWeaveSession.Beat beat : engram.beats())
 
@@ -1411,9 +1413,7 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 			Vec3 at = nodeWorld(lie.node());
 
-			server.playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0F, 0.5F);
-
-			server.playSound(null, at.x, at.y, at.z, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.BLOCKS, 0.35F, 1.6F);
+			server.playSound(null, at.x, at.y, at.z, SoundInit.RITE_WEAVE_THREAD_FRAY.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 
 			switch (EngramWeaveRules.stakeFor(getWeaveRank())) {
 
@@ -1545,7 +1545,7 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 		Vec3 at = echoAnchor();
 
-		server.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.9F, 0.6F);
+		server.playSound(null, at.x, at.y, at.z, SoundInit.STATION_SOMATIC_LOOM_CLIMAX.get(), SoundSource.BLOCKS, 0.9F, 1.0F);
 
 	}
 
@@ -1849,7 +1849,7 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 		msg(player, Component.translatable("message.hemomancy.somatic_loom_block_entity.the_memory_crystallizes"), ChatFormatting.DARK_PURPLE, false);
 
-		playSound(SoundEvents.END_PORTAL_SPAWN, 0.5f, 1.5f);
+		playSound(SoundInit.STATION_SOMATIC_LOOM_COMPLETE.get(), 0.5f, 1.0f);
 
 		if (level instanceof ServerLevel server && weaver != null && !selectedRecipeId.isEmpty())
 

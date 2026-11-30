@@ -70,6 +70,8 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation KINDLED_CHAMPION = entry("brined_court/pages/kindled_champion");
 	/** The Staff Cradle (2026-11-27): the Staff's moveset (Temper, heavy, variants) and its fitting. The craft has its own page. */
 	public static final ResourceLocation THE_STAFF_CRADLE = entry("manipulations/pages/the_staff_cradle");
+	/** Carving a scar in the Chamber (2026-11-29, replacing the Scarring Station's page): opens at Degree 4. */
+	public static final ResourceLocation SCAR_CARVING = entry("the_hematic_order/pages/scar_carving");
 
 	/**
 	 * A craft's page: the rite that raises it ({@code null} for a floorless craft), the Degree that opens it and the item,
@@ -90,7 +92,6 @@ public final class LiberEntryDefinitions {
 			new CraftPage(entry("the_hematic_order/pages/somnolent_seat"), "cardinal_rite/working/somnolent_seat", 3),
 			new CraftPage(entry("the_hematic_order/pages/fungal_implantation_pylon"), "cardinal_rite/working/fungal_implantation_pylon", 4),
 			new CraftPage(entry("the_hematic_order/pages/mason_effigy"), "cardinal_rite/working/mason_effigy", 4),
-			new CraftPage(entry("the_hematic_order/pages/scar_station"), "cardinal_rite/working/runic_chisel_station", 4),
 			new CraftPage(entry("the_hematic_order/pages/dendritic_distributor"), "cardinal_rite/working/dendritic_distributor", 5),
 			new CraftPage(entry("the_hematic_order/pages/morphling_incubator"), "cardinal_rite/working/morphling_incubator", 5),
 			new CraftPage(entry("the_hematic_order/pages/vacant_effigy"), "cardinal_rite/working/vacant_effigy", 5),
@@ -285,6 +286,7 @@ public final class LiberEntryDefinitions {
 		register(THE_STAFF_CRADLE, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP,
 				HemomancyDiscoverySource.RITE, HemomancyDiscoverySource.PRACTICE);
 		registerRite("cardinal_rite/working/staff_cradle", THE_STAFF_CRADLE);
+		register(SCAR_CARVING, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ADVANCEMENT);
 		register(VESPER, HemomancyDiscoverySource.ENCOUNTER);
 		register(MYCOPHANT, HemomancyDiscoverySource.ENCOUNTER);
 		register(NAEGLEROPHAEON, HemomancyDiscoverySource.ENCOUNTER);

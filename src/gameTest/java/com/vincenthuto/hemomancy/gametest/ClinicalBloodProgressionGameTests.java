@@ -1474,7 +1474,7 @@ public final class ClinicalBloodProgressionGameTests {
         var shield = new ItemStack(Items.SHIELD);
         shield.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Chair shield " + actor.getUUID()));
         try {
-            fillObservationalDropInventory(actor, source, "TIMED_CHAIR");
+            fillObservationalDropInventory(actor, source, "CHAIR");
             h.assertTrue(actor.drop(false) && actor.getInventory().getItem(0).getCount() == 63,
                     "A non-observational chair visit stopped ordinary dropping");
             var items = h.getLevel().getEntitiesOfClass(ItemEntity.class, actor.getBoundingBox().inflate(4),
@@ -4063,7 +4063,7 @@ public final class ClinicalBloodProgressionGameTests {
     @GameTest(template = "empty") public static void guidedRecoveryKeepsTendril(GameTestHelper h) { pendingChamberGift(h, ChamberVisitMode.GUIDED, PendingChamberGift.TENDRIL); h.succeed(); }
 
     @GameTest(template = "empty") public static void inventoryCarryingChamberVisitsAllowPendingGifts(GameTestHelper h) {
-        for (var mode : List.of(ChamberVisitMode.TIMED_CHAIR, ChamberVisitMode.ATTUNED, ChamberVisitMode.ADMIN))
+        for (var mode : List.of(ChamberVisitMode.CHAIR, ChamberVisitMode.ATTUNED, ChamberVisitMode.ADMIN))
             for (var gift : PendingChamberGift.values()) pendingChamberGift(h, mode, gift);
         h.succeed();
     }

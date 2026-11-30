@@ -54,8 +54,9 @@ public class LivingAxeItemRenderer extends BlockEntityWithoutLevelRenderer {
 				// Lean the long haft away from the eye so the head rides up past the hand instead of hiding the view.
 				ms.mulPose(new Quaternion(Vector3.XP, 40, true).toMoj());
 				ms.mulPose(new Quaternion(Vector3.ZP, -16, true).toMoj());
-				ms.mulPose(new Quaternion(Vector3.YP, 40, true).toMoj());
-				ms.translate(0, 0.15, -0.2);
+				// Turn the head about the haft so the blade faces forward, past the crosshair, not back at the eye.
+				ms.mulPose(new Quaternion(Vector3.YP, 220, true).toMoj());
+				ms.translate(0, 0.15, 0.2);
 			}
 		}
 		VertexConsumer baseBuffer = buffers.getBuffer(axeModel.renderType(TEXTURE));

@@ -46,7 +46,7 @@ final class LiberCraftAndBossPagesDataTest {
 				if (!paged) missing.add(craft);
 			}
 		}
-		assertEquals(19, crafts, "the Working craft roster changed; give a new craft its page");
+		assertEquals(18, crafts, "the Working craft roster changed; give a new craft its page");
 		assertEquals(List.of(), missing, "Working crafts with no Liber page");
 	}
 
@@ -65,7 +65,7 @@ final class LiberCraftAndBossPagesDataTest {
 				problems.add(craft.item() + " is not what " + craft.rite() + " makes");
 			}
 		}
-		assertEquals(18, LiberEntryDefinitions.CRAFT_PAGES.size());
+		assertEquals(17, LiberEntryDefinitions.CRAFT_PAGES.size());
 		assertEquals(List.of(), problems);
 	}
 

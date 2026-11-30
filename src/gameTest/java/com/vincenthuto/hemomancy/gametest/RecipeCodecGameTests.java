@@ -15,6 +15,7 @@ import java.util.List;
 import com.mojang.serialization.JsonOps;
 import com.vincenthuto.hemomancy.common.recipe.CardinalRiteRecipe;
 import com.vincenthuto.hemomancy.common.recipe.IncubatorRecipe;
+import com.vincenthuto.hemomancy.common.recipe.ScarRecipe;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.vincenthuto.hemomancy.common.recipe.serializer.*;
 import net.minecraft.core.NonNullList;
@@ -60,7 +61,88 @@ public final class RecipeCodecGameTests {
     @GameTest(template = "empty")
     public static void scarRetainsResultFormatsAndRegistryContext(GameTestHelper helper) throws Exception {
         checkFamily(helper, new ScarRecipeSerializer().codec().codec(), "scar/scar_anvil");
+        var serializer = new ScarRecipeSerializer();
+        var codec = serializer.codec().codec();
+        var registries = helper.getLevel().registryAccess();
+        var ops = registries.createSerializationContext(JsonOps.INSTANCE);
+        ScarRecipe original = codec.parse(ops, readRecipeJson("scar/scar_anvil")).getOrThrow();
+        ScarRecipe viaJson = codec.parse(ops, codec.encodeStart(ops, original).getOrThrow()).getOrThrow();
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+        ScarRecipe viaWire;
+        try {
+            serializer.streamCodec().encode(buffer, original);
+            viaWire = serializer.streamCodec().decode(buffer);
+        } finally {
+            buffer.release();
+        }
+        helper.assertTrue(original.layers().count() == original.getTier() + 1,
+                "scar_anvil must carry tier + 1 layers, found " + original.layers().count());
+        for (ScarRecipe copy : List.of(viaJson, viaWire)) {
+            helper.assertTrue(copy.layers().count() == original.layers().count(), "a round trip changed the layer count");
+            helper.assertTrue(Arrays.deepEquals(copy.layers().grid(), original.layers().grid()),
+                    "a round trip changed the layered grid");
+            for (int layer = 1; layer <= original.layers().count(); layer++) {
+                helper.assertTrue(sameItems(copy.offering(layer), original.offering(layer)),
+                        "a round trip changed the offering of layer " + layer);
+            }
+        }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void scarRecipeWithWrongLayerCountIsRejected(GameTestHelper helper) {
+        var json = JsonParser.parseString("""
+                {"id":"hemomancy:scar/codec_three_layers","tier":1,"scartype":"CEREBRAL",
+                 "layers":[{"item":"minecraft:stick"},{"item":"minecraft:stone"},{"item":"minecraft:dirt"}],
+                 "pattern":%s,"result":"minecraft:diamond"}
+                """.formatted(scarGrid(3))).getAsJsonObject();
+        var ops = helper.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var result = new ScarRecipeSerializer().codec().codec().parse(ops, json);
+        helper.assertTrue(result.error().map(error -> error.message().contains("hemomancy:scar/codec_three_layers"))
+                .orElse(false), "a tier-1 scar with three layers must fail naming its recipe id");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void scarRecipeWithASkippedLayerIsRejected(GameTestHelper helper) {
+        String grid = scarGrid(2).replace("2", "3");
+        var json = JsonParser.parseString("""
+                {"id":"hemomancy:scar/codec_skipped_layer","tier":1,"scartype":"CEREBRAL",
+                 "layers":[{"item":"minecraft:stick"},{"item":"minecraft:stone"}],
+                 "pattern":%s,"result":"minecraft:diamond"}
+                """.formatted(grid)).getAsJsonObject();
+        var ops = helper.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var result = new ScarRecipeSerializer().codec().codec().parse(ops, json);
+        helper.assertTrue(result.error().map(error -> error.message().contains("hemomancy:scar/codec_skipped_layer"))
+                .orElse(false), "a scar pattern that skips a layer number must fail naming its recipe id");
+        helper.succeed();
+    }
+
+    /** An 8x8 grid whose row {@code n - 1} is cut by layer {@code n}, for layers 1 to {@code layers}. */
+    private static String scarGrid(int layers) {
+        List<String> rows = new ArrayList<>();
+        for (int row = 0; row < 8; row++) {
+            int value = row < layers ? row + 1 : 0;
+            rows.add("[" + String.join(",", java.util.Collections.nCopies(8, String.valueOf(value))) + "]");
+        }
+        return "[" + String.join(",", rows) + "]";
+    }
+
+    private static boolean sameItems(Ingredient a, Ingredient b) {
+        ItemStack[] left = a.getItems();
+        ItemStack[] right = b.getItems();
+        if (left.length != right.length) return false;
+        for (int i = 0; i < left.length; i++) {
+            if (!ItemStack.isSameItemSameComponents(left[i], right[i])) return false;
+        }
+        return true;
+    }
+
+    private static JsonObject readRecipeJson(String path) throws Exception {
+        try (var stream = RecipeCodecGameTests.class.getResourceAsStream("/data/hemomancy/recipe/" + path + ".json");
+             var reader = new InputStreamReader(java.util.Objects.requireNonNull(stream), StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        }
     }
 
     @GameTest(template = "empty")

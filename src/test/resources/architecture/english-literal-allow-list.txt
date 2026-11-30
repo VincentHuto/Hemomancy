@@ -21,6 +21,7 @@
 1	src/main/java/com/vincenthuto/hemomancy/common/recipe/MemoryWeavingRecipe.java	recipe toString
 1	src/main/java/com/vincenthuto/hemomancy/common/recipe/serializer/BloodStructureRecipeSerializer.java	recipe JSON decode errors
 9	src/main/java/com/vincenthuto/hemomancy/common/recipe/serializer/CardinalRiteRecipeSerializer.java	recipe JSON decode errors
+4	src/main/java/com/vincenthuto/hemomancy/common/recipe/serializer/ScarRecipeSerializer.java	recipe JSON decode errors
 3	src/main/java/com/vincenthuto/hemomancy/common/rite/CardinalRiteDaemonFinale.java	rite recipe validation reasons, logged at load
 11	src/main/java/com/vincenthuto/hemomancy/common/rite/CardinalRiteProgressionPolicy.java	rite recipe validation reasons, logged at load
 3	src/main/java/com/vincenthuto/hemomancy/common/rite/CardinalRitePurpose.java	rite recipe validation reasons, logged at load

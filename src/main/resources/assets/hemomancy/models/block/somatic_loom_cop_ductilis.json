@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/yellow_wool",
-  "ductilis": "minecraft:block/yellow_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_ductilis",
+   "name": "Cop ductilis 001",
    "from": [
     -7.15,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     -5.45,
-    9.1,
+    11.4,
     6.9521
    ],
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
+      1.32187,
+      3.45938,
+      1.42812,
+      3.66563
      ],
-     "texture": "#ductilis"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
-     ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      6.9,
-      6.952,
-      7.9
+      11.63424,
+      3.45938,
+      11.67826,
+      3.66563
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.32187,
+      3.45938,
+      1.42812,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      6.9,
-      6.952,
-      7.9
+      11.63424,
+      3.45938,
+      11.67826,
+      3.66563
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      6.248,
-      10.55,
-      6.952
+      12.82188,
+      7.75924,
+      12.92812,
+      7.80326
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ductilis",
+   "name": "Cop ductilis 002",
    "from": [
     -6.6521,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     -5.9479,
-    9.06,
+    11.36,
     7.45
    ],
    "faces": {
     "north": {
      "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
+      11.82174,
+      3.46188,
+      11.86576,
+      3.66312
      ],
-     "texture": "#ductilis"
-    },
-    "south": {
-     "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
-     ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.75,
-      6.94,
-      7.45,
-      7.86
+      1.57187,
+      3.46188,
+      1.67812,
+      3.66312
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      11.82174,
+      3.46188,
+      11.86576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.75,
-      6.94,
-      7.45,
-      7.86
+      1.57187,
+      3.46188,
+      1.67812,
+      3.66312
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      9.348,
-      5.75,
-      10.052,
-      7.45
+      7.38424,
+      6.38438,
+      7.42826,
+      6.49063
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ductilis",
+   "name": "Cop ductilis 003",
    "from": [
     -7.15,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     -5.45,
-    9.02,
+    11.32,
     6.9521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
+      1.82187,
+      3.46437,
+      1.92812,
+      3.66063
      ],
-     "texture": "#ductilis"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
-     ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      6.98,
-      6.952,
-      7.82
+      12.00924,
+      3.46437,
+      12.05326,
+      3.66063
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.82187,
+      3.46437,
+      1.92812,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      6.98,
-      6.952,
-      7.82
+      12.00924,
+      3.46437,
+      12.05326,
+      3.66063
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      6.248,
-      10.55,
-      6.952
+      12.82188,
+      7.75924,
+      12.92812,
+      7.80326
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ductilis",
+   "name": "Cop ductilis 004",
    "from": [
     -7.15,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     -5.45,
-    8.98,
+    11.28,
     6.9521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
+      2.07187,
+      3.46687,
+      2.17813,
+      3.65813
      ],
-     "texture": "#ductilis"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
-     ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      7.02,
-      6.952,
-      7.78
+      12.19674,
+      3.46687,
+      12.24076,
+      3.65813
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      2.07187,
+      3.46687,
+      2.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      7.02,
-      6.952,
-      7.78
+      12.19674,
+      3.46687,
+      12.24076,
+      3.65813
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      6.248,
-      10.55,
-      6.952
+      12.82188,
+      7.75924,
+      12.92812,
+      7.80326
      ],
-     "texture": "#ductilis"
+     "texture": "#atlas"
     }
    }
   }

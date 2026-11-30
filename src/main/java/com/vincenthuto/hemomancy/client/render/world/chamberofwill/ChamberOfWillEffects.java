@@ -26,7 +26,10 @@ public class ChamberOfWillEffects extends DimensionSpecialEffects {
 		ChamberThemeRenderContext context = new ChamberThemeRenderContext(level, ticks, partialTick, modelViewMatrix,
 				camera, projectionMatrix, isFoggy, setupFog, poseStack, Tesselator.getInstance(), theme, f, 128.0F,
 				membranePulse, qliphothPomeCount);
-		return ChamberSkyThemeRegistry.activeEffects().renderSky(context);
+		boolean drawn = ChamberSkyThemeRegistry.activeEffects().renderSky(context);
+		// The Mind Spike's crack lies over the ordinary sky, not inside a theme; it decides itself whether it shows.
+		ChamberSkyCrack.render(context);
+		return drawn;
 	}
 
 	public void renderBorderAura(ClientLevel level, int ticks, float partialTick, Matrix4f modelViewMatrix,

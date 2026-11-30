@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
@@ -14,7 +15,6 @@ import com.vincenthuto.hutoslib.common.tendril.TendrilEffectSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -59,10 +59,8 @@ public final class LivingFlailImpactEffects {
 		emitImpact(level, center, charge, impactScale, projectile.getUUID().getLeastSignificantBits());
 		PacketHandler.sendNear(level, center.x, center.y, center.z, 24.0D,
 				new LivingFlailImpactPacket(charge * impactScale, projectile.getId()));
-		level.playSound(null, BlockPos.containing(center), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS,
-				0.8F + charge * 1.4F, 0.95F - charge * 0.35F);
-		level.playSound(null, BlockPos.containing(center), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
-				0.35F + charge * 0.75F, 1.2F - charge * 0.35F);
+		level.playSound(null, BlockPos.containing(center), SoundInit.ITEM_LIVING_FLAIL_IMPACT.get(), SoundSource.PLAYERS,
+				0.8F + charge * 1.4F, 1.1F - charge * 0.3F);
 	}
 
 	public static void emitProjectileTrail(ServerLevel level, LivingFlailHeadProjectileEntity projectile) {

@@ -2,8 +2,6 @@ package com.vincenthuto.hemomancy.client.model.item.book;
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -14,31 +12,30 @@ import java.util.Map;
 
 /** Each openable Hemomancy book: its item, its mesh and atlas, and the shut book's extent for framing it. */
 public enum HemoBookBinding {
-	LIBER_SANGUINUM(ItemInit.liber_sanguinum, HemoBookLayers.LIBER_SANGUINUM,
-			HemoBookLayers.LIBER_SANGUINUM_BOUNDS, "liber_sanguinum"),
-	LIBER_IMMACULATUS(ItemInit.liber_immaculatus, HemoBookLayers.LIBER_IMMACULATUS,
-			HemoBookLayers.LIBER_IMMACULATUS_BOUNDS, "liber_immaculatus"),
-	BOOK_OF_OBSERVANCES(ItemInit.book_of_observances, HemoBookLayers.BOOK_OF_OBSERVANCES,
-			HemoBookLayers.BOOK_OF_OBSERVANCES_BOUNDS, "book_of_observances"),
-	HARBINGER_ASSIGNMENT_LEDGER(ItemInit.harbinger_assignment_ledger, HemoBookLayers.HARBINGER_ASSIGNMENT_LEDGER,
-			HemoBookLayers.HARBINGER_ASSIGNMENT_LEDGER_BOUNDS, "harbinger_assignment_ledger"),
-	MNEMONIC_FOLIO(ItemInit.mnemonic_folio, HemoBookLayers.MNEMONIC_FOLIO,
-			HemoBookLayers.MNEMONIC_FOLIO_BOUNDS, "mnemonic_folio");
+	LIBER_SANGUINUM(ItemInit.liber_sanguinum, AuthoredBookAssets.LIBER_SANGUINUM, "liber_sanguinum"),
+	LIBER_IMMACULATUS(ItemInit.liber_immaculatus, AuthoredBookAssets.LIBER_IMMACULATUS, "liber_immaculatus"),
+	BOOK_OF_OBSERVANCES(ItemInit.book_of_observances, AuthoredBookAssets.BOOK_OF_OBSERVANCES, "book_of_observances"),
+	HARBINGER_ASSIGNMENT_LEDGER(ItemInit.harbinger_assignment_ledger, AuthoredBookAssets.HARBINGER_ASSIGNMENT_LEDGER,
+			"harbinger_assignment_ledger"),
+	MNEMONIC_FOLIO(ItemInit.mnemonic_folio, AuthoredBookAssets.MNEMONIC_FOLIO, "mnemonic_folio");
+
+	/** Draws the authored geometry at the scale used by the held and station displays. */
+	public static final float MODEL_SCALE = 1.0F / 3.0F;
 
 	private final DeferredHolder<Item, Item> item;
-	public final ModelLayerLocation layer;
+	private final AuthoredBookRig.Asset authored;
 	public final ResourceLocation texture;
 	/** The shut book's extent in model units: min x, y, z, then max x, y, z. */
 	private final float[] bounds;
 	private final RenderType solid;
 	private final RenderType glow;
 
-	HemoBookBinding(DeferredHolder<Item, Item> item, ModelLayerLocation layer, float[] bounds, String name) {
+	HemoBookBinding(DeferredHolder<Item, Item> item, AuthoredBookRig.Asset authored, String name) {
 		this.item = item;
-		this.layer = layer;
-		this.bounds = bounds;
+		this.authored = authored;
+		this.bounds = authored.bounds();
 		this.texture = Hemomancy.rloc("textures/entity/book/" + name + ".png");
-		this.solid = RenderType.entityCutoutNoCull(texture);
+		this.solid = RenderType.entityCutout(texture);
 		this.glow = RenderType.entityTranslucentEmissive(texture);
 	}
 
@@ -69,9 +66,17 @@ public enum HemoBookBinding {
 		return null;
 	}
 
-	public static Map<HemoBookBinding, HemoBookModel> bakeAll(EntityModelSet models) {
+	public float deskLift() {
+		return authored.deskLift() + 0.125F;
+	}
+
+	public HemoBookModel bake() {
+		return new HemoBookModel(authored.bake().get());
+	}
+
+	public static Map<HemoBookBinding, HemoBookModel> bakeAll() {
 		Map<HemoBookBinding, HemoBookModel> baked = new EnumMap<>(HemoBookBinding.class);
-		for (HemoBookBinding binding : values()) baked.put(binding, new HemoBookModel(models.bakeLayer(binding.layer)));
+		for (HemoBookBinding binding : values()) baked.put(binding, binding.bake());
 		return baked;
 	}
 }

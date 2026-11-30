@@ -72,7 +72,7 @@ public class PacketHandler {
     // 65: blood moveset stage 3, batch A appended ManipulationVisuals forms and the SEAR strand accent (sent by ordinal).
     // 66: blood moveset stage 3, batch B added DeadPledgeSyncPacket and GravewalkPacket and appended ManipulationVisuals
     // forms (Ductilis, Lux, Mortem, Tenebris).
-    public static final String PROTOCOL_VERSION = "69";
+    public static final String PROTOCOL_VERSION = "75";
 
     // ─────────────────────────────────────────────────────────────────────────
     // ─────────────────────────────────────────────────────────────────────────
@@ -180,6 +180,12 @@ public class PacketHandler {
 				PacketSyncCircusPerception.STREAM_CODEC, ClientPayloadHandlers::dispatch);
         net.playToClient(PacketSyncChamberOfWill.TYPE,
                 PacketSyncChamberOfWill.STREAM_CODEC, ClientPayloadHandlers::dispatch);
+        net.playToServer(com.vincenthuto.hemomancy.common.network.scar.ScarCarveWithdrawPacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.scar.ScarCarveWithdrawPacket.STREAM_CODEC,
+                com.vincenthuto.hemomancy.common.network.scar.ScarCarveWithdrawPacket::handle);
+        net.playToClient(com.vincenthuto.hemomancy.common.network.scar.ScarCarveStatePacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.scar.ScarCarveStatePacket.STREAM_CODEC,
+                ClientPayloadHandlers::dispatch);
         net.playToClient(PacketSyncVesperFightScene.TYPE,
                 PacketSyncVesperFightScene.STREAM_CODEC, ClientPayloadHandlers::dispatch);
         net.playToClient(com.vincenthuto.hemomancy.common.network.boss.BossBarFramePacket.TYPE,
@@ -232,8 +238,6 @@ public class PacketHandler {
         net.playToClient(PacketGourdScarSync.TYPE, PacketGourdScarSync.STREAM_CODEC, PacketGourdScarSync::handle);
         net.playToServer(PacketOpenScarsInv.TYPE, PacketOpenScarsInv.STREAM_CODEC, PacketOpenScarsInv::handle);
         net.playToServer(CPacketFlight.TYPE, CPacketFlight.STREAM_CODEC, CPacketFlight::handle);
-        net.playToServer(PacketUpdateScarPattern.TYPE, PacketUpdateScarPattern.STREAM_CODEC, PacketUpdateScarPattern::handle);
-        net.playToServer(PacketScarCraftingEvent.TYPE, PacketScarCraftingEvent.STREAM_CODEC, PacketScarCraftingEvent::handle);
         net.playToClient(PacketCurvedHornAnimation.TYPE, PacketCurvedHornAnimation.STREAM_CODEC, ClientPayloadHandlers::dispatch);
         net.playToServer(ToggleGourdKeyPacket.TYPE, ToggleGourdKeyPacket.STREAM_CODEC, ToggleGourdKeyPacket::handle);
         net.playToServer(ToggleEquipmentLayerVisibilityPacket.TYPE,

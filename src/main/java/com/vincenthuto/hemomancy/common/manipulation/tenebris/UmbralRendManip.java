@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.tenebris;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -83,7 +83,7 @@ public class UmbralRendManip extends BloodManipulation {
 			}
 			ManipulationCastSounds.play(level, player.blockPosition(), SoundSource.PLAYERS, "umbral_rend",
 					struck > 1 ? 0.55F : 0.7F);
-			level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_SCREAM, SoundSource.PLAYERS, 0.25F, 0.5F);
+			level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_UMBRAL_REND_REND.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		}
 	}
 

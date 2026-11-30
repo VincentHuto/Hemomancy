@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.entity.projectile.SanguisLanceaEntity;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -90,10 +91,10 @@ public class SanguisLanceaItem extends LivingToolItem {
 		if (stack.getItem() instanceof SanguisLanceaItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			if (!compound.getBoolean(TAG_STATE)) {
-				playerIn.playSound(SoundEvents.BEACON_ACTIVATE, 0.40f, 1F);
+				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_WAKE.get(), 0.40f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			} else {
-				playerIn.playSound(SoundEvents.BEACON_DEACTIVATE, 0.40f, 1F);
+				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_REST.get(), 0.40f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			}
 			stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));

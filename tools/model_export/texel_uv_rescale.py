@@ -36,7 +36,6 @@ BATCH_T1 = [
     'block/blood_crystal', 'block/blood_crystal_stage[0-2]',
     'block/puffball_fungus',
     'item/hematic_microscope', 'item/hematic_microscope_viewing_left',
-    'block/ghastly_alembic_athanor_growth', 'block/ghastly_alembic_condenser_growth',
     'block/rune_mod_station', 'block/scrying_podium', 'block/unstained_podium', 'block/fungal_podium',
     'block/phlebotomists_cabinet_specimen_*', 'block/phlebotomists_field_case_specimen_*',
     'item/phlebotomists_field_case',
@@ -49,7 +48,8 @@ DECALS = {
     'hemomancy:block/crossbow_firework', 'hemomancy:block/jar_bottom_side', 'hemomancy:item/rite_hint',
 }
 DECAL_MIN = 4.0
-SHEETS = {'hemomancy:block/model_ghastly_alembic'}
+# The Alembic growth sheet it held retired with the 2026-11-28 painted station art.
+SHEETS: set[str] = set()
 # Painted 16 px sheets whose faces must stay inside one region: the cylinder atlas (tools/model_export/cylinders.py)
 # keeps its recording surface at the top left and its end stamp below it.
 REGIONS = {'hemomancy:item/wax_cylinder_recorded': (0, 0, 12, 6), 'hemomancy:item/wax_cylinder': (0, 8, 8, 16)}

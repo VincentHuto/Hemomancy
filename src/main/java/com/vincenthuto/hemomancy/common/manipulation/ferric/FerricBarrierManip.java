@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -9,7 +10,6 @@ import com.vincenthuto.hemomancy.common.manipulation.*;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricConstructShapes.Kind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +50,7 @@ public final class FerricBarrierManip extends BloodManipulation {
             entity.configure(player, kind, placement.facing(), durationTicks(kind));
             level.addFreshEntity(entity);
         }
-        level.playSound(null, BlockPos.containing(placement.origins().getFirst()), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, .65f, .72f);
+        level.playSound(null, BlockPos.containing(placement.origins().getFirst()), SoundInit.MANIPULATION_FERRIC_RAMPART_RAISE.get(), SoundSource.PLAYERS, .65f, 1.0f);
             }
     }
 }

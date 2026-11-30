@@ -37,7 +37,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -280,8 +279,8 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 		if (morphling.tryUse(player, player.getUsedItemHand(), creature, worldIn)) {
 			stack.hurtAndBreak(1, player, player.getUsedItemHand() == InteractionHand.MAIN_HAND
 					? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-			worldIn.playSound(null, player.blockPosition(), SoundEvents.HOGLIN_CONVERTED_TO_ZOMBIFIED,
-					net.minecraft.sounds.SoundSource.PLAYERS, 0.2F, 0.8F + worldIn.random.nextFloat() * 0.2F);
+			worldIn.playSound(null, player.blockPosition(), com.vincenthuto.hemomancy.common.init.SoundInit.ITEM_MORPHLING_ACTIVATE.get(),
+					net.minecraft.sounds.SoundSource.PLAYERS, 0.2F, 0.9F + worldIn.random.nextFloat() * 0.2F);
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.morphling.EquippedMorphlingEvents
 					.syncToClient(player);
 		}

@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.init.RecipeInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketBloodStructureFeed;
@@ -15,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -139,7 +139,7 @@ public final class BloodInfusionManager {
 			sync(level, pos, pos.getCenter(), 0.0F, true, BloodStructureFeedRules.PROGRESS_TIMEOUT_TICKS);
 			return;
 		}
-		level.playSound(null, pos, SoundEvents.ENDERMAN_SCREAM, SoundSource.BLOCKS, 0.7F, 1.25F);
+		level.playSound(null, pos, SoundInit.BLOOD_INFUSION_COMPLETE.get(), SoundSource.BLOCKS, 0.7F, 1.0F);
 		level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D,
 				pos.getZ() + 0.5D, recipe.resultStack()));
 		if (recipe.resultStack().is(com.vincenthuto.hemomancy.common.init.BlockInit.venous_stone.get().asItem())) {

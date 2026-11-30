@@ -21,6 +21,7 @@ def seraphaeFightReview = gradleOr('seraphaeFightReview', 'false') == 'true'
 def saintKitReview = gradleOr('saintKitReview', 'false') == 'true'
 
 def reviewClients = [
+    fargoneReviewClient: [dir: 'build/fargone-review', user: 'FargoneReview', size: review],
     phlegethosomaReviewClient: [dir: 'build/phlegethosoma-client', user: 'FlukeReview', size: review, props: ['hemomancy.phlegethosomaReview': 'true']],
     speculumPlantingReviewClient: [dir: 'build/speculum-planting-review', user: 'PlantingReview', size: review,
                                    props: ['hemomancy.speculumPlantingReview': 'true',
@@ -52,8 +53,16 @@ def reviewClients = [
     livingAxeReviewClient: [dir: 'build/living-axe-review', user: 'AxeReview', size: review,
                             props: ['hemomancy.livingAxeReview': 'true']],
     // The Alembic drip, Suture Node seep, Engram bite and Armature wind-up and upgrade bursts (HarbingerStationClientReview)
+    // Every station of the 2026-11-28 art pass, each stage and brazier mount/phase, item frames, hotbar, and the
+    // Hematic Microscope's right- and left-handed viewing pose (StationArtClientReview)
+    stationArtReviewClient: [dir: 'build/station-art-review', user: 'StationArt', size: review,
+                             props: ['hemomancy.stationArtReview': 'true']],
     harbingerStationReviewClient: [dir: 'build/harbinger-station-review', user: 'StationReview', size: review,
                                    props: ['hemomancy.harbingerStationReview': 'true']],
+    // The Resonant Forge and Hematic Armature at all three stages from the 2026-11-28 art: at rest, hammering,
+    // grinding, filled vials and swaying banners (ForgeArmatureClientReview)
+    forgeArmatureReviewClient: [dir: 'build/forge-armature-review', user: 'ForgeArmature', size: review,
+                                props: ['hemomancy.forgeArmatureReview': 'true']],
     // The Unstained stations, a Virid Salis trail and one rite completion per visual family (UnstainedParticleClientReview)
     unstainedParticleReviewClient: [dir: 'build/unstained-particle-review', user: 'StillReview', size: review,
                                     props: ['hemomancy.unstainedParticleReview': 'true']],
@@ -109,6 +118,10 @@ def reviewClients = [
                               args: ['--quickPlaySingleplayer', 'SarcophagusReview']],
     brazierReviewClient: [dir: 'build/brazier-client-review', user: 'BrazierReview', size: review,
                           props: ['hemomancy.brazierReview': 'true']],
+    // The Mind Spike's crack in the Chamber sky: resting under will_default and mnemonic_lowtide, mid-tear, and
+    // absent under vesper_fight (ScarCarveClientReview). Drop {"op":"create","name":"ScarCarve","seed":"1"} after startup.
+    scarCarveReviewClient: [dir: 'build/scar-carve-review', user: 'ScarCarve', size: review,
+                            props: ['hemomancy.scarCarveReview': 'true']],
     // The Vampire Bat cruising, hunting a wounded mob and roosting, from several sides (VampireBatClientReview)
     vampireBatReviewClient: [dir: 'build/vampire-bat-review', user: 'BatReview', size: review,
                              props: ['hemomancy.vampireBatReview': 'true']],
@@ -286,7 +299,8 @@ def reviewClients = [
                                  props: ['hemomancy.heartwoodTreeReview': 'true']],
     riteFloorReviewClient: [dir: 'build/rite-floor-client-review', user: 'RiteFloorReview', size: review,
                             props: ['hemomancy.riteFloorReview': 'true',
-                                    'hemomancy.riteFloorReviewSpecial': gradleOr('riteFloorReviewSpecial', 'true')]],
+                                    'hemomancy.riteFloorReviewSpecial': gradleOr('riteFloorReviewSpecial', 'true'),
+                                    'hemomancy.riteFloorReviewDegree': gradleOr('riteFloorReviewDegree', '8')]],
     screenChromeReviewClient: [dir: 'build/screen-chrome-review', user: 'ChromeReview', size: review,
                                props: ['hemomancy.screenChromeReview': 'true',
                                        'hemomancy.screenChromeReviewLabel': gradleOr('chromeLabel', 'after')]],

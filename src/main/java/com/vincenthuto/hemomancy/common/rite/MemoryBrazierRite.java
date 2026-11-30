@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -64,7 +64,7 @@ public final class MemoryBrazierRite implements BrazierRite<BloodMemoryItem> {
 			return Completion.kept(true);
 		}
 		player.displayClientMessage((result.status() == MemoryGrantStatus.GRANTED_EQUIPPED ? Component.translatable("message.hemomancy.memory_brazier_rite.the_burning_memory_enters_your_blood") : Component.translatable("message.hemomancy.memory_brazier_rite.the_burning_memory_enters_your_blood_2")).withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), false);
-		level.playSound(null, pos, SoundEvents.SOUL_ESCAPE.value(), SoundSource.BLOCKS, 0.65F, 0.8F);
+		level.playSound(null, pos, SoundInit.ITEM_BLOOD_MEMORY_LEARN.get(), SoundSource.BLOCKS, 0.65F, 1.0F);
 		level.sendParticles(HemoParticleData.glow(new ParticleColor(190, 0, 24)),
 				pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
 				32, 0.45D, 0.35D, 0.45D, 0.03D);

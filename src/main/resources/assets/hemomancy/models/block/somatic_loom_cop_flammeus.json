@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/orange_wool",
-  "flammeus": "minecraft:block/orange_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_flammeus",
+   "name": "Cop flammeus 001",
    "from": [
     -7.15,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     -5.45,
-    9.1,
+    11.4,
     3.6521
    ],
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
+      0.32188,
+      3.45938,
+      0.42813,
+      3.66563
      ],
-     "texture": "#flammeus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
-     ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      6.9,
-      3.652,
-      7.9
+      10.88424,
+      3.45938,
+      10.92826,
+      3.66563
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.32188,
+      3.45938,
+      0.42813,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      6.9,
-      3.652,
-      7.9
+      10.88424,
+      3.45938,
+      10.92826,
+      3.66563
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      2.948,
-      10.55,
-      3.652
+      12.57188,
+      7.75924,
+      12.67812,
+      7.80326
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_flammeus",
+   "name": "Cop flammeus 002",
    "from": [
     -6.6521,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     -5.9479,
-    9.06,
+    11.36,
     4.15
    ],
    "faces": {
     "north": {
      "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
+      11.07174,
+      3.46188,
+      11.11576,
+      3.66312
      ],
-     "texture": "#flammeus"
-    },
-    "south": {
-     "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
-     ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.45,
-      6.94,
-      4.15,
-      7.86
+      0.57188,
+      3.46188,
+      0.67813,
+      3.66312
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      11.07174,
+      3.46188,
+      11.11576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.45,
-      6.94,
-      4.15,
-      7.86
+      0.57188,
+      3.46188,
+      0.67813,
+      3.66312
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      9.348,
-      2.45,
-      10.052,
-      4.15
+      7.19674,
+      6.38438,
+      7.24076,
+      6.49063
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_flammeus",
+   "name": "Cop flammeus 003",
    "from": [
     -7.15,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     -5.45,
-    9.02,
+    11.32,
     3.6521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
+      0.82188,
+      3.46437,
+      0.92813,
+      3.66063
      ],
-     "texture": "#flammeus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
-     ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      6.98,
-      3.652,
-      7.82
+      11.25924,
+      3.46437,
+      11.30326,
+      3.66063
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.82188,
+      3.46437,
+      0.92813,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      6.98,
-      3.652,
-      7.82
+      11.25924,
+      3.46437,
+      11.30326,
+      3.66063
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      2.948,
-      10.55,
-      3.652
+      12.57188,
+      7.75924,
+      12.67812,
+      7.80326
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_flammeus",
+   "name": "Cop flammeus 004",
    "from": [
     -7.15,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     -5.45,
-    8.98,
+    11.28,
     3.6521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
+      1.07187,
+      3.46687,
+      1.17812,
+      3.65813
      ],
-     "texture": "#flammeus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
-     ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      7.02,
-      3.652,
-      7.78
+      11.44674,
+      3.46687,
+      11.49076,
+      3.65813
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.07187,
+      3.46687,
+      1.17812,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      7.02,
-      3.652,
-      7.78
+      11.44674,
+      3.46687,
+      11.49076,
+      3.65813
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      2.948,
-      10.55,
-      3.652
+      12.57188,
+      7.75924,
+      12.67812,
+      7.80326
      ],
-     "texture": "#flammeus"
+     "texture": "#atlas"
     }
    }
   }

@@ -6,6 +6,7 @@ import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.entity.utility.ArmatureRestraintEntity;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodyFlaskItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
@@ -34,6 +35,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -158,6 +160,8 @@ public class HematicArmatureBlockEntity extends HemoContainerBlockEntity impleme
 								match.recipe().createResult(serverLevel.registryAccess()).getHoverName(), (int) bloodCost,
 								match.reagent().getHoverName(), Component.keybind("key.sneak")));
 				spawnWindupEffects(serverLevel, player, match.bowlSlot(), 0.0D);
+				serverLevel.playSound(null, worldPosition, SoundInit.STATION_HEMATIC_ARMATURE_START.get(),
+						SoundSource.BLOCKS, 0.8F, 1.0F);
 				return false;
 			}
 
@@ -196,6 +200,8 @@ public class HematicArmatureBlockEntity extends HemoContainerBlockEntity impleme
 			}
 			reservoir.drain(bloodCost);
 			spawnUpgradeEffects(serverLevel, player, match.bowlSlot());
+			serverLevel.playSound(null, worldPosition, SoundInit.STATION_HEMATIC_ARMATURE_COMPLETE.get(),
+					SoundSource.BLOCKS, 0.8F, 1.0F);
 			clearPendingCraft();
 			player.sendSystemMessage(done.copy().withStyle(ChatFormatting.DARK_RED));
 			return true;

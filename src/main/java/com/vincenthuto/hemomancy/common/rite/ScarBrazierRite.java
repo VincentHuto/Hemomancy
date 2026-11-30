@@ -9,7 +9,6 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarTyp
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.ScarInit;
-import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScar;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ScarDefinition;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodAbsorptionItem;
@@ -32,14 +31,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 /**
- * Scar rites at the Iron Brazier: learning a cerebral scar, committing a prepared Effigy loadout, or scouring the
- * active loadout with a blank motif. Eligibility is checked once by {@link #preflight(Player, ItemStack,
+ * Scar rites at the Iron Brazier: committing a prepared Effigy loadout, or scouring the active loadout with a blank
+ * motif. A cerebral scar is learned by carving it in the Chamber ({@code ScarCarving}), never here. Eligibility is checked once by {@link #preflight(Player, ItemStack,
  * ScarBrazierInteractionRules.Burn)}; the rite branches act on that result instead of validating again.
  */
 public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPlan> {
 	private static final BloodAccounting.Source SCAR_RITE = BloodAccounting.Source.of("scar_brazier_rite", Category.RITE, false);
 	public static final int REQUIRED_DEGREE = 4;
-	public static final double LEARN_BLOOD_COST = 100.0D;
 	public static final double LOADOUT_BLOOD_COST = 50.0D;
 	public static final ScarBrazierRite INSTANCE = new ScarBrazierRite();
 
@@ -48,7 +46,6 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 
 	public static ScarBrazierInteractionRules.Burn selectOffering(boolean lit, ItemStack stack) {
 		return ScarBrazierInteractionRules.selectOffering(lit,
-				stack.getItem() instanceof ItemScar,
 				stack.getItem() instanceof ItemScarPattern && ItemScarPattern.hasPreparedLoadout(stack),
 				stack.is(ItemInit.runic_motif_paper.get()));
 	}
@@ -117,17 +114,17 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 	}
 
 	/**
-	 * One scar-rite check. When allowed it carries what the rite branch acts on: the caster's scar state, the scar to
-	 * learn (LEARN) and the loadout to activate (COMMIT).
+	 * One scar-rite check. When allowed it carries what the rite branch acts on: the caster's scar state and the
+	 * loadout to activate (COMMIT).
 	 */
 	public record Preflight(boolean allowed, Component message, ChatFormatting color, IScars scars,
-			ResourceLocation scarId, List<ResourceLocation> selected) {
-		private static Preflight accepted(IScars scars, ResourceLocation scarId, List<ResourceLocation> selected) {
-			return new Preflight(true, Component.empty(), ChatFormatting.WHITE, scars, scarId, selected);
+			List<ResourceLocation> selected) {
+		private static Preflight accepted(IScars scars, List<ResourceLocation> selected) {
+			return new Preflight(true, Component.empty(), ChatFormatting.WHITE, scars, selected);
 		}
 
 		private static Preflight denied(Component message, ChatFormatting color) {
-			return new Preflight(false, message, color, null, null, List.of());
+			return new Preflight(false, message, color, null, List.of());
 		}
 	}
 
@@ -143,25 +140,6 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 		IScars scars = HemoCapabilityAccess.getScarState(player);
 		if (scars == null) {
 			return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.your_scar_memory_is_silent"), ChatFormatting.RED);
-		}
-		if (burn == ScarBrazierInteractionRules.Burn.LEARN) {
-			if (!(stack.getItem() instanceof ItemScar scarItem)) {
-				return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.only_scar_items_can_be_burned"), ChatFormatting.RED);
-			}
-			ScarDefinition definition = scarItem.getScarDefinition();
-			if (definition == null || definition.getScarType() != ScarType.CEREBRAL) {
-				return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.only_cerebral_scar_items_can_be"), ChatFormatting.RED);
-			}
-			ResourceLocation scarId = ScarInit.SCARS_TYPE_REGISTRY.getKey(definition);
-			if (scarId == null) {
-				return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.this_scar_has_no_registered_pattern"), ChatFormatting.RED);
-			}
-			if (scars.knowsCerebralScar(scarId)) {
-				return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.you_already_know_this_scar"), ChatFormatting.GOLD);
-			}
-			return hasBlood(player, LEARN_BLOOD_COST)
-					? Preflight.accepted(scars, scarId, List.of())
-					: Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.not_enough_blood_to_sear_the"), ChatFormatting.RED);
 		}
 		if (burn == ScarBrazierInteractionRules.Burn.COMMIT) {
 			if (!(stack.getItem() instanceof ItemScarPattern) || !ItemScarPattern.hasPreparedLoadout(stack)) {
@@ -184,7 +162,7 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 				}
 			}
 			return hasBlood(player, LOADOUT_BLOOD_COST)
-					? Preflight.accepted(scars, null, List.copyOf(selected))
+					? Preflight.accepted(scars, List.copyOf(selected))
 					: Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.not_enough_blood_to_seal_the"), ChatFormatting.RED);
 		}
 		if (!stack.is(ItemInit.runic_motif_paper.get())) {
@@ -194,7 +172,7 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 			return Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.no_active_cerebral_scars_answer_the"), ChatFormatting.GOLD);
 		}
 		return hasBlood(player, LOADOUT_BLOOD_COST)
-				? Preflight.accepted(scars, null, List.of())
+				? Preflight.accepted(scars, List.of())
 				: Preflight.denied(Component.translatable("message.hemomancy.scar_brazier_rite.not_enough_blood_to_scour_the"), ChatFormatting.RED);
 	}
 
@@ -206,26 +184,11 @@ public final class ScarBrazierRite implements BrazierRite<ScarBrazierRite.ScarPl
 	private static void perform(Level level, BlockPos pos, Player player, ItemStack stack,
 			ScarBrazierInteractionRules.Burn burn, Preflight preflight) {
 		switch (burn) {
-			case LEARN -> tryLearnScar(level, pos, player, stack, preflight);
 			case COMMIT -> tryCommitLoadout(level, pos, player, stack, preflight);
 			case CLEAR -> tryClearLoadout(level, pos, player, stack, preflight);
 			case NONE -> {
 			}
 		}
-	}
-
-	private static void tryLearnScar(Level level, BlockPos pos, Player player, ItemStack stack, Preflight preflight) {
-		IScars scars = preflight.scars();
-		spendBlood(player, LEARN_BLOOD_COST);
-		scars.addKnownCerebralScar(preflight.scarId());
-		if (player instanceof ServerPlayer serverPlayer) {
-			HarbingerAdvancementGranter.grantIfNotDone(serverPlayer,
-					HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED);
-		}
-		stack.shrink(1);
-		syncScarState(player, scars);
-		pulse(level, pos);
-		message(player, Component.translatable("message.hemomancy.scar_brazier_rite.the_scar_burns_cleanly_into_your"), ChatFormatting.DARK_RED);
 	}
 
 	private static void tryCommitLoadout(Level level, BlockPos pos, Player player, ItemStack stack,

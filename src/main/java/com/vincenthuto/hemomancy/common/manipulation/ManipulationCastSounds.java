@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.manipulation;
 
 import com.vincenthuto.hemomancy.common.init.SoundInit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -43,6 +44,14 @@ public final class ManipulationCastSounds {
 			"penumbral_drift", "eclipse_well", "searing_lash", "radiant_wake", "lodestone_collapse", "cruor_javelin",
 			"fruiting_contagion", "glacial_course", "ferric_recoil", "saltatory_conduction", "dead_pledge", "gravewalk");
 
+	/**
+	 * Casts whose moment has its own sourced event (Sound S3/S4, 2026-11-29): the cell hands and the Staff conjured, the
+	 * Ward raised, the Avatar manifested. These play in place of their {@code manipulation.<id>.cast} stand-in.
+	 */
+	static final Set<String> MOMENT_CASTS = Set.of(
+			"conjure_staff", "blood_absorption", "blood_projection", "sanguine_ward", "summon_avatar", "summon_avatar_arms",
+			"summon_avatar_armor", "summon_avatar_legs", "summon_avatar_complete");
+
 	private ManipulationCastSounds() {
 	}
 
@@ -61,8 +70,20 @@ public final class ManipulationCastSounds {
 	}
 
 	public static void play(Level level, BlockPos at, SoundSource source, String manipulation, float pitch) {
+		if (MOMENT_CASTS.contains(manipulation)) {
+			level.playSound(null, at, momentEvent(manipulation), source, 1.0F, pitch);
+			return;
+		}
 		var event = SoundInit.MANIPULATION_CAST.get(manipulation);
 		if (event == null) throw new IllegalArgumentException("No cast sound event for " + manipulation);
 		level.playSound(null, at, event.get(), source, 1.0F, pitch);
+	}
+
+	private static SoundEvent momentEvent(String manipulation) {
+		return switch (manipulation) {
+			case "sanguine_ward" -> SoundInit.MANIPULATION_SANGUINE_WARD_RAISE.get();
+			case "conjure_staff", "blood_absorption", "blood_projection" -> SoundInit.MANIPULATION_CELL_HAND_CONJURE.get();
+			default -> SoundInit.MANIPULATION_SUMMON_AVATAR_MANIFEST.get();
+		};
 	}
 }

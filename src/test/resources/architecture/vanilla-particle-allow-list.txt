@@ -5,7 +5,6 @@
 # The 2026-11-02 backlog (AN-12, A-33) was swept by 2026-11-14; every row left names its honest reason.
 3	src/main/java/com/vincenthuto/hemomancy/client/render/world/CardinalFloorConsecrationRenderer.java	block debris of the floor it consecrates
 4	src/main/java/com/vincenthuto/hemomancy/client/render/world/rite/CardinalRiteOfferingDissolveRenderer.java	item crumbs of the dissolving offering
-1	src/main/java/com/vincenthuto/hemomancy/common/block/shared/MnemonicCandleBlock.java	the candle's own smoke from its flame tip
 3	src/main/java/com/vincenthuto/hemomancy/common/entity/boss/endgame/VesperPhaseTwoCombat.java	block debris where the mount lands
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/item/EntityFlyingCharm.java	bubbles under water
 4	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/animal/ChoirKeeperEntity.java	chorus fruit crumbs, and ender portal motes for the Eye of Ender it eats

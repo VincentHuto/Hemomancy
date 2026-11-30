@@ -76,20 +76,20 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
             this.addSlot(new EquipmentArmorSlot(playerInventory, 36 + (3 - k), 18, 18 + k * 20, EquipmentSlot, this.player));
         }
 
-        this.addSlot(new SelectiveEquipmentTypeSlot(player, ItemMorphlingJar.class, equipment, JAR_SLOT_INDEX, 176, 14));
-        this.addSlot(new VasculariumCharmSlot(player, equipment, CHARM_SLOT_INDEX, 176, 38,
+        this.addSlot(new SelectiveEquipmentTypeSlot(player, ItemMorphlingJar.class, equipment, JAR_SLOT_INDEX, 176, 12));
+        this.addSlot(new VasculariumCharmSlot(player, equipment, CHARM_SLOT_INDEX, 176, 36,
                 this.openedFromScarletVanity));
-        this.addSlot(new SelectiveEquipmentTypeSlot(player, BloodGourdItem.class, equipment, GOURD_SLOT_INDEX, 176, 62));
+        this.addSlot(new SelectiveEquipmentTypeSlot(player, BloodGourdItem.class, equipment, GOURD_SLOT_INDEX, 176, 60));
 
         addPlayerInventory(playerInventory, 26, 116);
 
         this.addSlot(new ScarOffHandSlot(playerInventory, 40, 52, 78));
-        this.addSlot(new net.neoforged.neoforge.items.SlotItemHandler(new com.vincenthuto.hemomancy.common.item.itemhandler.TalismanSocket(player),0,198,38) {
+        this.addSlot(new net.neoforged.neoforge.items.SlotItemHandler(new com.vincenthuto.hemomancy.common.item.itemhandler.TalismanSocket(player),0,198,36) {
             @Override public boolean mayPlace(ItemStack stack) { return openedFromScarletVanity && super.mayPlace(stack); }
             @Override public boolean mayPickup(Player player) { return openedFromScarletVanity; }
         });
         this.addSlot(new SelectiveEquipmentTypeSlot(player, TitrationBandolierItem.class, equipment,
-                BANDOLIER_SLOT_INDEX, 198, 62));
+                BANDOLIER_SLOT_INDEX, 176, 84));
     }
 
     @Override

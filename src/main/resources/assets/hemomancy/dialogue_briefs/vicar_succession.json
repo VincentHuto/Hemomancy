@@ -1455,18 +1455,6 @@
   "about": "the Vicar telling the player that after practice they should take the Condenser to a Working floor, where the Clotting Lattice makes it hold more and set faster and the Druse Heart lines it in crystal",
   "tone": "instructive, encouraging"
  },
- "hemomancy.vicar.item_inquiry.scar_blank.line1": {
-  "about": "the Vicar describing a blank Scar waiting for a route to be carved at the Cerebral Scarring Station",
-  "tone": "instructive, plain"
- },
- "hemomancy.vicar.item_inquiry.scar_blank.line2": {
-  "about": "the Vicar explaining that a carved Scar is burned into memory at an Iron Brazier and later arrangements are copied through the Mason's Effigy, never worn from the pack",
-  "tone": "instructive, precise"
- },
- "hemomancy.vicar.item_inquiry.scar_blank.locked": {
-  "about": "the Vicar telling the player blank scar plates are for the fourth Degree and to attend to the work in front of them until then",
-  "tone": "firm, dry"
- },
  "hemomancy.vicar.item_inquiry.scar_pattern.blank": {
   "about": "the Vicar describing unwritten motif paper that the Vein-Mason would call a promise not yet made",
   "tone": "wry, quiet"

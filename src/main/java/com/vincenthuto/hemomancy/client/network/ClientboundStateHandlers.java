@@ -169,7 +169,8 @@ public final class ClientboundStateHandlers {
 	}
 
 	static void handle(PacketSyncChamberOfWill msg, IPayloadContext ctx) {
-		ctx.enqueueWork(() -> ChamberOfWillClientData.set(msg.skyTheme(), msg.tier(), msg.radius(), msg.qliphothPomesConsumed()));
+		ctx.enqueueWork(() -> ChamberOfWillClientData.set(msg.skyTheme(), msg.tier(), msg.radius(), msg.qliphothPomesConsumed(),
+				msg.skyCracked()));
 	}
 
 	static void handle(PacketSyncChamberVisit packet, IPayloadContext context) {

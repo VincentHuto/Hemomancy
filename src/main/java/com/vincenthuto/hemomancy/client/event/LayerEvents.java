@@ -26,7 +26,6 @@ import com.vincenthuto.hemomancy.client.model.entity.mob.will.WillModel;
 import com.vincenthuto.hemomancy.client.model.entity.npc.*;
 import com.vincenthuto.hemomancy.client.model.entity.summon.*;
 import com.vincenthuto.hemomancy.client.model.item.*;
-import com.vincenthuto.hemomancy.client.model.item.book.HemoBookLayers;
 import com.vincenthuto.hemomancy.client.model.item.unstained.AbsolutionDaggerModel;
 import com.vincenthuto.hemomancy.client.model.item.unstained.AnnettasSanguisLanceaModel;
 import com.vincenthuto.hemomancy.client.model.item.unstained.SilthmereGlaiveModel;
@@ -73,12 +72,6 @@ public class LayerEvents {
 		event.registerLayerDefinition(LivingFlailModel.LAYER_LOCATION, LivingFlailModel::createBodyLayer);
 		event.registerLayerDefinition(MarionetteCrossbarModel.LAYER_LOCATION, MarionetteCrossbarModel::createBodyLayer);
 		event.registerLayerDefinition(LivingSickleModel.LAYER_LOCATION, LivingSickleModel::createBodyLayer);
-		event.registerLayerDefinition(HemoBookLayers.LIBER_SANGUINUM, HemoBookLayers::createLiberSanguinumLayer);
-		event.registerLayerDefinition(HemoBookLayers.LIBER_IMMACULATUS, HemoBookLayers::createLiberImmaculatusLayer);
-		event.registerLayerDefinition(HemoBookLayers.BOOK_OF_OBSERVANCES, HemoBookLayers::createBookOfObservancesLayer);
-		event.registerLayerDefinition(HemoBookLayers.HARBINGER_ASSIGNMENT_LEDGER,
-				HemoBookLayers::createHarbingerAssignmentLedgerLayer);
-		event.registerLayerDefinition(HemoBookLayers.MNEMONIC_FOLIO, HemoBookLayers::createMnemonicFolioLayer);
 		event.registerLayerDefinition(FloatingHeartModel.mortal_display, FloatingHeartModel::createBodyLayer);
 		event.registerLayerDefinition(SanguisLanceaModel.LAYER_LOCATION, SanguisLanceaModel::createBodyLayer);
 		event.registerLayerDefinition(AnnettasSanguisLanceaModel.LAYER_LOCATION, AnnettasSanguisLanceaModel::createBodyLayer);
@@ -90,7 +83,6 @@ public class LayerEvents {
 		event.registerLayerDefinition(SuspendedBloodCrystalModel.LAYER_LOCATION, SuspendedBloodCrystalModel::createBodyLayer);
 		event.registerLayerDefinition(SuspendedCleansedBloodCrystalModel.LAYER_LOCATION, SuspendedCleansedBloodCrystalModel::createBodyLayer);
 		event.registerLayerDefinition(PuppeteersSpindleModel.LAYER_LOCATION, PuppeteersSpindleModel::createBodyLayer);
-		event.registerLayerDefinition(MasonsEffigyModel.LAYER_LOCATION, MasonsEffigyModel::createBodyLayer);
 		event.registerLayerDefinition(SanguineMonolithModel.LAYER_LOCATION, SanguineMonolithModel::createBodyLayer);
 		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.tile.functional.SanguineMonolithHalvesModel.LAYER_LOCATION,
 				com.vincenthuto.hemomancy.client.model.tile.functional.SanguineMonolithHalvesModel::createBodyLayer);
@@ -104,6 +96,8 @@ public class LayerEvents {
 		event.registerLayerDefinition(RecallBarbRenderer.LAYER, RecallBarbRenderer::layer);
 		event.registerLayerDefinition(WillModel.LAYER_LOCATION, WillModel::createBodyLayer);
 		event.registerLayerDefinition(BloodGourdModel.blood_gourd, BloodGourdModel::createBodyLayer);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.armor.TitrationBandolierModel.LAYER,
+				com.vincenthuto.hemomancy.client.model.armor.TitrationBandolierModel::createBodyLayer);
 		event.registerLayerDefinition(CurvedHornModel.curved_horn, CurvedHornModel::createBodyLayer);
 		event.registerLayerDefinition(HemorathRibModel.hemorath_rib, HemorathRibModel::createBodyLayer);
 		event.registerLayerDefinition(OpenBloodGourdModel.open_blood_gourd, OpenBloodGourdModel::createBodyLayer);
@@ -120,7 +114,6 @@ public class LayerEvents {
 		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.entity.mob.monster.RougeDrudgeModel.LAYER_LOCATION,
 				com.vincenthuto.hemomancy.client.model.entity.mob.monster.RougeDrudgeModel::createBodyLayer);
 		event.registerLayerDefinition(ModelBogRevenant.LAYER_LOCATION, ModelBogRevenant::createBodyLayer);
-		event.registerLayerDefinition(FargoneModel.LAYER_LOCATION, FargoneModel::createBodyLayer);
 		event.registerLayerDefinition(FunglingModel.LAYER_LOCATION, FunglingModel::createBodyLayer);
 		event.registerLayerDefinition(LeechModel.LAYER_LOCATION, LeechModel::createBodyLayer);
 		event.registerLayerDefinition(ToothPecksModel.LAYER_LOCATION, ToothPecksModel::createBodyLayer);
@@ -390,6 +383,7 @@ public class LayerEvents {
 		EntityRenderer<? extends Player> render = event.getSkin(skinModel);
 		if (render instanceof LivingEntityRenderer livingRenderer) {
 			livingRenderer.addLayer(new BloodGourdLayer<>(livingRenderer));
+			livingRenderer.addLayer(new com.vincenthuto.hemomancy.client.render.layer.player.TitrationBandolierLayer<>(livingRenderer));
 			livingRenderer.addLayer(new BloodAvatarLayer(livingRenderer));
 			livingRenderer.addLayer(new CellHandLayer(livingRenderer));
 			livingRenderer.addLayer(new ThelemicMemoryLayer(livingRenderer));

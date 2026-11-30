@@ -201,7 +201,6 @@ public final class PlaythroughStates {
 		scars.addKnownCerebralScar(lesson.patternScarId());
 		scars.activateCerebralScar(lesson.patternScarId());
 		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON);
-		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED);
 		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED);
 		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN);
 		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT);
@@ -211,8 +210,8 @@ public final class PlaythroughStates {
 		LiberKnowledgeHelper.unlockForRite(server, "cardinal_rite/illuminatus_rite");
 		VeinMasonScarLesson.Lesson continuation = VeinMasonScarLesson.continuationForPlayer(server);
 		EarlyInitiation.give(server, continuation.patternStack());
-		EarlyInitiation.give(server, new ItemStack(ItemInit.scar_blank.get()));
-		EarlyInitiation.give(server, new ItemStack(continuation.catalyst()));
+		ItemStack catalyst = continuation.catalyst(server.level());
+		if (!catalyst.isEmpty()) EarlyInitiation.give(server, catalyst);
 		EarlyInitiation.give(server, new ItemStack(ItemInit.runic_motif_paper.get(), 4));
 		grant(server, HarbingerAdvancementGranter.ADV_VEIN_MASON_REWARD_CLAIMED);
 	}

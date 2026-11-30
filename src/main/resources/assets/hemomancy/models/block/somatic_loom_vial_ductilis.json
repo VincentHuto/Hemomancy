@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/yellow_stained_glass",
-  "liq_ductilis": "minecraft:block/yellow_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_ductilis",
+   "name": "Vial ductilis 001",
    "from": [
     -7.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     -5.3,
-    4.7,
+    6.1,
     7.6
    ],
    "faces": {
     "north": {
      "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
+      13.3125,
+      4.51875,
+      13.4375,
+      4.66875
      ],
-     "texture": "#liq_ductilis"
-    },
-    "south": {
-     "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
-     ],
-     "texture": "#liq_ductilis"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      11.3,
-      7.6,
-      12.3
+      13.3125,
+      4.51875,
+      13.4375,
+      4.66875
      ],
-     "texture": "#liq_ductilis"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.3125,
+      4.51875,
+      13.4375,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      11.3,
-      7.6,
-      12.3
+      13.3125,
+      4.51875,
+      13.4375,
+      4.66875
      ],
-     "texture": "#liq_ductilis"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.7,
-      5.6,
-      10.7,
-      7.6
+      12.375,
+      6.125,
+      12.5,
+      6.25
      ],
-     "texture": "#liq_ductilis"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      8.7,
-      5.6,
-      10.7,
-      7.6
+      12.625,
+      6.125,
+      12.75,
+      6.25
      ],
-     "texture": "#liq_ductilis"
+     "texture": "#atlas"
     }
    }
   }

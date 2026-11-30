@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.common.entity.boss.saint.EnumSaintType;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodVialItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodyFlaskItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.ConsecratedSyringeItem;
@@ -18,6 +19,7 @@ import com.vincenthuto.hemomancy.common.menu.tile.crafting.VialCentrifugeMenu;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import com.vincenthuto.hemomancy.common.mission.alchemist.FirstSeparationAssignment;
 import com.vincenthuto.hemomancy.common.tile.IBloodContainerSlotAccess;
 import com.vincenthuto.hemomancy.common.tile.IBloodReservoir;
@@ -152,12 +154,23 @@ public class VialCentrifugeBlockEntity extends HemoContainerBlockEntity
 		}
 	}
 
+	// The spin-up file is 0.95 s and the seamless spin loop 1.07 s: the loop takes over just before the wind-up ends and
+	// is replayed a little early so its repeats overlap rather than gap.
+	private static final int SPIN_UP_TICKS = 18;
+	private static final int SPIN_LOOP_TICKS = 20;
+
 	public static void serverTick(Level level, BlockPos pos, BlockState state, VialCentrifugeBlockEntity te) {
 		if (te.riteLocked) return;
 		te.processBloodSlot();
 		if (te.spinningProgress <= 0) return;
 		te.spinningProgress--;
-		if (te.spinningProgress == 0) te.outputResults();
+		int spun = te.spinningTotalTime - te.spinningProgress;
+		if (te.spinningProgress == 0) {
+			te.outputResults();
+			level.playSound(null, pos, SoundInit.STATION_VIAL_CENTRIFUGE_SPIN_DOWN.get(), SoundSource.BLOCKS, 0.8F, 1.0F);
+		} else if (spun >= SPIN_UP_TICKS && (spun - SPIN_UP_TICKS) % SPIN_LOOP_TICKS == 0) {
+			level.playSound(null, pos, SoundInit.STATION_VIAL_CENTRIFUGE_SPIN_LOOP.get(), SoundSource.BLOCKS, 0.6F, 1.0F);
+		}
 		te.sendUpdates();
 	}
 
@@ -456,6 +469,8 @@ public class VialCentrifugeBlockEntity extends HemoContainerBlockEntity
 		pendingBatch = true;
 		spinningTotalTime = VialCentrifugeYieldRules.duration(batchStage);
 		spinningProgress = spinningTotalTime;
+		if (level != null) level.playSound(null, worldPosition, SoundInit.STATION_VIAL_CENTRIFUGE_SPIN_UP.get(),
+				SoundSource.BLOCKS, 0.8F, 1.0F);
 		return startup(VialCentrifugeStartupResult.SUCCESS);
 	}
 

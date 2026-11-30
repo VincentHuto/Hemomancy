@@ -13,6 +13,7 @@ import com.vincenthuto.hemomancy.common.entity.boss.saint.EnumSaintType;
 import com.vincenthuto.hemomancy.common.event.ApotheosBodyEvents;
 import com.vincenthuto.hemomancy.common.event.SanguineProjectionTargeting;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.tile.HemoBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.ProjectedBloodSink;
@@ -311,8 +312,7 @@ public class RingDoorBlockEntity extends HemoBlockEntity implements ProjectedBlo
 			for (float x = -22; x <= 38; x += 10) {
 				particles(level, HemoParticleData.glow(CRIMSON), at(x, 2, 8), 3, 0.15, 0.02);
 			}
-			sound(SoundEvents.BEACON_POWER_SELECT, 1.2f, 0.5f);
-			sound(SoundEvents.GRINDSTONE_USE, 1.0f, 0.4f);
+			sound(SoundInit.BLOCK_RING_DOOR_UNSEAL.get(), 1.2f, 1.0f);
 			BlockEntitySync.markAndSync(this);
 		} else {
 			burst(level);

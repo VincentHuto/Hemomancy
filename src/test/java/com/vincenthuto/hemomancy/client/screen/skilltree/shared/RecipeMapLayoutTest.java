@@ -50,9 +50,9 @@ final class RecipeMapLayoutTest {
 		RecipeMapLayout.NodeBounds first = layout.node(FIRST);
 		RecipeMapLayout.NodeBounds hidden = layout.node(HIDDEN);
 		RecipeMapLayout.NodeBounds last = layout.node(LAST);
-		assertEquals(170.0, distanceFromCenter(layout, first), 1.0, "surface degrees skip the two innermost radii");
-		assertEquals(220.0, distanceFromCenter(layout, hidden), 1.0);
-		assertEquals(220.0, distanceFromCenter(layout, last), 1.0);
+		assertEquals(70.0, distanceFromCenter(layout, first), 1.0, "surface degrees pack close around the hub");
+		assertEquals(115.0, distanceFromCenter(layout, hidden), 1.0);
+		assertEquals(115.0, distanceFromCenter(layout, last), 1.0);
 		assertTrue(hidden.centerX() != last.centerX() || hidden.centerY() != last.centerY(),
 				"authored slots on the same family ring must remain distinct");
 		assertEquals(LAST, layout.nodeAt(last.centerX(), last.centerY()).entry().id());
@@ -68,8 +68,8 @@ final class RecipeMapLayoutTest {
 
 		RecipeMapLayout.NodeBounds orderNode = layout.node(FIRST);
 		RecipeMapLayout.NodeBounds vesselNode = layout.node(vessel);
-		assertEquals(320.0, distanceFromCenter(layout, orderNode), 1.0);
-		assertEquals(320.0, distanceFromCenter(layout, vesselNode), 1.0);
+		assertEquals(205.0, distanceFromCenter(layout, orderNode), 1.0);
+		assertEquals(205.0, distanceFromCenter(layout, vesselNode), 1.0);
 		assertTrue(Math.hypot(orderNode.centerX() - vesselNode.centerX(),
 				orderNode.centerY() - vesselNode.centerY()) > RecipeMapLayout.NODE_SIZE * 2.0);
 	}

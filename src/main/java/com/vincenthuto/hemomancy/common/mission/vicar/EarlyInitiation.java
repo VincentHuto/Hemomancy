@@ -13,6 +13,7 @@ import com.vincenthuto.hemomancy.common.event.SanguineProjectionTargeting;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncBloodlinePool;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodyFlaskItem;
 import com.vincenthuto.hemomancy.common.mission.shared.OwedRewards;
 import com.vincenthuto.hemomancy.common.rite.TempleOathRules;
@@ -20,6 +21,7 @@ import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import com.vincenthuto.hutoslib.common.tendril.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -53,7 +55,10 @@ public final class EarlyInitiation {
     public static void activate(ServerPlayer player) {
         if (!attached(player)) return;
         var v = HemoCapabilityAccess.getBloodVolume(player);
+        boolean first = !v.isActive();
         v.setActive(true); BloodVolumeEvents.syncVolume(player, v);
+        if (first) player.level().playSound(null, player.blockPosition(), SoundInit.PROGRESSION_BLOOD_AWAKEN.get(),
+                SoundSource.PLAYERS, 1.0F, 1.0F);
         HarbingerAdvancementGranter.grantIfNotDone(player, Hemomancy.rloc("hemomancy/the_first_awakening"));
     }
     public static void give(ServerPlayer player, ItemStack stack) {

@@ -22,14 +22,16 @@ public class SyncEquipmentLayerVisibilityPacket implements CustomPacketPayload {
 	private final boolean jarVisible;
 	private final boolean charmVisible;
 	private final boolean gourdVisible;
+	private final boolean bandolierVisible;
 
 	public SyncEquipmentLayerVisibilityPacket(int playerId, boolean fungalVisible, boolean jarVisible, boolean charmVisible,
-			boolean gourdVisible) {
+			boolean gourdVisible, boolean bandolierVisible) {
 		this.playerId = playerId;
 		this.fungalVisible = fungalVisible;
 		this.jarVisible = jarVisible;
 		this.charmVisible = charmVisible;
 		this.gourdVisible = gourdVisible;
+		this.bandolierVisible = bandolierVisible;
 	}
 
 	public static void encode(FriendlyByteBuf buf, SyncEquipmentLayerVisibilityPacket msg) {
@@ -38,11 +40,12 @@ public class SyncEquipmentLayerVisibilityPacket implements CustomPacketPayload {
 		buf.writeBoolean(msg.jarVisible);
 		buf.writeBoolean(msg.charmVisible);
 		buf.writeBoolean(msg.gourdVisible);
+		buf.writeBoolean(msg.bandolierVisible);
 	}
 
 	public static SyncEquipmentLayerVisibilityPacket decode(FriendlyByteBuf buf) {
 		return new SyncEquipmentLayerVisibilityPacket(buf.readVarInt(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-				buf.readBoolean());
+				buf.readBoolean(), buf.readBoolean());
 	}
 
 	public static void handle(final SyncEquipmentLayerVisibilityPacket msg, final IPayloadContext ctx) {
@@ -59,6 +62,7 @@ public class SyncEquipmentLayerVisibilityPacket implements CustomPacketPayload {
 				equipment.setRenderLayerVisible(HarbingerEquipmentMenu.JAR_SLOT_INDEX, msg.jarVisible);
 				equipment.setRenderLayerVisible(HarbingerEquipmentMenu.CHARM_SLOT_INDEX, msg.charmVisible);
 				equipment.setRenderLayerVisible(HarbingerEquipmentMenu.GOURD_SLOT_INDEX, msg.gourdVisible);
+				equipment.setRenderLayerVisible(HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX, msg.bandolierVisible);
 			}
 		});
 	}

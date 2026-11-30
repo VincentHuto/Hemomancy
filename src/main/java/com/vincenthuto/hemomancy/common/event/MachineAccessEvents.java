@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.common.event;
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.functional.ConsecratedBloodwellBlock;
-import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.mission.mnemonist.MnemonicReliquaryProgression;
 import com.vincenthuto.hemomancy.common.tile.shared.FillerBlockEntity;
@@ -112,24 +111,11 @@ public final class MachineAccessEvents {
 		if (player.level() != level) return false;
 		BlockPos mainPos = resolveBreakPos(level, pos, level.getBlockState(pos));
 		Block block = level.getBlockState(mainPos).getBlock();
-		return hasPersonalAccess(player, block) || isSupervisedScarLesson(player, level, mainPos);
+		return hasPersonalAccess(player, block);
 	}
 
 	public static boolean hasPersonalAccess(Player player, Block block) {
 		return !isAccessBlocked(player, block);
-	}
-
-	public static boolean isSupervisedScarLesson(Player player, Level level, BlockPos pos) {
-		if (!(player instanceof ServerPlayer student) || player.level() != level
-				|| !level.getBlockState(pos).is(BlockInit.scar_station.get())
-				|| !ProgressionGates.hasDegree(player, 4)
-				|| !HemoCapabilityAccess.getBloodVolume(player).isActive()
-				|| !HarbingerAdvancementGranter.isVeinMasonFirstLesson(student)
-				|| HarbingerAdvancementGranter.isVeinMasonFirstScarLearned(student)) return false;
-		return !level.getEntitiesOfClass(
-				com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerCicatrixAnchoriteEntity.class,
-				new net.minecraft.world.phys.AABB(pos).inflate(8), instructor -> instructor.isAlive()
-						&& instructor.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) <= 64).isEmpty();
 	}
 
 	public static Component accessReason(Block block) {
@@ -228,7 +214,6 @@ public final class MachineAccessEvents {
 					BlockInit.scrying_podium.get(),
 					BlockInit.fungal_podium.get(),
 					BlockInit.somatic_loom.get(),
-					BlockInit.scar_station.get(),
 					BlockInit.morphling_incubator.get(),
 					BlockInit.mycelial_crucible.get(),
 					BlockInit.dendritic_distributor.get(),

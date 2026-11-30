@@ -183,7 +183,7 @@ public final class BloodStructureFeedManager {
 			return;
 		}
 		player.displayClientMessage(message, true);
-		player.playNotifySound(SoundInit.RITE_CANCEL.get(), SoundSource.PLAYERS, 0.35f, 1.25f);
+		player.playNotifySound(SoundInit.BLOOD_REFUSAL.get(), SoundSource.PLAYERS, 0.35f, 1.0f);
 		LAST_HINT_TICK.put(player.getUUID(), gameTime);
 	}
 

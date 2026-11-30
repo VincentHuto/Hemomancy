@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
@@ -13,7 +14,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -134,10 +134,10 @@ public class LivingAxeItem extends LivingToolItem {
 		if (stack.getItem() instanceof LivingAxeItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			if (!compound.getBoolean(TAG_STATE)) {
-				playerIn.playSound(SoundEvents.BEACON_ACTIVATE, 0.40f, 1F);
+				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_WAKE.get(), 0.40f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			} else {
-				playerIn.playSound(SoundEvents.BEACON_DEACTIVATE, 0.40f, 1F);
+				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_REST.get(), 0.40f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			}
 			stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));

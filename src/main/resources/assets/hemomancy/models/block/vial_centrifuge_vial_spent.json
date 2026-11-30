@@ -1,10 +1,10 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "scab": "hemomancy:block/blood_scorched_scab",
-  "vein": "hemomancy:block/hemorrhagic_crust"
+  "particle": "hemomancy:block/vial_centrifuge",
+  "atlas": "hemomancy:block/vial_centrifuge"
  },
  "elements": [
   {
@@ -22,57 +22,59 @@
    "faces": {
     "north": {
      "uv": [
-      11.6,
-      4.75,
-      12.4,
-      5.2
+      15.81563,
+      6.28437,
+      15.84063,
+      6.34062
      ],
-     "texture": "#scab"
-    },
-    "south": {
-     "uv": [
-      11.6,
-      4.75,
-      12.4,
-      5.2
-     ],
-     "texture": "#scab"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.6,
-      4.75,
-      8.4,
-      5.2
+      15.81563,
+      6.28437,
+      15.84063,
+      6.34062
      ],
-     "texture": "#scab"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.81563,
+      6.28437,
+      15.84063,
+      6.34062
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.6,
-      4.75,
-      8.4,
-      5.2
+      15.81563,
+      6.28437,
+      15.84063,
+      6.34062
      ],
-     "texture": "#scab"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      15.90938,
+      6.2625,
+      15.93438,
+      6.3625
      ],
-     "texture": "#scab"
+     "texture": "#atlas",
+     "rotation": 90
     },
     "down": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      0.03437,
+      6.6375,
+      0.05938,
+      6.7375
      ],
-     "texture": "#scab"
+     "texture": "#atlas",
+     "rotation": 270
     }
    }
   },
@@ -91,21 +93,21 @@
    "faces": {
     "east": {
      "uv": [
-      7.8,
-      2.45,
-      8.2,
-      4.75
+      12.63438,
+      3.16875,
+      12.64687,
+      3.45625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.8,
-      2.45,
-      8.2,
-      4.75
+      12.72813,
+      3.16875,
+      12.74062,
+      3.45625
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     }
    }
   }

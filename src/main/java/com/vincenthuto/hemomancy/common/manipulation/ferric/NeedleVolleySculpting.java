@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
@@ -280,7 +281,7 @@ public final class NeedleVolleySculpting implements VerbSculpting {
 			}
 		}
 		if (target != null) home(player, loosed, target);
-		level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
+		level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_BLOOD_NEEDLE_LANCE_VOLLEY.get(), SoundSource.PLAYERS, 0.6F, 1.0F);
 		return true;
 	}
 

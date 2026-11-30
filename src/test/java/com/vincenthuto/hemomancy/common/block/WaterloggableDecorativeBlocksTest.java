@@ -15,7 +15,7 @@ public final class WaterloggableDecorativeBlocksTest {
 			"suspended_vivianite", "blood_echo_inscription", "rite_fragment_inscription", "specimen_jar", "blood_crystal",
 			"pale_silver_bells", "iron_brazier", "sanguine_conduit", "mycelial_lantern", "morphling_cradle",
 			"mortal_display", "dictation_table", "mnemonic_reliquary", "ghastly_alembic", "pallid_retort", "gourd",
-			"scar_station", "morphling_incubator", "mycelial_crucible", "fungal_implantation_pylon", "vial_centrifuge",
+			"morphling_incubator", "mycelial_crucible", "fungal_implantation_pylon", "vial_centrifuge",
 			"scrying_podium", "scarlet_vanity", "unstained_podium", "semi_sentient_construct", "altar_of_cleansing",
 			"sanguine_monolith", "filler_block", "somatic_loom", "puppeteers_spindle", "fungal_podium", "covenant_throne",
 			"saint_sarcophagus", "dendritic_distributor");

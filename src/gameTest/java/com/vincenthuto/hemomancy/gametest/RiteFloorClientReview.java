@@ -176,7 +176,8 @@ public final class RiteFloorClientReview {
                 var player = server.getPlayerList().getPlayer(uuid);
                 var source = player.createCommandSourceStack().withPermission(4).withSuppressedOutput();
                 server.getCommands().performPrefixedCommand(source, "gamemode survival");
-                server.getCommands().performPrefixedCommand(source, "hemo degree set 8");
+                server.getCommands().performPrefixedCommand(source,
+                        "hemo degree set " + Integer.getInteger("hemomancy.riteFloorReviewDegree", 8));
             });
         } else if (tick == LIBER_OPEN) {
             var screen = new com.vincenthuto.hemomancy.client.screen.skilltree.harbinger.HarbingerProgressScreen();

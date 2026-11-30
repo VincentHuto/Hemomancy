@@ -326,7 +326,6 @@ public final class EntityRendererRegistrar {
     public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(BlockEntityInit.discovery_inscription.get(),
                 DiscoveryInscriptionBlockRenderer::new);
-        event.registerBlockEntityRenderer(BlockEntityInit.scar_station.get(), ScarStationRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.guy_stake.get(),
                 com.vincenthuto.hemomancy.client.render.tile.harbinger.decoration.GuyLineRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.ghastly_alembic.get(), GhastlyAlembicRenderer::new);

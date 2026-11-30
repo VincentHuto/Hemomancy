@@ -90,11 +90,11 @@ final class RecipeMapTracePlanTest {
 		assertEquals(4, deep.rings().size());
 		assertEquals(1, surface.connections().size());
 		assertEquals(1, deep.connections().stream().filter(connection -> !connection.hubStub()).count());
-		assertEquals(List.of(170, 220, 270, 320, 370),
+		assertEquals(List.of(70, 115, 160, 205, 250),
 				surface.rings().stream().map(RecipeMapTracePlan.Ring::radius).toList());
 		assertEquals(List.of(220, 270, 320, 370),
 				deep.rings().stream().map(RecipeMapTracePlan.Ring::radius).toList());
-		assertEquals(370.0, spokeEndRadius(layout, surface.spokes().getFirst()), 1.0);
+		assertEquals(250.0, spokeEndRadius(layout, surface.spokes().getFirst()), 1.0);
 		assertEquals(370.0, spokeEndRadius(layout, deep.spokes().getFirst()), 1.0);
 	}
 

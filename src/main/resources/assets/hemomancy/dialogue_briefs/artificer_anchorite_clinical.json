@@ -1,10 +1,14 @@
 {
  "hemomancy.anchorite.carve_reminder.line1": {
-  "about": "the Vein-Mason reminding the player that the scar pattern is not yet flesh, and telling them to carve it cell by cell at the Cerebral Scarring Station",
+  "about": "the Vein-Mason reminding the player the scar is still uncut, and to sneak and sit on the yard's Seat to reach their Chamber of Will",
   "tone": "austere, terse"
  },
  "hemomancy.anchorite.carve_reminder.line2": {
-  "about": "the Vein-Mason walking through carving: load the pattern, trace the purple stencil in red, carve (a rejected carving keeps work), then place the Scar in an empty lit Iron Brazier, light it with Blood Projection for 50 mL, and hold Blood Absorption to learn it for 100 mL, noting the old template alone will not teach it",
+  "about": "the Vein-Mason walking through the setup: the Spike into the Arbor cracks the sky; each layer's offering in a room Brazier, lit with Blood Projection for 50 mL; nothing burns until its layer closes; sneaking takes an offering back",
+  "tone": "flat, exacting"
+ },
+ "hemomancy.anchorite.carve_reminder.line3": {
+  "about": "the Vein-Mason walking through the cut: Scalpel in the main hand, pattern in the other, hold use on the crack; the sight goes to the brain; draw over the lit shape; 25 mL a finished layer, 5 mL a stray that closes; sneak to return; finished layers stay",
   "tone": "flat, exacting"
  },
  "hemomancy.anchorite.completed.line1": {
@@ -196,7 +200,11 @@
   "tone": "austere, quiet"
  },
  "hemomancy.anchorite.first_lesson.given.line2": {
-  "about": "the Vein-Mason ordering the first lesson steps: carve the Scar item, burn it, only then may the Effigy prepare a living motif, with a nearby Scarring Station allowed under watch for the first scar and the player's own built station required afterward",
+  "about": "the Vein-Mason saying to sneak and sit on the Seat by the Effigy, drive the Mind Spike into the Arbor once, and that the sky cracks and stays cracked",
+  "tone": "stern, procedural"
+ },
+ "hemomancy.anchorite.first_lesson.given.line3": {
+  "about": "the Vein-Mason saying to put an offering in each room Brazier by ordinary use, light it with Blood Projection for 50 mL, then hold the Scalpel on the crack with the pattern in the other hand and cut each shape in turn",
   "tone": "stern, procedural"
  },
  "hemomancy.anchorite.first_lesson.line1": {
@@ -204,15 +212,15 @@
   "tone": "austere, solemn"
  },
  "hemomancy.anchorite.first_lesson.line2": {
-  "about": "the Vein-Mason saying the player's strongest temper has chosen the first cut, and telling them to take its old Scar Pattern and carve it at the Cerebral Scarring Station",
+  "about": "the Vein-Mason handing over the strongest temper's old pattern and saying it is carved in the student's own Chamber of Will, reached by the Seat in the yard",
   "tone": "terse, directive"
  },
  "hemomancy.anchorite.first_lesson.line3": {
-  "about": "the Vein-Mason listing carving ingredients (blank plate, catalyst, knapper, pattern) and noting an empty lit Iron Brazier decides afterward whether the scar becomes memory",
+  "about": "the Vein-Mason listing the kit (a Mind Spike, an offering per layer, a Vivianite Scalpel if none is carried) and that each layer burns its offering as its cut closes",
   "tone": "clipped, instructive"
  },
  "hemomancy.anchorite.first_lesson.prompt": {
-  "about": "the Vein-Mason telling the player that their strongest temper sets the first cut, and to accept the pattern and carve it at the Scarring Station",
+  "about": "the Vein-Mason telling the player to take the pattern and carve it in the Chamber as told, without rushing the cut",
   "tone": "spare, directive"
  },
  "hemomancy.anchorite.inquiry.blank_memory.line1": {
@@ -223,21 +231,13 @@
   "about": "the Vein-Mason saying the Mnemonist's craft is instruction and theirs is tissue, and the two must agree",
   "tone": "terse, measured"
  },
- "hemomancy.anchorite.inquiry.blank_scar.line1": {
-  "about": "the Vein-Mason identifying a Blank Scar as tissue prepared to receive an authored pattern",
-  "tone": "flat, informative"
- },
- "hemomancy.anchorite.inquiry.blank_scar.line2": {
-  "about": "the Vein-Mason contrasting the Artificer, who reinforces what faces the world, with themself, who reinforces what must carry the current within",
-  "tone": "austere, measured"
- },
  "hemomancy.anchorite.inquiry.brazier.line1": {
-  "about": "the Vein-Mason saying the Iron Brazier either teaches a carved scar or commits an Effigy pattern",
+  "about": "the Vein-Mason saying the Brazier holds a layer's offering during a carve or commits an Effigy pattern",
   "tone": "flat, informative"
  },
  "hemomancy.anchorite.inquiry.brazier.line2": {
-  "about": "the Vein-Mason detailing Brazier use: place one offering with ordinary use, Blood Projection lights it for 50 mL, hold Blood Absorption until it dissolves, a carved Scar costs 100 mL to learn, a prepared Pattern 50 mL to commit, and sneaking retrieves the offering unburned",
-  "tone": "flat, exacting"
+  "about": "the Vein-Mason explaining: insert, light for 50 mL, a carve burns the lit offering as its layer closes, a prepared Pattern is committed by held Blood Absorption for 50 mL, sneak to retrieve",
+  "tone": "flat, informative"
  },
  "hemomancy.anchorite.inquiry.conductive_mark.line1": {
   "about": "the Vein-Mason describing Conductive Mark as Noetic, a projected instruction led by its primary temper",
@@ -248,7 +248,7 @@
   "tone": "terse, informative"
  },
  "hemomancy.anchorite.inquiry.effigy.line1": {
-  "about": "the Vein-Mason saying the Effigy prepares a set from scars already burned into memory",
+  "about": "the Vein-Mason saying the Effigy works with scars already carved into memory",
   "tone": "flat, informative"
  },
  "hemomancy.anchorite.inquiry.effigy.line2": {
@@ -263,8 +263,16 @@
   "about": "the Vein-Mason explaining that hovering a gauge section shows which Noetic and Thelemic routes burden it",
   "tone": "flat, informative"
  },
+ "hemomancy.anchorite.inquiry.mind_spike.line1": {
+  "about": "the Vein-Mason saying the Spike driven into the Arbor cracks the Chamber's sky, where every scar is cut",
+  "tone": "austere, measured"
+ },
+ "hemomancy.anchorite.inquiry.mind_spike.line2": {
+  "about": "the Vein-Mason saying one Spike serves a life, it stays in the trunk, and a lost one is replaced before it goes in",
+  "tone": "austere, measured"
+ },
  "hemomancy.anchorite.inquiry.pattern.line1": {
-  "about": "the Vein-Mason explaining that a Scar Pattern carries instruction, to be carved at the station, with learned scars arranged at the Effigy",
+  "about": "the Vein-Mason saying the Pattern is the drawing carved from, held in the off hand while cutting, and laid out at the Effigy once learned",
   "tone": "flat, informative"
  },
  "hemomancy.anchorite.inquiry.pattern.line2": {
@@ -287,13 +295,13 @@
   "about": "the Vein-Mason telling the player to use the Salve when one body section falls below Stable",
   "tone": "terse, directive"
  },
- "hemomancy.anchorite.inquiry.tier_one.line1": {
-  "about": "the Vein-Mason explaining that a first-tier pattern deepens one temper while active and can route a matching Noetic Memory",
+ "hemomancy.anchorite.inquiry.seat.line1": {
+  "about": "the Vein-Mason saying the Somnolent Seat, sat on sneaking, takes the student into their own Chamber with their pack",
   "tone": "flat, informative"
  },
- "hemomancy.anchorite.inquiry.tier_one.line2": {
-  "about": "the Vein-Mason explaining that routing through a first pattern eases strain by five percent, matching scars share one route, and only the strongest route applies",
-  "tone": "flat, exacting"
+ "hemomancy.anchorite.inquiry.seat.line2": {
+  "about": "the Vein-Mason saying a Seat visit has no time limit and ends at the paired Seat by the Arbor",
+  "tone": "flat, informative"
  },
  "hemomancy.anchorite.inquiry.venous_basin.line1": {
   "about": "the Vein-Mason identifying a Venous Basin as a bowl of real blood whose gutters carry it to what they end at",
@@ -312,7 +320,7 @@
   "tone": "austere, measured"
  },
  "hemomancy.anchorite.loadout_reminder.line2": {
-  "about": "the Vein-Mason directing the player to place the prepared Scar Pattern in an empty lit Iron Brazier, light it with Blood Projection for 50 mL, hold Blood Absorption, and noting that committing costs 50 mL, changes the active cerebral loadout, and needs no relearning of the scar",
+  "about": "the Vein-Mason sending the player back to the Brazier for the commit: prepared Pattern in an empty, lit Iron Brazier, lit with Blood Projection for 50 mL, held Blood Absorption for 50 mL, nothing learned",
   "tone": "flat, exacting"
  },
  "hemomancy.anchorite.locked.line1": {
@@ -342,6 +350,10 @@
  "hemomancy.anchorite.replace_pattern.prompt": {
   "about": "the Vein-Mason offering to replace the last pattern they gave, but only if the player lost it",
   "tone": "terse, wary"
+ },
+ "hemomancy.anchorite.replace_spike.prompt": {
+  "about": "the Vein-Mason asking whether the Spike was lost before it went in, offering one more and telling them to keep it closer",
+  "tone": "dry, terse"
  },
  "hemomancy.anchorite.reward.claimed.line1": {
   "about": "the Vein-Mason saying the next pattern is the player's, to be carved only when the body can afford another instruction",
@@ -1395,6 +1407,10 @@
   "about": "asking the Vein-Mason to replace a pattern the player lost",
   "tone": "sheepish, plain"
  },
+ "hemomancy.dialogue.anchorite.option.replace_spike": {
+  "about": "the player asking the Vein-Mason to replace a lost Mind Spike",
+  "tone": "earnest, deferential"
+ },
  "hemomancy.dialogue.artificer.option.armature_hint": {
   "about": "asking the Artificer when armor-work begins",
   "tone": "curious, plain"
@@ -1692,11 +1708,11 @@
   "tone": "gruff, brief"
  },
  "hemomancy.dialogue.event.anchorite_d5_reward": {
-  "about": "narration of the Vein-Mason supplying a tier-two pattern, a Blank Scar, a catalyst and four Runic Motifs",
+  "about": "narration of the Vein-Mason handing over a tier-two pattern, its catalyst and four Runic Motifs",
   "tone": "plain narration"
  },
  "hemomancy.dialogue.event.anchorite_d6_reward": {
-  "about": "narration of the Vein-Mason supplying a tier-three pattern, Blank Scar, catalyst and eight Runic Motifs, with a note that Deep Inscription is still needed to carve it",
+  "about": "narration of the Vein-Mason handing over a tier-three pattern, its catalyst and eight Runic Motifs, noting carving still takes Deep Inscription",
   "tone": "plain narration"
  },
  "hemomancy.dialogue.event.anchorite_diagnosis": {
@@ -1852,7 +1868,7 @@
   "tone": "plain narration"
  },
  "hemomancy.dialogue.event.vein_mason_reward_claimed": {
-  "about": "narration of the Vein-Mason giving the player a second pattern, a blank scar, its catalyst and fresh Motif Paper",
+  "about": "narration of the Vein-Mason giving the player a second pattern, its catalyst and fresh Motif Paper",
   "tone": "plain narration"
  },
  "hemomancy.dialogue.event.vein_mason_reward_known": {
@@ -1861,6 +1877,22 @@
  },
  "hemomancy.dialogue.event.vein_mason_reward_unready": {
   "about": "narration noting the Vein-Mason waits for the player to commit their first loadout",
+  "tone": "plain narration"
+ },
+ "hemomancy.dialogue.event.vein_mason_spike_cracked": {
+  "about": "narration that the sky is already cracked, so the Vein-Mason cuts no other Mind Spike",
+  "tone": "plain narration"
+ },
+ "hemomancy.dialogue.event.vein_mason_spike_replaced": {
+  "about": "narration of the Vein-Mason giving the player another Mind Spike",
+  "tone": "plain narration"
+ },
+ "hemomancy.dialogue.event.vein_mason_spike_unearned": {
+  "about": "narration that the Vein-Mason has given no Mind Spike to replace",
+  "tone": "plain narration"
+ },
+ "hemomancy.dialogue.event.vein_mason_spike_unneeded": {
+  "about": "narration that the Vein-Mason cuts no other Mind Spike while one is carried or owed",
   "tone": "plain narration"
  },
  "hemomancy.dialogue.event.vein_mason_unready": {

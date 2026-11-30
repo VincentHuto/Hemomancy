@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.entity.PossessionEchoEntity;
 import com.vincenthuto.hemomancy.common.entity.utility.HumanitySpriteEntity;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.util.AttributeModifiers;
 import com.vincenthuto.hemomancy.common.util.FlightArbiter;
@@ -24,7 +25,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -202,6 +202,7 @@ public final class PossessionService {
 		caster.refreshDimensions();
 		makeRoom(gardens, caster);
 		HemoCapabilityAccess.getPossession(caster).sync(caster, true);
+		gardens.playSound(null, caster.blockPosition(), SoundInit.POSSESSION_ENTER.get(), SoundSource.PLAYERS, 1f, 1.0f);
 		caster.displayClientMessage(Component.translatable("message.hemomancy.possession.begin")
 				.withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), false);
 		return true;
@@ -284,9 +285,9 @@ public final class PossessionService {
 		possession.sync(player, true);
 		if (!staged) {
 			home.sendParticles(HemoParticleData.glow(SHADOW), back.x, back.y + 1.0, back.z, 24, 0.3, 0.6, 0.3, 0.02);
-			home.playSound(null, BlockPos.containing(back), SoundEvents.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 1f,
-					broken ? 0.5f : 0.9f);
 		}
+		home.playSound(null, BlockPos.containing(back), SoundInit.POSSESSION_RETURN.get(), SoundSource.PLAYERS, 1f,
+				broken ? 0.6f : 1.0f);
 		if (broken) {
 			player.addEffect(new MobEffectInstance(EffectInit.mind_broken, mindBrokenTicks, 0, false, true, true));
 			player.displayClientMessage(Component.translatable("message.hemomancy.possession.broken")

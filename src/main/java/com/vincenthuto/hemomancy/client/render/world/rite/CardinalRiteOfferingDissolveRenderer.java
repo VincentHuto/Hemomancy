@@ -3,8 +3,10 @@ package com.vincenthuto.hemomancy.client.render.world.rite;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
+import com.vincenthuto.hemomancy.client.render.world.ItemBreakFragments;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState.RiteEvent;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteEventKind;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -14,7 +16,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
@@ -96,8 +97,7 @@ public final class CardinalRiteOfferingDissolveRenderer {
 			double time, float partialTick) {
 		boolean any = false;
 		org.joml.Quaternionf facing = mc.gameRenderer.getMainCamera().rotation();
-		var consumer = buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(
-				net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS));
+		var consumer = buffers.getBuffer(ItemBreakFragments.TYPE);
 		for (RiteEvent event : CardinalRiteEventClientState.all()) {
 			if (event.kind() != CardinalRiteEventKind.OFFERING_DISSOLVED || event.points().size() < 2
 					|| event.item().isEmpty()) continue;
@@ -125,28 +125,11 @@ public final class CardinalRiteOfferingDissolveRenderer {
 				// Like vanilla's crumbs: a random quarter of the sprite, sized a little differently each.
 				float uo = pick.nextFloat() * 3.0F, vo = pick.nextFloat() * 3.0F;
 				float half = size * (0.7F + 0.6F * pick.nextFloat());
-				crumb(poseStack, consumer, facing, at.subtract(camera), half,
-						sprite.getU((uo + 1.0F) / 4.0F), sprite.getU(uo / 4.0F),
-						sprite.getV(vo / 4.0F), sprite.getV((vo + 1.0F) / 4.0F));
+				ItemBreakFragments.draw(poseStack.last(), consumer, facing, at.subtract(camera), half, sprite, uo, vo);
 				any = true;
 			}
 		}
 		return any;
-	}
-
-	/** One camera-facing crumb quad at {@code at} (relative to the camera). */
-	private static void crumb(PoseStack poseStack, com.mojang.blaze3d.vertex.VertexConsumer consumer,
-			org.joml.Quaternionf facing, Vec3 at, float half, float u0, float u1, float v0, float v1) {
-		var pose = poseStack.last();
-		org.joml.Vector3f[] corners = {new org.joml.Vector3f(-1, -1, 0), new org.joml.Vector3f(-1, 1, 0),
-				new org.joml.Vector3f(1, 1, 0), new org.joml.Vector3f(1, -1, 0)};
-		float[][] uv = {{u1, v1}, {u1, v0}, {u0, v0}, {u0, v1}};
-		for (int k = 0; k < 4; k++) {
-			org.joml.Vector3f corner = corners[k].rotate(facing).mul(half).add((float) at.x, (float) at.y, (float) at.z);
-			consumer.addVertex(pose, corner.x(), corner.y(), corner.z()).setColor(255, 255, 255, 255)
-					.setUv(uv[k][0], uv[k][1]).setOverlay(OverlayTexture.NO_OVERLAY)
-					.setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F);
-		}
 	}
 
 	/** The daemon that broke this offering: the one nearest where it hung over the brazier. */
@@ -173,7 +156,7 @@ public final class CardinalRiteOfferingDissolveRenderer {
 			level.addParticle(HemoParticleData.bloodCell(BLOOD), at.x + (random.nextDouble() - 0.5D) * 0.3D, at.y,
 					at.z + (random.nextDouble() - 0.5D) * 0.3D, toward.x, toward.y, toward.z);
 		}
-		level.playLocalSound(at.x, at.y, at.z, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.9F,
-				0.8F + random.nextFloat() * 0.3F, false);
+		level.playLocalSound(at.x, at.y, at.z, SoundInit.RITE_OFFERING_DISSOLVE.get(), SoundSource.BLOCKS, 0.9F,
+				0.85F + random.nextFloat() * 0.3F, false);
 	}
 }

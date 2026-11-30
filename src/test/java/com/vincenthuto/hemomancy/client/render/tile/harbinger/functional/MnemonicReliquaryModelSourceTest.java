@@ -33,7 +33,7 @@ class MnemonicReliquaryModelSourceTest {
     @Test void bodyLidAndRelicAreAuthoredModels() throws IOException {
         String body = read(MODELS.resolve("mnemonic_reliquary.json"));
         assertFalse(body.contains("cube_all"), "the body should be the authored casket, not a placeholder cube");
-        for (String part : List.of("window_grille", "cushion", "hinge_knuckle"))
+        for (String part : List.of("Bone grille bar 1", "Burgundy relic cushion", "Left fixed hinge leaf"))
             assertTrue(body.contains("\"name\": \"" + part + "\""), part);
         assertTrue(Files.isRegularFile(ASSETS.resolve("textures/block/mnemonic_reliquary.png")));
 
@@ -52,7 +52,7 @@ class MnemonicReliquaryModelSourceTest {
     @Test void itemShowsTheClosedCasketAsABlockModel() throws IOException {
         String item = read(ASSETS.resolve("models/item/mnemonic_reliquary.json"));
         assertFalse(item.contains("builtin/entity"), "the item should no longer need a BEWLR");
-        for (String part : List.of("window_grille", "ridge_beam", "brain_left"))
+        for (String part : List.of("Bone grille bar 1", "Hematic iron ridge", "Left memory lobe"))
             assertTrue(item.contains("\"name\": \"" + part + "\""), "item should include " + part);
     }
 

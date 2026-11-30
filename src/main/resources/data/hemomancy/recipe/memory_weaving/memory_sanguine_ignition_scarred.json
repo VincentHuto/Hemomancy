@@ -2,7 +2,7 @@
     "type":  "hemomancy:memory_weaving",
     "catalysts":  [
                       {
-                          "item":  "hemomancy:scar_phoenix"
+                          "item":  "minecraft:fire_charge"
                       }
                   ],
     "enzymes":  {

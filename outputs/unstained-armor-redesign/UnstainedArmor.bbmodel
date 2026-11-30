@@ -1,0 +1,7339 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "Unstained Armor",
+  "model_identifier": "unstained_armor",
+  "modded_entity_version": "1.17+",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    2,
+    3,
+    1
+  ],
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Hood crown fold",
+      "type": "cube",
+      "uuid": "3ed03d15-a6d8-529f-b666-e590d2ec07ee",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4,
+        32,
+        -4.75
+      ],
+      "to": [
+        4,
+        33,
+        4.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            78,
+            97,
+            87,
+            98
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            95,
+            97,
+            104,
+            98
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            87,
+            97,
+            95,
+            98
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            104,
+            97,
+            112,
+            98
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            95,
+            97,
+            87,
+            88
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            103,
+            88,
+            95,
+            97
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        78,
+        88
+      ]
+    },
+    {
+      "name": "Hood gathered ridge",
+      "type": "cube",
+      "uuid": "2cab362d-e89b-5c07-a0dd-56bbe6d6c026",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.5,
+        32.75,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        33.75,
+        4.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            111,
+            8,
+            112
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13,
+            111,
+            20,
+            112
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            8,
+            111,
+            13,
+            112
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            111,
+            25,
+            112
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13,
+            111,
+            8,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            104,
+            13,
+            111
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        104
+      ]
+    },
+    {
+      "name": "Forward cowl",
+      "type": "cube",
+      "uuid": "b61a4002-78e1-5376-9260-55aaedd38725",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        30.75,
+        -5.25
+      ],
+      "to": [
+        4.5,
+        32.75,
+        4.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            39,
+            98,
+            49,
+            100
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            98,
+            68,
+            100
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            49,
+            98,
+            58,
+            100
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            68,
+            98,
+            77,
+            100
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            98,
+            49,
+            88
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            67,
+            88,
+            58,
+            98
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        39,
+        88
+      ]
+    },
+    {
+      "name": "Hood fall behind neck",
+      "type": "cube",
+      "uuid": "6f5f9a56-c8d5-5eaa-9e2f-4c92013a8802",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        24.25,
+        3.75
+      ],
+      "to": [
+        4.5,
+        31.25,
+        4.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            26,
+            105,
+            27,
+            112
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            105,
+            37,
+            112
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            27,
+            105,
+            36,
+            112
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            105,
+            46,
+            112
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            105,
+            27,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            104,
+            36,
+            105
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        26,
+        104
+      ]
+    },
+    {
+      "name": "Back of crown",
+      "type": "cube",
+      "uuid": "177579d6-a0a8-5c0b-b67c-d8ddc3532131",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        27.25,
+        4.25
+      ],
+      "to": [
+        3.5,
+        32.25,
+        5.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            61,
+            105,
+            62,
+            110
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            69,
+            105,
+            70,
+            110
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            62,
+            105,
+            69,
+            110
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            105,
+            77,
+            110
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            69,
+            105,
+            62,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            76,
+            104,
+            69,
+            105
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        61,
+        104
+      ]
+    },
+    {
+      "name": "Fold across nape",
+      "type": "cube",
+      "uuid": "74c4923e-c5d9-576f-ab55-c83dc035f484",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4,
+        24,
+        4.25
+      ],
+      "to": [
+        4,
+        25,
+        5.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            51,
+            114,
+            52,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            114,
+            61,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            52,
+            114,
+            60,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            61,
+            114,
+            69,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            114,
+            52,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            68,
+            113,
+            60,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        51,
+        113
+      ]
+    },
+    {
+      "name": "Pale silver shield liner",
+      "type": "cube",
+      "uuid": "d14a0976-ad9a-5a9b-87ce-fcd975b05c47",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        30.25,
+        -5.5
+      ],
+      "to": [
+        3.5,
+        31.25,
+        -4.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            70,
+            114,
+            71,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            78,
+            114,
+            79,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            71,
+            114,
+            78,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            79,
+            114,
+            86,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            78,
+            114,
+            71,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            85,
+            113,
+            78,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        70,
+        113
+      ]
+    },
+    {
+      "name": "Main face shield",
+      "type": "cube",
+      "uuid": "a78de399-eaca-5b22-b966-ee200f342b87",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3,
+        26.5,
+        -5.25
+      ],
+      "to": [
+        3,
+        31.5,
+        -4.25
+      ],
+      "origin": [
+        0,
+        31,
+        -4.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            78,
+            105,
+            79,
+            110
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            105,
+            86,
+            110
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            79,
+            105,
+            85,
+            110
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            86,
+            105,
+            92,
+            110
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            85,
+            105,
+            79,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            91,
+            104,
+            85,
+            105
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        78,
+        104
+      ]
+    },
+    {
+      "name": "Lower glass taper",
+      "type": "cube",
+      "uuid": "94ef9bbb-4a69-5a76-b6c6-b297c078ed77",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2,
+        25,
+        -5.5
+      ],
+      "to": [
+        2,
+        27,
+        -4.5
+      ],
+      "origin": [
+        0,
+        31,
+        -4.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            20,
+            114,
+            21,
+            116
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            25,
+            114,
+            26,
+            116
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            21,
+            114,
+            25,
+            116
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            114,
+            30,
+            116
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            25,
+            114,
+            21,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            29,
+            113,
+            25,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        9,
+        0,
+        0
+      ],
+      "uv_offset": [
+        20,
+        113
+      ]
+    },
+    {
+      "name": "Lower shield seal",
+      "type": "cube",
+      "uuid": "32ebe033-717f-52f0-9eaf-30fe35bb71bf",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.5,
+        24.75,
+        -5.75
+      ],
+      "to": [
+        2.5,
+        25.75,
+        -4.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            87,
+            114,
+            88,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            93,
+            114,
+            94,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            88,
+            114,
+            93,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            94,
+            114,
+            99,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            93,
+            114,
+            88,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            98,
+            113,
+            93,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        87,
+        113
+      ]
+    },
+    {
+      "name": "Nose and mouth cup",
+      "type": "cube",
+      "uuid": "d9434a07-136b-554e-b036-ac373bd79426",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -1.5,
+        25.75,
+        -6
+      ],
+      "to": [
+        1.5,
+        28.75,
+        -5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            114,
+            2,
+            117
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            114,
+            6,
+            117
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            2,
+            114,
+            5,
+            117
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            114,
+            9,
+            117
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            114,
+            2,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8,
+            113,
+            5,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        113
+      ]
+    },
+    {
+      "name": "Lower filter housing",
+      "type": "cube",
+      "uuid": "300610ec-f766-5fb4-846f-05dca31c99f8",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2,
+        24.5,
+        -6.5
+      ],
+      "to": [
+        2,
+        26.5,
+        -5.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            31,
+            114,
+            32,
+            116
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            114,
+            37,
+            116
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            32,
+            114,
+            36,
+            116
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            114,
+            41,
+            116
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            114,
+            32,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40,
+            113,
+            36,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        31,
+        113
+      ]
+    },
+    {
+      "name": "Central censing cartridge",
+      "type": "cube",
+      "uuid": "35a42357-ae9d-584f-9823-12e55507d7bd",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -1.5,
+        24.75,
+        -7.25
+      ],
+      "to": [
+        1.5,
+        26.75,
+        -6.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            42,
+            114,
+            43,
+            116
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            114,
+            47,
+            116
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            43,
+            114,
+            46,
+            116
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            114,
+            50,
+            116
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46,
+            114,
+            43,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            49,
+            113,
+            46,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        42,
+        113
+      ]
+    },
+    {
+      "name": "Right hanging linen",
+      "type": "cube",
+      "uuid": "a682f15f-5362-5c1e-ae02-4e34af8cef59",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -5.25,
+        24.75,
+        -3.75
+      ],
+      "to": [
+        -4.25,
+        31.75,
+        4.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            96,
+            9,
+            103
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            96,
+            18,
+            103
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            9,
+            96,
+            10,
+            103
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            96,
+            19,
+            103
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            96,
+            9,
+            88
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            88,
+            10,
+            96
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        88
+      ]
+    },
+    {
+      "name": "Right temple fold",
+      "type": "cube",
+      "uuid": "3e51c18f-a7f0-528e-90c2-642bf24cf6c8",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.75,
+        26.75,
+        -5
+      ],
+      "to": [
+        -3.75,
+        31.75,
+        -3
+      ],
+      "origin": [
+        -4.25,
+        30.75,
+        -4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            47,
+            106,
+            49,
+            111
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            106,
+            52,
+            111
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            49,
+            106,
+            50,
+            111
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            106,
+            53,
+            111
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            106,
+            49,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            104,
+            50,
+            106
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -11
+      ],
+      "uv_offset": [
+        47,
+        104
+      ]
+    },
+    {
+      "name": "Right hood lapel",
+      "type": "cube",
+      "uuid": "ae7bf32f-03b3-52c8-a228-aa4a350d3a2c",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -5.25,
+        23.75,
+        -3.75
+      ],
+      "to": [
+        -3.25,
+        26.75,
+        -1.75
+      ],
+      "origin": [
+        -4.25,
+        25.75,
+        -2.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            103,
+            106,
+            105,
+            109
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            107,
+            106,
+            109,
+            109
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            105,
+            106,
+            107,
+            109
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            109,
+            106,
+            111,
+            109
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            107,
+            106,
+            105,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            109,
+            104,
+            107,
+            106
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        13
+      ],
+      "uv_offset": [
+        103,
+        104
+      ]
+    },
+    {
+      "name": "Right swept glass",
+      "type": "cube",
+      "uuid": "c3a428cb-321f-5321-b8e8-4988df414313",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.75,
+        26.25,
+        -5.5
+      ],
+      "to": [
+        -2.75,
+        31.25,
+        -4.5
+      ],
+      "origin": [
+        -3,
+        31,
+        -4.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            93,
+            105,
+            94,
+            110
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            95,
+            105,
+            96,
+            110
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            94,
+            105,
+            95,
+            110
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            105,
+            97,
+            110
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            95,
+            105,
+            94,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            96,
+            104,
+            95,
+            105
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        9,
+        29,
+        0
+      ],
+      "uv_offset": [
+        93,
+        104
+      ]
+    },
+    {
+      "name": "Right lower rim stay",
+      "type": "cube",
+      "uuid": "f0f5843a-f5d7-555e-9e6b-8bdb019a5f45",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        24.75,
+        -5.75
+      ],
+      "to": [
+        -2.5,
+        27.75,
+        -4.75
+      ],
+      "origin": [
+        -3,
+        26.75,
+        -5.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            114,
+            11,
+            117
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            114,
+            13,
+            117
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            11,
+            114,
+            12,
+            117
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            114,
+            14,
+            117
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            114,
+            11,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            113,
+            12,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        22
+      ],
+      "uv_offset": [
+        10,
+        113
+      ]
+    },
+    {
+      "name": "Right air valve",
+      "type": "cube",
+      "uuid": "e75c8d7b-265f-5509-9d3d-9b235ece3d10",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.25,
+        25.5,
+        -5.75
+      ],
+      "to": [
+        -2.25,
+        26.5,
+        -4.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            100,
+            114,
+            101,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            102,
+            114,
+            103,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            101,
+            114,
+            102,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            103,
+            114,
+            104,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            102,
+            114,
+            101,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            103,
+            113,
+            102,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        100,
+        113
+      ]
+    },
+    {
+      "name": "Right nape socket",
+      "type": "cube",
+      "uuid": "66df40f7-a431-5ce7-bb51-da3e72c83cf0",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.25,
+        25,
+        4.75
+      ],
+      "to": [
+        -1.25,
+        26,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            105,
+            114,
+            106,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            107,
+            114,
+            108,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            106,
+            114,
+            107,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            108,
+            114,
+            109,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            107,
+            114,
+            106,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            108,
+            113,
+            107,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        105,
+        113
+      ]
+    },
+    {
+      "name": "Left hanging linen",
+      "type": "cube",
+      "uuid": "17c45790-fe5f-5f2c-8d14-4407501b8d52",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4.25,
+        24.75,
+        -3.75
+      ],
+      "to": [
+        5.25,
+        31.75,
+        4.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            20,
+            96,
+            28,
+            103
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29,
+            96,
+            37,
+            103
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            28,
+            96,
+            29,
+            103
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            96,
+            38,
+            103
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29,
+            96,
+            28,
+            88
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            88,
+            29,
+            96
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        20,
+        88
+      ]
+    },
+    {
+      "name": "Left temple fold",
+      "type": "cube",
+      "uuid": "770ba760-d3d6-55b6-93e8-f708d0c23378",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.75,
+        26.75,
+        -5
+      ],
+      "to": [
+        4.75,
+        31.75,
+        -3
+      ],
+      "origin": [
+        4.25,
+        30.75,
+        -4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            54,
+            106,
+            56,
+            111
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            57,
+            106,
+            59,
+            111
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            56,
+            106,
+            57,
+            111
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            106,
+            60,
+            111
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            57,
+            106,
+            56,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58,
+            104,
+            57,
+            106
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        11
+      ],
+      "uv_offset": [
+        54,
+        104
+      ]
+    },
+    {
+      "name": "Left hood lapel",
+      "type": "cube",
+      "uuid": "72c40e87-ee08-552d-8188-62a7bd07fa49",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.25,
+        23.75,
+        -3.75
+      ],
+      "to": [
+        5.25,
+        26.75,
+        -1.75
+      ],
+      "origin": [
+        4.25,
+        25.75,
+        -2.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            112,
+            106,
+            114,
+            109
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            116,
+            106,
+            118,
+            109
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            114,
+            106,
+            116,
+            109
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            118,
+            106,
+            120,
+            109
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            116,
+            106,
+            114,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            118,
+            104,
+            116,
+            106
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -13
+      ],
+      "uv_offset": [
+        112,
+        104
+      ]
+    },
+    {
+      "name": "Left swept glass",
+      "type": "cube",
+      "uuid": "b548620d-920f-57ff-b5c7-0ce9e955c0d0",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        2.75,
+        26.25,
+        -5.5
+      ],
+      "to": [
+        3.75,
+        31.25,
+        -4.5
+      ],
+      "origin": [
+        3,
+        31,
+        -4.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            98,
+            105,
+            99,
+            110
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            100,
+            105,
+            101,
+            110
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            99,
+            105,
+            100,
+            110
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            101,
+            105,
+            102,
+            110
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            100,
+            105,
+            99,
+            104
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            101,
+            104,
+            100,
+            105
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        9,
+        -29,
+        0
+      ],
+      "uv_offset": [
+        98,
+        104
+      ]
+    },
+    {
+      "name": "Left lower rim stay",
+      "type": "cube",
+      "uuid": "163e5692-6c2e-5816-8123-6101d9002ea3",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        2.5,
+        24.75,
+        -5.75
+      ],
+      "to": [
+        3.5,
+        27.75,
+        -4.75
+      ],
+      "origin": [
+        3,
+        26.75,
+        -5.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15,
+            114,
+            16,
+            117
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            114,
+            18,
+            117
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            16,
+            114,
+            17,
+            117
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            114,
+            19,
+            117
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            114,
+            16,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            113,
+            17,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -22
+      ],
+      "uv_offset": [
+        15,
+        113
+      ]
+    },
+    {
+      "name": "Left air valve",
+      "type": "cube",
+      "uuid": "815b07fc-b6a1-5b53-8886-2022f18fe1b2",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        2.25,
+        25.5,
+        -5.75
+      ],
+      "to": [
+        3.25,
+        26.5,
+        -4.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            110,
+            114,
+            111,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            112,
+            114,
+            113,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            111,
+            114,
+            112,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            113,
+            114,
+            114,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            112,
+            114,
+            111,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            113,
+            113,
+            112,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        110,
+        113
+      ]
+    },
+    {
+      "name": "Left nape socket",
+      "type": "cube",
+      "uuid": "575df156-86a0-585e-9d27-6ba1ad83da2f",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        1.25,
+        25,
+        4.75
+      ],
+      "to": [
+        2.25,
+        26,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            115,
+            114,
+            116,
+            115
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            117,
+            114,
+            118,
+            115
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            116,
+            114,
+            117,
+            115
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            118,
+            114,
+            119,
+            115
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            117,
+            114,
+            116,
+            113
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            118,
+            113,
+            117,
+            114
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        115,
+        113
+      ]
+    },
+    {
+      "name": "Linen foundation",
+      "type": "cube",
+      "uuid": "ddf35d5b-144f-5cc0-9423-f1f54354706e",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        12.25,
+        -2
+      ],
+      "to": [
+        3.5,
+        23.25,
+        2
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            5,
+            5,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            5,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5,
+            5,
+            12,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            5,
+            23,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            5,
+            5,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            1,
+            12,
+            5
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Lacquered breastplate",
+      "type": "cube",
+      "uuid": "04a43951-8431-5b99-a8ec-52dabb1549d9",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4,
+        16,
+        -3.25
+      ],
+      "to": [
+        4,
+        24,
+        -1.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            68,
+            19,
+            70,
+            27
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            78,
+            19,
+            80,
+            27
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            70,
+            19,
+            78,
+            27
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            80,
+            19,
+            88,
+            27
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            78,
+            19,
+            70,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86,
+            17,
+            78,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        68,
+        17
+      ]
+    },
+    {
+      "name": "Backplate",
+      "type": "cube",
+      "uuid": "176670ef-5371-5e22-91e0-7dec3b6f66e7",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4,
+        16,
+        1.25
+      ],
+      "to": [
+        4,
+        24,
+        3.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            89,
+            19,
+            91,
+            27
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            99,
+            19,
+            101,
+            27
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            91,
+            19,
+            99,
+            27
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            101,
+            19,
+            109,
+            27
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            99,
+            19,
+            91,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            107,
+            17,
+            99,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        89,
+        17
+      ]
+    },
+    {
+      "name": "Upper waist lame",
+      "type": "cube",
+      "uuid": "054ef3ff-5ed1-5eab-ba9f-6e1b58845dc0",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.75,
+        14.75,
+        -3
+      ],
+      "to": [
+        4.25,
+        16.75,
+        2
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            47,
+            55,
+            52,
+            57
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            55,
+            65,
+            57
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            52,
+            55,
+            60,
+            57
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            65,
+            55,
+            73,
+            57
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            55,
+            52,
+            50
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            68,
+            50,
+            60,
+            55
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        47,
+        50
+      ]
+    },
+    {
+      "name": "Lower waist lame",
+      "type": "cube",
+      "uuid": "ca2b0bb8-c938-5ff7-82c1-6f4c85d16e6f",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.25,
+        13.5,
+        -2.5
+      ],
+      "to": [
+        3.75,
+        15.5,
+        2.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            74,
+            55,
+            79,
+            57
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            87,
+            55,
+            92,
+            57
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            79,
+            55,
+            87,
+            57
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            92,
+            55,
+            100,
+            57
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            87,
+            55,
+            79,
+            50
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            95,
+            50,
+            87,
+            55
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        74,
+        50
+      ]
+    },
+    {
+      "name": "Cape mantle",
+      "type": "cube",
+      "uuid": "37978ffb-b128-5d77-84fa-026fb6dd5f2c",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        14.5,
+        2.75
+      ],
+      "to": [
+        4.5,
+        23.5,
+        3.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            31,
+            2,
+            40
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            31,
+            12,
+            40
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            2,
+            31,
+            11,
+            40
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            31,
+            21,
+            40
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            31,
+            2,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            30,
+            11,
+            31
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        30
+      ]
+    },
+    {
+      "name": "Hanging robe cloth",
+      "type": "cube",
+      "uuid": "47e0f003-2f87-5a64-ac9b-00c6db0d46af",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        3.5,
+        3.25
+      ],
+      "to": [
+        4.5,
+        14.5,
+        4.25
+      ],
+      "origin": [
+        0,
+        14.5,
+        3.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            96,
+            2,
+            97,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            106,
+            2,
+            107,
+            13
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            97,
+            2,
+            106,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            107,
+            2,
+            116,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            106,
+            2,
+            97,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            115,
+            1,
+            106,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        -7,
+        0,
+        0
+      ],
+      "uv_offset": [
+        96,
+        1
+      ]
+    },
+    {
+      "name": "Rebreather harness",
+      "type": "cube",
+      "uuid": "bb34cd5a-1441-5227-ba41-9e4007e5209f",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        16,
+        3.5
+      ],
+      "to": [
+        3.5,
+        22,
+        4.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            60,
+            60,
+            61,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            68,
+            60,
+            69,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            61,
+            60,
+            68,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            69,
+            60,
+            76,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            68,
+            60,
+            61,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            75,
+            59,
+            68,
+            60
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        60,
+        59
+      ]
+    },
+    {
+      "name": "Copper-salt scrubber",
+      "type": "cube",
+      "uuid": "96ebc467-02d0-5695-8298-311c724097eb",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -0.5,
+        16.5,
+        4.25
+      ],
+      "to": [
+        0.5,
+        20.5,
+        5.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            33,
+            75,
+            34,
+            79
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            75,
+            36,
+            79
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            34,
+            75,
+            35,
+            79
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            75,
+            37,
+            79
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            75,
+            34,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            74,
+            35,
+            75
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        33,
+        74
+      ]
+    },
+    {
+      "name": "Right still-water vessel",
+      "type": "cube",
+      "uuid": "e208a98f-50e5-5889-9cda-6daba02b05f9",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.75,
+        16.25,
+        4.25
+      ],
+      "to": [
+        -0.75,
+        20.25,
+        6.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            105,
+            69,
+            107,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            109,
+            69,
+            111,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            107,
+            69,
+            109,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            111,
+            69,
+            113,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            109,
+            69,
+            107,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            111,
+            67,
+            109,
+            69
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        105,
+        67
+      ]
+    },
+    {
+      "name": "Right bottle shoulder",
+      "type": "cube",
+      "uuid": "2bef7df6-9f57-577e-9160-1f38e4f1f6e6",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.5,
+        20.25,
+        4.5
+      ],
+      "to": [
+        -0.5,
+        21.25,
+        5.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            100,
+            82,
+            101,
+            83
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            103,
+            82,
+            104,
+            83
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            101,
+            82,
+            103,
+            83
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            104,
+            82,
+            106,
+            83
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            103,
+            82,
+            101,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            105,
+            81,
+            103,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        100,
+        81
+      ]
+    },
+    {
+      "name": "Right tie strap",
+      "type": "cube",
+      "uuid": "8020cffc-5dc5-5db8-8322-23746d3130c4",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.0,
+        17,
+        4.5
+      ],
+      "to": [
+        0.0,
+        18,
+        6.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            110,
+            76,
+            112,
+            77
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            115,
+            76,
+            117,
+            77
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            112,
+            76,
+            115,
+            77
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            117,
+            76,
+            120,
+            77
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            115,
+            76,
+            112,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            118,
+            74,
+            115,
+            76
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        110,
+        74
+      ]
+    },
+    {
+      "name": "Right hose collar",
+      "type": "cube",
+      "uuid": "ac222168-69dc-5bb3-96c6-2f1b5c52dbcd",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.25,
+        21,
+        4.75
+      ],
+      "to": [
+        -1.25,
+        22,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6,
+            86,
+            7,
+            87
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8,
+            86,
+            9,
+            87
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            7,
+            86,
+            8,
+            87
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9,
+            86,
+            10,
+            87
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8,
+            86,
+            7,
+            85
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            85,
+            8,
+            86
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        6,
+        85
+      ]
+    },
+    {
+      "name": "Right nape hose",
+      "type": "cube",
+      "uuid": "1e5561f1-4dd0-527a-a653-22774d89ea95",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2.25,
+        22,
+        4.75
+      ],
+      "to": [
+        -1.25,
+        25,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            83,
+            75,
+            84,
+            78
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            75,
+            86,
+            78
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            84,
+            75,
+            85,
+            78
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            86,
+            75,
+            87,
+            78
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            85,
+            75,
+            84,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86,
+            74,
+            85,
+            75
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        83,
+        74
+      ]
+    },
+    {
+      "name": "Folded linen sleeve",
+      "type": "cube",
+      "uuid": "ae87470f-d997-5ca9-bc70-1483871d5c9f",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -8,
+        12.5,
+        -2
+      ],
+      "to": [
+        -4,
+        23.5,
+        2
+      ],
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            24,
+            5,
+            28,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            5,
+            36,
+            16
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            28,
+            5,
+            32,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            5,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            5,
+            28,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            1,
+            32,
+            5
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        24,
+        1
+      ]
+    },
+    {
+      "name": "Rounded pauldron crown",
+      "type": "cube",
+      "uuid": "f377b672-1d53-5061-adec-a46ab8719aba",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -7.75,
+        23.0,
+        -2.25
+      ],
+      "to": [
+        -4.75,
+        24.0,
+        2.75
+      ],
+      "origin": [
+        -5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            58,
+            72,
+            63,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            66,
+            72,
+            71,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            63,
+            72,
+            66,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            72,
+            74,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            66,
+            72,
+            63,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            69,
+            67,
+            66,
+            72
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        3
+      ],
+      "uv_offset": [
+        58,
+        67
+      ]
+    },
+    {
+      "name": "Lacquered shoulder cap",
+      "type": "cube",
+      "uuid": "3b2cf29b-8686-531c-8a81-f38a22eab754",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -8.75,
+        21.25,
+        -2.75
+      ],
+      "to": [
+        -3.75,
+        23.25,
+        3.25
+      ],
+      "origin": [
+        -5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            47,
+            7,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            47,
+            18,
+            49
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            7,
+            47,
+            12,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            47,
+            23,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            47,
+            7,
+            41
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17,
+            41,
+            12,
+            47
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        3
+      ],
+      "uv_offset": [
+        1,
+        41
+      ]
+    },
+    {
+      "name": "Lower shoulder lame",
+      "type": "cube",
+      "uuid": "6fe4a45a-3cda-5203-a78b-2b7bd611475f",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -8.25,
+        20.5,
+        -2.25
+      ],
+      "to": [
+        -4.25,
+        21.5,
+        2.75
+      ],
+      "origin": [
+        -5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            95,
+            64,
+            100,
+            65
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            104,
+            64,
+            109,
+            65
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            100,
+            64,
+            104,
+            65
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            109,
+            64,
+            113,
+            65
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            104,
+            64,
+            100,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            108,
+            59,
+            104,
+            64
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        3
+      ],
+      "uv_offset": [
+        95,
+        59
+      ]
+    },
+    {
+      "name": "Vambrace",
+      "type": "cube",
+      "uuid": "77261d56-7197-5932-a929-70a8052bbeff",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -8.25,
+        13.75,
+        -2.75
+      ],
+      "to": [
+        -4.25,
+        18.75,
+        2.25
+      ],
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            22,
+            35,
+            27,
+            40
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            35,
+            36,
+            40
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            27,
+            35,
+            31,
+            40
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            35,
+            40,
+            40
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31,
+            35,
+            27,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            30,
+            31,
+            35
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        22,
+        30
+      ]
+    },
+    {
+      "name": "Wrist seal",
+      "type": "cube",
+      "uuid": "dda7d37a-ed74-57f7-aab9-37a7b9c1bb80",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -8.5,
+        12.5,
+        -2.5
+      ],
+      "to": [
+        -4.5,
+        13.5,
+        2.5
+      ],
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            72,
+            6,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            72,
+            15,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            6,
+            72,
+            10,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            72,
+            19,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            72,
+            6,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            67,
+            10,
+            72
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        67
+      ]
+    },
+    {
+      "name": "Left still-water vessel",
+      "type": "cube",
+      "uuid": "a67ecbee-627b-5265-827e-2207297b5793",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.75,
+        16.25,
+        4.25
+      ],
+      "to": [
+        2.75,
+        20.25,
+        6.25
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            114,
+            69,
+            116,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            118,
+            69,
+            120,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            116,
+            69,
+            118,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            120,
+            69,
+            122,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            118,
+            69,
+            116,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            120,
+            67,
+            118,
+            69
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        114,
+        67
+      ]
+    },
+    {
+      "name": "Left bottle shoulder",
+      "type": "cube",
+      "uuid": "8a344082-524d-53e4-8abb-bcd1aebbc6cd",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        1.0,
+        20.25,
+        4.5
+      ],
+      "to": [
+        3.0,
+        21.25,
+        5.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            107,
+            82,
+            108,
+            83
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            110,
+            82,
+            111,
+            83
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            108,
+            82,
+            110,
+            83
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            111,
+            82,
+            113,
+            83
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            110,
+            82,
+            108,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            112,
+            81,
+            110,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        107,
+        81
+      ]
+    },
+    {
+      "name": "Left tie strap",
+      "type": "cube",
+      "uuid": "15c605a5-13a1-5890-935b-0bc3b230720b",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.5,
+        17,
+        4.5
+      ],
+      "to": [
+        3.5,
+        18,
+        6.5
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            83,
+            3,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            83,
+            8,
+            84
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            3,
+            83,
+            6,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8,
+            83,
+            11,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            83,
+            3,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            81,
+            6,
+            83
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        81
+      ]
+    },
+    {
+      "name": "Left hose collar",
+      "type": "cube",
+      "uuid": "04a1d9a3-2905-506c-9d3d-e8af1e773078",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        1.25,
+        21,
+        4.75
+      ],
+      "to": [
+        2.25,
+        22,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11,
+            86,
+            12,
+            87
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13,
+            86,
+            14,
+            87
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            12,
+            86,
+            13,
+            87
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            86,
+            15,
+            87
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            13,
+            86,
+            12,
+            85
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            85,
+            13,
+            86
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        11,
+        85
+      ]
+    },
+    {
+      "name": "Left nape hose",
+      "type": "cube",
+      "uuid": "6f494a79-dbee-5100-a432-e2cf7c4db9c9",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        1.25,
+        22,
+        4.75
+      ],
+      "to": [
+        2.25,
+        25,
+        5.75
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            88,
+            75,
+            89,
+            78
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            90,
+            75,
+            91,
+            78
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            89,
+            75,
+            90,
+            78
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            91,
+            75,
+            92,
+            78
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            90,
+            75,
+            89,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            91,
+            74,
+            90,
+            75
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        88,
+        74
+      ]
+    },
+    {
+      "name": "Folded linen sleeve",
+      "type": "cube",
+      "uuid": "49fbbf9a-e11b-551d-b9f4-1cee496c8d58",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4,
+        12.5,
+        -2
+      ],
+      "to": [
+        8,
+        23.5,
+        2
+      ],
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            41,
+            5,
+            45,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            5,
+            53,
+            16
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            45,
+            5,
+            49,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            5,
+            57,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49,
+            5,
+            45,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            1,
+            49,
+            5
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        41,
+        1
+      ]
+    },
+    {
+      "name": "Rounded pauldron crown",
+      "type": "cube",
+      "uuid": "f201570e-13ac-5146-8c79-62542effc474",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4.75,
+        23.0,
+        -2.25
+      ],
+      "to": [
+        7.75,
+        24.0,
+        2.75
+      ],
+      "origin": [
+        5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            75,
+            72,
+            80,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            83,
+            72,
+            88,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            80,
+            72,
+            83,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            88,
+            72,
+            91,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            83,
+            72,
+            80,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86,
+            67,
+            83,
+            72
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "uv_offset": [
+        75,
+        67
+      ]
+    },
+    {
+      "name": "Lacquered shoulder cap",
+      "type": "cube",
+      "uuid": "3a3264cf-a11c-5e5b-b229-9610b54b8af1",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.75,
+        21.25,
+        -2.75
+      ],
+      "to": [
+        8.75,
+        23.25,
+        3.25
+      ],
+      "origin": [
+        5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            24,
+            47,
+            30,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            47,
+            41,
+            49
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            30,
+            47,
+            35,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41,
+            47,
+            46,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            47,
+            30,
+            41
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40,
+            41,
+            35,
+            47
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "uv_offset": [
+        24,
+        41
+      ]
+    },
+    {
+      "name": "Lower shoulder lame",
+      "type": "cube",
+      "uuid": "a99e5b18-5b85-5d18-aabb-f5b7a27e42d6",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4.25,
+        20.5,
+        -2.25
+      ],
+      "to": [
+        8.25,
+        21.5,
+        2.75
+      ],
+      "origin": [
+        5,
+        23,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            20,
+            72,
+            25,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29,
+            72,
+            34,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            25,
+            72,
+            29,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34,
+            72,
+            38,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            29,
+            72,
+            25,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33,
+            67,
+            29,
+            72
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -3
+      ],
+      "uv_offset": [
+        20,
+        67
+      ]
+    },
+    {
+      "name": "Vambrace",
+      "type": "cube",
+      "uuid": "40b97a5f-59f2-5785-8411-1c94adccdbff",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4.25,
+        13.75,
+        -2.75
+      ],
+      "to": [
+        8.25,
+        18.75,
+        2.25
+      ],
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            41,
+            35,
+            46,
+            40
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            35,
+            55,
+            40
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            46,
+            35,
+            50,
+            40
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            35,
+            59,
+            40
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            35,
+            46,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            30,
+            50,
+            35
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        41,
+        30
+      ]
+    },
+    {
+      "name": "Wrist seal",
+      "type": "cube",
+      "uuid": "a406410f-6313-5c26-bcfa-4759769d9ae9",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        4.5,
+        12.5,
+        -2.5
+      ],
+      "to": [
+        8.5,
+        13.5,
+        2.5
+      ],
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            39,
+            72,
+            44,
+            73
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            72,
+            53,
+            73
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            44,
+            72,
+            48,
+            73
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            72,
+            57,
+            73
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            72,
+            44,
+            67
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            67,
+            48,
+            72
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        39,
+        67
+      ]
+    },
+    {
+      "name": "Wrapped sash",
+      "type": "cube",
+      "uuid": "a31bca66-cf07-5132-84c2-ba351e35d37c",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        11.75,
+        -2.75
+      ],
+      "to": [
+        4.5,
+        13.75,
+        2.25
+      ],
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            18,
+            55,
+            23,
+            57
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            55,
+            37,
+            57
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            23,
+            55,
+            32,
+            57
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            55,
+            46,
+            57
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            55,
+            23,
+            50
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41,
+            50,
+            32,
+            55
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        18,
+        50
+      ]
+    },
+    {
+      "name": "Copper clasp",
+      "type": "cube",
+      "uuid": "ffd53f2c-192c-551e-b73c-9eb6ee80fe27",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -1,
+        12,
+        -3.25
+      ],
+      "to": [
+        1,
+        13,
+        -2.25
+      ],
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            114,
+            82,
+            115,
+            83
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            117,
+            82,
+            118,
+            83
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            115,
+            82,
+            117,
+            83
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            118,
+            82,
+            120,
+            83
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            117,
+            82,
+            115,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            119,
+            81,
+            117,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        114,
+        81
+      ]
+    },
+    {
+      "name": "Rinse vial",
+      "type": "cube",
+      "uuid": "fce22309-9b5b-5a0e-84df-5bbb8d250299",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.75,
+        10.25,
+        -3.5
+      ],
+      "to": [
+        4.75,
+        12.25,
+        -2.5
+      ],
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            30,
+            82,
+            31,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            82,
+            33,
+            84
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            31,
+            82,
+            32,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            33,
+            82,
+            34,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            82,
+            31,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33,
+            81,
+            32,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        30,
+        81
+      ]
+    },
+    {
+      "name": "Rinse vial stopper",
+      "type": "cube",
+      "uuid": "7a04503d-488d-5258-b04a-fda5854b3ff2",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.75,
+        12.25,
+        -3.5
+      ],
+      "to": [
+        4.75,
+        13.25,
+        -2.5
+      ],
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            86,
+            17,
+            87
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            86,
+            19,
+            87
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            17,
+            86,
+            18,
+            87
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            86,
+            20,
+            87
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            86,
+            17,
+            85
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            85,
+            18,
+            86
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        16,
+        85
+      ]
+    },
+    {
+      "name": "Front robe panel",
+      "type": "cube",
+      "uuid": "bfbf8682-39d0-57d5-b5c8-151084b1f5e2",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2,
+        4,
+        -3.0
+      ],
+      "to": [
+        2,
+        12,
+        -2.0
+      ],
+      "origin": [
+        0,
+        12,
+        -2.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            60,
+            31,
+            61,
+            39
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            65,
+            31,
+            66,
+            39
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            61,
+            31,
+            65,
+            39
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            66,
+            31,
+            70,
+            39
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            65,
+            31,
+            61,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            69,
+            30,
+            65,
+            31
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        6,
+        0,
+        0
+      ],
+      "uv_offset": [
+        60,
+        30
+      ]
+    },
+    {
+      "name": "Rear robe panel",
+      "type": "cube",
+      "uuid": "3d88df3c-8fa0-51d9-9119-718f604bb054",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -2,
+        4,
+        2.0
+      ],
+      "to": [
+        2,
+        12,
+        3.0
+      ],
+      "origin": [
+        0,
+        12,
+        2.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            71,
+            31,
+            72,
+            39
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            76,
+            31,
+            77,
+            39
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            72,
+            31,
+            76,
+            39
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            77,
+            31,
+            81,
+            39
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            76,
+            31,
+            72,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            80,
+            30,
+            76,
+            31
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        -6,
+        0,
+        0
+      ],
+      "uv_offset": [
+        71,
+        30
+      ]
+    },
+    {
+      "name": "Linen trousers",
+      "type": "cube",
+      "uuid": "ce416b82-afcc-5621-96e7-1af87fbee555",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.75,
+        3.5,
+        -2
+      ],
+      "to": [
+        -0.75,
+        11.5,
+        2
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            21,
+            5,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8,
+            21,
+            12,
+            29
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5,
+            21,
+            8,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            21,
+            15,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8,
+            21,
+            5,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            17,
+            8,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        17
+      ]
+    },
+    {
+      "name": "Lacquered thigh front",
+      "type": "cube",
+      "uuid": "628ddc44-419d-547e-824a-b013a143a8b3",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.0,
+        7.25,
+        -2.5
+      ],
+      "to": [
+        -1.0,
+        11.25,
+        -1.5
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15,
+            75,
+            16,
+            79
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            75,
+            20,
+            79
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            16,
+            75,
+            19,
+            79
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            75,
+            23,
+            79
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            75,
+            16,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            74,
+            19,
+            75
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        15,
+        74
+      ]
+    },
+    {
+      "name": "Outer thigh wing",
+      "type": "cube",
+      "uuid": "27145f39-9f0a-51f5-abe7-998cc72a9077",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.5,
+        7.25,
+        -1.5
+      ],
+      "to": [
+        -3.5,
+        11.25,
+        1.5
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            77,
+            62,
+            80,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            81,
+            62,
+            84,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            80,
+            62,
+            81,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            84,
+            62,
+            85,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            81,
+            62,
+            80,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            82,
+            59,
+            81,
+            62
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        77,
+        59
+      ]
+    },
+    {
+      "name": "Knee cop",
+      "type": "cube",
+      "uuid": "7bb042e4-dbed-5fa7-93b7-029f4783a850",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        5.25,
+        -2.75
+      ],
+      "to": [
+        -0.5,
+        7.25,
+        -1.75
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            82,
+            13,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            82,
+            17,
+            84
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            13,
+            82,
+            16,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            82,
+            20,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            82,
+            13,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            81,
+            16,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        12,
+        81
+      ]
+    },
+    {
+      "name": "Silverset greave",
+      "type": "cube",
+      "uuid": "845d2fb6-a5d0-555d-a1bf-83f6667b86fc",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.25,
+        2,
+        -2.5
+      ],
+      "to": [
+        -0.25,
+        5,
+        2.5
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            66,
+            46,
+            71,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            75,
+            46,
+            80,
+            49
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            71,
+            46,
+            75,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            80,
+            46,
+            84,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            75,
+            46,
+            71,
+            41
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            79,
+            41,
+            75,
+            46
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        66,
+        41
+      ]
+    },
+    {
+      "name": "Heel and foot",
+      "type": "cube",
+      "uuid": "1e2ffab3-cd75-5adc-b876-37b2ad6c6ef3",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4,
+        0.75,
+        -2.75
+      ],
+      "to": [
+        0,
+        2.75,
+        2.25
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            22,
+            64,
+            27,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            64,
+            36,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            27,
+            64,
+            31,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            64,
+            40,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31,
+            64,
+            27,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            59,
+            31,
+            64
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        22,
+        59
+      ]
+    },
+    {
+      "name": "First toe lame",
+      "type": "cube",
+      "uuid": "86082c21-a8c3-56a4-aa1b-95070c228ce8",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -3.5,
+        0.5,
+        -3.25
+      ],
+      "to": [
+        -0.5,
+        1.5,
+        -2.25
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            82,
+            82,
+            83,
+            83
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            86,
+            82,
+            87,
+            83
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            83,
+            82,
+            86,
+            83
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            87,
+            82,
+            90,
+            83
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            86,
+            82,
+            83,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            81,
+            86,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        82,
+        81
+      ]
+    },
+    {
+      "name": "Rolled sole",
+      "type": "cube",
+      "uuid": "ffdd320b-8ba9-5efa-85ee-f6b7539bc72c",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        -4.25,
+        0,
+        -3.5
+      ],
+      "to": [
+        -0.25,
+        1,
+        2.5
+      ],
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            101,
+            56,
+            107,
+            57
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            111,
+            56,
+            117,
+            57
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            107,
+            56,
+            111,
+            57
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            117,
+            56,
+            121,
+            57
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            111,
+            56,
+            107,
+            50
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            115,
+            50,
+            111,
+            56
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        101,
+        50
+      ]
+    },
+    {
+      "name": "Linen trousers",
+      "type": "cube",
+      "uuid": "b6f3f998-579e-59fd-9eae-465ee07c4942",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.75,
+        3.5,
+        -2
+      ],
+      "to": [
+        3.75,
+        11.5,
+        2
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            21,
+            20,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            21,
+            27,
+            29
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            20,
+            21,
+            23,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            21,
+            30,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            21,
+            20,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            17,
+            23,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        16,
+        17
+      ]
+    },
+    {
+      "name": "Lacquered thigh front",
+      "type": "cube",
+      "uuid": "731dbc1b-7546-5a96-b2b6-3a421dcd9953",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        1.0,
+        7.25,
+        -2.5
+      ],
+      "to": [
+        4.0,
+        11.25,
+        -1.5
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            24,
+            75,
+            25,
+            79
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            75,
+            29,
+            79
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            25,
+            75,
+            28,
+            79
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            29,
+            75,
+            32,
+            79
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            75,
+            25,
+            74
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            74,
+            28,
+            75
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        24,
+        74
+      ]
+    },
+    {
+      "name": "Outer thigh wing",
+      "type": "cube",
+      "uuid": "10db4931-51d0-514d-afc6-c9963b034113",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        3.5,
+        7.25,
+        -1.5
+      ],
+      "to": [
+        4.5,
+        11.25,
+        1.5
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            86,
+            62,
+            89,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            90,
+            62,
+            93,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            89,
+            62,
+            90,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            93,
+            62,
+            94,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            90,
+            62,
+            89,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            91,
+            59,
+            90,
+            62
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        86,
+        59
+      ]
+    },
+    {
+      "name": "Knee cop",
+      "type": "cube",
+      "uuid": "543dc32f-08dd-5171-983b-ec6171938b9b",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.5,
+        5.25,
+        -2.75
+      ],
+      "to": [
+        3.5,
+        7.25,
+        -1.75
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            21,
+            82,
+            22,
+            84
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            25,
+            82,
+            26,
+            84
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            22,
+            82,
+            25,
+            84
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            82,
+            29,
+            84
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            25,
+            82,
+            22,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            81,
+            25,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        21,
+        81
+      ]
+    },
+    {
+      "name": "Silverset greave",
+      "type": "cube",
+      "uuid": "fc2cfda5-7218-5ce1-abcd-2038e8b050f3",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.25,
+        2,
+        -2.5
+      ],
+      "to": [
+        4.25,
+        5,
+        2.5
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            85,
+            46,
+            90,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            94,
+            46,
+            99,
+            49
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            90,
+            46,
+            94,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            99,
+            46,
+            103,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            94,
+            46,
+            90,
+            41
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            98,
+            41,
+            94,
+            46
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        85,
+        41
+      ]
+    },
+    {
+      "name": "Heel and foot",
+      "type": "cube",
+      "uuid": "7387bb14-a662-55b9-af11-c82839d510fa",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0,
+        0.75,
+        -2.75
+      ],
+      "to": [
+        4,
+        2.75,
+        2.25
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            41,
+            64,
+            46,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            64,
+            55,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            46,
+            64,
+            50,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            64,
+            59,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            64,
+            46,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            59,
+            50,
+            64
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        41,
+        59
+      ]
+    },
+    {
+      "name": "First toe lame",
+      "type": "cube",
+      "uuid": "0ab70f82-5732-5646-a851-94e74a6500c7",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.5,
+        0.5,
+        -3.25
+      ],
+      "to": [
+        3.5,
+        1.5,
+        -2.25
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            91,
+            82,
+            92,
+            83
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            95,
+            82,
+            96,
+            83
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            92,
+            82,
+            95,
+            83
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            96,
+            82,
+            99,
+            83
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            95,
+            82,
+            92,
+            81
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            98,
+            81,
+            95,
+            82
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        91,
+        81
+      ]
+    },
+    {
+      "name": "Rolled sole",
+      "type": "cube",
+      "uuid": "21fb1b7b-f81c-5def-b915-2df4b7694ef0",
+      "box_uv": true,
+      "autouv": 0,
+      "export": true,
+      "color": 0,
+      "from": [
+        0.25,
+        0,
+        -3.5
+      ],
+      "to": [
+        4.25,
+        1,
+        2.5
+      ],
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            65,
+            7,
+            66
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            65,
+            17,
+            66
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            7,
+            65,
+            11,
+            66
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            65,
+            21,
+            66
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            65,
+            7,
+            59
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            59,
+            11,
+            65
+          ],
+          "texture": 0
+        }
+      },
+      "uv_offset": [
+        1,
+        59
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Helm",
+      "uuid": "b570111d-b8f8-5381-87c9-76843c8e7fb7",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "head",
+      "uuid": "da2750ea-b582-568f-819d-f12895566c1f",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Chestplate",
+      "uuid": "f249cfa5-cd8f-591b-95de-3f3bda140bcf",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "body",
+      "uuid": "771ea94f-33e2-56d0-b32b-caf2ff66592d",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "cape",
+      "uuid": "51f78a60-98eb-5025-b648-883c0020872c",
+      "origin": [
+        0,
+        15,
+        3.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "right_arm",
+      "uuid": "be70beba-53f0-5367-b0ea-5647cbbb76ec",
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "left_arm",
+      "uuid": "0a4c2279-44b0-5679-b63f-6216db12713d",
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Leggings",
+      "uuid": "fd93273e-8682-5076-afbb-99f3e5c37529",
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "waist",
+      "uuid": "d558bb8e-461f-52d8-bbc1-58bff441dec3",
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "front_tabard",
+      "uuid": "ec7663b1-6883-5379-8f6b-64e6af7882a7",
+      "origin": [
+        0,
+        12,
+        -3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "rear_tabard",
+      "uuid": "9ee365bd-7c42-546a-b416-87abf2f10397",
+      "origin": [
+        0,
+        12,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "right_leg",
+      "uuid": "69f122ca-84b9-54c1-a816-c90742b55087",
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "left_leg",
+      "uuid": "1464a8fa-d17f-5f04-91db-4de23ef2d8ea",
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "Boots",
+      "uuid": "5d0e264b-7024-5444-9da5-b7fa0c95fae3",
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "right_boot",
+      "uuid": "2757edd2-2ae6-53f4-816c-5c4e1411d284",
+      "origin": [
+        -2,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    },
+    {
+      "name": "left_boot",
+      "uuid": "bc99d8d6-b80b-5562-8dfc-fe1fb48cd2ed",
+      "origin": [
+        2,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "export": true,
+      "visibility": true,
+      "autouv": 0,
+      "isOpen": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "b570111d-b8f8-5381-87c9-76843c8e7fb7",
+      "isOpen": false,
+      "children": [
+        {
+          "uuid": "da2750ea-b582-568f-819d-f12895566c1f",
+          "isOpen": false,
+          "children": [
+            "3ed03d15-a6d8-529f-b666-e590d2ec07ee",
+            "2cab362d-e89b-5c07-a0dd-56bbe6d6c026",
+            "b61a4002-78e1-5376-9260-55aaedd38725",
+            "6f5f9a56-c8d5-5eaa-9e2f-4c92013a8802",
+            "177579d6-a0a8-5c0b-b67c-d8ddc3532131",
+            "74c4923e-c5d9-576f-ab55-c83dc035f484",
+            "d14a0976-ad9a-5a9b-87ce-fcd975b05c47",
+            "a78de399-eaca-5b22-b966-ee200f342b87",
+            "94ef9bbb-4a69-5a76-b6c6-b297c078ed77",
+            "32ebe033-717f-52f0-9eaf-30fe35bb71bf",
+            "d9434a07-136b-554e-b036-ac373bd79426",
+            "300610ec-f766-5fb4-846f-05dca31c99f8",
+            "35a42357-ae9d-584f-9823-12e55507d7bd",
+            "a682f15f-5362-5c1e-ae02-4e34af8cef59",
+            "3e51c18f-a7f0-528e-90c2-642bf24cf6c8",
+            "ae7bf32f-03b3-52c8-a228-aa4a350d3a2c",
+            "c3a428cb-321f-5321-b8e8-4988df414313",
+            "f0f5843a-f5d7-555e-9e6b-8bdb019a5f45",
+            "e75c8d7b-265f-5509-9d3d-9b235ece3d10",
+            "66df40f7-a431-5ce7-bb51-da3e72c83cf0",
+            "17c45790-fe5f-5f2c-8d14-4407501b8d52",
+            "770ba760-d3d6-55b6-93e8-f708d0c23378",
+            "72c40e87-ee08-552d-8188-62a7bd07fa49",
+            "b548620d-920f-57ff-b5c7-0ce9e955c0d0",
+            "163e5692-6c2e-5816-8123-6101d9002ea3",
+            "815b07fc-b6a1-5b53-8886-2022f18fe1b2",
+            "575df156-86a0-585e-9d27-6ba1ad83da2f"
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "f249cfa5-cd8f-591b-95de-3f3bda140bcf",
+      "isOpen": false,
+      "children": [
+        {
+          "uuid": "771ea94f-33e2-56d0-b32b-caf2ff66592d",
+          "isOpen": false,
+          "children": [
+            "ddf35d5b-144f-5cc0-9423-f1f54354706e",
+            "04a43951-8431-5b99-a8ec-52dabb1549d9",
+            "176670ef-5371-5e22-91e0-7dec3b6f66e7",
+            "054ef3ff-5ed1-5eab-ba9f-6e1b58845dc0",
+            "ca2b0bb8-c938-5ff7-82c1-6f4c85d16e6f",
+            "37978ffb-b128-5d77-84fa-026fb6dd5f2c",
+            "bb34cd5a-1441-5227-ba41-9e4007e5209f",
+            "96ebc467-02d0-5695-8298-311c724097eb",
+            "e208a98f-50e5-5889-9cda-6daba02b05f9",
+            "2bef7df6-9f57-577e-9160-1f38e4f1f6e6",
+            "8020cffc-5dc5-5db8-8322-23746d3130c4",
+            "ac222168-69dc-5bb3-96c6-2f1b5c52dbcd",
+            "1e5561f1-4dd0-527a-a653-22774d89ea95",
+            "a67ecbee-627b-5265-827e-2207297b5793",
+            "8a344082-524d-53e4-8abb-bcd1aebbc6cd",
+            "15c605a5-13a1-5890-935b-0bc3b230720b",
+            "04a1d9a3-2905-506c-9d3d-e8af1e773078",
+            "6f494a79-dbee-5100-a432-e2cf7c4db9c9"
+          ]
+        },
+        {
+          "uuid": "51f78a60-98eb-5025-b648-883c0020872c",
+          "isOpen": false,
+          "children": [
+            "47e0f003-2f87-5a64-ac9b-00c6db0d46af"
+          ]
+        },
+        {
+          "uuid": "be70beba-53f0-5367-b0ea-5647cbbb76ec",
+          "isOpen": false,
+          "children": [
+            "ae87470f-d997-5ca9-bc70-1483871d5c9f",
+            "f377b672-1d53-5061-adec-a46ab8719aba",
+            "3b2cf29b-8686-531c-8a81-f38a22eab754",
+            "6fe4a45a-3cda-5203-a78b-2b7bd611475f",
+            "77261d56-7197-5932-a929-70a8052bbeff",
+            "dda7d37a-ed74-57f7-aab9-37a7b9c1bb80"
+          ]
+        },
+        {
+          "uuid": "0a4c2279-44b0-5679-b63f-6216db12713d",
+          "isOpen": false,
+          "children": [
+            "49fbbf9a-e11b-551d-b9f4-1cee496c8d58",
+            "f201570e-13ac-5146-8c79-62542effc474",
+            "3a3264cf-a11c-5e5b-b229-9610b54b8af1",
+            "a99e5b18-5b85-5d18-aabb-f5b7a27e42d6",
+            "40b97a5f-59f2-5785-8411-1c94adccdbff",
+            "a406410f-6313-5c26-bcfa-4759769d9ae9"
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "fd93273e-8682-5076-afbb-99f3e5c37529",
+      "isOpen": false,
+      "children": [
+        {
+          "uuid": "d558bb8e-461f-52d8-bbc1-58bff441dec3",
+          "isOpen": false,
+          "children": [
+            "a31bca66-cf07-5132-84c2-ba351e35d37c",
+            "ffd53f2c-192c-551e-b73c-9eb6ee80fe27",
+            "fce22309-9b5b-5a0e-84df-5bbb8d250299",
+            "7a04503d-488d-5258-b04a-fda5854b3ff2"
+          ]
+        },
+        {
+          "uuid": "ec7663b1-6883-5379-8f6b-64e6af7882a7",
+          "isOpen": false,
+          "children": [
+            "bfbf8682-39d0-57d5-b5c8-151084b1f5e2"
+          ]
+        },
+        {
+          "uuid": "9ee365bd-7c42-546a-b416-87abf2f10397",
+          "isOpen": false,
+          "children": [
+            "3d88df3c-8fa0-51d9-9119-718f604bb054"
+          ]
+        },
+        {
+          "uuid": "69f122ca-84b9-54c1-a816-c90742b55087",
+          "isOpen": false,
+          "children": [
+            "ce416b82-afcc-5621-96e7-1af87fbee555",
+            "628ddc44-419d-547e-824a-b013a143a8b3",
+            "27145f39-9f0a-51f5-abe7-998cc72a9077",
+            "7bb042e4-dbed-5fa7-93b7-029f4783a850"
+          ]
+        },
+        {
+          "uuid": "1464a8fa-d17f-5f04-91db-4de23ef2d8ea",
+          "isOpen": false,
+          "children": [
+            "b6f3f998-579e-59fd-9eae-465ee07c4942",
+            "731dbc1b-7546-5a96-b2b6-3a421dcd9953",
+            "10db4931-51d0-514d-afc6-c9963b034113",
+            "543dc32f-08dd-5171-983b-ec6171938b9b"
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "5d0e264b-7024-5444-9da5-b7fa0c95fae3",
+      "isOpen": false,
+      "children": [
+        {
+          "uuid": "2757edd2-2ae6-53f4-816c-5c4e1411d284",
+          "isOpen": false,
+          "children": [
+            "845d2fb6-a5d0-555d-a1bf-83f6667b86fc",
+            "1e2ffab3-cd75-5adc-b876-37b2ad6c6ef3",
+            "86082c21-a8c3-56a4-aa1b-95070c228ce8",
+            "ffdd320b-8ba9-5efa-85ee-f6b7539bc72c"
+          ]
+        },
+        {
+          "uuid": "bc99d8d6-b80b-5562-8dfc-fe1fb48cd2ed",
+          "isOpen": false,
+          "children": [
+            "fc2cfda5-7218-5ce1-abcd-2038e8b050f3",
+            "7387bb14-a662-55b9-af11-c82839d510fa",
+            "0ab70f82-5732-5646-a851-94e74a6500c7",
+            "21fb1b7b-f81c-5def-b915-2df4b7694ef0"
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "unstained_armor.png",
+      "relative_path": "unstained_armor.png",
+      "id": "0",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "particle": false,
+      "internal": true,
+      "saved": true,
+      "visible": true,
+      "render_mode": "normal",
+      "uuid": "becc6504-af3a-5747-9018-222ca6dd6c3c",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAPsklEQVR4nO1deZAVxRnvWd4uuECMnAFFZDXeglIeJNFEUwrGIImGKi3LKDHmKKLGA6sSY1Axh2UUEyEmKROjJn9oxYhX4pXSUjSiIuIBapAN7MKu7LqgLOw6C+ykfr37vfT29sz0zPTMm/de/6rm9Zvu33zT0/3N13cPYxZVDUfl+dS/Hvbq6+v5f7hdXV3c/fDDD4t+Q4cOZUOGDGG9vb2spqaGh8089WtKeSrZorxRo0ZlLiNPeGPtCm+vvfbiadrT06NMWyCMM+3wGZGfuyYoEMIB3EzGzp07ueu6btR7DpJXKhl5yXy4w4cP5xlJLx5eOqQ/pTPQ3d3NCoUCGzZsGM/8PXv2sE8++YTt3r2bKwfJMq4A0LhBF9b0XVpXVxf1noPklUpG3kBKTJmO9EfGxuUlVgBopZ8FIAWwFsAcSIkpbZGxeLvj8nRQoDJ1zJgxXNDWrVt5AEwRWQDP87hJIlCYWCdAGbxq9YsezBKUAnyUxSrZiDjJlu8l803JYGUA13X5c4gZKz5jVF5kCyC/zbKpicsN4uuem5KRZ9SVwALUBJWj8o3icoP4uuemZOQZbr/CihkbVAcI4xmzAKpMjcIN4uuem5KRZ9RJLxHqYDoWwI+nA2sBcgTVm63KWF2ediVQFiyeo90pV7iicv34Uc5NycgrFj7xD3bi9APYCy9s4Of8/6q+/5cde0JkXiwFgGlBZ4N4HlQH0OX68aOcm5KRRzR2OGz2lBmMbWNs9pTP9HkK/xs7GGsY7WnxjFuA2tpa7TqAH9ePH+XclIw8YvmK10I5DV+drsVLbAHQtSieU9MOXY9xuX78KOemZOQN0zT77xdfnc79bSugymFbARYW1Qzf+QDoS6e+fvqvO1Yf99o8obGtJXBodek9DwVev/jq+U4WMpMicDTQovIxoBVgwdj69as9tGK6drSzCfvsw1s06GWjCRhwN3d0sB+c/fmiH0ZCZd51393kdXR0sIaGaQ7J3NPZpuTC7Ygo0ypASqitrWW7du1izHF4omMofMnTT/CwS087nZ+LPLjEQx8I/ODiHGFRuHB1ZRpVANV4uwxoJHhyuZ7kWpZD9Pb28i5td88e7jqOw8aN368YTgpAPHLBQ0bBJR51iety4erKzKQfQDcs6bV5gick8lWPPMjfRBELHl02gEcueHhLVZmly40iM5N+AN2wpNfmCb39bx9wGKvn5W/blk38ID+RRy54fpmly40i0xSsBZBA5S/w7TNnsTsffpwNd2v4cddjT7F5Z5w6gEcuKmtyZpEi6XKjyDQFawEkyG/uxXNOL4ZdNHtmsRImm2u8rWJ5DZ5fEeDHjSLTFAJHA3XDkl6bJ6xq6pvTeMi+w9jza7fw/wdOmcrd59Z8UAwjXh92asnU4UbnJUPgfADdsKTX5glnnXSCUw4yTcHWASwsqhlOlgsU5cEQefAjymBHEll4VnExKSCei88QhVuOqMnDAsUsQfGTJ69u7e/FROYSJwq3XFGThwWKpYKrMe8wDresFaAUy5NKhTqN1UdxuBVhAbJcnFAquNYCDJ4PIL7Z1D+t6n0K4zW3NyrKxoEzdK+Yd7p0PviaSWMbHJOy5GfoElY9+/lF5VacBYizQNHr7mburiFs+JAhbGRtLevZvn2AX29XlxbHtCxxhc0zW98L9YvKrSgLQC0D1Q4hYTwoxJj6voEM6s8W/WimSxjHtCxAXGHTyAavuoFfHG5FKIC8wieoDhDEEwdVaERL9tPhmJYFyCtsGgJW3UThVpQFoBU+ZNrlClMYb/WmbsZwyJD9NDgmZak6bhb7rLqJwrWwKEsEdmOq5rGr5q7Hma+epmxTaMxJ13WasOsCqhxWAaocVgGqHFYBqhx2aVgZdV2nAX4DdYSTwz8xzMg2Ka+paY3XUxjBRg3r6zTCGjx0dJFfZ2cn71wK40yefKRjUhbLwgKsfLc9tRukKdskXtu4gzGGQ4Sr8AvnmJRlYZEqUjUxa9a9Emr+WzrCp4ufNuNLsTtc0tyEoTHjDR/OuODCwPv98957nLKrBE4cXV7TyCoNthlY5bAKUOVItQjQKd9tEVAhlcCnVzyX6fx4VAzT6mPIsj9Dda+yrASW4k2+7e4nKvJe37/mp57J637/ixvLevWShYVFWgg0DabLnLzMsLnp9p97tLi1R3BxYJ6/X9gdt/xBufsn7h10Px2OieeKg6prBs5f8D2vqamJL/Ds6OjgK3zb29tZW1sbz3wcmN2MqeXIfJr9jAWxCxZeUdYLQXPZE5g1aOUzVjl7/ZsuYWYz7c4VFl5pqDoLgOXsOLC8va5/6xpxbUNYOICtX7dta/Kam9d6Xmcb3+KVzhGmy8kDqs4C0BZw5BaEbdfENzwoXNzGjXYNk891OBWtANByccPjHTt2sF3CZsm0ObLIufycNR7KXpEzZcpUx6QsylgsZesVFrXSQVvB+oUD4kaO5Cef63DyMHOokFbHw5stLmMtrYMDZT8NjklZVMZDOXb372oClzKYPpjtFw683tzFGA4R0rkOJ4spXxYWgfDVwOVrXh/wdqOZJLaJz505uySrYtKK11IhTnH7I+LK0MXie5bwjbxgxfCs3zl7nhOHE6sVwLdQd11uGsmM5gF5jVcaGD16NH9e1Gf8dmPR4cSqBKI5hPIRwuUt1EuJvMbLJO588G4PTVK80XBHjhzJ3cVP/t0bvctlF84+z9HhGLMAeUrovMbLJGDZyMKJ7r9Xv9X3dRNNTiILQB+GxiHuG1hq5DVeJkEdU7ILkKvDUYGbhfueeoybDxx4m+AiMUU/aFEY5xunzDI2cQJNJJPxWrb8ZS/phs/LDMiIc91v/npH4H1/eP58R4cT594WFY7EWqHTDNLhXPyX2znnj9+8rKw1de4N1/LneOC6nzlBfqZw463Xe9RhhRHOoKFrFRJFiAY10N2K7lnaJYzOJ0063NHhUOYTylUJ5vZnNAEZrvIzec+bl/6Sz23A8fHHHxd7L29ZdJuT+liA3yAHnety8Cm5SkBT/4elwvxMzWtAHWfDhg3F+g7VhzCn4fJrLuXhN19/q5OaAvgNctC5Lke1D2E5Yn/h+4LAKz5+JqBr4sOQSAH4gAcQMOihw6kUBXhAYd7TKPctLCwszMCJ06Qw1fS75dW+kb0Fxx1TEWay0VC60IgnJqvKI5xBYZcvu8tDy2rEiBG8haXTmnKiNinCevp0llGBQ5lPKHclaDaULuj9xH8a2KH/Z588MzCMmtKU+fT/12ddFJiujtikoJEkHBAi+6FJceWvgrscock6nEpTAAuLygPMitxLp+tnUR7wnQ8gZij91/WzsLAoE2hVvP67cTWfY3/wQcclrqiZlEXY2Pymh/n8fgdqwxh7UC36HCpMKDUZJ2BTyxqPVhrhwCwd8RybRWYZn9hTwtBnb2rCpUlZBEz6oJlBAH29BImJwSda8Qs/Goug9X5uihNKxWVlmLeIZjXigTghHbKOTyIFMDXfzqQsgryGT5XYUAZa4AGA293dza+lKVSmISsl7o944FO7tIIpy/go46hDwhtEI3dJYVIWAYkGU++X2GLHCYHmEbopfv5VXlmMNx6ZTEop3juL+FSsBaAiQP6OcZgFKBQKqb5x8spiUkoqlrKOT2wLQAloAiZlEWgiqCqxabYwEpfeQHrbCoVC8WvoaZS58spicfUx0gGKkGV8lHGsJAsQlNi02wfqB3DFMtd1XV4jNw0y/eIhrjqGkmYZn9hFAMyVqUwzKYuARPOrcFERgOJAZXJd182sEkjFkl8lMO34KOOIn/+8/6oH7ZswYUJxTj0igI8WUGTQNHnjree9IA7arSZl6T4EEk1exk2JTSOaUDxqhwO4b319ffFTs2nVAai4o0/r4hz3LEV8fBUAN96+ffuAyhQyghKStFSHY1JW1GZgUGJTJZA2gCCT6wmdRVGwavWzgxQdz4Pnb2lpYWPHjuVD6sTB/AqKJyk6RlwpHFYBzy3KeOe9FfweQS/UtKO+6CRWAHFPHERaNqWUaDock7JgTeRVPyqXys6/LX+BfX3GCfxayLj/uefZnOOPK1b+wKG6ALl1/TIQ7/cbX/MQh7B7Ttr3SGf60adUxPB1UQFgdlSVKXGJsQ7HpCycb9u2jXNwiP9x4K2i2cUIO/XII9hDK14uXj9r2lQeH/CQ4VFkFQJ4lYRBFgAQ97lBhlCNVIdjUtahB8dbS2ehD257aSmxX586wnU4pmVZZGQBUA7D1CHxP/roI24uaccsnFPXrQ7HpCwLC4uU4eiMacu1YOpYiTp23bz5beUmzaIcar9HGSd/4Mn7vakHNijj4BeG5+rxkU8bLIXd+9K77zuWRcCSeeeulK8N86NngHvsYYf6prUOJ1ZPoGpgJc7YNXUQ0WxjqujRKB5q19RcQ0USmxyhbU6zktFOprYzFEmUjQx+c32j8r6qMMQFfQOdnZ3FxapU+8ez0EANNpKmrlrEDc8NxaHMmn7MQXN+fN6ZP8KB/3T4pQFlMF0b5kdApuI5Vr7zru9z6nBijQWoBlaoEyXK5kykJHIHkDhUSm+fDk/sJ8A5Hn5D0xv8raYeSb8wv3sA4obRfuEylj727L0sItat/2BlmJ/4DHDxHHDJ/4D9pzk6nMQWgCZXUB+22G+t220ZtgkzKZkuDxA3RBL/h4WZ2DA6C/ht/ESuLiexBZBHschsR9mciZQkqANInLShwxM3RALE/2Fh8j1qFBkcFh737dfFirfeNsJJrADywApthBxl7FrMCLEDSBwaxZuN8leHRzJF6yP/9wtDUxXY3a9MOJDBqF+gbkJd0X7hWWHurHMcE5wghF68uXXtgNoyldNyy2D//Y5ywuTAReVu77335pUvJDB1/SLjYWUo08N4UyYf7VDNV5UoQWE6CVMtcFQjW+KIFhJctQ1bFP4hnz3eWfvuS8VVrRMnTiyO0EGhkKGtra1s3LhxxYwO42UxZdrCouJRfIvO/8n/P4iEMhLmF+6jS+8qchYuvZVzFl1yVaBfWAeJ2NERZffvax/+04A4EufP8xcWOX6mXxdzhSKCnk0FWCjUK2iKGzWHx48fr0wf1bV+16i2zEviFwROOvOSi/hFlOkEUQnkB0GEVX5ihwZh1evvP6JSAjnz/XDSEcc437pjkTd+wjj20uMvss995QtsS2sbD6PiZskFV/qW+3GUYGH/s23ZsqU4fYsyGy6Ku6Dw391wk68Mv2txjWrLvCR+JftkzLr1H6wL46DnDaDWBA6qZYt+AOoZmze2svaNm7n7qU+PLPKo1m6ygrdIeCOzlKHKtCR+mStAv3kf1MulwpwTv6wd4d/OW1Dkrn3ymbjRs7CwsLCwsLCwsLCwsLCwsLCwsLCwsKg2/A8uQGxUzN7vZwAAAABJRU5ErkJggg=="
+    }
+  ]
+}

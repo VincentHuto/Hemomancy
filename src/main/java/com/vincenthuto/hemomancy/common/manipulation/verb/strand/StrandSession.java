@@ -55,6 +55,8 @@ public final class StrandSession {
 	/** The wet stain cell the plant sank into, or null: a plant there runs along the stain instead of ringing. */
 	BlockPos plantStain;
 	int sunkPulses;
+	/** Game times before which the held strand's loop and the lash's swish are not laid again (Sound S3/S4). */
+	long nextLoopSound, nextSwishSound;
 
 	StrandSession(StrandSculpting sculpting, BloodManipulation manipulation, long opened, boolean leftArm, boolean twin,
 			int longStrand, int tautLine, int whipcrack, int deepBrand) {

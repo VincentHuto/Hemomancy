@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
+import net.minecraft.sounds.SoundEvent;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.*;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
@@ -123,4 +125,10 @@ public class RecallBarbEntity extends AbstractArrow {
         victim.hurt(damageSources().generic(),1);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {super.readAdditionalSaveData(tag);reloaded=true;}
+
+	/** Sound S3/S4: a needle, bolt, barb or harpoon landing (in a body or the ground) plays the needle hit. */
+	@Override
+	protected SoundEvent getDefaultHitGroundSoundEvent() {
+		return SoundInit.MANIPULATION_BLOOD_NEEDLE_HIT.get();
+	}
 }

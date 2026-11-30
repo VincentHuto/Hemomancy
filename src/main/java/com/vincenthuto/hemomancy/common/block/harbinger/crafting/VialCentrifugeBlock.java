@@ -45,9 +45,10 @@ public class VialCentrifugeBlock extends Block implements EntityBlock, SimpleWat
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final BooleanProperty LIT = BooleanProperty.create("lit");
 
-	// Plinth, splash bowl and the rotor's sweep; tools/model_export/vial_centrifuge.py authors the body.
+	// Plinth, splash bowl (out to its painted lip, 0.9 px from the edge) and the rotor's sweep; the body is the
+	// owner's art in docs/art/stations/vial_centrifuge/, exported by tools/model_export/vial_centrifuge.py.
 	private static final VoxelShape SHAPE_N = Shapes.or(Block.box(.5, 0, .5, 15.5, 2.25, 15.5),
-			Block.box(1, 2.25, 1, 15, 11, 15), Block.box(2.5, 11, 2.5, 13.5, 16, 13.5));
+			Block.box(.75, 2.25, .75, 15.25, 11, 15.25), Block.box(2.5, 11, 2.5, 13.5, 16, 13.5));
 
 
 	public VialCentrifugeBlock(Properties properties) {

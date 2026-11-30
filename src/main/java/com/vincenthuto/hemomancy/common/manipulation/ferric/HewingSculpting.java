@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowth;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
@@ -15,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -124,7 +124,7 @@ public final class HewingSculpting implements VerbSculpting {
 			Vec3 out = at.add(face.getStepX() * 0.9D, face.getStepY() * 0.9D + 0.2D, face.getStepZ() * 0.9D);
 			ManipulationVisuals.burst(level, ManipulationVisuals.Form.FERRIC_IMPACT, at, out,
 					shape == StaffMiningRules.HewShape.FACE ? 1.4D : 0.8D, 12);
-			level.playSound(null, struck, SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.PLAYERS, 0.9F, 0.8F);
+			level.playSound(null, struck, SoundInit.MANIPULATION_HEMATIC_HEWING_CUT.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
 		} else if (refused) {
 			player.displayClientMessage(Component.translatable("message.hemomancy.player_block_edits.refused")
 					.withStyle(ChatFormatting.DARK_RED), true);

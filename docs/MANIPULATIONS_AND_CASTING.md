@@ -683,6 +683,22 @@ move of its own in each of the four slots.
 
 ## Rulings that bind
 
+- **The Updraft's wash (2026-11-29, owner).** A Scalding or Soaring jet singes what stands near as it lights
+  (`UpdraftMove.wash`, `UpdraftMoveRules.WASH_RADIUS` 2, `WASH_DAMAGE` 1 x Crimson Mastery x the press's work, the scald's
+  60 ticks of Searing), once a body a press: it shares the column's hit set, so a body under the soles is struck once.
+  Expulsive keeps its throw instead. The numbers are the builder's.
+
+- **Painted fire sets no block (2026-11-29, owner).** Crimson Flame Conjuration's held form is Flammeus's starting heavy,
+  and a line of real crimson fire that spread like vanilla fire was too dangerous for that. Its painted flames are drawn
+  only (`FlamePaintSculpting`, the `FLAME_CONJURE` look for `FLAME_TICKS`): no fire block is placed, nothing in the world
+  catches, and a claim no longer refuses the painting since it edits nothing. A creature the caster may harm standing in
+  a painted cell catches crimson fire every `CONTACT_INTERVAL` ticks; the flare is unchanged. The R cast still sets a
+  crimson flame block on purpose, and the kindling Sculpting still lights unlit campfires and candles. While the paint
+  is channelled a ball of crimson flame burns at the Living Staff's head (the palm without it): the keyed cue
+  `FLAME_PAINT_HELD`, refreshed each paid pulse for `HELD_CUE_TICKS` and retired in `end`, drawn by
+  `FlamePaintHeldGeometry` (an ember core, six flame tongues and circling embers; in first person pulled toward the eye
+  so the Staff model does not hide it). `movesetTuningClient -PmovesetOnly=flammeus-paint` shows it in both views.
+
 - **Ductilis's one charge (2026-11-27, owner).** Disrupted and the Conductive Mark were two ideas; the owner made them
   one, and the charge jumps between targets so it stacks across a group. Disrupted stacks 1 to 3 (5 in a full Edacious
   set), lasts 120 ticks, is refreshed by each new level, and each level slows the body's attacks and casts by 15%; each

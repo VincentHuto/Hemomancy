@@ -15,16 +15,20 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import javax.annotation.Nonnull;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
 public class ScarsContainer extends ItemStackHandler implements IScars, INBTSerializable<CompoundTag> {
 	private static final String TAG_KNOWN = "KnownCerebralScars";
 	private static final String TAG_ACTIVE = "ActiveCerebralScars";
+	private static final String TAG_CARVED = "CarvedLayers";
 
 	private final Set<ResourceLocation> knownCerebralScars = new LinkedHashSet<>();
 	private final Set<ResourceLocation> activeCerebralScars = new LinkedHashSet<>();
+	private final Map<ResourceLocation, Integer> carvedLayers = new LinkedHashMap<>();
 	private ItemStack fungalScar = ItemStack.EMPTY;
 	private LivingEntity holder;
 	private boolean effectsBound;
@@ -67,6 +71,17 @@ public class ScarsContainer extends ItemStackHandler implements IScars, INBTSeri
 		if (resolveCerebral(scarId) != null) {
 			knownCerebralScars.add(scarId);
 		}
+	}
+
+	@Override
+	public int carvedLayers(ResourceLocation scarId) {
+		return carvedLayers.getOrDefault(scarId, 0);
+	}
+
+	@Override
+	public void setCarvedLayers(ResourceLocation scarId, int layers) {
+		if (layers > 0) carvedLayers.put(scarId, layers);
+		else carvedLayers.remove(scarId);
 	}
 
 	@Override
@@ -187,6 +202,9 @@ public class ScarsContainer extends ItemStackHandler implements IScars, INBTSeri
 		CompoundTag tag = super.serializeNBT(provider);
 		tag.put(TAG_KNOWN, writeIds(knownCerebralScars));
 		tag.put(TAG_ACTIVE, writeIds(activeCerebralScars));
+		CompoundTag carved = new CompoundTag();
+		carvedLayers.forEach((id, layers) -> carved.putInt(id.toString(), layers));
+		tag.put(TAG_CARVED, carved);
 		return tag;
 	}
 
@@ -201,6 +219,13 @@ public class ScarsContainer extends ItemStackHandler implements IScars, INBTSeri
 		activeCerebralScars.clear();
 		readIds(nbt.getList(TAG_KNOWN, Tag.TAG_STRING), knownCerebralScars);
 		readIds(nbt.getList(TAG_ACTIVE, Tag.TAG_STRING), activeCerebralScars);
+		carvedLayers.clear();
+		CompoundTag carved = nbt.getCompound(TAG_CARVED);
+		for (String key : carved.getAllKeys()) {
+			ResourceLocation id = ResourceLocation.tryParse(key);
+			int layers = carved.getInt(key);
+			if (id != null && layers > 0) carvedLayers.put(id, layers);
+		}
 		if (holder != null) {
 			bindStoredEffects();
 		}

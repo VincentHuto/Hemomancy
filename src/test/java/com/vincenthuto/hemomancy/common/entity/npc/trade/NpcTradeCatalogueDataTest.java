@@ -109,8 +109,18 @@ class NpcTradeCatalogueDataTest {
 				"hemomancy:ringmaster_topper", "hemomancy:mycophant_tendril")) {
 			assertTrue(neverSold.contains("\"" + item + "\""), item);
 		}
-		// PT-30 (2026-11-25): the Vein-Mason's reissue card sells the Scar Blank, the one ruled exception to RV-12's list.
-		assertFalse(neverSold.contains("\"hemomancy:scar_blank\""), "the Scar Blank is sold by its reissue card");
+	}
+
+	/** PT-30 is retired (2026-11-29): scars are carved in the Chamber, the Scar Blank is gone and nobody sells it. */
+	@Test
+	void noCatalogueSellsTheRetiredScarBlank() throws IOException {
+		assertFalse(ResourceReader.exists("data/hemomancy/npc_trade/cicatrix_anchorite/scar_blank.json"),
+				"the Vein-Mason's blank reissue card is retired");
+		try (Stream<Path> files = Files.walk(RepoPaths.DATA.resolve(NpcTradeLoader.FOLDER))) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".json")).toList()) {
+				assertFalse(Files.readString(file).contains("\"hemomancy:scar_blank\""), file + " names the Scar Blank");
+			}
+		}
 	}
 
 	private static boolean takesCustom(String speaker) {

@@ -6,7 +6,6 @@ import com.vincenthuto.hemomancy.common.item.harbinger.MemoryOfVesperItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.memories.BloodMemoryItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.memories.CrudeMemoryShardItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.memories.HematicMemoryItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScar;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -59,7 +58,7 @@ public final class BrazierSpecialOfferingEffects {
 
 	static BrazierSpecialOfferingRules.Effect select(ItemStack stack, boolean lit, boolean successful) {
 		boolean graft = LivingWeaponGraftData.fromStack(stack).isPresent();
-		boolean scar = stack.getItem() instanceof ItemScar || stack.getItem() instanceof ItemScarPattern
+		boolean scar = stack.getItem() instanceof ItemScarPattern
 				|| stack.is(ItemInit.runic_motif_paper.get());
 		boolean memory = isMemoryItemType(stack.getItem().getClass());
 		return BrazierSpecialOfferingRules.select(lit, successful, scar, graft, memory);

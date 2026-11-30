@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.util.ClientBridge;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodProfileData;
 import com.vincenthuto.hemomancy.common.particle.EntityParticleUtils;
@@ -252,7 +253,7 @@ public class LivingSyringeItem extends LivingItem {
         com.vincenthuto.hemomancy.common.mission.alchemist.BloodResearch.recordMet(player, target.getType());
         // A consenting donor gives freely; any other creature pays for its sample (core-loop Track 5).
         if (donorBloodline == null) com.vincenthuto.hemomancy.common.item.harbinger.BloodSamplingCost.charge(player, target, true);
-		player.playSound(SoundEvents.BOTTLE_FILL, 2.0F, 0.8F);
+		player.playSound(SoundInit.ITEM_LIVING_SYRINGE_DRAW.get(), 2.0F, 1.0F);
 		player.displayClientMessage(Component.translatable(BloodSamplingResult.SUCCESS.translationKey(),
 				target.getDisplayName()), true);
 		InteractionHand hand = player.getMainHandItem() == syringe ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;

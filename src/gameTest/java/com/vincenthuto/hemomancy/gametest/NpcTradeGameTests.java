@@ -83,8 +83,8 @@ import java.util.function.Supplier;
 @PrefixGameTestTemplate(false)
 public final class NpcTradeGameTests {
 	private static final String EMPTY = "empty";
-	/** Every shipped card (docs/archive/tracks/npc_trade/05 and 06 Status; the Vein-Mason's scar blank, PT-30, is 62). */
-	private static final int SHIPPED_CARDS = 62;
+	/** Every shipped card (docs/archive/tracks/npc_trade/05 and 06 Status; 61 since PT-30's scar blank card was retired). */
+	private static final int SHIPPED_CARDS = 61;
 	private static final BlockPos NPC = new BlockPos(2, 2, 2);
 	private static final BlockPos STAND = new BlockPos(4, 2, 2);
 

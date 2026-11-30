@@ -115,11 +115,6 @@ public final class MaterialsData {
                 "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.morphling_incubator.get()),
                 true, UnlockPredicate.minDegree(3)));
 
-        list.add(new MaterialEntry("scar_station", "material.hemomancy.scar_station",
-                "material.hemomancy.scar_station.desc",
-                "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.scar_station.get()),
-                true, UnlockPredicate.minDegree(4)));
-
         list.add(new MaterialEntry("scrying_podium", "block.hemomancy.scrying_podium",
                 "material.hemomancy.scrying_podium.desc",
                 "material.hemomancy.category.functional_blocks", () -> new ItemStack(BlockInit.scrying_podium.get()),
@@ -644,11 +639,6 @@ public final class MaterialsData {
         }
 
         // ── Scars & Patterns ──
-        list.add(new MaterialEntry("scar_blank", "item.hemomancy.scar_blank",
-                "material.hemomancy.scar_blank.desc",
-                "material.hemomancy.category.scars_patterns", () -> new ItemStack(ItemInit.scar_blank.get()),
-                true, UnlockPredicate.minDegree(4)));
-
         list.add(new MaterialEntry("scar_transcendence", "item.hemomancy.scar_transcendence",
                 "material.hemomancy.scar_transcendence.desc",
                 "material.hemomancy.category.scars_patterns", () -> new ItemStack(ItemInit.scar_transcendence.get()),

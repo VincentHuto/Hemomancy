@@ -23,14 +23,16 @@ import org.joml.Matrix4f;
 
 /**
  * Draws the Crucible's living parts over its baked model: the swirling culture pool, the cistern's
- * blood at its stored level, and the culture being worked turning above the pool. Positions mirror
- * tools/model_export/mycelial_crucible.py in the north-facing main block's pixels.
+ * blood at its stored level, and the culture being worked turning above the pool. Positions come from the painted
+ * art (docs/art/stations/mycelial_crucible/mycelial_crucible.bbmodel) through tools/model_export/mycelial_crucible.py,
+ * which checks them against it, in the north-facing main block's pixels.
  */
 public class MycelialCrucibleRenderer implements BlockEntityRenderer<MycelialCrucibleBlockEntity> {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final ModelResourceLocation CISTERN_BLOOD =
             ModelResourceLocation.standalone(Hemomancy.rloc("block/mycelial_crucible_blood"));
+    /** The shader pool fills the "Basin pool reference" octagon: apothem 5.8 px about the centre, surface 10.035 px. */
     private static final float BASIN_CENTRE = 8.0F / 16.0F;
     private static final float BASIN_APOTHEM = 5.8F / 16.0F;
     private static final float BASIN_Y = 10.035F / 16.0F;
@@ -40,9 +42,13 @@ public class MycelialCrucibleRenderer implements BlockEntityRenderer<MycelialCru
     private static final float BASIN_WAVE_SPEED = 0.09F;
     private static final float SWIRL_INTENSITY = 2F;
     private static final float TAN = (float) Math.tan(Math.PI / 8);
-    /** Cistern blood model: one pixel tall from the vat floor, stretched to the stored level. */
+    /**
+     * Cistern blood model ("Cistern blood reference", squeezed to one pixel tall from just over the "Vat floor"),
+     * stretched to the stored level; a full cistern stops 0.35 px under the "Vat glass" top (19.5 px).
+     */
     private static final float CISTERN_FLOOR = 3.55F / 16.0F;
     private static final float CISTERN_DEPTH = 15.6F;
+    /** The culture turns half-sunk in the pool, under the "Dropper tip" (bottom 14.4 px). */
     private static final float ITEM_Y = 11.4F / 16.0F;
 
     public MycelialCrucibleRenderer(BlockEntityRendererProvider.Context context) {

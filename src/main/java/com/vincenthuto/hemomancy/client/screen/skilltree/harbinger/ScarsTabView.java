@@ -4,6 +4,8 @@ import com.vincenthuto.hemomancy.common.capability.player.shared.skill.EnumNodeS
 import com.vincenthuto.hemomancy.client.screen.skilltree.shared.RecipeMapInspectorLayout;
 import com.vincenthuto.hemomancy.client.screen.skilltree.util.*;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.encounter.carve.ScarCarvingRules;
+import com.vincenthuto.hemomancy.common.recipe.ScarLayers;
 import com.vincenthuto.hemomancy.common.util.HemoText;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.client.gui.GuiGraphics;
@@ -188,8 +190,11 @@ final class ScarsTabView {
 		y += 14;
 		gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.scars_tab_view.ingredients"), textX, y, 0xFF888888, false);
 		y += 10;
-		y = drawIngredient(gfx, ctx, entry.recipe().getIngredient1(), textX, y, textW);
-		y = drawIngredient(gfx, ctx, entry.recipe().getIngredient2(), textX, y, textW);
+		List<Ingredient> offerings = entry.recipe().offerings();
+		for (int layer = 1; layer <= offerings.size(); layer++) {
+			int tint = ScarCarvingRules.tint(layer, offerings.size(), color);
+			y = drawIngredient(gfx, ctx, offerings.get(layer - 1), textX, y, textW, tint);
+		}
 		y += 3;
 		gfx.fill(textX, y, panelX + panelW - 7, y + 1, dim(color, 0.5f));
 		y += 5;
@@ -214,29 +219,31 @@ final class ScarsTabView {
 
 	private static void drawPatternGrid(GuiGraphics gfx, ScarTreeEntry entry,
 	                                    int areaX, int areaY, int areaW, int areaH, int color) {
-		byte[][] pattern = entry.recipe().getPattern();
-		if (pattern == null) return;
+		ScarLayers layers = entry.recipe().layers();
 		int cell = Math.max(2, Math.min(areaW, areaH) / 8);
 		int size = cell * 8;
 		int x = areaX + (areaW - size) / 2;
 		int y = areaY + (areaH - size) / 2;
 		gfx.fill(x - 2, y - 2, x + size + 2, y + size + 2, 0xFF0A0404);
-		for (int row = 0; row < 8 && row < pattern.length; row++) {
-			for (int column = 0; column < 8 && column < pattern[row].length; column++) {
+		for (int row = 0; row < ScarLayers.SIZE; row++) {
+			for (int column = 0; column < ScarLayers.SIZE; column++) {
 				int cellX = x + column * cell;
 				int cellY = y + row * cell;
-				int fill = pattern[row][column] == 0 ? 0xFF120808 : color;
+				int layer = layers.layerAt(row * ScarLayers.SIZE + column);
+				int tint = layer == 0 ? 0 : ScarCarvingRules.tint(layer, layers.count(), color);
+				int fill = layer == 0 ? 0xFF120808 : tint;
 				gfx.fill(cellX + 1, cellY + 1, cellX + cell - 1, cellY + cell - 1, fill);
 				ScreenDrawUtils.drawSimpleBorder(gfx, cellX, cellY, cell, cell,
-						pattern[row][column] == 0 ? 0xFF221111 : dim(color, 0.7f));
+						layer == 0 ? 0xFF221111 : dim(tint, 0.7f));
 			}
 		}
 	}
 
 	private static int drawIngredient(GuiGraphics gfx, ProgressScreenContext ctx, Ingredient ingredient,
-	                                  int x, int y, int width) {
+	                                  int x, int y, int width, int tint) {
 		if (ingredient == null || ingredient.isEmpty() || ingredient.getItems().length == 0) return y;
 		ItemStack stack = ingredient.getItems()[0];
+		gfx.fill(x - 3, y + 1, x - 1, y + 15, tint);
 		gfx.renderItem(stack, x, y);
 		List<String> names = ScreenDrawUtils.wrapText(ctx.font(), stack.getHoverName().getString(), width - 20);
 		for (int i = 0; i < names.size(); i++) {

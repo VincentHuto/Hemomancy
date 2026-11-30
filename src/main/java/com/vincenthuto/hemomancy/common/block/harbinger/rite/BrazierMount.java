@@ -16,8 +16,9 @@ import java.util.Map;
  * How an Iron Brazier is mounted: standing on a block, on the side of one (a sconce on a bracket arm, its spout
  * facing out from the wall) or hanging on chains from the underside of one. The bowl is the same in each; a sconce
  * holds it a quarter-block lower and a hanging brazier lower still, so its talons clear the ceiling. Everything that
- * reaches for the bowl (the floating offering, the fire, the daemon) asks here. The numbers match
- * tools/model_export/iron_brazier.py.
+ * reaches for the bowl (the floating offering, the fire, the daemon) asks here. The numbers follow the art's three
+ * mount projects (docs/art/stations/iron_brazier: the "Iron bowl and pour gutter" collar at 8.4, 4.4 and 2.4 px), which
+ * tools/model_export/iron_brazier.py checks on every export.
  */
 public final class BrazierMount {
 	/** How far a sconce's bowl sits below a standing one's, in blocks. */

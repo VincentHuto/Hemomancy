@@ -1,9 +1,10 @@
 package com.vincenthuto.hemomancy.gametest.playthrough;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.block.harbinger.crafting.ScarStationBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.functional.MasonsEffigyBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.functional.MortalDisplayBlock;
+import com.vincenthuto.hemomancy.common.block.harbinger.functional.WarpChairBlock;
+import com.vincenthuto.hemomancy.common.block.harbinger.functional.WarpChairFillerBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.rite.BrazierBlock;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerCicatrixAnchoriteEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerHermitEntity;
@@ -164,27 +165,29 @@ public final class PlaythroughSites {
 
 	/**
 	 * The Mason's Respite teaching yard at the offsets {@code tools/worldgen/masons_respite.py} authors, measured from
-	 * the template centre (7, 1, 7), which is {@code centre} here and where the Anchorite stands: the scarring station
-	 * at (+5, 0, +2) facing west with its filler cell above, the Mason's Effigy at (+5, 0, +4) facing west, and the
-	 * Iron Brazier on the floor at (0, 0, +3) facing south, unlit.
+	 * the template centre (7, 1, 7), which is {@code centre} here and where the Anchorite stands: the Somnolent Seat at
+	 * (+5, 0, +2) facing west with its filler cell above, the Mason's Effigy at (+5, 0, +4) facing west, and the Iron
+	 * Brazier on the floor at (0, 0, +3) facing south, unlit. A student sneaks and sits on the Seat to go into their own
+	 * Chamber of Will, where the first scar is carved.
 	 */
-	public record MasonsRespite(BlockPos station, BlockPos effigy, BlockPos brazier,
+	public record MasonsRespite(BlockPos seat, BlockPos effigy, BlockPos brazier,
 			HarbingerCicatrixAnchoriteEntity anchorite, BlockPos centre) {
 	}
 
 	public static MasonsRespite masonsRespite(GameTestHelper helper, BlockPos centre) {
 		ServerLevel level = helper.getLevel();
-		BlockPos station = centre.offset(5, 0, 2);
+		BlockPos seat = centre.offset(5, 0, 2);
 		BlockPos effigy = centre.offset(5, 0, 4);
 		BlockPos brazier = centre.offset(0, 0, 3);
-		set(helper, station, BlockInit.scar_station.get().defaultBlockState().setValue(ScarStationBlock.FACING, Direction.WEST));
-		set(helper, station.above(), BlockInit.filler_block.get().defaultBlockState());
-		if (level.getBlockEntity(station.above()) instanceof FillerBlockEntity filler) filler.setMainBlockPos(station);
+		set(helper, seat, BlockInit.somnolent_seat.get().defaultBlockState().setValue(WarpChairBlock.FACING, Direction.WEST));
+		set(helper, seat.above(), BlockInit.somnolent_seat_filler.get().defaultBlockState()
+				.setValue(WarpChairFillerBlock.FACING, Direction.WEST));
+		if (level.getBlockEntity(seat.above()) instanceof FillerBlockEntity filler) filler.setMainBlockPos(seat);
 		set(helper, effigy, BlockInit.mason_effigy.get().defaultBlockState().setValue(MasonsEffigyBlock.FACING, Direction.WEST));
 		set(helper, brazier, BlockInit.iron_brazier.get().defaultBlockState().setValue(BrazierBlock.FACE, AttachFace.FLOOR)
 				.setValue(BrazierBlock.FACING, Direction.SOUTH).setValue(BrazierBlock.RITUAL_PHASE, 0));
 		HarbingerCicatrixAnchoriteEntity anchorite = PlaythroughNpcs.anchorite(helper, centre);
-		return new MasonsRespite(station, effigy, brazier, anchorite, centre.immutable());
+		return new MasonsRespite(seat, effigy, brazier, anchorite, centre.immutable());
 	}
 
 	// --- Rite floors -----------------------------------------------------------------------------------------------

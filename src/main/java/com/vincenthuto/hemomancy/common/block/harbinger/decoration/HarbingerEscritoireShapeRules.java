@@ -5,14 +5,17 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class HarbingerEscritoireShapeRules {
+	// The art's footprint (docs/art/stations/harbinger_escritoire, tools/model_export/harbinger_escritoire.py): the
+	// pedestals and worktop reach x -7..23, z -1..16 up to y 16; the hutch ("Raised back and side brackets") x -5..21,
+	// z 1..16, up to y 27. Each facing turns the north boxes the way the blockstate turns the model.
 	private static final VoxelShape NORTH = join(
-			box(-7.5, 0, -1.25, 23.25, 16, 16), box(-5.5, 16, 0, 21.25, 27, 16));
+			box(-7, 0, -1, 23, 16, 16), box(-5, 16, 1, 21, 27, 16));
 	private static final VoxelShape SOUTH = join(
-			box(-7.25, 0, 0, 23.5, 16, 17.25), box(-5.25, 16, 0, 21.5, 27, 16));
+			box(-7, 0, 0, 23, 16, 17), box(-5, 16, 0, 21, 27, 15));
 	private static final VoxelShape EAST = join(
-			box(0, 0, -7.5, 17.25, 16, 23.25), box(0, 16, -5.5, 16, 27, 21.25));
+			box(0, 0, -7, 17, 16, 23), box(0, 16, -5, 15, 27, 21));
 	private static final VoxelShape WEST = join(
-			box(-1.25, 0, -7.25, 16, 16, 23.5), box(0, 16, -5.25, 16, 27, 21.5));
+			box(-1, 0, -7, 16, 16, 23), box(1, 16, -5, 16, 27, 21));
 
 	private HarbingerEscritoireShapeRules() {
 	}

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.EnumArchonPath;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.IInitiatoryDegree;
@@ -62,7 +63,7 @@ public final class LivingSicklePruning {
 			if (!data.severBloom(bloom)) return true;
 			player.setItemInHand(hand, restoredWeaponStack(held, player.registryAccess()));
 			HarbingerCardinalRiteEvents.syncQliphothBlooms(serverLevel.getServer());
-			serverLevel.playSound(null, pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.BLOCKS, 1.1F, 0.55F);
+			serverLevel.playSound(null, pos, SoundInit.ITEM_LIVING_SICKLE_SEVER_BLOOM.get(), SoundSource.BLOCKS, 1.1F, 1.0F);
 			serverLevel.sendParticles(HemoParticleData.darkGlow(CLOT), pos.getX() + 0.5D, pos.getY() + 1.1D,
 					pos.getZ() + 0.5D, 20, 0.8D, 1.0D, 0.8D, 0.02D);
 			HemoParticleBursts.upward(serverLevel, HemoParticleData.bloodCell(BLOOD), pos.getX() + 0.5D, pos.getY() + 0.1D,

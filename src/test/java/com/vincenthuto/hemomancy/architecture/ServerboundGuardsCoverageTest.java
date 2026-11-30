@@ -51,6 +51,7 @@ class ServerboundGuardsCoverageTest {
 			Map.entry("PacketUpdateLivingStaffMorph", "Acts on a jar and staff the sender carries."),
 			Map.entry("PossessionSkipPacket", "Carries no data; skips only the sender's own possession sequence, which ends as the scenes would."),
 			Map.entry("PossessionActionPacket", "Acts on the sender's own possession; PossessionWheelRules.check refuses unoffered or cooling actions."),
+			Map.entry("ScarCarveWithdrawPacket", "Carries no data and closes only the sender's own active carve."),
 			Map.entry("SelectEarthenVeinDestinationPacket", "EarthenVeinTravelManager checks the session nonce, phase and distance to the source vein."),
 			Map.entry("ToggleEquipmentLayerVisibilityPacket", "Toggles one of the sender's own equipment layers; the slot id is checked."),
 			Map.entry("ToggleGourdKeyPacket", "Toggles the gourd in the sender's own scar slot."),

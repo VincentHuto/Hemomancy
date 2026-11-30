@@ -88,6 +88,7 @@ public final class LiberKnowledgeHelper {
 		// DS-9: the Armature from the second Degree, when the Artificer lets a Harbinger use it, and each craft at its own.
 		java.util.List<ResourceLocation> stations = new java.util.ArrayList<>();
 		if (degree >= 2) stations.add(LiberEntryDefinitions.ARMATURE_RACK);
+		if (degree >= 4) stations.add(LiberEntryDefinitions.SCAR_CARVING);
 		for (LiberEntryDefinitions.CraftPage craft : LiberEntryDefinitions.CRAFT_PAGES) {
 			if (degree >= craft.degree()) stations.add(craft.page());
 		}

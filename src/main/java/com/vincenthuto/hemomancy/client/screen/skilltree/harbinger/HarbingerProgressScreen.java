@@ -40,8 +40,8 @@ public class HarbingerProgressScreen extends Screen {
             return Component.translatable(labelKey);
         }
 
-        boolean visibleAtDegree(int degree) {
-            return degree >= requiredDegree;
+        boolean visibleAtDegree(int degree, boolean puppetry) {
+            return degree >= requiredDegree && (this != SUMMONS || puppetry);
         }
     }
 
@@ -63,6 +63,8 @@ public class HarbingerProgressScreen extends Screen {
     private final VeinBackgroundRenderer  veinBg        = new VeinBackgroundRenderer();
 
     private int playerDegree = 0;
+    /** The Puppeteering tab stays hidden until the player knows a summon. */
+    private boolean puppetry;
     private final int focusedSkillId;
 	private boolean focusedSkillPending;
 
@@ -120,9 +122,10 @@ public class HarbingerProgressScreen extends Screen {
 
         if (Minecraft.getInstance().player != null) {
             playerDegree = HemoCapabilityAccess.getInitiatoryDegree(Minecraft.getInstance().player).getDegreeNumber();
+            puppetry = !HemoCapabilityAccess.getKnownSummons(Minecraft.getInstance().player).getKnownSummonNames().isEmpty();
         }
-        if (!activeTab.visibleAtDegree(playerDegree)) {
-            activeTab = firstVisibleTab(playerDegree);
+        if (!activeTab.visibleAtDegree(playerDegree, puppetry)) {
+            activeTab = firstVisibleTab(playerDegree, puppetry);
         }
 
 		tabs.invalidateInitializations();
@@ -138,7 +141,7 @@ public class HarbingerProgressScreen extends Screen {
 
     private void switchTab(Tab tab) {
         if (tab == activeTab) return;
-        if (!tab.visibleAtDegree(playerDegree)) return;
+        if (!tab.visibleAtDegree(playerDegree, puppetry)) return;
         if (view != null && activeController(activeTab).getPanZoomState() != null) {
             view.clamp(contentWForTab(activeTab), contentHForTab(activeTab),
                     activeController(activeTab).getNavigationViewportWidth(makeContext()), guiHeight);
@@ -289,7 +292,7 @@ public class HarbingerProgressScreen extends Screen {
 
     private List<ScreenDrawUtils.TabDesc> buildTabDescs() {
         List<ScreenDrawUtils.TabDesc> descs = new ArrayList<>();
-        for (Tab tab : visibleTabs(playerDegree)) {
+        for (Tab tab : visibleTabs(playerDegree, puppetry)) {
             descs.add(new ScreenDrawUtils.TabDesc(tab.label().getString(), tab.color, tab == activeTab));
         }
         return descs;
@@ -321,13 +324,13 @@ public class HarbingerProgressScreen extends Screen {
         if (bottomRight != null) {
             return bottomRight;
         }
-        List<Tab> visibleTabs = visibleTabs(playerDegree);
+        List<Tab> visibleTabs = visibleTabs(playerDegree, puppetry);
         int idx = ScreenDrawUtils.tabIndexUnder(font, buildTabDescs(), guiLeft, guiTop, guiWidth, TAB_HEIGHT, TAB_PAD, mx, my);
         return idx >= 0 ? visibleTabs.get(idx) : null;
     }
 
     private void drawBottomRightTabs(GuiGraphics gfx, int mouseX, int mouseY) {
-        List<Tab> tabs = bottomRightTabs(playerDegree);
+        List<Tab> tabs = bottomRightTabs(playerDegree, puppetry);
         List<BottomRightTabLayout.Bounds> bounds = bottomRightTabBounds(tabs);
         for (int i = 0; i < tabs.size(); i++) {
             Tab tab = tabs.get(i);
@@ -351,7 +354,7 @@ public class HarbingerProgressScreen extends Screen {
     }
 
     private Tab bottomRightTabUnder(double mx, double my) {
-        List<Tab> tabs = bottomRightTabs(playerDegree);
+        List<Tab> tabs = bottomRightTabs(playerDegree, puppetry);
         List<BottomRightTabLayout.Bounds> bounds = bottomRightTabBounds(tabs);
         for (int i = 0; i < tabs.size(); i++) {
             if (bounds.get(i).contains(mx, my)) return tabs.get(i);
@@ -365,24 +368,24 @@ public class HarbingerProgressScreen extends Screen {
                 TAB_PAD, TAB_HEIGHT, widths);
     }
 
-    private static Tab firstVisibleTab(int degree) {
-        return visibleTabs(degree).getFirst();
+    private static Tab firstVisibleTab(int degree, boolean puppetry) {
+        return visibleTabs(degree, puppetry).getFirst();
     }
 
-    private static List<Tab> visibleTabs(int degree) {
+    private static List<Tab> visibleTabs(int degree, boolean puppetry) {
         List<Tab> visible = new ArrayList<>();
         for (Tab tab : Tab.values()) {
-            if (!tab.bottomRight && tab.visibleAtDegree(degree)) {
+            if (!tab.bottomRight && tab.visibleAtDegree(degree, puppetry)) {
                 visible.add(tab);
             }
         }
         return visible;
     }
 
-    private static List<Tab> bottomRightTabs(int degree) {
+    private static List<Tab> bottomRightTabs(int degree, boolean puppetry) {
         List<Tab> visible = new ArrayList<>();
         for (Tab tab : Tab.values()) {
-            if (tab.bottomRight && tab.visibleAtDegree(degree)) {
+            if (tab.bottomRight && tab.visibleAtDegree(degree, puppetry)) {
                 visible.add(tab);
             }
         }
@@ -390,11 +393,11 @@ public class HarbingerProgressScreen extends Screen {
     }
 
     static List<String> topTabLabelKeys(int degree) {
-        return visibleTabs(degree).stream().map(tab -> tab.labelKey).toList();
+        return visibleTabs(degree, false).stream().map(tab -> tab.labelKey).toList();
     }
 
-    static List<String> bottomRightTabLabelKeys(int degree) {
-        return bottomRightTabs(degree).stream().map(tab -> tab.labelKey).toList();
+    static List<String> bottomRightTabLabelKeys(int degree, boolean puppetry) {
+        return bottomRightTabs(degree, puppetry).stream().map(tab -> tab.labelKey).toList();
     }
 
     private boolean isOverHomeButton(double mx, double my) {

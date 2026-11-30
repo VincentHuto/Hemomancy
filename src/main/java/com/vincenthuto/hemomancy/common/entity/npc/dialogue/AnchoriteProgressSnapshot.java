@@ -9,7 +9,8 @@ public record AnchoriteProgressSnapshot(int degree, boolean activeBlood, boolean
         boolean firstLesson, boolean firstScarLearned, boolean firstEffigyPattern, boolean firstEffigyLoadout,
         boolean d4Reward, boolean d5Varicose, boolean d5Diagnosed, boolean d5Treated, boolean fortified,
         boolean d5Ready, boolean d5Reward, boolean d6Referral, boolean d6Counsel, boolean d6FirstRoute,
-        boolean d6Loadout, boolean d6SecondRoute, boolean d6Ready, boolean d6Reward, int replacementTier) {
+        boolean d6Loadout, boolean d6SecondRoute, boolean d6Ready, boolean d6Reward, int replacementTier,
+        boolean spikeReplacement) {
     public static AnchoriteProgressSnapshot from(ServerPlayer player) {
         return new AnchoriteProgressSnapshot(HemoCapabilityAccess.getPlayerDegreeNumber(player),
                 HemoCapabilityAccess.getBloodVolume(player).isActive(),
@@ -27,7 +28,8 @@ public record AnchoriteProgressSnapshot(int degree, boolean activeBlood, boolean
                 has(player, VeinMasonAssignments.D6_REFERRAL), has(player, VeinMasonAssignments.D6_COUNSEL),
                 has(player, VeinMasonAssignments.D6_FIRST_ROUTE), has(player, VeinMasonAssignments.D6_LOADOUT),
                 has(player, VeinMasonAssignments.D6_SECOND_ROUTE), has(player, VeinMasonAssignments.D6_READY),
-                has(player, VeinMasonAssignments.D6_REWARD), replacementTier(player));
+                has(player, VeinMasonAssignments.D6_REWARD), replacementTier(player),
+                VeinMasonScarLesson.needsSpike(player));
     }
 
 	private static int replacementTier(ServerPlayer player) {

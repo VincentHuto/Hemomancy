@@ -302,8 +302,7 @@ public final class HemoJourneyController {
 			case ARTIFICER_FORK_FITTING -> "Speak to the marked Artificer and claim the Barbed fitting.";
 			case ADEPT_RITE -> "Invoke the prepared Rite of the Sanguine Brotherhood and wait until Degree 4 is awarded.";
 			case VEIN_MASON_LESSON -> "Speak to the marked Vein-Mason and accept the supplied first scar lesson.";
-			case FIRST_SCAR_CARVED -> "Open the prepared Cerebral Scarring Station and press Carve once.";
-			case FIRST_SCAR_LEARNED -> "Hold Blood Absorption on the lit brazier until the supplied scar burns into memory.";
+			case FIRST_SCAR_LEARNED -> "Sit at a Somnolent Seat, drive the Mind Spike into your Arbor if the sky is whole, light the offerings in your room's Braziers and carve the supplied pattern with the Vivianite Scalpel.";
 			case FIRST_EFFIGY_PATTERN -> "Press the supplied Motif Paper onto the prepared Mason's Effigy, swap to Blood Projection, and hold it on the Effigy until the pattern appears.";
 			case FIRST_EFFIGY_LOADOUT -> "Hold Blood Absorption on the lit brazier until the prepared pattern commits the learned scar loadout.";
 			case VEIN_MASON_REWARD -> "Speak to the marked Vein-Mason and claim the continuation kit.";
@@ -332,8 +331,7 @@ public final class HemoJourneyController {
 			case VEIN_MASON_D6_REFERRAL -> "Speak to the marked Vein-Mason and accept the Degree-6 referral.";
 			case VEIN_MASON_D6_COUNSEL -> "Speak to the marked Mnemonist and receive the scar-routing counsel.";
 			case VEIN_MASON_D6_FIRST_ROUTE -> "Press the use-manipulation key once. The selected manipulation matches the active cerebral scar.";
-			case VEIN_MASON_D6_SCAR_CARVED -> "Open the prepared Cerebral Scarring Station and press Carve once.";
-			case VEIN_MASON_D6_SCAR_LEARNED -> "Hold Blood Absorption on the lit brazier until the newly carved scar burns into memory.";
+			case VEIN_MASON_D6_SCAR_LEARNED -> "Carve the supplied degree-five pattern in your Chamber: light each layer's offering in a Brazier and cut with the Vivianite Scalpel.";
 			case VEIN_MASON_D6_LOADOUT -> "Hold Blood Absorption on the lit brazier until the supplied pattern replaces the active scar loadout.";
 			case VEIN_MASON_D6_SECOND_ROUTE -> "Press the use-manipulation key once more. The selected manipulation now matches the newly committed scar.";
 			case VEIN_MASON_D6_REWARD -> "Speak to the marked Vein-Mason and claim the Degree-6 routing reward.";
@@ -393,12 +391,12 @@ public final class HemoJourneyController {
 			case ENZYME_MASTERY -> origin;
 			case FIRST_CULTURE -> origin.above();
 			case CENTRIFUGE_PREPARED, SEPARATION_STARTED, ENZYME_RECOVERED -> origin.above(2);
-			case FIRST_MEMORY_WOVEN, FIRST_SCAR_CARVED, FIRST_SCAR_LEARNED,
+			case FIRST_MEMORY_WOVEN, FIRST_SCAR_LEARNED,
 					FIRST_EFFIGY_PATTERN, FIRST_EFFIGY_LOADOUT -> origin.above();
 			case FOUNDING_FANE -> origin.above();
 			case VEIN_MASON_D5_FORTIFICATION -> origin.above();
 			case VEIN_MASON_D6_REFERRAL, VEIN_MASON_D6_COUNSEL, VEIN_MASON_D6_FIRST_ROUTE,
-					VEIN_MASON_D6_SCAR_CARVED, VEIN_MASON_D6_SCAR_LEARNED, VEIN_MASON_D6_LOADOUT,
+					VEIN_MASON_D6_SCAR_LEARNED, VEIN_MASON_D6_LOADOUT,
 					VEIN_MASON_D6_SECOND_ROUTE, VEIN_MASON_D6_REWARD -> origin.above();
 			case CHAMBER_RETURNED -> origin;
 			case COVENANT_THRONE_BOUND, COVENANT_VIGIL -> origin.above();

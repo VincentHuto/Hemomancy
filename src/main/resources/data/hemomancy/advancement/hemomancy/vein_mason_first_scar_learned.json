@@ -13,7 +13,7 @@
     "show_toast": false,
     "announce_to_chat": false
   },
-  "parent": "hemomancy:hemomancy/vein_mason_first_scar_carved",
+  "parent": "hemomancy:hemomancy/vein_mason_first_lesson",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

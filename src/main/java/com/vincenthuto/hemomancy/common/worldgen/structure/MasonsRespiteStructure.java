@@ -1,7 +1,8 @@
 package com.vincenthuto.hemomancy.common.worldgen.structure;
 
 import com.mojang.serialization.MapCodec;
-import com.vincenthuto.hemomancy.common.block.shared.FillerBlock;
+import com.vincenthuto.hemomancy.common.block.harbinger.functional.WarpChairBlock;
+import com.vincenthuto.hemomancy.common.block.harbinger.functional.WarpChairFillerBlock;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.StructureInit;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -41,7 +43,7 @@ public class MasonsRespiteStructure extends HemoJigsawStructure {
 			ChunkGenerator chunkGenerator, RandomSource random, BoundingBox chunkBox,
 			ChunkPos chunkPos, PiecesContainer pieces) {
 		BoundingBox fullBox = pieces.calculateBoundingBox();
-		bindStationFiller(level, chunkBox, fullBox);
+		bindSeatFiller(level, chunkBox, fullBox);
 		int centerX = (fullBox.minX() + fullBox.maxX()) / 2;
 		int centerZ = (fullBox.minZ() + fullBox.maxZ()) / 2;
 		int floorY = fullBox.minY();
@@ -71,11 +73,11 @@ public class MasonsRespiteStructure extends HemoJigsawStructure {
 	}
 
 	/**
-	 * The template authors the Cerebral Scarring Station's filler cell; its block entity needs the station's world
-	 * position, so each chunk binds the fillers over the stations it can see (one block past its edge), and places a
+	 * The template authors the yard's Somnolent Seat with its upper cell; the filler's block entity needs the Seat's
+	 * world position, so each chunk binds the fillers over the Seats it can see (one block past its edge), and places a
 	 * missing one only inside itself, where no later template pass can remove it.
 	 */
-	private static void bindStationFiller(WorldGenLevel level, BoundingBox chunkBox, BoundingBox fullBox) {
+	private static void bindSeatFiller(WorldGenLevel level, BoundingBox chunkBox, BoundingBox fullBox) {
 		int minX = Math.max(fullBox.minX(), chunkBox.minX() - 1);
 		int maxX = Math.min(fullBox.maxX(), chunkBox.maxX() + 1);
 		int minZ = Math.max(fullBox.minZ(), chunkBox.minZ() - 1);
@@ -85,12 +87,14 @@ public class MasonsRespiteStructure extends HemoJigsawStructure {
 			for (int z = minZ; z <= maxZ; z++) {
 				for (int y = fullBox.minY() + 1; y <= maxY; y++) {
 					BlockPos pos = new BlockPos(x, y, z);
-					if (!level.getBlockState(pos).is(BlockInit.scar_station.get())) continue;
+					BlockState seat = level.getBlockState(pos);
+					if (!seat.is(BlockInit.somnolent_seat.get())) continue;
 					BlockPos above = pos.above();
-					if (!level.getBlockState(above).is(BlockInit.filler_block.get())) {
+					if (!level.getBlockState(above).is(BlockInit.somnolent_seat_filler.get())) {
 						if (!chunkBox.isInside(above)) continue;
-						level.setBlock(above, BlockInit.filler_block.get().defaultBlockState()
-								.setValue(FillerBlock.WATERLOGGED, level.getFluidState(above).is(FluidTags.WATER)), 2);
+						level.setBlock(above, BlockInit.somnolent_seat_filler.get().defaultBlockState()
+								.setValue(WarpChairFillerBlock.FACING, seat.getValue(WarpChairBlock.FACING))
+								.setValue(WarpChairFillerBlock.WATERLOGGED, level.getFluidState(above).is(FluidTags.WATER)), 2);
 					}
 					if (level.getBlockEntity(above) instanceof FillerBlockEntity filler) filler.setMainBlockPos(pos);
 				}

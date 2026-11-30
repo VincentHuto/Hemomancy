@@ -1,83 +1,80 @@
 {
-  "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
-  "ambientocclusion": false,
-  "texture_size": [
-    128,
-    32
-  ],
-  "textures": {
-    "atlas": "hemomancy:block/model_clairaudiograph"
-  },
-  "elements": [
-    {
-      "name": "blood_bolus",
-      "from": [
-        -0.375,
-        -0.375,
-        -0.375
-      ],
-      "to": [
-        0.375,
-        0.375,
-        0.375
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            9.0,
-            15.0,
-            9.09375,
-            15.375
-          ],
-          "texture": "#atlas"
-        },
-        "south": {
-          "uv": [
-            9.125,
-            15.0,
-            9.21875,
-            15.375
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            9.25,
-            15.0,
-            9.34375,
-            15.375
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            9.375,
-            15.0,
-            9.46875,
-            15.375
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            9.5,
-            15.0,
-            9.59375,
-            15.375
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            9.625,
-            15.0,
-            9.71875,
-            15.375
-          ],
-          "texture": "#atlas"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/clairaudiograph",
+  "atlas": "hemomancy:block/clairaudiograph"
+ },
+ "elements": [
+  {
+   "name": "Blood bolus",
+   "from": [
+    -0.375,
+    -0.375,
+    -0.375
+   ],
+   "to": [
+    0.375,
+    0.375,
+    0.375
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      13.32812,
+      6.65625,
+      13.375,
+      6.75
+     ],
+     "texture": "#atlas"
     }
-  ]
+   }
+  }
+ ]
 }

@@ -3,23 +3,34 @@ package com.vincenthuto.hemomancy.common.entity.npc.dialogue;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
+import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
 import com.vincenthuto.hemomancy.common.mission.cicatrix_anchorite.VeinMasonAssignments;
+import com.vincenthuto.hemomancy.common.mission.shared.OwedRewards;
+import com.vincenthuto.hemomancy.common.recipe.ScarRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * The scar lessons the Vein-Mason gives: which pattern each one is, and what it is carved with. The offerings are read
+ * from the scar's own recipe (one per layer, the last being its catalyst), so a lesson never hands out another tier's
+ * catalyst.
+ */
 public final class VeinMasonScarLesson {
 	private static final Map<EnumBloodTemper, Lesson> TIER_ONE = new EnumMap<>(EnumBloodTemper.class);
 	private static final Map<EnumBloodTemper, Lesson> TIER_TWO = new EnumMap<>(EnumBloodTemper.class);
@@ -27,14 +38,14 @@ public final class VeinMasonScarLesson {
 	private static final Map<ResourceLocation, Lesson> BY_PATTERN = new HashMap<>();
 
 	static {
-		put(EnumBloodTemper.ANIMUS, Items.GOLDEN_APPLE, Items.BONE, "heart", ItemInit.scar_heart, "marrow", ItemInit.scar_marrow, "phoenix", ItemInit.scar_phoenix);
-		put(EnumBloodTemper.FLAMMEUS, Items.BLAZE_POWDER, Items.GLOWSTONE_DUST, "pyre", ItemInit.scar_pyre, "sol", ItemInit.scar_sol, "corona", ItemInit.scar_corona);
-		put(EnumBloodTemper.DUCTILIS, Items.LEATHER, Items.SLIME_BALL, "feral", ItemInit.scar_feral, "flux", ItemInit.scar_flux, "chimera", ItemInit.scar_chimera);
-		put(EnumBloodTemper.LUX, Items.END_ROD, Items.ENDER_PEARL, "halo", ItemInit.scar_halo, "veil", ItemInit.scar_veil, "transcendence", ItemInit.scar_transcendence);
-		put(EnumBloodTemper.MORTEM, Items.FERMENTED_SPIDER_EYE, Items.WITHER_ROSE, "blight", ItemInit.scar_blight, "wither", ItemInit.scar_wither, "oblivion", ItemInit.scar_oblivion);
-		put(EnumBloodTemper.CONGEATIO, Items.PACKED_ICE, Items.BLUE_ICE, "rime", ItemInit.scar_rime, "glacier", ItemInit.scar_glacier, "descendence", ItemInit.scar_descendence);
-		put(EnumBloodTemper.FERRIC, Items.IRON_INGOT, Items.IRON_BLOCK, "thorn", ItemInit.scar_thorn, "anvil", ItemInit.scar_anvil, "crucible", ItemInit.scar_crucible);
-		put(EnumBloodTemper.TENEBRIS, Items.COAL, Items.SMOOTH_QUARTZ, "shade", ItemInit.scar_shade, "moon", ItemInit.scar_moon, "eye", ItemInit.scar_eye);
+		put(EnumBloodTemper.ANIMUS, "heart", ItemInit.scar_heart, "marrow", ItemInit.scar_marrow, "phoenix", ItemInit.scar_phoenix);
+		put(EnumBloodTemper.FLAMMEUS, "pyre", ItemInit.scar_pyre, "sol", ItemInit.scar_sol, "corona", ItemInit.scar_corona);
+		put(EnumBloodTemper.DUCTILIS, "feral", ItemInit.scar_feral, "flux", ItemInit.scar_flux, "chimera", ItemInit.scar_chimera);
+		put(EnumBloodTemper.LUX, "halo", ItemInit.scar_halo, "veil", ItemInit.scar_veil, "transcendence", ItemInit.scar_transcendence);
+		put(EnumBloodTemper.MORTEM, "blight", ItemInit.scar_blight, "wither", ItemInit.scar_wither, "oblivion", ItemInit.scar_oblivion);
+		put(EnumBloodTemper.CONGEATIO, "rime", ItemInit.scar_rime, "glacier", ItemInit.scar_glacier, "descendence", ItemInit.scar_descendence);
+		put(EnumBloodTemper.FERRIC, "thorn", ItemInit.scar_thorn, "anvil", ItemInit.scar_anvil, "crucible", ItemInit.scar_crucible);
+		put(EnumBloodTemper.TENEBRIS, "shade", ItemInit.scar_shade, "moon", ItemInit.scar_moon, "eye", ItemInit.scar_eye);
 	}
 
 	private VeinMasonScarLesson() {
@@ -74,6 +85,16 @@ public final class VeinMasonScarLesson {
 		return true;
 	}
 
+	/**
+	 * Whether the Mason would replace a lost Mind Spike: the first lesson was given, the player's sky is still whole,
+	 * and they neither carry a Spike nor are owed one.
+	 */
+	public static boolean needsSpike(ServerPlayer player) {
+		return HarbingerAdvancementGranter.isVeinMasonFirstLesson(player)
+				&& !ChamberOfWillManager.get(player.getServer()).skyCracked(player.getUUID())
+				&& !OwedRewards.carriesOrOwed(player, ItemInit.mind_spike.get());
+	}
+
 	private static Lesson rankedForPlayer(Player player, int rank) {
 		return rankedForPlayer(player, rank, 1);
 	}
@@ -99,20 +120,20 @@ public final class VeinMasonScarLesson {
 		return lessons.get(rank <= 0 ? best : second);
 	}
 
-	private static void put(EnumBloodTemper temper, Item catalyst, Item tierTwoCatalyst,
-			String one, DeferredHolder<Item, Item> oneItem, String two, DeferredHolder<Item, Item> twoItem,
-			String three, DeferredHolder<Item, Item> threeItem) {
-		TIER_ONE.put(temper, lesson("scar_" + one, catalyst, oneItem));
-		TIER_TWO.put(temper, lesson("scar_" + two, tierTwoCatalyst, twoItem));
-		TIER_THREE.put(temper, lesson("scar_" + three, catalyst, threeItem));
+	private static void put(EnumBloodTemper temper, String one, DeferredHolder<Item, Item> oneItem,
+			String two, DeferredHolder<Item, Item> twoItem, String three, DeferredHolder<Item, Item> threeItem) {
+		TIER_ONE.put(temper, new Lesson(Hemomancy.rloc("scar_" + one), oneItem));
+		TIER_TWO.put(temper, new Lesson(Hemomancy.rloc("scar_" + two), twoItem));
+		TIER_THREE.put(temper, new Lesson(Hemomancy.rloc("scar_" + three), threeItem));
 		for (Lesson lesson : List.of(TIER_ONE.get(temper), TIER_TWO.get(temper), TIER_THREE.get(temper))) {
 			BY_PATTERN.put(lesson.patternScarId(), lesson);
 		}
 	}
 
-	private static Lesson lesson(String patternScarId, Item catalyst,
-			DeferredHolder<Item, Item> scar) {
-		return new Lesson(Hemomancy.rloc(patternScarId), catalyst, scar);
+	/** One of each ingredient's first item, or empty when the ingredient matches nothing. */
+	private static ItemStack first(Ingredient ingredient) {
+		ItemStack[] items = ingredient.getItems();
+		return items.length == 0 ? ItemStack.EMPTY : items[0].copyWithCount(1);
 	}
 
 	/** The four lessons the Mason gives: the first, the continuation, and the D5 and D6 rewards. */
@@ -131,9 +152,29 @@ public final class VeinMasonScarLesson {
 		}
 	}
 
-	public record Lesson(ResourceLocation patternScarId, Item catalyst, DeferredHolder<Item, Item> scar) {
+	/** A lesson's scar: its pattern's id and the scar's icon item (not obtainable; the carve is the learning). */
+	public record Lesson(ResourceLocation patternScarId, DeferredHolder<Item, Item> scar) {
 		public ItemStack patternStack() {
 			return ItemScarPattern.createTemplatePattern(patternScarId);
+		}
+
+		/** One stack per layer of the lesson's scar, in layer order, read from its recipe; empty without one. */
+		public List<ItemStack> offerings(Level level) {
+			ScarRecipe recipe = ItemScarPattern.getRecipeForScarId(patternScarId, level);
+			List<ItemStack> stacks = new ArrayList<>();
+			if (recipe == null) return stacks;
+			for (int layer = 1; layer <= recipe.layers().count(); layer++) {
+				ItemStack stack = first(recipe.offering(layer));
+				if (!stack.isEmpty()) stacks.add(stack);
+			}
+			return stacks;
+		}
+
+		/** The last layer's offering, the scar's catalyst; empty when the recipe is missing. */
+		public ItemStack catalyst(Level level) {
+			ScarRecipe recipe = ItemScarPattern.getRecipeForScarId(patternScarId, level);
+			if (recipe == null || recipe.layers().count() == 0) return ItemStack.EMPTY;
+			return first(recipe.offering(recipe.layers().count()));
 		}
 	}
 }

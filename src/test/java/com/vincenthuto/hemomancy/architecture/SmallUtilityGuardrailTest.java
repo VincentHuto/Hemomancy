@@ -56,7 +56,6 @@ class SmallUtilityGuardrailTest {
 			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/crafting/MorphlingIncubatorBlock.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/crafting/MycelialCrucibleBlock.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/crafting/MycelialLanternBlock.java",
-			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/crafting/ScarStationBlock.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/crafting/VialCentrifugeBlock.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/MasonsEffigyBlock.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/block/unstained/crafting/PallidRetortBlock.java");

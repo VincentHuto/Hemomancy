@@ -357,7 +357,7 @@ public class SanguineMonolithBlockEntity extends HemoBlockEntity
 			gateOpen = true;
 			gateOpenTicks = GATE_OPEN_TICKS;
 			refreshProxy();
-			world.playSound(null, worldPosition, SoundInit.ITEM_SYNAPTIC_STEP_USE.get(), SoundSource.BLOCKS, 1.0F, 0.5F);
+			world.playSound(null, worldPosition, SoundInit.BLOCK_CHAMBER_GATE_OPEN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			BlockEntitySync.markAndSync(this);
 		} else if (gateCharge % 4 == 0) {
 			BlockEntitySync.markAndSync(this);

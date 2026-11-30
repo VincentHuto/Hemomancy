@@ -20,6 +20,7 @@ import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.RecipeInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.menu.tile.crafting.GhastlyAlembicMenu;
 import com.vincenthuto.hemomancy.common.recipe.DistillationRecipe;
 import com.vincenthuto.hemomancy.common.tile.BloodContainerTransfer;
@@ -38,6 +39,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
@@ -463,6 +465,8 @@ public class GhastlyAlembicBlockEntity extends HemoContainerBlockEntity
 	private void recordCompleted(String operation) {
 		completedOperation = operation;
 		completedOutput = items.get(SLOT_RESULT).copyWithCount(1);
+		if (level != null) level.playSound(null, worldPosition, SoundInit.STATION_GHASTLY_ALEMBIC_COMPLETE.get(),
+				SoundSource.BLOCKS, 0.8F, 1.0F);
 		setChanged();
 	}
 

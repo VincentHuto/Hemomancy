@@ -15,15 +15,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** UN-12: each manipulation has one {@code manipulation.<id>.cast} event, standing in with today's vanilla cue. */
 class ManipulationCastSoundsTest {
 	/** Cast events that play a sourced file instead of a vanilla alias (blood moveset, stage 3). */
-	private static final java.util.Set<String> SOURCED = java.util.Set.of("cauterizing_rebuke", "ferric_recoil", "glacial_course", "hematic_slab", "hematic_tide", "saltatory_conduction", "specular_pane", "dead_pledge", "gravewalk");
+	private static final java.util.Set<String> SOURCED = java.util.Set.of("cauterizing_rebuke", "ferric_recoil", "glacial_course", "hematic_slab", "hematic_tide", "saltatory_conduction", "specular_pane", "dead_pledge", "gravewalk",
+			"blood_shot", "blood_needle", "blood_rush", "crimson_coronation", "eclipse_well", "hemorrhage");
 	@Test
 	void everyPlayerCastKeepsItsCueThroughItsOwnEvent() {
 		Map<String, Expected> expected = Map.ofEntries(
-				entry("blood_shot", "entity.llama.spit", 0.65F, 0.85F),
-				entry("blood_needle", "entity.skeleton.shoot", 0.65F, 1.25F),
-				entry("blood_rush", "entity.player.attack.sweep", 0.60F, 0.75F),
 				entry("summon_avatar", "entity.evoker.cast_spell", 0.65F, 0.85F),
-				entry("crimson_coronation", "entity.wither.spawn", 0.40F, 1.50F),
 				entry("deadly_gaze", "entity.illusioner.cast_spell", 0.60F, 0.70F),
 				entry("activation_potential", "item.trident.thunder", 0.25F, 1.25F),
 				entry("synaptic_storm", "item.trident.thunder", 0.35F, 0.75F),
@@ -39,8 +36,7 @@ class ManipulationCastSoundsTest {
 				entry("blood_projection", "entity.hoglin.converted_to_zombified", 0.20F, 0.95F),
 				entry("funeral_bell", "block.bell.use", 0.90F, 0.45F),
 				entry("carrion_communion", "block.sculk.spread", 0.55F, 0.65F),
-				entry("penumbral_drift", "entity.enderman.teleport", 0.40F, 1.55F),
-				entry("eclipse_well", "entity.warden.sonic_boom", 0.40F, 0.65F));
+				entry("penumbral_drift", "entity.enderman.teleport", 0.40F, 1.55F));
 
 		TreeMap<String, String> wrong = new TreeMap<>();
 		for (Map.Entry<String, Expected> entry : expected.entrySet()) {
@@ -79,6 +75,15 @@ class ManipulationCastSoundsTest {
 				"blackhearted", "sovereign_instinct", "blood_lamp" }) {
 			assertFalse(ManipulationCastSounds.PLAYER_CASTS.contains(manipulation), "Unexpected cast-table sound for " + manipulation);
 		}
+	}
+
+	/** Sound S3/S4: a cast whose moment has its own sourced event plays it in place of the stand-in. */
+	@Test
+	void momentEventsReplaceOnlyCastEvents() {
+		assertEquals(new TreeSet<>(java.util.List.of("blood_absorption", "blood_projection", "conjure_staff", "sanguine_ward",
+						"summon_avatar", "summon_avatar_armor", "summon_avatar_arms", "summon_avatar_complete", "summon_avatar_legs")),
+				new TreeSet<>(ManipulationCastSounds.MOMENT_CASTS));
+		assertTrue(ManipulationCastSounds.CAST_EVENTS.containsAll(ManipulationCastSounds.MOMENT_CASTS));
 	}
 
 	/** Umbral Rend sweeps from its own code; the cast table no longer doubles it. */

@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.enchanting.ScriptoriumCurseRules;
 import com.vincenthuto.hemomancy.common.enchanting.ScriptoriumProvenance;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.init.DataComponentInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.EnzymeItem;
 import com.vincenthuto.hemomancy.common.menu.tile.crafting.EnzymaticScriptoriumMenu;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.upgrade.StationUpgradeCatalog;
@@ -19,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
@@ -142,6 +144,8 @@ public class EnzymaticScriptoriumBlockEntity extends HemoContainerBlockEntity
             // A package with a target raised one enchantment above its roll (mode 1 or 2).
             if (targeted) stationProgress.recordUse(UpgradeStation.SCRIPTORIUM, StationUpgradeCatalog.ENCHANT_TARGETED);
         }
+        if (level != null) level.playSound(null, worldPosition, SoundInit.STATION_ENZYMATIC_SCRIPTORIUM_INSCRIBE.get(),
+                SoundSource.BLOCKS, 0.8F, 1.0F);
         BlockEntitySync.markAndSync(this);
         return true;
     }

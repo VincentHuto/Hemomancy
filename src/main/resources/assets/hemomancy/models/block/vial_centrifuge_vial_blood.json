@@ -1,9 +1,10 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "blood": "hemomancy:block/blood_still"
+  "particle": "hemomancy:block/vial_centrifuge",
+  "atlas": "hemomancy:block/vial_centrifuge"
  },
  "elements": [
   {
@@ -21,57 +22,57 @@
    "faces": {
     "north": {
      "uv": [
-      11.6,
-      2.75,
-      12.4,
-      5.2
+      12.53438,
+      3.15937,
+      12.55938,
+      3.46562
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      11.6,
-      2.75,
-      12.4,
-      5.2
-     ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.6,
-      2.75,
-      8.4,
-      5.2
+      12.53438,
+      3.15937,
+      12.55938,
+      3.46562
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.53438,
+      3.15937,
+      12.55938,
+      3.46562
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.6,
-      2.75,
-      8.4,
-      5.2
+      12.53438,
+      3.15937,
+      12.55938,
+      3.46562
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      15.44063,
+      6.2625,
+      15.46563,
+      6.3625
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      15.53438,
+      6.2625,
+      15.55938,
+      6.3625
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     }
    }
   }

@@ -621,6 +621,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 			}
 			double costMultiplier = passBodyGates(player);
 			if (costMultiplier < 0) {
+				fizzle(player);
 				return false;
 			}
 
@@ -637,6 +638,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 							getRequiredChargeTicks());
 					if (charged.isEmpty()) {
 						player.displayClientMessage(Component.translatable("message.hemomancy.blood_manipulation.not_enough_charge").withStyle(ChatFormatting.RED), true);
+						fizzle(player);
 						return false;
 					}
 					effectiveCost = charged.getAsDouble();
@@ -648,6 +650,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 							(int) alignLevel,
 							tend.name(),
 							(int) temper.getAlignmentByTemper(tend)).withStyle(ChatFormatting.RED), true);
+					fizzle(player);
 					return false;
 				}
 
@@ -699,13 +702,22 @@ public class BloodManipulation implements EntityCastableManipulation {
 				} else {
 					player.displayClientMessage(
 							Component.translatable("message.hemomancy.blood_manipulation.not_enough_blood_to_be_shed").withStyle(ChatFormatting.RED), true);
+					fizzle(player);
 				}
 			} else {
 				player.displayClientMessage(Component.translatable("message.hemomancy.blood_manipulation.you_strain_your_body_but_nothing_happens")
 						.withStyle(ChatFormatting.RED), true);
+				fizzle(player);
 			}
 		}
 		return false;
+	}
+
+	/** A refused cast sputters: nothing comes out (Sound S3/S4). Passives fail quietly. */
+	private void fizzle(Player player) {
+		if (type == EnumManipulationType.PASSIVE) return;
+		player.level().playSound(null, player.blockPosition(), com.vincenthuto.hemomancy.common.init.SoundInit.MAGIC_FIZZLE.get(),
+				net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 0.9F + player.level().random.nextFloat() * 0.2F);
 	}
 
 	/** A family form must have been absorbed before it can be cast or sculpt a verb. Shows the refusal. */

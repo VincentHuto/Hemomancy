@@ -101,7 +101,7 @@ public final class ClientboundScreenHandlers {
 				msg.livingBestiaryCount(), msg.livingBestiaryTotal(), msg.morphlingLayerCount(),
 				msg.hasBlankHematicMemory(),
 				msg.mnemonistWovenVesselComplete(), msg.mnemonistFirstWeaveComplete(), msg.vicarMasonsRespiteDirective(),
-				msg.veinMasonFirstLesson(), msg.veinMasonFirstScarCarved(),
+				msg.veinMasonFirstLesson(),
 				msg.veinMasonFirstScarLearned(), msg.veinMasonFirstEffigyPattern(),
 				msg.veinMasonFirstEffigyLoadout(),
 				msg.anchoriteD5Progress(), msg.anchoriteD6Progress(),

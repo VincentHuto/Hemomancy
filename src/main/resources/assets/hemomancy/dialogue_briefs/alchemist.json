@@ -1,6 +1,6 @@
 {
   "hemomancy.alchemist.adept.chisel_lore": {
-    "about": "the Alchemist explaining that the old Chisel Station name means the Cerebral Scarring Station, the only bench, where a knapper cuts a pattern into a blank scar and wears down more for longer patterns, and urging the player to learn the pattern first",
+    "about": "the Alchemist explaining that the old Chisel Station bench is gone, that a scar is cut into the player's own brain in their Chamber of Will, that a cut off the pattern bleeds 5 mL and wears the scalpel, and urging the player to learn the pattern on paper first",
     "tone": "dry, careful"
   },
   "hemomancy.alchemist.adept.crimson_vessel": {
@@ -32,7 +32,7 @@
     "tone": "measured, instructive"
   },
   "hemomancy.alchemist.adept.scar_station_lore": {
-    "about": "the Alchemist describing the Cerebral Scarring Station as a surgical instrument that looks like a bench, where a knapper carves a pattern into a blank scar, noting learning happens at an Iron Brazier (the Vein-Mason's lesson) and that a learned route changes sustainable manipulations and temper strength",
+    "about": "the Alchemist describing scar carving as surgery on yourself: cut in the player's own Chamber of Will with a Vivianite Scalpel, one layer at a time, each closed layer burning its offering from a Brazier there, taught by the Vein-Mason, and noting that a learned route changes sustainable manipulations and temper strength",
     "tone": "precise, lecturing"
   },
   "hemomancy.alchemist.apotheos.line1": {
@@ -903,30 +903,6 @@
     "about": "the Alchemist noting a bare cauldron's shape sometimes slumps back to nothing, while a cauldron raised through the Vicar's Working rites holds more, sets faster and loses none",
     "tone": "informative, dry"
   },
-  "hemomancy.alchemist.item_inquiry.scar_blank.line1": {
-    "about": "the Alchemist explaining a blank Scar item is stock for the Cerebral Scarring Station, with the pattern and catalyst deciding which route is carved",
-    "tone": "informative, brisk"
-  },
-  "hemomancy.alchemist.item_inquiry.scar_blank.line2": {
-    "about": "the Alchemist explaining that a carved Scar goes in an empty Iron Brazier, lit with Blood Projection, then Blood Absorption is held on the offering to learn the route for 100 mL, not worn on the body",
-    "tone": "instructive, precise"
-  },
-  "hemomancy.alchemist.item_inquiry.scar_blank.locked": {
-    "about": "the Alchemist saying blank scar plates are useless to the player yet because the Cerebral Scarring Station opens at the fourth Degree",
-    "tone": "firm, dry"
-  },
-  "hemomancy.alchemist.item_inquiry.scar_station.line1": {
-    "about": "the Alchemist explaining the Cerebral Scarring Station carves a route into a blank Scar item from a dynamic template and its catalyst",
-    "tone": "informative, brisk"
-  },
-  "hemomancy.alchemist.item_inquiry.scar_station.line2": {
-    "about": "the Alchemist stating the station only makes the instruction and that getting it into practice is the Vein-Mason's business, through their rite, the Effigy and the Brazier",
-    "tone": "dry, deferring"
-  },
-  "hemomancy.alchemist.item_inquiry.scar_station.locked": {
-    "about": "the Alchemist saying the Cerebral Scarring Station opens at the fourth Degree and to return then",
-    "tone": "curt, dry"
-  },
   "hemomancy.alchemist.item_inquiry.slime_ball.line1": {
     "about": "the Alchemist remarking that slime's sticky elasticity resembles Ductilis, which matters only if a working recipe calls for it",
     "tone": "dry, dismissive"
@@ -1656,7 +1632,7 @@
     "tone": "curious"
   },
   "hemomancy.dialogue.alchemist.option.tell_me_about_chisel_station": {
-    "about": "asking the Alchemist to tell them about the Chisel Station",
+    "about": "asking the Alchemist what became of the Chisel Station",
     "tone": "curious"
   },
   "hemomancy.dialogue.alchemist.option.tell_me_about_loom": {
@@ -1676,7 +1652,7 @@
     "tone": "curious"
   },
   "hemomancy.dialogue.alchemist.option.tell_me_about_scar_station": {
-    "about": "asking the Alchemist to tell them about the Cerebral Scarring Station",
+    "about": "asking the Alchemist about carving a scar",
     "tone": "curious"
   },
   "hemomancy.dialogue.alchemist.option.thelemic_memory_catalogue": {

@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/green_wool",
-  "mortem": "minecraft:block/green_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_mortem",
+   "name": "Cop mortem 001",
    "from": [
     21.45,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     23.15,
-    9.1,
+    11.4,
     0.3521
    ],
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
+      3.32187,
+      3.45938,
+      3.42812,
+      3.66563
      ],
-     "texture": "#mortem"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
-     ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      6.9,
-      16.0,
-      7.9
+      13.13424,
+      3.45938,
+      13.17826,
+      3.66563
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.32187,
+      3.45938,
+      3.42812,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      6.9,
-      16.0,
-      7.9
+      13.13424,
+      3.45938,
+      13.17826,
+      3.66563
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      15.296,
-      7.15,
-      16.0
+      13.32188,
+      7.75924,
+      13.42812,
+      7.80326
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_mortem",
+   "name": "Cop mortem 002",
    "from": [
     21.9479,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     22.6521,
-    9.06,
+    11.36,
     0.85
    ],
    "faces": {
     "north": {
      "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
+      13.32174,
+      3.46188,
+      13.36576,
+      3.66312
      ],
-     "texture": "#mortem"
-    },
-    "south": {
-     "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
-     ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      14.3,
-      6.94,
-      16.0,
-      7.86
+      3.57187,
+      3.46188,
+      3.67813,
+      3.66312
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.32174,
+      3.46188,
+      13.36576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      14.3,
-      6.94,
-      16.0,
-      7.86
+      3.57187,
+      3.46188,
+      3.67813,
+      3.66312
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.948,
-      14.3,
-      6.652,
-      16.0
+      7.75924,
+      6.38438,
+      7.80326,
+      6.49063
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_mortem",
+   "name": "Cop mortem 003",
    "from": [
     21.45,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     23.15,
-    9.02,
+    11.32,
     0.3521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
+      3.82187,
+      3.46437,
+      3.92812,
+      3.66063
      ],
-     "texture": "#mortem"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
-     ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      6.98,
-      16.0,
-      7.82
+      13.50924,
+      3.46437,
+      13.55326,
+      3.66063
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.82187,
+      3.46437,
+      3.92812,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      6.98,
-      16.0,
-      7.82
+      13.50924,
+      3.46437,
+      13.55326,
+      3.66063
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      15.296,
-      7.15,
-      16.0
+      13.32188,
+      7.75924,
+      13.42812,
+      7.80326
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_mortem",
+   "name": "Cop mortem 004",
    "from": [
     21.45,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     23.15,
-    8.98,
+    11.28,
     0.3521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
+      4.07188,
+      3.46687,
+      4.17813,
+      3.65813
      ],
-     "texture": "#mortem"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
-     ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      7.02,
-      16.0,
-      7.78
+      13.69674,
+      3.46687,
+      13.74076,
+      3.65813
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.07188,
+      3.46687,
+      4.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      7.02,
-      16.0,
-      7.78
+      13.69674,
+      3.46687,
+      13.74076,
+      3.65813
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      15.296,
-      7.15,
-      16.0
+      13.32188,
+      7.75924,
+      13.42812,
+      7.80326
      ],
-     "texture": "#mortem"
+     "texture": "#atlas"
     }
    }
   }

@@ -15,28 +15,30 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.Vas
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.VascularSystemEvents;
 import com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.discovery.LiberEntryDefinitions;
 import com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.discovery.LiberKnowledgeHelper;
+import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
+import com.vincenthuto.hemomancy.common.encounter.ChamberVisitService;
+import com.vincenthuto.hemomancy.common.encounter.carve.ChamberCrackRules;
+import com.vincenthuto.hemomancy.common.encounter.carve.MindSpikePlanting;
+import com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving;
+import com.vincenthuto.hemomancy.common.encounter.carve.ScarCarvingRules;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueNode;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerCicatrixAnchoriteDialogueTrees;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerMnemonistDialogueTrees;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerVicarDialogueTrees;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerVicarEntity;
+import com.vincenthuto.hemomancy.common.entity.utility.ArborOfWillEntity;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.event.MachineAccessEvents;
-import com.vincenthuto.hemomancy.common.network.trade.NpcTradeResultPacket;
-import com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeService;
-import com.vincenthuto.hemomancy.common.entity.npc.trade.NpcTradeCard;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
-import com.vincenthuto.hemomancy.common.menu.tile.crafting.ScarStationMenu;
 import com.vincenthuto.hemomancy.common.menu.tile.functional.MasonsEffigyMenu;
 import com.vincenthuto.hemomancy.common.mission.cicatrix_anchorite.VeinMasonAssignments;
 import com.vincenthuto.hemomancy.common.mission.shared.HarbingerChapterMilestone;
 import com.vincenthuto.hemomancy.common.mission.shared.HarbingerChapterProgression;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.scars.PacketPrepareScarPattern;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.scars.PacketScarCraftingEvent;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.scars.PacketUpdateScarPattern;
+import com.vincenthuto.hemomancy.common.network.scar.ScarCarveStatePacket;
 import com.vincenthuto.hemomancy.common.recipe.CardinalRiteRecipe;
 import com.vincenthuto.hemomancy.common.recipe.RecipeDegreeGates;
 import com.vincenthuto.hemomancy.common.recipe.ScarRecipe;
@@ -48,13 +50,12 @@ import com.vincenthuto.hemomancy.common.rite.sigil.CardinalRiteSigilPlacementRul
 import com.vincenthuto.hemomancy.common.rite.sigil.CardinalRiteSigilRules;
 import com.vincenthuto.hemomancy.common.rite.sigil.IchorianSigilDefinition;
 import com.vincenthuto.hemomancy.common.rite.sigil.IchorianSigilRegistry;
-import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.ScarStationBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.SomaticLoomBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.MasonsEffigyBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.rite.IronBrazierBlockEntity;
 import com.vincenthuto.hemomancy.config.HemoServerConfig;
+import com.vincenthuto.hemomancy.gametest.ChamberFixtures;
 import com.vincenthuto.hemomancy.gametest.LoomWeaveTestSupport;
-import com.vincenthuto.hutoslib.common.item.ItemKnapper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -63,15 +64,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -83,28 +83,31 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 /**
  * Band d4_adept: the Harbinger player from the Sanguine Brotherhood (Degree 4) through the Vein-Mason chapter and the
  * Crimson Lodge into Degree 5, played as a person plays it. The Vicar's Mason's Respite directive and map, the Cicatrix
- * Anchorite's lessons at the Respite yard (station, Iron Brazier, Mason's Effigy), the Crimson Lodge rank rite, the
- * continuation kit, and the Mason's fifth-Degree strain, diagnosis, treatment and reward.
+ * Anchorite's lessons at the Respite yard (the Somnolent Seat into the student's own Chamber, where the Mind Spike
+ * cracks the sky and the first scar is carved with the Vivianite Scalpel; the Iron Brazier; the Mason's Effigy), the
+ * Crimson Lodge rank rite, the continuation kit, and the Mason's fifth-Degree strain, diagnosis, treatment and reward.
  *
  * <p>Preconditions that are not under test are set by {@link PlaythroughStates} or a labelled {@code // ARRANGE}
  * line; every step under test goes through the entry point a real client reaches: the dialogue payload handlers,
- * {@code useOn} of a block, a held channel ({@code hold}), the station and Effigy payloads through
- * {@link PayloadContexts}, menu slot clicks, a planted Living Staff and Blood Projection for rites, and real damage
+ * {@code useOn} of a block, a held channel ({@code hold}), the Effigy payload through {@link PayloadContexts}, the
+ * Scalpel held through the living use tick, a planted Living Staff and Blood Projection for rites, and real damage
  * then respawn. Decision probes are {@code required = false} and carry a {@code // DECISION:} line: they assert what
  * a player would expect and log what happens.
  */
 @GameTestHolder("playthrough_validation")
 @PrefixGameTestTemplate(false)
 public final class PlaythroughAdeptGameTests {
-	private static final ResourceLocation SCAR_BLANK_REISSUE = Hemomancy.rloc("cicatrix_anchorite/scar_blank");
 	private static final String EMPTY = "empty";
 	private static final String BATCH = "playthrough_d4_adept";
 	private static final String RITES = "playthrough_d4_adept_rites";
+	/** Tests that go into the Chamber of Will: the dimension and its visits are server-wide. */
+	private static final String CHAMBER = "playthrough_d4_adept_chamber";
 
 	private static final String UNREADY = "hemomancy.dialogue.event.vein_mason_unready";
 	private static final String KNOWN = "hemomancy.dialogue.event.vein_mason_known";
@@ -117,13 +120,14 @@ public final class PlaythroughAdeptGameTests {
 	private static final String TEMPLATE_NOT_PROOF = "message.hemomancy.scar_brazier_rite.the_loadout_takes_but_the_vein";
 	private static final String RANK_SEALED = "message.hemomancy.cardinal_rite_activation.the_rank_rite_remains_sealed_complete";
 	private static final String VEIN_MASON_CHAPTER = "milestone.hemomancy.chapter.vein_mason";
-	private static final String MACHINE_LOCKED = "hemomancy.machine_access.locked";
+	private static final String SPIKE_UNNEEDED = "hemomancy.dialogue.event.vein_mason_spike_unneeded";
+	private static final String SPIKE_CRACKED = "hemomancy.dialogue.event.vein_mason_spike_cracked";
 	private static final String DIAGNOSIS_SAID = "hemomancy.dialogue.event.anchorite_diagnosis";
 
 	/** Where every test that uses the Respite yard builds it (the Anchorite stands here). */
 	private static final int RESPITE_X = 8;
 	private static final int RESPITE_Z = 8;
-	/** The yard spot in reach of the Anchorite, station, Effigy and Brazier. */
+	/** The yard spot in reach of the Anchorite, Seat, Effigy and Brazier. */
 	private static final int YARD_X = 10;
 	private static final int YARD_Z = 10;
 	/** The rite ground: relative y 3 puts the Focus in the template's floor layer (y 4). */
@@ -236,11 +240,12 @@ public final class PlaythroughAdeptGameTests {
 
 	/**
 	 * The real D4 Main from {@code adeptD4}: the Vicar's directive and map, the Anchorite's first lesson at the Respite
-	 * yard, the supervised carve, the Scar burnt in, the Effigy's personal pattern, the loadout committed, then the
-	 * Crimson Lodge. The player must end where {@link PlaythroughStates#illuminatusD5} puts a fixture player, short of
-	 * the continuation kit (that is claimed after the Lodge, and is its own test).
+	 * yard, the first scar carved in the student's own Chamber from the Respite's Seat, the Effigy's personal pattern,
+	 * the loadout committed, then the Crimson Lodge. The player must end where {@link PlaythroughStates#illuminatusD5}
+	 * puts a fixture player, short of the continuation kit (that is claimed after the Lodge, and is its own test). It
+	 * goes into the Chamber, so it runs in the Chamber batch.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 9000, batch = RITES)
+	@GameTest(template = EMPTY, timeoutTicks = 9000, batch = CHAMBER)
 	public static void illuminatusChainFromPreviousBand(GameTestHelper helper) {
 		PlaythroughPlayer p = PlaythroughPlayer.create(helper, yard(helper));
 		PlaythroughStates.adeptD4(p); // ARRANGE: the D3 band's end state
@@ -277,15 +282,11 @@ public final class PlaythroughAdeptGameTests {
 					anchorite.assertLangKeys(helper, "the Anchorite at D4").assertNoDeadEnds(helper, "the Anchorite at D4");
 					lesson[0] = takeFirstLesson(p, respite);
 					helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON)), "the first lesson");
-					Outcome carved = carve(p, respite.station(), lesson[0]);
-					carved.earned(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED));
-					p.quickMove(p.player().containerMenu, 4).gave(lesson[0].scar().get(), 1);
-					p.closeMenu();
 				});
-		// The scar to burn in is known only once the lesson is taken, so these stretches are built when reached.
-		clock.segment("burn the scar in", c -> learnAtBrazier(c, p, respite.brazier(), s -> s.is(lesson[0].scar().get()),
-				"the lesson's scar"));
+		// The scar to carve is known only once the lesson is taken, so the carve reads it when its steps run.
+		carveFromTheSeat(clock, p, respite, () -> lesson[0], new double[1]);
 		clock.then(() -> {
+					p.moveTo(yard(helper));
 					helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED)),
 							"the scar is learnt");
 					// ARRANGE: one sheet of motif paper; the first lesson's kit carries none (logged for the user).
@@ -301,10 +302,10 @@ public final class PlaythroughAdeptGameTests {
 					helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN)),
 							"the charger earns first_effigy_pattern");
 					p.pickUpNear(respite.effigy(), ItemInit.scar_pattern.get());
-					helper.assertTrue(carries(p, pattern(lesson[0].patternScarId())), "the prepared pattern is carried");
+					helper.assertTrue(carries(p, prepared(lesson[0].patternScarId())), "the prepared pattern is carried");
 				})
 				.segment("commit the loadout", c -> learnAtBrazier(c, p, respite.brazier(),
-						pattern(lesson[0].patternScarId()), "the prepared pattern"))
+						prepared(lesson[0].patternScarId()), "the prepared pattern"))
 				.then(() -> {
 					helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT)),
 							"the committed loadout earns first_effigy_loadout");
@@ -428,14 +429,20 @@ public final class PlaythroughAdeptGameTests {
 	}
 
 	/**
-	 * The first lesson: the kit goes to the player (pattern for the strongest temper, a blank, its catalyst and a
+	 * The first lesson: the kit goes to the player (the pattern for the strongest temper's scar, a Mind Spike, one
+	 * offering per layer of that scar's recipe, and a Vivianite Scalpel, since they carry none; no blank and no
 	 * knapper), the lesson advancement and the Scar Practice Liber page. Asking again says known and gives nothing.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
-	public static void firstLessonGivesTheKit(GameTestHelper helper) {
+	public static void firstLessonKitCarriesSpikePaperOfferingsAndScalpel(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
+		removeAll(p, ItemInit.vivianite_scalpel.get()); // ARRANGE: a student with no Scalpel of their own
 		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(p.player());
+		List<ItemStack> offerings = lesson.offerings(p.player().level());
+		ScarRecipe recipe = recipeOf(p, lesson);
+		helper.assertTrue(offerings.size() == recipe.layers().count(),
+				"one offering per layer of " + lesson.patternScarId() + ": " + offerings);
 		PlaythroughClock.start(helper)
 				.then(() -> {
 					DialogueView view = p.talkTo(respite.anchorite());
@@ -443,8 +450,16 @@ public final class PlaythroughAdeptGameTests {
 					Outcome taught = p.choose(respite.anchorite(), HarbingerCicatrixAnchoriteDialogueTrees.EVENT_FIRST_LESSON);
 					taught.earned(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON));
 					helper.assertTrue(taught.rewardDelivered(), "the lesson is delivered; " + taught);
-					taught.gave(ItemInit.scar_pattern.get(), 1).gave(ItemInit.scar_blank.get(), 1)
-							.gave(lesson.catalyst(), 1).gave(ItemInit.hematic_iron_knapper.get(), 1);
+					taught.gave(ItemInit.scar_pattern.get(), 1).gave(ItemInit.mind_spike.get(), 1)
+							.gave(ItemInit.vivianite_scalpel.get(), 1);
+					for (Item item : offerings.stream().map(ItemStack::getItem).distinct().toList()) {
+						taught.gave(item, (int) offerings.stream().filter(stack -> stack.is(item)).count());
+					}
+					for (int layer = 1; layer <= offerings.size(); layer++) {
+						helper.assertTrue(recipe.offering(layer).test(offerings.get(layer - 1)),
+								"layer " + layer + "'s offering is the recipe's: " + offerings.get(layer - 1));
+					}
+					helper.assertTrue(taught.delta(ItemInit.hematic_iron_knapper.get()) == 0, "no knapper in the kit; " + taught);
 					helper.assertTrue(taught.drops().isEmpty(), "nothing of the kit is dropped; " + taught);
 					helper.assertTrue(carries(p, pattern(lesson.patternScarId())),
 							"the pattern is for the strongest temper's scar " + lesson.patternScarId());
@@ -463,15 +478,63 @@ public final class PlaythroughAdeptGameTests {
 				.run();
 	}
 
+	/** A student who already carries a Vivianite Scalpel is given none; the rest of the kit is the same. */
+	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
+	public static void firstLessonKitSkipsTheScalpelWhenOneIsCarried(GameTestHelper helper) {
+		PlaythroughSites.MasonsRespite respite = respite(helper);
+		PlaythroughPlayer p = adept(helper, yard(helper));
+		removeAll(p, ItemInit.vivianite_scalpel.get());
+		p.give(new ItemStack(ItemInit.vivianite_scalpel.get())); // ARRANGE: a Scalpel of their own
+		p.talkTo(respite.anchorite());
+		Outcome taught = p.choose(respite.anchorite(), HarbingerCicatrixAnchoriteDialogueTrees.EVENT_FIRST_LESSON);
+		helper.assertTrue(taught.rewardDelivered(), "the lesson is delivered; " + taught);
+		taught.gave(ItemInit.scar_pattern.get(), 1).gave(ItemInit.mind_spike.get(), 1)
+				.gave(ItemInit.vivianite_scalpel.get(), 0);
+		helper.assertTrue(p.count(ItemInit.vivianite_scalpel.get()) == 1, "still exactly one Scalpel");
+		helper.succeed();
+	}
+
+	/**
+	 * A lost Mind Spike: after the first lesson, while the sky is whole and none is carried, the Vein-Mason offers and
+	 * gives one more. While a Spike is carried none is offered or given, and once the sky has cracked a lost Spike is
+	 * not replaced (the first stays lodged in the Arbor).
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
+	public static void lostSpikeIsReplacedOnlyBeforeTheSkyCracks(GameTestHelper helper) {
+		PlaythroughSites.MasonsRespite respite = respite(helper);
+		PlaythroughPlayer p = adept(helper, yard(helper));
+		takeFirstLesson(p, respite);
+		removeAll(p, ItemInit.mind_spike.get()); // ARRANGE: the Spike is lost before it went in
+		DialogueView lost = p.talkTo(respite.anchorite());
+		lost.assertLangKeys(helper, "the Anchorite, Spike lost").assertNoDeadEnds(helper, "the Anchorite, Spike lost");
+		helper.assertTrue(lost.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE),
+				"a lost Spike is offered again: " + lost.reachableEvents());
+		p.choose(respite.anchorite(), HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE)
+				.gave(ItemInit.mind_spike.get(), 1);
+		DialogueView carried = p.talkTo(respite.anchorite());
+		helper.assertFalse(carried.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE),
+				"no second Spike while one is carried: " + carried.reachableEvents());
+		p.forge(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE, respite.anchorite().getId())
+				.said(SPIKE_UNNEEDED).gaveNothing();
+		removeAll(p, ItemInit.mind_spike.get()); // ARRANGE: that one is lost as well
+		ChamberOfWillManager.get(p.player().getServer()).crackSky(p.uuid()); // ARRANGE: a first Spike went in
+		DialogueView cracked = p.talkTo(respite.anchorite());
+		helper.assertFalse(cracked.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE),
+				"no Spike is offered once the sky is cracked: " + cracked.reachableEvents());
+		p.forge(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE, respite.anchorite().getId())
+				.said(SPIKE_CRACKED).gaveNothing();
+		helper.succeed();
+	}
+
 	// FIX: F-10 the Anchorite's trees carry an item_hint node so dialogue_inquiry/cicatrix_anchorite can show.
 	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
 	public static void anchoriteItemInquiryReachable(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
-		p.give(new ItemStack(ItemInit.scar_blank.get())); // ARRANGE: carrying an item the Anchorite can speak to
+		p.give(new ItemStack(ItemInit.mind_spike.get())); // ARRANGE: carrying an item the Anchorite can speak to
 		DialogueView view = p.talkTo(respite.anchorite());
-		String node = "item_inquiry/hemomancy/scar_blank";
-		helper.assertTrue(view.hasNode(node), "carrying a scar blank shows the Anchorite's inquiry " + node
+		String node = "item_inquiry/hemomancy/mind_spike";
+		helper.assertTrue(view.hasNode(node), "carrying a Mind Spike shows the Anchorite's inquiry " + node
 				+ "; reachable " + view.nodes().keySet());
 		DialogueNode inquiry = view.node(node).orElseThrow();
 		for (String line : inquiry.lines()) {
@@ -483,57 +546,64 @@ public final class PlaythroughAdeptGameTests {
 	}
 
 	// =================================================================================================================
-	// Station, Brazier, Effigy
+	// The Seat, the carve in the Chamber, the Brazier, the Effigy
 	// =================================================================================================================
 
 	/**
-	 * The supervised carve: with the Anchorite at the yard the student opens the Respite's station, loads it by
-	 * clicking slots, traces the stencil and carves. The lesson's Scar comes out and the knapper takes 8 wear.
+	 * The Respite's Somnolent Seat: a D4 student who sneaks and sits on it goes into their own Chamber of Will, on a
+	 * visit that carries their pack, into their own room, which stands with its four Braziers. The visit ends back at
+	 * the Respite.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
-	public static void supervisedCarveAtTheRespiteStation(GameTestHelper helper) {
+	@GameTest(template = EMPTY, timeoutTicks = 200, batch = CHAMBER)
+	public static void respiteSeatSendsAD4PlayerToTheirOwnChamber(GameTestHelper helper) {
+		ChamberFixtures.require(helper);
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
-		VeinMasonScarLesson.Lesson lesson = takeFirstLesson(p, respite);
-		Outcome carve = carve(p, respite.station(), lesson);
-		ScarStationBlockEntity station = station(p, respite.station());
-		helper.assertTrue(station.getItem(2).is(lesson.scar().get()),
-				"the lesson's scar is in the output slot: " + station.getItem(2) + "; " + carve);
-		carve.earned(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED));
-		ItemStack knapper = station.getItem(3);
-		helper.assertTrue(knapper.getItem() instanceof ItemKnapper && knapper.getDamageValue() == 8,
-				"an 8-row stencil wears the knapper by 8: " + knapper + " damage " + knapper.getDamageValue());
-		AbstractContainerMenu menu = p.player().containerMenu;
-		p.quickMove(menu, 4).gave(lesson.scar().get(), 1);
-		p.closeMenu();
+		p.moveTo(respite.seat().west());
+		Outcome sat = sitOnTheSeat(p, respite.seat());
+		helper.assertTrue(inChamber(p), "the Seat takes a D4 student into the Chamber of Will; " + sat);
+		helper.assertTrue(ChamberVisitService.isActive(p.player()) && !ChamberVisitService.isObservational(p.player()),
+				"a visit that carries the pack: " + ChamberVisitService.mode(p.player()));
+		helper.assertTrue(ChamberVisitService.isChairBound(p.player()), "the Seat binds the student");
+		helper.assertTrue(ChamberOfWillManager.inOwnRoom(p.player()), "into their own room");
+		helper.assertTrue(roomBraziers(p).size() == 4, "the room stands with its four Braziers: " + roomBraziers(p));
+		ChamberVisitService.returnFromVisit(p.player()); // ARRANGE: out again (the paired chair is not under test)
+		helper.assertTrue(p.player().level() == helper.getLevel(), "the visit ends at the Respite");
 		helper.succeed();
 	}
 
 	/**
-	 * The Scar burnt in: inserted with a click, the Brazier lit by held Projection (50 mL), then held Absorption takes
-	 * the Scar (100 mL). The scar is known, the offering gone, and the station's supervised access is over.
+	 * The first scar carved as the Vein-Mason teaches it: the first lesson's kit, the Seat, the Mind Spike into the
+	 * Arbor (the sky cracks and the Spike stays lodged), each layer's offering in a room Brazier lit by held Projection,
+	 * then the Scalpel held on the crack until the cut opens and the layers cut in order. The scar is known and its
+	 * proof recorded, every offering is burned and its Brazier out, the paper is kept, and the carve cost the tier's
+	 * price: 50 mL to light each Brazier and 25 mL a layer, and 2 Scalpel wear a layer.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 500, batch = BATCH)
-	public static void scarLearnedAtLitBrazier(GameTestHelper helper) {
+	@GameTest(template = EMPTY, timeoutTicks = 1500, batch = CHAMBER)
+	public static void firstScarCarvedFromTheRespiteSeat(GameTestHelper helper) {
+		ChamberFixtures.require(helper);
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
-		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE: lesson taken
-		scarCarved(p, lesson); // ARRANGE: and carved
-		double[] before = new double[1];
-		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> before[0] = p.blood());
-		learnAtBrazier(clock, p, respite.brazier(), s -> s.is(lesson.scar().get()), "the lesson's scar");
+		removeAll(p, ItemInit.vivianite_scalpel.get()); // ARRANGE: the kit's Scalpel is the one that wears
+		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(p.player());
+		double[] spent = new double[1];
+		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> takeFirstLesson(p, respite));
+		carveFromTheSeat(clock, p, respite, () -> lesson, spent);
 		clock.then(() -> {
-			double spent = before[0] - p.blood();
-			helper.assertTrue(Math.abs(spent - 150.0D) < 1.0D, "lighting and learning cost 150 mL, not " + spent);
-			helper.assertTrue(HemoCapabilityAccess.getScarState(p.player()).knowsCerebralScar(lesson.patternScarId()),
-					"the scar " + lesson.patternScarId() + " is learnt");
-			helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED)), "first_scar_learned");
-			helper.assertFalse(brazier(p, respite.brazier()).hasOffering(), "the Scar is consumed");
-			emptyHand(p);
-			Outcome reopen = p.useOn(respite.station());
-			helper.assertFalse(p.player().containerMenu instanceof ScarStationMenu,
-					"supervised access ends once the scar is learnt; " + reopen);
-			reopen.said(MACHINE_LOCKED);
+			int layers = recipeOf(p, lesson).layers().count();
+			double price = layers * (LIGHTING_BLOOD + ScarCarvingRules.LAYER_BLOOD);
+			helper.assertTrue(Math.abs(spent[0] - price) < 1.0D, "lighting and cutting " + layers + " layers cost "
+					+ price + " mL, not " + spent[0]);
+			helper.assertTrue(p.count(ItemInit.mind_spike.get()) == 0, "the Spike is spent in the Arbor");
+			helper.assertTrue(p.count(ItemInit.vivianite_scalpel.get()) == 1, "the kit's one Scalpel");
+			ItemStack scalpel = firstOf(p, ItemInit.vivianite_scalpel.get());
+			helper.assertTrue(scalpel.getDamageValue() == layers * ScarCarvingRules.LAYER_DURABILITY,
+					"the Scalpel wears " + layers * ScarCarvingRules.LAYER_DURABILITY + ", not " + scalpel.getDamageValue());
+			helper.assertTrue(carries(p, pattern(lesson.patternScarId())), "the pattern paper is not consumed");
+			p.moveTo(yard(helper));
+			DialogueView after = p.talkTo(respite.anchorite());
+			helper.assertTrue(after.lineKeys().contains("hemomancy.anchorite.effigy_instruction.line1"),
+					"the Vein-Mason moves on to the Effigy: " + after.lineKeys());
 		}).run();
 	}
 
@@ -547,8 +617,7 @@ public final class PlaythroughAdeptGameTests {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE
-		scarCarved(p, lesson); // ARRANGE
-		scarLearned(p, lesson); // ARRANGE: the Brazier lesson is its own test
+		scarLearned(p, lesson); // ARRANGE: the carve is its own test
 		p.give(new ItemStack(ItemInit.runic_motif_paper.get())); // ARRANGE: the paper the kit leaves out
 		double[] before = new double[1];
 		PlaythroughClock.start(helper)
@@ -575,19 +644,23 @@ public final class PlaythroughAdeptGameTests {
 	}
 
 	/**
-	 * The loadout committed: the prepared pattern burnt in a lit Brazier by held Absorption (50 mL). The active scars
-	 * are the pattern's, and first_effigy_loadout, continuation_ready and the VEIN_MASON chapter are done.
+	 * The loadout committed: the scar learnt by a real carve from the Respite's Seat, then the prepared pattern burnt in
+	 * a lit Brazier by held Absorption (50 mL). The active scars are the pattern's, and first_effigy_loadout,
+	 * continuation_ready and the VEIN_MASON chapter are done.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 500, batch = BATCH)
+	@GameTest(template = EMPTY, timeoutTicks = 1800, batch = CHAMBER)
 	public static void commitLoadoutCompletesVeinMason(GameTestHelper helper) {
+		ChamberFixtures.require(helper);
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
-		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE
-		scarCarved(p, lesson); // ARRANGE
-		scarLearned(p, lesson); // ARRANGE
-		effigyPrepared(p, lesson); // ARRANGE: the Effigy's charge is its own test
-		PlaythroughClock clock = PlaythroughClock.start(helper);
-		learnAtBrazier(clock, p, respite.brazier(), pattern(lesson.patternScarId()), "the prepared pattern");
+		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(p.player());
+		PlaythroughClock clock = PlaythroughClock.start(helper).then(() -> takeFirstLesson(p, respite));
+		carveFromTheSeat(clock, p, respite, () -> lesson, new double[1]);
+		clock.then(() -> {
+			p.moveTo(yard(helper));
+			effigyPrepared(p, lesson); // ARRANGE: the Effigy's charge is its own test
+		});
+		learnAtBrazier(clock, p, respite.brazier(), prepared(lesson.patternScarId()), "the prepared pattern");
 		clock.then(() -> {
 			Set<ResourceLocation> active = HemoCapabilityAccess.getScarState(p.player()).getActiveCerebralScars();
 			helper.assertTrue(active.equals(Set.of(lesson.patternScarId())), "the pattern's scars are active: " + active);
@@ -604,7 +677,6 @@ public final class PlaythroughAdeptGameTests {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE: the lesson kit, template pattern included
-		scarCarved(p, lesson); // ARRANGE
 		scarLearned(p, lesson); // ARRANGE
 		int mark = p.mark();
 		PlaythroughClock clock = PlaythroughClock.start(helper);
@@ -624,14 +696,14 @@ public final class PlaythroughAdeptGameTests {
 
 	/**
 	 * Held Absorption on a lit Brazier holding the template pattern of a scar not yet learnt, and on an unlit Brazier
-	 * holding the Scar, burns nothing. Logs whether the player was told why.
+	 * holding it again, burns nothing and teaches nothing: a scar is learnt only by carving it. Logs whether the player
+	 * was told why.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 600, batch = BATCH)
 	public static void wrongOrUnlitBrazierOffering(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE
-		scarCarved(p, lesson); // ARRANGE
 		BlockPos brazierPos = respite.brazier();
 		int[] mark = new int[1];
 		double[] blood = new double[1];
@@ -657,21 +729,21 @@ public final class PlaythroughAdeptGameTests {
 					p.sneakUseOn(brazierPos); // take the template back
 					helper.assertFalse(brazier(p, brazierPos).hasOffering(), "sneaking takes the offering back");
 				})
-				// Unlit, the Scar. Absorbing the lit, empty bowl puts it out first.
+				// Unlit, the template again. Absorbing the lit, empty bowl puts it out first.
 				.step(() -> p.holdUntil(ItemInit.blood_absorption.get(), 100, () -> bowl(brazierPos),
 						() -> !lit(p, brazierPos)))
 				.then(() -> {
 					helper.assertFalse(lit(p, brazierPos), "drawing on the empty bowl puts the fire out; " + p.last());
-					insert(p, brazierPos, s -> s.is(lesson.scar().get()), "the lesson's scar");
+					insert(p, brazierPos, pattern(lesson.patternScarId()), "the template pattern");
 					mark[0] = p.mark();
 					blood[0] = p.blood();
 				})
 				.step(() -> p.hold(ItemInit.blood_absorption.get(), 100, bowl(brazierPos)))
 				.then(() -> {
 					List<Outcome.ChatLine> said = p.chatSince(mark[0]);
-					PlaythroughLog.note(helper, "unlit brazier + scar: feedback=" + (said.isEmpty() ? "none" : said)
+					PlaythroughLog.note(helper, "unlit brazier + template: feedback=" + (said.isEmpty() ? "none" : said)
 							+ ", blood " + (p.blood() - blood[0]));
-					helper.assertTrue(brazier(p, brazierPos).hasOffering(), "the Scar is not consumed unlit");
+					helper.assertTrue(brazier(p, brazierPos).hasOffering(), "the template is not consumed unlit");
 					helper.assertFalse(HemoCapabilityAccess.getScarState(p.player()).knowsCerebralScar(lesson.patternScarId()),
 							"an unlit Brazier teaches nothing");
 					helper.assertFalse(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED)), "no proof");
@@ -679,8 +751,8 @@ public final class PlaythroughAdeptGameTests {
 				.run();
 	}
 
-	// FIX: PT-14 (was D-14). The lesson the Mason issued is stored, so a temper drift neither refuses the carve nor
-	// offers a free extra pattern.
+	// FIX: PT-14 (was D-14). The lesson the Mason issued is stored, so a temper drift neither changes what the carve
+	// cuts nor offers a free extra pattern. The carve reads only the paper in the off hand, never the temper.
 	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
 	public static void temperDriftKeepsTheIssuedPattern(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
@@ -694,16 +766,17 @@ public final class PlaythroughAdeptGameTests {
 		BloodTemperamentEvents.syncTemperament(p.player(), temper);
 		VeinMasonScarLesson.Lesson now = VeinMasonScarLesson.forPlayer(p.player());
 		helper.assertTrue(!now.patternScarId().equals(given.patternScarId()), "the drift changes the strongest temper");
-		// The replacement offer is read while the given pattern is still carried; carving moves it into the station.
 		DialogueView view = p.talkTo(respite.anchorite());
 		boolean freeExtra = view.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_D4);
-		Outcome carve = carve(p, respite.station(), given);
-		boolean carved = station(p, respite.station()).getItem(2).is(given.scar().get());
-		p.closeMenu();
-		PlaythroughLog.note(helper, "drift " + given.patternScarId() + " -> " + now.patternScarId() + ": carve of the given "
-				+ "pattern " + (carved ? "worked" : "refused, said " + carve.saidKeys()) + "; the Anchorite offers a "
-				+ "replacement pattern=" + freeExtra + " (" + view.reachableEvents() + ")");
-		helper.assertTrue(carved, "the pattern the Mason gave stays carvable after a drift; said " + carve.saidKeys());
+		VeinMasonScarLesson.Lesson issued = VeinMasonScarLesson.issued(p.player(), VeinMasonScarLesson.Slot.FIRST);
+		List<ItemStack> offerings = given.offerings(p.player().level());
+		boolean carriesTheGivenOfferings = offerings.stream().allMatch(stack -> p.count(stack.getItem()) > 0);
+		PlaythroughLog.note(helper, "drift " + given.patternScarId() + " -> " + now.patternScarId() + ": issued "
+				+ issued.patternScarId() + ", the given offerings carried=" + carriesTheGivenOfferings
+				+ "; the Anchorite offers a replacement pattern=" + freeExtra + " (" + view.reachableEvents() + ")");
+		helper.assertTrue(issued.patternScarId().equals(given.patternScarId()), "the issued lesson stays the given one");
+		helper.assertTrue(carries(p, pattern(given.patternScarId())), "the given pattern, the one the carve reads, is carried");
+		helper.assertTrue(carriesTheGivenOfferings, "the kit's offerings are the given scar's: " + offerings);
 		helper.assertFalse(freeExtra, "no free extra pattern is offered while the given one is carried: " + view);
 		helper.succeed();
 	}
@@ -715,7 +788,6 @@ public final class PlaythroughAdeptGameTests {
 		PlaythroughPlayer p1 = adept(helper, yard(helper));
 		PlaythroughPlayer p2 = adept(helper, PlaythroughSites.stand(helper, 11, 12));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p1); // ARRANGE
-		scarCarved(p1, lesson); // ARRANGE
 		scarLearned(p1, lesson); // ARRANGE
 		learnSameScar(p2, lesson); // ARRANGE: P2 knows the same scar
 		p1.give(new ItemStack(ItemInit.runic_motif_paper.get())); // ARRANGE
@@ -744,16 +816,15 @@ public final class PlaythroughAdeptGameTests {
 				.run();
 	}
 
-	/** Learn the scar, die, respawn: the scar stays known, the pattern is in the death drops, and recovered it commits. */
+	/** The scar learnt, die, respawn: the scar stays known, the pattern is in the death drops, and recovered it commits. */
 	@GameTest(template = EMPTY, timeoutTicks = 900, batch = BATCH)
 	public static void deathBetweenLearnAndCommit(GameTestHelper helper) {
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE
-		scarCarved(p, lesson); // ARRANGE
+		scarLearned(p, lesson); // ARRANGE: the carve is its own test (firstScarCarvedFromTheRespiteSeat)
 		BlockPos deathSpot = yard(helper);
 		PlaythroughClock clock = PlaythroughClock.start(helper);
-		learnAtBrazier(clock, p, respite.brazier(), s -> s.is(lesson.scar().get()), "the lesson's scar");
 		clock.then(() -> {
 			helper.assertTrue(HemoCapabilityAccess.getScarState(p.player()).knowsCerebralScar(lesson.patternScarId()), "learnt");
 			removeAll(p, ItemInit.scar_pattern.get()); // ARRANGE: the template is used up elsewhere
@@ -823,7 +894,6 @@ public final class PlaythroughAdeptGameTests {
 	public static void crimsonLodgeCeremonyPromotesToD5(GameTestHelper helper) {
 		PlaythroughPlayer p = adept(helper, PlaythroughSites.stand(helper, 20, 12));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE: the Vein-Mason chapter done, by its proofs
-		scarCarved(p, lesson); // ARRANGE
 		scarLearned(p, lesson); // ARRANGE
 		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN,
 				HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT);
@@ -854,7 +924,6 @@ public final class PlaythroughAdeptGameTests {
 		Entity mason = respite.anchorite();
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE
-		scarCarved(p, lesson); // ARRANGE
 		scarLearned(p, lesson); // ARRANGE
 		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN); // ARRANGE: the loadout not committed
 		DialogueView early = p.talkTo(mason);
@@ -871,8 +940,9 @@ public final class PlaythroughAdeptGameTests {
 		claim.earned(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_REWARD_CLAIMED));
 		helper.assertTrue(claim.rewardDelivered(), "the kit is delivered; " + claim);
 		// PT-3: the kit is owed and lands in the pack, never at the Mason's feet.
-		claim.gave(ItemInit.scar_pattern.get(), 1).gave(ItemInit.scar_blank.get(), 1).gave(next.catalyst(), 1)
+		claim.gave(ItemInit.scar_pattern.get(), 1).gave(next.catalyst(p.player().level()).getItem(), 1)
 				.gave(ItemInit.runic_motif_paper.get(), 4);
+		helper.assertTrue(claim.delta(ItemInit.mind_spike.get()) == 0, "a later kit carries no Mind Spike; " + claim);
 		helper.assertTrue(carries(p, pattern(next.patternScarId())),
 				"the continuation pattern is the second temper's " + next.patternScarId());
 		DialogueView after = p.talkTo(mason);
@@ -978,8 +1048,8 @@ public final class PlaythroughAdeptGameTests {
 					Outcome reward = p.choose(mason, HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D5_REWARD);
 					helper.assertTrue(p.has(adv(VeinMasonAssignments.D5_REWARD)), "the D5 reward is recorded");
 					// PT-3: the kit is owed and lands in the pack, never at the Mason's feet.
-					reward.gave(ItemInit.scar_pattern.get(), 1).gave(ItemInit.scar_blank.get(), 1)
-							.gave(tier2.catalyst(), 1).gave(ItemInit.runic_motif_paper.get(), 4);
+					reward.gave(ItemInit.scar_pattern.get(), 1).gave(tier2.catalyst(p.player().level()).getItem(), 1)
+							.gave(ItemInit.runic_motif_paper.get(), 4);
 					helper.assertTrue(carries(p, pattern(tier2.patternScarId())), "the tier-2 pattern " + tier2.patternScarId());
 				})
 				.run();
@@ -1125,7 +1195,6 @@ public final class PlaythroughAdeptGameTests {
 		if (lodge) {
 			PlaythroughStates.adeptD4(p); // ARRANGE
 			VeinMasonScarLesson.Lesson lesson = lessonTaken(p); // ARRANGE: the Vein-Mason chapter done, by its proofs
-			scarCarved(p, lesson); // ARRANGE
 			scarLearned(p, lesson); // ARRANGE
 			grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN,
 					HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT);
@@ -1255,13 +1324,14 @@ public final class PlaythroughAdeptGameTests {
 	}
 
 	/**
-	 * Relogs through the Vein-Mason chapter: after the first lesson with the kit still on the ground, with the Effigy
-	 * charge 300 of 500 mL in, and with the scar learnt but the loadout not committed. Nothing is lost: the lesson
-	 * advancement stays, the kit is still there to pick up, the Effigy keeps the charge and finishes it, the pattern
-	 * pops once and the commit still earns first_effigy_loadout.
+	 * Relogs through the Vein-Mason chapter: after the first lesson, with the Effigy charge 300 of 500 mL in, and with
+	 * the scar learnt but the loadout not committed. Nothing is lost: the lesson advancement stays, the kit (Spike,
+	 * pattern, offerings, Scalpel) is still in the pack and carves the scar for real from the Respite's Seat, the Effigy
+	 * keeps the charge and finishes it, the pattern pops once and the commit still earns first_effigy_loadout.
 	 */
-	@GameTest(template = EMPTY, timeoutTicks = 2000, batch = BATCH)
+	@GameTest(template = EMPTY, timeoutTicks = 3000, batch = CHAMBER)
 	public static void relogThroughTheVeinMasonChapter(GameTestHelper helper) {
+		ChamberFixtures.require(helper);
 		PlaythroughSites.MasonsRespite respite = respite(helper);
 		PlaythroughPlayer p = adept(helper, yard(helper));
 		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(p.player());
@@ -1277,13 +1347,15 @@ public final class PlaythroughAdeptGameTests {
 					DialogueView after = p.talkTo(respite.anchorite());
 					PlaythroughLog.note(helper, "after a relog with the kit in the pack the Anchorite offers "
 							+ after.reachableEvents());
-					helper.assertTrue(p.count(ItemInit.scar_blank.get()) == 1, "the kit is in the pack after the relog");
-					carve(p, respite.station(), lesson).earned(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED));
-					p.quickMove(p.player().containerMenu, 4);
-					p.closeMenu();
+					helper.assertTrue(p.count(ItemInit.mind_spike.get()) == 1 && carries(p, pattern(lesson.patternScarId())),
+							"the Spike and the pattern are in the pack after the relog");
+					for (ItemStack offering : lesson.offerings(p.player().level())) {
+						helper.assertTrue(p.count(offering.getItem()) > 0, "the kit's " + offering + " is in the pack after the relog");
+					}
 				});
-		learnAtBrazier(clock, p, respite.brazier(), s -> s.is(lesson.scar().get()), "the lesson's scar");
+		carveFromTheSeat(clock, p, respite, () -> lesson, new double[1]);
 		clock.then(() -> {
+					p.moveTo(yard(helper));
 					p.give(new ItemStack(ItemInit.runic_motif_paper.get())); // ARRANGE: the paper the kit leaves out
 					prepareEffigy(p, respite.effigy(), lesson.patternScarId());
 				})
@@ -1309,7 +1381,7 @@ public final class PlaythroughAdeptGameTests {
 					helper.assertFalse(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT)),
 							"nothing is committed yet");
 				});
-		learnAtBrazier(clock, p, respite.brazier(), pattern(lesson.patternScarId()), "the prepared pattern");
+		learnAtBrazier(clock, p, respite.brazier(), prepared(lesson.patternScarId()), "the prepared pattern");
 		clock.then(() -> helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT)),
 				"after the relogs the commit still earns first_effigy_loadout")).run();
 	}
@@ -1538,39 +1610,6 @@ public final class PlaythroughAdeptGameTests {
 		helper.succeed();
 	}
 
-	/** The scar blank lost before the first carve: the Vein-Mason's reissue card trades another (PT-30). */
-	// DECISION: PT-30 (2026-11-25) a lost scar_blank is bought back from the Anchorite for 4 bone blocks, once a week.
-	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
-	public static void lostBlankBeforeCarve(GameTestHelper helper) {
-		PlaythroughSites.MasonsRespite respite = respite(helper);
-		PlaythroughPlayer p = adept(helper, yard(helper));
-		takeFirstLesson(p, respite);
-		removeAll(p, ItemInit.scar_blank.get()); // ARRANGE: the blank is lost
-		p.give(new ItemStack(Items.BONE_BLOCK, 8)); // ARRANGE: the goods the card asks for, twice over
-		p.approach(respite.anchorite());
-		DialogueView view = p.talkTo(respite.anchorite());
-		helper.assertTrue(view.tradeCard(SCAR_BLANK_REISSUE).map(card -> card.state() != NpcTradeCard.State.LOCKED).orElse(false),
-				"at D4 the Vein-Mason shows an open scar blank card: " + view.tradeCards());
-		NpcTradeResultPacket bought = p.trade(respite.anchorite(), SCAR_BLANK_REISSUE, slotOf(p, Items.BONE_BLOCK));
-		helper.assertTrue(bought != null && bought.outcome() != NpcTradeService.Outcome.REFUSED,
-				"the Vein-Mason trades a lost blank: " + bought + "; " + p.last().describe());
-		p.last().gave(ItemInit.scar_blank.get(), 1).gave(Items.BONE_BLOCK, -4);
-		NpcTradeResultPacket again = p.trade(respite.anchorite(), SCAR_BLANK_REISSUE, slotOf(p, Items.BONE_BLOCK));
-		helper.assertTrue(again == null || again.outcome() == NpcTradeService.Outcome.REFUSED,
-				"one blank a week: the second is refused; " + again);
-		PlaythroughLog.note(helper, "PT-30 lost blank: bought " + bought + "; again " + again + "; blanks now "
-				+ p.count(ItemInit.scar_blank.get()));
-		helper.assertTrue(p.count(ItemInit.scar_blank.get()) == 1, "exactly one blank was reissued");
-		helper.succeed();
-	}
-
-	private static int slotOf(PlaythroughPlayer p, ItemLike item) {
-		var inventory = p.player().getInventory();
-		for (int slot = 0; slot < inventory.items.size(); slot++) if (inventory.items.get(slot).is(item.asItem())) return slot;
-		p.helper().fail("the player carries no " + item.asItem());
-		return -1;
-	}
-
 	private static String adv(ResourceLocation id) {
 		return id.getPath();
 	}
@@ -1603,28 +1642,19 @@ public final class PlaythroughAdeptGameTests {
 		}
 	}
 
-	/** ARRANGE: the first lesson as the Anchorite gives it, the kit already in the inventory. */
+	/** ARRANGE: the first lesson as the Anchorite gives it, the kit (pattern, Spike, offerings, Scalpel) in the pack. */
 	private static VeinMasonScarLesson.Lesson lessonTaken(PlaythroughPlayer p) {
 		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(p.player());
 		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON);
 		p.give(lesson.patternStack());
-		p.give(new ItemStack(ItemInit.scar_blank.get()));
-		p.give(new ItemStack(lesson.catalyst()));
-		p.give(new ItemStack(ItemInit.hematic_iron_knapper.get()));
+		p.give(new ItemStack(ItemInit.mind_spike.get()));
+		for (ItemStack offering : lesson.offerings(p.player().level())) p.give(offering);
+		if (p.count(ItemInit.vivianite_scalpel.get()) == 0) p.give(new ItemStack(ItemInit.vivianite_scalpel.get()));
 		return lesson;
 	}
 
-	/** ARRANGE: the carve done, its Scar in the inventory and the blank and catalyst spent. */
-	private static void scarCarved(PlaythroughPlayer p, VeinMasonScarLesson.Lesson lesson) {
-		removeOne(p, ItemInit.scar_blank.get());
-		removeOne(p, lesson.catalyst());
-		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED);
-		p.give(new ItemStack(lesson.scar().get()));
-	}
-
-	/** ARRANGE: the Scar burnt in at the Brazier. */
+	/** ARRANGE: the scar carved and so learnt (the carve is firstScarCarvedFromTheRespiteSeat's subject). */
 	private static void scarLearned(PlaythroughPlayer p, VeinMasonScarLesson.Lesson lesson) {
-		removeOne(p, lesson.scar().get());
 		HemoCapabilityAccess.getScarState(p.player()).addKnownCerebralScar(lesson.patternScarId());
 		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED);
 	}
@@ -1632,7 +1662,6 @@ public final class PlaythroughAdeptGameTests {
 	/** ARRANGE: a second student who learnt the same scar. */
 	private static void learnSameScar(PlaythroughPlayer p, VeinMasonScarLesson.Lesson lesson) {
 		grant(p, HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON,
-				HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED,
 				HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED);
 		HemoCapabilityAccess.getScarState(p.player()).addKnownCerebralScar(lesson.patternScarId());
 	}
@@ -1664,31 +1693,222 @@ public final class PlaythroughAdeptGameTests {
 		return lesson;
 	}
 
+	// --- The carve in the student's own Chamber ---------------------------------------------------------------------
+
+	/** What held Projection pays to light a cold Brazier. */
+	private static final double LIGHTING_BLOOD = 50.0D;
+
 	/**
-	 * The carve, as the station screen plays it: open with an empty hand, click the knapper, blank, catalyst and the
-	 * pattern into their slots, send the traced stencil, then the carve payload. Returns the carve's outcome; the menu
-	 * stays open.
+	 * Adds the first carve to {@code clock}, as a player plays it from the Respite: a sneaking click on the Seat into
+	 * their own Chamber; the Mind Spike driven into the Arbor, the player's tick run until its impact cracks the sky;
+	 * each layer's offering put in one of the room's Braziers with ordinary use and lit by held Projection; the Scalpel
+	 * held on the crack, the pattern paper in the off hand, until the cut opens; then one press of the blade on each
+	 * cell of each layer, in layer order. Ends with the scar known, every offering burned, the paper put away and the
+	 * visit over, the player back at the Respite. {@code spent[0]} gets what the lighting and the layers cost.
+	 * {@code lesson} is read when the steps run, so a chain can take the lesson in an earlier step.
 	 */
-	private static Outcome carve(PlaythroughPlayer p, BlockPos stationPos, VeinMasonScarLesson.Lesson lesson) {
+	private static void carveFromTheSeat(PlaythroughClock clock, PlaythroughPlayer p, PlaythroughSites.MasonsRespite respite,
+			Supplier<VeinMasonScarLesson.Lesson> lesson, double[] spent) {
 		GameTestHelper helper = p.helper();
+		double[] before = new double[1];
+		clock.then(() -> {
+					ChamberFixtures.require(helper);
+					p.moveTo(respite.seat().west());
+					Outcome sat = sitOnTheSeat(p, respite.seat());
+					helper.assertTrue(inChamber(p), "the Respite's Seat takes the student into their Chamber; " + sat);
+					helper.assertTrue(ChamberOfWillManager.inOwnRoom(p.player()), "into their own room");
+					ArborOfWillEntity arbor = arbor(p);
+					p.moveTo(cell(p).offset(0, 1, 2));
+					p.wield(ItemInit.mind_spike.get());
+					Outcome driven = p.interactOn(arbor);
+					helper.assertTrue(MindSpikePlanting.isPlanting(p.player()), "the Spike goes into the Arbor; " + driven);
+				})
+				.until(200, () -> {
+					p.tickOnce();
+					return skyCracked(p);
+				}, "the Spike's impact cracks the sky")
+				.then(() -> {
+					helper.assertTrue(arbor(p).spiked(), "the Spike stays lodged in the Arbor");
+					helper.assertTrue(p.count(ItemInit.mind_spike.get()) == 0, "the Spike is spent");
+					before[0] = p.blood();
+				})
+				.segment("light the offerings", c -> {
+					ScarRecipe recipe = recipeOf(p, lesson.get());
+					List<BlockPos> braziers = roomBraziers(p);
+					helper.assertTrue(braziers.size() >= recipe.layers().count(), "a room Brazier for each of the "
+							+ recipe.layers().count() + " layers: " + braziers);
+					for (int layer = 1; layer <= recipe.layers().count(); layer++) {
+						BlockPos pos = braziers.get(layer - 1);
+						Ingredient offering = recipe.offering(layer);
+						String label = "layer " + layer + "'s offering";
+						c.then(() -> {
+									p.moveTo(besideBrazier(p, pos));
+									insert(p, pos, offering, label);
+								})
+								.step(() -> lightBrazier(p, pos))
+								.then(() -> helper.assertTrue(lit(p, pos), "held Projection lights " + label + "; " + p.last()));
+					}
+				})
+				.then(() -> {
+					p.moveTo(cell(p).offset(0, 1, 2));
+					p.wield(ItemInit.vivianite_scalpel.get());
+					toOffHand(p, pattern(lesson.get().patternScarId()));
+					helper.assertTrue(ScarCarving.check(p.player()).isEmpty(),
+							"nothing refuses the cut: " + ScarCarving.check(p.player()));
+				})
+				.step(() -> p.holdUntil(ItemInit.vivianite_scalpel.get(), ScarCarvingRules.OPEN_TICKS * 4, () -> crack(p),
+						() -> ScarCarving.active(p.player())))
+				.then(() -> helper.assertTrue(ScarCarving.active(p.player()),
+						"held on the crack, the Scalpel opens the cut; " + p.last()))
+				.segment("cut the layers", c -> {
+					ScarCarveStatePacket state = ScarCarving.state(p.player()).orElseThrow();
+					ScarRecipe recipe = recipeOf(p, lesson.get());
+					helper.assertTrue(state.layer() == 1, "the carve starts on the first layer, not " + state.layer());
+					for (int layer = state.layer(); layer <= recipe.layers().count(); layer++) {
+						long mask = recipe.layers().mask(layer);
+						for (int cell = 0; cell < 64; cell++) {
+							if ((mask & (1L << cell)) == 0L) continue;
+							int at = cell;
+							// One press per cell: blade down on it for a tick, then lifted, so no stroke crosses the ground.
+							c.step(() -> p.holdUntil(ItemInit.vivianite_scalpel.get(), 1,
+									() -> onCell(p, state.yaw0(), state.pitch0(), at), () -> false));
+						}
+					}
+				})
+				.then(() -> {
+					VeinMasonScarLesson.Lesson carved = lesson.get();
+					helper.assertTrue(HemoCapabilityAccess.getScarState(p.player()).knowsCerebralScar(carved.patternScarId()),
+							"the last layer closes and the scar " + carved.patternScarId() + " is learnt");
+					helper.assertTrue(p.has(adv(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED)),
+							"the carve records first_scar_learned");
+					helper.assertFalse(ScarCarving.active(p.player()), "the carve has closed");
+					for (BlockPos pos : roomBraziers(p)) {
+						helper.assertFalse(lit(p, pos) && brazier(p, pos).hasOffering(),
+								"every offering burned and its Brazier out: " + pos.toShortString());
+					}
+					spent[0] = before[0] - p.blood();
+					PlaythroughLog.note(helper, "the first carve from the Seat (" + carved.patternScarId() + ") cost "
+							+ spent[0] + " mL");
+					emptyOffHand(p);
+					ChamberVisitService.returnFromVisit(p.player()); // ARRANGE: out again (the paired chair is not under test)
+					helper.assertTrue(p.player().level() == helper.getLevel(), "the visit ends at the Respite");
+				});
+	}
+
+	/** A sneaking click on the Seat with both hands empty (a sneaking click with anything held skips the block). */
+	private static Outcome sitOnTheSeat(PlaythroughPlayer p, BlockPos seat) {
 		emptyHand(p);
-		Outcome open = p.useOn(stationPos);
-		helper.assertTrue(p.player().containerMenu instanceof ScarStationMenu,
-				"the supervised student opens the Respite station; " + open);
-		AbstractContainerMenu menu = p.player().containerMenu;
-		putInSlot(p, menu, s -> s.getItem() instanceof ItemKnapper, 0, "knapper");
-		putInSlot(p, menu, s -> s.is(ItemInit.scar_blank.get()), 1, "scar blank");
-		putInSlot(p, menu, s -> s.is(lesson.catalyst()), 2, "catalyst");
-		putInSlot(p, menu, s -> s.is(ItemInit.scar_pattern.get()), 3, "scar pattern");
-		ScarStationBlockEntity station = station(p, stationPos);
-		ScarRecipe recipe = station.getCurrentRecipe();
-		helper.assertTrue(recipe != null && recipe.getPattern() != null, "the loaded station has a scar recipe");
-		byte[][] trace = new byte[recipe.getPattern().length][];
-		for (int row = 0; row < trace.length; row++) trace[row] = recipe.getPattern()[row].clone();
-		PacketUpdateScarPattern.handle(new PacketUpdateScarPattern(trace), PayloadContexts.of(p.player()));
-		Outcome.Probe probe = Outcome.begin(p, null, "carve at " + stationPos.toShortString());
-		PacketScarCraftingEvent.handle(new PacketScarCraftingEvent(), PayloadContexts.of(p.player()));
-		return probe.finish();
+		emptyOffHand(p);
+		Outcome sat = p.sneakUseOn(seat);
+		ChamberFixtures.arrived(p.player());
+		return sat;
+	}
+
+	private static boolean inChamber(PlaythroughPlayer p) {
+		return p.player().level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL);
+	}
+
+	private static boolean skyCracked(PlaythroughPlayer p) {
+		return ChamberOfWillManager.get(p.player().getServer()).skyCracked(p.uuid());
+	}
+
+	/** The centre of the student's own cell in the Chamber; their room's floor is its y. */
+	private static BlockPos cell(PlaythroughPlayer p) {
+		ChamberOfWillManager manager = ChamberOfWillManager.get(p.player().getServer());
+		return manager.cellPos(manager.idFor(p.uuid()));
+	}
+
+	/**
+	 * The student's Arbor, bound to them as the Chamber's own pass binds it for a player on the server's list (a test
+	 * player is never ticked, so the pass may not have run yet).
+	 */
+	private static ArborOfWillEntity arbor(PlaythroughPlayer p) {
+		ServerLevel chamber = p.player().serverLevel();
+		ChamberOfWillManager manager = ChamberOfWillManager.get(p.player().getServer());
+		Vec3 centre = Vec3.atBottomCenterOf(cell(p).above());
+		List<ArborOfWillEntity> found = chamber.getEntitiesOfClass(ArborOfWillEntity.class, new AABB(centre, centre).inflate(1.0D));
+		ArborOfWillEntity arbor = found.isEmpty() ? manager.ensureArborOfWill(chamber, p.uuid()) : found.get(0);
+		if (!arbor.isOwnedBy(p.player())) arbor.configure(p.player(), manager.builtRadiusFor(p.uuid()), 0);
+		return arbor;
+	}
+
+	/** The Braziers standing in the student's room, in a fixed order (west to east, then north to south). */
+	private static List<BlockPos> roomBraziers(PlaythroughPlayer p) {
+		ServerLevel level = p.player().serverLevel();
+		BlockPos cell = cell(p);
+		List<BlockPos> found = new ArrayList<>();
+		int span = ChamberOfWillManager.MAX_ROOM_RADIUS + 1;
+		for (int x = -span; x <= span; x++) {
+			for (int z = -span; z <= span; z++) {
+				BlockPos pos = cell.offset(x, 1, z);
+				if (level.getBlockState(pos).is(BlockInit.iron_brazier.get())) found.add(pos);
+			}
+		}
+		return found;
+	}
+
+	/** A floor spot beside a room Brazier, one block toward the gate and toward the Arbor's side. */
+	private static BlockPos besideBrazier(PlaythroughPlayer p, BlockPos brazier) {
+		int dx = brazier.getX() - cell(p).getX();
+		return brazier.offset(-Integer.signum(dx), 0, 1);
+	}
+
+	/** A point sixteen blocks out along the crack's direction from the player's eye. */
+	private static Vec3 crack(PlaythroughPlayer p) {
+		return along(p, ChamberCrackRules.YAW, ChamberCrackRules.PITCH);
+	}
+
+	/** A point the look of the centre of {@code cell} on the open carve's grid passes through. */
+	private static Vec3 onCell(PlaythroughPlayer p, float yaw0, float pitch0, int cell) {
+		float u = (cell % 8 + 0.5F) / 8.0F;
+		float v = (cell / 8 + 0.5F) / 8.0F;
+		return along(p, yaw0 + (u - 0.5F) * ScarCarvingRules.YAW_SPAN, pitch0 + (v - 0.5F) * ScarCarvingRules.PITCH_SPAN);
+	}
+
+	private static Vec3 along(PlaythroughPlayer p, float yaw, float pitch) {
+		double[] look = ChamberCrackRules.direction(yaw, pitch);
+		return p.player().getEyePosition().add(look[0] * 16.0D, look[1] * 16.0D, look[2] * 16.0D);
+	}
+
+	private static ScarRecipe recipeOf(PlaythroughPlayer p, VeinMasonScarLesson.Lesson lesson) {
+		ScarRecipe recipe = ItemScarPattern.getRecipeForScarId(lesson.patternScarId(), p.player().level());
+		p.helper().assertTrue(recipe != null, "the scar " + lesson.patternScarId() + " has a carving recipe");
+		return recipe;
+	}
+
+	/** Moves the first pack stack matching {@code what} into the off hand, as the swap key does. */
+	private static void toOffHand(PlaythroughPlayer p, Predicate<ItemStack> what) {
+		ServerPlayer player = p.player();
+		if (what.test(player.getOffhandItem())) return;
+		var inventory = player.getInventory();
+		for (int slot = 0; slot < inventory.items.size(); slot++) {
+			ItemStack stack = inventory.items.get(slot);
+			if (stack.isEmpty() || !what.test(stack) || slot == inventory.selected) continue;
+			inventory.items.set(slot, player.getOffhandItem().copy());
+			player.setItemInHand(InteractionHand.OFF_HAND, stack);
+			return;
+		}
+		p.helper().fail("the player has nothing matching to hold in the off hand");
+	}
+
+	/** Puts what the off hand holds back in the pack. */
+	private static void emptyOffHand(PlaythroughPlayer p) {
+		ServerPlayer player = p.player();
+		ItemStack off = player.getOffhandItem();
+		if (off.isEmpty()) return;
+		int free = player.getInventory().getFreeSlot();
+		p.helper().assertTrue(free >= 0, "a free slot to put the off hand's " + off + " away");
+		player.getInventory().items.set(free, off.copy());
+		player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+	}
+
+	private static ItemStack firstOf(PlaythroughPlayer p, ItemLike item) {
+		var inventory = p.player().getInventory();
+		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+			if (inventory.getItem(slot).is(item.asItem())) return inventory.getItem(slot);
+		}
+		p.helper().fail("the player carries no " + item.asItem());
+		return ItemStack.EMPTY;
 	}
 
 	/**
@@ -1746,12 +1966,6 @@ public final class PlaythroughAdeptGameTests {
 		return null;
 	}
 
-	private static ScarStationBlockEntity station(PlaythroughPlayer p, BlockPos pos) {
-		if (p.player().serverLevel().getBlockEntity(pos) instanceof ScarStationBlockEntity station) return station;
-		p.helper().fail("no scar station at " + pos.toShortString());
-		return null;
-	}
-
 	private static MasonsEffigyBlockEntity effigy(PlaythroughPlayer p, BlockPos pos) {
 		if (p.player().serverLevel().getBlockEntity(pos) instanceof MasonsEffigyBlockEntity effigy) return effigy;
 		p.helper().fail("no Mason's Effigy at " + pos.toShortString());
@@ -1771,6 +1985,11 @@ public final class PlaythroughAdeptGameTests {
 
 	private static Predicate<ItemStack> pattern(ResourceLocation scarId) {
 		return stack -> stack.is(ItemInit.scar_pattern.get()) && ItemScarPattern.getScarIds(stack).contains(scarId);
+	}
+
+	/** An Effigy-prepared pattern naming {@code scarId}; the Mason's template paper is kept after a carve. */
+	private static Predicate<ItemStack> prepared(ResourceLocation scarId) {
+		return pattern(scarId).and(ItemScarPattern::hasPreparedLoadout);
 	}
 
 	private static boolean carries(PlaythroughPlayer p, Predicate<ItemStack> what) {
@@ -1820,37 +2039,6 @@ public final class PlaythroughAdeptGameTests {
 		}
 		p.helper().fail("the player has no " + label + " to hold");
 		return ItemStack.EMPTY;
-	}
-
-	/** Clicks the first inventory stack matching {@code what} onto the cursor, then into menu slot {@code target}. */
-	private static void putInSlot(PlaythroughPlayer p, AbstractContainerMenu menu, Predicate<ItemStack> what, int target,
-			String label) {
-		var inventory = p.player().getInventory();
-		int from = -1;
-		for (int index = 0; index < menu.slots.size(); index++) {
-			Slot slot = menu.slots.get(index);
-			if (slot.container == inventory && !slot.getItem().isEmpty() && what.test(slot.getItem())) {
-				from = index;
-				break;
-			}
-		}
-		p.helper().assertTrue(from >= 0, "the menu shows the player's " + label);
-		p.click(menu, from, 0, ClickType.PICKUP);
-		p.click(menu, target, 0, ClickType.PICKUP);
-		if (!menu.getCarried().isEmpty()) {
-			p.click(menu, from, 0, ClickType.PICKUP);
-			p.helper().fail("menu slot " + target + " refused the " + label);
-		}
-	}
-
-	private static void removeOne(PlaythroughPlayer p, ItemLike item) {
-		var inventory = p.player().getInventory();
-		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-			if (inventory.getItem(slot).is(item.asItem())) {
-				inventory.getItem(slot).shrink(1);
-				return;
-			}
-		}
 	}
 
 	private static void removeAll(PlaythroughPlayer p, ItemLike item) {

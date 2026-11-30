@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.damage.*;
 
 import com.vincenthuto.hemomancy.Hemomancy;
@@ -19,6 +20,7 @@ import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncManipul
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -328,6 +330,7 @@ public final class ManipulationReactiveEvents {
 			}
 			// Attached so the wings follow the body that paid for them; radius is the blast's reach.
 			ManipulationVisuals.attached(player, ManipulationVisuals.Form.PHOENIX, 5, 48, 1);
+			level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_PHOENIX_DEBT_REBIRTH.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 		return true;
 	}

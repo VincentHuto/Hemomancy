@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.flammeus;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationParticles;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.block.harbinger.CrimsonFireHelper;
@@ -75,7 +76,7 @@ public class SanguineIgnitionManip extends BloodManipulation {
 			}
 		}
 
-		world.playSound(null, center, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.9f, 0.8f);
+		world.playSound(null, center, SoundInit.MANIPULATION_SANGUINE_IGNITION_BURST.get(), SoundSource.PLAYERS, 0.9f, 1.0f);
 		if (hit > 0) {
 			world.playSound(null, center, SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 0.6f, 1.1f);
 		}

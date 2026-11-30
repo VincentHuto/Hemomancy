@@ -8,7 +8,11 @@ import com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.disco
 import com.vincenthuto.hemomancy.common.effect.SilverWardEffect;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -54,13 +58,17 @@ public class UnstainedMilestoneHandler {
 				: EnumClarityStage.AWAKENED;
 
 		//  Grant purity stage advancements
-		checkPurityStageAdvancements(serverPlayer, purityStage);
+		boolean stageReached = checkPurityStageAdvancements(serverPlayer, purityStage);
 		// The Liber Immaculatus pages each stage opens (core-loop round two P9), the Unstained floor beside the advancements.
 		LiberKnowledgeHelper.unlockForUnstained(serverPlayer, progress);
 
 		//  Grant clarity stage advancements 
 		if (progress.hasClarityUnlocked()) {
-			checkClarityStageAdvancements(serverPlayer, clarityStage);
+			stageReached |= checkClarityStageAdvancements(serverPlayer, clarityStage);
+		}
+		if (stageReached) {
+			serverPlayer.level().playSound(null, serverPlayer.blockPosition(), SoundInit.PROGRESSION_UNSTAINED_STAGE.get(),
+					SoundSource.PLAYERS, 0.9F, 1.0F);
 		}
 
 		//  Verdigris Aura: unlocked at TAINTED (25+), amplifier scales with purity stage 
@@ -106,39 +114,54 @@ public class UnstainedMilestoneHandler {
 	 * reached. Safe to call on every tick check because
 	 * {@link UnstainedAdvancementGranter#grantIfNotDone} is a no-op once done.
 	 */
-	private static void checkPurityStageAdvancements(ServerPlayer player, EnumPurityStage stage) {
+	private static boolean checkPurityStageAdvancements(ServerPlayer player, EnumPurityStage stage) {
+		boolean reached = false;
 		if (stage.getLevel() >= EnumPurityStage.TAINTED.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_TAINTED);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_TAINTED);
 		}
 		if (stage.getLevel() >= EnumPurityStage.CLEANSING.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_CLEANSING);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_CLEANSING);
 		}
 		if (stage.getLevel() >= EnumPurityStage.ABSOLVED.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_ABSOLVED);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_ABSOLVED);
 		}
 		if (stage.getLevel() >= EnumPurityStage.PURIFIED.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_PURIFIED);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_PURIFIED);
 		}
+		return reached;
 	}
 
 	/**
 	 * Grants clarity-stage advancements for any stage the player has reached.
 	 * Called only after {@code hasClarityUnlocked()} returns {@code true}.
 	 */
-	private static void checkClarityStageAdvancements(ServerPlayer player, EnumClarityStage stage) {
-		UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_CLARITY_AWAKENED);
+	private static boolean checkClarityStageAdvancements(ServerPlayer player, EnumClarityStage stage) {
+		boolean reached = grantStage(player, UnstainedAdvancementGranter.ADV_CLARITY_AWAKENED);
 		if (stage.getLevel() >= EnumClarityStage.DISCERNING.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_DISCERNING);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_DISCERNING);
 		}
 		if (stage.getLevel() >= EnumClarityStage.VIGILANT.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_VIGILANT);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_VIGILANT);
 		}
 		if (stage.getLevel() >= EnumClarityStage.RESOLUTE.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_RESOLUTE_STAGE);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_RESOLUTE_STAGE);
 		}
 		if (stage.getLevel() >= EnumClarityStage.ENLIGHTENED.getLevel()) {
-			UnstainedAdvancementGranter.grantIfNotDone(player, UnstainedAdvancementGranter.ADV_ENLIGHTENED_SEEKER);
+			reached |= grantStage(player, UnstainedAdvancementGranter.ADV_ENLIGHTENED_SEEKER);
 		}
+		return reached;
+	}
+
+	/** Grants a stage advancement and says whether this call is the one that completed it. */
+	private static boolean grantStage(ServerPlayer player, ResourceLocation id) {
+		if (player.connection == null) {
+			UnstainedAdvancementGranter.grantIfNotDone(player, id);
+			return false;
+		}
+		AdvancementHolder advancement = player.server.getAdvancements().get(id);
+		if (advancement == null || player.getAdvancements().getOrStartProgress(advancement).isDone()) return false;
+		UnstainedAdvancementGranter.grantIfNotDone(player, id);
+		return player.getAdvancements().getOrStartProgress(advancement).isDone();
 	}
 
 	//

@@ -23,19 +23,25 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Draws the Lantern's culture (or finished enzyme) turning inside the cloche, or the crop planted under its bell, and
- * the stored blood standing in the crock's sight glass. Positions mirror tools/model_export/mycelial_lantern.py.
+ * the stored blood standing in the crock's sight glass. Positions come from the painted art
+ * (docs/art/stations/mycelial_lantern/mycelial_lantern.bbmodel) through tools/model_export/mycelial_lantern.py, which
+ * checks them against it.
  */
 public class MycelialLanternRenderer implements BlockEntityRenderer<MycelialLanternBlockEntity> {
     private static final int DISPLAY_ITEM_MAX_LIGHT = 11;
     public static final ModelResourceLocation GAUGE_BLOOD =
             ModelResourceLocation.standalone(Hemomancy.rloc("block/mycelial_lantern_blood"));
+    /** The culture turns in the bell above the "Wick cup lip" (top 10.35 px). */
     private static final float ITEM_Y = 13.25F / 16F;
-    /** Gauge blood model: one pixel tall from the sight glass floor, stretched to the stored level. */
+    /**
+     * Gauge blood model ("Blood level reference", squeezed to one pixel tall from its floor on the gauge sill),
+     * stretched to the stored level: a full gauge reaches the underside of "Gauge lintel 01" (5.15 px).
+     */
     private static final float GAUGE_FLOOR = 1.95F / 16F;
     private static final float GAUGE_DEPTH = 3.2F;
-    /** The bed's surface inside the crock (mycelial_lantern.py BED_Y), where a planted crop stands. */
+    /** The top of the "Planting bed" soil inside the crock (mycelial_lantern.py BED_Y), where a planted crop stands. */
     private static final float PLANT_BED_Y = 6.75F / 16F;
-    /** A crop scaled to stand inside the bell (radius 5 px, 20 px tall). */
+    /** A crop scaled to stand inside the "Cloche and gauge glazing" bell (radius 5 px, up to 20 px). */
     private static final float PLANT_SCALE = 0.62F;
 
     private final ItemRenderer itemRenderer;

@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
+import net.minecraft.sounds.SoundEvent;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingCrossbowItem;
@@ -254,4 +256,10 @@ public final class GoreWoundHarpoonEntity extends AbstractArrow {
         entityData.set(TARGET, -1);
         pickup = Pickup.DISALLOWED;
     }
+
+	/** Sound S3/S4: a needle, bolt, barb or harpoon landing (in a body or the ground) plays the needle hit. */
+	@Override
+	protected SoundEvent getDefaultHitGroundSoundEvent() {
+		return SoundInit.MANIPULATION_BLOOD_NEEDLE_HIT.get();
+	}
 }

@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.world.ground;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.world.answer.WorldAnswer;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.GroundMarkBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LivingVeinBlock;
@@ -247,7 +248,7 @@ public final class GroundNetwork {
 		if (cells > 0) HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_CUT_AND_LIT);
 		Vec3 at = hit.getLocation();
 		level.sendParticles(HemoParticleData.bloodCell(BLOOD_BRIGHT), at.x, at.y, at.z, 8, 0.15D, 0.15D, 0.15D, 0.02D);
-		level.playSound(null, mark.cell(), SoundEvents.SCULK_VEIN_PLACE, SoundSource.BLOCKS, 0.6F, 0.7F);
+		level.playSound(null, mark.cell(), SoundInit.GROUND_PULSE.get(), SoundSource.BLOCKS, 0.6F, 1.0F);
 		Component name = Component.translatable("ground_function.hemomancy." + function.getSerializedName());
 		player.displayClientMessage((cells == 1 ? Component.translatable("message.hemomancy.ground.pulse.one", name)
 				: Component.translatable("message.hemomancy.ground.pulse", name, cells))

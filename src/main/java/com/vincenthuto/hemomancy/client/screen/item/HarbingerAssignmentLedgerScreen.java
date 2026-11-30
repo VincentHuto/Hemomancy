@@ -213,7 +213,6 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 	private final boolean mnemonistFirstWeaveComplete;
 	private final boolean vicarMasonsRespiteDirective;
 	private final boolean veinMasonFirstLesson;
-	private final boolean veinMasonFirstScarCarved;
 	private final boolean veinMasonFirstScarLearned;
 	private final boolean veinMasonFirstEffigyPattern;
 	private final boolean veinMasonFirstEffigyLoadout;
@@ -280,7 +279,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			boolean hasBlankHematicMemory, boolean mnemonistWovenVesselComplete,
 			boolean mnemonistFirstWeaveComplete,
 			boolean vicarMasonsRespiteDirective, boolean veinMasonFirstLesson,
-			boolean veinMasonFirstScarCarved, boolean veinMasonFirstScarLearned,
+			boolean veinMasonFirstScarLearned,
 			boolean veinMasonFirstEffigyPattern, boolean veinMasonFirstEffigyLoadout,
 			int anchoriteD5Progress, int anchoriteD6Progress,
 			boolean artificerArmaturePlaced, boolean artificerFirstHematicUpgrade,
@@ -329,7 +328,6 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 		this.mnemonistFirstWeaveComplete = mnemonistFirstWeaveComplete;
 		this.vicarMasonsRespiteDirective = vicarMasonsRespiteDirective;
 		this.veinMasonFirstLesson = veinMasonFirstLesson;
-		this.veinMasonFirstScarCarved = veinMasonFirstScarCarved;
 		this.veinMasonFirstScarLearned = veinMasonFirstScarLearned;
 		this.veinMasonFirstEffigyPattern = veinMasonFirstEffigyPattern;
 		this.veinMasonFirstEffigyLoadout = veinMasonFirstEffigyLoadout;
@@ -384,7 +382,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			boolean hasBlankHematicMemory, boolean mnemonistWovenVesselComplete,
 			boolean mnemonistFirstWeaveComplete,
 			boolean vicarMasonsRespiteDirective, boolean veinMasonFirstLesson,
-			boolean veinMasonFirstScarCarved, boolean veinMasonFirstScarLearned,
+			boolean veinMasonFirstScarLearned,
 			boolean veinMasonFirstEffigyPattern, boolean veinMasonFirstEffigyLoadout,
 			int anchoriteD5Progress, int anchoriteD6Progress,
 			boolean artificerArmaturePlaced, boolean artificerFirstHematicUpgrade,
@@ -415,7 +413,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 				vagrantMindInquiry,
 				livingBestiaryCount, livingBestiaryTotal, morphlingLayerCount, hasBlankHematicMemory,
 				mnemonistWovenVesselComplete, mnemonistFirstWeaveComplete, vicarMasonsRespiteDirective,
-				veinMasonFirstLesson, veinMasonFirstScarCarved, veinMasonFirstScarLearned,
+				veinMasonFirstLesson, veinMasonFirstScarLearned,
 				veinMasonFirstEffigyPattern, veinMasonFirstEffigyLoadout,
 				anchoriteD5Progress, anchoriteD6Progress,
 				artificerArmaturePlaced, artificerFirstHematicUpgrade, artificerHematicIronFitting,
@@ -1453,9 +1451,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			return "screen.hemomancy.harbinger_assignment_ledger.vein_mason.find";
 		}
 		if (!veinMasonFirstScarLearned) {
-			return veinMasonFirstScarCarved
-					? "screen.hemomancy.harbinger_assignment_ledger.vein_mason.burn_scar"
-					: "screen.hemomancy.harbinger_assignment_ledger.vein_mason.carve_scar";
+			return "screen.hemomancy.harbinger_assignment_ledger.vein_mason.carve_scar";
 		}
 		if (!veinMasonFirstEffigyPattern) {
 			return "screen.hemomancy.harbinger_assignment_ledger.vein_mason.prepare_pattern";

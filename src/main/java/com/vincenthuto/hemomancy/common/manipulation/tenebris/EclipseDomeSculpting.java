@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.tenebris;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
@@ -172,7 +173,7 @@ public final class EclipseDomeSculpting implements VerbSculpting {
 		Vec3 centre = player.position().add(0.0D, 0.1D, 0.0D);
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, centre, centre.add(0.0D, 1.0D, 0.0D),
 				EclipseDomeRules.radius(held), 24, StrandCue.encodeAccent(StrandCue.Accent.ERUPTION, EnumBloodTemper.TENEBRIS, EnumBloodTemper.LUX));
-		level.playSound(null, player.blockPosition(), SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 0.7F, 1.6F);
+		level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_BLOOD_ECLIPSE_ERUPT.get(), SoundSource.PLAYERS, 0.7F, 1.0F);
 		SPENT.put(player.getUUID(), level.getGameTime() + EclipseDomeRules.SPENT_TICKS);
 		SculptingSessions.end(player, false);
 		return true;

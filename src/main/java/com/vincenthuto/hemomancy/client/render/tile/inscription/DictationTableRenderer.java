@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.client.render.tile.inscription;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookBinding;
-import com.vincenthuto.hemomancy.client.model.item.book.HemoBookLayers;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookModel;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.HarbingerEscritoireBlock;
@@ -25,18 +24,18 @@ import java.util.Map;
  * is pending; any other guide book falls back to HutosLib's vanilla-book drawing.
  */
 public class DictationTableRenderer extends com.vincenthuto.hutoslib.client.render.block.DictationTableRenderer {
-	/** The Escritoire's writing surface, and where the open book's middle sits on it, in block pixels (facing north). */
+	/**
+	 * The Escritoire's writing surface, and where the open book's middle sits on it, in block pixels (facing north):
+	 * the top and middle depth of the art's "Burgundy Liber mat" (y 15.5..16.5, z 0..10;
+	 * tools/model_export/harbinger_escritoire.py prints them).
+	 */
 	private static final float DESK_TOP = 16.5F, DESK_DEPTH = 5.0F;
-	/** Open past the held book's spread so it lies nearly flat on the desk instead of standing on its spine. */
-	private static final float DESK_OPEN = 1.2F;
-	/** How far the flat-open boards sit above the spine's back, in model units: the boards rest on the desk. */
-	private static final float BOARD_LIFT = 3.0F;
 
 	private final Map<HemoBookBinding, HemoBookModel> models;
 
 	public DictationTableRenderer(BlockEntityRendererProvider.Context context) {
 		super(context);
-		this.models = HemoBookBinding.bakeAll(context.getModelSet());
+		this.models = HemoBookBinding.bakeAll();
 	}
 
 	@Override
@@ -54,15 +53,17 @@ public class DictationTableRenderer extends com.vincenthuto.hutoslib.client.rend
 		Direction facing = table.getBlockState().getValue(DictationTableBlock.FACING);
 		pose.pushPose();
 		if (block instanceof HarbingerEscritoireBlock) {
-			poseOnDesk(pose, facing);
-			model.setupAnim(0.0F, 0.1F, 0.9F, DESK_OPEN);
+			poseOnDesk(pose, facing, binding);
 		} else {
 			pose.translate(0.5D, block.bookHeight(), 0.5D);
 			pose.mulPose(Axis.YP.rotationDegrees(rotationForFacing(facing) + block.bookRotationOffset()));
 			pose.mulPose(Axis.ZP.rotationDegrees(45.0F));
-			pose.scale(HemoBookLayers.MODEL_SCALE, HemoBookLayers.MODEL_SCALE, HemoBookLayers.MODEL_SCALE);
-			model.setupAnim(0.0F, 0.1F, 0.9F, 1.0F);
+			// Turn the authored spread head-up without turning its pages away from the reader.
+			pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+			float scale = HemoBookBinding.MODEL_SCALE;
+			pose.scale(scale, scale, scale);
 		}
+		model.setupAnim(1.0F);
 		model.renderToBuffer(pose, buffers.getBuffer(binding.solid()), light, OverlayTexture.NO_OVERLAY, -1);
 		if (pending) {
 			float time = table.getLevel() == null ? 0 : AnimationTime.gameTime(table.getLevel(), partialTicks);
@@ -77,7 +78,7 @@ public class DictationTableRenderer extends com.vincenthuto.hutoslib.client.rend
 	 * Lays the book open on the Escritoire's writing surface: pages up, spine running front to back with the head
 	 * toward the hutch, so the spread runs along the desk's width in front of the pigeonholes.
 	 */
-	private static void poseOnDesk(PoseStack pose, Direction facing) {
+	private static void poseOnDesk(PoseStack pose, Direction facing, HemoBookBinding binding) {
 		pose.translate(0.5D, 0.0D, 0.5D);
 		// The blockstate turns the model clockwise by 90 degrees per step from north.
 		pose.mulPose(Axis.YP.rotationDegrees(-switch (facing) {
@@ -90,8 +91,9 @@ public class DictationTableRenderer extends com.vincenthuto.hutoslib.client.rend
 		// Model +x (the way the pages face) up, the foot (+y) toward the reader at the front, the boards across the desk.
 		pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
 		pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
-		pose.scale(HemoBookLayers.MODEL_SCALE, HemoBookLayers.MODEL_SCALE, HemoBookLayers.MODEL_SCALE);
-		pose.translate(BOARD_LIFT / 16.0F, 0.0D, 0.0D);
+		float scale = HemoBookBinding.MODEL_SCALE;
+		pose.scale(scale, scale, scale);
+		pose.translate(binding.deskLift() / 16.0F, 0.0D, 0.0D);
 	}
 
 	private static float rotationForFacing(Direction facing) {

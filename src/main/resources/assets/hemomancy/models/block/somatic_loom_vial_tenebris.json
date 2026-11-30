@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/purple_stained_glass",
-  "liq_tenebris": "minecraft:block/purple_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_tenebris",
+   "name": "Vial tenebris 001",
    "from": [
     21.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     23.3,
-    4.7,
+    6.1,
     10.9
    ],
    "faces": {
     "north": {
      "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
+      14.5625,
+      4.51875,
+      14.6875,
+      4.66875
      ],
-     "texture": "#liq_tenebris"
-    },
-    "south": {
-     "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
-     ],
-     "texture": "#liq_tenebris"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      8.9,
-      11.3,
-      10.9,
-      12.3
+      14.5625,
+      4.51875,
+      14.6875,
+      4.66875
      ],
-     "texture": "#liq_tenebris"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.5625,
+      4.51875,
+      14.6875,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.9,
-      11.3,
-      10.9,
-      12.3
+      14.5625,
+      4.51875,
+      14.6875,
+      4.66875
      ],
-     "texture": "#liq_tenebris"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.3,
-      8.9,
-      7.3,
-      10.9
+      14.875,
+      6.125,
+      15.0,
+      6.25
      ],
-     "texture": "#liq_tenebris"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.3,
-      8.9,
-      7.3,
-      10.9
+      15.125,
+      6.125,
+      15.25,
+      6.25
      ],
-     "texture": "#liq_tenebris"
+     "texture": "#atlas"
     }
    }
   }

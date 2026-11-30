@@ -1,453 +1,453 @@
 {
  "parent": "minecraft:block/block",
- "render_type": "translucent",
+ "render_type": "minecraft:translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "sanguine": "hemomancy:block/sanguine_glass"
+  "particle": "hemomancy:block/hematic_armature",
+  "atlas": "hemomancy:block/hematic_armature"
  },
  "elements": [
   {
-   "name": "heart_glass",
+   "name": "Heart glass 01",
    "from": [
-    5.0,
-    20.5,
-    6.7574
+    -3.0,
+    -0.1,
+    -1.2426
    ],
    "to": [
-    5.2,
-    27,
-    9.2426
+    -2.8,
+    6.4,
+    1.2426
    ],
    "faces": {
     "north": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 02",
    "from": [
-    6.7574,
-    20.5,
-    5.0
+    -1.2426,
+    -0.1,
+    -3.0
    ],
    "to": [
-    9.2426,
-    27,
-    5.2
+    1.2426,
+    6.4,
+    -2.8
    ],
    "faces": {
     "north": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 03",
    "from": [
-    10.8,
-    20.5,
-    6.7574
+    2.8,
+    -0.1,
+    -1.2426
    ],
    "to": [
-    11.0,
-    27,
-    9.2426
+    3.0,
+    6.4,
+    1.2426
    ],
    "faces": {
     "north": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 04",
    "from": [
-    6.7574,
-    20.5,
-    10.8
+    -1.2426,
+    -0.1,
+    2.8
    ],
    "to": [
-    9.2426,
-    27,
-    11.0
+    1.2426,
+    6.4,
+    3.0
    ],
    "faces": {
     "north": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 05",
    "from": [
-    5.0,
-    20.5,
-    6.7574
+    -3.0,
+    -0.1,
+    -1.2426
    ],
    "to": [
-    5.2,
-    27,
-    9.2426
+    -2.8,
+    6.4,
+    1.2426
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
-     8.0,
-     20.5,
-     8.0
+     0.0,
+     -0.1,
+     0.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 06",
    "from": [
-    6.7574,
-    20.5,
-    5.0
+    -1.2426,
+    -0.1,
+    -3.0
    ],
    "to": [
-    9.2426,
-    27,
-    5.2
+    1.2426,
+    6.4,
+    -2.8
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
-     8.0,
-     20.5,
-     8.0
+     0.0,
+     -0.1,
+     0.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.0,
-      5,
-      5.2,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 07",
    "from": [
-    10.8,
-    20.5,
-    6.7574
+    2.8,
+    -0.1,
+    -1.2426
    ],
    "to": [
-    11.0,
-    27,
-    9.2426
+    3.0,
+    6.4,
+    1.2426
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
-     8.0,
-     20.5,
-     8.0
+     0.0,
+     -0.1,
+     0.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_glass",
+   "name": "Heart glass 08",
    "from": [
-    6.7574,
-    20.5,
-    10.8
+    -1.2426,
+    -0.1,
+    2.8
    ],
    "to": [
-    9.2426,
-    27,
-    11.0
+    1.2426,
+    6.4,
+    3.0
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
-     8.0,
-     20.5,
-     8.0
+     0.0,
+     -0.1,
+     0.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
      ],
-     "texture": "#sanguine"
-    },
-    "south": {
-     "uv": [
-      6.757,
-      5,
-      9.243,
-      11.5
-     ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.47679,
+      7.01562,
+      4.55446,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      10.8,
-      5,
-      11.0,
-      11.5
+      5.2625,
+      7.01562,
+      5.26875,
+      7.42188
      ],
-     "texture": "#sanguine"
+     "texture": "#atlas"
     }
    }
   }

@@ -22,9 +22,21 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.joml.Matrix4f;
 
+/**
+ * Draws the Scrying Podium's still blood as a rippling shader disc in its reading dish, and the viewer's own figure
+ * standing on it. The dish is the painted art (docs/art/stations/scrying_podium) exported by
+ * tools/model_export/scrying_podium.py; SURFACE_Y and SURFACE_SCALE come from its hidden "Scrying surface reference".
+ */
 public class ScryingPodiumRenderer implements BlockEntityRenderer<ScryingPodiumBlockEntity> {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	private static final int FULL_BRIGHT = 15728880;
+	/** The still blood's top: "Scrying surface reference" top, 16.12 px (scrying_podium.py SURFACE_Y). */
+	private static final float SURFACE_Y = 16.12f / 16f;
+	/**
+	 * The disc's unit radius in blocks; its ragged rim (1.05) reaches the reference's 3 px half-width
+	 * (scrying_podium.py SURFACE_RADIUS), inside the rolled rim's 3.2 px opening.
+	 */
+	private static final float SURFACE_SCALE = 3f / 16f / 1.05f;
 	private static final float POOL_WAVE_HEIGHT = 0.04f;
 	private static final float POOL_WAVE_INTENSITY = 30f;
 
@@ -44,8 +56,8 @@ public class ScryingPodiumRenderer implements BlockEntityRenderer<ScryingPodiumB
 		ResourceLocation GLASSTEXTURE = Hemomancy.rloc("textures/block/sanguine_tran_pane.png");
 
 		matrixStackIn.pushPose();
-		matrixStackIn.translate(0.5f, 1.0075f, 0.5f);
-		matrixStackIn.scale(0.18f, 0.18f, 0.18f);
+		matrixStackIn.translate(0.5f, SURFACE_Y, 0.5f);
+		matrixStackIn.scale(SURFACE_SCALE, SURFACE_SCALE, SURFACE_SCALE);
 		matrixStackIn.mulPose(new Quaternion(Vector3.XN, -90, true).toMoj());
 
 		Matrix4f mat = matrixStackIn.last().pose();
@@ -91,7 +103,8 @@ public class ScryingPodiumRenderer implements BlockEntityRenderer<ScryingPodiumB
 		Player player = HLClientUtils.getClientPlayer();
 		Minecraft mc = HLClientUtils.getClient();
 		Quaternion quaternion = Vector3.YP.rotationDegrees(180.0F);
-		matrixStackIn.translate(0.5, 1, 0.5);
+		// The figure stands on the still blood.
+		matrixStackIn.translate(0.5, SURFACE_Y, 0.5);
 		matrixStackIn.scale(0.1f, 0.1f, 0.1f);
 		matrixStackIn.mulPose(quaternion.toMoj());
 		player.yHeadRot = player.getYRot();

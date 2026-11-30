@@ -87,7 +87,6 @@
 3	src/main/java/com/vincenthuto/hemomancy/common/item/harbinger/tool/TerrestrialSpeculumItem.java	removes the player's own temporary Earthen Vein origin (it checks the owner first); the origin's placement goes through PlayerBlockEdits
 1	src/main/java/com/vincenthuto/hemomancy/common/manipulation/EntityCasts.java	Wills and Vespers casting; no player is the actor
 4	src/main/java/com/vincenthuto/hemomancy/common/manipulation/congeatio/TemporaryIceManager.java	removes the ice it placed itself; placement is guarded by its callers
-1	src/main/java/com/vincenthuto/hemomancy/common/manipulation/flammeus/FlamePaintSculpting.java	puts out the painted flame it placed itself when its time is up or it flares; placement goes through PlayerBlockEdits
 10	src/main/java/com/vincenthuto/hemomancy/common/network/PlaceStructurePacket.java	creative, operator-only structure spawner
 1	src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/CardinalRiteCompletion.java	a completed Blood Structure rite consuming the pattern its caster built; no player edits the world here
 6	src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/CardinalRiteCompletionEffects.java	a completed rite setting its own result over its own floor (the Rooted Vein, the Bloom, the fane's bloodwell) and clearing the caster's own former fane; the cells a rite converts round it go through PlayerBlockEdits for the caster

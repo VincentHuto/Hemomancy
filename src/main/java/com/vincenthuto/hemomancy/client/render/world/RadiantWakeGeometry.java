@@ -43,8 +43,9 @@ final class RadiantWakeGeometry {
         // In first person the wings sit beside the view; keep them faint so they never wall it off.
         float a = alpha * (frame.firstPerson() ? 0.45f : 1f);
 
-        // 1. Root shell: a soft gold glow where the wings leave the back.
-        card(p, v, shoulder.subtract(forward.scale(0.08 * s)), right, up, 0.45 * s * spread, 0.45 * s * spread, LUX_SHELL,
+        // 1. Root glow: a soft gold glow where the wings leave the back. A round glow, not LUX_SHELL: that shape has
+        // no edge mask (it is for sphere shells) and on a flat card it showed as a pale square on the caster's back.
+        card(p, v, shoulder.subtract(forward.scale(0.08 * s)), right, up, 0.45 * s * spread, 0.45 * s * spread, POOL,
                 seed, GOLD, a * 0.35f);
         card(p, v, shoulder, right, up, 0.16 * s * spread, 0.16 * s * spread, FOCUS, seed + 1, WHITE, a * 0.8f);
 

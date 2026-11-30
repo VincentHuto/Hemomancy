@@ -90,7 +90,6 @@ public final class HemoJourneySnapshot {
 	private static final String ORIGIN_DIMENSION = "origin_dimension";
 	private static final String ORIGIN_POSITION = "origin_position";
 	private static final String CURRENT_STAGE = "current_stage";
-	private static final String SCAR_STATION_CRAFTS = "scar_station_crafts";
 	private static final String SKILL_PROGRESS = "skill_progress";
 	private static final String LIBER_KNOWLEDGE = "liber_knowledge";
 	private static final String KNOWN_MANIPULATIONS = "known_manipulations";
@@ -196,7 +195,6 @@ public final class HemoJourneySnapshot {
 			HarbingerAdvancementGranter.ADV_DEGREE_4_ADEPT,
 			HarbingerAdvancementGranter.ADV_VICAR_MASONS_RESPITE_DIRECTIVE,
 			HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON,
-			HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED,
 			HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED,
 			HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_PATTERN,
 			HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_EFFIGY_LOADOUT,
@@ -323,8 +321,6 @@ public final class HemoJourneySnapshot {
 		snapshot.put(ADVANCED_BREWING, HemoCapabilityAccess.stationUpgrades(player)
 				.serializeNBT(player.registryAccess()));
 		snapshot.put(PERSISTENT_DATA, capturePersistentData(player));
-		snapshot.putInt(SCAR_STATION_CRAFTS, player.getStats().getValue(
-				Stats.ITEM_CRAFTED.get(BlockInit.scar_station.get().asItem())));
 		HemoJourneyWorldState.capture(player, snapshot);
 		snapshot.put(VASC_EQUIPMENT, HemoCapabilityAccess.getEquipment(player).getStackInSlot(VASC_SLOT)
 				.saveOptional(player.registryAccess()));
@@ -409,7 +405,6 @@ public final class HemoJourneySnapshot {
 		if (!applied.success()) {
 			return rollbackFailure(player, rollback, currentStage(data), "Journey reset failed: " + applied.message());
 		}
-		player.getStats().setValue(player, Stats.ITEM_CRAFTED.get(BlockInit.scar_station.get().asItem()), 0);
 		player.removeAllEffects();
 		HemoJourneyWorldState.reset(player, data.getCompound(SNAPSHOT_KEY));
 		data.putString(STAGE_KEY, HemoJourneyStage.MORTAL_DISPLAY.id());
@@ -436,10 +431,6 @@ public final class HemoJourneySnapshot {
 			return rollbackFailure(player, rollback, currentStage(data), "Journey restore failed: " + applied.message());
 		}
 		HemoJourneyWorldState.restore(player, snapshot);
-		if (snapshot.contains(SCAR_STATION_CRAFTS, Tag.TAG_INT)) {
-			player.getStats().setValue(player, Stats.ITEM_CRAFTED.get(BlockInit.scar_station.get().asItem()),
-					snapshot.getInt(SCAR_STATION_CRAFTS));
-		}
 		HemoJourneyStage restoredStage = target.stage();
 		data.remove(SNAPSHOT_KEY);
 		data.remove(STAGE_KEY);
@@ -447,11 +438,6 @@ public final class HemoJourneySnapshot {
 	}
 
 	private static PreflightResult preflightSnapshot(ServerPlayer player, CompoundTag snapshot) {
-		if (snapshot.contains(SCAR_STATION_CRAFTS)
-				&& (!snapshot.contains(SCAR_STATION_CRAFTS, Tag.TAG_INT)
-						|| snapshot.getInt(SCAR_STATION_CRAFTS) < 0)) {
-			return PreflightResult.fail("Snapshot restore failed: invalid Scarring Station craft credit.");
-		}
 		if (!snapshot.contains(BLOOD_ACTIVE, Tag.TAG_BYTE) || !snapshot.contains(BLOOD_CURRENT, Tag.TAG_ANY_NUMERIC)
 				|| !snapshot.contains(BLOOD_MAX, Tag.TAG_ANY_NUMERIC) || !snapshot.contains(DEGREE, Tag.TAG_ANY_NUMERIC)
 				|| !snapshot.contains(DEGREE_STATE, Tag.TAG_COMPOUND)

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.livingstaff.ILivingStaffProgress;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.livingstaff.LivingStaffBondHelper;
@@ -8,7 +9,6 @@ import com.vincenthuto.hemomancy.common.init.DataComponentInit;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,8 +72,8 @@ public final class LivingStaffGrowth {
 			HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_FIRST_RING);
 			player.displayClientMessage(Component.translatable("message.hemomancy.living_staff.ring_laid", after,
 					LivingStaffGrowthRules.MAX_RING).withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), false);
-			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BONE_BLOCK_PLACE,
-					SoundSource.PLAYERS, 0.8F, 0.6F);
+			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundInit.ITEM_LIVING_STAFF_RING_GROW.get(),
+					SoundSource.PLAYERS, 0.8F, 1.0F);
 			refreshStamp(player, player.getMainHandItem());
 			refreshStamp(player, player.getOffhandItem());
 		}

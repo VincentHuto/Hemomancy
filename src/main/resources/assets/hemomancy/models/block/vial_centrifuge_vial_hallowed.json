@@ -1,9 +1,10 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "amber": "hemomancy:block/mnemonic_ambergris_block"
+  "particle": "hemomancy:block/vial_centrifuge",
+  "atlas": "hemomancy:block/vial_centrifuge"
  },
  "elements": [
   {
@@ -21,57 +22,59 @@
    "faces": {
     "north": {
      "uv": [
-      11.6,
-      3.0,
-      12.4,
-      5.2
+      12.81563,
+      3.175,
+      12.84063,
+      3.45
      ],
-     "texture": "#amber"
-    },
-    "south": {
-     "uv": [
-      11.6,
-      3.0,
-      12.4,
-      5.2
-     ],
-     "texture": "#amber"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.6,
-      3.0,
-      8.4,
-      5.2
+      12.81563,
+      3.175,
+      12.84063,
+      3.45
      ],
-     "texture": "#amber"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.81563,
+      3.175,
+      12.84063,
+      3.45
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.6,
-      3.0,
-      8.4,
-      5.2
+      12.81563,
+      3.175,
+      12.84063,
+      3.45
      ],
-     "texture": "#amber"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      0.12812,
+      6.6375,
+      0.15313,
+      6.7375
      ],
-     "texture": "#amber"
+     "texture": "#atlas",
+     "rotation": 90
     },
     "down": {
      "uv": [
-      11.6,
-      7.6,
-      12.4,
-      8.4
+      0.22187,
+      6.6375,
+      0.24688,
+      6.7375
      ],
-     "texture": "#amber"
+     "texture": "#atlas",
+     "rotation": 270
     }
    }
   }

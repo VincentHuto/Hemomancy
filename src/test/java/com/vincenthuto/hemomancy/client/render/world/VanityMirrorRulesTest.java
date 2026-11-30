@@ -11,11 +11,11 @@ final class VanityMirrorRulesTest {
 	void theGlassStandsAtTheBackOfTheDesk() {
 		// North-facing: the front is -z, so the glass is toward +z.
 		double[] north = VanityMirrorRules.glassPoint(10, 64, 20, 0, -1);
-		assertEquals(20 + 14.35 / 16.0, north[2], 1e-6);
+		assertEquals(20 + 13.0 / 16.0, north[2], 1e-6);
 		assertEquals(10.5, north[0], 1e-6);
 		// East-facing: the front is +x, so the glass is toward -x.
 		double[] east = VanityMirrorRules.glassPoint(10, 64, 20, 1, 0);
-		assertEquals(11 - 14.35 / 16.0, east[0], 1e-6);
+		assertEquals(11 - 13.0 / 16.0, east[0], 1e-6);
 		assertEquals(20.5, east[2], 1e-6);
 	}
 

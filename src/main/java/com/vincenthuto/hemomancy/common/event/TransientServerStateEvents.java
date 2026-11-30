@@ -244,6 +244,8 @@ public final class TransientServerStateEvents {
 		BloodVialInjectionAnimation.clearSessionState();
 		MicroscopeExamination.clearSessionState();
 		TerrestrialSpeculumPlantingManager.clearSessionState();
+		com.vincenthuto.hemomancy.common.encounter.carve.MindSpikePlanting.clearSessionState();
+		com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.clearSessionState();
 		LivingAxeLodestoneFields.clearSessionState();
 		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingTorchItem.clearSessionState();
 		SporiticThuribleEvents.clearSessionState();
@@ -287,6 +289,8 @@ public final class TransientServerStateEvents {
 			EarthenVeinTravelManager.logout(serverPlayer);
 			CircusPracticalController.logout(serverPlayer);
 			TerrestrialSpeculumPlantingManager.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.encounter.carve.MindSpikePlanting.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.logout(serverPlayer);
 			FoundingFaneEvents.logout(serverPlayer);
 			HeartNodeEnvelopeSync.logout(serverPlayer);
 			HeartNodeEvents.logout(serverPlayer);

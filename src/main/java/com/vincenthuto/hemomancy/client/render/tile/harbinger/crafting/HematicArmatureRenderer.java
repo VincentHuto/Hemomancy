@@ -26,16 +26,20 @@ import net.minecraft.world.phys.AABB;
  * Draws what of the Hematic Armature lies outside the controller's own block model: the bowl
  * wings and upper frame sections, the Consecrated banners swaying under the beam, the Monolithic
  * heart, the stored blood in the side vials and heart, and the reagents floating over their bowls.
- * Sections and parts come from tools/model_export/hematic_armature.py, which shifts each into
- * vanilla's element bounds; the offsets below put them back. Anchors live in ArmatureGeometry.
+ * Sections and parts come from tools/model_export/hematic_armature.py, which reads the owner's art
+ * (docs/art/stations/hematic_armature/*.bbmodel). Sections are shifted into vanilla's element
+ * bounds and the offsets below put them back; parts are written relative to their art group's
+ * origin (a banner's hinge, a fluid reference's floor), so each is drawn by translating there.
+ * Anchors live in the generated ArmatureGeometry.
  */
 public class HematicArmatureRenderer implements BlockEntityRenderer<HematicArmatureBlockEntity> {
 	public static final String[] PART_MODELS = {"west", "east", "upper", "consecrated_west", "consecrated_east",
-			"consecrated_upper", "monolithic_west", "monolithic_east", "monolithic_upper", "banner",
-			"banner_monolithic", "vial_blood", "heart_glass", "heart_blood"};
+			"consecrated_upper", "monolithic_west", "monolithic_east", "monolithic_upper", "banner", "banner_east",
+			"banner_monolithic", "banner_monolithic_east", "vial_blood", "vial_blood_east", "heart_glass",
+			"heart_blood"};
 
 	private static final String[] STAGE_PREFIX = {"", "consecrated_", "monolithic_"};
-	/** Wings were exported 16 px toward the controller, the upper frame and its parts 48 px down. */
+	/** Wings were exported 16 px toward the controller, the upper frame 48 px down. */
 	private static final float WING_SHIFT = 16F, UPPER_LIFT = 48F;
 
 	public HematicArmatureRenderer(BlockEntityRendererProvider.Context context) {}
@@ -66,8 +70,8 @@ public class HematicArmatureRenderer implements BlockEntityRenderer<HematicArmat
 
 	/**
 	 * Draws the sections and parts around the controller's block model in the north-facing frame:
-	 * both wings, the upper frame and, once consecrated, the banners and Monolithic heart glass.
-	 * Shared with the item renderer.
+	 * both wings, the upper frame and, once consecrated, the banners (each painted on its own, so
+	 * each side has its model) and Monolithic heart glass. Shared with the item renderer.
 	 */
 	public static void renderFrame(Minecraft mc, int stage, float time, PoseStack pose, MultiBufferSource buffers,
 			int light, int overlay) {
@@ -82,53 +86,61 @@ public class HematicArmatureRenderer implements BlockEntityRenderer<HematicArmat
 		pose.pushPose();
 		pose.translate(0, UPPER_LIFT / 16F, 0);
 		renderModel(mc, prefix + "upper", pose, buffers, light, overlay, false);
-		if (stage == 2) renderModel(mc, "heart_glass", pose, buffers, light, overlay, true);
 		pose.popPose();
+		if (stage == 2) {
+			// The heart glass is written relative to the Heart fill reference's floor.
+			pose.pushPose();
+			px(pose, heartFloor());
+			renderModel(mc, "heart_glass", pose, buffers, light, overlay, true);
+			pose.popPose();
+		}
 
 		if (stage > 0) {
 			// The banners hang still in a draught: a slow opposed sway and a slight flutter.
 			float sway = Mth.sin(time * .08F) * 2.6F;
 			float flutter = Mth.sin(time * .11F + .8F) * 1F;
-			float[] hinge = {ArmatureGeometry.BANNER_X[0], ArmatureGeometry.BANNER_PIVOT[0], ArmatureGeometry.BANNER_PIVOT[1]};
+			String banner = stage == 1 ? "banner" : "banner_monolithic";
 			for (int k = 0; k < 2; k++) {
+				// Each banner model hangs from its own hinge: the West / East banner group's origin.
 				pose.pushPose();
-				pose.translate((ArmatureGeometry.BANNER_X[k] - ArmatureGeometry.BANNER_X[0]) / 16F, 0, 0);
-				px(pose, hinge);
+				px(pose, new float[] {ArmatureGeometry.BANNER_X[k], ArmatureGeometry.BANNER_PIVOT[0],
+						ArmatureGeometry.BANNER_PIVOT[1]});
 				pose.mulPose(Axis.ZP.rotationDegrees(k == 0 ? sway : -sway));
 				pose.mulPose(Axis.XP.rotationDegrees(flutter));
-				pxBack(pose, hinge);
-				pose.translate(0, UPPER_LIFT / 16F, 0);
-				renderModel(mc, stage == 1 ? "banner" : "banner_monolithic", pose, buffers, light, overlay, false);
+				renderModel(mc, k == 0 ? banner : banner + "_east", pose, buffers, light, overlay, false);
 				pose.popPose();
 			}
 		}
 	}
 
-	/** Stretches the unit-high fluid models from each vessel's floor to the stored level. */
+	/**
+	 * Stretches the unit-high fluid models, each written relative to its fill reference's floor
+	 * (the West / East vial and Heart fill references' origins), up to the stored level.
+	 */
 	private static void renderBlood(Minecraft mc, int stage, float fill, PoseStack pose, MultiBufferSource buffers,
 			int light, int overlay) {
 		float[] vial = ArmatureGeometry.VIAL_FLUID;
-		float[] floor = {ArmatureGeometry.VIAL_X[0], vial[1], ArmatureGeometry.VIAL_Z};
-		for (float x : ArmatureGeometry.VIAL_X) {
+		for (int k = 0; k < ArmatureGeometry.VIAL_X.length; k++) {
 			pose.pushPose();
-			pose.translate((x - floor[0]) / 16F, 0, 0);
-			px(pose, floor);
+			px(pose, new float[] {ArmatureGeometry.VIAL_X[k], vial[1], ArmatureGeometry.VIAL_Z});
 			pose.scale(1, (vial[2] - vial[1]) * fill, 1);
-			pxBack(pose, floor);
-			renderModel(mc, "vial_blood", pose, buffers, light, overlay, false);
+			renderModel(mc, k == 0 ? "vial_blood" : "vial_blood_east", pose, buffers, light, overlay, false);
 			pose.popPose();
 		}
 		if (stage == 2) {
 			float[] heart = ArmatureGeometry.HEART;
-			float[] heartFloor = {heart[0], heart[3], heart[1]};
 			pose.pushPose();
-			px(pose, heartFloor);
+			px(pose, heartFloor());
 			pose.scale(1, (heart[4] - heart[3]) * fill, 1);
-			pxBack(pose, heartFloor);
-			pose.translate(0, UPPER_LIFT / 16F, 0);
 			renderModel(mc, "heart_blood", pose, buffers, light, overlay, false);
 			pose.popPose();
 		}
+	}
+
+	/** The Monolithic heart's fluid floor on its axis, in north-facing model pixels. */
+	private static float[] heartFloor() {
+		float[] heart = ArmatureGeometry.HEART;
+		return new float[] {heart[0], heart[3], heart[1]};
 	}
 
 	private static void renderBowlItems(HematicArmatureBlockEntity armature, Minecraft mc, float time, PoseStack pose,
@@ -171,7 +183,6 @@ public class HematicArmatureRenderer implements BlockEntityRenderer<HematicArmat
 	}
 
 	private static void px(PoseStack pose, float[] at) { pose.translate(at[0] / 16F, at[1] / 16F, at[2] / 16F); }
-	private static void pxBack(PoseStack pose, float[] at) { pose.translate(-at[0] / 16F, -at[1] / 16F, -at[2] / 16F); }
 
 	@Override
 	public boolean shouldRenderOffScreen(HematicArmatureBlockEntity armature) {

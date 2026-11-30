@@ -1373,20 +1373,64 @@ public final class PlaythroughSanctifiedGameTests {
 			ready.assertLangKeys(helper, "the D6 Anchorite, ready").assertNoDeadEnds(helper, "the D6 Anchorite, ready");
 			helper.assertTrue(ready.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD),
 					"the ready student is offered the D6 reward: " + ready.describe());
+			Item catalyst = VeinMasonScarLesson.strongestForPlayer(p.player(), 3).catalyst(p.player().level()).getItem();
 			Outcome reward = p.choose(anchorite, HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD);
-			int blanks = reward.delta(ItemInit.scar_blank.get()) + reward.dropped(ItemInit.scar_blank.get(), Outcome.Near.ANY);
+			int catalysts = reward.delta(catalyst) + reward.dropped(catalyst, Outcome.Near.ANY);
 			int papers = reward.delta(ItemInit.runic_motif_paper.get()) + reward.dropped(ItemInit.runic_motif_paper.get(), Outcome.Near.ANY);
 			int patterns = reward.delta(ItemInit.scar_pattern.get()) + reward.dropped(ItemInit.scar_pattern.get(), Outcome.Near.ANY);
 			PlaythroughLog.note(helper, "veinMasonD6Chain", "tier-3 reward: " + reward.describe());
 			reward.said(D6_REWARD_SAID).earned(adv(VeinMasonAssignments.D6_REWARD));
-			helper.assertTrue(blanks == 1 && papers == 8 && patterns == 1,
-					"the tier-3 kit is a pattern, a blank, a catalyst and 8 motif papers; " + reward);
+			helper.assertTrue(catalysts == 1 && papers == 8 && patterns == 1,
+					"the tier-3 kit is a pattern, its catalyst and 8 motif papers; " + reward);
 			DialogueView after = p.talkTo(anchorite);
 			helper.assertFalse(after.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD), "the reward is offered once");
 			Outcome again = p.forgeClaim(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD, anchorite.getId());
-			int againBlanks = again.delta(ItemInit.scar_blank.get()) + again.dropped(ItemInit.scar_blank.get(), Outcome.Near.ANY);
-			helper.assertTrue(againBlanks == 0, "a repeated claim gives nothing; " + again);
+			int againPatterns = again.delta(ItemInit.scar_pattern.get()) + again.dropped(ItemInit.scar_pattern.get(), Outcome.Near.ANY);
+			helper.assertTrue(againPatterns == 0, "a repeated claim gives nothing; " + again);
 		}).run();
+	}
+
+	/**
+	 * The D6 kit's catalyst is the tier-3 scar's own: it passes that recipe's last-layer ingredient, and it is not the
+	 * tier-one lesson's catalyst (before 2026-11-29 the tier-3 kit handed out the tier-one item).
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 100, batch = BATCH)
+	public static void tierThreeKitCarriesItsOwnCatalyst(GameTestHelper helper) {
+		Mason mason = Mason.at(helper);
+		PlaythroughPlayer p = mason.player;
+		Entity anchorite = mason.respite.anchorite();
+		// ARRANGE: the sixth-Degree work is the chain's subject (veinMasonD6Chain); here it is done by its proofs.
+		for (ResourceLocation id : List.of(VeinMasonAssignments.D6_REFERRAL, VeinMasonAssignments.D6_COUNSEL,
+				VeinMasonAssignments.D6_FIRST_ROUTE, VeinMasonAssignments.D6_LOADOUT, VeinMasonAssignments.D6_SECOND_ROUTE,
+				VeinMasonAssignments.D6_READY)) {
+			VeinMasonAssignments.grant(p.player(), id);
+		}
+		VeinMasonScarLesson.Lesson tier3 = VeinMasonScarLesson.strongestForPlayer(p.player(), 3);
+		VeinMasonScarLesson.Lesson tier1 = VeinMasonScarLesson.strongestForPlayer(p.player(), 1);
+		var recipe = ItemScarPattern.getRecipeForScarId(tier3.patternScarId(), p.player().level());
+		helper.assertTrue(recipe != null && recipe.getTier() == 3, "the tier-3 lesson " + tier3.patternScarId() + " has its recipe");
+		var lastLayer = recipe.offering(recipe.layers().count());
+		p.moveTo(mason.yard);
+		DialogueView ready = p.talkTo(anchorite);
+		helper.assertTrue(ready.offers(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD),
+				"the ready student is offered the D6 reward: " + ready.describe());
+		Outcome reward = p.choose(anchorite, HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REWARD);
+		reward.said(D6_REWARD_SAID);
+		helper.assertTrue(reward.drops().isEmpty(), "the kit lands in the pack; " + reward);
+		ItemStack given = ItemStack.EMPTY;
+		var inventory = p.player().getInventory();
+		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+			ItemStack stack = inventory.getItem(slot);
+			if (!stack.isEmpty() && lastLayer.test(stack) && reward.delta(stack.getItem()) > 0) given = stack;
+		}
+		PlaythroughLog.note(helper, "tierThreeKitCarriesItsOwnCatalyst", tier3.patternScarId() + " kit catalyst " + given
+				+ "; the tier-1 lesson " + tier1.patternScarId() + " uses " + tier1.catalyst(p.player().level()));
+		helper.assertFalse(given.isEmpty(), "the D6 kit carries an item the tier-3 recipe's last layer takes; " + reward);
+		ItemStack tierOneCatalyst = tier1.catalyst(p.player().level());
+		helper.assertTrue(tierOneCatalyst.isEmpty() || lastLayer.test(tierOneCatalyst)
+						|| reward.delta(tierOneCatalyst.getItem()) == 0,
+				"the D6 kit does not hand out the tier-one catalyst " + tierOneCatalyst + "; " + reward);
+		helper.succeed();
 	}
 
 	/**

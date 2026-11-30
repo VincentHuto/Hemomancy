@@ -1,12 +1,18 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.scar;
 
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.TooltipFlag;
 
+import java.util.List;
+
+/**
+ * Driven into the owner's Arbor of Will, it cracks their Chamber's sky for good and is spent; the Arbor's own use
+ * ({@code ArborOfWillEntity.interact}) runs the planting through {@code MindSpikePlanting}. Used anywhere else it does
+ * nothing.
+ */
 public class ItemMindSpike extends Item {
 
 	public ItemMindSpike(Properties properties) {
@@ -14,14 +20,8 @@ public class ItemMindSpike extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		ItemStack stack = player.getItemInHand(hand);
-
-
-
-
-
-
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, flag);
+		tooltip.add(Component.translatable("item.hemomancy.mind_spike.tooltip").withStyle(ChatFormatting.GRAY));
 	}
 }

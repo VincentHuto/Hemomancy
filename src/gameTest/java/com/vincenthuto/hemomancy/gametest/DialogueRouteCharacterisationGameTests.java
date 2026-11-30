@@ -183,7 +183,8 @@ public final class DialogueRouteCharacterisationGameTests {
 				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_D5,
 				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_D6,
 				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_FIRST_LESSON,
-				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_CONTINUATION_REWARD);
+				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_CONTINUATION_REWARD,
+				HarbingerCicatrixAnchoriteDialogueTrees.EVENT_REPLACE_SPIKE);
 		add(routes, Speaker.ACOLYTE, "acolyte_task_gather_ghost_pipe", "acolyte_task_wreath", "acolyte_task_hemolytic",
 				"acolyte_task_consecrate", "acolyte_task_chalice");
 		add(routes, Speaker.ZEALOT, "zealot_task_still_waters", "zealot_task_pallid_icon", "zealot_begin_novitiate",

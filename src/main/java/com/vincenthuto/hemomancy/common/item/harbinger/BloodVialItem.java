@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.entity.mob.arthropod.HemolymphopodaEntity;
@@ -21,7 +22,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -244,7 +244,7 @@ public class BloodVialItem extends Item {
 					if (!player.level().isClientSide) {
 						ItemStack hemolymphStack = new ItemStack(ItemInit.cleansing_hemolymph.get());
 						player.setItemInHand(InteractionHand.MAIN_HAND, hemolymphStack);
-						player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
+						player.playSound(SoundInit.ITEM_BLOOD_VIAL_FILL.get(), 1.0F, 1.0F);
 					}
 					// Return true on both sides to cancel the attack; inventory syncs from server
 					return true;
@@ -274,7 +274,7 @@ public class BloodVialItem extends Item {
 				}
 				// The creature pays for its sample: health and a cooldown (core-loop Track 5).
 				BloodSamplingCost.charge(player, (LivingEntity) entity, false);
-				player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
+				player.playSound(SoundInit.ITEM_BLOOD_VIAL_FILL.get(), 1.0F, 1.0F);
 			}
 			Component targetName = entity == null ? Component.translatable("message.hemomancy.blood_sampling.unknown")
 					: entity.getDisplayName();

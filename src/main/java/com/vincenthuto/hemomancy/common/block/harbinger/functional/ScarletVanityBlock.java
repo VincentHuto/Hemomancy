@@ -44,11 +44,14 @@ public class ScarletVanityBlock extends BaseEntityBlock implements SimpleWaterlo
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	// Traced from the north-facing models (pixels): the desk with its backsplash, and the mirror's frame.
+	// Traced from the north-facing art (docs/art/stations/scarlet_vanity, pixels): the desk to its counter and the
+	// mirror sill; then, a cell up, the iron frame's posts and scrolls, its stepped arch rails, crest and crown.
 	private static final Map<Direction, VoxelShape> LOWER = ModelShapes.horizontal(ModelShapes.of(
-			new double[] { 0, 0, 1, 16, 14, 15 }, new double[] { 1, 14, 13.25, 15, 16, 15.5 }));
+			new double[] { 0, 0, 1, 16, 13, 16 }, new double[] { 1, 13, 12, 15, 16, 16 }));
 	private static final Map<Direction, VoxelShape> UPPER = ModelShapes.horizontal(ModelShapes.of(
-			new double[] { 1, 0, 13.25, 15, 4.7, 15.25 }, new double[] { 2, 4.7, 13.25, 14, 15.5, 15.25 }));
+			new double[] { 0, 0, 12, 16, 12, 16 }, new double[] { 4, 12, 12, 12, 14, 16 },
+			new double[] { 5, 14, 12, 11, 15, 16 }, new double[] { 6, 13, 11, 10, 15, 12 },
+			new double[] { 7, 15, 12, 9, 16, 15 }));
 
 	public ScarletVanityBlock(Properties properties) {
 		super(properties);

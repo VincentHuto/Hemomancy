@@ -20,7 +20,6 @@ public final class BloodStructureStationProgressionRecipeTest {
 		assertStationRecipe("Vial Centrifuge", "vial_centrifuge", 1, "hemomancy:vial_centrifuge");
 		assertStationRecipe("Ghastly Alembic", "ghastly_alembic", 2, "hemomancy:ghastly_alembic");
 		assertWorkingCraft("Somatic Loom", "somatic_loom", 3, "hemomancy:somatic_loom");
-		assertWorkingCraft("Cerebral Scarring Station", "runic_chisel_station", 4, "hemomancy:scar_station");
 		assertWorkingCraft("Mason's Effigy", "mason_effigy", 4, "hemomancy:mason_effigy");
 		assertStationRecipe("Liber Sanguinium", "liber_sanguinum", 1, "hemomancy:liber_sanguinum");
 		assertStationRecipe("Hematic Iron Block", "hematic_iron_block", 1, "hemomancy:hematic_iron_block");

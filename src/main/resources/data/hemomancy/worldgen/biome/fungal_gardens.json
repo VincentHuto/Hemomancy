@@ -7,6 +7,7 @@
     "fog_color": 1184274,
     "water_color": 10980608,
     "water_fog_color": 10980608,
+    "ambient_sound": "hemomancy:biome.fungal_gardens.loop",
     "particle": {
       "options": {
         "type": "minecraft:warped_spore"

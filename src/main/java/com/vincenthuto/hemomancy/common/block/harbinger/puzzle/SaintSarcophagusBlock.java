@@ -14,6 +14,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.
 import com.vincenthuto.hemomancy.common.entity.boss.saint.EnumSaintType;
 import com.vincenthuto.hemomancy.common.entity.boss.saint.HarbingerSaintEncounterHooks;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodVialItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.ConsecratedSyringeItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.SaintRelicItem;
@@ -708,7 +709,7 @@ private static void triggerSaintEncounter(Level worldIn, BlockPos pos, Player pl
 	if (worldIn instanceof ServerLevel serverLevel) {
 		HarbingerSaintEncounterHooks.spawnSaintBoss(serverLevel, pos, player, sarcophagus.getSaintType());
 	}
-	worldIn.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, 0.7f, 1.2f);
+	worldIn.playSound(null, pos, SoundInit.BLOCK_SAINT_SARCOPHAGUS_AWAKEN.get(), SoundSource.BLOCKS, 0.7f, 1.0f);
 	worldIn.setBlockAndUpdate(pos, WaterloggedBlockSupport.survivorOrWater(state));
 }
 }

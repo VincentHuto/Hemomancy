@@ -33,7 +33,7 @@ class HematicArmatureModelSourceTest {
 
     @Test void everyRenderedSectionAndPartIsExportedAndRegistered() throws IOException {
         var parts = partModels();
-        assertEquals(14, parts.size());
+        assertEquals(17, parts.size());
         for (String part : parts) {
             Path model = MODELS.resolve("hematic_armature_" + part + ".json");
             assertTrue(Files.isRegularFile(model), model + " should be exported");
@@ -45,11 +45,11 @@ class HematicArmatureModelSourceTest {
     @Test void stageBodiesAndBlockstateKeepTheirParts() throws IOException {
         for (String body : STAGES) {
             String json = read(MODELS.resolve(body + ".json"));
-            assertTrue(json.contains("\"name\": \"dais\""), body + " should keep the subject's dais");
-            assertTrue(json.contains("\"name\": \"vial_glass\""), body + " should keep the side vials");
+            assertTrue(json.contains("\"name\": \"Dais 01\""), body + " should keep the subject's dais");
+            assertTrue(json.contains("\"name\": \"Vial glass 01\""), body + " should keep the side vials");
         }
-        assertTrue(read(MODELS.resolve("hematic_armature_consecrated_upper.json")).contains("\"name\": \"restraint_chain\""));
-        assertTrue(read(MODELS.resolve("hematic_armature_monolithic_upper.json")).contains("\"name\": \"cornerstone\""));
+        assertTrue(read(MODELS.resolve("hematic_armature_consecrated_upper.json")).contains("\"name\": \"Restraint chain 03\""));
+        assertTrue(read(MODELS.resolve("hematic_armature_monolithic_upper.json")).contains("\"name\": \"Cornerstone 01\""));
         String states = read(Path.of("src/main/resources/assets/hemomancy/blockstates/hematic_armature.json"));
         for (String facing : List.of("north", "east", "south", "west"))
             for (int stage = 0; stage < 3; stage++)
@@ -60,7 +60,8 @@ class HematicArmatureModelSourceTest {
     @Test void everyExportStaysInsideVanillaElementBounds() throws IOException {
         var number = Pattern.compile("\"(?:from|to)\": \\[([^\\]]*)]");
         try (var files = Files.list(MODELS)) {
-            for (Path model : files.filter(p -> p.getFileName().toString().startsWith("hematic_armature")).toList()) {
+            for (Path model : files.filter(p -> p.getFileName().toString().startsWith("hematic_armature")
+                    && p.getFileName().toString().endsWith(".json")).toList()) {
                 var matcher = number.matcher(read(model));
                 while (matcher.find()) {
                     for (String v : matcher.group(1).split(",")) {
@@ -76,8 +77,11 @@ class HematicArmatureModelSourceTest {
         String renderer = read(RENDERER), generator = read(GENERATOR);
         assertTrue(generator.contains("SECTIONS = {'body': (0, 0), 'west': (-16, 0), 'east': (16, 0), 'upper': (0, 48)}"));
         assertTrue(renderer.contains("WING_SHIFT = 16F, UPPER_LIFT = 48F"));
-        assertTrue(generator.contains("PART_LIFT = {'banner': 48, 'banner_monolithic': 48, 'vial_blood': 0, "
-                + "'heart_glass': 48, 'heart_blood': 48}"), "parts drawn with UPPER_LIFT must be exported lowered by it");
+        // Parts are written relative to their art group's origin and drawn by translating there, never lifted.
+        assertTrue(generator.contains("write(f'{PREFIX}_{part}', cubes, p, offset=pivot,"),
+                "parts must be exported relative to their art group's origin");
+        assertTrue(renderer.contains("px(pose, heartFloor());"), "the heart parts are drawn from the heart's floor");
+        assertFalse(generator.contains("PART_LIFT"), "no part is lowered by UPPER_LIFT any more");
     }
 
     @Test void footprintIsFiveCellsWide() throws IOException {

@@ -38,7 +38,7 @@ import com.vincenthuto.hemomancy.common.mission.artificer.ArtificerAssignments;
 import com.vincenthuto.hemomancy.common.mission.shared.NoeticDiscoveryProgression;
 import com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteActivation;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.StartCentrifugeButtonPacket;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.scars.PacketScarCraftingEvent;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarLearning;
 import com.vincenthuto.hemomancy.common.recipe.BloodStructureRecipe;
 import com.vincenthuto.hemomancy.common.rite.ActiveCardinalRite;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteSavedData;
@@ -159,17 +159,12 @@ public final class HarbingerJourneyAutomation {
 			case ARTIFICER_FORK_FITTING -> artificer(player, origin,
 					HarbingerArtificerDialogueTrees.EVENT_CLAIM_FORK_FITTING);
 			case VEIN_MASON_LESSON -> mason(player, origin, HarbingerCicatrixAnchoriteDialogueTrees.EVENT_FIRST_LESSON);
-			case FIRST_SCAR_CARVED -> {
-				ScarStationBlockEntity station = (ScarStationBlockEntity) player.serverLevel().getBlockEntity(origin.above());
-				if (station.getItem(2).is(VeinMasonScarLesson.forPlayer(player).scar().get())) {
-					HarbingerAdvancementGranter.grantIfNotDone(player,
-							HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED);
-				} else PacketScarCraftingEvent.tryCraft(player, station);
-			}
-			case VEIN_MASON_D6_SCAR_CARVED -> PacketScarCraftingEvent.tryCraft(player,
-					(ScarStationBlockEntity) player.serverLevel().getBlockEntity(origin.above()));
-			case FIRST_SCAR_LEARNED, FIRST_EFFIGY_LOADOUT, VEIN_MASON_D6_SCAR_LEARNED,
-					VEIN_MASON_D6_LOADOUT -> absorbScar(player, origin.above());
+			// The carve itself runs in the player's own Chamber and has its own GameTests (ScarCarvingGameTests);
+			// the journey closes it through the one way a carved scar is learned.
+			case FIRST_SCAR_LEARNED -> ScarLearning.learn(player, VeinMasonScarLesson.forPlayer(player).patternScarId());
+			case VEIN_MASON_D6_SCAR_LEARNED -> ScarLearning.learn(player,
+					VeinMasonScarLesson.strongestForPlayer(player, 2).patternScarId());
+			case FIRST_EFFIGY_LOADOUT, VEIN_MASON_D6_LOADOUT -> absorbScar(player, origin.above());
 			case FIRST_EFFIGY_PATTERN -> createEffigyPattern(player, origin);
 			case VEIN_MASON_REWARD -> mason(player, origin,
 					HarbingerCicatrixAnchoriteDialogueTrees.EVENT_CONTINUATION_REWARD);

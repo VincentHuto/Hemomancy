@@ -1,9 +1,10 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "blood": "hemomancy:block/blood_still"
+  "particle": "hemomancy:block/vial_centrifuge",
+  "atlas": "hemomancy:block/vial_centrifuge"
  },
  "elements": [
   {
@@ -21,57 +22,57 @@
    "faces": {
     "north": {
      "uv": [
-      1.7,
-      12.6,
-      4.3,
-      13.6
+      3.1625,
+      3.1625,
+      3.24375,
+      3.2875
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      1.7,
-      12.6,
-      4.3,
-      13.6
-     ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.462,
-      12.6,
-      3.538,
-      13.6
+      5.82692,
+      3.1625,
+      5.86058,
+      3.2875
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.1625,
+      3.1625,
+      3.24375,
+      3.2875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.462,
-      12.6,
-      3.538,
-      13.6
+      5.82692,
+      3.1625,
+      5.86058,
+      3.2875
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.69375,
+      3.80769,
+      5.775,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.85,
+      3.80769,
+      5.93125,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     }
    }
   },
@@ -90,57 +91,57 @@
    "faces": {
     "north": {
      "uv": [
-      2.462,
-      12.64,
-      3.538,
-      13.56
+      5.95192,
+      3.1745,
+      5.98558,
+      3.2895
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      2.462,
-      12.64,
-      3.538,
-      13.56
-     ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      1.7,
-      12.64,
-      4.3,
-      13.56
+      3.31875,
+      3.1745,
+      3.4,
+      3.2895
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.07692,
+      3.1745,
+      6.11058,
+      3.2895
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      1.7,
-      12.64,
-      4.3,
-      13.56
+      3.31875,
+      3.1745,
+      3.4,
+      3.2895
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      2.462,
-      1.7,
-      3.538,
-      4.3
+      6.20192,
+      3.15,
+      6.23558,
+      3.475
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      2.462,
-      1.7,
-      3.538,
-      4.3
+      6.32692,
+      3.15,
+      6.36058,
+      3.475
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     }
    }
   },
@@ -157,68 +158,68 @@
     3.5385
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      3.0,
-     0,
+     1.4,
      3.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      1.7,
-      12.68,
-      4.3,
-      13.52
+      3.475,
+      3.1865,
+      3.55625,
+      3.2915
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      1.7,
-      12.68,
-      4.3,
-      13.52
-     ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.462,
-      12.68,
-      3.538,
-      13.52
+      6.45192,
+      3.1865,
+      6.48558,
+      3.2915
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.475,
+      3.1865,
+      3.55625,
+      3.2915
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.462,
-      12.68,
-      3.538,
-      13.52
+      6.45192,
+      3.1865,
+      6.48558,
+      3.2915
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.69375,
+      3.80769,
+      5.775,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.85,
+      3.80769,
+      5.93125,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     }
    }
   },
@@ -235,68 +236,68 @@
     3.5385
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      3.0,
-     0,
+     1.4,
      3.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      1.7,
-      12.72,
-      4.3,
-      13.48
+      6.00625,
+      3.761,
+      6.0875,
+      3.856
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      1.7,
-      12.72,
-      4.3,
-      13.48
-     ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.462,
-      12.72,
-      3.538,
-      13.48
+      14.70192,
+      3.761,
+      14.73558,
+      3.856
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.00625,
+      3.761,
+      6.0875,
+      3.856
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.462,
-      12.72,
-      3.538,
-      13.48
+      14.70192,
+      3.761,
+      14.73558,
+      3.856
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.69375,
+      3.80769,
+      5.775,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      1.7,
-      2.462,
-      4.3,
-      3.538
+      5.85,
+      3.80769,
+      5.93125,
+      3.94231
      ],
-     "texture": "#blood"
+     "texture": "#atlas"
     }
    }
   }

@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/blood_wood_log",
-  "vialglass": "hemomancy:block/vial_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_glass",
+   "name": "Vial glass 001",
    "from": [
     -7.5,
     3.7,
@@ -22,26 +22,26 @@
    "faces": {
     "east": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 002",
    "from": [
     -7.45,
     3.7,
@@ -55,26 +55,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 003",
    "from": [
     -5.2,
     3.7,
@@ -88,26 +88,26 @@
    "faces": {
     "east": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 004",
    "from": [
     -7.45,
     3.7,
@@ -121,26 +121,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 005",
    "from": [
     -7.5,
     3.7,
@@ -154,26 +154,26 @@
    "faces": {
     "east": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 006",
    "from": [
     -7.45,
     3.7,
@@ -187,26 +187,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 007",
    "from": [
     -5.2,
     3.7,
@@ -220,26 +220,26 @@
    "faces": {
     "east": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 008",
    "from": [
     -7.45,
     3.7,
@@ -253,26 +253,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 009",
    "from": [
     -7.5,
     3.7,
@@ -286,26 +286,26 @@
    "faces": {
     "east": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 010",
    "from": [
     -7.45,
     3.7,
@@ -319,26 +319,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 011",
    "from": [
     -5.2,
     3.7,
@@ -352,26 +352,26 @@
    "faces": {
     "east": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 012",
    "from": [
     -7.45,
     3.7,
@@ -385,26 +385,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 013",
    "from": [
     -7.5,
     3.7,
@@ -418,26 +418,26 @@
    "faces": {
     "east": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 014",
    "from": [
     -7.45,
     3.7,
@@ -451,26 +451,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 015",
    "from": [
     -5.2,
     3.7,
@@ -484,26 +484,26 @@
    "faces": {
     "east": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 016",
    "from": [
     -7.45,
     3.7,
@@ -517,26 +517,26 @@
    "faces": {
     "north": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      8.55,
-      9.5,
-      10.85,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 017",
    "from": [
     21.1,
     3.7,
@@ -550,26 +550,26 @@
    "faces": {
     "east": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 018",
    "from": [
     21.15,
     3.7,
@@ -583,26 +583,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 019",
    "from": [
     23.4,
     3.7,
@@ -616,26 +616,26 @@
    "faces": {
     "east": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      13.7,
-      9.5,
-      16.0,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 020",
    "from": [
     21.15,
     3.7,
@@ -649,26 +649,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 021",
    "from": [
     21.1,
     3.7,
@@ -682,26 +682,26 @@
    "faces": {
     "east": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 022",
    "from": [
     21.15,
     3.7,
@@ -715,26 +715,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 023",
    "from": [
     23.4,
     3.7,
@@ -748,26 +748,26 @@
    "faces": {
     "east": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.15,
-      9.5,
-      4.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 024",
    "from": [
     21.15,
     3.7,
@@ -781,26 +781,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 025",
    "from": [
     21.1,
     3.7,
@@ -814,26 +814,26 @@
    "faces": {
     "east": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 026",
    "from": [
     21.15,
     3.7,
@@ -847,26 +847,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 027",
    "from": [
     23.4,
     3.7,
@@ -880,26 +880,26 @@
    "faces": {
     "east": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.45,
-      9.5,
-      7.75,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 028",
    "from": [
     21.15,
     3.7,
@@ -913,26 +913,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 029",
    "from": [
     21.1,
     3.7,
@@ -946,26 +946,26 @@
    "faces": {
     "east": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 030",
    "from": [
     21.15,
     3.7,
@@ -979,26 +979,26 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 031",
    "from": [
     23.4,
     3.7,
@@ -1012,26 +1012,26 @@
    "faces": {
     "east": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      8.75,
-      9.5,
-      11.05,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vial_glass",
+   "name": "Vial glass 032",
    "from": [
     21.15,
     3.7,
@@ -1045,21 +1045,21 @@
    "faces": {
     "north": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      5.15,
-      9.5,
-      7.45,
-      12.3
+      8.39687,
+      4.50625,
+      8.54063,
+      4.68125
      ],
-     "texture": "#vialglass"
+     "texture": "#atlas"
     }
    }
   }

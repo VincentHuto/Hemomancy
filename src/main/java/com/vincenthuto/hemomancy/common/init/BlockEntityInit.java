@@ -26,10 +26,6 @@ public class BlockEntityInit {
 	public static final DeferredRegister<BlockEntityType<?>> TILES = DeferredRegister
 			.create(Registries.BLOCK_ENTITY_TYPE, Hemomancy.MOD_ID);
 
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ScarStationBlockEntity>> scar_station = TILES
-			.register("scar_station", () -> BlockEntityType.Builder
-					.of(ScarStationBlockEntity::new, BlockInit.scar_station.get()).build(null));
-
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.vincenthuto.hemomancy.common.tile.harbinger.plant.PelagicColonyBlockEntity>> pelagic_colony = TILES
 			.register("pelagic_colony", () -> BlockEntityType.Builder.of(com.vincenthuto.hemomancy.common.tile.harbinger.plant.PelagicColonyBlockEntity::new,
 					BlockInit.tidepool_anemone.get(), BlockInit.bone_worm_colony.get(), BlockInit.giant_tube_worm_colony.get()).build(null));

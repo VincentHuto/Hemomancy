@@ -1,8 +1,12 @@
-"""Z-buffered textured previews of the Resonant Forge models written by resonant_forge.py.
+"""Z-buffered textured previews of the Resonant Forge art that resonant_forge.py exports.
 
-Renders each stage from the worker's side and from behind, with the animated parts posed, so
-rotated cubes and pivots can be checked without launching the client. Vanilla textures are read
-from the NeoForge client-extra resources jar in build/moddev.
+Renders each stage's Blockbench project (docs/art/stations/resonant_forge/) from the worker's side
+and from behind, with the moving groups posed about the renderer's pivots, so pivots and linkage
+travel can be checked without launching the client.
+
+It is also the shared rasteriser other previews import as `raster` (Canvas, face_quads, raster,
+camera, pivot, translate, rotation, texture); `draw_cubes` draws Blockbench art cubes over an atlas.
+Vanilla textures are read from the NeoForge client-extra resources jar in build/moddev.
 """
 from pathlib import Path
 import io
@@ -81,33 +85,89 @@ class Canvas:
         self.w, self.h = w, h
 
 
-def draw_model(canvas, model, transform, camera, origin):
-    """transform(points)->points applies part pose; camera=(right, up, view) unit vectors."""
+def atlas_texture(project):
+    """The project's atlas as the float RGBA array `raster` samples."""
+    return np.asarray(project.atlas.convert('RGBA')).astype(np.float32) / 255
+
+
+def cube_faces(cube, size):
+    """Each textured face of a Blockbench cube as (corners, uvs, normal) in model pixels and 0..16 texture units.
+
+    Corners and UVs follow blockbench_art's OBJ writer, so the preview reads the art the way the game will.
+    """
+    import blockbench_art as ba
+    verts = [np.array(v) * 16 for v in ba._cube_vertices(cube, (0, 0, 0))]
+    centre = sum(verts) / 8
+    w, h = size
+    for side in ba.SIDES:
+        face = cube['faces'].get(side)
+        if not face or face.get('texture') is None:
+            continue
+        u0, v0, u1, v1 = face['uv']
+        uvs = [(u0, v1), (u1, v1), (u1, v0), (u0, v0)]
+        turns = int(face.get('rotation', 0) or 0) // 90
+        uvs = uvs[-turns:] + uvs[:-turns] if turns else uvs
+        pts = np.array([verts[c] for c in ba.CORNERS[side]])
+        normal = pts.mean(axis=0) - centre
+        length = np.linalg.norm(normal)
+        if length < 1e-9:
+            continue
+        yield pts, np.array([(u * 16 / w, v * 16 / h) for u, v in uvs]), normal / length
+
+
+def draw_cubes(canvas, cubes, size, tex, transform, camera, origin, scale=None, glass=None):
+    """Draw Blockbench cubes over an atlas. `glass` None draws every texel; True/False keeps only faces whose
+    texels are (or are not) translucent, so translucent faces can be blended after the opaque pass."""
+    scale = SCALE if scale is None else scale
     right, up, view = camera
     light = np.array([.35, 1, .6]); light /= np.linalg.norm(light)
-    for e in model.elements:
-        quads = face_quads(e['a'], e['b'])
-        for side, (mat, coords) in e['faces'].items():
-            pts, normal = quads[side]
-            pts = np.array(pts, float)
-            n = np.array(normal, float)
-            if e['rot']:
-                axis, angle, o = e['rot']
-                r = rotation(axis, angle)
-                pts = (pts - o) @ r.T + o
-                n = r @ n
+    th, tw = tex.shape[:2]
+    for cube in cubes:
+        for pts, uvs, n in cube_faces(cube, size):
+            if glass is not None:
+                us = np.clip((uvs[:, 0] / 16 * tw).astype(int), 0, tw - 1)
+                vs = np.clip((uvs[:, 1] / 16 * th).astype(int), 0, th - 1)
+                patch = tex[vs.min():vs.max() + 1, us.min():us.max() + 1, 3]
+                if bool(((patch > .02) & (patch < .98)).any()) != glass:
+                    continue
             pts, n = transform(pts, n)
             if n @ view >= 0:
                 continue
             shade = .55 + .45 * max(0., n @ light)
-            sx = (pts @ right) * SCALE + origin[0]
-            sy = -(pts @ up) * SCALE + origin[1]
+            sx = (pts @ right) * scale + origin[0]
+            sy = -(pts @ up) * scale + origin[1]
             depth = pts @ view
-            tex = texture(forge.TEXTURES[mat])
-            u0, v0, u1, v1 = coords
-            uvs = np.array([(u0, v0), (u1, v0), (u1, v1), (u0, v1)], float)
             for tri in ((0, 1, 2), (0, 2, 3)):
-                raster(canvas, sx[list(tri)], sy[list(tri)], depth[list(tri)], uvs[list(tri)], tex, shade)
+                (blend if glass else raster)(canvas, sx[list(tri)], sy[list(tri)], depth[list(tri)],
+                                             uvs[list(tri)], tex, shade)
+
+
+def blend(c, xs, ys, zs, uvs, tex, shade):
+    """Translucent pass: mix texels over what is already nearer-drawn, without writing depth."""
+    x0, x1 = max(int(math.floor(xs.min())), 0), min(int(math.ceil(xs.max())), c.w - 1)
+    y0, y1 = max(int(math.floor(ys.min())), 0), min(int(math.ceil(ys.max())), c.h - 1)
+    if x0 > x1 or y0 > y1:
+        return
+    det = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+    if abs(det) < 1e-9:
+        return
+    gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+    l0 = ((ys[1] - ys[2]) * (gx - xs[2]) + (xs[2] - xs[1]) * (gy - ys[2])) / det
+    l1 = ((ys[2] - ys[0]) * (gx - xs[2]) + (xs[0] - xs[2]) * (gy - ys[2])) / det
+    l2 = 1 - l0 - l1
+    inside = (l0 >= -1e-4) & (l1 >= -1e-4) & (l2 >= -1e-4)
+    if not inside.any():
+        return
+    z = l0 * zs[0] + l1 * zs[1] + l2 * zs[2]
+    u = l0 * uvs[0, 0] + l1 * uvs[1, 0] + l2 * uvs[2, 0]
+    v = l0 * uvs[0, 1] + l1 * uvs[1, 1] + l2 * uvs[2, 1]
+    th, tw = tex.shape[:2]
+    texel = tex[np.clip((v / 16 * th).astype(int), 0, th - 1), np.clip((u / 16 * tw).astype(int), 0, tw - 1)]
+    region = (slice(y0, y1 + 1), slice(x0, x1 + 1))
+    ok = inside & (z < c.depth[region])
+    a = texel[..., 3:4]
+    mixed = c.color[region] * (1 - a) + texel[..., :3] * shade * a
+    c.color[region][ok] = mixed[ok]
 
 
 def raster(c, xs, ys, zs, uvs, tex, shade):
@@ -157,38 +217,54 @@ def translate(offset):
     return lambda p, n: (p + offset, n)
 
 
-def poses(t, phase):
-    """Mirror of ResonantForgeRenderer: part name -> transform, at animation phase 0..1."""
+def about(axis, degrees, centre):
+    """A turn about `centre` for cubes drawn in place, as the renderer turns a part about its pivot."""
+    return pivot(axis, degrees, centre)
+
+
+def poses(phase):
+    """Mirror of ResonantForgeRenderer while working: part name -> transform, at animation phase 0..1."""
     spin = phase * 360
-    crank_angle = spin
-    lift = math.sin(math.radians(crank_angle))
-    helve_angle = -12 * max(0., math.sin(math.radians(crank_angle * 2)))
+    crank_angle = (spin * 2) % 360
+    lobe = (crank_angle % 180) / 180
+    lift = lobe / .8 if lobe < .8 else (1 - lobe) / .2
+    helve_angle = -11 * lift
     # Crank pin, pitman and treadle tail as one linkage, solved like the renderer does.
     _, ay, az = forge.HAMMER_AXIS
     _, ty, tz = forge.TREADLE_PIVOT
     pin_y = ay + forge.CRANK_RADIUS * math.cos(math.radians(crank_angle))
     pin_z = az + forge.CRANK_RADIUS * math.sin(math.radians(crank_angle))
-    reach, length = tz - az, ay + forge.CRANK_RADIUS - ty
+    reach, length = tz - az, forge.PITMAN_PIN[1] - ty
     dy, dz = pin_y - ty, pin_z - tz
     span = math.hypot(dy, dz)
     along = (reach * reach - length * length + span * span) / (2 * span)
     across = math.sqrt(max(0., reach * reach - along * along))
     tail_y, tail_z = ty + (along * dy + across * dz) / span, tz + (along * dz - across * dy) / span
-    rest_pin = (-15.5, ay + forge.CRANK_RADIUS, az)
-    rod = pivot('x', math.degrees(math.atan2(pin_z - tail_z, pin_y - tail_y)), rest_pin)
+    rest_pin = forge.PITMAN_PIN
+    rod = about('x', math.degrees(math.atan2(pin_z - tail_z, pin_y - tail_y)), rest_pin)
     shift = translate((0, pin_y - rest_pin[1], pin_z - rest_pin[2]))
+    helve = about('x', helve_angle, forge.HELVE_PIVOT)
+    # The base spring pole follows the cord on the helve, flexing at the lash and again at the bend.
+    cord = (-6.5, 24.75, 22.0)
+    rise = ((cord[1] - forge.HELVE_PIVOT[1]) * math.cos(math.radians(helve_angle))
+            - (cord[2] - forge.HELVE_PIVOT[2]) * math.sin(math.radians(helve_angle)) - (cord[1] - forge.HELVE_PIVOT[1]))
+    flex = -math.degrees(rise / ((cord[2] - forge.SPRING_ANCHOR[2]) + (cord[2] - forge.SPRING_BEND[2])))
+    pole = about('x', flex, forge.SPRING_ANCHOR)
+    bend = about('x', flex, forge.SPRING_BEND)
     out = {
-        'crank': pivot('x', crank_angle, forge.HAMMER_AXIS),
+        'crank': about('x', crank_angle, forge.HAMMER_AXIS),
         'pitman': lambda p, n: shift(*rod(p, n)),
-        'treadle': pivot('x', math.degrees(math.atan2(tail_y - ty, tz - tail_z)), forge.TREADLE_PIVOT),
-        'wheel': pivot('z', -spin, forge.WHEEL_AXIS),
-        'stylus': pivot('x', 0, forge.STYLUS_PIVOT),
+        'treadle': about('x', math.degrees(math.atan2(tail_y - ty, tz - tail_z)), forge.TREADLE_PIVOT),
+        'wheel': about('z', -spin, forge.WHEEL_AXIS),
+        'stylus': about('x', 0, forge.STYLUS_PIVOT),
         'carriage': translate((forge.CARRIAGE_TRAVEL * (2 * phase - 1), 0, 0)),
-        'governor': pivot('y', spin * 2, forge.GOVERNOR_AXIS),
+        'governor': about('y', spin * 2, forge.GOVERNOR_AXIS),
         'heart': lambda p, n: ((p - forge.HEART_CENTER) * (1 + .06 * lift) + forge.HEART_CENTER, n),
+        'spring_pole': pole,
+        'spring_tip': lambda p, n: pole(*bend(p, n)),
     }
     for part in ('helve', 'helve_iron', 'head', 'head_iron'):
-        out[part] = pivot('x', helve_angle, forge.HELVE_PIVOT)
+        out[part] = helve
     return out
 
 
@@ -199,20 +275,23 @@ def render(stages=(('Base', 0), ('Precision', 1), ('Masterwork', 2)),
     panel_w, panel_h = int(80 * scale), int(67 * scale)
     canvas = Canvas(panel_w * len(stages), panel_h * len(views))
     centre = np.array([8, 12, 16])
+    identity = lambda p, n: (p, n)
+    names = {t: name for name, t in forge.STAGES.items()}
     for row, (_, yaw, pitch) in enumerate(views):
         cam = camera(yaw, pitch)
         for col, (_, t) in enumerate(stages):
+            project = forge.project(names[t])
+            tex = atlas_texture(project)
             origin = (col * panel_w + panel_w / 2 - centre @ cam[0] * SCALE,
                       row * panel_h + panel_h / 2 + 30 + centre @ cam[1] * SCALE)
-            identity = lambda p, n: (p, n)
-            draw_model(canvas, forge.static(t), identity, cam, origin)
-            pose = poses(t, phase)
+            draw_cubes(canvas, forge.body(project, t), project.size, tex, identity, cam, origin)
+            pose = poses(phase)
             for part in forge.stage_parts(t):
-                draw_model(canvas, forge.PARTS[part](), pose.get(part, identity), cam, origin)
-            for mat, axis in (('wax', forge.HAMMER_AXIS), ('wax', forge.RECORD_AXIS)):
-                cyl = forge.cylinder(mat)
-                spin_axis = 'x'
-                draw_model(canvas, cyl, lambda p, n, a=axis: (p + np.array(a), n), cam, origin)
+                group = forge.PARTS[part][0]
+                draw_cubes(canvas, project.elements(include=[group]), project.size, tex, pose[part], cam, origin)
+            # The cylinder and quench references stand in for what the renderer draws live.
+            draw_cubes(canvas, project.elements(include=list(forge.REFERENCES)), project.size, tex, identity, cam,
+                       origin)
     image = Image.fromarray((np.clip(canvas.color, 0, 1) * 255).astype(np.uint8))
     draw = ImageDraw.Draw(image)
     try:

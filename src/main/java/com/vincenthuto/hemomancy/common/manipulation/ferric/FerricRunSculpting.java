@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
@@ -91,6 +92,8 @@ public final class FerricRunSculpting implements VerbSculpting {
 		double[] heading = {0.0D, 0.0D};
 		boolean stuck;
 		int ticks;
+		/** Ticks until the run's grind loop is played again. */
+		int grindIn;
 		final Map<Integer, Long> bitten = new HashMap<>();
 		/** Bodies the main head forked through this run, and bodies a fork of this run went to. */
 		final Set<Integer> forked = new HashSet<>();
@@ -207,8 +210,10 @@ public final class FerricRunSculpting implements VerbSculpting {
 			ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, run.at, run.at.add(0.0D, 1.0D, 0.0D), 0.7D, 12,
 					StrandCue.encodeAccent(StrandCue.Accent.ERUPTION, EnumBloodTemper.FERRIC, null));
 		}
-		if (run.ticks % 6 == 0 && !run.stuck) {
-			level.playSound(null, BlockPos.containing(run.at), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.35F, 1.6F);
+		// The grind is one 3 s loop, played again a little before it runs out so it overlaps rather than gaps.
+		if (--run.grindIn <= 0 && !run.stuck) {
+			level.playSound(null, BlockPos.containing(run.at), SoundInit.MANIPULATION_FERRIC_SPIKES_RUN_LOOP.get(), SoundSource.PLAYERS, 0.35F, 1.0F);
+			run.grindIn = FerricRunRules.GRIND_LOOP_TICKS;
 		}
 	}
 
@@ -477,7 +482,7 @@ public final class FerricRunSculpting implements VerbSculpting {
 				LodgedNeedles.spendAll(body);
 			}
 		}
-		level.playSound(null, BlockPos.containing(run.at), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.65F, 0.72F);
+		level.playSound(null, BlockPos.containing(run.at), SoundInit.MANIPULATION_FERRIC_SPIKES_ERUPT.get(), SoundSource.PLAYERS, 0.65F, 1.0F);
 		SPENT.put(player.getUUID(), level.getGameTime() + FerricRunRules.SPENT_TICKS);
 		SculptingSessions.end(player, false);
 		return true;

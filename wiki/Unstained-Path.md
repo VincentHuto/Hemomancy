@@ -224,7 +224,7 @@ The **Icon of Our Lady** (the Pallid Icon), crafted from a Pale Silver Ingot, a 
 ### Armor
 
 **Unstained armour** (helm, chestplate, leggings, boots)
-- White lacquered plate over white robes with pale silver trim
+- White lacquered plate over white robes with pale silver trim, a hooded glass respirator, and twin still-water vessels
 - Set bonus: immunity to Blood Loss and Hemolysis
 - Repaired with a Consecrated Copper Ingot
 

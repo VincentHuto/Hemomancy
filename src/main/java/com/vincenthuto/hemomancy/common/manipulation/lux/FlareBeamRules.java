@@ -18,6 +18,11 @@ public final class FlareBeamRules {
 	/** The flash's damage at the least heat and at full, before Crimson Mastery, and how long it blinds. */
 	public static final float MIN_FLASH = 2.0F, MAX_FLASH = 8.0F;
 	public static final int BLIND_TICKS = 60, FLASH_ILLUMINATED_TICKS = 240;
+	/**
+	 * When the beam's hum loop (one 3 s file, 60 ticks) first plays, as the ignition sound ends, and how often it is played
+	 * again: a little short, so it overlaps rather than gaps.
+	 */
+	public static final int HUM_START_TICKS = 18, HUM_LOOP_TICKS = 56;
 	/** Ticks between flashes. */
 	public static final int FLASH_COOLDOWN = 20;
 	/** How fast the caster walks while sweeping, as a share of their pace. */

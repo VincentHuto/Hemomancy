@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.memories;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.DegreeProgression;
@@ -26,7 +27,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,7 +121,7 @@ public final class LivingWeaponGraftRite implements BrazierRite<LivingWeaponGraf
 			player.displayClientMessage(HemoText.translatable("message.hemomancy.living_weapon_graft_rite.your_blood_remembers_the_staff_will",
 					form.manipulationDisplayName()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), false);
 		}
-		level.playSound(null, channel.pos(), SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 0.55F, 0.65F);
+		level.playSound(null, channel.pos(), SoundInit.RITE_LIVING_WEAPON_GRAFT_COMPLETE.get(), SoundSource.BLOCKS, 0.55F, 1.0F);
 		spawnCompletionParticles(level, channel.pos());
 		return Completion.CONSUMED;
 	}

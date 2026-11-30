@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/blue_stained_glass",
-  "liq_congeatio": "minecraft:block/blue_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_congeatio",
+   "name": "Vial congeatio 001",
    "from": [
     21.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     23.3,
-    4.7,
+    6.1,
     4.3
    ],
    "faces": {
     "north": {
      "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
+      14.0625,
+      4.51875,
+      14.1875,
+      4.66875
      ],
-     "texture": "#liq_congeatio"
-    },
-    "south": {
-     "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
-     ],
-     "texture": "#liq_congeatio"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.3,
-      11.3,
-      4.3,
-      12.3
+      14.0625,
+      4.51875,
+      14.1875,
+      4.66875
      ],
-     "texture": "#liq_congeatio"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.0625,
+      4.51875,
+      14.1875,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.3,
-      11.3,
-      4.3,
-      12.3
+      14.0625,
+      4.51875,
+      14.1875,
+      4.66875
      ],
-     "texture": "#liq_congeatio"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.3,
-      2.3,
-      7.3,
-      4.3
+      13.875,
+      6.125,
+      14.0,
+      6.25
      ],
-     "texture": "#liq_congeatio"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.3,
-      2.3,
-      7.3,
-      4.3
+      14.125,
+      6.125,
+      14.25,
+      6.25
      ],
-     "texture": "#liq_congeatio"
+     "texture": "#atlas"
     }
    }
   }

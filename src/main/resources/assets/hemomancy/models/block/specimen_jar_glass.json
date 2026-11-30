@@ -1,0 +1,287 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/specimen_jar",
+  "atlas": "hemomancy:block/specimen_jar"
+ },
+ "elements": [
+  {
+   "name": "North vivianite pane",
+   "from": [
+    4,
+    2,
+    3.875
+   ],
+   "to": [
+    12,
+    12,
+    4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.125,
+      0.25,
+      10.125,
+      2.75
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      3.92969,
+      3.25,
+      3.94531,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.375,
+      0.25,
+      11.375,
+      2.75
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      4.30469,
+      3.25,
+      4.32031,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.625,
+      10.60938,
+      14.625,
+      10.64062
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      14.875,
+      10.60938,
+      15.875,
+      10.64062
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "South vivianite pane",
+   "from": [
+    4,
+    2,
+    12
+   ],
+   "to": [
+    12,
+    12,
+    12.125
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.625,
+      0.25,
+      12.625,
+      2.75
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      4.67969,
+      3.25,
+      4.69531,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.875,
+      0.25,
+      13.875,
+      2.75
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      5.05469,
+      3.25,
+      5.07031,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      0.125,
+      11.35938,
+      1.125,
+      11.39062
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      1.375,
+      11.35938,
+      2.375,
+      11.39062
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "West vivianite pane",
+   "from": [
+    3.875,
+    2,
+    4
+   ],
+   "to": [
+    4,
+    12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.42969,
+      3.25,
+      5.44531,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      14.125,
+      0.25,
+      15.125,
+      2.75
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.80469,
+      3.25,
+      5.82031,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      0.125,
+      3.25,
+      1.125,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      4.17969,
+      6.25,
+      4.19531,
+      8.25
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      4.55469,
+      6.25,
+      4.57031,
+      8.25
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "East vivianite pane",
+   "from": [
+    12,
+    2,
+    4
+   ],
+   "to": [
+    12.125,
+    12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.17969,
+      3.25,
+      6.19531,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      1.375,
+      3.25,
+      2.375,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.55469,
+      3.25,
+      6.57031,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      2.625,
+      3.25,
+      3.625,
+      5.75
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      4.92969,
+      6.25,
+      4.94531,
+      8.25
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      5.30469,
+      6.25,
+      5.32031,
+      8.25
+     ],
+     "texture": "#atlas"
+    }
+   }
+  }
+ ]
+}

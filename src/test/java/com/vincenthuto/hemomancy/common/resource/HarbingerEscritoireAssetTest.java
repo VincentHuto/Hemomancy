@@ -20,9 +20,9 @@ final class HarbingerEscritoireAssetTest {
 	void modelOmitsBothVoxelshapeGroupRectangles() throws IOException {
 		JsonArray elements = readJson(ASSETS.resolve("models/block/harbinger_escritoire.json"))
 				.getAsJsonArray("elements");
-		assertEquals(35, elements.size(), "only the visible BBModel elements should render");
-		assertFalse(hasBox(elements, -5.5, 16, 0, 21.25, 27, 16));
-		assertFalse(hasBox(elements, -7.5, 0, -1.25, 23.25, 16, 16));
+		assertEquals(68, elements.size(), "only the visible cubes of the painted art should render");
+		assertFalse(hasBox(elements, -5, 16, 1, 21, 27, 16));
+		assertFalse(hasBox(elements, -7, 0, -1, 23, 16, 16));
 	}
 
 	@Test

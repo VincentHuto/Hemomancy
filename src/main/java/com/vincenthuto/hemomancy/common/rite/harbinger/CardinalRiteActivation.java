@@ -11,6 +11,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.SporiticThuribleRule
 import com.vincenthuto.hemomancy.common.capability.player.unstained.UnstainedAccessRules;
 import com.vincenthuto.hemomancy.common.event.worldevent.FoundingFaneSavedData;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.mission.shared.HarbingerChapterMilestone;
 import com.vincenthuto.hemomancy.common.mission.shared.HarbingerChapterProgression;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
@@ -33,7 +34,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -397,7 +397,7 @@ public final class CardinalRiteActivation {
 			PacketHandler.sendTracking(a.player(),
 					new PacketCardinalRiteStaffPlanting(a.player().getId(), a.center(), plantingStaff));
 		} else {
-			a.level().playSound(null, a.center(), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.5F);
+			a.level().playSound(null, a.center(), SoundInit.RITE_ACTIVATE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
 		a.player().displayClientMessage(
 				Component.translatable(recipe.isWorkingCraft()

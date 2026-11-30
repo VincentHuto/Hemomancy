@@ -143,7 +143,10 @@ public class MorphlingIncubatorBlockEntity extends HemoContainerBlockEntity impl
 		}
 	}
 
-	/** Height in the tank of the incubated item's centre, bobbing in the blood (tools/model_export/morphling_incubator.py). */
+	/**
+	 * Height in the tank of the incubated item's centre, bobbing in the blood: 11 px, the centre of the art's
+	 * "Suspended polyp reference" (tools/model_export/morphling_incubator.py ITEM_Y).
+	 */
 	public static float incubatedItemY(float time) {
 		return 11F / 16F + (float) Math.sin(time * 0.06F) * 0.4F / 16F;
 	}

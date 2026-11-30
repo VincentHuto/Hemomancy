@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.KeepsItsSneakUse;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
@@ -123,8 +124,8 @@ public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse
 		if (player instanceof ServerPlayer serverPlayer) {
 			HemomancyTendrilEffects.silentSeverance(serverPlayer, LivingSickleCombatRules.SPIN_RADIUS);
 		}
-		level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP,
-				SoundSource.PLAYERS, 1.15F, 0.68F);
+		level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_SICKLE_SPIN.get(),
+				SoundSource.PLAYERS, 1.15F, 1.0F);
 	}
 
 	private void fireHook(ServerLevel level, Player player, InteractionHand hand) {
@@ -136,8 +137,8 @@ public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse
 		hook.spawnBloodTendril();
 		player.swing(hand, true);
 		player.getCooldowns().addCooldown(this, LivingSickleCombatRules.HOOK_COOLDOWN_TICKS);
-		level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW.value(),
-				SoundSource.PLAYERS, 0.9F, 0.75F);
+		level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_SICKLE_HOOK_THROW.get(),
+				SoundSource.PLAYERS, 0.9F, 1.0F);
 	}
 
 	@Override

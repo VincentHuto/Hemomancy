@@ -2,7 +2,7 @@
 
 // A Scarlet Vanity's glass: old dark glass with smoke drifting in it and tarnish at the edges, and, when the
 // reflection pass drew any, the players standing in front of it, read from that pass by screen position and seen
-// through the smoke. UVs are the glass's block-pixel position (x 3..13, y from 17), so the arch matches the frame.
+// through the smoke. UVs are the glass's block-pixel position (x 3..13, y from 16), so the arch matches the frame.
 
 #moj_import <fog.glsl>
 
@@ -24,19 +24,19 @@ out vec4 fragColor;
 
 #moj_import <hemomancy:noise/haze_noise.glsl>
 
-// The top of each pixel column of glass from x = 3, under the frame's top rail
-// (tools/model_export/scarlet_vanity_mirror.py GLASS_TOP).
-const float GLASS_TOP[10] = float[10](29.0, 28.5, 28.5, 29.5, 30.5, 30.5, 29.5, 28.5, 28.5, 29.0);
+// The top of each pixel column of glass from x = 3, under the frame's arch rails: the art's "Sanguine mirror"
+// columns (tools/model_export/scarlet_vanity_mirror.py prints them and checks this table).
+const float GLASS_TOP[10] = float[10](26.0, 28.0, 29.0, 29.0, 29.0, 29.0, 29.0, 29.0, 28.0, 26.0);
 
 void main() {
     vec2 px = texCoord0;
     float top = GLASS_TOP[clamp(int(floor(px.x - 3.0)), 0, 9)];
     if (px.y > top) discard;
 
-    vec2 uv = vec2((px.x - 3.0) / 10.0, (px.y - 17.0) / 13.5);
+    vec2 uv = vec2((px.x - 3.0) / 10.0, (px.y - 16.0) / 13.0);
     float seconds = HemoTime / 20.0;
     // How far into the glass from the frame, in pixels: tarnish creeps in from there.
-    float inset = min(min(px.x - 3.0, 13.0 - px.x), min(px.y - 17.0, top - px.y));
+    float inset = min(min(px.x - 3.0, 13.0 - px.x), min(px.y - 16.0, top - px.y));
     float rim = 1.0 - smoothstep(0.0, 2.5, inset);
 
     // Two layers of smoke, the finer one rising faster.

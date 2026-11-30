@@ -2,7 +2,7 @@
     "type":  "hemomancy:memory_weaving",
     "catalysts":  [
                       {
-                          "item":  "hemomancy:scar_moon"
+                          "item":  "minecraft:smooth_quartz"
                       }
                   ],
     "enzymes":  {

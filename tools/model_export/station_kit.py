@@ -1,6 +1,6 @@
 """Shared authoring kit for scripted Harbinger stations built from world textures.
 
-Used by morphling_incubator.py and mycelial_crucible.py. It is the vial_centrifuge.py element model
+Used by the scripted stations that have no painted art yet. It is the vial_centrifuge.py element model
 (world-aligned UVs, octagonal prisms, hollow glass shells, Blockbench export, z-buffered preview)
 with the texture table passed in, so each station names its own materials.
 

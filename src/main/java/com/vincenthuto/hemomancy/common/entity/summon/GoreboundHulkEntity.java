@@ -29,7 +29,11 @@ public class GoreboundHulkEntity extends GroundPuppetEntity implements SyncedBou
     public void setDemonstrationWindup(int tick) { entityData.set(STRIKE_WINDUP, tick); }
     public void beginStrike(net.minecraft.world.entity.LivingEntity target) {
         if (com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealHulkMoves.busy(getUUID())) return;
-        if (getStrikeWindup() == 0) { strikeTarget = target.getUUID(); entityData.set(STRIKE_WINDUP, 1); }
+        if (getStrikeWindup() == 0) {
+            strikeTarget = target.getUUID(); entityData.set(STRIKE_WINDUP, 1);
+            playSound(com.vincenthuto.hemomancy.common.init.SoundInit.ENTITY_GOREBOUND_HULK_STRIKE.get(), 1.0F,
+                    0.9F + getRandom().nextFloat() * 0.2F);
+        }
     }
     private void tickStrike() {
         int windup = getStrikeWindup();

@@ -4,6 +4,7 @@ import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.equipment.HarbingerEquipmentContainer;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncChamberVisit;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
@@ -12,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 
 public final class ChamberVisitService {
@@ -110,7 +112,7 @@ public final class ChamberVisitService {
 			return false;
 		}
 		bindChair(player);
-		return startVisit(player, isAttuned(player) ? ChamberVisitMode.ATTUNED : ChamberVisitMode.TIMED_CHAIR);
+		return startVisit(player, isAttuned(player) ? ChamberVisitMode.ATTUNED : ChamberVisitMode.CHAIR);
 	}
 
 	public static boolean beginGuidedVisit(ServerPlayer player) {
@@ -277,6 +279,8 @@ public final class ChamberVisitService {
 			recoverOutsideChamber(player);
 			return false;
 		}
+		player.level().playSound(null, player.blockPosition(), SoundInit.CHAMBER_VISIT_ENTER.get(), SoundSource.PLAYERS,
+				0.9F, 1.0F);
 		sync(player);
 		return true;
 	}
@@ -353,6 +357,9 @@ public final class ChamberVisitService {
 		else if (player.containerMenu != player.inventoryMenu) player.closeContainer();
 		// Dimension transfer removes the player's menu; restore originals only after that removal.
 		ChamberOfWillManager.get(player.getServer()).exitChamber(player);
+		if (!player.level().dimension().equals(ChamberOfWillManager.CHAMBER_OF_WILL))
+			player.level().playSound(null, player.blockPosition(), SoundInit.CHAMBER_VISIT_EXIT.get(), SoundSource.PLAYERS,
+					0.9F, 1.0F);
 		restoreObservationalInventory(player);
 		restoreFood(player);
 		clearSession(data);

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * and Hyphae (EC-2, EC-11 / A-16).
  */
 class PlayerMadeBlockLootResourceTest {
-	private static final List<String> SELF_DROPPING = List.of("covenant_throne", "mycelial_lantern", "scar_station",
+	private static final List<String> SELF_DROPPING = List.of("covenant_throne", "mycelial_lantern",
 			"fungal_implantation_pylon", "sanguine_vigil", "hematic_stake",
 			"lethean_poppy");
 

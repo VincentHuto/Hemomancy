@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/gray_stained_glass",
-  "liq_ferric": "minecraft:block/gray_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_ferric",
+   "name": "Vial ferric 001",
    "from": [
     21.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     23.3,
-    4.7,
+    6.1,
     7.6
    ],
    "faces": {
     "north": {
      "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
+      14.3125,
+      4.51875,
+      14.4375,
+      4.66875
      ],
-     "texture": "#liq_ferric"
-    },
-    "south": {
-     "uv": [
-      5.3,
-      11.3,
-      7.3,
-      12.3
-     ],
-     "texture": "#liq_ferric"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      11.3,
-      7.6,
-      12.3
+      14.3125,
+      4.51875,
+      14.4375,
+      4.66875
      ],
-     "texture": "#liq_ferric"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.3125,
+      4.51875,
+      14.4375,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      11.3,
-      7.6,
-      12.3
+      14.3125,
+      4.51875,
+      14.4375,
+      4.66875
      ],
-     "texture": "#liq_ferric"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.3,
-      5.6,
-      7.3,
-      7.6
+      14.375,
+      6.125,
+      14.5,
+      6.25
      ],
-     "texture": "#liq_ferric"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.3,
-      5.6,
-      7.3,
-      7.6
+      14.625,
+      6.125,
+      14.75,
+      6.25
      ],
-     "texture": "#liq_ferric"
+     "texture": "#atlas"
     }
    }
   }

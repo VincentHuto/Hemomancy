@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.google.common.collect.Lists;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
@@ -153,7 +154,7 @@ public class LivingCrossbowItem extends CrossbowItem implements IDispellable, IT
 						handIn == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 			}
 			worldIn.addFreshEntity(Projectile);
-			worldIn.playSound((Player) null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.CROSSBOW_SHOOT,
+			worldIn.playSound((Player) null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundInit.ITEM_LIVING_CROSSBOW_SHOOT.get(),
 					SoundSource.PLAYERS, 1.0F, soundPitch);
 		}
 	}

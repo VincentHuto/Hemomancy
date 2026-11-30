@@ -71,6 +71,8 @@ public final class FlammeusMovesetScene implements MovesetTuningScene {
 	private static final Vec3 NEAR_LOOK = new Vec3(0.5, 1.6, 4.0);
 	/** Far enough out that the held cast's fire off the arm, low in first person, does not stand in front of the seed. */
 	private static final Vec3 SEED_FLOOR = new Vec3(0.5, 0.0, 8.0);
+	/** The floor a few blocks ahead, inside the paint's reach. */
+	private static final Vec3 PAINT_FLOOR = new Vec3(0.5, 0.0, 3.5);
 	/** Held this long the seed has taken all four pulses. */
 	private static final int FULL_HOLD = 48;
 	/** Ticks the anneal's click is given to take before the scene anneals on the server and says so. */
@@ -162,6 +164,13 @@ public final class FlammeusMovesetScene implements MovesetTuningScene {
 				FlammeusMovesetScene::annealed, 3, 2, FlammeusMovesetScene::annealScene));
 		shots.add(shot("flammeus-seed-burst-third-person", true, STAND, SEED_FLOOR, MovesetTuningClient.Input.HOLD_USE,
 				FlammeusMovesetScene::blown, 3, 3, FlammeusMovesetScene::seedScene));
+		// The other heavy: Crimson Flame's paint held, its ball of flame burning at the Staff's head (2026-11-29).
+		for (boolean third : new boolean[] { false, true })
+			shots.add(new MovesetTuningClient.Shot("flammeus-paint-held" + view(third), "crimson_flame_conjuration", StaffGrip.WEAPON,
+					third, STAND, PAINT_FLOOR, MovesetTuningClient.Input.HOLD_USE,
+					mc -> MovesetTuningClient.holding(mc, MovesetSlot.HEAVY, 16) && mc.player != null
+							&& ManipulationVisualRenderer.liveCue(mc.player.getId(), ManipulationVisuals.Form.FLAME_PAINT_HELD) != null,
+					0, 2, FlammeusMovesetScene::learnScene));
 		// The panel with Vitric Combustion active: the sear, the seed, Cautery and the Updraft.
 		shots.add(shot("flammeus-hud", false, STAND, AHEAD, MovesetTuningClient.Input.NONE,
 				mc -> MovesetTuningClient.schoolAnswers(mc, EnumBloodTemper.FLAMMEUS, MovesetSlot.LIGHT)

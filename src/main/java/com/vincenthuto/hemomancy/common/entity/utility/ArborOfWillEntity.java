@@ -3,9 +3,15 @@ package com.vincenthuto.hemomancy.common.entity.utility;
 import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborOfWillVisualRules;
 import com.vincenthuto.hemomancy.common.entity.SyncedOwner;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
+import com.vincenthuto.hemomancy.common.encounter.ChamberVisitService;
+import com.vincenthuto.hemomancy.common.encounter.carve.MindSpikePlanting;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.OpenArborSkillsPacket;
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,6 +22,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -29,6 +36,13 @@ public final class ArborOfWillEntity extends Entity {
             SynchedEntityData.defineId(ArborOfWillEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CHAMBER_RADIUS =
             SynchedEntityData.defineId(ArborOfWillEntity.class, EntityDataSerializers.INT);
+    /** The owner's Mind Spike is lodged in the trunk: their sky is cracked. */
+    private static final EntityDataAccessor<Boolean> SPIKED =
+            SynchedEntityData.defineId(ArborOfWillEntity.class, EntityDataSerializers.BOOLEAN);
+    /** How high above the Arbor's base the Spike is lodged, on the gate's side (+z); the renderer draws it there. */
+    public static final double SPIKE_HEIGHT = 1.35D;
+    /** How far above or below the Spike a sneaking use still counts as on it. */
+    private static final double SPIKE_REACH = 0.75D;
 
     public ArborOfWillEntity(EntityType<?> type, Level level) {
         super(type, level);
@@ -41,6 +55,7 @@ public final class ArborOfWillEntity extends Entity {
         builder.define(DEGREE, 0);
         builder.define(POMES, 0);
         builder.define(CHAMBER_RADIUS, 4);
+        builder.define(SPIKED, false);
     }
 
     public void configure(ServerPlayer owner, int chamberRadius, int pomes) {
@@ -63,6 +78,8 @@ public final class ArborOfWillEntity extends Entity {
     public int degree() { return entityData.get(DEGREE); }
     public int pomesConsumed() { return entityData.get(POMES); }
     public int chamberRadius() { return entityData.get(CHAMBER_RADIUS); }
+    public boolean spiked() { return entityData.get(SPIKED); }
+    public void setSpiked(boolean spiked) { entityData.set(SPIKED, spiked); }
 
     @Override public void tick() { super.tick(); setDeltaMovement(0, 0, 0); }
     @Override public boolean isPickable() { return true; }
@@ -73,9 +90,41 @@ public final class ArborOfWillEntity extends Entity {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
+        // The Spike answers in either hand and from anyone: a visitor in another's room is told it is not theirs.
+        if (player.getItemInHand(hand).is(ItemInit.mind_spike.get())) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                Optional<Component> refusal = MindSpikePlanting.refusal(serverPlayer);
+                if (refusal.isPresent()) {
+                    serverPlayer.displayClientMessage(refusal.get(), true);
+                    return InteractionResult.FAIL;
+                }
+                return MindSpikePlanting.start(serverPlayer, this, hand) ? InteractionResult.CONSUME : InteractionResult.FAIL;
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (hand != InteractionHand.MAIN_HAND || !isOwnedBy(player)) return InteractionResult.PASS;
         if (player instanceof ServerPlayer serverPlayer) {
             PacketHandler.sendToPlayer(serverPlayer, new OpenArborSkillsPacket(-1));
+        }
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** Sneak-use on the lodged Spike closes the owner's crack over from view, or opens it again. */
+    @Override
+    public InteractionResult interactAt(Player player, Vec3 hit, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND || !spiked() || !player.isSecondaryUseActive() || !isOwnedBy(player)
+                || player.getItemInHand(hand).is(ItemInit.mind_spike.get())
+                || hit.z < 0.0D || Math.abs(hit.y - SPIKE_HEIGHT) > SPIKE_REACH) {
+            return InteractionResult.PASS;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            if (ChamberVisitService.isObservational(serverPlayer)) return InteractionResult.PASS;
+            ChamberOfWillManager manager = ChamberOfWillManager.get(serverPlayer.getServer());
+            boolean hidden = manager.toggleCrackHidden(serverPlayer.getUUID());
+            manager.syncTo(serverPlayer);
+            serverPlayer.displayClientMessage(Component.translatable(hidden
+                    ? "message.hemomancy.mind_spike.crack_hidden" : "message.hemomancy.mind_spike.crack_shown")
+                    .withStyle(ChatFormatting.DARK_RED), true);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
@@ -86,6 +135,7 @@ public final class ArborOfWillEntity extends Entity {
         entityData.set(DEGREE, tag.getInt("Degree"));
         entityData.set(POMES, tag.getInt("Pomes"));
         entityData.set(CHAMBER_RADIUS, Math.max(3, tag.getInt("ChamberRadius")));
+        entityData.set(SPIKED, tag.getBoolean("Spiked"));
     }
 
     @Override
@@ -94,5 +144,6 @@ public final class ArborOfWillEntity extends Entity {
         tag.putInt("Degree", degree());
         tag.putInt("Pomes", pomesConsumed());
         tag.putInt("ChamberRadius", chamberRadius());
+        tag.putBoolean("Spiked", spiked());
     }
 }

@@ -1,10 +1,11 @@
 package com.vincenthuto.hemomancy.common.manipulation.flammeus;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
+import com.vincenthuto.hemomancy.common.block.harbinger.CrimsonFireHelper;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
-import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
@@ -17,18 +18,15 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandCue;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandSculpting;
-import com.vincenthuto.hemomancy.common.util.PlayerBlockEdits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -49,11 +47,13 @@ import java.util.UUID;
 /**
  * Crimson Flame Conjuration under held Projection: painted fire. Held on the ground, crimson flame is laid where the
  * caster looks, a cell at a time as the aim moves, so a line of fire follows the aim. Each flame burns for a few
- * seconds and goes out by itself. The attack button makes the whole line flare: every flame the caster has standing
- * rears up, wounds and sears what stands in it, and is spent. Unlit lights near the aim are still kindled first, by
- * the memory's narrow Sculpting.
+ * seconds and goes out by itself; a creature the caster may harm that stands in one catches crimson fire. The attack
+ * button makes the whole line flare: every flame the caster has standing rears up, wounds and sears what stands in it,
+ * and is spent. Unlit lights near the aim are still kindled first, by the memory's narrow Sculpting.
  *
- * <p>The flames are the R cast's own block, placed as the caster's edit, so a claim that refuses them refuses these.
+ * <p>Painted flames are drawn, never placed: no fire block is set, so nothing in the world catches or spreads. This is a
+ * starting Temper's heavy, and a line of real fire was too dangerous for that (the owner's ruling of 2026-11-29). The
+ * R cast still sets a crimson flame block on purpose.
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID)
 public final class FlamePaintSculpting implements VerbSculpting {
@@ -67,6 +67,10 @@ public final class FlamePaintSculpting implements VerbSculpting {
 	public static final double FLARE_HEIGHT = 3.0D;
 	/** How fast the caster walks while painting, as a share of their pace. */
 	public static final double PACE = 0.8D;
+	/** How long one pulse keeps the held ball of flame alive: a cadence and a little more, so it never flickers out. */
+	public static final int HELD_CUE_TICKS = DEFAULT_CADENCE + 8;
+	/** How often a painted flame catches what stands in it, and how long that creature then burns. */
+	public static final int CONTACT_INTERVAL = 10, CONTACT_BURN_TICKS = 60;
 
 	/** One painted flame: whose, where, and when it goes out. */
 	private record Flame(UUID owner, ResourceKey<Level> dimension, BlockPos pos, long until) {
@@ -115,8 +119,16 @@ public final class FlamePaintSculpting implements VerbSculpting {
 		return HeldSkills.reach(player);
 	}
 
+	/** Each paid pulse keeps the ball of flame burning at the Staff's head while the paint is channelled. */
 	@Override
 	public void pulse(ServerPlayer player, VerbTarget target, SculptingPulse pulse) {
+		ManipulationVisuals.attached(player, ManipulationVisuals.Form.FLAME_PAINT_HELD, 1.0D, HELD_CUE_TICKS, 1);
+	}
+
+	/** The channel let go (or was refused): the ball goes out. */
+	@Override
+	public void end(ServerPlayer player, boolean released) {
+		ManipulationVisuals.attached(player, ManipulationVisuals.Form.FLAME_PAINT_HELD, 0.0D, 0, 0);
 	}
 
 	/** Each tick the aim rests on a block, the cell against the struck face takes a flame if it can. */
@@ -124,13 +136,14 @@ public final class FlamePaintSculpting implements VerbSculpting {
 	public void hold(ServerPlayer player, VerbTarget aimed) {
 		if (!(aimed instanceof VerbTarget.Block block) || !(player.level() instanceof ServerLevel level)) return;
 		BlockPos at = block.pos().relative(block.hit().getDirection());
-		if (standing(player) >= MAX_FLAMES || !level.getBlockState(at).canBeReplaced() || level.getBlockState(at).is(BlockInit.crimson_flames.get())) return;
 		// Fire needs something to stand on.
-		if (!level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) return;
-		if (!ManipulationCombatHelper.mayAlter(player, at)
-				|| !PlayerBlockEdits.place(player, at, BlockInit.crimson_flames.get().defaultBlockState())) return;
+		boolean footing = level.getBlockState(at).canBeReplaced() && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP);
+		if (!footing || standing(player) >= MAX_FLAMES || painted(player, level, at)) return;
 		FLAMES.add(new Flame(player.getUUID(), level.dimension(), at.immutable(), level.getGameTime() + FLAME_TICKS));
-		level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.35F, 1.2F);
+		Vec3 foot = Vec3.atBottomCenterOf(at);
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.FLAME_CONJURE, foot, foot.add(0.0D, 0.5D, 0.0D), 0.5D, FLAME_TICKS);
+		level.playSound(null, at, SoundInit.MANIPULATION_CRIMSON_FLAME_CONJURATION_PAINT.get(), SoundSource.PLAYERS, 0.35F,
+				0.9F + level.random.nextFloat() * 0.2F);
 	}
 
 	/** The flare: every flame of the caster's rears up, strikes what stands in it, and is spent. */
@@ -157,31 +170,37 @@ public final class FlamePaintSculpting implements VerbSculpting {
 				Vec3 foot = Vec3.atBottomCenterOf(flame.pos());
 				ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, foot, foot.add(0.0D, 1.0D, 0.0D), 0.8D, 20,
 						StrandCue.encodeAccent(StrandCue.Accent.ERUPTION, EnumBloodTemper.FLAMMEUS, EnumBloodTemper.ANIMUS));
-				douse(level, flame.pos());
 			}
 		}
 		FLAMES.removeAll(mine);
 		LAST_FLARE.put(player.getUUID(), now);
-		level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.8F, 0.8F);
+		level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_CRIMSON_FLAME_CONJURATION_FLARE.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		return true;
 	}
 
-	private static void douse(ServerLevel level, BlockPos pos) {
-		if (level.getBlockState(pos).is(BlockInit.crimson_flames.get())) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+	private static boolean painted(Player player, ServerLevel level, BlockPos pos) {
+		for (Flame flame : FLAMES)
+			if (flame.owner().equals(player.getUUID()) && flame.dimension() == level.dimension() && flame.pos().equals(pos)) return true;
+		return false;
 	}
 
-	/** Painted flames go out when their time is up. */
+	/** Painted flames catch what the caster may harm standing in them, and go out when their time is up. */
 	@SubscribeEvent
 	public static void tick(ServerTickEvent.Post event) {
 		if (FLAMES.isEmpty()) return;
 		for (Iterator<Flame> flames = FLAMES.iterator(); flames.hasNext(); ) {
 			Flame flame = flames.next();
 			ServerLevel level = event.getServer().getLevel(flame.dimension());
-			if (level == null) {
+			if (level == null || level.getGameTime() >= flame.until()) {
 				flames.remove();
-			} else if (level.getGameTime() >= flame.until()) {
-				douse(level, flame.pos());
-				flames.remove();
+			} else if (level.getGameTime() % CONTACT_INTERVAL == 0
+					&& level.getPlayerByUUID(flame.owner()) instanceof ServerPlayer owner) {
+				for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, new AABB(flame.pos()),
+						body -> ManipulationCombatHelper.canHarm(owner, body))) {
+					// Burning on the body only: a burning creature sets nothing alight.
+					body.igniteForTicks(Math.max(body.getRemainingFireTicks(), CONTACT_BURN_TICKS));
+					CrimsonFireHelper.markCrimsonForRemainingFire(body, CONTACT_BURN_TICKS);
+				}
 			}
 		}
 	}
@@ -198,7 +217,7 @@ public final class FlamePaintSculpting implements VerbSculpting {
 		return session == null ? null : ManipulationInit.getByName(session.manipulation());
 	}
 
-	/** A server starting or stopping forgets its painted flames; any left burning are ordinary crimson flame. */
+	/** A server starting or stopping forgets its painted flames; they were never blocks, so nothing is left burning. */
 	public static void clearSessionState() {
 		FLAMES.clear();
 		LAST_FLARE.clear();

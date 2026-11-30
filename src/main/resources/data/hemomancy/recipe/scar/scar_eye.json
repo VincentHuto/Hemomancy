@@ -1,24 +1,31 @@
 {
-	"type": "hemomancy:scar_recipe",
-	"tier": 3,
-	"scartype": "SCAR",
-	"ingredient1" : {
-	    "item" : "hemomancy:scar_blank"
-	  },
-	"ingredient2" : {
-	    "item" : "minecraft:spider_eye"
-	  },
-	"pattern": 
-	[
-	    [  0, 0, 0, 0, 0, 0, 0, 0 ],
-		[  0, 0, 1, 1, 1, 1, 0, 0 ],
-		[  0, 1, 0, 0, 0, 0, 1, 0 ],
-		[  0, 1, 0, 1, 1, 0, 1, 0 ],
-		[  0, 1, 0, 1, 1, 0, 1, 0 ],
-		[  0, 1, 0, 0, 0, 0, 1, 0 ],
-		[  0, 0, 1, 1, 1, 1, 0, 0 ],
-		[  0, 0, 0, 0, 0, 0, 0, 0 ]		
-	],
-   "result" : "hemomancy:scar_eye",
-  "count" : 1
+  "type": "hemomancy:scar_recipe",
+  "tier": 3,
+  "scartype": "SCAR",
+  "layers": [
+    {
+      "item": "hemomancy:umbral_enzyme"
+    },
+    {
+      "item": "hemomancy:sanguine_formation"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "pattern": [
+    [0, 0, 0, 4, 4, 0, 0, 0],
+    [4, 0, 4, 0, 0, 4, 0, 4],
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 1, 2, 3, 3, 2, 1, 0],
+    [1, 2, 2, 3, 3, 2, 2, 1],
+    [0, 1, 2, 3, 3, 2, 1, 0],
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 0, 4, 0, 0, 4, 0, 0]
+  ],
+  "result": "hemomancy:scar_eye",
+  "count": 1
 }

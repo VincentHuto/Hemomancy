@@ -18,11 +18,13 @@ import org.joml.Vector3f;
  * Flammeus licks feeding them.
  */
 public final class BrazierFlames {
-    /** The blood's surface in blocks above the brazier's base when the bowl is full: over the coals and embers. */
+    // Heights from the art (docs/art/stations/iron_brazier, held to these by tools/model_export/iron_brazier.py's
+    // check_alignment), for a standing bowl; drop moves them with the mount.
+    /** The blood's surface in blocks above the brazier's base when the bowl is full: over the "Hot ember bed"'s embers (12.25 px). */
     private static final double POOL_Y = 12.3 / 16.0;
-    /** The surface of the first blood poured in: just over the glowing ember bed (11.5 px), so blood always covers it. */
+    /** The surface of the first blood poured in: just over the "Hot ember bed" (11.5 px), so blood always covers it. */
     private static final double POOL_EMPTY_Y = 11.55 / 16.0;
-    /** Just past the bowl's inner wall (5 px), so the pool meets it all round; the wall hides the overhang. */
+    /** Just past the "Iron bowl and pour gutter" Bowl wall's inner face (5 px), so the pool meets it all round. */
     private static final float POOL_RADIUS = 5.4F / 16.0F;
     private static final int FLAME = 0, TORCH = 3;
     private static final int WHITE = 0xFFFFFF;
@@ -63,6 +65,22 @@ public final class BrazierFlames {
         boolean hot = sanguine || flame.sanguine();
         Vec3 up = new Vec3(flame.leanX(), 1, flame.leanZ()).normalize();
         double scale = (hot ? 1.2 : 1.0) * (.35 + .65 * fill) * flame.height();
+        fire(poses, buffers, surfaceY, right, up, hot, scale, time, seed, true);
+        feed(pos, hot, seed, drop);
+    }
+
+    /** The same standing fire on a display model, without the world-positioned rising licks. */
+    public static void renderDisplay(PoseStack poses, MultiBufferSource.BufferSource buffers, Vec3 right, double time) {
+        var poolType = HemoRenderTypes.bloodPool((float) (time % 24000), 0);
+        pool(poses.last().pose(), buffers.getBuffer(poolType), (float) POOL_Y, true, false, 0.0F);
+        buffers.endBatch(poolType);
+        ThermalRenderTypes.begin(time);
+        fire(poses, buffers, POOL_Y, right, new Vec3(0.0D, 1.0D, 0.0D), false, 0.84D, time, 0, false);
+        buffers.endBatch(ThermalRenderTypes.STEADY_FLAME);
+    }
+
+    private static void fire(PoseStack poses, MultiBufferSource buffers, double surfaceY, Vec3 right, Vec3 up,
+            boolean hot, double scale, double time, int seed, boolean smoke) {
         int shape = hot ? TORCH : FLAME;
         int color = hot ? TORCH_COLOR : WHITE;
         VertexConsumer vertices = buffers.getBuffer(ThermalRenderTypes.STEADY_FLAME);
@@ -79,8 +97,7 @@ public final class BrazierFlames {
             tongue(poses, vertices, at, right, up, .13 * scale, .25 * scale * swell, shape, seed + 7 + i * 13,
                     color, .8F);
         }
-        if (!hot) ThermalGeometry.smoke(poses, vertices, surface.add(0, .9 * scale, 0), right, up, .22, .32, seed + 3, .18F);
-        feed(pos, hot, seed, drop);
+        if (smoke && !hot) ThermalGeometry.smoke(poses, vertices, surface.add(0, .9 * scale, 0), right, up, .22, .32, seed + 3, .18F);
     }
 
     /** The blood in the bowl: rippled by any pour, simmered and lit from above only while the fire burns. */

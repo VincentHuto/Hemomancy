@@ -1,6 +1,6 @@
 # Registered Hemomancy payloads for this PROTOCOL_VERSION, checked by PayloadProtocolVersionTest.
 # When the set changes, bump PacketHandler.PROTOCOL_VERSION and rewrite this file.
-version 69
+version 75
 playToServer ActivateArmorSetAbilityC2SPacket
 playBidirectional AntecedentEffectPacket
 playToServer ArborFruitInteractPacket
@@ -108,7 +108,6 @@ playToServer PacketPuppetAct
 playToServer PacketPuppeteersSpindleAction
 playToServer PacketRequestPoolData
 playToServer PacketRequestSpecimenBestiary
-playToServer PacketScarCraftingEvent
 playToClient PacketSpawnVeinSpiderCourier
 playToClient PacketSyncActiveRites
 playToClient PacketSyncBloodFlowDiagnostics
@@ -157,7 +156,6 @@ playToServer PacketToggleUnstainedBonus
 playToServer PacketUnlockSkill
 playToServer PacketUpdateLivingStaffMorph
 playToServer PacketUpdatePoolSettings
-playToServer PacketUpdateScarPattern
 playToClient ParticleBurstPacket
 playToClient PhlegethonticCurrentPacket
 playToClient PhlegethosomaSuctionPacket
@@ -170,6 +168,8 @@ playToClient ResidentsSnapshotPacket
 playToClient RiteSpaceSyncPacket
 playToClient RiteZoneSyncPacket
 playToClient SaintMeterPacket
+playToClient ScarCarveStatePacket
+playToServer ScarCarveWithdrawPacket
 playToServer SelectEarthenVeinDestinationPacket
 playToClient SpawnBlackVeilPacket
 playToClient SpawnBrazierItemAbsorptionParticlesPacket

@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/purple_wool",
-  "tenebris": "minecraft:block/purple_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_tenebris",
+   "name": "Cop tenebris 001",
    "from": [
     21.45,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     23.15,
-    9.1,
+    11.4,
     10.2521
    ],
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
+      6.32188,
+      3.45938,
+      6.42813,
+      3.66563
      ],
-     "texture": "#tenebris"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
-     ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.548,
-      6.9,
-      10.252,
-      7.9
+      15.38424,
+      3.45938,
+      15.42826,
+      3.66563
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.32188,
+      3.45938,
+      6.42813,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.548,
-      6.9,
-      10.252,
-      7.9
+      15.38424,
+      3.45938,
+      15.42826,
+      3.66563
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      9.548,
-      7.15,
-      10.252
+      14.07188,
+      7.75924,
+      14.17812,
+      7.80326
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_tenebris",
+   "name": "Cop tenebris 002",
    "from": [
     21.9479,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     22.6521,
-    9.06,
+    11.36,
     10.75
    ],
    "faces": {
     "north": {
      "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
+      15.57174,
+      3.46188,
+      15.61576,
+      3.66312
      ],
-     "texture": "#tenebris"
-    },
-    "south": {
-     "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
-     ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.05,
-      6.94,
-      10.75,
-      7.86
+      6.57188,
+      3.46188,
+      6.67813,
+      3.66312
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.57174,
+      3.46188,
+      15.61576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.05,
-      6.94,
-      10.75,
-      7.86
+      6.57188,
+      3.46188,
+      6.67813,
+      3.66312
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.948,
-      9.05,
-      6.652,
-      10.75
+      8.32174,
+      6.38438,
+      8.36576,
+      6.49063
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_tenebris",
+   "name": "Cop tenebris 003",
    "from": [
     21.45,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     23.15,
-    9.02,
+    11.32,
     10.2521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
+      6.82188,
+      3.46437,
+      6.92813,
+      3.66063
      ],
-     "texture": "#tenebris"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
-     ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.548,
-      6.98,
-      10.252,
-      7.82
+      15.75924,
+      3.46437,
+      15.80326,
+      3.66063
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.82188,
+      3.46437,
+      6.92813,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.548,
-      6.98,
-      10.252,
-      7.82
+      15.75924,
+      3.46437,
+      15.80326,
+      3.66063
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      9.548,
-      7.15,
-      10.252
+      14.07188,
+      7.75924,
+      14.17812,
+      7.80326
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_tenebris",
+   "name": "Cop tenebris 004",
    "from": [
     21.45,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     23.15,
-    8.98,
+    11.28,
     10.2521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
+      7.07188,
+      3.46687,
+      7.17813,
+      3.65813
      ],
-     "texture": "#tenebris"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
-     ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      9.548,
-      7.02,
-      10.252,
-      7.78
+      0.07174,
+      3.84187,
+      0.11576,
+      4.03313
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.07188,
+      3.46687,
+      7.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      9.548,
-      7.02,
-      10.252,
-      7.78
+      0.07174,
+      3.84187,
+      0.11576,
+      4.03313
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      9.548,
-      7.15,
-      10.252
+      14.07188,
+      7.75924,
+      14.17812,
+      7.80326
      ],
-     "texture": "#tenebris"
+     "texture": "#atlas"
     }
    }
   }

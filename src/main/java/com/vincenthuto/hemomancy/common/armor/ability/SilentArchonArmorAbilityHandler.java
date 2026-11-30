@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.common.armor.ability;
 
 import com.vincenthuto.hemomancy.Hemomancy;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.shared.cooldown.PlayerCooldowns;
 import com.vincenthuto.hemomancy.common.util.FlightArbiter;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
@@ -121,10 +122,8 @@ public final class SilentArchonArmorAbilityHandler {
 		Vec3 center = player.position().add(0.0D, 1.0D, 0.0D);
 		PacketHandler.sendMonolithShatterBurst(center, 64.0D, player.serverLevel());
 		HemomancyTendrilEffects.silentSeverance(player, SILENT_SEVERANCE_RADIUS);
-		player.level().playSound(null, player.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK,
-				SoundSource.PLAYERS, 0.7F, 0.55F);
-		player.level().playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM,
-				SoundSource.PLAYERS, 0.45F, 0.7F);
+		player.level().playSound(null, player.blockPosition(), SoundInit.ITEM_SILENT_ARCHON_SEVERANCE.get(),
+				SoundSource.PLAYERS, 0.7F, 1.0F);
 
 		AABB bounds = player.getBoundingBox().inflate(SILENT_SEVERANCE_RADIUS);
 		for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, bounds,

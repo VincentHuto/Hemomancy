@@ -6,6 +6,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment;
 import com.vincenthuto.hemomancy.common.block.harbinger.crafting.StationTierProperty;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.upgrade.StationUpgradeCatalog;
@@ -253,7 +254,8 @@ public class SanguineCondenserBlockEntity extends HemoBlockEntity implements IBl
             if (condenser.formations.count() < SanguineCondenserRules.heldCapacity(stage)
                     && level.random.nextDouble() < SanguineCondenserRules.bonusChance(stage))
                 condenser.formations.add(1);
-            level.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);
+            level.playSound(null, pos, SoundInit.STATION_SANGUINE_CONDENSER_FORM.get(), SoundSource.BLOCKS, 0.7F,
+                    0.95F + level.random.nextFloat() * 0.1F);
             SanguineCondenserEffects.condensed((ServerLevel) level, condenser);
         }
         BlockEntitySync.markAndSync(condenser);

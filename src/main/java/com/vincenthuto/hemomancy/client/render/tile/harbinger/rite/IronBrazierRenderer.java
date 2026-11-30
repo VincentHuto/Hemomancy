@@ -52,6 +52,8 @@ public class IronBrazierRenderer implements BlockEntityRenderer<IronBrazierBlock
 		float spin = (time * 2.0F) % 360.0F;
 
 		poseStack.pushPose();
+		// Between the art's "Offering talons" (rim 12.9 px to tips 18.5 px) and clear of the pool (12.3 px): the half-size
+		// item spans 12.8 to 20.8 px, cradled with its top above the tips.
 		poseStack.translate(0.5F, 1.05F + bob + drop, 0.5F);
 		poseStack.mulPose(Axis.YP.rotationDegrees(spin));
 		poseStack.mulPose(Axis.XP.rotationDegrees(12.0F));

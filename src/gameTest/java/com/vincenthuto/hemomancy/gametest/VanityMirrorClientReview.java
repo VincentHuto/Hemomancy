@@ -47,6 +47,9 @@ public final class VanityMirrorClientReview {
 			new Shot("6-dark", 0.5, 151.0, 3.2, 180f, 12f, CameraType.FIRST_PERSON, true, SOUTH_VANITY),
 			new Shot("7-behind", 0.5, 151.0, -2.5, 0f, 10f, CameraType.FIRST_PERSON, false, null),
 			new Shot("8-east-facing", -3.0, 151.0, 2.5, 90f, 12f, CameraType.FIRST_PERSON, false, EAST_VANITY),
+			// The worn Titration Bandolier, face on: over the chestplate, then on the bare body.
+			new Shot("9-bandolier-armoured", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
+			new Shot("10-bandolier-bare", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
 	};
 	private static final int DONE = FIRST_SHOT + SHOTS.length * GAP + 20;
 	private static int ticks;
@@ -100,6 +103,9 @@ public final class VanityMirrorClientReview {
 				"gamerule doDaylightCycle false", "weather clear", "time set noon", "forceload add -32 -32 32 32",
 				"item replace entity @s armor.chest with minecraft:diamond_chestplate",
 				"item replace entity @s weapon.mainhand with minecraft:iron_sword");
+		com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getEquipment(player).setStackInSlot(
+				com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX,
+				new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.titration_bandolier.get()));
 		player.teleportTo(player.serverLevel(), 0.5, 151.0, 3.5, 180f, 10f);
 		player.getAbilities().flying = true;
 		player.onUpdateAbilities();
@@ -135,6 +141,7 @@ public final class VanityMirrorClientReview {
 	private static void frame(ServerPlayer player, Shot shot) {
 		if (player == null) return;
 		run(player, shot.dark() ? "time set midnight" : "time set noon");
+		if (shot.name().startsWith("10")) run(player, "item replace entity @s armor.chest with minecraft:air");
 		player.teleportTo(player.serverLevel(), shot.x(), shot.y(), shot.z(), shot.yaw(), shot.pitch());
 	}
 

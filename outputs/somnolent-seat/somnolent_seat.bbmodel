@@ -1,0 +1,4030 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "Somnolent Seat",
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Left front iron shoe",
+      "type": "cube",
+      "uuid": "4cf2a5b3-e628-502e-bb97-a802f0197103",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        1,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            52,
+            4,
+            53
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            62,
+            52,
+            65,
+            53
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            96,
+            52,
+            99,
+            53
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            101,
+            52,
+            104,
+            53
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            64,
+            37,
+            67,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            69,
+            37,
+            72,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front carved stem",
+      "type": "cube",
+      "uuid": "7d074883-3f95-5f7a-8c0d-02fcef256ad8",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        1,
+        3
+      ],
+      "to": [
+        4,
+        4,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            27,
+            36,
+            29,
+            39
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            125,
+            39,
+            127,
+            42
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            70,
+            42,
+            72,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            74,
+            42,
+            76,
+            45
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            99,
+            58,
+            101,
+            60
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            103,
+            58,
+            105,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front carved shoulder",
+      "type": "cube",
+      "uuid": "a2392cc6-9960-5a12-95e8-c8fe95a2920a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        4,
+        3
+      ],
+      "to": [
+        4,
+        6,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            78,
+            42,
+            81,
+            44
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            107,
+            58,
+            109,
+            60
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            83,
+            42,
+            86,
+            44
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            111,
+            58,
+            113,
+            60
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            88,
+            42,
+            91,
+            44
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            93,
+            42,
+            96,
+            44
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front seating block",
+      "type": "cube",
+      "uuid": "e816fbca-f088-5a4c-81dd-e48457c7f34f",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        6,
+        2
+      ],
+      "to": [
+        4,
+        7,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            6,
+            53,
+            9,
+            54
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            28,
+            53,
+            31,
+            54
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            44,
+            53,
+            47,
+            54
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            121,
+            53,
+            124,
+            54
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            74,
+            37,
+            77,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            79,
+            37,
+            82,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear iron shoe",
+      "type": "cube",
+      "uuid": "e74d2732-fb3e-57b9-b2c7-b09ea6b0d86c",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        0,
+        11
+      ],
+      "to": [
+        4,
+        1,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            33,
+            54,
+            36,
+            55
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            38,
+            54,
+            41,
+            55
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            49,
+            54,
+            52,
+            55
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            55,
+            4,
+            56
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            84,
+            37,
+            87,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            89,
+            37,
+            92,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear carved stem",
+      "type": "cube",
+      "uuid": "88d2abdc-b099-5e19-a03d-d30e07359d37",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        1,
+        11
+      ],
+      "to": [
+        4,
+        4,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            98,
+            42,
+            100,
+            45
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            102,
+            42,
+            104,
+            45
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            106,
+            42,
+            108,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            110,
+            42,
+            112,
+            45
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            115,
+            58,
+            117,
+            60
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            6,
+            59,
+            8,
+            61
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear carved shoulder",
+      "type": "cube",
+      "uuid": "7911fcbe-befe-5d81-a222-bc07e271a56d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        4,
+        11
+      ],
+      "to": [
+        4,
+        6,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            114,
+            43,
+            117,
+            45
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            16,
+            59,
+            18,
+            61
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            119,
+            43,
+            122,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            20,
+            59,
+            22,
+            61
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            44,
+            4,
+            46
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            6,
+            44,
+            9,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear seating block",
+      "type": "cube",
+      "uuid": "75b7198e-52f6-5e8b-82b8-fb16866ec903",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        6,
+        11
+      ],
+      "to": [
+        4,
+        7,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            11,
+            55,
+            14,
+            56
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            54,
+            55,
+            57,
+            56
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            59,
+            55,
+            62,
+            56
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            64,
+            55,
+            67,
+            56
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            94,
+            37,
+            97,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            99,
+            37,
+            102,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left recessed side stretcher",
+      "type": "cube",
+      "uuid": "c5b67f1c-6139-546f-9b1a-1ca3cb14f357",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        4,
+        5
+      ],
+      "to": [
+        4,
+        5,
+        11
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            91,
+            18,
+            93,
+            19
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            82,
+            30,
+            88,
+            31
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            14,
+            63,
+            16,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            115,
+            35,
+            121,
+            36
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            86,
+            22,
+            88,
+            28
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            125,
+            31,
+            127,
+            37
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front iron shoe",
+      "type": "cube",
+      "uuid": "59ca4610-4c93-57dc-bfac-37ca7df8a112",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        1,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            69,
+            55,
+            72,
+            56
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            74,
+            55,
+            77,
+            56
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            91,
+            55,
+            94,
+            56
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            96,
+            55,
+            99,
+            56
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            104,
+            37,
+            107,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            115,
+            38,
+            118,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front carved stem",
+      "type": "cube",
+      "uuid": "90b0673b-4fd0-583c-9068-d5bc763d0266",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        1,
+        3
+      ],
+      "to": [
+        14,
+        4,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            31,
+            43,
+            33,
+            46
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            11,
+            44,
+            13,
+            47
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            124,
+            44,
+            126,
+            47
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            40,
+            45,
+            42,
+            48
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            24,
+            59,
+            26,
+            61
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            41,
+            59,
+            43,
+            61
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front carved shoulder",
+      "type": "cube",
+      "uuid": "cfc7f64e-9c58-5ea1-9f92-a1d947f8bf9b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        4,
+        3
+      ],
+      "to": [
+        15,
+        6,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            44,
+            45,
+            47,
+            47
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            78,
+            59,
+            80,
+            61
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            49,
+            45,
+            52,
+            47
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            82,
+            59,
+            84,
+            61
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            54,
+            45,
+            57,
+            47
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            35,
+            46,
+            38,
+            48
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front seating block",
+      "type": "cube",
+      "uuid": "d5232ecf-0fb3-599f-9bd5-bca55d0e4927",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        6,
+        2
+      ],
+      "to": [
+        15,
+        7,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            101,
+            55,
+            104,
+            56
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            106,
+            55,
+            109,
+            56
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            111,
+            55,
+            114,
+            56
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            116,
+            55,
+            119,
+            56
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            120,
+            38,
+            123,
+            41
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1,
+            39,
+            4,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear iron shoe",
+      "type": "cube",
+      "uuid": "f52c37ff-4c7b-590f-b051-e1567bbdf00d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        0,
+        11
+      ],
+      "to": [
+        15,
+        1,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            6,
+            56,
+            9,
+            57
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            16,
+            56,
+            19,
+            57
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            21,
+            56,
+            24,
+            57
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            26,
+            56,
+            29,
+            57
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            6,
+            39,
+            9,
+            42
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11,
+            39,
+            14,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear carved stem",
+      "type": "cube",
+      "uuid": "5e1f69a6-5270-5240-93b4-74b8b67bc09a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        1,
+        11
+      ],
+      "to": [
+        14,
+        4,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            78,
+            46,
+            80,
+            49
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            82,
+            46,
+            84,
+            49
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            86,
+            46,
+            88,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            90,
+            46,
+            92,
+            49
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            119,
+            59,
+            121,
+            61
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            123,
+            59,
+            125,
+            61
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear carved shoulder",
+      "type": "cube",
+      "uuid": "79fad008-2e07-5637-9a96-06f96a4a8b06",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        4,
+        11
+      ],
+      "to": [
+        15,
+        6,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            15,
+            47,
+            18,
+            49
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            28,
+            60,
+            30,
+            62
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            20,
+            47,
+            23,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            32,
+            60,
+            34,
+            62
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            25,
+            47,
+            28,
+            49
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            59,
+            47,
+            62,
+            49
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear seating block",
+      "type": "cube",
+      "uuid": "11644894-2261-535b-9dd5-d532d89ee537",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        6,
+        11
+      ],
+      "to": [
+        15,
+        7,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            43,
+            56,
+            46,
+            57
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            79,
+            56,
+            82,
+            57
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            84,
+            56,
+            87,
+            57
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            121,
+            56,
+            124,
+            57
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            40,
+            40,
+            43,
+            43
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            45,
+            40,
+            48,
+            43
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right recessed side stretcher",
+      "type": "cube",
+      "uuid": "e4ebdcf2-8277-564a-a009-39fec3ff413e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        4,
+        5
+      ],
+      "to": [
+        14,
+        5,
+        11
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            18,
+            63,
+            20,
+            64
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1,
+            36,
+            7,
+            37
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            22,
+            63,
+            24,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            9,
+            36,
+            15,
+            37
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            111,
+            34,
+            113,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            31,
+            35,
+            33,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bloodwood seat frame",
+      "type": "cube",
+      "uuid": "ed51616e-39ca-55bf-aef5-228eead2bfbe",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        7,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            95,
+            17,
+            109,
+            19
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            111,
+            17,
+            125,
+            19
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            31,
+            18,
+            45,
+            20
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            47,
+            18,
+            61,
+            20
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            95,
+            1,
+            109,
+            15
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            111,
+            1,
+            125,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "Undercut seat apron",
+      "type": "cube",
+      "uuid": "4fabbe6c-a009-54eb-9ad3-ec11e9435dfd",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        6,
+        1
+      ],
+      "to": [
+        12,
+        7,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            31,
+            32,
+            39,
+            33
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            40,
+            63,
+            42,
+            64
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            41,
+            34,
+            49,
+            35
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            77,
+            63,
+            79,
+            64
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            62,
+            30,
+            70,
+            32
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            72,
+            30,
+            80,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "name": "Burgundy seat cushion",
+      "type": "cube",
+      "uuid": "ba270f80-6fea-5937-9c43-63d84ffd4da9",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        8.5,
+        2
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            115,
+            28,
+            125,
+            29
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            115,
+            21,
+            126,
+            22
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            1,
+            29,
+            11,
+            30
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            29,
+            22,
+            40,
+            23
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            91,
+            21,
+            101,
+            32
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            103,
+            21,
+            113,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apron iron clasp",
+      "type": "cube",
+      "uuid": "688319c6-35d7-547f-82b4-e659d8c7d48d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7,
+        7,
+        0
+      ],
+      "to": [
+        9,
+        8,
+        1
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            81,
+            63,
+            83,
+            64
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            126,
+            67,
+            127,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            118,
+            63,
+            120,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            8,
+            68,
+            9,
+            69
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            122,
+            63,
+            124,
+            64
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            26,
+            64,
+            28,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left arm post foot",
+      "type": "cube",
+      "uuid": "08bf4068-f7dd-5133-ab5f-94a1380e38a3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        9,
+        3
+      ],
+      "to": [
+        3,
+        10,
+        6
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            30,
+            64,
+            32,
+            65
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            31,
+            57,
+            34,
+            58
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            34,
+            64,
+            36,
+            65
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            36,
+            57,
+            39,
+            58
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            94,
+            46,
+            96,
+            49
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            64,
+            47,
+            66,
+            50
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left narrow arm post",
+      "type": "cube",
+      "uuid": "7f727b34-38a5-55f5-a512-6a0d2bae8263",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        10,
+        4
+      ],
+      "to": [
+        3,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            126,
+            49,
+            127,
+            51
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            36,
+            60,
+            38,
+            62
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            126,
+            53,
+            127,
+            55
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            45,
+            60,
+            47,
+            62
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            126,
+            63,
+            127,
+            65
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            44,
+            64,
+            45,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left arm post collar",
+      "type": "cube",
+      "uuid": "881d9de3-1ce6-59a1-81a3-b3b6d4b303b4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        12,
+        3
+      ],
+      "to": [
+        4,
+        13,
+        7
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            48,
+            57,
+            51,
+            58
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            40,
+            37,
+            44,
+            38
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            1,
+            58,
+            4,
+            59
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            46,
+            37,
+            50,
+            38
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            37,
+            25,
+            40,
+            29
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            35,
+            35,
+            38,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left arm rail",
+      "type": "cube",
+      "uuid": "2b8aa94e-b875-5ab3-b366-8a15f707b03a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        13,
+        2
+      ],
+      "to": [
+        4,
+        15,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            68,
+            47,
+            71,
+            49
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            62,
+            22,
+            72,
+            24
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            73,
+            47,
+            76,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            74,
+            22,
+            84,
+            24
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            42,
+            22,
+            45,
+            32
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            47,
+            22,
+            50,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left arm tail tenon",
+      "type": "cube",
+      "uuid": "d2430248-85c1-5cb3-8a6f-295e6d54380f",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        13,
+        12
+      ],
+      "to": [
+        3,
+        15,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            49,
+            60,
+            51,
+            62
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            47,
+            64,
+            48,
+            66
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            1,
+            61,
+            3,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            50,
+            64,
+            51,
+            66
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            65,
+            3,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            9,
+            65,
+            11,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left arm nose",
+      "type": "cube",
+      "uuid": "e81719f8-1e82-5d25-8383-daaa71a82520",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        12,
+        0
+      ],
+      "to": [
+        4,
+        15,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            50,
+            40,
+            53,
+            43
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            98,
+            47,
+            100,
+            50
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            55,
+            40,
+            58,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            102,
+            47,
+            104,
+            50
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            106,
+            47,
+            109,
+            49
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            111,
+            47,
+            114,
+            49
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left iron handrest cap",
+      "type": "cube",
+      "uuid": "e2d880ed-4d18-5fb9-9581-5dd5778fbb3e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        13,
+        -1
+      ],
+      "to": [
+        4,
+        15,
+        0
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            116,
+            47,
+            119,
+            49
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            53,
+            65,
+            54,
+            67
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            1,
+            48,
+            4,
+            50
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            56,
+            65,
+            57,
+            67
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            11,
+            58,
+            14,
+            59
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            53,
+            58,
+            56,
+            59
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right arm post foot",
+      "type": "cube",
+      "uuid": "f5125ba6-e447-51bc-af93-65763d424a6d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        9,
+        3
+      ],
+      "to": [
+        15,
+        10,
+        6
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            59,
+            65,
+            61,
+            66
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            58,
+            58,
+            61,
+            59
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            63,
+            65,
+            65,
+            66
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            63,
+            58,
+            66,
+            59
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            6,
+            48,
+            8,
+            51
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            30,
+            48,
+            32,
+            51
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right narrow arm post",
+      "type": "cube",
+      "uuid": "ce9b2f1c-4abe-55e2-924d-ac741c481eff",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        10,
+        4
+      ],
+      "to": [
+        14,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            67,
+            65,
+            68,
+            67
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            10,
+            61,
+            12,
+            63
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            70,
+            65,
+            71,
+            67
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            53,
+            61,
+            55,
+            63
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73,
+            65,
+            74,
+            67
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            85,
+            65,
+            86,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right arm post collar",
+      "type": "cube",
+      "uuid": "f887f29f-daeb-5c4c-8cbd-1aa9c3a73d96",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        12,
+        3
+      ],
+      "to": [
+        15,
+        13,
+        7
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            68,
+            58,
+            71,
+            59
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            52,
+            37,
+            56,
+            38
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            73,
+            58,
+            76,
+            59
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            58,
+            37,
+            62,
+            38
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            17,
+            36,
+            20,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            22,
+            36,
+            25,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right arm rail",
+      "type": "cube",
+      "uuid": "406c37d2-80de-5322-a1fa-f02d20ad67f9",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        13,
+        2
+      ],
+      "to": [
+        15,
+        15,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            10,
+            49,
+            13,
+            51
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            115,
+            24,
+            125,
+            26
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            44,
+            49,
+            47,
+            51
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            25,
+            11,
+            27
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            52,
+            22,
+            55,
+            32
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            57,
+            22,
+            60,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right arm tail tenon",
+      "type": "cube",
+      "uuid": "3d253749-7168-5646-893e-f1a78b768e37",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        13,
+        12
+      ],
+      "to": [
+        15,
+        15,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            57,
+            61,
+            59,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            88,
+            65,
+            89,
+            67
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            61,
+            61,
+            63,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            91,
+            65,
+            92,
+            67
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            94,
+            65,
+            96,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            13,
+            66,
+            15,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right arm nose",
+      "type": "cube",
+      "uuid": "0ec90e3f-e98b-5bd3-a9dd-24b84cb6e3b3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        12,
+        0
+      ],
+      "to": [
+        15,
+        15,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            35,
+            41,
+            38,
+            44
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49,
+            49,
+            51,
+            52
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            16,
+            42,
+            19,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            53,
+            49,
+            55,
+            52
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121,
+            49,
+            124,
+            51
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            34,
+            50,
+            37,
+            52
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right iron handrest cap",
+      "type": "cube",
+      "uuid": "1e6ec431-5241-523b-94ec-b7ebbe722deb",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        13,
+        -1
+      ],
+      "to": [
+        15,
+        15,
+        0
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            39,
+            50,
+            42,
+            52
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            17,
+            66,
+            18,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            15,
+            51,
+            18,
+            53
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            20,
+            66,
+            21,
+            68
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            89,
+            58,
+            92,
+            59
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            94,
+            58,
+            97,
+            59
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left lower upright",
+      "type": "cube",
+      "uuid": "a27e02e6-d200-568b-8c1b-216dc617a4a4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        9,
+        13
+      ],
+      "to": [
+        4,
+        12,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            21,
+            42,
+            24,
+            45
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            20,
+            51,
+            22,
+            54
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            26,
+            42,
+            29,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            24,
+            51,
+            26,
+            54
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            57,
+            51,
+            60,
+            53
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            68,
+            51,
+            71,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left tall upright",
+      "type": "cube",
+      "uuid": "83c74574-dc5c-5312-b977-38fa71bb3f6e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        12,
+        13
+      ],
+      "to": [
+        4,
+        27,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            51,
+            1,
+            54,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            71,
+            1,
+            73,
+            16
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            56,
+            1,
+            59,
+            16
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            75,
+            1,
+            77,
+            16
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73,
+            51,
+            76,
+            53
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            78,
+            51,
+            81,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left backrest iron heel",
+      "type": "cube",
+      "uuid": "6e7e4c78-78bd-5533-9493-c52f153409ce",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        11,
+        12
+      ],
+      "to": [
+        3,
+        13,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            65,
+            61,
+            67,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            23,
+            66,
+            24,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            69,
+            61,
+            71,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            38,
+            66,
+            39,
+            68
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            76,
+            66,
+            78,
+            67
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            80,
+            66,
+            82,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left crown shoulder binding",
+      "type": "cube",
+      "uuid": "9e8c9d4b-463d-5eaf-b06f-fe0e3271a13f",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        26,
+        12
+      ],
+      "to": [
+        3,
+        28,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            73,
+            61,
+            75,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            41,
+            66,
+            42,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            86,
+            61,
+            88,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            98,
+            66,
+            99,
+            68
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            101,
+            66,
+            103,
+            67
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            105,
+            66,
+            107,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right lower upright",
+      "type": "cube",
+      "uuid": "a579a789-2371-5f8b-bacf-1bab6bfddd65",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        9,
+        13
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            60,
+            42,
+            63,
+            45
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            83,
+            51,
+            85,
+            54
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            65,
+            42,
+            68,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            87,
+            51,
+            89,
+            54
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            91,
+            51,
+            94,
+            53
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            106,
+            51,
+            109,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right tall upright",
+      "type": "cube",
+      "uuid": "21f0974c-4543-540f-a3df-05b91e14193a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        12,
+        13
+      ],
+      "to": [
+        15,
+        27,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            61,
+            1,
+            64,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            79,
+            1,
+            81,
+            16
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            66,
+            1,
+            69,
+            16
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            83,
+            1,
+            85,
+            16
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            111,
+            51,
+            114,
+            53
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            116,
+            51,
+            119,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right backrest iron heel",
+      "type": "cube",
+      "uuid": "2e4cb1bc-0bbf-5b85-9699-3d7c0bd7ffd2",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        11,
+        12
+      ],
+      "to": [
+        15,
+        13,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            90,
+            61,
+            92,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            109,
+            66,
+            110,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            94,
+            61,
+            96,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            112,
+            66,
+            113,
+            68
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            115,
+            66,
+            117,
+            67
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            119,
+            66,
+            121,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right crown shoulder binding",
+      "type": "cube",
+      "uuid": "a4a6048a-0209-5bae-9017-ac5c8d45ddf2",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        26,
+        12
+      ],
+      "to": [
+        15,
+        28,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            98,
+            62,
+            100,
+            64
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            123,
+            66,
+            124,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            102,
+            62,
+            104,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            5,
+            67,
+            6,
+            69
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            26,
+            67,
+            28,
+            68
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            30,
+            67,
+            32,
+            68
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lower cross rail",
+      "type": "cube",
+      "uuid": "b2b35148-8309-5094-a49f-f8d6bbdf32a5",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        11,
+        14
+      ],
+      "to": [
+        12,
+        12,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            51,
+            34,
+            59,
+            35
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            44,
+            68,
+            45,
+            69
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            61,
+            34,
+            69,
+            35
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            47,
+            68,
+            48,
+            69
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            71,
+            34,
+            79,
+            35
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            81,
+            34,
+            89,
+            35
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recessed bloodwood back panel",
+      "type": "cube",
+      "uuid": "8dc3eb69-6cc4-57fb-a759-d5f70ebee297",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        12,
+        13
+      ],
+      "to": [
+        12,
+        27,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            31,
+            1,
+            39,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            87,
+            1,
+            89,
+            16
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            41,
+            1,
+            49,
+            16
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            91,
+            1,
+            93,
+            16
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            115,
+            31,
+            123,
+            33
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1,
+            32,
+            9,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stepped crown shoulders",
+      "type": "cube",
+      "uuid": "8be279d7-d016-5417-a402-03e5419d8560",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        27,
+        13
+      ],
+      "to": [
+        14,
+        29,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            63,
+            18,
+            75,
+            20
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            106,
+            62,
+            108,
+            64
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            77,
+            18,
+            89,
+            20
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            110,
+            62,
+            112,
+            64
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            21,
+            13,
+            23
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            15,
+            21,
+            27,
+            23
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stepped crown head",
+      "type": "cube",
+      "uuid": "88783cdd-7121-58d3-b3f9-6824dd291d5d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        29,
+        13
+      ],
+      "to": [
+        13,
+        31,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            13,
+            25,
+            23,
+            27
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            114,
+            62,
+            116,
+            64
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            25,
+            25,
+            35,
+            27
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            5,
+            63,
+            7,
+            65
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            62,
+            26,
+            72,
+            28
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            74,
+            26,
+            84,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "name": "Iron crown cap",
+      "type": "cube",
+      "uuid": "fa8634fa-24e3-5be8-9c5c-7f16e7a538e8",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        31,
+        13
+      ],
+      "to": [
+        12,
+        32,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            91,
+            34,
+            99,
+            35
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            34,
+            67,
+            36,
+            68
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            101,
+            34,
+            109,
+            35
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            68,
+            3,
+            69
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            11,
+            32,
+            19,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            21,
+            32,
+            29,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stitched high-back upholstery",
+      "type": "cube",
+      "uuid": "b51570e5-6497-5e99-ad2b-36c1b2acafd0",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        13,
+        12
+      ],
+      "to": [
+        13,
+        31,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            1,
+            11,
+            19
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            25,
+            1,
+            26,
+            19
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            13,
+            1,
+            23,
+            19
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            28,
+            1,
+            29,
+            19
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            13,
+            29,
+            23,
+            30
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            25,
+            29,
+            35,
+            30
+          ]
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Bloodwood legs and iron shoes",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "5b14451f-ef22-53de-b86e-5d2f9ad0f8c3",
+      "isOpen": false,
+      "children": [
+        "4cf2a5b3-e628-502e-bb97-a802f0197103",
+        "7d074883-3f95-5f7a-8c0d-02fcef256ad8",
+        "a2392cc6-9960-5a12-95e8-c8fe95a2920a",
+        "e816fbca-f088-5a4c-81dd-e48457c7f34f",
+        "e74d2732-fb3e-57b9-b2c7-b09ea6b0d86c",
+        "88d2abdc-b099-5e19-a03d-d30e07359d37",
+        "7911fcbe-befe-5d81-a222-bc07e271a56d",
+        "75b7198e-52f6-5e8b-82b8-fb16866ec903",
+        "c5b67f1c-6139-546f-9b1a-1ca3cb14f357",
+        "59ca4610-4c93-57dc-bfac-37ca7df8a112",
+        "90b0673b-4fd0-583c-9068-d5bc763d0266",
+        "cfc7f64e-9c58-5ea1-9f92-a1d947f8bf9b",
+        "d5232ecf-0fb3-599f-9bd5-bca55d0e4927",
+        "f52c37ff-4c7b-590f-b051-e1567bbdf00d",
+        "5e1f69a6-5270-5240-93b4-74b8b67bc09a",
+        "79fad008-2e07-5637-9a96-06f96a4a8b06",
+        "11644894-2261-535b-9dd5-d532d89ee537",
+        "e4ebdcf2-8277-564a-a009-39fec3ff413e"
+      ]
+    },
+    {
+      "name": "Seat frame and cushion",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "feb1d3c8-bf49-5491-bed0-c9605f5579f4",
+      "isOpen": false,
+      "children": [
+        "ed51616e-39ca-55bf-aef5-228eead2bfbe",
+        "4fabbe6c-a009-54eb-9ad3-ec11e9435dfd",
+        "ba270f80-6fea-5937-9c43-63d84ffd4da9",
+        "688319c6-35d7-547f-82b4-e659d8c7d48d"
+      ]
+    },
+    {
+      "name": "Carved arms and iron caps",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "8b961ced-cf9e-5aa0-a1f2-851996051f7e",
+      "isOpen": false,
+      "children": [
+        "08bf4068-f7dd-5133-ab5f-94a1380e38a3",
+        "7f727b34-38a5-55f5-a512-6a0d2bae8263",
+        "881d9de3-1ce6-59a1-81a3-b3b6d4b303b4",
+        "2b8aa94e-b875-5ab3-b366-8a15f707b03a",
+        "d2430248-85c1-5cb3-8a6f-295e6d54380f",
+        "e81719f8-1e82-5d25-8383-daaa71a82520",
+        "e2d880ed-4d18-5fb9-9581-5dd5778fbb3e",
+        "f5125ba6-e447-51bc-af93-65763d424a6d",
+        "ce9b2f1c-4abe-55e2-924d-ac741c481eff",
+        "f887f29f-daeb-5c4c-8cbd-1aa9c3a73d96",
+        "406c37d2-80de-5322-a1fa-f02d20ad67f9",
+        "3d253749-7168-5646-893e-f1a78b768e37",
+        "0ec90e3f-e98b-5bd3-a9dd-24b84cb6e3b3",
+        "1e6ec431-5241-523b-94ec-b7ebbe722deb"
+      ]
+    },
+    {
+      "name": "High back and crown",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "fc83941d-ca4f-534b-a1bd-0ce72de5f2bc",
+      "isOpen": false,
+      "children": [
+        "a27e02e6-d200-568b-8c1b-216dc617a4a4",
+        "83c74574-dc5c-5312-b977-38fa71bb3f6e",
+        "6e7e4c78-78bd-5533-9493-c52f153409ce",
+        "9e8c9d4b-463d-5eaf-b06f-fe0e3271a13f",
+        "a579a789-2371-5f8b-bacf-1bab6bfddd65",
+        "21f0974c-4543-540f-a3df-05b91e14193a",
+        "2e4cb1bc-0bbf-5b85-9699-3d7c0bd7ffd2",
+        "a4a6048a-0209-5bae-9017-ac5c8d45ddf2",
+        "b2b35148-8309-5094-a49f-f8d6bbdf32a5",
+        "8dc3eb69-6cc4-57fb-a759-d5f70ebee297",
+        "8be279d7-d016-5417-a402-03e5419d8560",
+        "88783cdd-7121-58d3-b3f9-6824dd291d5d",
+        "fa8634fa-24e3-5be8-9c5c-7f16e7a538e8",
+        "b51570e5-6497-5e99-ad2b-36c1b2acafd0"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "somnolent_seat.png",
+      "relative_path": "somnolent_seat.png",
+      "id": "0",
+      "uuid": "53548bb0-96f1-519d-96ca-d2cd61c17523",
+      "mode": "bitmap",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "saved": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAYGElEQVR42u1dWWwbZ37/DWc45FAkJdGiJEuWFNtS5PuI13HsxOvdLDZJN0GbLlB0DzT7UPShDwVa9HhZYPuwD31Y9K1AgD61Brr1Q4EeSHaTzcZJ1hvFlhPXtjaOZSmSddMiRUnkkMNjyOnDfN9oLpGj03Tz/QBB5Mw3w/lm/vfxDfdP517SAOCtqTEAwGt9A+t+No/bKjKtYdftUamp9nFKznW7GtaPO8BpWGndY9nXsryECY0DALxOtt3lNIxXNMu4fp7DCTIOpnFmeN3/m0rt+bc2SZbvyzml7pipVMq4P4cVGQCwEGnCeEVDOBxGfDWNQ0IA99Uiks0xpNNpfKtcxkI0jFP+ACqyjPbWVgDAn334PgcAPjB8pSFQjj4ZjRkb3T5vF+fvFBRF56CS6MeBqSnLvkRIglIqAwCy0ag+PruKoo2bFU5DNtJs3ZZdtXz3vL9S3tH5jlX18/OKglWliP5gAF2yAiVQxT1NQ1hRUKlU8KBahqAoSOUU3FeL4JdUKwHYT3xzfhYA0ClJxuezXftwJ5Pe1gms5vIb2l4Pl0JB/WGLfoR43rH/oqpPfJI884EqAJ9VfA9U1/abt5nhdf9MKlnzemdS9efkNobenz8MigCA96QmQCmis1LFAx44zXHoU2QshcNoa2sDEnPoLlcw5ucx5Q8iJIWsBEB1OwB0t4XxX3fvo1OSkCAc9fqJQ7g+NrXtNkBzU2hdvZ9Rcg5CaG4KuY4zoOlPYk7wO35rTvCjE/p8Fnid5hWfiz73aVjhrTyh2JSk1/3m+W0EdI4zqSR62uLr2jzxkNU+UPN58GIAsNI0HgoBHBXFdSWSRQXcnJ/F6ycOWQZQgmh0FfAZEe2yLAPBgGWfLMvG/iDZNqFxgM2Am9A4xGznnbARyUb37xQ+IgQvywpisRhQKOhGLQ98uymKdD6Pu0oOdiESDAZrq4C5lIyZ5SUkFAVnu/YBAHpa9+yoCvAi9ldz+ZrjSuWS/gBiMVyqWE3wuXAY6XTa2F8LhUJhW/bLm1Rl5jnWUiOdkk7k4XAYZzIZzIcklPJ5QAogVSjgd0HR8HLGfRxOqDrBr9glgFkFJJRZ4+FTe6BTkjCzvLTtKuBEX6+re+PZjVRy6GtrM75/ujBvfE5ms9bBLS27LpF62uKe3dnVXN4y3k3s2+/PgWLeoeZEUcQg78cdXxFJqQmQZfTzHC5xPlzlNAxUgdmKWtsL6Gndg4SyZvzNLC89EV6AwRlKDre5qmNb2vRZN9KLGBCsqqKiFsArVrVQKRct373uL/pDOzrPvEnKXRMExIJBpNNpTLe2YN/KCnglh3ulEk4Eg7haKuiqyqfhiM1GcKiAt6bG0OGXjM8no7EdUQFTqZSnAI/Xc4iiaHzeV7RS+YIYMPZ/K6QHoBaLZfABKwGcKpfRHrIGqBaLVuPJ6/4rmeyGDOJ687fv/7y93QhyAdya6mlpRWwpje5yBeVqGWq0HQlVRVWWAZ6DkMmsrwKAJctOKhV2QgXUs4I3GgnsK+jbu0UJ0wErXfeWKyiXdLX2ITEQKwE/TtnOMRLwgye2hMHhAatX4XU/1eV2VUD1ulkF1osETqVS6Gtrs4wJyTqBzUlNQH5NHfDTD1EtFLAQaUKvAowWFEDwo1QqIRGLAbb75xoIckOjqwBO0B+6TxTBa9Y4gI/jwZHAyVI4YnCOUq06zkP3m8PIm9qfWt7R+Q4GdeKYU1WEQiHEV9M4IwhAuYLpgIBs6x7szcjoUiuolEtYT34LbhvPdu0zgkC74QVsRyDoBPHH58M8EoLV1eHVMnpKus6cfaQbi4nmGHjVKr4TYhPij+at25qtjOF1f6qOJX93anpDgaC7Oev4lp4ui42zt6giEYtgTvAjn88jBmA26MdTxFXt6upCoVBwBK4sKoA+dKr7dc9AAbC0a4GgmVRy3SBKLWvZp1Vr/p6P+L9Pk4hg0oWbUSjgaVsSx/74vO5PbzIQ5MUjAIDJsj6PbrWMznIF18JhxMIRoFBAKBTCHjmL9qKKKldCn6aCWiTVYrG+CqBG4JOkAub8uthPCH7s91sF2ySAil/XzQMuYWILodgMw03vr2q7NvdqoQCEwygUCggGg2hZXkIXx2MmojPW0/kyHspZzAl+PODrqACz+Kcu4W4HgmqpgfVEaqWz3fi833bvJwEkqJQxcdT8vFWcx2IxjNXJj3rdv5rNe5aAjxOOQJBZ/FOXcDe9gK8KBrv36i7ryirGfMCLou6vj4ckFMK6UXdECuNtTjKifYmQhANFXZLNRiNrx7e34S/o8bkcuFgbxNU0TklRvF0qYTXWhjOZDCS/gAMRPSj2lpsK6JQkS/Dntb6BHQsEfbddj+JNBER05hV8Fo1ClmW8Koq4p8hINscgk0gWvTkDVWC2pdmYuOV4SVo7Pp+1HP+n5uM7OnUOLavo7u5GOp3GESmAHo6HurqKL/r6EHk0j15OF45iSUHSZOitSmvqMb6axgtl3ZCc1lRkO7pwIJOB0NwMSZJwTykaoefSYrIhCVEwW/pvTY3hTiZtVAKZPzNsLyZIfUK6qOCExuEdtYLRgm6gdZcKeLpQwu1KFatKEb1aFYqiYNzvh1LVrcylLR5f0w3cDXxOLmSurKJZURDjgLlMFrelAI4VSihVUkhWNIwAKAUrOFoq4y6nYaWk687VLR5PI2eKomBSklAql9CuKAjMz2JPNofxSJPBwfmlJYRCVp2dz+ehhEK4TSTI3mwOpcosFEXBYkjCnOCHoihGoQrfoIQotPTqxtM/5xdx5tgAuh4t4lFlFanuOMLhMP5FXsFTHVEIgSAGqsB9VacyXtSt3Y3UowHAj+/c4gDgu117tK8Sx/8guteiSl+L7sVbU2MoAujoG8DNqTH0mGsvk2NAtoiDAPLyEiYAtK7kQU1LiURtiwBuEs/ta6bfm4UPLQUVF8ADyTxyAA7l1qqXftRzRPvXmXvcrkuAH/WQdERSn8ohADkAkVxev9iialw8ndBUPIprxOftJ5m+eeLDHwCwHA8iAOBgvB1FAB8XCng+ncYxHpho0Ysgb5KCEElWkFFyBkcejLYCqoY8BFzTODSrGpJSCFA1xP0ikJURAYCsbHW9cnm0ihJao60oArgraYCqIRnSK3R4FI3jh74Y4f6EFN82rA0giiImyypkXn8o+yslJAGUSiX0lFUsBICmQACniNEzTETbRurRAGBPwwrDnUWj1l4KT8LNo4Edc0CHq3NMvYDNTqJeODuhKLiTWcu63slsPes6FuY3FFkd+mKEAwBhmgQsRAClvII5APfSKfS0xRHM5tHlD+KGWgGyeUzDWZUjAhiZmccIAJRUUqakj3kI4JUmERqAxVAIsVgMU8T46lbLaE8vwxcMGi4UAOwlBQuTZdXI3dMctjmg4+ZWyQLvCOhMp1K7TgD0hpvvlT3eYo62Po6s6xMlAUYLJA1KEh32C6c3mm+OwEt62RxfpwWoPW1xIwZfLzfvNV5fTwUAevU1lQqPo/ZS2EopF0y57IySs9xsmsseX9Gt1WeWl7FYUbFMHqIWi2G1WsZTFT/uVzXEiE2x3+93cDstZOxcXsJEDeFPiz46ldxah85jJNyNhnt3IuT+xEkAN24/Q6pYEiEJIAEQNz3r89FAvQaVVAHPjH2563F4c60iAAy5qAA7929VBQzIpgCPvFb104EAIDv71IYoAQzIbk1sASBpPolZ0T5yjO6gY0w/TI9fLiuGPYD5JbQCaAWAVAYqgHGU0E2+A8DSycMObjc3etAGj09cHmIvKfM2N3g0StKlUQtvnggbYCIgOho8XNUTEftuDR617AL6naot+t+tTMuNw6kNEJWaMJNKYllS6toGj8qK0YDzqKygwy8xFQAA77z7C4eSH3j+omZv8FhdmnIcezcScjR4uKmKjZagbwfstZedkv7AzZ+3ogLMbmAtI5US7/ef6tAAQPB6YP/ZFzxdyPWhIZs28buO+35ct9jfLpWMtuwYx6Glt10br2j4Jqnx+9mNIe4S53M0eLgZo5qpVp7G+um4zfQe7IQKMLfdN0Li7YlQAY0OGlSh+Hz6y4a9Vns5Pnfh8HHNiwSoRNo8/cBy2psOW08CfIgqzBLgFwuPNuRyURG3nv5GnQUbplwCR179/u2QoF4xfvO3W4pTUNX42CTAA9LF21ZUsaICv4nHjDJrn8+Hj6pVDN+8zh3tPagxGYMN9VVQY9TcXUyllJnhLQQQlZosBpOdalpVxbVtOdrbY+jci7kc0BLELzXNseTKf3McezrYuXyDV3fXfpzQKLqoM0lyAIIfiqJf5F+f/ppBrdOaainNAvSSrF57Rpt0zKgexiePn3VcV2phyLGta38fCiAl2HkFCAbQTEq9rqprbWhn+gYtx7WbjOKUyTj+m069Lu/nPG8YtYPEFufFAO4peub01Onzjmu5fPlNDgBeeeY5bTOtdXZC2TIB0MpacwJmNa0XHkzGYlBIy1agRb9hfhLq9auardPFb+l0AQCUy4zVPSJV9pH/xPYRw0A8hihiKBQK+LFwSgOAD1RbSRjNoImREI4LbQA0iIeeQft67p0YxkRGAeDDg/E73InjpzzpaJVwCv1vdw7NS6/QLCAEcUdv2uj9+9hsOnqOhKwVU9ZyVPFmrhjt66a29cG8zvXviZJRRlbr+pwc7229L1+slfBWeXskgFsCZqGry7ALaCtSsk59v7nVCbZmjwmNQyikB4Au5vSJ31eL4MUA5gB0lytGrsC+RIwhtgH84+3bFkPk3LPf9PTE9ruko+lDop05AJCQvN0z2r5ubluPRyLYTL6BejsG52+wPkJoJevGKYqCfeRk1zxyxoZ85U9+a7n5dmv0IGmnTsRiKJJrkmyNlwxbV880YRYgBMFd+rrOBQVSRwcAH8e6PPn3Bw52w37seyR1GwqF0G1rvpwz5/Nlqwj7JlFFH8diRvqXdt7qEkC3C5rTKcc2KoITUpOzLcwkoiWafZOaDOMLpq4gOm5yHXFK7ZcMyU7GYjH8wLYcjdmwO9PR7ixuIcvImY1HKk0MYzWu+/D0PBXbb/A8b1nu5q23/4d7uv+kQ5oFJc4xt2ne3xheALU9env1UG3x4UPjZmjEjTxbda7c4SboEqYQb622sP2o/r/kdGqH1SLINIC7I7e5C+dfsMYBfkh65H8uSfg14ZA/LupW/HstLQYVtnc0W4yHG8OfcHu7Yob0KJLzUGreW8hj1r5kazqFJWIncLa4gLnnzujZ2+a1fQbya70ASdsysc3pFAbItSXJ6hvldbwQOkdFUTC9Yl12SWlpMfa72Q5wMR6rNg+JShiZlNJTiUCvZ4X8piBsjH9fe/X3NQCYntZbze+O3N5aWbibjqHr1PF+EUcXFx0rdtKCDjqJFvKQW13O/yuir/xN0bUJS03I5/M4ymmAiaOpSvjEVEFUKBTwUkm32n/66Q3uxQt6VhHZVVPxCBxFJHaRvNOwe0h2lWO/HrqdjvdKkK5GoJtLEiaUZe5soQ8qsE3VtvQ8dBJU78YkCWdiLQbnNCKoLRGPx3E7vhZzT6fT4AEMDuoBof8gnBYOhw1GkQHEiwUckYBJ2mdYKu3KdVPJsmIiEmGjVErxjUsvaoDeIrUfVYBM5ijhxnQohHQkaog5yqF7AHz40VVuoH9Q80okbqJXsS3yqGicoVbMawJSyfS9Z89pk2pJv45YG/YQF44ap6sAPvLawClsb28DdaXdDFO3CugAALE9brih54hEWDp0CvZ1R26QyCEhWM1+X4XRk+d0YwxAb5++8T+nRgEAL+VyQEsLfvrpDY4evB2gxNOp5IBKGVeGbxjeiNkdtVusjQK7+jKvSGrWzSs2cUy3P0se+GQjdQbVwoXDxzWsWFfFViJhT9y4neBJe1bEFFiinMCl0xZdR7nnyvANDgD+4PgJzX5tveSBjG+wgdOuvtbTzXScffso7dAlQatOKolsuppu59qcqfg8cYdbOR4PKroKSbnEbyzxFvIMv7a3i/7XBLdwo0T8xzHfzi7tTv//8PmLGioq5gQ/eksKpvw+SCfOox/ec+CbwWSDJCiptzAiiq7bHzZiRdDgoVOObaX7twAAe0x+eYKI+gOchisfXeX0EOx5zbzU+sIWJlCPe/7olO4j0ywbx+kuLADsJ7WGRmiYuDD0LRwgPZL2LN1rJJOxUCkb4/p5DhB8lphEd3e3YQMNVPXk1n21iArprP7w42scAJy/cLGmej1JJIb5jR/TAckIiUdIA+xFv3Pc1UBbzZI4YfDQIcfGaWID7Ba6SY5arpSxSGIHBRfJxG+Ce8ZdjnnjjT+33PBB6GnWC4eP7WrxCb2OOfL9jG0/3d785eePRwKMVzQMBgPYHxPxb4RasVYi5rhZL5kCLZYADAmw/O25CxoA3AwGIcsyPgwG8elnw9zfnTrjLSlD3MPRQtFwreqljOmyseblYuHxLRwAsI/ob/PxY2TVUfO4ARJ7WG/uTc3NjuVor3l8SCliTJrf+HE+2uI432gy6Rg3J+rXFW6P4zgplJ3dqVAwDaTA9hoVY3ul4soFCUrp5M8Nly+/yfU/7xSVc/3HHNxz+fKbHOWZv9olrq479waFsFHXTZZlDAYDAFSHVHixji7bLTx7Vq+WOcBpiBJXctHHYdCvSw+q4i6RAMxopYxnzz6nLQI4dPi0zmGwrp4sAjjiUpljoL295tzvHTxqfK6lYBcfTRkxgQPEu+KItJODbYareZusUj4hiogRbyNFpFA43IazhNvnbJ6KJwLotZU26VbEaF1dOmfiZLftxvlNN/DIUW/i/5WXv6MtkRvTz3OAksOV4RvcG28Mao+byAZ5P6BpGK2UIUmS3phC3NB/II0ub/QfeyzX+SpRW6NKDh8RdXSwEbKBNIO1+GjKNQJG8wx3R/Qijlde/o7mJpUoN79IfPqfvP8rjj4cBnf8+7UPDOkl9M996chPu0kAV6nQgHi6/6S2sqwbYrcA3ELByIt3dXXBVyobNQm/tBHbESmA0v1bdesFrgzf8ExkdikJuHRPAeghi3VRER+JRJAk3yc1DV/nOJwtFPAuUVv3yHEvh0LAygo+9vkgiiJkWUY6ncbPCOP8vS3960kFPEo8tESu3r/6Huc2Eer3D9pCtqPkDVXJsG4A0fz+1Q9+zdklQD1868Vva8BaImP45nVu2GaX7DaoN/NuPo97AO6huPYwAFwZHuJqEcBugOb9rxG7wO+PoBVANpvFhfMvaLRCa1dVwPeePac5CCaTwSgxdlZUct+SaXT5g3jn1nWOEoBhC5jLobN5ozjyHWysOLLRYY+WlpuaXN1Muj1CagppptJrSlt4Z37B0ed2mvjlVBy98sxz2uLv/tcY886t65b4erJsXUJNIcWcIBKg3pu2vNwIKkXq4UBUclbPEu2WmZ5xUHz74dNo7+hzGKm9feu7o3/53PNarYdRj+ufu3DBcc6e3m9vq6SgBJEl6f7l5WVvr43bDapel2D8IXwVUY9gSvdvIVFVkZCa0N3dDXP5fKKqYiSRAuYTMDWnci+/9HueCIqzV+faW4c+n/6S22wXir17lkoMWsZtL/+2v2nLXjru5Vpqvl3UBV6bXinkhDXjfuYbLzm42Wu5OYy8yiHUIwDAWvtoLoYdSaRqXlOtxlJhtyxzAPiCSMxwh+4j03r9fqO4U7cNaIDJ3hh64fBxbTNvF2t01GtQ6aT2gM2+oRK13jsKa9oAr4p+owAUAHqcLzrQzJz4+fSXDqnRSGg/dtrRnwcA1N29ZwvVHono8x9azqBeB87QFyN1u5UvHD6uIVt7bUI13GSUzusPUmv8UDDF0d6DmllN1BM39sbIrejE7a4H2Kquvj40ZPHpH4zf2RRz1FIB14eGsEyXxlPyDgPS60ot6x0n1OKgy5ff3Jb+fPuPr3dx/A6K0/6IHwzOxSosNYG1KJ7G7u0E4aXBsp6R4/Uhtq6zxg91S4H1+/1+8v6vatb/2I3LncTwzeu2HsU1H7fevVrv3mzkOPNYwetAsw1gufjO3oayB24Mf7CpQi8zEdXwZja8XtBG4cgy2rAegW/2OEeIdz0CqPcDu4H1uNTLw2NgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBg2D38Hwnd2WXcC1O+AAAAAElFTkSuQmCC"
+    }
+  ]
+}

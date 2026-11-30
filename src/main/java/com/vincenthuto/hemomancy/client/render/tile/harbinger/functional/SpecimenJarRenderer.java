@@ -39,7 +39,13 @@ import java.util.WeakHashMap;
  */
 public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlockEntity> {
 	private static final String DISPLAY_ENTITY_TAG = "hemomancy:specimen_display";
-	private static final float INNER_JAR_FIT = 0.52F;
+	/**
+	 * The clear width between the jar's panes, in blocks: 8 px between the inner faces of the art's "Fired vivianite
+	 * windows" (docs/art/stations/specimen_jar, held to it by tools/model_export/specimen_jar.py).
+	 */
+	private static final float INNER_JAR_FIT = 0.5F;
+	/** Where the creature stands: the top of the art's "Stepped bloodwood plinth", 2 px up. */
+	private static final double FLOOR = 2.0D / 16.0D;
 	private static final float MAX_SPECIMEN_SCALE = 0.75F;
 	private static final float DEFAULT_SPECIMEN_SCALE = 0.45F;
 	public static final int VIEW_DISTANCE = 48;
@@ -97,7 +103,7 @@ public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlock
 		poseStack.mulPose(Vector3.YP.rotationDegrees(180.0F - facing.toYRot()).toMoj());
 		poseStack.translate(-0.5D, 0.0D, -0.5D);
 		float scale = specimenFitScale(entity);
-		drawKept(jar, kept, entity, scale, 0.12D, partialTicks, poseStack, buffer, combinedLight);
+		drawKept(jar, kept, entity, scale, FLOOR, partialTicks, poseStack, buffer, combinedLight);
 		poseStack.popPose();
 	}
 
@@ -180,7 +186,7 @@ public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlock
 		}
 		float scale = specimenFitScale(entity);
 		poseStack.pushPose();
-		poseStack.translate(0.5D, 0.12D, 0.5D);
+		poseStack.translate(0.5D, FLOOR, 0.5D);
 		poseStack.scale(scale, scale, scale);
 		applySpecimenVisualOffset(entity, poseStack);
 		poseStack.mulPose(Vector3.YP.rotationDegrees(180.0F).toMoj());
@@ -213,6 +219,7 @@ public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlock
 	}
 
 	static float longBodiedVisualLength(String path, float width, float height) {
+		if (path.equals("fargone")) return 2.25F;
         if (path.equals("osteophage")) return 2.6F;
 		if (path.equals("siphonophore")) return 3.5F;
 		if (path.equals("hagfish")) return 1.8F;
@@ -325,9 +332,7 @@ public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlock
 		if (entity instanceof LivingEntity living) {
 			freezeCapturedSpecimen(living);
 		}
-		if (entity instanceof FargoneEntity fargone) {
-			fargone.idleAnimationState.startIfStopped(visualTick);
-		}
+		if (entity instanceof FargoneEntity) entity.setOnGround(true);
 	}
 
 	private static void freezeCapturedSpecimen(LivingEntity living) {

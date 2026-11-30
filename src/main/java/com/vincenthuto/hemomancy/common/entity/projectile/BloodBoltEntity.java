@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
+import net.minecraft.sounds.SoundEvent;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.google.common.collect.Sets;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
@@ -383,5 +385,11 @@ public class BloodBoltEntity extends AbstractArrow implements CombatWeaponCarrie
 			this.entityData.set(COLOR, -1);
 		}
 
+	}
+
+	/** Sound S3/S4: a needle, bolt, barb or harpoon landing (in a body or the ground) plays the needle hit. */
+	@Override
+	protected SoundEvent getDefaultHitGroundSoundEvent() {
+		return SoundInit.MANIPULATION_BLOOD_NEEDLE_HIT.get();
 	}
 }

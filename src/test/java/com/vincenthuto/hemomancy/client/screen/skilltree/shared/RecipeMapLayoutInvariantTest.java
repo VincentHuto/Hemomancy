@@ -176,7 +176,7 @@ final class RecipeMapLayoutInvariantTest {
 
 		assertEquals(470, layout.centerX());
 		assertEquals(940, layout.contentWidth());
-		int[][] expected = {{643, 333}, {669, 653}, {519, 256}, {154, 520}, {580, 280}, {613, 303}, {684, 520}, {412, 258}};
+		int[][] expected = {{567, 409}, {561, 602}, {519, 256}, {265, 479}, {580, 280}, {613, 303}, {684, 520}, {412, 258}};
 		String[] ids = {"stray", "order_0", "order_1", "vessel_1", "crowded_0", "crowded_1", "crowded_7", "f4_3"};
 		for (int index = 0; index < ids.length; index++) {
 			RecipeMapLayout.NodeBounds node = layout.node(id(ids[index]));

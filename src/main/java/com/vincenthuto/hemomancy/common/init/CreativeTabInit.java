@@ -22,6 +22,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarType;
+import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScar;
+import com.vincenthuto.hemomancy.common.item.harbinger.scar.fungal.ItemFungalScar;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -150,7 +153,15 @@ if (item.get() instanceof com.vincenthuto.hemomancy.common.item.harbinger.Thelem
 				&& item != ItemInit.living_weapon_graft.get()
 				&& item != ItemInit.living_sickle.get()
 				&& item != ItemInit.synaptic_step.get()
+				&& !isCerebralScar(item)
 				&& !isWipItem(item);
+	}
+
+	/** Cerebral scars are learned by carving and stay registered only as icons; players never hold one. */
+	private static boolean isCerebralScar(Item item) {
+		return item instanceof ItemScar scar && !(item instanceof ItemFungalScar)
+				&& scar.getScarDefinition() != null
+				&& scar.getScarDefinition().getScarType() == ScarType.CEREBRAL;
 	}
 
 

@@ -446,7 +446,8 @@ public final class JourneyAutomationGameTests {
 			player.getPersistentData().putString(HemoJourneyFixtures.DIMENSION_KEY,
 					helper.getLevel().dimension().location().toString());
 			HemoCapabilityAccess.getBloodVolume(player).setActive(true);
-			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(1);
+			// The Living Staff structure needs Degree 2 (blood_structure/living_staff.json).
+			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(2);
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.LIVING_STAFF_CRAFTED, origin);
 			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.LIVING_STAFF_CRAFTED.id(), origin);
 			helper.assertTrue(hasItem(player, ItemInit.living_staff.get()),
@@ -529,41 +530,28 @@ public final class JourneyAutomationGameTests {
 		}
 	}
 
+	/**
+	 * The first scar is carved in the player's own Chamber (2026-11-29). The fixture hands over the scalpel and the
+	 * lesson's paper; the journey closes the step through ScarLearning, the one way a carved scar is learned. The carve
+	 * itself is ScarCarvingGameTests'.
+	 */
 	@GameTest(templateNamespace = "minecraft", template = EMPTY_TEMPLATE, timeoutTicks = 80,
 			batch = "journeyAutomationScar")
-	public static void automaticScarCraftRecordsFirstLesson(GameTestHelper helper) {
+	public static void automaticScarLearningRecordsFirstLesson(GameTestHelper helper) {
 		ServerPlayer player = connectedPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 3, 14));
 		try {
 			setServerPlayerLookup(player, true);
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin);
-			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.FIRST_SCAR_CARVED.id(), origin);
-			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin).passed(),
-					"Automatic scar craft must produce the lesson scar and record its advancement");
-			helper.succeed();
-		} finally {
-			HemoJourneyFixtures.cleanup(player, origin);
-			setServerPlayerLookup(player, false);
-			player.discard();
-		}
-	}
-
-	@GameTest(templateNamespace = "minecraft", template = EMPTY_TEMPLATE, timeoutTicks = 80,
-			batch = "journeyAutomationScarResume")
-	public static void automaticScarCraftResumesFinishedOutput(GameTestHelper helper) {
-		ServerPlayer player = connectedPlayer(helper);
-		BlockPos origin = helper.absolutePos(new BlockPos(14, 3, 14));
-		try {
-			setServerPlayerLookup(player, true);
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin);
-			var station = (com.vincenthuto.hemomancy.common.tile.harbinger.crafting.ScarStationBlockEntity)
-					player.serverLevel().getBlockEntity(origin.above());
-			station.craftEvent();
-			helper.assertTrue(!com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter
-					.isVeinMasonFirstScarCarved(player), "Fixture should begin without the first-scar advancement");
-			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.FIRST_SCAR_CARVED.id(), origin);
-			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin).passed(),
-					"Resumed scar craft must recognize the existing lesson scar");
+			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_LEARNED, origin);
+			var lesson = com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson.forPlayer(player);
+			helper.assertTrue(player.getMainHandItem().is(ItemInit.vivianite_scalpel.get()),
+					"The carve fixture must put the Vivianite Scalpel in the main hand");
+			helper.assertTrue(com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern
+					.getScarIds(player.getOffhandItem()).equals(java.util.List.of(lesson.patternScarId())),
+					"The carve fixture must put the lesson's pattern paper in the off hand");
+			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.FIRST_SCAR_LEARNED.id(), origin);
+			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.FIRST_SCAR_LEARNED, origin).passed(),
+					"Learning the carved scar must record the first-scar lesson");
 			helper.succeed();
 		} finally {
 			HemoJourneyFixtures.cleanup(player, origin);
@@ -574,33 +562,20 @@ public final class JourneyAutomationGameTests {
 
 	@GameTest(templateNamespace = "minecraft", template = EMPTY_TEMPLATE, timeoutTicks = 80,
 			batch = "journeyAutomationD6Scar")
-	public static void continuationScarUsesPersonalStationAccessAndRestoresCraftCredit(GameTestHelper helper) {
+	public static void continuationScarLearningKeepsTheSixthDegree(GameTestHelper helper) {
 		ServerPlayer player = connectedPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 3, 14));
-		var crafted = net.minecraft.stats.Stats.ITEM_CRAFTED.get(BlockInit.scar_station.get().asItem());
 		try {
 			setServerPlayerLookup(player, true);
-			player.getStats().setValue(player, crafted, 2);
-			helper.assertTrue(HemoJourneySnapshot.capture(player).passed(), "Scar snapshot capture failed");
-			helper.assertTrue(HemoJourneySnapshot.resetForJourney(player).passed(), "Scar snapshot reset failed");
-			helper.assertTrue(player.getStats().getValue(crafted) == 0,
-					"Journey reset must suspend preexisting station craft credit");
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_CARVED, origin);
-			helper.assertTrue(com.vincenthuto.hemomancy.common.event.MachineAccessEvents.hasPersonalAccess(
-					player, BlockInit.scar_station.get()),
-					"D6 fixture must establish personal Scarring Station access");
-			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_CARVED.id(), origin);
-			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_CARVED, origin).passed(),
-					"Continuation scar must be carved through the player-facing server action");
-			HemoJourneyFixtures.cleanup(player, origin);
-			helper.assertTrue(HemoJourneySnapshot.restore(player).passed(), "Scar snapshot restore failed");
-			helper.assertTrue(player.getStats().getValue(crafted) == 2,
-					"Journey restore must return the original station craft credit");
+			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_LEARNED, origin);
+			helper.assertTrue(com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess
+					.getPlayerDegreeNumber(player) == 6, "The continuation carve fixture must keep the sixth Degree");
+			HarbingerJourneyAutomation.perform(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_LEARNED.id(), origin);
+			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_LEARNED, origin).passed(),
+					"The continuation scar must be known once carved");
 			helper.succeed();
 		} finally {
 			HemoJourneyFixtures.cleanup(player, origin);
-			if (player.getPersistentData().contains(HemoJourneySnapshot.SNAPSHOT_KEY))
-				HemoJourneySnapshot.restore(player);
 			setServerPlayerLookup(player, false);
 			player.discard();
 		}

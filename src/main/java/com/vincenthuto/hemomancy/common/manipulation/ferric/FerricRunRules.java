@@ -36,6 +36,8 @@ public final class FerricRunRules {
 
 	/** The run's pulse cadence; the run starts and its pulses begin at the end of the quick-release window. */
 	public static final int RUN_CADENCE = 10;
+	/** How often the run's grind loop (one 3 s file, 60 ticks) is played again: a little short, so it overlaps. */
+	public static final int GRIND_LOOP_TICKS = 56;
 
 	/** The pillar: one priced pulse of Sanguine Magnetism, its cooldown, and how long it stands (the R cast's). */
 	public static final double PILLAR_PRICE = 385.0D;

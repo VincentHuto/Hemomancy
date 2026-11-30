@@ -849,8 +849,6 @@ public class ItemInit {
             () -> new ItemSelfReflectionMirror(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> mind_spike = BASEITEMS.register("mind_spike",
             () -> new ItemMindSpike(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> scar_blank = BASEITEMS.register("scar_blank",
-            () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> runic_motif_paper = BASEITEMS.register("runic_motif_paper",
             () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> scar_pattern = BASEITEMS.register("scar_pattern",

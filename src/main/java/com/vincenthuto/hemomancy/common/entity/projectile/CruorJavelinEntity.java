@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPoin
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
@@ -263,7 +264,7 @@ public class CruorJavelinEntity extends AbstractArrow {
 	public void shatter(ServerLevel level, Vec3 at) {
 		Vec3 along = getDeltaMovement().lengthSqr() < 1.0E-6D ? new Vec3(0.0D, 1.0D, 0.0D) : getDeltaMovement().normalize();
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.CRUOR_BREAK, at, at.add(along.scale(0.5D)), 0.8D, 18);
-		level.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.8F, 1.4F);
+		level.playSound(null, blockPosition(), SoundInit.MANIPULATION_CRUOR_JAVELIN_IMPACT.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		discard();
 	}
 

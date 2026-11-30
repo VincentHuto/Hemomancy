@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.memories;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationEvents;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
@@ -16,6 +17,7 @@ import com.vincenthuto.hemomancy.common.util.HemoText;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -129,6 +131,8 @@ public class CrudeMemoryShardItem extends Item {
 		KnownManipulationEvents.syncPlayerEvent(player);
 		if (player instanceof ServerPlayer server) LiberKnowledgeHelper.unlockForMemory(server, manipulation);
 		stack.shrink(1);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundInit.ITEM_BLOOD_MEMORY_LEARN.get(),
+				SoundSource.PLAYERS, 0.8F, 1.0F);
 
 		player.displayClientMessage(
 				Component.translatable("message.hemomancy.crude_memory_shard_item.the_echo_settles_into_your_bloodstream").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC),

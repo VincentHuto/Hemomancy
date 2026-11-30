@@ -10,13 +10,14 @@ A walled stone yard in front of the Anchorite's cell, 15 x 11 x 15, painted on t
     z7     the eave over the cell door. The Anchorite stands here, at the template centre (7, 1, 7), on cut stone;
            MasonsRespiteStructure.afterPlace spawns him at the first air cell over a sturdy floor there.
     z7-13  the yard. West: the mason's lean-to (stonecutter, grindstone, banker, stacked cut stone). East: the teaching
-           loggia (Cerebral Scarring Station, Mason's Effigy, a vein diagram on its back wall). Centre: the Iron Brazier
-           in a ring of packed ash, on the walk from the gate to the cell door.
+           loggia (a Somnolent Seat, the Mason's Effigy, a vein diagram on its back wall). Centre: the Iron Brazier in a
+           ring of packed ash, on the walk from the gate to the cell door.
     z14    the gate wall: an arched gate between two lantern piers.
 
-The station, the Effigy and the Brazier are the Vein-Mason lesson's working set (VeinMasonMissionSourceTest reads them
-from the template). The station stands within the eight blocks MachineAccessEvents.isSupervisedScarLesson allows
-between it and the Anchorite. Its filler cell is authored here; afterPlace binds it to the station.
+The Seat, the Effigy and the Brazier are the Vein-Mason lesson's working set (VeinMasonMissionSourceTest reads them
+from the template). A student sneaks and sits on the Seat to go into their own Chamber of Will, where the first scar
+is carved (2026-11-29: the Cerebral Scarring Station is gone). The Seat stands within six blocks of the Anchorite, so
+the Vein-Mason can point at it. Its filler cell is authored here; afterPlace binds it to the Seat.
 
 Template y0 is the foundation course and lands on the surface (project_start_to_heightmap); y1 is the walking floor.
 Every cell of the footprint is written (air included), so terrain never pokes into the yard or the cell.
@@ -62,6 +63,9 @@ ASH = 'hemomancy:packed_ash'
 CHAIN = 'hemomancy:hematic_iron_chain'
 LANTERN = 'hemomancy:hematic_lantern'
 BARS = 'hemomancy:hematic_iron_bars'
+# The loggia's Somnolent Seat and its upper cell (WarpChairBlock / WarpChairFillerBlock).
+SEAT = 'hemomancy:somnolent_seat'
+SEAT_FILLER = 'hemomancy:somnolent_seat_filler'
 
 # What finish() may swap in to break a flat face.
 VARIANTS = {CUT: [CUT_CRACKED, CUT_SMOOTH], CUT_SMOOTH: [CUT, VENOUS], VENOUS: [CUT_SMOOTH, CUT_CRACKED],
@@ -337,9 +341,9 @@ def yard(room):
     room.set(3, 1, 11, BONE_SLAB, slab())
     lantern(room, 3, 2, 10)
 
-    # The teaching loggia: the scarring station and the Effigy face the yard, a vein diagram on the wall behind.
-    room.set(12, 1, 9, 'hemomancy:scar_station', {'facing': 'west', 'waterlogged': 'false'})
-    room.set(12, 2, 9, 'hemomancy:filler_block', {'waterlogged': 'false'})
+    # The teaching loggia: the Somnolent Seat and the Effigy face the yard, a vein diagram on the wall behind.
+    room.set(12, 1, 9, SEAT, {'facing': 'west'})
+    room.set(12, 2, 9, SEAT_FILLER, {'facing': 'west', 'waterlogged': 'false'})
     room.set(12, 1, 11, 'hemomancy:mason_effigy', {'facing': 'west', 'waterlogged': 'false'})
     vein_banner(room, 13, 3, 10, 'west')
     room.set(13, 1, 12, 'hemomancy:specimen_jar', {'facing': 'west', 'waterlogged': 'false'})
@@ -458,11 +462,25 @@ def problems(room):
     cx, cz = CENTRE
     if room.get(cx, 1, cz) != AIR or room.get(cx, 2, cz) != AIR or not checks.cube(room.blocks.get((cx, 0, cz))):
         out.append('the centre (%d, 1, %d) must be air over a full floor block' % (cx, cz))
-    # The station's lesson reach (MachineAccessEvents.isSupervisedScarLesson: within 8 blocks of the Anchorite).
+    # The Seat: within six blocks of the Anchorite, its filler directly above facing the same way, headroom over both.
+    seats = [pos for pos, (name, _p, _n) in room.blocks.items() if name == SEAT]
+    if len(seats) != 1:
+        out.append('the yard needs exactly one Somnolent Seat, found %d' % len(seats))
+    for pos in seats:
+        if (pos[0] - cx) ** 2 + (pos[2] - cz) ** 2 > 36:
+            out.append('the Somnolent Seat at %s is too far from the Anchorite' % (pos,))
+        above = room.blocks.get((pos[0], pos[1] + 1, pos[2]))
+        facing = dict(room.blocks[pos][1]).get('facing')
+        if above is None or above[0] != SEAT_FILLER or dict(above[1]).get('facing') != facing:
+            out.append('the Somnolent Seat at %s needs its filler above it, facing %s' % (pos, facing))
+        if room.get(pos[0], pos[1] + 2, pos[2]) != AIR:
+            out.append('the Somnolent Seat at %s needs air over its filler' % (pos,))
     for pos, (name, _p, _n) in room.blocks.items():
-        if name == 'hemomancy:scar_station' and (pos[0] - cx) ** 2 + (pos[2] - cz) ** 2 > 36:
-            out.append('scar station at %s is too far from the Anchorite' % (pos,))
-    for required in ('hemomancy:scar_station', 'hemomancy:mason_effigy', 'hemomancy:iron_brazier'):
+        if name == SEAT_FILLER and room.blocks.get((pos[0], pos[1] - 1, pos[2]), (None,))[0] != SEAT:
+            out.append('a Seat filler at %s stands over no Seat' % (pos,))
+        if name in ('hemomancy:scar_station', 'hemomancy:filler_block'):
+            out.append('%s at %s: the Scarring Station is retired' % (name, pos))
+    for required in (SEAT, 'hemomancy:mason_effigy', 'hemomancy:iron_brazier'):
         if required not in {entry[0] for entry in room.blocks.values()}:
             out.append('missing %s' % required)
     return out

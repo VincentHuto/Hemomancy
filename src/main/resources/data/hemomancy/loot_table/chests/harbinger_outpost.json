@@ -166,11 +166,6 @@
           "type": "minecraft:item",
           "weight": 12,
           "name": "hemomancy:sanguine_salve"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 8,
-          "name": "hemomancy:scar_blank"
         }
       ]
     },

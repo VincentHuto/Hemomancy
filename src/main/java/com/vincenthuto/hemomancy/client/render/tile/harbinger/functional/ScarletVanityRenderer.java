@@ -60,7 +60,8 @@ public class ScarletVanityRenderer implements BlockEntityRenderer<ScarletVanityB
 				HemoRenderTypes.vanityMirror(AnimationTime.gameTime(te.getLevel(), partialTicks), live));
 
 		poseStack.pushPose();
-		// The pose faces the vanity's front, north, along -z, as its model is authored.
+		// The pose faces the vanity's front, north, along -z, as its model is authored; the quad is the art's glass
+		// front face (VanityMirrorRules, from the "Sanguine mirror" group).
 		poseStack.translate(0.5D, 0.0D, 0.5D);
 		poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - facing.toYRot()));
 		poseStack.translate(-0.5D, 0.0D, -0.5D);
@@ -96,10 +97,13 @@ public class ScarletVanityRenderer implements BlockEntityRenderer<ScarletVanityB
 		poseStack.mulPose(Axis.YP.rotationDegrees(rotationForFacing(facing)));
 		poseStack.translate(-0.5D, 0.0D, -0.5D);
 
+		// The items lie on the art's "Stitched burgundy dressing pad" (x 2..14, top y 14, z 3..10 from the front; this
+		// frame is the model turned half round, so z here is 1 - z/16 there). The back two sit at z 9.3, short of the
+		// mirror sill (z 12), the jar near the front at z 4.8.
 		renderEquippedItem(te, facing, equipment, HarbingerEquipmentMenu.GOURD_SLOT_INDEX, poseStack, bufferIn,
-				combinedLightIn, combinedOverlayIn, 0.25D, 0.88D, 0.36D, -18.0F, 0.42F);
+				combinedLightIn, combinedOverlayIn, 0.25D, 0.88D, 0.42D, -18.0F, 0.42F);
 		renderEquippedItem(te, facing, equipment, HarbingerEquipmentMenu.CHARM_SLOT_INDEX, poseStack, bufferIn,
-				combinedLightIn, combinedOverlayIn, 0.72D, 0.885D, 0.36D, 24.0F, 0.34F);
+				combinedLightIn, combinedOverlayIn, 0.72D, 0.885D, 0.42D, 24.0F, 0.34F);
 		renderEquippedItem(te, facing, equipment, HarbingerEquipmentMenu.JAR_SLOT_INDEX, poseStack, bufferIn,
 				combinedLightIn, combinedOverlayIn, 0.74D, 0.89D, 0.70D, -36.0F, 0.36F);
 

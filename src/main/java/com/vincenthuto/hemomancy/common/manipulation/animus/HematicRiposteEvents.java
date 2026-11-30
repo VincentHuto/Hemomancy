@@ -21,7 +21,6 @@ import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -211,8 +210,8 @@ public final class HematicRiposteEvents {
 		} else {
 			level.playSound(null, contact.x, contact.y, contact.z, SoundInit.MANIPULATION_HEMATIC_RIPOSTE_PARRY.get(),
 					SoundSource.PLAYERS, 1.0F, 1.0F);
-			level.playSound(null, contact.x, contact.y, contact.z, SoundEvents.PLAYER_ATTACK_STRONG,
-					SoundSource.PLAYERS, 0.9F, 1.3F);
+			level.playSound(null, contact.x, contact.y, contact.z, SoundInit.MANIPULATION_HEMATIC_RIPOSTE_PARRY_HEAVY.get(),
+					SoundSource.PLAYERS, 0.9F, 1.0F);
 		}
 	}
 

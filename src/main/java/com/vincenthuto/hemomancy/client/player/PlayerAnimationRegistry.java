@@ -76,6 +76,8 @@ public final class PlayerAnimationRegistry {
 					entity instanceof Player player && GlacialCoursePose.apply(player, model, partialTick)),
 			claims("staff_grip", (entity, model, partialTick) ->
 					entity instanceof Player player && StaffGripPose.apply(player, model, partialTick)),
+			claims("scar_carve_kneel", (entity, model, partialTick) ->
+					entity instanceof Player player && ScarCarveKneelPose.apply(player, model, partialTick)),
 			always("somnolent_seat", (entity, model, partialTick) -> {
 				WarpChairPlayerPose.applyModelPose(entity, model);
 				return false;

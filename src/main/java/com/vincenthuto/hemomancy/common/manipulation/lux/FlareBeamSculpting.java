@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.lux;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
@@ -25,7 +26,6 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandCue;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandSculpting;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -61,6 +61,8 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		long lastFlash = Long.MIN_VALUE / 2;
 		int heldTicks;
 		int onFocus;
+		/** Ticks until the beam's hum loop is played again; the first waits out the ignition. */
+		int humIn = FlareBeamRules.HUM_START_TICKS;
 		final Map<Integer, Long> marked = new HashMap<>();
 	}
 
@@ -110,7 +112,7 @@ public final class FlareBeamSculpting implements VerbSculpting {
 	@Override
 	public void begin(ServerPlayer player, VerbTarget target) {
 		BEAMS.put(player.getUUID(), new Beam());
-		player.level().playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.4F, 1.8F);
+		player.level().playSound(null, player.blockPosition(), SoundInit.MANIPULATION_HEMATIC_FLARE_BEAM_START.get(), SoundSource.PLAYERS, 0.4F, 1.0F);
 	}
 
 	@Override
@@ -118,6 +120,10 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		Beam beam = BEAMS.get(player.getUUID());
 		if (beam == null) return;
 		beam.heldTicks++;
+		if (--beam.humIn <= 0) {
+			player.level().playSound(null, player.blockPosition(), SoundInit.MANIPULATION_HEMATIC_FLARE_BEAM_LOOP.get(), SoundSource.PLAYERS, 0.4F, 1.0F);
+			beam.humIn = FlareBeamRules.HUM_LOOP_TICKS;
+		}
 		long now = player.level().getGameTime();
 		List<LivingEntity> lit = lit(player);
 		for (LivingEntity body : lit) {
@@ -174,7 +180,7 @@ public final class FlareBeamSculpting implements VerbSculpting {
 		Vec3 at = target.getBoundingBox().getCenter();
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, at, at.add(player.getLookAngle()), 1.0D + heat, 14,
 				StrandCue.encodeAccent(StrandCue.Accent.PIERCE, EnumBloodTemper.LUX, EnumBloodTemper.FLAMMEUS));
-		level.playSound(null, target.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8F, 1.7F);
+		level.playSound(null, target.blockPosition(), SoundInit.MANIPULATION_HEMATIC_FLARE_PIERCE.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		LuxFocus.spend(player);
 		beam.lastFlash = now;
 		beam.onFocus = 0;

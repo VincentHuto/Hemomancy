@@ -151,7 +151,10 @@ public final class UpdraftMove implements MoveStrike {
 		MoveService.push(player, new Vec3(flight.vx, flight.vy, flight.vz), !guessed);
 		player.resetFallDistance();
 		if (form == UpdraftMoveRules.Form.EXPULSIVE) expel(player, flight);
-		else scald(player, flight);
+		else {
+			wash(player, flight);
+			scald(player, flight);
+		}
 		MovesetTicks.start(player, TICKER, new Burn(this, flight));
 		// Replayed, not refreshed: a second jet inside the last one's cue would otherwise draw on that cue's spent clock.
 		ManipulationVisuals.replay(player, ManipulationVisuals.Form.UPDRAFT_LAUNCH, form.ordinal(),
@@ -383,6 +386,23 @@ public final class UpdraftMove implements MoveStrike {
 		try (var cast = SchoolDamage.cast(flight.owner, player, 1.0F)) {
 			for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, column,
 					body -> ManipulationCombatHelper.canHarm(player, body))) {
+				if (!flight.scalded.add(body.getId())) continue;
+				body.invulnerableTime = 0;
+				ManipulationCombatHelper.hurt(flight.owner, player, body, level, damage, UpdraftMoveRules.SCALD_SEARING_TICKS, 1);
+			}
+		}
+	}
+
+	/** A Scalding or Soaring jet's wash at the press: what stands near the feet is singed, once a press, and not thrown. */
+	private static void wash(ServerPlayer player, Flight flight) {
+		Vec3 feet = player.position();
+		double radius = UpdraftMoveRules.WASH_RADIUS;
+		ServerLevel level = player.serverLevel();
+		float damage = (float) (UpdraftMoveRules.WASH_DAMAGE * SkillPointHelper.getCrimsonMasteryMultiplier(player) * flight.work);
+		try (var cast = SchoolDamage.cast(flight.owner, player, 1.0F)) {
+			for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, new AABB(feet, feet).inflate(radius + 1.0D),
+					body -> ManipulationCombatHelper.canHarm(player, body)
+							&& body.position().distanceTo(feet) <= radius + body.getBbWidth() * 0.5D)) {
 				if (!flight.scalded.add(body.getId())) continue;
 				body.invulnerableTime = 0;
 				ManipulationCombatHelper.hurt(flight.owner, player, body, level, damage, UpdraftMoveRules.SCALD_SEARING_TICKS, 1);

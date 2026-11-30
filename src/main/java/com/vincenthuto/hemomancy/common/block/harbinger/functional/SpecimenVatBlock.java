@@ -69,7 +69,7 @@ public class SpecimenVatBlock extends BaseEntityBlock implements BlockBloodEndpo
 	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 	/** What this vat draws: its own column, nothing, or its layer's slice of a joined vessel ({@link VatPart}). */
 	public static final EnumProperty<VatPart> PART = EnumProperty.create("part", VatPart.class);
-	/** The vessel's floor above its base, in blocks (specimen_vat.py STEP_TOP + 0.1). */
+	/** The vessel's floor above its base, in blocks: the top of the art's "Floor 01" (specimen_vat.py STEP_TOP + 0.1). */
 	public static final double FLOOR = 3.3D / 16.0D;
 	private static final VoxelShape LOWER = Shapes.or(Block.box(0.2D, 0.0D, 0.2D, 15.8D, 3.2D, 15.8D),
 			Block.box(1.0D, 3.2D, 1.0D, 15.0D, 16.0D, 15.0D));

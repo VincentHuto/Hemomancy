@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/red_wool",
-  "animus": "minecraft:block/red_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_animus",
+   "name": "Cop animus 001",
    "from": [
     -7.15,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     -5.45,
-    9.1,
+    11.4,
     0.3521
    ],
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
+      15.13438,
+      3.02188,
+      15.24062,
+      3.22813
      ],
-     "texture": "#animus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.9,
-      10.55,
-      7.9
-     ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      6.9,
-      16.0,
-      7.9
+      10.13424,
+      3.45938,
+      10.17826,
+      3.66563
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.13438,
+      3.02188,
+      15.24062,
+      3.22813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      6.9,
-      16.0,
-      7.9
+      10.13424,
+      3.45938,
+      10.17826,
+      3.66563
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      15.296,
-      10.55,
-      16.0
+      12.32188,
+      7.75924,
+      12.42812,
+      7.80326
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_animus",
+   "name": "Cop animus 002",
    "from": [
     -6.6521,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     -5.9479,
-    9.06,
+    11.36,
     0.85
    ],
    "faces": {
     "north": {
      "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
+      10.32174,
+      3.46188,
+      10.36576,
+      3.66312
      ],
-     "texture": "#animus"
-    },
-    "south": {
-     "uv": [
-      9.348,
-      6.94,
-      10.052,
-      7.86
-     ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      14.3,
-      6.94,
-      16.0,
-      7.86
+      15.38438,
+      3.02438,
+      15.49062,
+      3.22562
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.32174,
+      3.46188,
+      10.36576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      14.3,
-      6.94,
-      16.0,
-      7.86
+      15.38438,
+      3.02438,
+      15.49062,
+      3.22562
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      9.348,
-      14.3,
-      10.052,
-      16.0
+      7.00924,
+      6.38438,
+      7.05326,
+      6.49063
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_animus",
+   "name": "Cop animus 003",
    "from": [
     -7.15,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     -5.45,
-    9.02,
+    11.32,
     0.3521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
+      15.63438,
+      3.02687,
+      15.74062,
+      3.22313
      ],
-     "texture": "#animus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      6.98,
-      10.55,
-      7.82
-     ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      6.98,
-      16.0,
-      7.82
+      10.50924,
+      3.46437,
+      10.55326,
+      3.66063
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.63438,
+      3.02687,
+      15.74062,
+      3.22313
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      6.98,
-      16.0,
-      7.82
+      10.50924,
+      3.46437,
+      10.55326,
+      3.66063
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      15.296,
-      10.55,
-      16.0
+      12.32188,
+      7.75924,
+      12.42812,
+      7.80326
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_animus",
+   "name": "Cop animus 004",
    "from": [
     -7.15,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     -5.45,
-    8.98,
+    11.28,
     0.3521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      -6.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
+      0.07187,
+      3.46687,
+      0.17813,
+      3.65813
      ],
-     "texture": "#animus"
-    },
-    "south": {
-     "uv": [
-      8.85,
-      7.02,
-      10.55,
-      7.78
-     ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      15.296,
-      7.02,
-      16.0,
-      7.78
+      10.69674,
+      3.46687,
+      10.74076,
+      3.65813
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.07187,
+      3.46687,
+      0.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      15.296,
-      7.02,
-      16.0,
-      7.78
+      10.69674,
+      3.46687,
+      10.74076,
+      3.65813
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.85,
-      15.296,
-      10.55,
-      16.0
+      12.32188,
+      7.75924,
+      12.42812,
+      7.80326
      ],
-     "texture": "#animus"
+     "texture": "#atlas"
     }
    }
   }

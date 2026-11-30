@@ -2,7 +2,7 @@
     "type":  "hemomancy:memory_weaving",
     "catalysts":  [
                       {
-                          "item":  "hemomancy:scar_shade"
+                          "item":  "minecraft:coal"
                       }
                   ],
     "enzymes":  {

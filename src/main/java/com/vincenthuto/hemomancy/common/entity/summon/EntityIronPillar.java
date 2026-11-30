@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.entity.summon;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
 import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
@@ -12,7 +13,6 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationStatusRules;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.LodestoneCollapseRules;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -202,7 +202,7 @@ public class EntityIronPillar extends FerricConstructEntity {
 		if (crushed) {
 			ManipulationVisuals.burst(level, ManipulationVisuals.Form.LODESTONE_COLLAPSE, anchor, anchor, CRUSH_RADIUS,
 					LodestoneCollapseRules.VISUAL_TICKS, 1 + level.random.nextInt(97));
-			level.playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8F, 0.55F);
+			level.playSound(null, blockPosition(), SoundInit.MANIPULATION_LODESTONE_COLLAPSE_CRUSH.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
 		}
 	}
 

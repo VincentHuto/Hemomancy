@@ -12,17 +12,17 @@ final class HarbingerEscritoireShapeTest {
 	@Test
 	void authoredRectanglesRotateWithEveryHorizontalFacing() {
 		assertShape(Direction.NORTH,
-				box(-7.5, 0, -1.25, 23.25, 16, 16),
-				box(-5.5, 16, 0, 21.25, 27, 16));
+				box(-7, 0, -1, 23, 16, 16),
+				box(-5, 16, 1, 21, 27, 16));
 		assertShape(Direction.SOUTH,
-				box(-7.25, 0, 0, 23.5, 16, 17.25),
-				box(-5.25, 16, 0, 21.5, 27, 16));
+				box(-7, 0, 0, 23, 16, 17),
+				box(-5, 16, 0, 21, 27, 15));
 		assertShape(Direction.EAST,
-				box(0, 0, -7.5, 17.25, 16, 23.25),
-				box(0, 16, -5.5, 16, 27, 21.25));
+				box(0, 0, -7, 17, 16, 23),
+				box(0, 16, -5, 15, 27, 21));
 		assertShape(Direction.WEST,
-				box(-1.25, 0, -7.25, 16, 16, 23.5),
-				box(0, 16, -5.25, 16, 27, 21.5));
+				box(-1, 0, -7, 16, 16, 23),
+				box(1, 16, -5, 16, 27, 21));
 	}
 
 	private static void assertShape(Direction facing, AABB lower, AABB upper) {

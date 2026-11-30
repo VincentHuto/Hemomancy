@@ -1,82 +1,80 @@
 {
-  "textures": {
-    "wood": "hemomancy:block/blood_wood_planks",
-    "iron": "hemomancy:block/hematic_iron_block",
-    "back": "minecraft:block/black_terracotta",
-    "glass": "minecraft:block/glass",
-    "label": "minecraft:block/stripped_oak_log",
-    "particle": "hemomancy:block/blood_wood_planks"
-  },
-  "render_type": "minecraft:translucent",
-  "elements": [
-    {
-      "name": "viewing pane",
-      "from": [
-        3,
-        2.5,
-        1.45
-      ],
-      "to": [
-        13,
-        13.5,
-        1.55
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            10,
-            11.0
-          ],
-          "texture": "#glass"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            10,
-            11.0
-          ],
-          "texture": "#glass"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            0.10000000000000009,
-            11.0
-          ],
-          "texture": "#glass"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            0.10000000000000009,
-            11.0
-          ],
-          "texture": "#glass"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            10,
-            0.10000000000000009
-          ],
-          "texture": "#glass"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            10,
-            0.10000000000000009
-          ],
-          "texture": "#glass"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/phlebotomists_cabinet",
+  "atlas": "hemomancy:block/phlebotomists_cabinet"
+ },
+ "elements": [
+  {
+   "name": "Clear glass",
+   "from": [
+    -11.0,
+    2.0,
+    1.5
+   ],
+   "to": [
+    -1.0,
+    13.0,
+    2.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.875,
+      5.75,
+      3.125,
+      7.125
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.15625,
+      6.0,
+      10.21875,
+      7.375
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.375,
+      5.75,
+      4.625,
+      7.125
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.53125,
+      6.0,
+      10.59375,
+      7.375
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      6.125,
+      7.90625,
+      7.375,
+      7.96875
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      0.125,
+      8.03125,
+      1.375,
+      8.09375
+     ],
+     "texture": "#atlas"
     }
-  ]
+   }
+  }
+ ]
 }

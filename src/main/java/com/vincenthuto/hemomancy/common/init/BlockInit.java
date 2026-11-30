@@ -1153,9 +1153,6 @@ public class BlockInit {
 					.lightLevel(state -> state.getValue(MnemonicCandleBlock.LIT) ? 12 : 0)
 					.noOcclusion()));
 
-	public static final DeferredHolder<Block, Block> scar_station = MODELEDBLOCKS.register("scar_station",
-			() -> new ScarStationBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
-					.strength(1.5F, 6.0F).sound(SoundType.STONE).noOcclusion()));
 	public static final DeferredHolder<Block, Block> mason_effigy = MODELEDBLOCKS.register("mason_effigy",
 			() -> new MasonsEffigyBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
 					.strength(2.0F, 8.0F).sound(SoundType.STONE).noOcclusion()));

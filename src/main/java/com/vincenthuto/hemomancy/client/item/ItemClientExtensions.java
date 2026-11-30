@@ -50,7 +50,6 @@ import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.Co
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.EarthenVeinItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.FungalImplantationPylonItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.HematicStakeItemRenderer;
-import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.MasonsEffigyItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.MortalDisplayItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.SanguineMonolithItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.tile.harbinger.functional.SpecimenJarItemRenderer;
@@ -181,7 +180,6 @@ public final class ItemClientExtensions {
 			Map.entry("earthen_vein", ItemClientExtensions::earthenVeinBlockItem),
 			Map.entry("fungal_implantation_pylon", ItemClientExtensions::fungalImplantationPylonBlockItem),
 			Map.entry("hematic_stake", ItemClientExtensions::hematicStakeBlockItem),
-			Map.entry("mason_effigy", ItemClientExtensions::masonsEffigyBlockItem),
 			Map.entry("mortal_display", ItemClientExtensions::mortalDisplayBlockItem),
 			Map.entry("sanguine_monolith", ItemClientExtensions::sanguineMonolithBlockItem),
 			Map.entry("suspended_blood_crystal", ItemClientExtensions::suspendedBloodCrystalBlockItem),
@@ -446,17 +444,6 @@ public final class ItemClientExtensions {
 						Minecraft.getInstance().getEntityModels());
 			}
 		};
-	}
-
-	static IClientItemExtensions masonsEffigyBlockItem(Item item) {
-	    return new IClientItemExtensions() {
-	        private final BlockEntityWithoutLevelRenderer renderer = new MasonsEffigyItemRenderer(null, null);
-
-	        @Override
-	        public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-	            return renderer;
-	        }
-	    };
 	}
 
 	static IClientItemExtensions mortalDisplayBlockItem(Item item) {

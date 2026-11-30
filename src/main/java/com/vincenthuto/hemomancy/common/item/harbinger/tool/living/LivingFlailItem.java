@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
@@ -7,7 +8,6 @@ import com.vincenthuto.hemomancy.common.entity.projectile.LivingFlailHeadProject
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -69,8 +69,8 @@ public class LivingFlailItem extends LivingToolItem {
 				movement.z * CHARGING_MOVEMENT_SCALE);
 		int usedTicks = getUseDuration(stack, living) - remainingUseDuration;
 		if (!level.isClientSide && LivingFlailRules.shouldPlayMaximumCue(usedTicks)) {
-			level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
-					1.25F, 0.62F);
+			level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_FLAIL_CHARGE_FULL.get(), SoundSource.PLAYERS,
+					1.25F, 1.0F);
 			if (level instanceof ServerLevel server) {
 				server.sendParticles(HemoParticleData.glow(ICE_BLUE), player.getX(),
 						player.getEyeY() - 0.35D, player.getZ(), 18, 0.45D, 0.25D, 0.45D, 0.04D);
@@ -103,7 +103,12 @@ public class LivingFlailItem extends LivingToolItem {
 		projectile.setYRot((float) (Math.atan2(launch.x, launch.z) * 180.0D / Math.PI));
 		projectile.setXRot((float) (Math.atan2(launch.y, launch.horizontalDistance()) * 180.0D / Math.PI));
 		LivingFlailDeployment.markDeployed(stack, projectile.getDeploymentId());
-		if (!level.addFreshEntity(projectile)) LivingFlailDeployment.clear(stack, projectile.getDeploymentId());
+		if (!level.addFreshEntity(projectile)) {
+			LivingFlailDeployment.clear(stack, projectile.getDeploymentId());
+			return;
+		}
+		level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_FLAIL_LAUNCH.get(), SoundSource.PLAYERS,
+				0.9F, 0.95F + player.getRandom().nextFloat() * 0.1F);
 	}
 
 	@Override

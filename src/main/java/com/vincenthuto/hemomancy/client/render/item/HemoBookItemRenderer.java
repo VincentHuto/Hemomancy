@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.client.render.item;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookBinding;
-import com.vincenthuto.hemomancy.client.model.item.book.HemoBookLayers;
 import com.vincenthuto.hemomancy.client.model.item.book.HemoBookModel;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hutoslib.common.item.BookAnimState;
@@ -31,17 +30,12 @@ public final class HemoBookItemRenderer extends BlockEntityWithoutLevelRenderer 
 	private static final float GUI_SIZE = 15.0F;
 	private static final float GROUND_SIZE = 8.0F;
 	private static final float FIXED_SIZE = 16.0F;
-	/**
-	 * A held book is drawn at about vanilla's held-book size, on top of the meshes' own half scale (they are built at
-	 * twice block size so their atlases are 32 px per block).
-	 */
-	private static final float HELD_SCALE = 0.6F * HemoBookLayers.MODEL_SCALE;
 
 	private final Map<HemoBookBinding, HemoBookModel> models;
 
 	public HemoBookItemRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet models) {
 		super(dispatcher, models);
-		this.models = HemoBookBinding.bakeAll(models);
+		this.models = HemoBookBinding.bakeAll();
 	}
 
 	@Override
@@ -55,7 +49,8 @@ public final class HemoBookItemRenderer extends BlockEntityWithoutLevelRenderer 
 		if (context.firstPerson() || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
 				|| context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) {
 			poseHeld(pose, model, item);
-			pose.scale(HELD_SCALE, HELD_SCALE, HELD_SCALE);
+			float scale = 0.6F * HemoBookBinding.MODEL_SCALE;
+			pose.scale(scale, scale, scale);
 		} else {
 			pose.translate(0.5D, context == ItemDisplayContext.GROUND ? 0.35D : 0.5D, 0.5D);
 			if (context == ItemDisplayContext.GUI) {
@@ -68,7 +63,7 @@ public final class HemoBookItemRenderer extends BlockEntityWithoutLevelRenderer 
 				case GROUND -> GROUND_SIZE;
 				default -> FIXED_SIZE;
 			});
-			model.setupAnim(0.0F, 0.0F, 1.0F, 0.0F);
+			model.setupAnim(0.0F);
 		}
 		model.renderToBuffer(pose, buffers.getBuffer(binding.solid()), light, OverlayTexture.NO_OVERLAY, -1);
 		pose.popPose();
@@ -99,8 +94,7 @@ public final class HemoBookItemRenderer extends BlockEntityWithoutLevelRenderer 
 		// HutosLib's pose suits vanilla's head-foot symmetric book; turn ours about the opening so the head is up.
 		pose.mulPose(Axis.XP.rotationDegrees(180.0F));
 		float flip = Mth.lerp(partialTick, s.oFlip, s.flip);
-		float rightFlip = Mth.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
-		float leftFlip = Mth.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
-		model.setupAnim(time, rightFlip, leftFlip, s.close);
+		boolean opening = player == null || player.getMainHandItem().is(item) || player.getOffhandItem().is(item);
+		model.setupHeld(s.close, opening, flip);
 	}
 }

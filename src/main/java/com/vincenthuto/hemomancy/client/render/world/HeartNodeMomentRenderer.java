@@ -9,6 +9,7 @@ import com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.HeartNo
 import com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.HeartNodeParts;
 import com.vincenthuto.hemomancy.client.render.world.PossessionTendrils.Ring;
 import com.vincenthuto.hemomancy.client.render.world.PossessionTendrils.Strand;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.network.heartnode.HeartNodeMomentPacket;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.util.HemoEasing;
@@ -145,8 +146,8 @@ public final class HeartNodeMomentRenderer {
 							+ HeartNodeBeat.PLANT_GAP * HeartNodeBeat.PLANT_BEATS
 							&& (age - (long) HeartNodeBeat.PLANT_FIRST) % (long) HeartNodeBeat.PLANT_GAP == 0) {
 						heartCells(level, running.pos());
-						level.playLocalSound(running.pos(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.9F,
-								0.7F, false);
+						level.playLocalSound(running.pos(), SoundInit.BLOOD_HEARTBEAT_DEEP.get(), SoundSource.BLOCKS, 0.9F,
+								1.0F, false);
 					}
 				}
 				case WITHERED -> {

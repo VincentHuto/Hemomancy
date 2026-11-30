@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.mob.arthropod;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -251,8 +253,8 @@ public class ChewWoodGoal extends MoveToBlockGoal {
 
 		// UN-17: a quiet gnaw once a second, not the zombie's door bang
 		if (this.chewTimer % CHEW_SOUND_INTERVAL == 0) {
-			level.playSound(null, target, SoundEvents.WOOD_HIT, SoundSource.HOSTILE,
-					0.3f, 1.3f + level.random.nextFloat() * 0.3f);
+			level.playSound(null, target, SoundInit.ENTITY_CHTHONIAN_CHEW.get(), SoundSource.HOSTILE,
+					0.3f, 0.85f + level.random.nextFloat() * 0.3f);
 		}
 
 		// Breaking particles every few ticks (server-side)

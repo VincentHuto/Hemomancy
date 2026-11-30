@@ -52,8 +52,8 @@ public class JEIPlugin implements IModPlugin {
 			.create(Hemomancy.MOD_ID, "communion_rite", CraftingMapRecipe.class);
 	public static final RecipeType<BloodInfusionRecipe> blood_infusion_recipe_type =
 			BloodInfusionRecipeCategory.JEI_TYPE;
-	public static final RecipeType<ScarRecipe> scar_station_recipe_type = RecipeType.create(Hemomancy.MOD_ID,
-			"chisel_station", ScarRecipe.class);
+	public static final RecipeType<ScarRecipe> scar_carving_recipe_type = RecipeType.create(Hemomancy.MOD_ID,
+			"scar_carving", ScarRecipe.class);
 	public static final RecipeType<IncubatorRecipe> incubator_recipe_type = RecipeType.create(Hemomancy.MOD_ID,
 			"morphling_incubator", IncubatorRecipe.class);
 	public static final RecipeType<FungalScarCultivationRecipe> mycelial_crucible_recipe_type =
@@ -92,7 +92,7 @@ public class JEIPlugin implements IModPlugin {
 		}
 		registry.addRecipeCategories(new BloodInfusionRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
 		registry.addRecipeCategories(new BrazierTransmutationRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
-		registry.addRecipeCategories(new ScarStationRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
+		registry.addRecipeCategories(new ScarCarvingRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
 		registry.addRecipeCategories(new IncubatorRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
 		registry.addRecipeCategories(new MycelialCrucibleRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
 		registry.addRecipeCategories(new EnzymeFruitingRecipeCategory(registry.getJeiHelpers().getGuiHelper()));
@@ -120,7 +120,7 @@ public class JEIPlugin implements IModPlugin {
 		registry.addRecipeCatalyst(new ItemStack(ItemInit.blood_projection.get()), blood_infusion_recipe_type);
 		registry.addRecipeCatalyst(new ItemStack(BlockInit.iron_brazier.get()), BrazierTransmutationRecipeCategory.JEI_TYPE);
 		registry.addRecipeCatalyst(new ItemStack(ItemInit.blood_absorption.get()), BrazierTransmutationRecipeCategory.JEI_TYPE);
-		registry.addRecipeCatalyst(new ItemStack(BlockInit.scar_station.get()), scar_station_recipe_type);
+		registry.addRecipeCatalyst(new ItemStack(ItemInit.vivianite_scalpel.get()), scar_carving_recipe_type);
 		registry.addRecipeCatalyst(new ItemStack(BlockInit.morphling_incubator.get()), incubator_recipe_type);
 		registry.addRecipeCatalyst(new ItemStack(BlockInit.mycelial_crucible.get()), mycelial_crucible_recipe_type);
 		registry.addRecipeCatalyst(new ItemStack(BlockInit.mycelial_lantern.get()), enzyme_fruiting_recipe_type);
@@ -178,7 +178,7 @@ public class JEIPlugin implements IModPlugin {
 		registry.addRecipes(blood_infusion_recipe_type, BloodInfusionRecipe.getAllRecipes(world));
 		registry.addRecipes(BrazierTransmutationRecipeCategory.JEI_TYPE, BrazierTransmutationRecipe.getAllRecipes(world)
 				.stream().map(net.minecraft.world.item.crafting.RecipeHolder::value).toList());
-		registry.addRecipes(scar_station_recipe_type, ScarRecipe.getAllRecipes(world));
+		registry.addRecipes(scar_carving_recipe_type, ScarRecipe.getAllRecipes(world));
 		registry.addRecipes(incubator_recipe_type, IncubatorRecipe.getAllRecipes(world));
 		registry.addRecipes(mycelial_crucible_recipe_type, FungalScarCultivationRecipe.getAllRecipes(world));
 		registry.addRecipes(enzyme_fruiting_recipe_type, EnzymeFruitingRecipe.getAllRecipes(world));

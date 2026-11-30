@@ -129,7 +129,6 @@ public class HarbingerAssignmentLedgerItem extends ItemGuideBook {
 					HarbingerAdvancementGranter.isMnemonistFirstWeaveComplete(serverPlayer),
 					HarbingerAdvancementGranter.isVicarMasonsRespiteDirective(serverPlayer),
 					HarbingerAdvancementGranter.isVeinMasonFirstLesson(serverPlayer),
-					HarbingerAdvancementGranter.isVeinMasonFirstScarCarved(serverPlayer),
 					HarbingerAdvancementGranter.isVeinMasonFirstScarLearned(serverPlayer),
 					HarbingerAdvancementGranter.isVeinMasonFirstEffigyPattern(serverPlayer),
 					HarbingerAdvancementGranter.isVeinMasonFirstEffigyLoadout(serverPlayer),

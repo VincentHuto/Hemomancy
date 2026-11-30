@@ -1,6 +1,6 @@
 package com.vincenthuto.hemomancy.mixin.core;
 
-import com.vincenthuto.hemomancy.client.render.cinematic.BossSceneClientEvents;
+import com.vincenthuto.hemomancy.client.render.cinematic.CameraTakeovers;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Places the camera for a boss scene's cinematic shot. The shot's angles already came through
- * {@code ViewportEvent.ComputeCameraAngles}; only the position, which NeoForge has no event for, is set here.
+ * Places the camera for whatever has taken it ({@code CameraTakeovers}: a boss scene's cinematic shot, the scar
+ * carve's view over the brain). The angles come through {@code ViewportEvent.ComputeCameraAngles}; only the position,
+ * which NeoForge has no event for, is set here.
  */
 @Mixin(Camera.class)
 public abstract class MixinCamera {
@@ -21,9 +22,9 @@ public abstract class MixinCamera {
 	protected abstract void setPosition(Vec3 pos);
 
 	@Inject(method = "setup", at = @At("TAIL"), remap = false)
-	private void hemomancy$bossSceneShot(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse,
+	private void hemomancy$cameraTakeover(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse,
 			float partialTick, CallbackInfo ci) {
-		Vec3 shot = BossSceneClientEvents.shotPosition(partialTick);
+		Vec3 shot = CameraTakeovers.position(partialTick);
 		if (shot != null) setPosition(shot);
 	}
 }

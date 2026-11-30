@@ -97,11 +97,6 @@ public class CardinalRiteBoundaryRenderer {
 	private static final float BLOOM_LIFT = 0.004F;
 	/** A sigil gouge's strip sits this far over the ground it hugs (as the straight strip sits over its nodes' ground). */
 	private static final double GOUGE_GROUND_LIFT = 0.012D;
-	/** A mitred link end's slanted edge reaches at most this far down the link, in blocks. */
-	private static final double GOUGE_MITRE_REACH = 1.2D;
-	/** Added to a link body's vein reach when its first or last node is a loose end of the pattern. */
-	private static final int GOUGE_LOOSE_START = 8000;
-	private static final int GOUGE_LOOSE_END = 16000;
 	/** How many blocks below a gouge section's straight-line height the ground under it is looked for. */
 	private static final int GROUND_SCAN_DEPTH = 3;
 	/** The node tendrils' halo is held faint, so a ring of them stays thin threads rather than soft red strokes. */
@@ -1052,6 +1047,7 @@ public class CardinalRiteBoundaryRenderer {
 		float close = frame.ending == null ? 1.0F
 				: IchorianSigilGougeStages.close(frame.endingAge, CardinalRiteEndingRules.violent(frame.ending));
 		BlockPos center = rite.getCenter();
+		var surface = new IchorianSigilGougeRenderer.Surface(cam, 1.0D, null);
 		for (ActiveRiteData.SigilSegment segment : rite.getSigilSegments()) {
 			List<IchorianSigilGougeGeometry.Cross> strip = IchorianSigilGougeGeometry.strip(
 					segment.startX(), segment.startY(), segment.startZ(),
@@ -1062,51 +1058,16 @@ public class CardinalRiteBoundaryRenderer {
 			float cutIn = IchorianSigilGougeStages.cutIn(linkAge) * close;
 			if (cutIn <= 0.001F) continue;
 			float awakeAge = SigilGougeClientState.awakeAge(center, segment.sigilKey(), time);
-			int cutInCode = stageCode(cutIn);
-			int fillCode = stageCode(IchorianSigilGougeStages.fill(awakeAge) * drain);
-			int veinCode = stageCode(IchorianSigilGougeStages.veinReach(awakeAge) * drain);
-			IchorianSigilRenderPalette.Color ichor = IchorianSigilRenderPalette.authoredIchor(segment.color(), false);
-			IchorianSigilGougeGeometry.Cross first = strip.get(0);
-			IchorianSigilGougeGeometry.Cross last = strip.get(strip.size() - 1);
-			double length = last.alongBlocks();
-			double acrossX = first.rightX() - first.leftX();
-			double acrossZ = first.rightZ() - first.leftZ();
-			double acrossLength = Math.max(Math.hypot(acrossX, acrossZ), 1.0e-6D);
-			acrossX /= acrossLength;
-			acrossZ /= acrossLength;
-			double runX = segment.endX() - segment.startX();
-			double runZ = segment.endZ() - segment.startZ();
-			double runLength = Math.max(Math.hypot(runX, runZ), 1.0e-6D);
-			runX /= runLength;
-			runZ /= runLength;
-			float acrossAngle = (float) (Math.atan2(acrossZ, acrossX) / Math.PI);
-			// A node only this link reaches is a loose end of the pattern: the cut tapers to a point there. Where
-			// another link shares the node, both end on the line that halves the bend between them, so the two cuts
-			// meet edge to edge as one channel and neither is drawn over the other. The newest link's far node is a
-			// loose end until the next link is cut from it.
 			double[] startArm = neighbourArm(rite, segment, segment.startX(), segment.startZ());
 			double[] endArm = neighbourArm(rite, segment, segment.endX(), segment.endZ());
-			int looseCode = (startArm == null ? GOUGE_LOOSE_START : 0) + (endArm == null ? GOUGE_LOOSE_END : 0);
-			GougeVertex vertex = new GougeVertex(consumer, matrix, cam, ichor, frame.fade, cutInCode, fillCode,
-					veinCode + looseCode, linkSeed(segment), acrossAngle, (float) length, awakeAge, segment,
-					Math.max(1, segment.linkCount()), frame.heartbeat, drain);
-			GougeSection start = startArm == null ? GougeSection.square(first)
-					: GougeSection.mitre(first, runX, runZ, runX, runZ, acrossX, acrossZ, startArm, length);
-			GougeSection end = endArm == null ? GougeSection.square(last)
-					: GougeSection.mitre(last, -runX, -runZ, runX, runZ, acrossX, acrossZ, endArm, length);
-			GougeSection from = start;
-			for (int index = 1; index < strip.size() - 1; index++) {
-				IchorianSigilGougeGeometry.Cross cross = strip.get(index);
-				// Sections inside a mitred end's reach would cross its slanted edge.
-				if (cross.alongBlocks() <= start.reach() + 0.02D
-						|| cross.alongBlocks() >= length - end.reach() - 0.02D) {
-					continue;
-				}
-				GougeSection to = GougeSection.square(cross);
-				vertex.quad(from, to);
-				from = to;
-			}
-			vertex.quad(from, end);
+			var style = new IchorianSigilGougeRenderer.Style(
+					IchorianSigilRenderPalette.authoredIchor(segment.color(), false), frame.fade, cutIn,
+					IchorianSigilGougeStages.fill(awakeAge) * drain,
+					IchorianSigilGougeStages.veinReach(awakeAge) * drain, linkSeed(segment));
+			IchorianSigilGougeRenderer.draw(consumer, matrix, strip, surface, startArm, endArm,
+					startArm == null, endArm == null, style,
+					along -> gougeGlow(awakeAge, segment, (float) along, Math.max(1, segment.linkCount()),
+							frame.heartbeat) * drain);
 		}
 	}
 
@@ -1172,11 +1133,6 @@ public class CardinalRiteBoundaryRenderer {
 		return IchorianSigilGougeStages.glow(awakeAge, (segment.linkIndex() + along) / linkCount, beat);
 	}
 
-	/** A 0..1 stage value as the vertex shader reads it from UV1 and UV2: thousandths. */
-	private static int stageCode(float value) {
-		return Math.round(HemoEasing.clamp01(value) * 1000.0F);
-	}
-
 	/** -1..1, steady for a link of a sigil, so each cut tears the same way every frame. */
 	private static float linkSeed(ActiveRiteData.SigilSegment segment) {
 		int hash = segment.sigilKey().hashCode() * 31 + segment.linkIndex();
@@ -1184,75 +1140,6 @@ public class CardinalRiteBoundaryRenderer {
 		hash *= 0x45D9F3B;
 		hash ^= hash >>> 16;
 		return (hash & 0xFFFF) / 32767.5F - 1.0F;
-	}
-
-	/**
-	 * One edge across a link's strip: its left and right corners, how far down the link each lies, and how far out
-	 * from the centre line they are as a share of the strip's half-width.
-	 */
-	private record GougeSection(double leftX, double leftZ, double leftBlocks, double rightX, double rightZ,
-			double rightBlocks, double y, float across, double reach) {
-		/** A section square across the link. */
-		static GougeSection square(IchorianSigilGougeGeometry.Cross cross) {
-			return new GougeSection(cross.leftX(), cross.leftZ(), cross.alongBlocks(), cross.rightX(), cross.rightZ(),
-					cross.alongBlocks(), cross.y(), 1.0F, 0.0D);
-		}
-
-		/**
-		 * A link's end cut on the slant that halves the bend to the neighbouring link (whose direction away from the
-		 * node is arm). Inward is this link's own direction away from the node, run its direction from first node to
-		 * last. On a sharp bend the strip narrows at the node, so its slanted edge never reaches further down the link
-		 * than GOUGE_MITRE_REACH or 0.45 of its length.
-		 */
-		static GougeSection mitre(IchorianSigilGougeGeometry.Cross end, double inwardX, double inwardZ, double runX,
-				double runZ, double acrossX, double acrossZ, double[] arm, double length) {
-			double seamX = inwardX + arm[0];
-			double seamZ = inwardZ + arm[1];
-			double seam = Math.hypot(seamX, seamZ);
-			// Two links in one straight line meet square.
-			if (seam < 1.0e-4D) return square(end);
-			seamX /= seam;
-			seamZ /= seam;
-			double seamAcross = seamX * acrossX + seamZ * acrossZ;
-			double seamAlong = seamX * runX + seamZ * runZ;
-			// A link folded straight back over its neighbour has no bend to halve.
-			if (Math.abs(seamAcross) < 0.05D) return square(end);
-			double maxReach = Math.min(GOUGE_MITRE_REACH, length * 0.45D);
-			double half = Math.min(IchorianSigilGougeGeometry.STRIP_HALF_WIDTH,
-					maxReach * Math.abs(seamAcross) / Math.max(Math.abs(seamAlong), 1.0e-6D));
-			// A step along the seam that carries a point this far out to the link's right.
-			double step = half / seamAcross;
-			double slant = step * seamAlong;
-			double nodeX = (end.leftX() + end.rightX()) * 0.5D;
-			double nodeZ = (end.leftZ() + end.rightZ()) * 0.5D;
-			return new GougeSection(nodeX - seamX * step, nodeZ - seamZ * step, end.alongBlocks() - slant,
-					nodeX + seamX * step, nodeZ + seamZ * step, end.alongBlocks() + slant, end.y(),
-					(float) (half / IchorianSigilGougeGeometry.STRIP_HALF_WIDTH), Math.abs(slant));
-		}
-	}
-
-	/** Writes one link's strip corners with the stage values shared by the whole link. */
-	private record GougeVertex(VertexConsumer consumer, Matrix4f matrix, Vec3 cam,
-			IchorianSigilRenderPalette.Color ichor, float fade, int cutIn, int fill, int veinReach, float seed,
-			float acrossAngle, float length, float awakeAge, ActiveRiteData.SigilSegment segment, float linkCount,
-			float beat, float drain) {
-		void quad(GougeSection from, GougeSection to) {
-			corner(from.leftX(), from.y(), from.leftZ(), -from.across(), from.leftBlocks());
-			corner(from.rightX(), from.y(), from.rightZ(), from.across(), from.rightBlocks());
-			corner(to.rightX(), to.y(), to.rightZ(), to.across(), to.rightBlocks());
-			corner(to.leftX(), to.y(), to.leftZ(), -to.across(), to.leftBlocks());
-		}
-
-		private void corner(double x, double y, double z, float across, double alongBlocks) {
-			float along = HemoEasing.clamp01((float) (alongBlocks / length));
-			float glow = gougeGlow(awakeAge, segment, along, linkCount, beat) * drain;
-			consumer.addVertex(matrix, (float) (x - cam.x), (float) (y - cam.y), (float) (z - cam.z))
-					.setColor(ichor.red(), ichor.green(), ichor.blue(), fade)
-					.setUv(across, (float) alongBlocks)
-					.setUv1(cutIn, fill)
-					.setUv2(stageCode(glow), veinReach)
-					.setNormal(seed, along * 2.0F - 1.0F, acrossAngle);
-		}
 	}
 
 	private static void drawSanguineBlobs(PoseStack stack, VertexConsumer consumer, RiteFrame frame,

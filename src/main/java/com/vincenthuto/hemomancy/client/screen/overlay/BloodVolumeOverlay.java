@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudAssembly;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudMasks;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.LivingHudRenderer;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.TemperReading;
+import com.vincenthuto.hemomancy.client.sound.HudHeartbeatSound;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.DegreeTitles;
@@ -240,6 +241,7 @@ public class BloodVolumeOverlay {
         int pomeProgress = actualDegree >= 8 ? 9
                 : Mth.clamp(HemoCapabilityAccess.getInitiatoryDegree(player).getTotalPomesConsumed(), 0, 9);
         ItemStack morphling = HemoCapabilityAccess.getEquippedMorphling(player).getEquippedMorphling();
+        if (layout.blood()) HudHeartbeatSound.frame(mc, time, (float) ratio);
 
         gfx.pose().pushPose();
         gfx.pose().translate(anchor.x(), anchor.y(), 0);

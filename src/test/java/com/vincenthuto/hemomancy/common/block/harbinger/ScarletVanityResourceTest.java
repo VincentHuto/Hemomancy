@@ -24,15 +24,17 @@ public final class ScarletVanityResourceTest {
 		assertContains("scarlet vanity blockstate should support north-facing rotation", blockstate,
 				"\"facing=north,half=lower\"");
 		assertContains("scarlet vanity static model should use the cutout block render path", blockModel,
-				"\"render_type\": \"cutout\"");
+				"\"render_type\": \"minecraft:cutout\"");
 		assertNotContains("scarlet vanity static model should not blend the room through the cabinet",
-				blockModel, "\"render_type\": \"translucent\"");
-		assertContains("scarlet vanity model should have a red cabinet face", blockModel,
-				"\"name\": \"red_cabinet\"");
-		assertContains("scarlet vanity model should have diamond trim like the reference vanity", blockModel,
-				"\"name\": \"diamond_trim_left\"");
-		assertContains("scarlet vanity model should have a raised back rail", blockModel,
-				"\"name\": \"backsplash\"");
+				blockModel, "\"render_type\": \"minecraft:translucent\"");
+		assertContains("scarlet vanity model should be painted on its own atlas", blockModel,
+				"\"atlas\": \"hemomancy:block/scarlet_vanity\"");
+		assertContains("scarlet vanity model should have its dressing counter", blockModel,
+				"\"name\": \"Bloodwood counter\"");
+		assertContains("scarlet vanity model should carry the mirror sill the frame stands on", blockModel,
+				"\"name\": \"Mirror sill\"");
+		assertNotContains("the glass is drawn by the renderer, never baked into the block", blockModel,
+				"\"name\": \"Central pane glass\"");
 		assertContains("scarlet vanity should drop itself", lootTable,
 				"\"name\": \"hemomancy:scarlet_vanity\"");
 		assertContains("scarlet vanity should have a display name", lang,

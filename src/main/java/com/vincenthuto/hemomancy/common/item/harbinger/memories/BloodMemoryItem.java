@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.memories;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationGrantHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationGrantHelper.MemoryGrantStatus;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
@@ -9,6 +10,7 @@ import com.vincenthuto.hutoslib.client.HLTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -114,6 +116,10 @@ public class BloodMemoryItem extends Item {
 					default -> Component.translatable("message.hemomancy.blood_memory_item.the_memory_will_not_take");
 				};
 				playerIn.displayClientMessage(message.copy().withStyle(ChatFormatting.DARK_RED), true);
+				if (result.success()) {
+					worldIn.playSound(null, playerIn.getX(), playerIn.getY(), playerIn.getZ(),
+							SoundInit.ITEM_BLOOD_MEMORY_LEARN.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+				}
 				return result.success() || result.status() == MemoryGrantStatus.ALREADY_KNOWN
 						? InteractionResultHolder.sidedSuccess(stack, false)
 						: InteractionResultHolder.fail(stack);

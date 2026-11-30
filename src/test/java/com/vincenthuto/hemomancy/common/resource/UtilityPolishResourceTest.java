@@ -58,7 +58,13 @@ public final class UtilityPolishResourceTest {
 		String model = read(ASSETS.resolve("models/block/mycelial_crucible.json"));
 		assertContains("mycelial crucible model disables AO across its two-block visual", model,
 				"\"ambientocclusion\": false");
-		assertNotContains("mycelial crucible should keep normal directional face shading", model, "\"shade\": false");
+		// Only the painted glowing gills (light_emission in the art, neoforge_data here) go unshaded.
+		int unshaded = model.split("\"shade\": false", -1).length - 1;
+		int emissive = model.split("\"neoforge_data\"", -1).length - 1;
+		if (unshaded != emissive) {
+			throw new AssertionError("mycelial crucible should keep normal directional face shading except on its "
+					+ emissive + " emissive cubes; found " + unshaded + " unshaded");
+		}
 		assertContains("mycelial crucible still intentionally spans the upper filler space", model, "32");
 	}
 

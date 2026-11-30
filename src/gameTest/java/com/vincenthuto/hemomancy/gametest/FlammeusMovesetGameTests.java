@@ -751,6 +751,36 @@ public final class FlammeusMovesetGameTests {
 		helper.succeed();
 	}
 
+	/** The jet's wash at the press singes a husk beside the feet once, and leaves one beyond its reach alone (2026-11-29). */
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void updraftWashSingesWhatStandsNear(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
+			ServerPlayer player = captured.player;
+			flammeus(player, "crimson_flame_conjuration", "scalding_updraft");
+			Vec3 stand = feet(helper, 10.5D, 6.5D);
+			Husk near = husk(helper, stand.add(1.5D, 0.0D, 0.0D));
+			Husk far = husk(helper, stand.add(-(UpdraftMoveRules.WASH_RADIUS + 2.0D), 0.0D, 0.0D));
+			face(player, stand, 0.0F, 0.0F);
+			player.setOnGround(true);
+			try {
+				MoveService.press(player, Vec3.ZERO);
+				helper.assertTrue(UpdraftMove.form(player) == UpdraftMoveRules.Form.SCALDING, "the press lit no Scalding jet");
+				float washed = lost(near);
+				helper.assertTrue(landed(player, near, "scalding_updraft", washed, UpdraftMoveRules.WASH_DAMAGE),
+						"the wash singed " + washed + ", not 1 x mastery");
+				helper.assertTrue(lost(far) == 0.0F, "the wash reached a husk " + (UpdraftMoveRules.WASH_RADIUS + 2.0D) + " off");
+				player.setOnGround(false);
+				for (int tick = 1; tick < UpdraftMoveRules.Form.SCALDING.jetTicks; tick++) MoveService.tick(player);
+				helper.assertTrue(lost(near) == washed, "the wash singed the same husk twice in one press");
+			} finally {
+				near.discard();
+				far.discard();
+			}
+		}
+		helper.succeed();
+	}
+
 	/** Looking up lights the Soaring jet, sneaking the Expulsive hop that throws a husk out; unknown, each is Scalding. */
 	@GameTest(template = EMPTY, timeoutTicks = 40)
 	public static void updraftGesturesPickTheForm(GameTestHelper helper) {

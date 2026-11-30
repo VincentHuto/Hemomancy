@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.manipulation.animus;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.tendon.TendonAnchor;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
-import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveParts;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -17,7 +16,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -179,10 +177,8 @@ public final class TendonLineSculpting {
 		@Override
 		public void pulse(ServerPlayer player, VerbTarget target, SculptingPulse pulse) {
 			if (!(target instanceof VerbTarget.Creature creature) || !(creature.living() instanceof Mob mob)) return;
-			if (MenagerieLeash.tieLine(player, mob) && player.level() instanceof ServerLevel level) {
-				ManipulationVisuals.burst(level, ManipulationVisuals.Form.THREAD, player.getEyePosition(),
-						mob.getBoundingBox().getCenter(), 0.35D, 12);
-			}
+			// The leash draws the line itself; no Ductilis thread burst on top of it.
+			MenagerieLeash.tieLine(player, mob);
 		}
 	}
 
@@ -276,11 +272,7 @@ public final class TendonLineSculpting {
 			sync(player);
 			if (!moved) return;
 			// No line on the action bar: a zip is a moment of a fight, and the cord drawn to the face says where it went.
-			Vec3 point = TendonAnchor.target(pos, face);
 			player.level().playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.65F, 0.75F);
-			if (player.level() instanceof ServerLevel level) {
-				ManipulationVisuals.burst(level, ManipulationVisuals.Form.THREAD, player.getEyePosition(), point, 0.35D, 12);
-			}
 		}
 	}
 

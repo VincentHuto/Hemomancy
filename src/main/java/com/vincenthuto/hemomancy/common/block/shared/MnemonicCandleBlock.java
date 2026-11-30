@@ -1,8 +1,9 @@
 package com.vincenthuto.hemomancy.common.block.shared;
 
+import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
+import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -30,6 +31,8 @@ public class MnemonicCandleBlock extends Block implements SimpleWaterloggedBlock
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	private static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 12.0D, 13.0D);
+	/** Thin ambergris soot off the flame's tip. */
+	private static final ParticleColor SOOT = new ParticleColor(34, 26, 24);
 
 	public MnemonicCandleBlock(Properties properties) {
 		super(properties);
@@ -89,12 +92,13 @@ public class MnemonicCandleBlock extends Block implements SimpleWaterloggedBlock
 		if (!state.getValue(LIT) || state.getValue(WATERLOGGED)) {
 			return;
 		}
-		// The lit model carries the flame; smoke rises from its tip (mnemonic_candle.py FLAME_TIP).
+		// The lit model carries the flame, rooted on the art's wick tip (the "Lit flame and molten ambergris" origin,
+		// 8, 12, 8); soot rises from its tip (mnemonic_candle.py FLAME_TIP, 15 px).
 		double x = pos.getX() + 0.5D;
 		double y = pos.getY() + 0.9375D;
 		double z = pos.getZ() + 0.5D;
 		if (random.nextFloat() < 0.85F) {
-			level.addParticle(ParticleTypes.SMOKE, x, y, z,
+			level.addParticle(HemoParticleData.darkGlow(SOOT), x, y, z,
 					(random.nextDouble() - 0.5D) * 0.01D, 0.018D, (random.nextDouble() - 0.5D) * 0.01D);
 		}
 	}

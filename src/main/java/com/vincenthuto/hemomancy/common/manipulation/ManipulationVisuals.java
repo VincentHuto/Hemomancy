@@ -108,7 +108,10 @@ public final class ManipulationVisuals {
         // from; the shed shade, the cut, then the sheath re-forming over the cue's 60-tick life); a zero life retires it.
         // The shade step: a burst from the origin (from, the feet) to the landing (to, the feet); radius the distance;
         // count ShadeStepRules.encode(side, crossed): 1 + a seeded side (0/1) + 2 when a body was crossed.
-        VEIL_SLIP, SHADE_STEP
+        VEIL_SLIP, SHADE_STEP,
+        // Crimson Flame Conjuration's held paint, keyed to the caster (radius 1, count 1): a ball of flame at the Staff's
+        // head while the channel is open, refreshed each pulse; a zero life retires it (2026-11-29).
+        FLAME_PAINT_HELD
     }
 
     public static void burst(ServerLevel level, Form form, Vec3 from, Vec3 to, double radius, int ticks) {

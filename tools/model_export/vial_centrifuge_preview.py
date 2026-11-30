@@ -1,9 +1,12 @@
-"""Z-buffered textured previews of the Vial Centrifuge models written by vial_centrifuge.py.
+"""Z-buffered textured previews of the Vial Centrifuge models vial_centrifuge.py exports from the painted art.
 
-Renders each stage from the operator's side and from behind with the rotor mid-spin, buckets swung
-out and vials loaded, so pivots and swing clearance can be checked without launching the client.
-Rasterising is shared with resonant_forge_preview; glass is blended over the opaque pass.
+Renders each stage from the operator's side and from behind with the rotor mid-spin, buckets swung out and vials
+loaded, so pivots and swing clearance can be checked without launching the client. It reads the exported JSON
+models over the station atlas, so it shows exactly what the game loads. Rasterising is shared with
+resonant_forge_preview; glass (atlas texels under full alpha) is blended over the opaque pass.
+`json_elements` and `atlas` are shared with ghastly_alembic_preview.
 """
+import json
 import math
 
 import numpy as np
@@ -13,16 +16,58 @@ import resonant_forge_preview as raster
 import vial_centrifuge as centrifuge
 
 OUT = centrifuge.ROOT / 'build/vial_centrifuge_preview.png'
+_atlases = {}
 
 
-def draw(canvas, model, transform, cam, origin, scale, glass):
+def atlas(location):
+    """A model texture as a float RGBA array, uncropped (station atlases are wider than tall)."""
+    if location not in _atlases:
+        ns, path = location.split(':')
+        image = Image.open(centrifuge.ASSETS.parent / ns / 'textures' / (path + '.png')).convert('RGBA')
+        _atlases[location] = np.asarray(image).astype(np.float32) / 255
+    return _atlases[location]
+
+
+def json_elements(name, lift=0.0):
+    """Elements of models/block/<name>.json as (a, b, rot, faces{side: (texture, uv)}) in model pixels."""
+    model = json.loads((centrifuge.MODELS / (name + '.json')).read_text(encoding='utf-8'))
+    textures = model.get('textures', {})
+    out = []
+    for e in model.get('elements', []):
+        a = [e['from'][0], e['from'][1] + lift, e['from'][2]]
+        b = [e['to'][0], e['to'][1] + lift, e['to'][2]]
+        rot = None
+        if 'rotation' in e:
+            r = e['rotation']
+            o = r['origin']
+            rot = (r['axis'], r['angle'], [o[0], o[1] + lift, o[2]])
+        faces = {}
+        for side, face in e['faces'].items():
+            ref = face['texture'].lstrip('#')
+            faces[side] = (textures.get(ref, ref), face['uv'])
+        out.append(dict(name=e['name'], a=a, b=b, rot=rot, faces=faces))
+    return out
+
+
+def is_glass(tex, coords):
+    """A face reads as glass when the atlas region it shows is mostly see-through but not empty."""
+    th, tw = tex.shape[:2]
+    u0, v0, u1, v1 = coords
+    x0, x1 = sorted((int(u0 / 16 * tw), int(math.ceil(u1 / 16 * tw))))
+    y0, y1 = sorted((int(v0 / 16 * th), int(math.ceil(v1 / 16 * th))))
+    region = tex[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1), 3]
+    return region.size > 0 and 0 < region.mean() < .9
+
+
+def draw(canvas, elements, transform, cam, origin, scale, glass):
     right, up, view = cam
     light = np.array([.35, 1, .6])
     light /= np.linalg.norm(light)
-    for e in model.elements:
+    for e in elements:
         quads = raster.face_quads(e['a'], e['b'])
-        for side, (mat, coords) in e['faces'].items():
-            if (mat in centrifuge.TRANSLUCENT) != glass:
+        for side, (location, coords) in e['faces'].items():
+            tex = atlas(location)
+            if is_glass(tex, coords) != glass:
                 continue
             pts, normal = quads[side]
             pts, n = np.array(pts, float), np.array(normal, float)
@@ -38,7 +83,6 @@ def draw(canvas, model, transform, cam, origin, scale, glass):
             sx = (pts @ right) * scale + origin[0]
             sy = -(pts @ up) * scale + origin[1]
             depth = pts @ view
-            tex = raster.texture(centrifuge.TEXTURES[mat])
             u0, v0, u1, v1 = coords
             uvs = np.array([(u0, v0), (u1, v0), (u1, v1), (u0, v1)], float)
             for tri in ((0, 1, 2), (0, 2, 3)):
@@ -79,10 +123,20 @@ def chain(*steps):
     return apply
 
 
-def poses(t, angle, speed):
+def stage_parts(t):
+    """Animated parts each stage shows (buckets and flyballs are placed separately), as the renderer draws them."""
+    if t == 0:
+        return ['rotor', 'crank']
+    parts = ['rotor_calibrated' if t == 1 else 'rotor_fractionating', 'flywheel', 'needle',
+             'governor' if t == 1 else 'governor_crowned']
+    return parts + (['spleen'] if t == 2 else [])
+
+
+def poses(angle, speed):
     """Mirror of VialCentrifugeRenderer at rotor angle `angle` and speed fraction `speed`."""
     centre = (centrifuge.CENTRE[0], 0, centrifuge.CENTRE[1])
-    swing = centrifuge.MAX_SWING * min(1., speed / .7)
+    t = min(1., speed / .7)
+    swing = centrifuge.MAX_SWING * t * t * (3 - 2 * t)
     y, z = centrifuge.CRANK_AXIS
     spin = raster.pivot('y', angle, centre)
     out = {
@@ -94,7 +148,8 @@ def poses(t, angle, speed):
         out[part] = spin
     buckets = [chain(raster.pivot('z', swing, centrifuge.PIVOT), raster.pivot('y', angle + k * 45, centre))
                for k in range(8)]
-    flyballs = [chain(raster.pivot('z', 40 * speed * speed, centrifuge.HINGE), raster.pivot('y', angle + k * 180, centre))
+    lift = centrifuge.MAX_GOVERNOR_LIFT * speed * speed
+    flyballs = [chain(raster.pivot('z', lift, centrifuge.HINGE), raster.pivot('y', angle + k * 180, centre))
                 for k in range(2)]
     return out, buckets, flyballs
 
@@ -105,26 +160,30 @@ def render(stages=(('Base', 0), ('Calibrated', 1), ('Fractionating', 2)),
     canvas = raster.Canvas(panel_w * len(stages), panel_h * len(views))
     centre = np.array([8, 11, 8])
     identity = lambda p, n: (p, n)
-    contents = ['vial_blood', 'vial_blood', 'vial_spent', 'vial_hallowed', 'vial_blood', 'vial_blood', 'vial_spent', 'vial_hallowed']
-    reservoir = lambda p, n: (p * np.array([1, 2.5, 1]) - np.array([0, centrifuge.JAR_FLUID[1] * 1.5, 0]), n)
+    contents = ['vial_blood', 'vial_blood', 'vial_spent', 'vial_hallowed', 'vial_blood', 'vial_blood', 'vial_spent',
+                'vial_hallowed']
+    _, bottom, top = centrifuge.JAR_FLUID
+    fill = .6 * (top - bottom)
+    reservoir = lambda p, n: (p * np.array([1, fill, 1]) - np.array([0, bottom * (fill - 1), 0]), n)
+    part = lambda name: json_elements('%s_%s' % (centrifuge.PREFIX, name))
     for row, (_, yaw, pitch) in enumerate(views):
         cam = raster.camera(yaw, pitch)
         for col, (_, t) in enumerate(stages):
             origin = (col * panel_w + panel_w / 2 - centre @ cam[0] * scale,
                       row * panel_h + panel_h / 2 + 30 + centre @ cam[1] * scale)
-            pose, buckets, flyballs = poses(t, angle, speed)
+            pose, buckets, flyballs = poses(angle, speed)
+            body = json_elements(list(centrifuge.STAGES)[t])
             for glass in (False, True):
-                draw(canvas, centrifuge.static(t), identity, cam, origin, scale, glass)
-                draw(canvas, centrifuge.reservoir_blood(), reservoir, cam, origin, scale, glass)
-                for part in centrifuge.stage_parts(t):
-                    draw(canvas, centrifuge.PARTS[part](), pose.get(part, identity), cam, origin, scale, glass)
+                draw(canvas, body, identity, cam, origin, scale, glass)
+                draw(canvas, part('reservoir_blood'), reservoir, cam, origin, scale, glass)
+                for name in stage_parts(t):
+                    draw(canvas, part(name), pose.get(name, identity), cam, origin, scale, glass)
                 for k, bucket in enumerate(buckets):
-                    draw(canvas, centrifuge.bucket(), bucket, cam, origin, scale, glass)
-                    draw(canvas, centrifuge.vial_glass(), bucket, cam, origin, scale, glass)
-                    draw(canvas, centrifuge.PARTS[contents[k]](), bucket, cam, origin, scale, glass)
+                    for name in ('bucket', 'vial_glass', contents[k]):
+                        draw(canvas, part(name), bucket, cam, origin, scale, glass)
                 if t:
                     for ball in flyballs:
-                        draw(canvas, centrifuge.flyball(), ball, cam, origin, scale, glass)
+                        draw(canvas, part('flyball'), ball, cam, origin, scale, glass)
     image = Image.fromarray((np.clip(canvas.color, 0, 1) * 255).astype(np.uint8))
     text = ImageDraw.Draw(image)
     try:

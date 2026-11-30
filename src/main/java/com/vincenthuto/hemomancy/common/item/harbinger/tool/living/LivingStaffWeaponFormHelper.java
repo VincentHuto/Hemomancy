@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
@@ -16,7 +17,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -250,8 +250,8 @@ public final class LivingStaffWeaponFormHelper {
 					WeaponConjureRules.VISUAL_TICKS, WeaponConjureRules.encode(weapon, serverPlayer.getRandom().nextInt(8)));
 		}
 		serverPlayer.level().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
-				SoundEvents.HOGLIN_CONVERTED_TO_ZOMBIFIED, SoundSource.PLAYERS, 0.2F,
-				0.9F + serverPlayer.getRandom().nextFloat() * 0.1F);
+				SoundInit.ITEM_LIVING_STAFF_MORPH.get(), SoundSource.PLAYERS, 0.2F,
+				0.95F + serverPlayer.getRandom().nextFloat() * 0.1F);
 	}
 
 	private static boolean isLivingArsenalStack(ItemStack stack) {

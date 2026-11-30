@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.common.entity.projectile;
 
+import net.minecraft.sounds.SoundEvent;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
@@ -255,5 +257,11 @@ public class BloodNeedleEntity extends AbstractArrow implements CombatWeaponCarr
 		}
 		target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER, 160, 1, false, true, true));
 		target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 100, 0, false, true, true));
+	}
+
+	/** Sound S3/S4: a needle, bolt, barb or harpoon landing (in a body or the ground) plays the needle hit. */
+	@Override
+	protected SoundEvent getDefaultHitGroundSoundEvent() {
+		return SoundInit.MANIPULATION_BLOOD_NEEDLE_HIT.get();
 	}
 }

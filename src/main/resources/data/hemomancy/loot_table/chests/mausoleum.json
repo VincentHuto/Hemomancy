@@ -154,11 +154,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 10,
-          "name": "hemomancy:scar_blank"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 4,
           "name": "hemomancy:marrow_crown"
         }

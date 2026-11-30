@@ -1,95 +1,31 @@
 {
-	"type": "hemomancy:scar_recipe",
-	"tier": 3,
-	"scartype": "SCAR",
-	"ingredient1": {
-		"item": "hemomancy:scar_blank"
-	},
-	"ingredient2": {
-		"item": "minecraft:fire_charge"
-	},
-	"pattern": [
-		[
-			0,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			0
-		],
-		[
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0
-		],
-		[
-			0,
-			1,
-			0,
-			1,
-			1,
-			0,
-			1,
-			0
-		],
-		[
-			1,
-			1,
-			0,
-			1,
-			1,
-			0,
-			1,
-			1
-		],
-		[
-			1,
-			0,
-			1,
-			0,
-			0,
-			1,
-			0,
-			1
-		],
-		[
-			0,
-			1,
-			1,
-			1,
-			1,
-			1,
-			1,
-			0
-		],
-		[
-			1,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			1
-		],
-		[
-			0,
-			1,
-			0,
-			0,
-			0,
-			0,
-			1,
-			0
-		]
-	],
-	"result": "hemomancy:scar_phoenix",
-	"count": 1
+  "type": "hemomancy:scar_recipe",
+  "tier": 3,
+  "scartype": "SCAR",
+  "layers": [
+    {
+      "item": "hemomancy:vivacious_enzyme"
+    },
+    {
+      "item": "hemomancy:sanguine_formation"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
+  ],
+  "pattern": [
+    [0, 0, 0, 2, 2, 0, 0, 0],
+    [3, 0, 0, 2, 2, 0, 0, 3],
+    [3, 3, 0, 1, 1, 0, 3, 3],
+    [0, 3, 3, 1, 1, 3, 3, 0],
+    [0, 0, 3, 1, 1, 3, 0, 0],
+    [0, 0, 0, 1, 1, 0, 0, 0],
+    [0, 0, 4, 4, 4, 4, 0, 0],
+    [0, 4, 0, 4, 4, 0, 4, 0]
+  ],
+  "result": "hemomancy:scar_phoenix",
+  "count": 1
 }

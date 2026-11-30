@@ -53,7 +53,7 @@ import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID)
 public class ChamberOfWillManager extends SavedData {
-    private record ChamberSnapshot(ResourceLocation skyTheme, int tier, int radius, int pomes,
+    private record ChamberSnapshot(ResourceLocation skyTheme, int tier, int radius, int pomes, boolean skyCracked,
             PacketSyncVesperFightScene scene) {
     }
 
@@ -113,6 +113,12 @@ public class ChamberOfWillManager extends SavedData {
     private final Map<UUID, HuskOutsideSnapshot> outside = new HashMap<>();
     /** Rooms already laid out as a keyhole; one from before the keyhole is converted once. */
     private final java.util.Set<UUID> keyholeRooms = new java.util.HashSet<>();
+    /** Rooms whose four standing Braziers have been set down; never set again, so a broken one stays broken. */
+    private final Set<UUID> brazierRooms = new HashSet<>();
+    /** Owners whose Mind Spike has cracked their Chamber's sky; for good. */
+    private final Set<UUID> crackedSkies = new HashSet<>();
+    /** Owners who closed their crack over from view (sneak-use on the lodged Spike); their sky stays cracked. */
+    private final Set<UUID> hiddenCracks = new HashSet<>();
 
     public ChamberOfWillManager() {
     }
@@ -484,6 +490,7 @@ public class ChamberOfWillManager extends SavedData {
         if (radius <= previousRadius) {
             ensurePairedWarpChair(level, owner, center, onlineOwner);
             ensureGate(level, owner, center, previousRadius, radius);
+            ensureBraziers(level, owner, center, previousRadius);
             return RoomGrowth.NONE;
         }
 
@@ -524,8 +531,80 @@ public class ChamberOfWillManager extends SavedData {
         builtRadii.put(owner, radius);
         ensurePairedWarpChair(level, owner, center, onlineOwner);
         ensureGate(level, owner, center, previousRadius, radius);
+        ensureBraziers(level, owner, center, radius);
         setDirty();
         return new RoomGrowth(previousRadius, radius);
+    }
+
+    /**
+     * Sets the room's four standing Braziers down once, one block above the floor and only into air, facing the Arbor.
+     * A room built before they existed gets them on its next build; one that has had them never gets them again.
+     */
+    private void ensureBraziers(ServerLevel level, UUID owner, BlockPos center, int radius) {
+        if (!brazierRooms.add(owner)) return;
+        for (int[] offset : ChamberExpansionRules.brazierOffsets(radius)) {
+            BlockPos pos = center.offset(offset[0], 1, offset[1]);
+            if (!level.getBlockState(pos).isAir()) continue;
+            Direction facing = Direction.getNearest(-offset[0], 0, -offset[1]);
+            level.setBlockAndUpdate(pos, BlockInit.iron_brazier.get().defaultBlockState()
+                    .setValue(com.vincenthuto.hemomancy.common.block.harbinger.rite.BrazierBlock.FACING, facing));
+        }
+        setDirty();
+    }
+
+    /** Whether this owner's Mind Spike has cracked their Chamber's sky. */
+    public boolean skyCracked(UUID owner) {
+        return crackedSkies.contains(owner);
+    }
+
+    /** Cracks the owner's sky for good; false when it was already cracked. */
+    public boolean crackSky(UUID owner) {
+        if (!crackedSkies.add(owner)) return false;
+        setDirty();
+        return true;
+    }
+
+    /** Whether the owner has closed their crack over from view. */
+    public boolean crackHidden(UUID owner) {
+        return hiddenCracks.contains(owner);
+    }
+
+    /** Whether the crack is in the owner's sky to be seen and cut: cracked and not hidden. */
+    public boolean crackShown(UUID owner) {
+        return skyCracked(owner) && !crackHidden(owner);
+    }
+
+    /** Hides a shown crack or shows a hidden one; returns whether it is hidden now. A whole sky has nothing to hide. */
+    public boolean toggleCrackHidden(UUID owner) {
+        if (!skyCracked(owner)) return false;
+        if (!hiddenCracks.remove(owner)) hiddenCracks.add(owner);
+        setDirty();
+        return hiddenCracks.contains(owner);
+    }
+
+    /**
+     * Whether the player stands in their own room of the Chamber: in the dimension, and over their own cell's built
+     * floor (circle or corridor) or within a block and a half of its edge.
+     */
+    public static boolean inOwnRoom(ServerPlayer player) {
+        if (!player.level().dimension().equals(CHAMBER_OF_WILL) || player.getServer() == null) return false;
+        ChamberOfWillManager manager = get(player.getServer());
+        if (!manager.ids.containsKey(player.getUUID())) return false;
+        BlockPos cell = manager.cellPos(manager.idFor(player.getUUID()));
+        if (player.getY() < cell.getY() - 2) return false;
+        return ChamberRoomShape.near(player.getX() - (cell.getX() + 0.5D), player.getZ() - (cell.getZ() + 0.5D),
+                manager.builtRadiusFor(player.getUUID()), 1.5D);
+    }
+
+    /**
+     * Whether a fight, ordeal or finale holds the player: a professor's stage or the Ringmaster's finale, as block
+     * placement already refuses, and the Vesper and Mycophant fights.
+     */
+    public static boolean encounterRunning(ServerPlayer player) {
+        return com.vincenthuto.hemomancy.common.encounter.ordeal.OrdealDirector.isInOrdeal(player)
+                || com.vincenthuto.hemomancy.common.encounter.ordeal.finale.RingmasterFinaleDirector.isInFinale(player)
+                || VesperOrdealManager.isActive(player)
+                || MycophantEncounterManager.isActive(player);
     }
 
     /** A room built as a square before the keyhole: its corners go if still bare floor, and the keyhole's floor goes in. */
@@ -603,6 +682,7 @@ public class ChamberOfWillManager extends SavedData {
         } else if (arbor.position().distanceToSqr(position) > 0.01D) {
             arbor.teleportTo(position.x, position.y, position.z);
         }
+        arbor.setSpiked(skyCracked(owner));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
         if (player != null) arbor.configure(player,
                 ChamberVisitRules.radiusForDegree(HemoCapabilityAccess.getPlayerDegreeNumber(player)),
@@ -697,12 +777,13 @@ public class ChamberOfWillManager extends SavedData {
             scene = PacketSyncVesperFightScene.clearScene();
         }
         return new ChamberSnapshot(state.skyTheme(), state.tier(), radiusFor(player.getUUID()),
-                qliphothPomeCount(player), scene);
+                // the client is told the crack as it shows: a hidden crack reads as a whole sky there
+                qliphothPomeCount(player), crackShown(player.getUUID()), scene);
     }
 
     private static void send(ServerPlayer player, ChamberSnapshot snapshot) {
         PacketHandler.sendToPlayer(player, new PacketSyncChamberOfWill(
-                snapshot.skyTheme(), snapshot.tier(), snapshot.radius(), snapshot.pomes()));
+                snapshot.skyTheme(), snapshot.tier(), snapshot.radius(), snapshot.pomes(), snapshot.skyCracked()));
         PacketHandler.sendToPlayer(player, snapshot.scene());
     }
 
@@ -893,6 +974,9 @@ public class ChamberOfWillManager extends SavedData {
             keyholeList.add(entry);
         }
         tag.put("keyholeRooms", keyholeList);
+        tag.put("brazierRooms", uuidList(brazierRooms));
+        tag.put("crackedSkies", uuidList(crackedSkies));
+        tag.put("hiddenCracks", uuidList(hiddenCracks));
 
         ListTag radiusOverrideList = new ListTag();
         chamberRadiusOverrides.forEach((uuid, radius) -> {
@@ -976,6 +1060,15 @@ public class ChamberOfWillManager extends SavedData {
         for (Tag t : tag.getList("keyholeRooms", Tag.TAG_COMPOUND)) {
             manager.keyholeRooms.add(((CompoundTag) t).getUUID("uuid"));
         }
+        for (Tag t : tag.getList("brazierRooms", Tag.TAG_COMPOUND)) {
+            manager.brazierRooms.add(((CompoundTag) t).getUUID("uuid"));
+        }
+        for (Tag t : tag.getList("crackedSkies", Tag.TAG_COMPOUND)) {
+            manager.crackedSkies.add(((CompoundTag) t).getUUID("uuid"));
+        }
+        for (Tag t : tag.getList("hiddenCracks", Tag.TAG_COMPOUND)) {
+            manager.hiddenCracks.add(((CompoundTag) t).getUUID("uuid"));
+        }
 
         for (Tag t : tag.getList("builtRadii", Tag.TAG_COMPOUND)) {
             CompoundTag entry = (CompoundTag) t;
@@ -984,6 +1077,17 @@ public class ChamberOfWillManager extends SavedData {
         }
 
         return manager;
+    }
+
+    /** A set of owners in the keyholeRooms layout: one compound per owner holding its "uuid". */
+    private static ListTag uuidList(Set<UUID> owners) {
+        ListTag list = new ListTag();
+        for (UUID uuid : owners) {
+            CompoundTag entry = new CompoundTag();
+            entry.putUUID("uuid", uuid);
+            list.add(entry);
+        }
+        return list;
     }
 
     public record ChamberState(int tier, ResourceLocation skyTheme) {

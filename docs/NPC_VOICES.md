@@ -284,8 +284,7 @@ gets one clause and a name. A refusal states what is missing.
 "Bastion". `gourd_use.fill` and `.withdraw` together keep "blood-output slot", "Scarlet Vanity", "Use the gourd in your
 hand", "Toggle Gourd Open/Closed", "active" and "cork". The Pallid Vessel briefing keeps "Dried Gourd", "four anchors",
 "1,000 mL" and "blood-output slot" and never says "Somatic Loom". `initiate.loom_raising` keeps "Sanguine Formation".
-`item_inquiry.sanguine_formation.line1` keeps "cauldron". `item_inquiry.scar_blank.line2` keeps "Blood Absorption", never
-"sneak-use" or "wear the scar". `phlegethontic_commission.task` keeps "sneak-use", "rack", "Centrifuge", "remove",
+`item_inquiry.sanguine_formation.line1` keeps "cauldron". `phlegethontic_commission.task` keeps "sneak-use", "rack", "Centrifuge", "remove",
 "without spinning" and "either hand" (PT-41, 2026-11-15). `centrifuge.fractionating.ready` keeps "eight anchors". No Morphling inquiry names a
 Court house or "Court". "Final synthesis" is the lore's phrase. The said text of `alchemist_bestiary_unready`,
 `alchemist_bestiary_missing_specimen`, `alchemist_red_taxonomy_unready`, `alchemist_red_taxonomy_missing_sample`,
@@ -418,15 +417,16 @@ purged. Approval is that the work holds. No contractions, and questions only abo
 - Cut (October `inquiry.blank_memory.line2`, on the Mnemonist's work): "Their craft is the instruction. Mine is the
   tissue. The two must agree." A balanced motto; the player needs the consequence.
 
-**Fixed text.** `carve_reminder.line2`, `loadout_reminder.line2` and `inquiry.brazier.line2` contain "blood absorption"
-and not "sneak-use". `carve_reminder.line2` contains "Blood Projection" and "100 mL"; `loadout_reminder.line2` "50 mL";
-`inquiry.brazier.line2` "retrieve". `effigy_instruction.line1` contains "must know all its scars" and "have room";
+**Fixed text.** `loadout_reminder.line2` and `inquiry.brazier.line2` contain "blood absorption" and not "sneak-use".
+`carve_reminder.line2` contains "Mind Spike", "Blood Projection" and "50 mL", and `carve_reminder.line3` "Vivianite
+Scalpel", "25 mL" and "5 mL"; `loadout_reminder.line2` "50 mL"; `inquiry.brazier.line2` "retrieve". `effigy_instruction.line1` contains "must know all its scars" and "have room";
 `effigy_instruction.line2` contains "Paper", "Charcoal", "Sanguine Formation", "500 mL", "prepared", "Selection stays
-fixed", "stop and resume" and "returns its paper, not spent blood". The lang file keeps "Vein-Mason", "Cerebral Scarring
-Station" and "empty, lit Iron Brazier". No inquiry says "wear the scar". The Brazier order is fixed: insert with ordinary
+fixed", "stop and resume" and "returns its paper, not spent blood". The lang file keeps "Vein-Mason" and "empty, lit Iron Brazier"; no line names
+the Cerebral Scarring Station (retired 2026-11-29). The first carve is taught in order: the Seat, the Spike, the
+offerings lit, the cut. No inquiry says "wear the scar". The Brazier order is fixed: insert with ordinary
 use, Blood Projection ignition, held Blood Absorption; sneaking retrieves. Their set lines are "There. The wound has
 become architecture." and "The current changed because you changed its banks." The said text of `vein_mason_unready`,
-`vein_mason_first_lesson` and `vein_mason_continuation_reward` is in `src/gameTest/resources/dialogue/route-fingerprints.txt`.
+`vein_mason_first_lesson`, `vein_mason_continuation_reward` and `vein_mason_replace_spike` is in `src/gameTest/resources/dialogue/route-fingerprints.txt`.
 Trade keys: `hemomancy.trade.cicatrix_anchorite.*`; rapport: `hemomancy.dialogue.rapport.cicatrix_anchorite.<slug>`. Core-loop lessons (round two P10): `hemomancy.anchorite.craft.*`, three lessons (`ground_marks`, `carried`, `walls`) from the fourth Degree; `CoreLoopLessonsTest` pins that no lesson line has a contraction; `walls.scars` must agree with `inquiry.pattern.temper` (a quarter less per tier) and `carried.price` with the Vicar's flat hundred and twenty-five.
 
 **Diagnostics.** See the contrast map. Measured afterwards to check voices stay apart; not a target to write to.

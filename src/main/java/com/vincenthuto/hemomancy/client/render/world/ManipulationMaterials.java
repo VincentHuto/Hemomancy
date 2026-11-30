@@ -63,7 +63,7 @@ public enum ManipulationMaterials {
             case BINDING_HEAVE -> ANIMUS;
             // Blood moveset stage 3, Flammeus: Cautery, the vitric seed and the Updraft.
             case CAUTERY_GUARD, CAUTERY_DRINK, CAUTERY_VENT, VITRIC_SEED, VITRIC_SEED_ANNEALED, VITRIC_SEED_BURST,
-                 UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM -> FLAMMEUS;
+                 UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM, FLAME_PAINT_HELD -> FLAMMEUS;
             // Blood moveset stage 3, Congeatio: the rime string's burst, the Glacial Course, Crystalline Bloom's spend.
             case RIME_SPLASH, GLACIAL_COURSE, CRYSTALLINE_BLOOM -> CONGEATIO;
             // Blood moveset stage 3, Ferric: the flick, the Retort, Recoil, spent needles and a run's fork.

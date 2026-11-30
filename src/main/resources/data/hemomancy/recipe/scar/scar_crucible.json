@@ -1,95 +1,31 @@
 {
-	"type": "hemomancy:scar_recipe",
-	"tier": 3,
-	"scartype": "SCAR",
-	"ingredient1": {
-		"item": "hemomancy:scar_blank"
-	},
-	"ingredient2": {
-		"tag": "hemomancy:progression/ancient_alloys"
-	},
-	"pattern": [
-		[
-			0,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			0
-		],
-		[
-			1,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			1
-		],
-		[
-			1,
-			1,
-			0,
-			0,
-			0,
-			0,
-			1,
-			1
-		],
-		[
-			0,
-			1,
-			1,
-			0,
-			0,
-			1,
-			1,
-			0
-		],
-		[
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0
-		],
-		[
-			0,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			0
-		],
-		[
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0
-		],
-		[
-			0,
-			1,
-			1,
-			1,
-			1,
-			1,
-			1,
-			0
-		]
-	],
-	"result": "hemomancy:scar_crucible",
-	"count": 1
+  "type": "hemomancy:scar_recipe",
+  "tier": 3,
+  "scartype": "SCAR",
+  "layers": [
+    {
+      "item": "hemomancy:ferric_enzyme"
+    },
+    {
+      "item": "hemomancy:sanguine_formation"
+    },
+    {
+      "item": "minecraft:raw_iron"
+    },
+    {
+      "tag": "hemomancy:progression/ancient_alloys"
+    }
+  ],
+  "pattern": [
+    [0, 0, 3, 0, 3, 0, 0, 0],
+    [0, 0, 0, 3, 0, 3, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 1],
+    [1, 2, 2, 2, 2, 2, 2, 1],
+    [0, 1, 2, 2, 2, 2, 1, 0],
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 4, 0, 4, 4, 0, 4, 0],
+    [4, 0, 4, 0, 0, 4, 0, 4]
+  ],
+  "result": "hemomancy:scar_crucible",
+  "count": 1
 }

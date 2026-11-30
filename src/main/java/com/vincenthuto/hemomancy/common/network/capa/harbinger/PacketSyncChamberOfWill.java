@@ -17,12 +17,15 @@ public class PacketSyncChamberOfWill implements CustomPacketPayload {
 	private final int tier;
 	private final int radius;
 	private final int qliphothPomesConsumed;
+	private final boolean skyCracked;
 
-	public PacketSyncChamberOfWill(ResourceLocation skyTheme, int tier, int radius, int qliphothPomesConsumed) {
+	public PacketSyncChamberOfWill(ResourceLocation skyTheme, int tier, int radius, int qliphothPomesConsumed,
+			boolean skyCracked) {
 		this.skyTheme = skyTheme != null ? skyTheme : ChamberOfWillManager.THEME_WILL_DEFAULT;
 		this.tier = tier;
 		this.radius = radius;
 		this.qliphothPomesConsumed = Math.max(0, Math.min(9, qliphothPomesConsumed));
+		this.skyCracked = skyCracked;
 	}
 
 	public static void encode(FriendlyByteBuf buf, PacketSyncChamberOfWill msg) {
@@ -30,10 +33,12 @@ public class PacketSyncChamberOfWill implements CustomPacketPayload {
 		buf.writeInt(msg.tier);
 		buf.writeInt(msg.radius);
 		buf.writeInt(msg.qliphothPomesConsumed);
+		buf.writeBoolean(msg.skyCracked);
 	}
 
 	public static PacketSyncChamberOfWill decode(FriendlyByteBuf buf) {
-		return new PacketSyncChamberOfWill(buf.readResourceLocation(), buf.readInt(), buf.readInt(), buf.readInt());
+		return new PacketSyncChamberOfWill(buf.readResourceLocation(), buf.readInt(), buf.readInt(), buf.readInt(),
+				buf.readBoolean());
 	}
 
 	public ResourceLocation skyTheme() {
@@ -50,6 +55,11 @@ public class PacketSyncChamberOfWill implements CustomPacketPayload {
 
 	public int qliphothPomesConsumed() {
 		return qliphothPomesConsumed;
+	}
+
+	/** Whether the owner's Mind Spike has cracked their Chamber's sky. */
+	public boolean skyCracked() {
+		return skyCracked;
 	}
 
 	@Override

@@ -1,147 +1,147 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "oak": "minecraft:block/stripped_dark_oak_log",
-  "iron": "hemomancy:block/hematic_iron_block"
+  "particle": "hemomancy:block/resonant_forge",
+  "atlas": "hemomancy:block/resonant_forge"
  },
  "elements": [
   {
-   "name": "pitman_rod",
+   "name": "Pitman rod 01",
    "from": [
-    -15.94,
-    8.0,
-    5.0
+    -0.44,
+    -7.0,
+    -0.5
    ],
    "to": [
-    -15,
-    15.47,
-    6.0
+    0.5,
+    0.47,
+    0.5
    ],
    "faces": {
     "north": {
      "uv": [
-      0,
-      0.5,
-      1,
-      8.0
+      13.56344,
+      3.14156,
+      13.59281,
+      3.60844
      ],
-     "texture": "#oak"
-    },
-    "south": {
-     "uv": [
-      0,
-      0.5,
-      1,
-      8.0
-     ],
-     "texture": "#oak"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.0,
-      0.5,
-      6.0,
-      8.0
+      13.65625,
+      3.14156,
+      13.6875,
+      3.60844
      ],
-     "texture": "#oak"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.56344,
+      3.14156,
+      13.59281,
+      3.60844
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.0,
-      0.5,
-      6.0,
-      8.0
+      13.65625,
+      3.14156,
+      13.6875,
+      3.60844
      ],
-     "texture": "#oak"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      0,
-      5.0,
-      1,
-      6.0
+      9.90719,
+      8.75,
+      9.93656,
+      8.8125
      ],
-     "texture": "#oak"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      0,
-      5.0,
-      1,
-      6.0
+      9.90719,
+      8.75,
+      9.93656,
+      8.8125
      ],
-     "texture": "#oak"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "pitman_eye",
+   "name": "Pitman eye 01",
    "from": [
-    -15.97,
-    14.5,
-    4.5
+    -0.47,
+    -0.5,
+    -1.0
    ],
    "to": [
-    -14.75,
-    16.0,
-    6.5
+    0.69,
+    1.0,
+    1.0
    ],
    "faces": {
     "north": {
      "uv": [
-      0,
-      0.0,
-      1.25,
-      1.5
+      7.98187,
+      7.51562,
+      8.01812,
+      7.60938
      ],
-     "texture": "#iron"
-    },
-    "south": {
-     "uv": [
-      0,
-      0.0,
-      1.25,
-      1.5
-     ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4.5,
-      0.0,
-      6.5,
-      1.5
+      5.59375,
+      7.51562,
+      5.65625,
+      7.60938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.98187,
+      7.51562,
+      8.01812,
+      7.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4.5,
-      0.0,
-      6.5,
-      1.5
+      5.59375,
+      7.51562,
+      5.65625,
+      7.60938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      0,
-      4.5,
-      1.25,
-      6.5
+      8.10688,
+      7.5,
+      8.14313,
+      7.625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      0,
-      4.5,
-      1.25,
-      6.5
+      8.23188,
+      7.5,
+      8.26813,
+      7.625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   }

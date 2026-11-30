@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.flammeus;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
@@ -7,7 +8,6 @@ import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPoin
 import com.vincenthuto.hemomancy.common.manipulation.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -92,8 +92,7 @@ public class VitricCombustionManip extends BloodManipulation {
 					toTarget.z * KNOCKBACK_STRENGTH * strength);
 		}
 
-		world.playSound(null, blastPos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2f, 0.7f);
-		world.playSound(null, blastPos, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0f, 0.6f);
+		world.playSound(null, blastPos, SoundInit.MANIPULATION_VITRIC_COMBUSTION_DETONATE.get(), SoundSource.PLAYERS, 1.2f, 1.0f);
 
 		ManipulationVisuals.burst(sLevel, ManipulationVisuals.Form.GLASS, blastCenter, blastCenter, blastRadius, 28);
 	        }

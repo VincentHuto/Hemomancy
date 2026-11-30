@@ -1,286 +1,149 @@
 {
-    "textures": {
-        "vial_glass": "minecraft:block/glass",
-        "vial_blood": "hemomancy:block/blood_fill_tiled",
-        "vial_cap": "hemomancy:block/hematic_iron_block"
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/phlebotomists_cabinet",
+  "atlas": "hemomancy:block/phlebotomists_cabinet"
+ },
+ "elements": [
+  {
+   "name": "Specimen 7 filled glass vial",
+   "from": [
+    11.25,
+    2,
+    4
+   ],
+   "to": [
+    12.75,
+    4,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.15625,
+      10.125,
+      7.34375,
+      10.375
+     ],
+     "texture": "#atlas"
     },
-    "render_type": "minecraft:cutout",
-    "elements": [
-        {
-            "name": "blood",
-            "from": [
-                11.45,
-                2.6000000000000005,
-                4.45
-            ],
-            "to": [
-                12.55,
-                4.3500000000000005,
-                5.55
-            ],
-            "faces": {
-                "north": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0688,
-                        0.1094
-                    ],
-                    "texture": "#vial_blood"
-                },
-                "south": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0688,
-                        0.1094
-                    ],
-                    "texture": "#vial_blood"
-                },
-                "east": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0687,
-                        0.1094
-                    ],
-                    "texture": "#vial_blood"
-                },
-                "west": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0687,
-                        0.1094
-                    ],
-                    "texture": "#vial_blood"
-                },
-                "up": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0688,
-                        0.0687
-                    ],
-                    "texture": "#vial_blood"
-                },
-                "down": {
-                    "uv": [
-                        0,
-                        0,
-                        0.0688,
-                        0.0687
-                    ],
-                    "texture": "#vial_blood"
-                }
-            }
-        },
-        {
-            "name": "glass vial",
-            "from": [
-                11.25,
-                2.4000000000000004,
-                4.25
-            ],
-            "to": [
-                12.75,
-                4.6000000000000005,
-                5.75
-            ],
-            "faces": {
-                "north": {
-                    "uv": [
-                        3.25,
-                        11.4,
-                        4.75,
-                        13.6
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "south": {
-                    "uv": [
-                        11.25,
-                        11.4,
-                        12.75,
-                        13.6
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "east": {
-                    "uv": [
-                        10.25,
-                        11.4,
-                        11.75,
-                        13.6
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "west": {
-                    "uv": [
-                        4.25,
-                        11.4,
-                        5.75,
-                        13.6
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "up": {
-                    "uv": [
-                        11.25,
-                        4.25,
-                        12.75,
-                        5.75
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "down": {
-                    "uv": [
-                        11.25,
-                        10.25,
-                        12.75,
-                        11.75
-                    ],
-                    "texture": "#vial_glass"
-                }
-            }
-        },
-        {
-            "name": "glass neck",
-            "from": [
-                11.55,
-                4.6000000000000005,
-                4.55
-            ],
-            "to": [
-                12.45,
-                5.050000000000001,
-                5.45
-            ],
-            "faces": {
-                "north": {
-                    "uv": [
-                        3.55,
-                        10.95,
-                        4.45,
-                        11.4
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "south": {
-                    "uv": [
-                        11.55,
-                        10.95,
-                        12.45,
-                        11.4
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "east": {
-                    "uv": [
-                        10.55,
-                        10.95,
-                        11.45,
-                        11.4
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "west": {
-                    "uv": [
-                        4.55,
-                        10.95,
-                        5.45,
-                        11.4
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "up": {
-                    "uv": [
-                        11.55,
-                        4.55,
-                        12.45,
-                        5.45
-                    ],
-                    "texture": "#vial_glass"
-                },
-                "down": {
-                    "uv": [
-                        11.55,
-                        10.55,
-                        12.45,
-                        11.45
-                    ],
-                    "texture": "#vial_glass"
-                }
-            }
-        },
-        {
-            "name": "iron stopper",
-            "from": [
-                11.45,
-                5.0,
-                4.45
-            ],
-            "to": [
-                12.55,
-                5.3500000000000005,
-                5.55
-            ],
-            "faces": {
-                "north": {
-                    "uv": [
-                        3.45,
-                        10.65,
-                        4.55,
-                        11
-                    ],
-                    "texture": "#vial_cap"
-                },
-                "south": {
-                    "uv": [
-                        11.45,
-                        10.65,
-                        12.55,
-                        11
-                    ],
-                    "texture": "#vial_cap"
-                },
-                "east": {
-                    "uv": [
-                        10.45,
-                        10.65,
-                        11.55,
-                        11
-                    ],
-                    "texture": "#vial_cap"
-                },
-                "west": {
-                    "uv": [
-                        4.45,
-                        10.65,
-                        5.55,
-                        11
-                    ],
-                    "texture": "#vial_cap"
-                },
-                "up": {
-                    "uv": [
-                        11.45,
-                        4.45,
-                        12.55,
-                        5.55
-                    ],
-                    "texture": "#vial_cap"
-                },
-                "down": {
-                    "uv": [
-                        11.45,
-                        10.45,
-                        12.55,
-                        11.55
-                    ],
-                    "texture": "#vial_cap"
-                }
-            }
-        }
-    ]
+    "east": {
+     "uv": [
+      7.65625,
+      10.125,
+      7.84375,
+      10.375
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.15625,
+      10.125,
+      8.34375,
+      10.375
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      8.65625,
+      10.125,
+      8.84375,
+      10.375
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      9.15625,
+      10.15625,
+      9.34375,
+      10.34375
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      11.78125,
+      10.15625,
+      11.96875,
+      10.34375
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Specimen 7 iron stopper",
+   "from": [
+    11.5,
+    4,
+    4.25
+   ],
+   "to": [
+    12.5,
+    4.5,
+    5.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.25,
+      11.40625,
+      7.375,
+      11.46875
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      7.625,
+      11.40625,
+      7.75,
+      11.46875
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      11.40625,
+      8.125,
+      11.46875
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      8.375,
+      11.40625,
+      8.5,
+      11.46875
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      8.75,
+      11.375,
+      8.875,
+      11.5
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      9.125,
+      11.375,
+      9.25,
+      11.5
+     ],
+     "texture": "#atlas"
+    }
+   }
+  }
+ ]
 }

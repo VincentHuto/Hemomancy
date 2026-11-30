@@ -10,7 +10,13 @@ import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** Anchors are centered item-model coordinates, shared by the held models and both hands. */
+/**
+ * Anchors are centered item-model coordinates ((pixel - 8) / 16), shared by the held models and both hands. They are the
+ * group origins of the painted art (docs/art/stations/hematic_microscope, held to them by
+ * tools/model_export/hematic_microscope.py): the eyepiece (0, .125, .325) is "Eyepiece housing" (8, 10, 13.2), the
+ * seated vial head is "Recessed blood-vial socket" (6.8, 10, 8) and the main grip (0, -.21875, -.0625) is "Leather grip
+ * and ferrules" (8, 4.5, 7). The left hand's instrument is the same art mirrored in x.
+ */
 public final class HematicMicroscopePose {
     public static final float INSTRUMENT_SCALE = .7F;
     public static final float VIAL_SCALE = .38F;

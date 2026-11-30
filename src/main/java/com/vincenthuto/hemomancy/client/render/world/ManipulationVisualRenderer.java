@@ -388,6 +388,12 @@ public final class ManipulationVisualRenderer {
                     // The Updraft's jet, hang and plunge ride the body (Flammeus's movement).
                     UpdraftLaunchGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),
                             FLOWS.vertices(LuxUmbraBatch.Material.MOLTEN),eye,right,up,time,age,opacity,frame);
+                else if(FlamePaintHeldGeometry.anchored(form)) {
+                    // Crimson Flame's held paint: a ball of flame at the Staff's head, else the palm.
+                    Vec3 head=source instanceof net.minecraft.world.entity.player.Player player
+                            ?AnimusStaffAnchor.head(player,partial).subtract(from):frame.hand();
+                    FlamePaintHeldGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),eye,right,up,time,age,opacity,frame,head);
+                }
                 else if(VeilSlipGeometry.handles(form))
                     // The slip's sheath, shed strips and cut ride the body (blood moveset, stage 3, Tenebris's guard).
                     VeilSlipGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.UMBRA),eye,right,up,time,age,opacity,frame,
@@ -902,7 +908,7 @@ public final class ManipulationVisualRenderer {
     static boolean bodyAnchored(ManipulationVisuals.Form form) {
         return BloodRushGeometry.handles(form) || SanguineWardGeometry.handles(form) || SanguineMendingGeometry.handles(form)
                 || WeaponConjureGeometry.handles(form) || CellHandGeometry.handles(form) || AvatarManifestGeometry.handles(form)
-                || CauteryGuardGeometry.anchored(form) || UpdraftLaunchGeometry.anchored(form)
+                || CauteryGuardGeometry.anchored(form) || UpdraftLaunchGeometry.anchored(form) || FlamePaintHeldGeometry.anchored(form)
                 || GlacialCourseGeometry.handles(form)
                 || NeedleFlickGeometry.handles(form) || IronRetortGuardGeometry.anchored(form)
                 || SynapticCurrentGeometry.handles(form)

@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/blue_wool",
-  "congeatio": "minecraft:block/blue_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_congeatio",
+   "name": "Cop congeatio 001",
    "from": [
     21.45,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     23.15,
-    9.1,
+    11.4,
     3.6521
    ],
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
+      4.32188,
+      3.45938,
+      4.42813,
+      3.66563
      ],
-     "texture": "#congeatio"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
-     ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      6.9,
-      3.652,
-      7.9
+      13.88424,
+      3.45938,
+      13.92826,
+      3.66563
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.32188,
+      3.45938,
+      4.42813,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      6.9,
-      3.652,
-      7.9
+      13.88424,
+      3.45938,
+      13.92826,
+      3.66563
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      2.948,
-      7.15,
-      3.652
+      13.57188,
+      7.75924,
+      13.67812,
+      7.80326
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_congeatio",
+   "name": "Cop congeatio 002",
    "from": [
     21.9479,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     22.6521,
-    9.06,
+    11.36,
     4.15
    ],
    "faces": {
     "north": {
      "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
+      14.07174,
+      3.46188,
+      14.11576,
+      3.66312
      ],
-     "texture": "#congeatio"
-    },
-    "south": {
-     "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
-     ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.45,
-      6.94,
-      4.15,
-      7.86
+      4.57188,
+      3.46188,
+      4.67813,
+      3.66312
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.07174,
+      3.46188,
+      14.11576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.45,
-      6.94,
-      4.15,
-      7.86
+      4.57188,
+      3.46188,
+      4.67813,
+      3.66312
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.948,
-      2.45,
-      6.652,
-      4.15
+      7.94674,
+      6.38438,
+      7.99076,
+      6.49063
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_congeatio",
+   "name": "Cop congeatio 003",
    "from": [
     21.45,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     23.15,
-    9.02,
+    11.32,
     3.6521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
+      4.82188,
+      3.46437,
+      4.92813,
+      3.66063
      ],
-     "texture": "#congeatio"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
-     ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      6.98,
-      3.652,
-      7.82
+      14.25924,
+      3.46437,
+      14.30326,
+      3.66063
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.82188,
+      3.46437,
+      4.92813,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      6.98,
-      3.652,
-      7.82
+      14.25924,
+      3.46437,
+      14.30326,
+      3.66063
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      2.948,
-      7.15,
-      3.652
+      13.57188,
+      7.75924,
+      13.67812,
+      7.80326
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_congeatio",
+   "name": "Cop congeatio 004",
    "from": [
     21.45,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     23.15,
-    8.98,
+    11.28,
     3.6521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
+      5.07188,
+      3.46687,
+      5.17813,
+      3.65813
      ],
-     "texture": "#congeatio"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
-     ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      2.948,
-      7.02,
-      3.652,
-      7.78
+      14.44674,
+      3.46687,
+      14.49076,
+      3.65813
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.07188,
+      3.46687,
+      5.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      2.948,
-      7.02,
-      3.652,
-      7.78
+      14.44674,
+      3.46687,
+      14.49076,
+      3.65813
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      2.948,
-      7.15,
-      3.652
+      13.57188,
+      7.75924,
+      13.67812,
+      7.80326
      ],
-     "texture": "#congeatio"
+     "texture": "#atlas"
     }
    }
   }

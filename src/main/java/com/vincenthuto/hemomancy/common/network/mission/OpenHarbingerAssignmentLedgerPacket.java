@@ -50,7 +50,6 @@ public record OpenHarbingerAssignmentLedgerPacket(
 		boolean mnemonistFirstWeaveComplete,
 		boolean vicarMasonsRespiteDirective,
 		boolean veinMasonFirstLesson,
-		boolean veinMasonFirstScarCarved,
 		boolean veinMasonFirstScarLearned,
 		boolean veinMasonFirstEffigyPattern,
 		boolean veinMasonFirstEffigyLoadout,
@@ -133,7 +132,6 @@ public record OpenHarbingerAssignmentLedgerPacket(
 		buf.writeBoolean(msg.mnemonistFirstWeaveComplete);
 		buf.writeBoolean(msg.vicarMasonsRespiteDirective);
 		buf.writeBoolean(msg.veinMasonFirstLesson);
-		buf.writeBoolean(msg.veinMasonFirstScarCarved);
 		buf.writeBoolean(msg.veinMasonFirstScarLearned);
 		buf.writeBoolean(msg.veinMasonFirstEffigyPattern);
 		buf.writeBoolean(msg.veinMasonFirstEffigyLoadout);
@@ -199,7 +197,6 @@ public record OpenHarbingerAssignmentLedgerPacket(
 				buf.readVarInt(),
 				buf.readVarInt(),
 				buf.readVarInt(),
-				buf.readBoolean(),
 				buf.readBoolean(),
 				buf.readBoolean(),
 				buf.readBoolean(),

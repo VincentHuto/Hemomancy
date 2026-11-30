@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.rite.succession;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.block.harbinger.rite.VacantEffigyBlock;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -29,7 +30,7 @@ public final class SuccessionEffects {
                 }
             }
         }
-        if (phase >= 2 && ticks % 40 == 0) level.playSound(null, body, net.minecraft.sounds.SoundEvents.WARDEN_HEARTBEAT,
-                net.minecraft.sounds.SoundSource.BLOCKS, .55f, 1.1f);
+        if (phase >= 2 && ticks % 40 == 0) level.playSound(null, body, SoundInit.RITE_SUCCESSION_HEARTBEAT.get(),
+                net.minecraft.sounds.SoundSource.BLOCKS, .55f, 1.0f);
     }
 }

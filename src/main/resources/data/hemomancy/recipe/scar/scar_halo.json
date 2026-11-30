@@ -1,95 +1,25 @@
 {
-	"type": "hemomancy:scar_recipe",
-	"tier": 1,
-	"scartype": "SCAR",
-	"ingredient1": {
-		"item": "hemomancy:scar_blank"
-	},
-	"ingredient2": {
-		"item": "minecraft:end_rod"
-	},
-	"pattern": [
-		[
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0
-		],
-		[
-			0,
-			1,
-			0,
-			0,
-			0,
-			0,
-			1,
-			0
-		],
-		[
-			1,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			1
-		],
-		[
-			1,
-			0,
-			1,
-			0,
-			0,
-			1,
-			0,
-			1
-		],
-		[
-			1,
-			0,
-			1,
-			0,
-			0,
-			1,
-			0,
-			1
-		],
-		[
-			1,
-			0,
-			0,
-			1,
-			1,
-			0,
-			0,
-			1
-		],
-		[
-			0,
-			1,
-			0,
-			0,
-			0,
-			0,
-			1,
-			0
-		],
-		[
-			0,
-			0,
-			1,
-			1,
-			1,
-			1,
-			0,
-			0
-		]
-	],
-	"result": "hemomancy:scar_halo",
-	"count": 1
+  "type": "hemomancy:scar_recipe",
+  "tier": 1,
+  "scartype": "SCAR",
+  "layers": [
+    {
+      "item": "hemomancy:incandescent_enzyme"
+    },
+    {
+      "item": "minecraft:end_rod"
+    }
+  ],
+  "pattern": [
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 1, 0, 0, 0, 0, 1, 0],
+    [1, 0, 0, 2, 2, 0, 0, 1],
+    [1, 0, 2, 2, 2, 2, 0, 1],
+    [1, 0, 2, 2, 2, 2, 0, 1],
+    [1, 0, 0, 2, 2, 0, 0, 1],
+    [0, 1, 0, 0, 0, 0, 1, 0],
+    [0, 0, 1, 1, 1, 1, 0, 0]
+  ],
+  "result": "hemomancy:scar_halo",
+  "count": 1
 }

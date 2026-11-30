@@ -935,17 +935,25 @@ public final class HarbingerRepairGameTests {
                 player -> java.util.List.of(new ItemStack(ItemInit.hematic_iron_scrap.get(), 4)));
     }
 
-    /** PT-3: the Vein-Mason's first lesson kit, earned through a full pack, is owed whole and lands once. */
+    /**
+     * PT-3: the Vein-Mason's first lesson kit, earned through a full pack, is owed whole and lands once. Since 2026-11-29
+     * the kit is the pattern, a Mind Spike, one offering per layer and a Vivianite Scalpel (the pack holds none).
+     */
     @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
     public static void fullPackOwesVeinMasonFirstLessonKitThenLandsOnce(GameTestHelper helper) {
         owedRewardThroughFullPack(helper, EntityInit.harbinger_cicatrix_anchorite.get(), player -> {
             HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(4);
             HemoCapabilityAccess.getBloodVolume(player).setActive(true);
         }, com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerCicatrixAnchoriteDialogueTrees.EVENT_FIRST_LESSON,
-                player -> java.util.List.of(new ItemStack(ItemInit.scar_pattern.get()),
-                        new ItemStack(ItemInit.scar_blank.get()),
-                        new ItemStack(com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson.forPlayer(player).catalyst()),
-                        new ItemStack(ItemInit.hematic_iron_knapper.get())));
+                player -> {
+                    var kit = new java.util.ArrayList<ItemStack>();
+                    kit.add(new ItemStack(ItemInit.scar_pattern.get()));
+                    kit.add(new ItemStack(ItemInit.mind_spike.get()));
+                    kit.addAll(com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson.forPlayer(player)
+                            .offerings(player.level()));
+                    kit.add(new ItemStack(ItemInit.vivianite_scalpel.get()));
+                    return kit;
+                });
     }
 
     /**
@@ -1900,86 +1908,49 @@ public final class HarbingerRepairGameTests {
         actor.discard(); helper.succeed();
     }
 
+    /**
+     * A refused carve keeps the student's paper, scalpel and blood, and layers kept toward a scar survive a save and load
+     * of the scars attachment. Replaces the Scarring Station's rejected-craft test (2026-11-29); the full carve, every
+     * refusal in the Chamber and kept layers across a relog are ScarCarvingGameTests'.
+     */
     @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
-    public static void rejectedScarPreservesInputsAndTraceSurvivesReload(GameTestHelper helper) {
+    public static void rejectedCarveKeepsInputsAndKeptLayersSurviveReload(GameTestHelper helper) {
         var level = helper.getLevel();
-        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(2, 3, 2));
-        var block = com.vincenthuto.hemomancy.common.init.BlockInit.scar_station.get();
-        level.setBlockAndUpdate(pos, block.defaultBlockState());
-        var station = (com.vincenthuto.hemomancy.common.tile.harbinger.crafting.ScarStationBlockEntity) level.getBlockEntity(pos);
-        station.setItem(0, new ItemStack(ItemInit.scar_blank.get()));
-        station.setItem(1, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
-        station.setItem(3, new ItemStack(ItemInit.hematic_iron_knapper.get()));
-        var partial = com.vincenthuto.hemomancy.common.recipe.ScarRecipe.blank();
-        partial[2][3] = 1;
-        station.setScarList(partial);
-        station.craftEvent();
-        helper.assertTrue(station.getItem(0).is(ItemInit.scar_blank.get()) && station.getItem(1).is(net.minecraft.world.item.Items.IRON_INGOT)
-                && station.getItem(2).isEmpty() && station.getItem(3).getDamageValue() == 0 && station.scarsList[2][3] == 1,
-                "Invalid carving must preserve inputs, tool and trace");
-        var saved = station.saveWithFullMetadata(level.registryAccess());
-        var restored = new com.vincenthuto.hemomancy.common.tile.harbinger.crafting.ScarStationBlockEntity(pos, block.defaultBlockState());
-        restored.setLevel(level);
-        restored.loadWithComponents(saved, level.registryAccess());
-        restored.onLoad();
-        helper.assertTrue(java.util.Arrays.deepEquals(partial, restored.scarsList), "World load must retain a partial trace");
-        var recipe = station.getCurrentRecipe();
-        helper.assertTrue(recipe != null, "Supplied Thorn inputs must resolve an authored recipe");
-        station.setScarList(recipe.getPattern()); // Explicit trace fixture; real tracing is replayed in the client.
-        station.setItem(3, ItemStack.EMPTY);
-        station.craftEvent();
-        helper.assertTrue(station.getItem(2).isEmpty() && !station.getItem(0).isEmpty(), "A complete trace without a knapper must not craft");
-        station.setItem(3, new ItemStack(ItemInit.hematic_iron_knapper.get()));
-        station.craftEvent();
-        helper.assertTrue(station.getItem(2).is(ItemInit.scar_thorn.get()) && station.getItem(0).isEmpty() && station.getItem(1).isEmpty(),
-                "One valid carving consumes its ingredients and produces exactly the authored scar");
-        helper.succeed();
-    }
-
-    @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")
-    public static void scarSupervisionIsLocalAndDoesNotGrantMastery(GameTestHelper helper) {
-        var level = helper.getLevel();
-        var student = player(helper);
-        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(4, 5, 4));
-        var block = com.vincenthuto.hemomancy.common.init.BlockInit.scar_station.get();
-        level.setBlockAndUpdate(pos, block.defaultBlockState());
-        student.setPos(pos.getX() + 1, pos.getY(), pos.getZ());
-        HemoCapabilityAccess.getInitiatoryDegree(student).setDegreeNumber(4);
-        HemoCapabilityAccess.getBloodVolume(student).setActive(true);
-        com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.grantIfNotDone(student,
-                com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON);
-        helper.assertTrue(!com.vincenthuto.hemomancy.common.event.MachineAccessEvents.canUseStation(student, level, pos),
-                "A supplied lesson milestone alone must not unlock a station");
-        var instructor = com.vincenthuto.hemomancy.common.init.EntityInit.harbinger_cicatrix_anchorite.get().create(level);
-        instructor.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
-        var instructorChunk = new net.minecraft.world.level.ChunkPos(instructor.blockPosition());
-        level.getChunkSource().addRegionTicket(HELPER_FIXTURE_TICKET, instructorChunk, 2, student.getUUID(), true);
-        instructor.setNoAi(true); level.addFreshEntity(instructor);
-        Runnable cleanup = () -> {
-            instructor.discard(); student.discard();
-            level.getChunkSource().removeRegionTicket(HELPER_FIXTURE_TICKET, instructorChunk, 2, student.getUUID(), true);
-        };
-        cleanupOnFailure(helper, cleanup);
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.areEntitiesLoaded(instructorChunk.toLong()),
-                "The supplied scar instructor chunk must become entity-loaded")).thenExecute(() -> {
-            try {
-                helper.assertTrue(com.vincenthuto.hemomancy.common.event.MachineAccessEvents.canUseStation(student, level, pos),
-                        "The unfinished lesson may use the nearby supervised station");
-                helper.assertTrue(!com.vincenthuto.hemomancy.common.event.MachineAccessEvents.hasPersonalAccess(student, block),
-                        "Supervision must not grant personal craft credit");
-                instructor.setPos(pos.getX() + 20, pos.getY(), pos.getZ());
-                helper.assertTrue(!com.vincenthuto.hemomancy.common.event.MachineAccessEvents.canUseStation(student, level, pos),
-                        "Moving the instructor away revokes access");
-                instructor.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
-                com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.grantIfNotDone(student,
-                        com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_LEARNED);
-                helper.assertTrue(!com.vincenthuto.hemomancy.common.event.MachineAccessEvents.canUseStation(student, level, pos),
-                        "Learning the first scar ends the exception");
-                com.vincenthuto.hemomancy.common.event.MachineAccessEvents.awardMachineCrafted(student, block);
-                helper.assertTrue(com.vincenthuto.hemomancy.common.event.MachineAccessEvents.canUseStation(student, level, pos),
-                        "Canonical personal credit still permits access after the lesson");
-            } finally { cleanup.run(); }
-        }).thenSucceed();
+        var player = player(helper);
+        try {
+            HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(4);
+            var volume = HemoCapabilityAccess.getBloodVolume(player);
+            volume.setActive(true);
+            volume.setBloodVolume(Math.min(1000.0D, volume.getMaxBloodVolume()));
+            var thorn = Hemomancy.rloc("scar_thorn");
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(ItemInit.vivianite_scalpel.get()));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND,
+                    com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern.createTemplatePattern(thorn));
+            double blood = volume.getBloodVolume();
+            helper.assertTrue(com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.check(player).equals(
+                    java.util.Optional.of(com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.Refusal.SKY_UNCRACKED)),
+                    "A carve outside a cracked Chamber sky must be refused first for the sky");
+            helper.assertTrue(!com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.begin(player)
+                    && !com.vincenthuto.hemomancy.common.encounter.carve.ScarCarving.active(player),
+                    "A refused carve must open no session");
+            helper.assertTrue(player.getMainHandItem().is(ItemInit.vivianite_scalpel.get())
+                    && player.getMainHandItem().getDamageValue() == 0
+                    && com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern
+                            .getScarIds(player.getOffhandItem()).equals(java.util.List.of(thorn))
+                    && volume.getBloodVolume() == blood,
+                    "A refused carve must keep the scalpel unworn, the paper and the blood");
+            var scars = HemoCapabilityAccess.getScarState(player);
+            scars.setCarvedLayers(thorn, 1);
+            var saved = ((com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarsContainer) scars)
+                    .serializeNBT(level.registryAccess());
+            var restored = new com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarsContainer();
+            restored.deserializeNBT(level.registryAccess(), saved);
+            helper.assertTrue(restored.carvedLayers(thorn) == 1 && !restored.knowsCerebralScar(thorn),
+                    "A kept layer must survive a save and load without teaching the scar");
+            helper.succeed();
+        } finally {
+            player.discard();
+        }
     }
 
     @GameTest(templateNamespace = "minecraft", template = "bastion/mobs/empty", batch = "harbinger_repair")

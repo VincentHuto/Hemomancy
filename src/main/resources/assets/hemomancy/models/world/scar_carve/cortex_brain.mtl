@@ -1,0 +1,4 @@
+newmtl cortex_brain
+Ka 1 1 1
+Kd 1 1 1
+map_Kd hemomancy:block/scar_carve/cortex_brain

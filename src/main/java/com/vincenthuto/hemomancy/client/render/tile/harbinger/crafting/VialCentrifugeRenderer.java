@@ -25,21 +25,28 @@ import net.minecraft.world.phys.AABB;
 /**
  * Spins the Vial Centrifuge's rotor over its baked stage body: swing buckets carrying the loaded
  * vials, the base crank or upgraded flywheel, governor, dial needle, Fractionating spleen and the
- * reservoir jar's blood. Pivots are model pixels in the north-facing frame and mirror
- * tools/model_export/vial_centrifuge.py.
+ * reservoir jar's blood. Pivots are model pixels in the north-facing frame: each is the origin of its group in the
+ * painted art (docs/art/stations/vial_centrifuge/), which tools/model_export/vial_centrifuge.py checks on export.
  */
 public class VialCentrifugeRenderer implements BlockEntityRenderer<VialCentrifugeBlockEntity> {
     public static final String[] PART_MODELS = {"rotor", "rotor_calibrated", "rotor_fractionating", "bucket",
             "vial_glass", "vial_blood", "vial_spent", "vial_hallowed", "crank", "flywheel", "governor",
             "governor_crowned", "flyball", "needle", "spleen", "reservoir_blood"};
 
+    /** The rotor groups' origin (rotor, rotor_calibrated, rotor_fractionating): the spin axis. */
     private static final float[] CENTRE = {8F, 0F, 8F};
+    /** Swing bucket 1's origin: the slot-0 trunnion pin the bucket swings out about. */
     private static final float[] PIVOT = {12F, 14.75F, 8F};
+    /** The crank and flywheel groups' origin: the drive shaft, turning about X. */
     private static final float[] CRANK_AXIS = {0F, 4.5F, 8F};
+    /** The needle group's origin, at the calibration dial's centre. */
     private static final float[] DIAL = {8F, 4.75F, 1.375F};
+    /** Flyball arm 1's origin: its hinge on the governor. */
     private static final float[] HINGE = {8.5F, 22F, 8F};
+    /** The spleen group's origin, where its pulse swells from. */
     private static final float[] SPLEEN = {8F, 4.5F, 14.125F};
-    /** Reservoir fluid model: one pixel tall from the jar floor, stretched to the stored level. */
+    /** Reservoir fluid model (Reservoir blood reference): one pixel tall from the jar floor, stretched to the stored
+     * level up to just under the Jar glass top. */
     private static final float[] JAR_FLOOR = {3F, 2.4F, 3F};
     private static final float JAR_DEPTH = 6.2F - 2.4F;
 

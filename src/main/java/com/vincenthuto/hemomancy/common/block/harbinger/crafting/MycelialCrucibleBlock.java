@@ -67,8 +67,8 @@ public class MycelialCrucibleBlock extends Block implements EntityBlock, IMultiB
             new BlockPos(-1, 0, 0), new BlockPos(1, 0, 0),
             new BlockPos(-1, 1, 0), new BlockPos(0, 1, 0), new BlockPos(1, 1, 0)
     };
-    // Particle anchors at the culture vat's and cistern's nozzle tips (SPOUTS/TARGETS in
-    // tools/model_export/mycelial_crucible.py), expressed in block-model pixels.
+    // Particle anchors at the bottoms of the art's "Nozzle tip 01" (culture vat) and "Nozzle tip 05" (cistern), down to
+    // the pool (SPOUTS/TARGETS in tools/model_export/mycelial_crucible.py, checked against the art), in block-model pixels.
     private static final ModelPoint CHAIN_L_SPOUT = new ModelPoint(2.6D, 20.0D, 8.0D);
     private static final ModelPoint CHAIN_L_BASIN = new ModelPoint(6.5D, 9.75D, 8.0D);
     private static final ModelPoint CHAIN_R_SPOUT = new ModelPoint(13.4D, 20.0D, 8.0D);

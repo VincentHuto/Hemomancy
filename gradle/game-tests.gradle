@@ -59,6 +59,7 @@ ext.gameTestSuites = [
     'lidless_passage_validation': [alpha: true, run: 'lidlessPassageGameTestServer', directory: 'build/lidless-passage-gametest'],
     'monolith_walk_validation': [alpha: true, run: 'monolithWalkGameTestServer', directory: 'build/monolith-walk-gametest'],
     'chamber_gateway_validation': [alpha: true, run: 'chamberGatewayGameTestServer', directory: 'build/chamber-gateway-gametest'],
+    'scar_carving_validation': [alpha: true, run: 'scarCarvingGameTestServer', directory: 'build/scar-carving-gametest'],
     'saint_kit_validation': [alpha: true, run: 'saintKitGameTestServer', directory: 'build/saint-kit-gametest'],
     'hemorath_fight': [alpha: true, run: 'hemorathFightGameTestServer', directory: 'build/hemorath-fight-gametest'],
     'seraphae_fight_validation': [alpha: true, run: 'seraphaeFightGameTestServer', directory: 'build/seraphae-fight-gametest'],

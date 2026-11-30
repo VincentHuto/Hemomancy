@@ -4,7 +4,14 @@ import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.encounter.carve.ScarCarvingRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScar;
 import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScarPattern;
+import com.vincenthuto.hemomancy.common.recipe.ScarLayers;
+import com.vincenthuto.hemomancy.common.recipe.ScarRecipe;
+import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -45,6 +52,13 @@ public class ScarPatternItemRenderer extends BlockEntityWithoutLevelRenderer {
 	private static final float ICON_RADIUS_SCALE = 0.62F;
 	private static final float GUI_OVERLAY_DEPTH = 1.12F;
 	private static final float HELD_OVERLAY_DEPTH = 0.245F;
+	/** The stencil grid's square on the paper face, in item units (0 to 1). */
+	private static final float STENCIL_ORIGIN = 0.22F;
+	private static final float STENCIL_SIZE = 0.56F;
+	private static final float STENCIL_GAP = 0.006F;
+	private static final int FALLBACK_STENCIL_COLOR = 0xFF8B0000;
+	/** A flat white block sprite; the stencil samples its centre so each cell is its tint alone. */
+	private static final ResourceLocation STENCIL_SPRITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
 
 	public ScarPatternItemRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
 		super(dispatcher, modelSet);
@@ -100,6 +114,13 @@ public class ScarPatternItemRenderer extends BlockEntityWithoutLevelRenderer {
 			return false;
 		}
 		boolean flatOverlayContext = isFlatOverlayContext(displayContext);
+		if (scarIds.size() == 1) {
+			ScarRecipe recipe = ItemScarPattern.getRecipeForScarId(scarIds.get(0), mc.level);
+			if (recipe != null) {
+				renderLayeredStencil(recipe, flatOverlayContext, poseStack, buffer, combinedLight, combinedOverlay, mc);
+				return true;
+			}
+		}
 		for (int i = 0; i < scarIds.size() && i < QUADRANT_OFFSETS.length; i++) {
 			ItemStack scarStack = scarStackFor(scarIds.get(i));
 			if (scarStack.isEmpty()) {
@@ -147,6 +168,63 @@ public class ScarPatternItemRenderer extends BlockEntityWithoutLevelRenderer {
 				renderQuadWithAlpha(poseStack.last(), translucentBuffer, quad, 0.85F, combinedLight, combinedOverlay);
 			}
 		}
+	}
+
+	/**
+	 * A paper naming one scar shows that scar's grid on its face, each cell in its layer's tint: the stencil the carve
+	 * follows, layer by layer.
+	 */
+	private static void renderLayeredStencil(ScarRecipe recipe, boolean flatOverlayContext, PoseStack poseStack,
+			MultiBufferSource buffer, int light, int overlay, Minecraft mc) {
+		ScarLayers layers = recipe.layers();
+		int temperColor = scarTemperColor(recipe);
+		TextureAtlasSprite sprite = mc.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(STENCIL_SPRITE);
+		float u = (sprite.getU0() + sprite.getU1()) * 0.5F;
+		float v = (sprite.getV0() + sprite.getV1()) * 0.5F;
+		float z = (flatOverlayContext ? HELD_OVERLAY_DEPTH : GUI_OVERLAY_DEPTH) + 0.375F;
+		float pulse = (Mth.sin((float) (AnimationTime.itemMillis() % 3000.0) / 3000.0F * (float) (Math.PI * 2.0)) + 1.0F) * 0.5F;
+		int alpha = (int) ((0.70F + 0.20F * pulse) * 255.0F);
+		VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+		PoseStack.Pose pose = poseStack.last();
+		float step = STENCIL_SIZE / ScarLayers.SIZE;
+		for (int row = 0; row < ScarLayers.SIZE; row++) {
+			for (int col = 0; col < ScarLayers.SIZE; col++) {
+				int layer = layers.layerAt(row * ScarLayers.SIZE + col);
+				if (layer == 0) continue;
+				int tint = ScarCarvingRules.tint(layer, layers.count(), temperColor);
+				// row 0 is the top of the paper, which is high y in item space
+				float x0 = STENCIL_ORIGIN + col * step + STENCIL_GAP;
+				float x1 = STENCIL_ORIGIN + (col + 1) * step - STENCIL_GAP;
+				float y1 = STENCIL_ORIGIN + STENCIL_SIZE - row * step - STENCIL_GAP;
+				float y0 = STENCIL_ORIGIN + STENCIL_SIZE - (row + 1) * step + STENCIL_GAP;
+				int r = (tint >> 16) & 0xFF;
+				int g = (tint >> 8) & 0xFF;
+				int b = tint & 0xFF;
+				stencilVertex(consumer, pose, x0, y0, z, u, v, r, g, b, alpha, light, overlay);
+				stencilVertex(consumer, pose, x1, y0, z, u, v, r, g, b, alpha, light, overlay);
+				stencilVertex(consumer, pose, x1, y1, z, u, v, r, g, b, alpha, light, overlay);
+				stencilVertex(consumer, pose, x0, y1, z, u, v, r, g, b, alpha, light, overlay);
+			}
+		}
+	}
+
+	private static void stencilVertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u,
+			float v, int r, int g, int b, int a, int light, int overlay) {
+		consumer.addVertex(pose, x, y, z)
+				.setColor(r, g, b, a)
+				.setUv(u, v)
+				.setOverlay(overlay)
+				.setLight(light)
+				.setNormal(pose, 0.0F, 0.0F, 1.0F);
+	}
+
+	private static int scarTemperColor(ScarRecipe recipe) {
+		ItemStack result = recipe.getResultItem();
+		if (result == null || !(result.getItem() instanceof ItemScar scar)) return FALLBACK_STENCIL_COLOR;
+		EnumBloodTemper temper = scar.getScarDefinition().getAssignedTemper();
+		if (temper == null) return FALLBACK_STENCIL_COLOR;
+		ParticleColor color = temper.getColor();
+		return 0xFF000000 | ((int) color.getRed() << 16) | ((int) color.getGreen() << 8) | (int) color.getBlue();
 	}
 
 	private static boolean isFlatOverlayContext(ItemDisplayContext displayContext) {

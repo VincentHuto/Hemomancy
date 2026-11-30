@@ -79,7 +79,7 @@ The Hematic Order publicly recognizes seven degrees. The eighth is hidden and sp
 
 #### Chamber of Will progression
 
-Ordinary bed dreams begin at Degrees 1-2. The Degree 3 guided lesson and timed chair visits are practice, not the independent Degree 6 attunement rite. Chair visits last five minutes at Degree 3, ten at Degree 4, and twenty from Degree 5. The Degree 4 Mnemonist lesson explains completed chair sleep and empty-hand sneak-use for direct entry; leaving sleep early does not count as completed rest.
+Ordinary bed dreams begin at Degrees 1-2. The Degree 3 guided lesson and Seat visits are practice, not the independent Degree 6 attunement rite. Seat visits have no time limit: you stay until you use the paired Seat beside your Arbor. The Degree 4 Mnemonist lesson explains completed chair sleep and empty-hand sneak-use for direct entry; leaving sleep early does not count as completed rest.
 
 Chair entry cannot overlap another visit or the Spine's crossing. An unavailable destination rejects entry before granting new chair binding; existing binding is retained. The Degree 6 Rite of the Chamber of Will follows the same rule: if no visit can begin, the rite will not start, and it attunes you only when the visit begins. Use the owner-paired Seat beside the Arbor to return early.
 

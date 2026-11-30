@@ -1,506 +1,455 @@
 {
-  "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
-  "ambientocclusion": false,
-  "texture_size": [
-    128,
-    32
-  ],
-  "textures": {
-    "atlas": "hemomancy:block/mnemonic_reliquary",
-    "particle": "hemomancy:block/blood_wood_planks"
-  },
-  "elements": [
-    {
-      "name": "vein_left",
-      "from": [
-        5.675,
-        3.925,
-        5.925
-      ],
-      "to": [
-        7.975,
-        7.075,
-        10.325
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            1.875,
-            8.5,
-            2.25,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "south": {
-          "uv": [
-            2.25,
-            8.5,
-            2.625,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            15.0,
-            5.5,
-            15.625,
-            7.5
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            0.0,
-            8.5,
-            0.625,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            13.5,
-            5.5,
-            13.875,
-            8.0
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            13.875,
-            5.5,
-            14.25,
-            8.0
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/blood_wood_planks",
+  "atlas": "hemomancy:block/mnemonic_reliquary"
+ },
+ "elements": [
+  {
+   "name": "Left frontal memory seam",
+   "from": [
+    6.5,
+    5.25,
+    5.375
+   ],
+   "to": [
+    7.0,
+    6.25,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.40625,
+      10.125,
+      7.46875,
+      10.25
+     ],
+     "texture": "#atlas"
     },
-    {
-      "name": "vein_crown_left",
-      "from": [
-        6.175,
-        6.925,
-        6.425
-      ],
-      "to": [
-        7.825,
-        7.575,
-        9.825
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            4.0,
-            14.5,
-            4.25,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "south": {
-          "uv": [
-            4.25,
-            14.5,
-            4.5,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            2.625,
-            14.0,
-            3.125,
-            14.5
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            3.125,
-            14.0,
-            3.625,
-            14.5
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            4.375,
-            8.5,
-            4.625,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            4.625,
-            8.5,
-            4.875,
-            10.5
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+    "east": {
+     "uv": [
+      7.80469,
+      10.125,
+      7.82031,
+      10.25
+     ],
+     "texture": "#atlas"
     },
-    {
-      "name": "vein_frontal_left",
-      "from": [
-        5.925,
-        4.425,
-        5.425
-      ],
-      "to": [
-        7.825,
-        6.575,
-        6.075
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            13.25,
-            8.5,
-            13.5,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            15.5,
-            8.5,
-            15.625,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            15.625,
-            8.5,
-            15.75,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            4.5,
-            14.5,
-            4.75,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            4.75,
-            14.5,
-            5.0,
-            15.0
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+    "south": {
+     "uv": [
+      9.03125,
+      10.125,
+      9.09375,
+      10.25
+     ],
+     "texture": "#atlas"
     },
-    {
-      "name": "vein_right",
-      "from": [
-        8.025,
-        3.925,
-        5.925
-      ],
-      "to": [
-        10.325,
-        7.075,
-        10.325
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            2.625,
-            8.5,
-            3.0,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "south": {
-          "uv": [
-            3.0,
-            8.5,
-            3.375,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            0.625,
-            8.5,
-            1.25,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            1.25,
-            8.5,
-            1.875,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            14.25,
-            5.5,
-            14.625,
-            8.0
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            14.625,
-            5.5,
-            15.0,
-            8.0
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+    "west": {
+     "uv": [
+      9.42969,
+      10.125,
+      9.44531,
+      10.25
+     ],
+     "texture": "#atlas"
     },
-    {
-      "name": "vein_crown_right",
-      "from": [
-        8.175,
-        6.925,
-        6.425
-      ],
-      "to": [
-        9.825,
-        7.575,
-        9.825
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            5.0,
-            14.5,
-            5.25,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "south": {
-          "uv": [
-            5.25,
-            14.5,
-            5.5,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            3.625,
-            14.0,
-            4.125,
-            14.5
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            4.125,
-            14.0,
-            4.625,
-            14.5
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            4.875,
-            8.5,
-            5.125,
-            10.5
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            5.125,
-            8.5,
-            5.375,
-            10.5
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+    "up": {
+     "uv": [
+      10.28125,
+      10.17969,
+      10.34375,
+      10.19531
+     ],
+     "texture": "#atlas"
     },
-    {
-      "name": "vein_frontal_right",
-      "from": [
-        8.175,
-        4.425,
-        5.425
-      ],
-      "to": [
-        10.075,
-        6.575,
-        6.075
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            13.5,
-            8.5,
-            13.75,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            15.75,
-            8.5,
-            15.875,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            15.875,
-            8.5,
-            16.0,
-            10.0
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            5.5,
-            14.5,
-            5.75,
-            15.0
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            5.75,
-            14.5,
-            6.0,
-            15.0
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
-    },
-    {
-      "name": "cerebellum",
-      "from": [
-        6.425,
-        3.925,
-        10.175
-      ],
-      "to": [
-        9.575,
-        5.325,
-        11.075
-      ],
-      "faces": {
-        "south": {
-          "uv": [
-            7.5,
-            10.5,
-            8.0,
-            11.5
-          ],
-          "texture": "#atlas"
-        },
-        "east": {
-          "uv": [
-            4.0,
-            11.5,
-            4.125,
-            12.5
-          ],
-          "texture": "#atlas"
-        },
-        "west": {
-          "uv": [
-            4.125,
-            11.5,
-            4.25,
-            12.5
-          ],
-          "texture": "#atlas"
-        },
-        "up": {
-          "uv": [
-            4.625,
-            14.0,
-            5.125,
-            14.5
-          ],
-          "texture": "#atlas"
-        },
-        "down": {
-          "uv": [
-            5.125,
-            14.0,
-            5.625,
-            14.5
-          ],
-          "texture": "#atlas"
-        }
-      },
-      "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+    "down": {
+     "uv": [
+      10.65625,
+      10.17969,
+      10.71875,
+      10.19531
+     ],
+     "texture": "#atlas"
     }
-  ]
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Left crown memory seam",
+   "from": [
+    6.5,
+    7.5,
+    7
+   ],
+   "to": [
+    7.0,
+    7.625,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.40625,
+      10.30469,
+      2.46875,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      12.15625,
+      7.17969,
+      12.46875,
+      7.19531
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      2.78125,
+      10.30469,
+      2.84375,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      12.78125,
+      7.17969,
+      13.09375,
+      7.19531
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.90625,
+      7.15625,
+      10.96875,
+      7.46875
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      5.65625,
+      7.28125,
+      5.71875,
+      7.59375
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Left branching memory seam",
+   "from": [
+    7.0,
+    7.5,
+    8
+   ],
+   "to": [
+    7.5,
+    7.625,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.65625,
+      10.30469,
+      4.71875,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      12.53125,
+      10.30469,
+      12.59375,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.90625,
+      10.30469,
+      12.96875,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      13.90625,
+      10.30469,
+      13.96875,
+      10.32031
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      14.28125,
+      10.28125,
+      14.34375,
+      10.34375
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      14.65625,
+      10.28125,
+      14.71875,
+      10.34375
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Right frontal memory seam",
+   "from": [
+    8.75,
+    5.25,
+    5.375
+   ],
+   "to": [
+    9.25,
+    6.25,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      15.03125,
+      10.25,
+      15.09375,
+      10.375
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      0.17969,
+      10.375,
+      0.19531,
+      10.5
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.53125,
+      10.375,
+      0.59375,
+      10.5
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      0.92969,
+      10.375,
+      0.94531,
+      10.5
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      1.28125,
+      10.42969,
+      1.34375,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      1.65625,
+      10.42969,
+      1.71875,
+      10.44531
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Right crown memory seam",
+   "from": [
+    8.75,
+    7.5,
+    7
+   ],
+   "to": [
+    9.25,
+    7.625,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.28125,
+      10.42969,
+      4.34375,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      6.03125,
+      7.30469,
+      6.34375,
+      7.32031
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.03125,
+      10.42969,
+      5.09375,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      14.03125,
+      7.30469,
+      14.34375,
+      7.32031
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.40625,
+      7.40625,
+      13.46875,
+      7.71875
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      14.65625,
+      7.40625,
+      14.71875,
+      7.71875
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "name": "Right branching memory seam",
+   "from": [
+    9.25,
+    7.5,
+    8
+   ],
+   "to": [
+    9.75,
+    7.625,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.40625,
+      10.42969,
+      5.46875,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      5.78125,
+      10.42969,
+      5.84375,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.15625,
+      10.42969,
+      6.21875,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      8.15625,
+      10.42969,
+      8.21875,
+      10.44531
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      8.53125,
+      10.40625,
+      8.59375,
+      10.46875
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      9.78125,
+      10.40625,
+      9.84375,
+      10.46875
+     ],
+     "texture": "#atlas"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  }
+ ]
 }

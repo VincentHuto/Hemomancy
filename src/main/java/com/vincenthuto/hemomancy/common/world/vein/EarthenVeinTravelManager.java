@@ -13,6 +13,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnownManipulations;
 import com.vincenthuto.hemomancy.common.entity.boss.saint.hemorath.HemorathEntity;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.TerrestrialSpeculumItem;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.vein.EarthenVeinTravelVisualPacket;
@@ -104,8 +105,8 @@ public final class EarthenVeinTravelManager {
 		keepTemporaryAlive(player, session, sourceLevel.getGameTime());
 		PacketHandler.sendToPlayer(player, new OpenEarthenVeinDisplayPacket(session.nonce(),
 				session.sourceDimension(), sourcePos, destinations));
-		sourceLevel.playSound(null, sourcePos, SoundEvents.SCULK_SHRIEKER_SHRIEK,
-				SoundSource.BLOCKS, 0.65F, 0.65F);
+		sourceLevel.playSound(null, sourcePos, SoundInit.VEIN_TRAVEL_OPEN.get(),
+				SoundSource.BLOCKS, 0.65F, 1.0F);
 		return true;
 	}
 
@@ -275,8 +276,8 @@ public final class EarthenVeinTravelManager {
 		session.beginEjection(targetLevel.getGameTime());
 		CINEMATIC_STARTS.put(player.getUUID(), player.position());
 		sync(player, destination.dimension(), destination.position(), EarthenVeinTravelPhase.EJECTING, 0.0F);
-		targetLevel.playSound(null, destination.position(), SoundEvents.ENDERMAN_TELEPORT,
-				SoundSource.PLAYERS, 0.85F, 0.72F);
+		targetLevel.playSound(null, destination.position(), SoundInit.VEIN_TRAVEL_EJECT.get(),
+				SoundSource.PLAYERS, 0.85F, 1.0F);
 		sourceLevel.playSound(null, session.sourcePos(), SoundEvents.SCULK_SHRIEKER_SHRIEK,
 				SoundSource.BLOCKS, 0.45F, 0.55F);
 	}

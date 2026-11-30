@@ -47,8 +47,8 @@ public class MnemonicReliquaryBlock extends Block implements EntityBlock, Simple
 	// Plinth, casket and roof of the north-facing model; the casket is symmetric front to back.
 	/** Plinth, the closed casket and the hinge strip along its back edge. */
 	private static final Map<Direction, VoxelShape> SHAPES = ModelShapes.horizontal(ModelShapes.of(
-			new double[] {1.5, 0, 2, 14.5, 3, 13.75}, new double[] {2.25, 3, 3.5, 13.75, 9, 12.75},
-			new double[] {4, 9, 12.25, 12, 9.5, 12.75}));
+			new double[] {1.5, 0, 2.5, 14.5, 3, 13.5}, new double[] {2.25, 3, 3.5, 13.75, 9, 12.5},
+			new double[] {4, 8, 12, 12, 9.625, 13}));
 
 	public MnemonicReliquaryBlock() {
 		super(BlockBehaviour.Properties.of()

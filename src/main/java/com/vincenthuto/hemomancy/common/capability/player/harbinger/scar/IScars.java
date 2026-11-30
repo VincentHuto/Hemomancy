@@ -22,6 +22,12 @@ public interface IScars extends IItemHandlerModifiable {
 
 	void addKnownCerebralScar(ResourceLocation scarId);
 
+	/** Layers of a Cerebral Scar carved in the Chamber and kept until it is learned; 0 when none. */
+	int carvedLayers(ResourceLocation scarId);
+
+	/** Keeps {@code layers} carved layers of the scar; 0 or less forgets them. */
+	void setCarvedLayers(ResourceLocation scarId, int layers);
+
 	boolean activateCerebralScar(ResourceLocation scarId);
 
 	boolean deactivateCerebralScar(ResourceLocation scarId);

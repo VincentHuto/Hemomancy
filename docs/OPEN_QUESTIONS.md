@@ -1,6 +1,6 @@
 # Open questions and remaining work
 
-Date: 2026-11-28. This is the one list. Every other list of open questions has been folded into it and archived
+Date: 2026-11-29. This is the one list. Every other list of open questions has been folded into it and archived
 (see [Where the old lists went](#6-where-the-old-lists-went)). Topic docs carry rulings and point here.
 
 It was rebuilt on 2026-11-14 from your 520 sheet answers and the overnight build, then cut down on 2026-11-16 after
@@ -34,6 +34,9 @@ Ferric, the pickaxe retired and Hewing at Degree 1; the Sickle kept endgame; the
 built: P03-dry-swap is gone, PR-13, BM-140 and BM-141 were corrected, its sitting is PR-45 with the builder's calls
 BM-147 to BM-153 (BM-151 answered on 2026-11-28: the Blade's rupture needs the unleash; BM-154, the cut
 reason, built the same day; both under "Rulings that bind" in `MANIPULATIONS_AND_CASTING.md`).
+On 2026-11-29 you approved scar carving in the Chamber of Will and it was built ([SCARS.md](SCARS.md)): the Scarring
+Station, the Scar Blank and the learn burn are gone, so PT-30 and DC-38 are gone too. Its question is SC-1, its work
+row SC-3 (SC-2, the stale scar text, was rewritten the same day), and its play rows SC-4 to SC-15.
 
 ## Start here after the moveset build
 
@@ -60,10 +63,10 @@ All of it is built on builder's calls; none of it has been played. The five thin
 
 | Section | Rows | What you do |
 | --- | --- | --- |
-| [1. Needs your answer](#1-needs-your-answer) | 7 | Write in "Your answer". "ok" accepts the recommendation. |
+| [1. Needs your answer](#1-needs-your-answer) | 8 | Write in "Your answer". "ok" accepts the recommendation. |
 | [2. Will be done unless you object](#2-will-be-done-unless-you-object) | 6 | Nothing, unless you disagree with a row. |
-| [3. Remaining work](#3-remaining-work) | 46 (21 ready now) | Pick what to build next. |
-| [4. Play and tune](#4-play-and-tune) | 310 | Play, watch, read, tune. |
+| [3. Remaining work](#3-remaining-work) | 47 (21 ready now) | Pick what to build next. |
+| [4. Play and tune](#4-play-and-tune) | 321 | Play, watch, read, tune. |
 | [5. Parked](#5-parked) | 38 | Nothing. |
 
 The plans behind the task numbers (for example "04 T5") are the chunk files in `docs/owner_answers/`. What the
@@ -147,7 +150,7 @@ overnight build did is in [owner_answers/BUILD_LOG_2026-11-14.md](owner_answers/
 
 ## 1. Needs your answer
 
-7 rows. You answered all 102 rows on 2026-11-14. Every answer whose work is built, or that needed no work, is now
+8 rows. You answered all 102 rows on 2026-11-14. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
 one line under "Rulings that bind" in its topic doc. What is left: the two rows you asked to have explained first,
 the blood-on-the-ground question, one new question the build raised, one from the school-state design of
 2026-11-22 one the blood moveset's build raised (BM-1; BM-2 was built as recommended, and BM-3, Quick Caster's question, went with the pins on 2026-11-27) and one note from its closing review (BM-124, three forms that are number tiers). BM-4, BM-61, BM-89 and BM-90 were built to their
@@ -182,9 +185,10 @@ cannot be earned.
 
 | Id | Question | Options | Recommendation | Frees | Your answer |
 | --- | --- | --- | --- | --- | --- |
-| FX-21 section G | The docs-drift audit marked eleven findings as yours to call: DC-15, DC-32, DC-34 (the Lowtide theme gate), DC-38 (the tier-3 scar gate), DC-46 (the Loom's Blood Moon discount), DC-47, DC-60, DC-70 (Chamber size), DC-85 (the MnA brainstorm instruction in `AGENTS.md`), DC-86, DC-89. Each is described in `docs/audits/2026-11-02-cleanup/docs-and-test-drift.md` and listed in the B37 log, "Skipped". | Rule each, or accept the audit's suggestion for all | Read them in one sitting. | 16 T7 (FX-21) section G rest | |
+| FX-21 section G | The docs-drift audit marked eleven findings as yours to call; ten are left (DC-38, the tier-3 scar gate, closed on 2026-11-29: the carve, the Scars tab and the reference all gate tier 3 at Degree 6 through Deep Inscription): DC-15, DC-32, DC-34 (the Lowtide theme gate), DC-46 (the Loom's Blood Moon discount), DC-47, DC-60, DC-70 (Chamber size), DC-85 (the MnA brainstorm instruction in `AGENTS.md`), DC-86, DC-89. Each is described in `docs/audits/2026-11-02-cleanup/docs-and-test-drift.md` and listed in the B37 log, "Skipped". | Rule each, or accept the audit's suggestion for all | Read them in one sitting. | 16 T7 (FX-21) section G rest | |
 | BM-1 | Living Land now runs only from the Staff's weapon grip. The Staff's work scale (1.5 on a fresh Staff) times Temper's dry strength (0.75) still rounds to the raise cap of 3, so a dry raise stands as tall as a full one, though it costs 1.5 times the blood. It was already so for a Staff-held Living Land before; the Staff being the only way in exposes it. | A: weapon-grip moves use the bare-hand work scale (1.0), so dry work shows and the Staff's growth stops raising moveset work. B: keep the Staff's scale; dry costs more but stands as high. C: keep the Staff's scale for Living Land but apply the dry strength after the cap. | C. Only the one move changes, and a dry raise reads as dry. | The GameTest `aDryRaiseStandsLower` pins B today | |
 | BM-124 | Owner note from the closing review (2026-11-26): three family forms differ from their family's plain gesture only by numbers. They are tiered forms from before the moveset, and you named tiered family forms as the template for customising a moveset, so they were left as built: **Lingering Blood Binding** (Animus `HEAVY`: the Binding's hold, 12 mL a pulse against 10 and a 100-tick constricted tail against 30, `BloodBindingSculpting`), **Soaring Updraft** (Flammeus `MOVE`: the Updraft's press looking up, a 12-tick jet capped at 1.1 against 8 and 0.9, 40 mL against 30, `UpdraftMoveRules.Form.SOARING`) and **Expansive Blood Cloud** (Animus `HEAVY`: the condensed cloud fed to full charge swells to radius 4 against its 2.5 and is fed at 20 mL a pulse against 15, `BloodCloudCondenseRules`). Every other form has a mechanic of its own. | A: keep all three as number tiers. B: give one or more of them a mechanic of its own (say which). | A, unless one feels like a recolour when you play it (PR-34 Animus, PR-35 Flammeus). | Nothing waits on it | |
+| SC-1 | The Vein-Mason's D6 kit now reads its catalyst from the tier-3 scar's recipe (the spec's fix for tier-3 lessons handing out the tier-1 item). For Transcendence (Lux) that catalyst is the first item of `#hemomancy:progression/saint_relics`, so he gives a Lux student a Saint relic for free; Oblivion and Crucible get the first of `resonant_crystals` and `ancient_alloys`. | A: keep it (the kit gives every layer's catalyst). B: when a scar's catalyst is a tag, the kit gives no catalyst and the player finds their own. C: the kit gives the authored layer-3 item instead of the catalyst for those three. | B. The anti-goal was a carve eating a rare offering; a free relic is the mirror of it, and the other five tier-3 catalysts are plain items. | Nothing waits on it; the build gives A. | |
 | SS-14 | The three Blood Lust set passives of the school-state design (all three are built under the names in option A) need player-facing names. "The Phantasmal reaction" already means Distorted Presence, so Phantasmal's needs its own. | A: Gorge (Edacious), Antithesis (Phantasmal), Ashen Wards (Sheolic). B: your names. | A. They are working names in lang keys and cost one line each to change. | Nothing waits on it; the build uses A until you say otherwise. | |
 
 ---
@@ -225,7 +229,7 @@ task is built. If you disagree with one, write what you want in its last column 
 
 ## 3. Remaining work
 
-44 rows: 19 can be built today, 25 wait on an answer, another task, a play or listening session, or a hold you
+45 rows: 19 can be built today, 26 wait on an answer, another task, a play or listening session, or a hold you
 placed, or are only a watch. Build 2 (2026-11-14 to 2026-11-16, 37 packages, [owner_answers/BUILD_LOG_2.md](owner_answers/BUILD_LOG_2.md))
 built the rest. "Ready" means nothing open touches the row.
 
@@ -250,7 +254,7 @@ built the rest. "Ready" means nothing open touches the row.
 | Crimson Troupe | 3 | 1 | 2 | [15-circus.md](owner_answers/15-circus.md) |
 | Dialogue, lessons and Liber | 2 | 1 | 1 | [16-npc-dialogue-canon-and-liber.md](owner_answers/16-npc-dialogue-canon-and-liber.md) |
 | Sound | 3 | 0 | 3 | the sound audit `docs/audits/2026-11-13-sound/README.md` |
-| Architecture, tests and housekeeping | 2 | 1 | 1 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
+| Architecture, tests and housekeeping | 3 | 1 | 2 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
 | School states and the Blood Lust sets | 0 | 0 | 0 | all built 2026-11-24, recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md); the discussion is [archived](archive/plans/Hemomancy-which-reading-states-on-targets-player-s-own-discussion-2026-11-22-172321.md) |
 
 ### Menagerie and the firsts
@@ -309,6 +313,8 @@ built the rest. "Ready" means nothing open touches the row.
 | 09 T13 (VX-11) | Bring twelve textures to their layout size. Add a worn-armour and elytra review scene. Not started in B36 (the package ran long). | M to L | ready under NQ-09-4 (section 2) |
 | 09 T14 (VX-12), Marionette Crossbar | Bake the renderer scale (0.5 to 0.62) into the Java mesh of `tools/circus/build_marionette_crossbar.py`. It is a batch T4 job: the puppet thread knots, `CrossbarMotionRules` and Vesper's crowned weapon layer (scale 1.7) read the same mesh. The other T3 models were done on 2026-11-15 (B20). | M | with 09 T15 |
 | 09 T15 (VX-13) | Bake renderer scale into geometry for the Unstained weapons and ten models with no generator. Last in the chunk. Not started in B36. | L | ready under NQ-09-5 (section 2) |
+| Station art pass, Loom shapes | `SomaticLoomBlock`'s hand-traced shapes are unchanged by the painted art; the Ganglionic nerves and Cortical crown overhang them slightly. | S | ready |
+| Station art pass, review coverage | `stationArtReviewClient` stills every station, stage, brazier mount and phase, the open doors and lids, a seated Staff, a spinning centrifuge and the microscope pose in both hands. Not captured in motion: the clairaudiograph carriage carving, the scrying podium's shader disc with a figure on it, and the Mason's Effigy and armature as held items in first person. | S | ready |
 
 ### D0 to D6 journey and bloodlines
 
@@ -344,14 +350,14 @@ built the rest. "Ready" means nothing open touches the row.
 | Task | What is left | Size | State |
 | --- | --- | --- | --- |
 | 16 T5 (CN-5), the stain branch | The Mnemonist's `strands.stain` branch (two lines, its option, the branch id in `CoreLoopLessons`). It teaches a plant on a wet stain, which no memory holds. | S | held: waits on CQ-25, CQ-45 |
-| 16 T7 (FX-21), section G rest | Code: DC-58 (the Antecedent epilogue reaches a Silentium), DC-78 (staged files). Docs: DC-22 (topic-doc headings in eight docs), DC-73 (20 wiki pages not linked from Home; images embedded from `build/`), DC-81 (the impact map reads only literal paths), DC-23 and DC-25 detail counts, DC-27 (`thanks_fine`), DC-62 (Saint epithets, Voluntas Sola). The eleven findings that need a ruling are in section 1.2. | S | ready |
+| 16 T7 (FX-21), section G rest | Code: DC-58 (the Antecedent epilogue reaches a Silentium), DC-78 (staged files). Docs: DC-22 (topic-doc headings in eight docs), DC-73 (20 wiki pages not linked from Home; images embedded from `build/`), DC-81 (the impact map reads only literal paths), DC-23 and DC-25 detail counts, DC-27 (`thanks_fine`), DC-62 (Saint epithets, Voluntas Sola). The ten findings that need a ruling are in section 1.2. | S | ready |
 
 ### Sound
 
 | Task | What is left | Size | State |
 | --- | --- | --- | --- |
-| Sound S3 | The shared sets that fill the most rows (UN-11 A): the 73 palette events, one `blood.heartbeat.deep` set for seven places, living weapon wake and rest on seven items, ten block sound types, voices for the summon puppets and the hound, vulture and spitter, and a cast file per manipulation. Funeral Bell and Velorum's toll become struck iron (UN-13 A). | L | held: after the owner listens to the candidates (UN-44) |
-| Sound S4 | Priority 1, the player's own sounds, about 197 rows: held Projection and Absorption (silent today), lash and strands, living tools and items, stations, rite cues, HUD and screens, the Fungal Gardens loop, creature voices and attacks. | XL | held: after Sound S3 |
+| Sound S3 | First pass built 2026-11-29 from the owner's partial picks (152 events, 250 files; [SOUND.md](SOUND.md) "Calls made"). Left: Funeral Bell's toll (the pick is a bell, UN-13 A wants struck iron: pick an iron take or overrule), Velorum's toll, the eight "none fit" events (`magic.out_of_blood`, `item.living_spear.flare`, `station.somatic_loom.charge`, `station.somatic_loom.trace_retract`, `entity.erythromycelium_eruptus.swell`, `rite.brazier.memory`, `rite.floor_form`, `rite.sigil_awaken`: a Freesound search each), ten block sound types, puppet and creature voices, and the cast files for every manipulation the picks did not reach. Will and Vesper casts of Crimson Flame, Sanguine Ignition, Vitric Combustion and Exsanguinate still play only their cast event: `EntityCastGuardrailTest` (UN-12) allows nothing else in `EntityCasts`. | M | waits on more picks (UN-44) |
+| Sound S4 | Priority 1, the player's own sounds, about 197 rows: held Projection and Absorption (silent today), lash and strands, living tools and items, stations, rite cues, HUD and screens, the Fungal Gardens loop, creature voices and attacks. | XL | partly built 2026-11-29 with S3's first pass (Projection, Absorption and Staff channel loops, lash and strands, living tools, stations, rite cues, the HUD heartbeat, the Fungal Gardens loop); creature voices wait on picks |
 | Sound S5 | Priority 1, bosses and Saints, about 219 rows: Annetta and the Stained Priestess, Vesper, the Mycophant, Phlegethosoma, the four Saints (Putriciel non-vocal, UN-14 A), the shared kit's silent rise, the mausoleum stand-ins of M-4, and the files for the Circus ids of chunk 15 T14. | XL | held: after Sound S3 |
 
 ### Architecture, tests and housekeeping
@@ -359,6 +365,7 @@ built the rest. "Ready" means nothing open touches the row.
 | Task | What is left | Size | State |
 | --- | --- | --- | --- |
 | 17 flakes | Watch `afalteringwillstilltakestheprojection` (`SculptingValidationGameTests`). Its one failure was at x 14,556,977, past the test origin now folded into 1,000,000 blocks. If it fails again inside that range, find the real cause. It did not fail in the final check. | S | watch |
+| SC-3 (scar carving) | Watch the `scar_carving_validation` suite's shutdown. Once in 13 runs (2026-11-29) the server hung in "Saving worlds": vanilla `ChunkMap.processUnloads` rescheduling a chunk not ready for saving, no Hemomancy frame on any thread (`.superpowers/sdd/2026-11-29-scar-carving/integrate1-scarcarving-hang-dump.txt`). Twelve later runs and every later wave exited cleanly. If it repeats, drain chunk work before stop in the isolation harness. | S | watch |
 | MnA jar pin | `gradle/dependency-bundle.json` still pins `libs/mna-3.1.11-neoforge.1.21.1.0.jar` and `docs/DEPENDENCY_PROVISIONING.md` still says nine jars with Mana and Artifice among them, though the integration was removed on 2026-11-03. The preflight would fail on stale inventory (B02 log). | S | ready |
 
 ### Line work by speaker
@@ -374,7 +381,7 @@ are written one speaker at a time. These rows are not extra work.
 
 ## 4. Play and tune
 
-306 rows. Built things only you can judge by playing, watching, reading or hearing. This is the tweaking and
+317 rows. Built things only you can judge by playing, watching, reading or hearing. This is the tweaking and
 balancing list.
 
 ### Living blood and containers
@@ -705,7 +712,17 @@ moveset and the closing pass, the framework, batch A, batch B).
 | PT-35, PT-36 | Look at the ledger screen: the leader's petition row and a member's Leave button (two clicks). Shot: `build/build2/B22-review/chrome-b22-ledger_petitions.png`. Read the B22 lines (`owner_answers/BUILD_LOG_2.md`, B22 "For the owner"). | now |
 | NQ-10-1 (proof) | Play D1 on the 150 mL proof: the probe paid it from 18 cows in about 75 seconds of drawing. Read the Vicar's rewritten absorption line and hints (he sends you to living creatures and tells you not to go looking for a tank) and the ledger step "Absorb 150 mL". Tune the 150 (`FirstBloodcraftLedgerProgress.ABSORPTION_PROOF_ML`). | now |
 | NQ-10-5 (successors) | With a line at D5 or later: press Call Successors in the ledger, pledge an outpost Harbinger and see it stay home, and try the Covenant Vigil with no successor to read the refusal ("%s of %s required helpers hold their stations..."). Read the Vicar's and the Monolith's rewritten covenant lines and the Covenant Vigil, Archon rite and Ancestral Communion descriptions. Judge whether sending a solo player to raise a successor before the D6 Vigil sits right, and the 16-block margin before an original is sent home (`SuccessionResidents.HOME_MARGIN`). | now |
-| PT-30 (price) | Lose a Scar Blank at D4 and buy another from the Vein-Mason: 4 bone blocks, stock 1, restock 7 days. Read his card ("A new blank"). Tune the price. | now |
+| SC-4 (blade) | Carve a scar and judge the blade by feel: the 40 by 40 degree window centred on the look at opening, how far the tip moves for a mouse stroke, the 30-tick hold that opens the cut and the aim band on the crack (the gash's whole length, 12 degrees above or below it) (`ScarCarvingRules`, `ChamberCrackRules`). | now |
+| SC-5 (prices) | Tune the carve's prices: 25 mL and 2 scalpel wear a closed layer, 5 mL and 1 wear a stray (wear only at the Reserve floor), a stray closing after 20 ticks; with 50 mL to light each Brazier a scar costs 150, 225 or 300 mL by tier. The scalpel has 128 durability. | now |
+| SC-6 (grid) | Read the grid on the brain at your window size: the stills in `build/scar-carve-review/screenshots/` (`runScarCarveReviewClient`, 11 stills). First values: the view 3 blocks above and 1.3 back from the crown, ground tiles at 30%, the stencil at 30 to 48%, the offering 0.8 off the grid's right edge. Chimera's yellow Temper tint is the brightest thing on screen. The offering beside the grid sits on a square glow in its tint that reads as a flat panel in the stills; say whether it should be a soft round glow. | now |
+| SC-7 (tier-3 items) | Judge the eight drafted tier-3 layer items (Phoenix feather, Corona magma cream, Chimera rabbit's foot, Transcendence glowstone, Oblivion soul sand, Descendence snow block, Crucible raw iron, Eye ink sac): `.superpowers/sdd/2026-11-29-scar-carving/tier3-items.md`. | now |
+| SC-8 (shapes) | Look over the 25 redrawn scar shapes on the contact sheet: `python tools/model_export/scar_pattern_sheet.py` writes `build/scar-patterns/contact_sheet.png`. Each layer should read as its shape. | now |
+| SC-9 (crack) | Look at the crack from the gate and from the Arbor (from the Arbor's entry the trunk hides its middle), the tear's timing and shake, the open look during a carve, and the crimson void. | now |
+| SC-10 (kneel) | Watch the carve's kneel from third person (`carve-body-kneeling`): the legs are single pieces with no thighs and read only faintly. Say whether it wants thighs. | now |
+| SC-11 (lodged Spike) | Look at the Mind Spike lodged in the Arbor after the crack. It is a small dark sliver; its tip may point the wrong way (turn the -45 degree roll to +135 if the handle is in the bark). | now |
+| SC-12 (paper) | Look at a single-scar pattern paper in the GUI, in hand and on the ground: its face now draws the scar's stencil in its layer tints, at a first-guess placement no still has checked. | now |
+| SC-13 (Braziers) | See the room's four Braziers at a few Degrees (radius 3 to 10): beside the walk to the Arbor, never in the way, and placed once (a broken one stays gone). | now |
+| SC-14 (first lesson) | Play the Vein-Mason's first lesson end to end: the kit, the Seat, the Spike, lighting the offerings in the Chamber, the carve (the playthrough probe paid 150 mL for the Heart). Read his 26 new and changed lines (first lesson, carve reminder, the Spike and Seat inquiries, the Spike replacement) and the Liber's "Carving a Scar" page. | now |
 
 ### D7 to D8 endgame
 
@@ -800,10 +817,12 @@ moveset and the closing pass, the framework, batch A, batch B).
 
 | Id | What to play, watch, read or tune | After |
 | --- | --- | --- |
-| UN-44 | Open `tools/sound_audit/gap/audition.html` and listen. It holds Game Audio Pro families for all 411 priority 1 events (308 with a good fit, 103 partial only; up to six takes per family). Tick a take or "none fit" per event, the shared palette first, and export `gap_picks.json` into `tools/sound_audit/`. The library has no heartbeat, flesh tear, thick pour, wing flap, chain, chitin, whip or bowed glass; those events fall back to stand-ins or a Freesound clip. Every verdict in the audit was made from file stats, not by ear. The nine blood moveset cast files sourced on 2026-11-26 without a pick (batch A's five, batch B's `saltatory_conduction`, `specular_pane`, `dead_pledge` and `gravewalk`) have not been heard either. | Now. |
+| SND-1 | Listen to the first Sound S3/S4 pass (2026-11-29), 152 events. Sit sittings that cover them: lash tap, charge, swing, throw and crack; held Projection, Absorption and the Staff's open grip (client loops in `VerbChannelSound`, cut the tick the hold ends); a charged R cast (the swell repeats every 36 ticks) and a refused one (the fizzle); Ferric's run and Hematic Flare's held beam (server repeats every 56 ticks, so up to 3 s plays on after release and the run's grind stays where it started); the centrifuge (spin up, a loop every 20 ticks, spin down); a brazier from offering to extinguish; the Loom's weave; a Degree rise, an Unstained stage (checked every 100 ticks, so up to 5 s late), first awakening, a Chamber visit, a possession and its return (now heard on the staged return too); the HUD heartbeat below 40% blood. Builder's calls: Umbral Rend's rend raised to 0.8 from the 0.25 scream layer; Morphling activate kept at 0.2; the hulk's strike plays at windup start; every Blood Structure hint plays the refusal; the Fungal Gardens biome's `ambient_sound` (the Gardens dimension's other biomes keep theirs); the thrown javelin's shatter plays the javelin impact. Re-pick in `gap/audition.html` and re-run `sound_build.py`/`register.py` for any that miss. | Now |
+| UN-44 | Open `tools/sound_audit/gap/audition.html` and listen. It holds Game Audio Pro families for all 411 priority 1 events (308 with a good fit, 103 partial only; up to six takes per family). Tick a take or "none fit" per event, the shared palette first, and export `gap_picks.json` into `tools/sound_audit/`. The library has no heartbeat, flesh tear, thick pour, wing flap, chain, chitin, whip or bowed glass; those events fall back to stand-ins or a Freesound clip. Every verdict in the audit was made from file stats, not by ear. The nine blood moveset cast files sourced on 2026-11-26 without a pick (batch A's five, batch B's `saltatory_conduction`, `specular_pane`, `dead_pledge` and `gravewalk`) have not been heard either. | Now. Partly done: 153 events picked on 2026-11-29 and built; the bosses, Saints and creature voices are next. |
 | UN-36 | In any session, hear the same-day fixes: the quiet "not enough blood" refusal, Vesper and the Mycophant now fading with distance, the Loom's Staff charge ticking every 8 ticks. | Now |
 | B35 (casts) | Hear a few casts and a Will's or Vesper's casts. Each cast now plays its own `manipulation.<id>.cast` event, which stands in with the same vanilla cue, so a player cast should sound as before. An entity's Blood Shot, Blood Needle and Deadly Gaze now make the player's cast sound (they were silent), an entity's Activation Potential uses the player's quieter cue, and an entity's Blood Cloud is heard over 16 blocks instead of 160. Umbral Rend plays one sweep, not two, and Crimson Flame priming TNT has no flint-and-steel scrape. | now |
 | B35 (thinning) | Hear a termite chew (one quiet wood knock a second instead of a door bang every 8 ticks), a Stained Priestess plunge (only the first and last thorn of the line sound; the ring round the spear is silent), and the Mycophant's yield (the death sound now ends with the 6 s scene). | now |
+| SC-15 (scar carving) | Hear the carve: the Spike's impact and the room's rumble, the sky tearing, the cut opening, the blade dragging, a stray, a layer closing and the scar complete. No bell, brass or copper. Until they are wired the Spike plays vanilla placeholders and the carve is silent. | now |
 | UN-70 | Fill in [SOUND_CREDITS.md](SOUND_CREDITS.md): 110 of its 121 rows read "source not recorded", including eight `.mp3` files under `sounds/entity/samples/` that no event plays (delete them if they are leftovers). | now |
 
 ### Architecture, tests and housekeeping

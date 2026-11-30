@@ -78,6 +78,8 @@ public final class ModelRegistrar {
             event.register(DendriticDistributorRenderer.part(part));
         HeartNodeParts.all().forEach(event::register);
         event.register(MycelialCrucibleRenderer.CISTERN_BLOOD);
+        for (String part : MasonsEffigyRenderer.PART_MODELS)
+            event.register(MasonsEffigyRenderer.part(part));
         event.register(MycelialLanternRenderer.GAUGE_BLOOD);
         for (String part : com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.SomaticLoomRenderer.PART_MODELS)
             event.register(com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.SomaticLoomRenderer.part(part));
@@ -86,6 +88,7 @@ public final class ModelRegistrar {
         CardinalRitePlantedStaffModels.uniqueModelNames().forEach(model ->
                 event.register(ModelResourceLocation.standalone(Hemomancy.rloc("item/" + model))));
         LowtideRuinObjModels.register(event);
+        com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveBrain.register(event);
 
     }
 
@@ -96,6 +99,7 @@ public final class ModelRegistrar {
         bloodProjectionModel = evt.getModels()
                 .get(ModelResourceLocation.standalone(Hemomancy.rloc("item/blood_projection_texture")));
         LowtideRuinObjModels.cache(evt);
+        com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveBrain.cache(evt);
     }
 
     /** Wraps each of a block's state models with its further sections, turned to the state's facing. */

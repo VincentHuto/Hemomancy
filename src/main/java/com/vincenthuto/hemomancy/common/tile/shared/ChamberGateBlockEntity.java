@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager;
 import com.vincenthuto.hemomancy.common.encounter.ChamberVisitService;
 import com.vincenthuto.hemomancy.common.encounter.HuskOutsideSnapshot;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.tile.HemoBlockEntity;
 import com.vincenthuto.hemomancy.common.util.BlockEntitySync;
 import com.vincenthuto.hemomancy.common.util.HemoEasing;
@@ -16,6 +17,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
@@ -105,6 +107,9 @@ public class ChamberGateBlockEntity extends HemoBlockEntity {
 		ServerPlayer player = server.getServer().getPlayerList().getPlayer(owner);
 		LidlessTheme nowTheme = player == null ? theme : LidlessTheme.of(player);
 		if (force || nowLinked != linked || nowTheme != theme) {
+			// The gate has just been linked to its husk: its eye parts open.
+			if (!force && nowLinked && !linked) server.playSound(null, worldPosition,
+					SoundInit.BLOCK_CHAMBER_GATE_OPEN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			linked = nowLinked;
 			theme = nowTheme;
 			BlockEntitySync.markAndSync(this);

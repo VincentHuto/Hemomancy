@@ -58,7 +58,13 @@ public final class UpdraftMoveRules {
 	public static final double COLUMN_HALF_WIDTH = 0.75D, COLUMN_DEPTH = 3.0D;
 	public static final float SCALD_DAMAGE = 1.0F;
 	public static final int SCALD_SEARING_TICKS = 60;
-	/** Expulsive's throw at the press: its reach round the feet, damage, and how hard it throws. */
+	/**
+	 * The wash at the press of a Scalding or Soaring jet: the heat that spills round the feet as it lights singes what
+	 * stands near, a little and once a press (2026-11-29, the owner's ask). Expulsive has its throw instead.
+	 */
+	public static final double WASH_RADIUS = 2.0D;
+	public static final float WASH_DAMAGE = 1.0F;
+		/** Expulsive's throw at the press: its reach round the feet, damage, and how hard it throws. */
 	public static final double THROW_RADIUS = 3.0D;
 	public static final float THROW_DAMAGE = 2.0F;
 	public static final double THROW_OUT = 0.8D, THROW_UP = 0.6D;

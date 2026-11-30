@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.entity.weave;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.SomaticLoomBlockEntity;
@@ -13,7 +14,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -66,7 +66,7 @@ public class FrayedThreadEntity extends PathfinderMob {
 		thread.moveTo(at.x, at.y + 1.1D, at.z, level.random.nextFloat() * 360F, 0F);
 		level.addFreshEntity(thread);
 		level.sendParticles(HemoParticleData.darkGlow(temper.getColor()), at.x, at.y + 0.6D, at.z, 18, 0.25D, 0.4D, 0.25D, 0.03D);
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 0.7F, 0.6F);
+		level.playSound(null, at.x, at.y, at.z, SoundInit.RITE_WEAVE_THREAD_FRAY.get(), SoundSource.HOSTILE, 0.7F, 1.0F);
 		return thread;
 	}
 

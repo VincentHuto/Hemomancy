@@ -120,6 +120,8 @@ public final class WorldEffectDispatcher {
             ClingVeinRenderer.render(event.getPoseStack(), partialTick);
             VeinSpiderCourierRenderer.render(event.getPoseStack(), partialTick);
             com.vincenthuto.hemomancy.client.render.entity.npc.SuccessionBrazierLabels.renderWorld(event.getPoseStack());
+            // The scar carve's brain, grid and blade, hung in the void beyond the owner's crack.
+            com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveRenderer.render(event.getPoseStack(), partialTick);
             // Over everything that clings to a body: the row of school-state icons above its head.
             SchoolStateIcons.render(event.getPoseStack(), partialTick);
         }

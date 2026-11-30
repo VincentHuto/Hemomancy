@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.block.shared.IMultiBlock;
 import com.vincenthuto.hemomancy.common.block.shared.WaterloggedBlockSupport;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.tile.shared.FillerBlockEntity;
 import net.minecraft.core.component.DataComponents;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.GhastlyAlembicBlockEntity;
@@ -18,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
@@ -57,6 +57,8 @@ public class GhastlyAlembicBlock extends BaseEntityBlock implements EntityBlock,
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	private static final ParticleColor DISTILLATE = new ParticleColor(70, 6, 14);
+	private static final ParticleColor VAPOUR = new ParticleColor(214, 196, 204);
+	private static final ParticleColor SOOT = new ParticleColor(46, 30, 34);
 
 
 	public GhastlyAlembicBlock(BlockBehaviour.Properties props) {
@@ -157,33 +159,68 @@ public class GhastlyAlembicBlock extends BaseEntityBlock implements EntityBlock,
 
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (state.getValue(LIT)) {
-			double x = pos.getX() + 0.5;
-			double y = pos.getY() + 1.0;
-			double z = pos.getZ() + 0.5;
+		if (!state.getValue(LIT)) return;
+		// Every point below is an AlembicGeometry anchor read from the painted stage art, turned to this facing.
+		int stage = StationTierProperty.stage(state);
+		Direction facing = state.getValue(FACING);
+		float[] sand = AlembicGeometry.SAND[stage];
 
-			// Bubbling / distilling sound
-			if (random.nextDouble() < 0.15) {
-				level.playLocalSound(x, y, z, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS,
-						0.6F, 0.8F + random.nextFloat() * 0.4F, false);
-			}
+		// Bubbling in the cucurbit, heard from the bath.
+		if (random.nextDouble() < 0.15) {
+			Vec3 bath = AlembicGeometry.at(pos, facing, sand[0], sand[1] + 4, sand[2]);
+			level.playLocalSound(bath.x, bath.y, bath.z, SoundInit.STATION_GHASTLY_ALEMBIC_BUBBLE.get(), SoundSource.BLOCKS,
+					0.6F, 0.8F + random.nextFloat() * 0.4F, false);
+		}
 
-			// Distillate dripping from the spout: dark drops that fall a few pixels and fade
-			for (int i = 0; i < 2; i++) {
-				double ox = (random.nextDouble() - 0.5) * 0.4;
-				double oz = (random.nextDouble() - 0.5) * 0.4;
-				level.addParticle(HemoParticleData.bloodCell(DISTILLATE), x + ox, y + 0.1, z + oz,
-						0.0, -0.01, 0.0);
-			}
+		// The still head weeps: a dark drop leaves one of its blood tears and runs onto the gutter (Ghast tear).
+		if (random.nextDouble() < 0.4) {
+			float[][] tears = AlembicGeometry.TEARS[stage];
+			float[] tear = tears[random.nextInt(tears.length)];
+			Vec3 drop = AlembicGeometry.at(pos, facing, tear[0], tear[1] - 0.1, tear[2] - 0.1);
+			level.addParticle(HemoParticleData.bloodCell(DISTILLATE), drop.x, drop.y, drop.z, 0.0, -0.01, 0.0);
+		}
 
-			// Red ember particles
+		// Pale vapour lifts off the hot sand between the glass and the pan lip (Sand).
+		double turn = random.nextDouble() * Math.PI * 2;
+		double ring = AlembicGeometry.GLASS_RADIUS + 0.25
+				+ random.nextDouble() * Math.max(0, sand[3] - AlembicGeometry.GLASS_RADIUS - 0.5);
+		Vec3 wisp = AlembicGeometry.at(pos, facing, sand[0] + Math.cos(turn) * ring, sand[1] + 0.1,
+				sand[2] + Math.sin(turn) * ring);
+		level.addParticle(HemoParticleData.glow(VAPOUR), wisp.x, wisp.y, wisp.z, 0.0, 0.012, 0.0);
+
+		// The worm tub's brine steams faintly as it cools the beak (Tub brine), Condenser and Athanor.
+		if (stage > 0 && random.nextDouble() < 0.2) {
+			float[] tub = AlembicGeometry.TUB[stage - 1];
+			Vec3 steam = AlembicGeometry.at(pos, facing, tub[0] + (random.nextDouble() - 0.5) * tub[3],
+					tub[1] + 0.1, tub[2] + (random.nextDouble() - 0.5) * tub[3]);
+			level.addParticle(HemoParticleData.glow(VAPOUR), steam.x, steam.y, steam.z, 0.0, 0.008, 0.0);
+		}
+
+		if (stage < 2) {
+			// Base and Condenser: embers rise from the coals under the trivet (Lit bath and coals).
 			if (random.nextDouble() < 0.3) {
-				double ox = (random.nextDouble() - 0.5) * 0.3;
-				double oz = (random.nextDouble() - 0.5) * 0.3;
-				level.addParticle(
-						HemoParticleData.ember(ParticleColor.RED, 2, 0.12f, 120),
-						x + ox, y + 0.15, z + oz, 0.0, 0.015, 0.0);
+				float[] coals = AlembicGeometry.COALS;
+				Vec3 ember = AlembicGeometry.at(pos, facing, coals[0] + random.nextDouble() * (coals[3] - coals[0]),
+						coals[1], coals[2] + random.nextDouble() * (coals[4] - coals[2]));
+				level.addParticle(HemoParticleData.ember(ParticleColor.RED, 2, 0.12f, 120),
+						ember.x, ember.y, ember.z, 0.0, 0.015, 0.0);
 			}
+			return;
+		}
+		// Athanor: embers drift out through the firebox grate (Firebox back), and the flue smokes (Flue cap).
+		if (random.nextDouble() < 0.35) {
+			float[] mouth = AlembicGeometry.FIREBOX;
+			Vec3 ember = AlembicGeometry.at(pos, facing, mouth[0] + random.nextDouble() * (mouth[2] - mouth[0]),
+					mouth[1] + random.nextDouble() * (mouth[3] - mouth[1]), -0.4);
+			Vec3 out = AlembicGeometry.at(pos, facing, 8, 0, -8).subtract(AlembicGeometry.at(pos, facing, 8, 0, 8));
+			level.addParticle(HemoParticleData.ember(ParticleColor.RED, 2, 0.12f, 120),
+					ember.x, ember.y, ember.z, out.x * 0.01, 0.012, out.z * 0.01);
+		}
+		if (random.nextDouble() < 0.25) {
+			float[] flue = AlembicGeometry.FLUE;
+			Vec3 smoke = AlembicGeometry.at(pos, facing, flue[0], flue[1] + 0.2, flue[2]);
+			level.addParticle(HemoParticleData.darkGlow(SOOT), smoke.x, smoke.y, smoke.z,
+					(random.nextDouble() - 0.5) * 0.004, 0.02, (random.nextDouble() - 0.5) * 0.004);
 		}
 	}
 

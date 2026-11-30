@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.vincenthuto.hemomancy.client.screen.skilltree.util.RecipeLookup.FoundRecipe;
 import com.vincenthuto.hemomancy.client.screen.skilltree.util.RecipeLookup.RecipeKind;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.encounter.carve.ScarCarvingRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.scar.ItemScar;
 import com.vincenthuto.hemomancy.common.recipe.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -347,35 +349,33 @@ public final class MiniRecipeRenderer {
 								   int x, int y, int maxW, Theme theme) {
 		long tick = getAnimTick();
 
-		// Input slots
+		// One slot per layer offering, in layer order, each underlined in its layer's tint
+		int temperColor = scarTemperColor(recipe, theme.patternFilled());
+		ScarLayers layers = recipe.layers();
+		java.util.List<Ingredient> offerings = recipe.offerings();
 		int cx = x;
-		drawSlot(gfx, cx, y, theme);
-		Ingredient ing1 = recipe.getIngredient1();
-		if (ing1 != null && ing1.getItems().length > 0) {
-			ItemStack[] items = ing1.getItems();
-			renderSlotItem(gfx, items[(int) ((tick / 30) % items.length)], cx + 1, y + 1);
+		for (int layer = 1; layer <= offerings.size(); layer++) {
+			drawSlot(gfx, cx, y, theme);
+			ItemStack[] items = offerings.get(layer - 1).getItems();
+			if (items.length > 0) {
+				renderSlotItem(gfx, items[(int) ((tick / 30) % items.length)], cx + 1, y + 1);
+			}
+			gfx.fill(cx + 1, y + SLOT_SIZE, cx + SLOT_SIZE - 1, y + SLOT_SIZE + 2,
+					ScarCarvingRules.tint(layer, offerings.size(), temperColor));
+			cx += SLOT_SIZE + 1;
 		}
 
-		cx += SLOT_SIZE + 1;
-		drawSlot(gfx, cx, y, theme);
-		Ingredient ing2 = recipe.getIngredient2();
-		if (ing2 != null && ing2.getItems().length > 0) {
-			ItemStack[] items = ing2.getItems();
-			renderSlotItem(gfx, items[(int) ((tick / 30) % items.length)], cx + 1, y + 1);
-		}
-
-		// 8x8 pattern miniature (2px per cell)
-		byte[][] pattern = recipe.getPattern();
-		if (pattern != null) {
+		// 8x8 pattern miniature (2px per cell), each cell in its layer's tint
+		{
 			int patY = y + SLOT_SIZE + 3;
 			int cellSize = 2;
-			for (int row = 0; row < 8; row++) {
-				for (int col = 0; col < 8; col++) {
+			for (int row = 0; row < ScarLayers.SIZE; row++) {
+				for (int col = 0; col < ScarLayers.SIZE; col++) {
 					int px = x + col * cellSize;
 					int py = patY + row * cellSize;
-					boolean filled = pattern[row][col] != 0;
-					gfx.fill(px, py, px + cellSize, py + cellSize,
-							filled ? theme.patternFilled() : theme.patternEmpty());
+					int layer = layers.layerAt(row * ScarLayers.SIZE + col);
+					gfx.fill(px, py, px + cellSize, py + cellSize, layer == 0 ? theme.patternEmpty()
+							: ScarCarvingRules.tint(layer, layers.count(), temperColor));
 				}
 			}
 
@@ -398,8 +398,16 @@ public final class MiniRecipeRenderer {
 
 			return SLOT_SIZE + 3 + 8 * cellSize + 2;
 		}
+	}
 
-		return SLOT_SIZE + 2;
+	/** The scar's Temper colour, read from its result item's definition, or the fallback for a scar without one. */
+	private static int scarTemperColor(ScarRecipe recipe, int fallback) {
+		ItemStack result = recipe.getResultItem();
+		if (result == null || !(result.getItem() instanceof ItemScar scar)) return fallback;
+		EnumBloodTemper temper = scar.getScarDefinition().getAssignedTemper();
+		if (temper == null) return fallback;
+		com.vincenthuto.hutoslib.client.particle.util.ParticleColor color = temper.getColor();
+		return 0xFF000000 | ((int) color.getRed() << 16) | ((int) color.getGreen() << 8) | (int) color.getBlue();
 	}
 
 	private static int drawIncubator(GuiGraphics gfx, Font font, IncubatorRecipe recipe,

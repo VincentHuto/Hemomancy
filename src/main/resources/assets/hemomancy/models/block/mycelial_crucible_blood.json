@@ -4,11 +4,11 @@
  "ambientocclusion": false,
  "textures": {
   "particle": "hemomancy:block/blood_still",
-  "blood": "hemomancy:block/blood_still"
+  "fill": "hemomancy:block/blood_still"
  },
  "elements": [
   {
-   "name": "cistern_blood",
+   "name": "Cistern blood 01",
    "from": [
     19.8,
     3.55,
@@ -22,62 +22,62 @@
    "faces": {
     "north": {
      "uv": [
-      3.8,
-      11.45,
-      12.2,
-      12.45
+      0,
+      0,
+      8.4,
+      1.0
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      3.8,
-      11.45,
-      12.2,
-      12.45
-     ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "east": {
      "uv": [
-      6.26,
-      11.45,
-      9.74,
-      12.45
+      0,
+      0,
+      3.4794,
+      1.0
      ],
-     "texture": "#blood"
+     "texture": "#fill"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      8.4,
+      1.0
+     ],
+     "texture": "#fill"
     },
     "west": {
      "uv": [
-      6.26,
-      11.45,
-      9.74,
-      12.45
+      0,
+      0,
+      3.4794,
+      1.0
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "up": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "down": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     }
    }
   },
   {
-   "name": "cistern_blood",
+   "name": "Cistern blood 02",
    "from": [
     22.2603,
     3.59,
@@ -91,62 +91,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.26,
-      11.49,
-      9.74,
-      12.41
+      0,
+      0,
+      3.4794,
+      0.92
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      6.26,
-      11.49,
-      9.74,
-      12.41
-     ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "east": {
      "uv": [
-      3.8,
-      11.49,
-      12.2,
-      12.41
+      0,
+      0,
+      8.4,
+      0.92
      ],
-     "texture": "#blood"
+     "texture": "#fill"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      3.4794,
+      0.92
+     ],
+     "texture": "#fill"
     },
     "west": {
      "uv": [
-      3.8,
-      11.49,
-      12.2,
-      12.41
+      0,
+      0,
+      8.4,
+      0.92
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "up": {
      "uv": [
-      6.26,
-      3.8,
-      9.74,
-      12.2
+      0,
+      0,
+      3.4794,
+      8.4
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "down": {
      "uv": [
-      6.26,
-      3.8,
-      9.74,
-      12.2
+      0,
+      0,
+      3.4794,
+      8.4
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     }
    }
   },
   {
-   "name": "cistern_blood",
+   "name": "Cistern blood 03",
    "from": [
     19.8,
     3.63,
@@ -158,73 +158,73 @@
     9.7397
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      24.0,
-     0,
+     3.21035,
      8.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      3.8,
-      11.53,
-      12.2,
-      12.37
+      0,
+      0,
+      8.4,
+      0.84
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      3.8,
-      11.53,
-      12.2,
-      12.37
-     ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "east": {
      "uv": [
-      6.26,
-      11.53,
-      9.74,
-      12.37
+      0,
+      0,
+      3.4794,
+      0.84
      ],
-     "texture": "#blood"
+     "texture": "#fill"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      8.4,
+      0.84
+     ],
+     "texture": "#fill"
     },
     "west": {
      "uv": [
-      6.26,
-      11.53,
-      9.74,
-      12.37
+      0,
+      0,
+      3.4794,
+      0.84
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "up": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "down": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     }
    }
   },
   {
-   "name": "cistern_blood",
+   "name": "Cistern blood 04",
    "from": [
     19.8,
     3.67,
@@ -236,68 +236,68 @@
     9.7397
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      24.0,
-     0,
+     3.21035,
      8.0
     ]
    },
    "faces": {
     "north": {
      "uv": [
-      3.8,
-      11.57,
-      12.2,
-      12.33
+      0,
+      0,
+      8.4,
+      0.76
      ],
-     "texture": "#blood"
-    },
-    "south": {
-     "uv": [
-      3.8,
-      11.57,
-      12.2,
-      12.33
-     ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "east": {
      "uv": [
-      6.26,
-      11.57,
-      9.74,
-      12.33
+      0,
+      0,
+      3.4794,
+      0.76
      ],
-     "texture": "#blood"
+     "texture": "#fill"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      8.4,
+      0.76
+     ],
+     "texture": "#fill"
     },
     "west": {
      "uv": [
-      6.26,
-      11.57,
-      9.74,
-      12.33
+      0,
+      0,
+      3.4794,
+      0.76
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "up": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     },
     "down": {
      "uv": [
-      3.8,
-      6.26,
-      12.2,
-      9.74
+      0,
+      0,
+      8.4,
+      3.4794
      ],
-     "texture": "#blood"
+     "texture": "#fill"
     }
    }
   }

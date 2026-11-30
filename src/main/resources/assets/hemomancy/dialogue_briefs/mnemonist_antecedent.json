@@ -692,11 +692,11 @@
   "tone": "clipped instructional"
  },
  "hemomancy.mnemonist.chamber.seat.duration": {
-  "about": "the Mnemonist stating un-attuned Seat durations of five minutes at the third Degree, ten at the fourth and twenty from the fifth, with the return timed however the player entered",
+  "about": "the Mnemonist saying a Seat visit has no time limit and lasts until the student uses the paired Seat, however they entered",
   "tone": "clipped instructional"
  },
  "hemomancy.mnemonist.chamber.support": {
-  "about": "the Mnemonist saying longer visits give time to work, that a Mnemonist serving the bloodline can help prepare and interpret them, and that neither the Seat nor the later rite requires one",
+  "about": "the Mnemonist saying a Seat visit gives time to work, that a Mnemonist serving the bloodline can help prepare and interpret them, and that neither the Seat nor the later rite requires one",
   "tone": "measured, reassuring"
  },
  "hemomancy.mnemonist.circus.discovered.line1": {
@@ -1816,7 +1816,7 @@
   "tone": "clipped instructional"
  },
  "hemomancy.mnemonist.item_inquiry.scar_pattern.template": {
-  "about": "the Mnemonist identifying a single scar route written out as a carving lesson for the Cerebral Scarring Station",
+  "about": "the Mnemonist identifying a single scar route written out layer by layer, cut in the player's own Chamber of Will, and sending the cut to the Vein-Mason",
   "tone": "clear, factual"
  },
  "hemomancy.mnemonist.item_inquiry.scar_pattern_general.line1": {

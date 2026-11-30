@@ -29,34 +29,57 @@ import org.joml.Matrix4f;
 
 /**
  * Animates the Resonant Forge's moving parts over the baked stage body. Pivots are model pixels in
- * the north-facing controller frame and mirror tools/model_export/resonant_forge.py.
+ * the north-facing controller frame: each is the origin of its outliner group in the owner's art
+ * (docs/art/stations/resonant_forge/*.bbmodel), and tools/model_export/resonant_forge.py asserts
+ * them on export. Every part model is written relative to its pivot, so a part is drawn by
+ * translating to the pivot, turning, and rendering.
  */
 public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeBlockEntity> {
     public static final String[] PART_MODELS = {"helve", "helve_iron", "head", "head_iron", "crank", "pitman",
             "treadle", "wheel", "stylus", "carriage", "governor", "heart",
             "spring_pole", "spring_tip"};
 
+    /** Origin of the helve / helve_iron groups; the head / head_iron groups share it. */
     private static final float[] HELVE_PIVOT = {-6.5F, 18F, 12F};
+    /** Origins of the spring_pole and spring_tip groups. */
     private static final float[] SPRING_ANCHOR = {-6.5F, 28.75F, 1F};
     private static final float[] SPRING_BEND = {-6.5F, 28.5F, 14F};
-    /** Top of the cord on the base hammer head, where the spring pole's tip takes hold. */
+    /** Top of the helve group's cord (Cord 01), where the spring pole's tip takes hold. */
     private static final float[] CORD_TOP = {-6.5F, 24.75F, 22F};
     /** The pole and its tip flex by the same angle: the cord's reach from the lash plus from the bend. */
     private static final float SPRING_REACH = (CORD_TOP[2] - SPRING_ANCHOR[2]) + (CORD_TOP[2] - SPRING_BEND[2]);
+    /** Origin of the crank group and of the Hammer pattern cylinder reference. */
     private static final float[] HAMMER_AXIS = {-6.5F, 12.5F, 5.5F};
+    /** The crank group's Crank pin 01 sits this far above the axis. */
     private static final float CRANK_RADIUS = 2.5F;
+    /** Origin of the treadle group. */
     private static final float[] TREADLE_PIVOT = {-14F, 8F, 24F};
-    /** The pitman's crank-pin joint at rest; its foot joint rides the treadle tail level with the pivot. */
+    /**
+     * The pitman's crank-pin joint at rest (the pitman group's origin); its foot joint rides the
+     * treadle tail level with the pivot.
+     */
     private static final float[] PITMAN_PIN = {-15.5F, HAMMER_AXIS[1] + CRANK_RADIUS, HAMMER_AXIS[2]};
     private static final float PITMAN_LENGTH = PITMAN_PIN[1] - TREADLE_PIVOT[1];
     private static final float TREADLE_REACH = TREADLE_PIVOT[2] - HAMMER_AXIS[2];
+    /** Striking face of the head group (Head face 01's underside), where wear squashes it. */
     private static final float[] HEAD_FACE = {-6.5F, 12.75F, 22.5F};
+    /** Origin of the wheel group. */
     private static final float[] WHEEL_AXIS = {24F, 10F, 22F};
+    /** Origin of the carriage group and of the Recording cylinder reference. */
     private static final float[] RECORD_AXIS = {22.5F, 19.5F, 8.5F};
+    /** Origin of the stylus group. */
     private static final float[] STYLUS_PIVOT = {22.5F, 27F, 3.75F};
     private static final float CARRIAGE_TRAVEL = 4F;
+    /** Origin of the governor group. */
     private static final float[] GOVERNOR_AXIS = {27F, 0F, 12.5F};
+    /** Origin of the heart group. */
     private static final float[] HEART_CENTER = {8F, 9F, 7.5F};
+    /**
+     * The Quench blood reference's x/z extent (3..13, 16.5..28.5), held just off the trough walls;
+     * the fill rises from just over the trough floor (3) toward the lip (9) with the stored blood.
+     */
+    private static final float[] QUENCH = {3.05F, 16.55F, 12.95F, 28.45F};
+    private static final float QUENCH_EMPTY = 3.25F, QUENCH_DEPTH = 5.25F;
 
     public ResonantForgeRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -93,13 +116,16 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
         float helve = -11F * lift;
         String helveModel = stage > 0 ? "helve_iron" : "helve";
         pose.pushPose();
-        pivot(pose, HELVE_PIVOT, Axis.XP, helve);
+        turn(pose, HELVE_PIVOT, Axis.XP, helve);
         renderModel(mc, helveModel, pose, buffers, light, overlay);
         float hammerWear = Math.min(1F, forge.hammerUses() / (float) ResonantForgeRules.HAMMER_SERVICE_INTERVAL);
         pose.pushPose();
-        px(pose, HEAD_FACE);
+        // The head rides the helve's pivot; it wears about its striking face.
+        pose.translate((HEAD_FACE[0] - HELVE_PIVOT[0]) / 16F, (HEAD_FACE[1] - HELVE_PIVOT[1]) / 16F,
+                (HEAD_FACE[2] - HELVE_PIVOT[2]) / 16F);
         pose.scale(1F - hammerWear * .18F, 1F - hammerWear * .35F, 1F - hammerWear * .12F);
-        pxBack(pose, HEAD_FACE);
+        pose.translate((HELVE_PIVOT[0] - HEAD_FACE[0]) / 16F, (HELVE_PIVOT[1] - HEAD_FACE[1]) / 16F,
+                (HELVE_PIVOT[2] - HEAD_FACE[2]) / 16F);
         renderModel(mc, stage > 0 ? "head_iron" : "head", pose, buffers, light, overlay);
         pose.popPose();
         pose.popPose();
@@ -111,15 +137,17 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
             float rise = dy * (float) Math.cos(helveRad) - dz * (float) Math.sin(helveRad) - dy;
             float flex = (float) -Math.toDegrees(rise / SPRING_REACH);
             pose.pushPose();
-            pivot(pose, SPRING_ANCHOR, Axis.XP, flex);
+            turn(pose, SPRING_ANCHOR, Axis.XP, flex);
             renderModel(mc, "spring_pole", pose, buffers, light, overlay);
-            pivot(pose, SPRING_BEND, Axis.XP, flex);
+            pose.translate((SPRING_BEND[0] - SPRING_ANCHOR[0]) / 16F, (SPRING_BEND[1] - SPRING_ANCHOR[1]) / 16F,
+                    (SPRING_BEND[2] - SPRING_ANCHOR[2]) / 16F);
+            pose.mulPose(Axis.XP.rotationDegrees(flex));
             renderModel(mc, "spring_tip", pose, buffers, light, overlay);
             pose.popPose();
         }
 
         pose.pushPose();
-        pivot(pose, HAMMER_AXIS, Axis.XP, crank);
+        turn(pose, HAMMER_AXIS, Axis.XP, crank);
         renderModel(mc, "crank", pose, buffers, light, overlay);
         pose.popPose();
 
@@ -136,12 +164,12 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
 
         pose.pushPose();
         pose.translate(0, (pinY - PITMAN_PIN[1]) / 16F, (pinZ - PITMAN_PIN[2]) / 16F);
-        pivot(pose, PITMAN_PIN, Axis.XP, (float) Math.toDegrees(Math.atan2(pinZ - tailZ, pinY - tailY)));
+        turn(pose, PITMAN_PIN, Axis.XP, (float) Math.toDegrees(Math.atan2(pinZ - tailZ, pinY - tailY)));
         renderModel(mc, "pitman", pose, buffers, light, overlay);
         pose.popPose();
 
         pose.pushPose();
-        pivot(pose, TREADLE_PIVOT, Axis.XP, (float) Math.toDegrees(Math.atan2(
+        turn(pose, TREADLE_PIVOT, Axis.XP, (float) Math.toDegrees(Math.atan2(
                 tailY - TREADLE_PIVOT[1], TREADLE_PIVOT[2] - tailZ)));
         renderModel(mc, "treadle", pose, buffers, light, overlay);
         pose.popPose();
@@ -152,8 +180,9 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
         // Grinder bay: the stone drives the recording cylinder; the stylus cuts what the grind says.
         float wheelWear = Math.min(1F, forge.wheelUses() / (float) ResonantForgeRules.WHEEL_SERVICE_INTERVAL);
         pose.pushPose();
-        if (wheelWear > .5F) pivot(pose, WHEEL_AXIS, Axis.YP, (float) Math.sin(time * .45F) * 7 * (wheelWear - .5F) * 2);
-        pivot(pose, WHEEL_AXIS, Axis.ZP, grinding ? -time * 24F : 0);
+        px(pose, WHEEL_AXIS);
+        if (wheelWear > .5F) pose.mulPose(Axis.YP.rotationDegrees((float) Math.sin(time * .45F) * 7 * (wheelWear - .5F) * 2));
+        pose.mulPose(Axis.ZP.rotationDegrees(grinding ? -time * 24F : 0));
         renderModel(mc, "wheel", pose, buffers, light, overlay);
         pose.popPose();
 
@@ -163,18 +192,19 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
         float chatter = grinding ? (float) Math.sin(time * 2.3F) * .6F + (float) Math.sin(time * 5.1F) * .3F : 0;
         if (stage == 0) {
             pose.pushPose();
-            pivot(pose, STYLUS_PIVOT, Axis.XP, chatter);
+            turn(pose, STYLUS_PIVOT, Axis.XP, chatter);
             renderModel(mc, "stylus", pose, buffers, light, overlay);
             pose.popPose();
         } else {
             pose.pushPose();
             float travel = grinding ? CARRIAGE_TRAVEL * (2 * phase - 1) : 0;
             pose.translate(travel / 16F, chatter * .05F / 16F, 0);
+            px(pose, RECORD_AXIS);
             renderModel(mc, "carriage", pose, buffers, light, overlay);
             pose.popPose();
 
             pose.pushPose();
-            pivot(pose, GOVERNOR_AXIS, Axis.YP, grinding ? time * 30F : 0);
+            turn(pose, GOVERNOR_AXIS, Axis.YP, grinding ? time * 30F : 0);
             renderModel(mc, "governor", pose, buffers, light, overlay);
             pose.popPose();
         }
@@ -186,11 +216,11 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
             pose.pushPose();
             px(pose, HEART_CENTER);
             pose.scale(1 + beat * .07F, 1 + beat * .05F, 1 + beat * .07F);
-            pxBack(pose, HEART_CENTER);
             renderModel(mc, "heart", pose, buffers, light, overlay);
             pose.popPose();
         }
 
+        // On top of Anvil face 01 (y 12, centred x -6.5, z 22) under the head, and on Tool rest 01 (y 10).
         renderItem(mc, forge.getItem(ResonantForgeBlockEntity.APPLICATION_ITEM), pose, buffers, light, overlay,
                 -6.5, 12.1, 22, .45F);
         renderItem(mc, forge.getItem(ResonantForgeBlockEntity.GRINDING_ITEM), pose, buffers, light, overlay,
@@ -203,14 +233,14 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
                 pose, buffers, light, overlay, 27, 4.4, 20, .28F);
 
         if (forge.getBloodVolume() > 0) {
-            float height = (3.25F + 5.25F * (float) (forge.getBloodVolume() / ResonantForgeRules.BLOOD_CAPACITY)) / 16F;
+            float height = (QUENCH_EMPTY + QUENCH_DEPTH * (float) (forge.getBloodVolume() / ResonantForgeRules.BLOOD_CAPACITY)) / 16F;
             Matrix4f matrix = pose.last().pose();
-            // Held just off the trough's inner walls (x 3..13, z 16.5..28.5) so the sides never z-fight.
             box(buffers.getBuffer(RenderTypeInit.RITE_BOUNDARY_CORE), matrix,
-                    3.05F / 16, height, 16.55F / 16, 12.95F / 16, height + .025F, 28.45F / 16, 155, 12, 18, 205);
+                    QUENCH[0] / 16, height, QUENCH[1] / 16, QUENCH[2] / 16, height + .025F, QUENCH[3] / 16, 155, 12, 18, 205);
             if (operation != Operation.NONE)
                 box(buffers.getBuffer(RenderTypeInit.RITE_BOUNDARY_GLOW), matrix,
-                        3.5F / 16, height + .026F, 17F / 16, 12.5F / 16, height + .04F, 28F / 16, 235, 45, 54, 175);
+                        (QUENCH[0] + .45F) / 16, height + .026F, (QUENCH[1] + .45F) / 16,
+                        (QUENCH[2] - .45F) / 16, height + .04F, (QUENCH[3] - .45F) / 16, 235, 45, 54, 175);
         }
         pose.popPose();
     }
@@ -233,12 +263,11 @@ public class ResonantForgeRenderer implements BlockEntityRenderer<ResonantForgeB
     }
 
     private static void px(PoseStack pose, float[] at) { pose.translate(at[0] / 16F, at[1] / 16F, at[2] / 16F); }
-    private static void pxBack(PoseStack pose, float[] at) { pose.translate(-at[0] / 16F, -at[1] / 16F, -at[2] / 16F); }
 
-    private static void pivot(PoseStack pose, float[] at, Axis axis, float degrees) {
+    /** Moves to a part's pivot and turns there; the part model is written relative to that pivot. */
+    private static void turn(PoseStack pose, float[] at, Axis axis, float degrees) {
         px(pose, at);
         pose.mulPose(axis.rotationDegrees(degrees));
-        pxBack(pose, at);
     }
 
     private static void renderItem(Minecraft mc, ItemStack stack, PoseStack pose, MultiBufferSource buffers,

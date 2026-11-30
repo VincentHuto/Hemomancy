@@ -1,0 +1,5227 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "Scarlet Vanity",
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Recessed bloodwood backboard",
+      "type": "cube",
+      "uuid": "9685790d-f4b0-50f9-975a-668ff05f8dcd",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        4,
+        13
+      ],
+      "to": [
+        11,
+        11,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            24,
+            56,
+            30,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49,
+            19,
+            51,
+            26
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            120,
+            56,
+            126,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            7,
+            56,
+            9,
+            63
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            81,
+            60,
+            87,
+            62
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            98,
+            60,
+            104,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear apron brace",
+      "type": "cube",
+      "uuid": "bfd6dacb-93cf-5b7c-8072-5518d9905cb6",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        8,
+        12
+      ],
+      "to": [
+        11,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            106,
+            60,
+            112,
+            62
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            32,
+            87,
+            33,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            32,
+            61,
+            38,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            61,
+            87,
+            62,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            23,
+            65,
+            29,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            31,
+            65,
+            37,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left drawer pedestal",
+      "type": "cube",
+      "uuid": "7fae80d8-67db-57b1-90a5-7d4b7c54fe7d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        4,
+        3
+      ],
+      "to": [
+        5,
+        11,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            49,
+            57,
+            53,
+            64
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            16,
+            21,
+            28,
+            28
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            55,
+            57,
+            59,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            30,
+            22,
+            42,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            101,
+            19,
+            105,
+            31
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            63,
+            28,
+            67,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left pedestal base molding",
+      "type": "cube",
+      "uuid": "a833c9f9-d154-54b9-b95d-26f81d03262b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        3,
+        2
+      ],
+      "to": [
+        5,
+        4,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            42,
+            58,
+            46,
+            59
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            111,
+            16,
+            124,
+            17
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            114,
+            62,
+            118,
+            63
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            18,
+            14,
+            19
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            123,
+            1,
+            127,
+            14
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            101,
+            4,
+            105,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front foot shoulder",
+      "type": "cube",
+      "uuid": "5e2e798a-cd3b-520e-b8fd-dee5a33c69b3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        2,
+        3
+      ],
+      "to": [
+        5,
+        3,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            47,
+            73,
+            51,
+            74
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            11,
+            51,
+            13,
+            52
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            5,
+            75,
+            9,
+            76
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            121,
+            87,
+            123,
+            88
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            41,
+            68,
+            45,
+            70
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            67,
+            68,
+            71,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front tapered foot",
+      "type": "cube",
+      "uuid": "6e126962-6dfd-5f4e-ac7c-f6992297ad54",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        1,
+        3
+      ],
+      "to": [
+        4,
+        2,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            81,
+            83,
+            84,
+            84
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            42,
+            88,
+            44,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            86,
+            83,
+            89,
+            84
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            55,
+            88,
+            57,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            44,
+            79,
+            47,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            75,
+            79,
+            78,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left front foot shoe",
+      "type": "cube",
+      "uuid": "045c750c-bfff-59d6-b7db-2267ac19d190",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        1,
+        4
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            91,
+            83,
+            94,
+            84
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            72,
+            88,
+            74,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            96,
+            83,
+            99,
+            84
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            76,
+            88,
+            78,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            80,
+            79,
+            83,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            85,
+            79,
+            88,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear foot shoulder",
+      "type": "cube",
+      "uuid": "660095ad-c51d-5b0d-8f9f-535759482d78",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        2,
+        12
+      ],
+      "to": [
+        5,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            73,
+            75,
+            77,
+            76
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            64,
+            89,
+            66,
+            90
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            39,
+            76,
+            43,
+            77
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            93,
+            89,
+            95,
+            90
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            81,
+            68,
+            85,
+            70
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            87,
+            68,
+            91,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear tapered foot",
+      "type": "cube",
+      "uuid": "c4473819-10de-546f-a575-637633844a03",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        1,
+        12
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            101,
+            83,
+            104,
+            84
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            97,
+            89,
+            99,
+            90
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            106,
+            83,
+            109,
+            84
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            125,
+            89,
+            127,
+            90
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            90,
+            79,
+            93,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            95,
+            79,
+            98,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left rear foot shoe",
+      "type": "cube",
+      "uuid": "c0f8d38e-689a-5148-b0f9-64a6f41302b4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        0,
+        13
+      ],
+      "to": [
+        4,
+        1,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            111,
+            83,
+            114,
+            84
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            10,
+            90,
+            12,
+            91
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            116,
+            83,
+            119,
+            84
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            14,
+            90,
+            16,
+            91
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            100,
+            79,
+            103,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            105,
+            79,
+            108,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left side panel molding",
+      "type": "cube",
+      "uuid": "60bc6289-3078-5d93-95c4-3aa981efdb9d",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        6,
+        5
+      ],
+      "to": [
+        1,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            83,
+            2,
+            86
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            52,
+            49,
+            60,
+            52
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            35,
+            83,
+            36,
+            86
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            51,
+            9,
+            54
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            46,
+            48,
+            47,
+            56
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            36,
+            51,
+            37,
+            59
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left side panel cap",
+      "type": "cube",
+      "uuid": "4ca53f2f-4214-5bd6-9a8b-937418f9e1af",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        9,
+        5
+      ],
+      "to": [
+        1,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            49,
+            51,
+            50,
+            52
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49,
+            54,
+            57,
+            55
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            35,
+            88,
+            36,
+            89
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            59,
+            54,
+            67,
+            55
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            39,
+            51,
+            40,
+            59
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            21,
+            54,
+            22,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right drawer pedestal",
+      "type": "cube",
+      "uuid": "4d1e1d28-5115-5544-a69c-bacf8f52fc79",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        4,
+        3
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            61,
+            57,
+            65,
+            64
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            111,
+            22,
+            123,
+            29
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            75,
+            57,
+            79,
+            64
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            24,
+            13,
+            31
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            69,
+            28,
+            73,
+            40
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            75,
+            28,
+            79,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right pedestal base molding",
+      "type": "cube",
+      "uuid": "a345b8bb-ec71-54ed-99a4-e135d9a870e4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        3,
+        2
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            45,
+            76,
+            49,
+            77
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            16,
+            18,
+            29,
+            19
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            79,
+            76,
+            83,
+            77
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            31,
+            19,
+            44,
+            20
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            69,
+            13,
+            73,
+            26
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            75,
+            13,
+            79,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front foot shoulder",
+      "type": "cube",
+      "uuid": "2717ae6e-46c7-5ff3-9a42-fc00951775ef",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        2,
+        3
+      ],
+      "to": [
+        15,
+        3,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            85,
+            76,
+            89,
+            77
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            46,
+            90,
+            48,
+            91
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            91,
+            76,
+            95,
+            77
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            50,
+            90,
+            52,
+            91
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            93,
+            68,
+            97,
+            70
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            99,
+            68,
+            103,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front tapered foot",
+      "type": "cube",
+      "uuid": "0b387fc7-5d3e-5640-b900-1442a59b9224",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        1,
+        3
+      ],
+      "to": [
+        15,
+        2,
+        5
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4,
+            84,
+            7,
+            85
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            121,
+            90,
+            123,
+            91
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            9,
+            84,
+            12,
+            85
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            18,
+            91,
+            20,
+            92
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            110,
+            79,
+            113,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            115,
+            79,
+            118,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right front foot shoe",
+      "type": "cube",
+      "uuid": "82123313-0ace-5370-8a2f-521f21c8d441",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        1,
+        4
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            14,
+            84,
+            17,
+            85
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            22,
+            91,
+            24,
+            92
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            19,
+            84,
+            22,
+            85
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            26,
+            91,
+            28,
+            92
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            120,
+            79,
+            123,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            10,
+            80,
+            13,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear foot shoulder",
+      "type": "cube",
+      "uuid": "ba4c7031-04a0-50c9-b065-e63e371e44c6",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        2,
+        12
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            97,
+            76,
+            101,
+            77
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            30,
+            91,
+            32,
+            92
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            103,
+            76,
+            107,
+            77
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            34,
+            91,
+            36,
+            92
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            105,
+            68,
+            109,
+            70
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            111,
+            68,
+            115,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear tapered foot",
+      "type": "cube",
+      "uuid": "b9a96f9e-6a7a-5531-80b8-4e98f2bf9cae",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        1,
+        12
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            24,
+            84,
+            27,
+            85
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            38,
+            91,
+            40,
+            92
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            29,
+            84,
+            32,
+            85
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            42,
+            91,
+            44,
+            92
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            15,
+            80,
+            18,
+            82
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            20,
+            80,
+            23,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right rear foot shoe",
+      "type": "cube",
+      "uuid": "8c423f56-d2da-5d89-b5f2-e1d797dbada4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        0,
+        13
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            61,
+            84,
+            64,
+            85
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            54,
+            91,
+            56,
+            92
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            121,
+            84,
+            124,
+            85
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            58,
+            91,
+            60,
+            92
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            25,
+            80,
+            28,
+            82
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            30,
+            80,
+            33,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right side panel molding",
+      "type": "cube",
+      "uuid": "6bde1ad6-9886-5619-ba3b-f61f11866c14",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        6,
+        5
+      ],
+      "to": [
+        16,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            46,
+            83,
+            47,
+            86
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            26,
+            51,
+            34,
+            54
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            66,
+            84,
+            67,
+            87
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            11,
+            54,
+            19,
+            57
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            69,
+            54,
+            70,
+            62
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            72,
+            54,
+            73,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right side panel cap",
+      "type": "cube",
+      "uuid": "d080c226-a65a-5817-9416-7af153dc1ce1",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        9,
+        5
+      ],
+      "to": [
+        16,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            13,
+            96,
+            14,
+            97
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            75,
+            54,
+            83,
+            55
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            44,
+            96,
+            45,
+            97
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            85,
+            54,
+            93,
+            55
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            56,
+            2,
+            64
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            4,
+            56,
+            5,
+            64
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left lower scarlet drawer",
+      "type": "cube",
+      "uuid": "843e2109-094c-527a-974d-61d8b8abd198",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        4,
+        2
+      ],
+      "to": [
+        5,
+        7,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            114,
+            57,
+            118,
+            60
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            126,
+            84,
+            127,
+            87
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            1,
+            66,
+            5,
+            69
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            49,
+            85,
+            50,
+            88
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            109,
+            76,
+            113,
+            77
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            115,
+            76,
+            119,
+            77
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left lower hematic iron pull",
+      "type": "cube",
+      "uuid": "8cc51dd9-8303-56d3-ba17-2eb733d495c1",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        5,
+        1
+      ],
+      "to": [
+        4,
+        6,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            68,
+            91,
+            70,
+            92
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            47,
+            96,
+            48,
+            97
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            72,
+            91,
+            74,
+            92
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            50,
+            96,
+            51,
+            97
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            76,
+            91,
+            78,
+            92
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            80,
+            91,
+            82,
+            92
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left upper scarlet drawer",
+      "type": "cube",
+      "uuid": "a2b42916-8cad-58a3-b504-509d268554a2",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        8,
+        2
+      ],
+      "to": [
+        5,
+        11,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            55,
+            66,
+            59,
+            69
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            52,
+            85,
+            53,
+            88
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            61,
+            66,
+            65,
+            69
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            69,
+            86,
+            70,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121,
+            76,
+            125,
+            77
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11,
+            77,
+            15,
+            78
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left upper hematic iron pull",
+      "type": "cube",
+      "uuid": "fb0f854b-2bf0-5926-8c30-c18bece63fe4",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        9,
+        1
+      ],
+      "to": [
+        4,
+        10,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            84,
+            91,
+            86,
+            92
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            121,
+            96,
+            122,
+            97
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            88,
+            91,
+            90,
+            92
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            124,
+            96,
+            125,
+            97
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            101,
+            91,
+            103,
+            92
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            105,
+            91,
+            107,
+            92
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right lower scarlet drawer",
+      "type": "cube",
+      "uuid": "65a931e7-94b5-5e3a-bf4b-e76d414f8a1c",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        4,
+        2
+      ],
+      "to": [
+        15,
+        7,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            75,
+            66,
+            79,
+            69
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            81,
+            86,
+            82,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            23,
+            68,
+            27,
+            71
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            84,
+            86,
+            85,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            17,
+            77,
+            21,
+            78
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            23,
+            77,
+            27,
+            78
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right lower hematic iron pull",
+      "type": "cube",
+      "uuid": "0708d92d-9b0e-5a2c-8d8a-b7f7ebf59ca5",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        5,
+        1
+      ],
+      "to": [
+        14,
+        6,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            109,
+            91,
+            111,
+            92
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            16,
+            97,
+            17,
+            98
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            113,
+            91,
+            115,
+            92
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            27,
+            97,
+            28,
+            98
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            117,
+            91,
+            119,
+            92
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            1,
+            92,
+            3,
+            93
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right upper scarlet drawer",
+      "type": "cube",
+      "uuid": "fb0f2f5f-e255-58fa-96d6-07a3e4d889e2",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        8,
+        2
+      ],
+      "to": [
+        15,
+        11,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            29,
+            68,
+            33,
+            71
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            87,
+            86,
+            88,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            35,
+            68,
+            39,
+            71
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            90,
+            86,
+            91,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            29,
+            77,
+            33,
+            78
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            51,
+            77,
+            55,
+            78
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right upper hematic iron pull",
+      "type": "cube",
+      "uuid": "e95297f8-53a3-5a2b-990b-bb52753680a1",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        9,
+        1
+      ],
+      "to": [
+        14,
+        10,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            5,
+            92,
+            7,
+            93
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            30,
+            97,
+            31,
+            98
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            62,
+            92,
+            64,
+            93
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            98,
+            2,
+            99
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            92,
+            92,
+            94,
+            93
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            96,
+            92,
+            98,
+            93
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central drawer liner",
+      "type": "cube",
+      "uuid": "5a1f7cbb-9332-5b6c-ba26-7d59043b3df7",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        9,
+        3
+      ],
+      "to": [
+        11,
+        11,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            40,
+            61,
+            46,
+            63
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15,
+            50,
+            24,
+            52
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            67,
+            64,
+            73,
+            66
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            84,
+            50,
+            93,
+            52
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            120,
+            45,
+            126,
+            54
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            97,
+            47,
+            103,
+            56
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central frieze drawer",
+      "type": "cube",
+      "uuid": "56b8397f-63c9-5a01-ad7e-b1fa53ec2f83",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        9,
+        2
+      ],
+      "to": [
+        11,
+        11,
+        3
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            81,
+            64,
+            87,
+            66
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            1,
+            88,
+            2,
+            90
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            89,
+            64,
+            95,
+            66
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            125,
+            92,
+            126,
+            94
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            39,
+            65,
+            45,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            113,
+            65,
+            119,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central drawer pull",
+      "type": "cube",
+      "uuid": "e6a6c660-30a9-5bb7-bfc8-69e2dd39b90b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7,
+        9,
+        1
+      ],
+      "to": [
+        9,
+        10,
+        2
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            9,
+            93,
+            11,
+            94
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            4,
+            98,
+            5,
+            99
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            13,
+            93,
+            15,
+            94
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            19,
+            98,
+            20,
+            99
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            46,
+            93,
+            48,
+            94
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            50,
+            93,
+            52,
+            94
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bloodwood undercut",
+      "type": "cube",
+      "uuid": "8baae2d5-8255-5cf8-91d6-ef74464a3989",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        11,
+        2
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            53,
+            10,
+            67,
+            11
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            111,
+            19,
+            124,
+            20
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            69,
+            10,
+            83,
+            11
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            21,
+            14,
+            22
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            107,
+            1,
+            121,
+            14
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            37,
+            4,
+            51,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bloodwood counter",
+      "type": "cube",
+      "uuid": "835ec837-6bc7-538d-b4d3-b5d4c4fc1dbd",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        12,
+        1
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            37,
+            1,
+            53,
+            2
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            73,
+            1,
+            88,
+            2
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            55,
+            1,
+            71,
+            2
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            90,
+            1,
+            105,
+            2
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            1,
+            17,
+            16
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            19,
+            1,
+            35,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stitched burgundy dressing pad",
+      "type": "cube",
+      "uuid": "5b4f04ca-daa0-56f5-a9fb-b82949cb6afe",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        13,
+        3
+      ],
+      "to": [
+        14,
+        14,
+        10
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            33,
+            13,
+            34
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            81,
+            57,
+            88,
+            58
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            15,
+            35,
+            27,
+            36
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            105,
+            57,
+            112,
+            58
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            85,
+            27,
+            97,
+            34
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            49,
+            28,
+            61,
+            35
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mirror sill",
+      "type": "cube",
+      "uuid": "a76303e6-be1c-5d03-975d-b5c943a05a94",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        13,
+        12
+      ],
+      "to": [
+        15,
+        15,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            85,
+            4,
+            99,
+            6
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            117,
+            68,
+            121,
+            70
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            85,
+            8,
+            99,
+            10
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            123,
+            68,
+            127,
+            70
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            53,
+            4,
+            67,
+            8
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            69,
+            4,
+            83,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chiseled sill lip",
+      "type": "cube",
+      "uuid": "b2faa555-67df-5f5b-a2f8-0fe1db35c1ef",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        2,
+        15,
+        12
+      ],
+      "to": [
+        14,
+        16,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            36,
+            13,
+            37
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            93,
+            86,
+            96,
+            87
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            29,
+            36,
+            41,
+            37
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            98,
+            86,
+            101,
+            87
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            15,
+            30,
+            27,
+            33
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            29,
+            31,
+            41,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left stepped toe",
+      "type": "cube",
+      "uuid": "8f658b08-a142-5e48-b1dc-066453b15a7a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        15,
+        11
+      ],
+      "to": [
+        3,
+        18,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            32,
+            56,
+            34,
+            59
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            103,
+            86,
+            104,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            125,
+            79,
+            127,
+            82
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            106,
+            86,
+            107,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121,
+            93,
+            123,
+            94
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            17,
+            94,
+            19,
+            95
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left mirror post",
+      "type": "cube",
+      "uuid": "27bb145e-92d5-5695-8de4-9cfc5abc545f",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        16,
+        12
+      ],
+      "to": [
+        3,
+        26,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            58,
+            37,
+            60,
+            47
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            52,
+            37,
+            56,
+            47
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            7,
+            39,
+            9,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            15,
+            38,
+            19,
+            48
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            7,
+            69,
+            9,
+            73
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11,
+            69,
+            13,
+            73
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left scroll",
+      "type": "cube",
+      "uuid": "6f8226bc-22ab-54eb-8451-c8b63e96479e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        0,
+        24,
+        13
+      ],
+      "to": [
+        1,
+        27,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            109,
+            86,
+            110,
+            89
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            49,
+            80,
+            51,
+            83
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            112,
+            86,
+            113,
+            89
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            53,
+            80,
+            55,
+            83
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            21,
+            94,
+            22,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            24,
+            94,
+            25,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left outer shoulder",
+      "type": "cube",
+      "uuid": "65402f2a-d203-5951-ba06-e88573206b4a",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        1,
+        26,
+        12
+      ],
+      "to": [
+        3,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            20,
+            87,
+            22,
+            89
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15,
+            69,
+            19,
+            71
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            24,
+            87,
+            26,
+            89
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            47,
+            69,
+            51,
+            71
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            71,
+            3,
+            75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            53,
+            71,
+            55,
+            75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right stepped toe",
+      "type": "cube",
+      "uuid": "9cab9791-b0cc-5ed0-b67f-dbcec11dc950",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        15,
+        11
+      ],
+      "to": [
+        15,
+        18,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            69,
+            81,
+            71,
+            84
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            115,
+            86,
+            116,
+            89
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            38,
+            82,
+            40,
+            85
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            118,
+            86,
+            119,
+            89
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            27,
+            94,
+            29,
+            95
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            31,
+            94,
+            33,
+            95
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right mirror post",
+      "type": "cube",
+      "uuid": "642c9415-4637-5f8f-9f1b-f21b0013c556",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        16,
+        12
+      ],
+      "to": [
+        15,
+        26,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            11,
+            39,
+            13,
+            49
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            21,
+            38,
+            25,
+            48
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            27,
+            39,
+            29,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            1,
+            39,
+            5,
+            49
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            57,
+            71,
+            59,
+            75
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            61,
+            71,
+            63,
+            75
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right scroll",
+      "type": "cube",
+      "uuid": "78c1104a-ebec-5bca-9b1b-acad88338331",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        15,
+        24,
+        13
+      ],
+      "to": [
+        16,
+        27,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            4,
+            87,
+            5,
+            90
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            42,
+            83,
+            44,
+            86
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            7,
+            87,
+            8,
+            90
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            57,
+            83,
+            59,
+            86
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            35,
+            94,
+            36,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            38,
+            94,
+            39,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right outer shoulder",
+      "type": "cube",
+      "uuid": "0427ca9c-1916-55d1-a0f4-28bb068b78e5",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        13,
+        26,
+        12
+      ],
+      "to": [
+        15,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            28,
+            87,
+            30,
+            89
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            73,
+            71,
+            77,
+            73
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            38,
+            87,
+            40,
+            89
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            41,
+            72,
+            45,
+            74
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            65,
+            72,
+            67,
+            76
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            69,
+            72,
+            71,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left chamfer glass",
+      "type": "cube",
+      "uuid": "d6ac7a02-5c9f-5234-bae2-00a81b57e3a8",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        16,
+        13
+      ],
+      "to": [
+        4,
+        26,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            66,
+            42,
+            67,
+            52
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            69,
+            42,
+            70,
+            52
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            72,
+            42,
+            73,
+            52
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            75,
+            42,
+            76,
+            52
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            22,
+            98,
+            23,
+            99
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            33,
+            98,
+            34,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left chamfer bloodwood backing",
+      "type": "cube",
+      "uuid": "db0481f4-567c-532c-92c9-c3c2180c8623",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        16,
+        14
+      ],
+      "to": [
+        4,
+        26,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            78,
+            42,
+            79,
+            52
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            31,
+            39,
+            33,
+            49
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            81,
+            42,
+            82,
+            52
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            35,
+            39,
+            37,
+            49
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            41,
+            94,
+            42,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            54,
+            94,
+            55,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left chamfer arch rail",
+      "type": "cube",
+      "uuid": "973f8b83-20df-5024-9d0f-bf7b88d94614",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        3,
+        26,
+        12
+      ],
+      "to": [
+        4,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            57,
+            94,
+            58,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            79,
+            72,
+            83,
+            74
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            66,
+            94,
+            67,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            85,
+            72,
+            89,
+            74
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            1,
+            77,
+            2,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            35,
+            77,
+            36,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left step glass",
+      "type": "cube",
+      "uuid": "8fdb0233-57f2-5054-9ed4-ee5ce0c39731",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        16,
+        13
+      ],
+      "to": [
+        5,
+        28,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            43,
+            31,
+            44,
+            43
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            119,
+            31,
+            120,
+            43
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            122,
+            31,
+            123,
+            43
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            125,
+            31,
+            126,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            36,
+            98,
+            37,
+            99
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            39,
+            98,
+            40,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left step bloodwood backing",
+      "type": "cube",
+      "uuid": "17f3434d-6b44-57a9-bc3a-69bddc1549e6",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        16,
+        14
+      ],
+      "to": [
+        5,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            99,
+            33,
+            100,
+            45
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            81,
+            28,
+            83,
+            40
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            102,
+            33,
+            103,
+            45
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            107,
+            31,
+            109,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            69,
+            94,
+            70,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            72,
+            94,
+            73,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left step arch rail",
+      "type": "cube",
+      "uuid": "cf5e0558-4191-5e93-b39f-a4a65f45a94b",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        4,
+        28,
+        12
+      ],
+      "to": [
+        5,
+        30,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            75,
+            94,
+            76,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            91,
+            72,
+            95,
+            74
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            78,
+            94,
+            79,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            97,
+            72,
+            101,
+            74
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            57,
+            77,
+            58,
+            81
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            60,
+            77,
+            61,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central pane glass",
+      "type": "cube",
+      "uuid": "6ffda7ca-e2c5-501e-adbe-76a9aa830a79",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        16,
+        13
+      ],
+      "to": [
+        11,
+        29,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            85,
+            12,
+            91,
+            25
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            126,
+            16,
+            127,
+            29
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            93,
+            12,
+            99,
+            25
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            46,
+            19,
+            47,
+            32
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            121,
+            65,
+            127,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            47,
+            66,
+            53,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central pane bloodwood backing",
+      "type": "cube",
+      "uuid": "85ff791a-c199-5fc8-90a3-93bc29a7c613",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        16,
+        14
+      ],
+      "to": [
+        11,
+        29,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            53,
+            13,
+            59,
+            26
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            81,
+            13,
+            83,
+            26
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            61,
+            13,
+            67,
+            26
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            107,
+            16,
+            109,
+            29
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            97,
+            64,
+            103,
+            66
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            105,
+            64,
+            111,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "name": "Central pane arch rail",
+      "type": "cube",
+      "uuid": "14fe001b-56c4-54f0-aea8-61050672f184",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        5,
+        29,
+        12
+      ],
+      "to": [
+        11,
+        31,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            7,
+            65,
+            13,
+            67
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            103,
+            72,
+            107,
+            74
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            15,
+            65,
+            21,
+            67
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            109,
+            72,
+            113,
+            74
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            90,
+            58,
+            96,
+            62
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11,
+            59,
+            17,
+            63
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right step glass",
+      "type": "cube",
+      "uuid": "c98811ca-a5ea-5a1b-b7f6-7a634d1724c3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        16,
+        13
+      ],
+      "to": [
+        12,
+        28,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            46,
+            34,
+            47,
+            46
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            85,
+            36,
+            86,
+            48
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            88,
+            36,
+            89,
+            48
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            91,
+            36,
+            92,
+            48
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            53,
+            98,
+            54,
+            99
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            56,
+            98,
+            57,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right step bloodwood backing",
+      "type": "cube",
+      "uuid": "b35c2673-bcbd-5ac6-8307-0085156e286e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        16,
+        14
+      ],
+      "to": [
+        12,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            94,
+            36,
+            95,
+            48
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            111,
+            31,
+            113,
+            43
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            49,
+            37,
+            50,
+            49
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            115,
+            31,
+            117,
+            43
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            81,
+            94,
+            82,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            84,
+            94,
+            85,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right step arch rail",
+      "type": "cube",
+      "uuid": "9ad72d5d-3a1a-523d-875a-d8f2faeb42af",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        11,
+        28,
+        12
+      ],
+      "to": [
+        12,
+        30,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            87,
+            94,
+            88,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            115,
+            72,
+            119,
+            74
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            100,
+            94,
+            101,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            121,
+            72,
+            125,
+            74
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            4,
+            78,
+            5,
+            82
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            7,
+            78,
+            8,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right chamfer glass",
+      "type": "cube",
+      "uuid": "4c198585-9c7b-5bb7-beb1-26aa15c13fb2",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        16,
+        13
+      ],
+      "to": [
+        13,
+        26,
+        14
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            43,
+            45,
+            44,
+            55
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            105,
+            45,
+            106,
+            55
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            108,
+            45,
+            109,
+            55
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            111,
+            45,
+            112,
+            55
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            59,
+            98,
+            60,
+            99
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            62,
+            98,
+            63,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right chamfer bloodwood backing",
+      "type": "cube",
+      "uuid": "b1c35987-085b-56ba-9193-5935b62e116e",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        16,
+        14
+      ],
+      "to": [
+        13,
+        26,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            114,
+            45,
+            115,
+            55
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            39,
+            39,
+            41,
+            49
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            117,
+            45,
+            118,
+            55
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            62,
+            42,
+            64,
+            52
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            103,
+            94,
+            104,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            106,
+            94,
+            107,
+            96
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right chamfer arch rail",
+      "type": "cube",
+      "uuid": "d487c19a-eb0f-5949-8d9a-b4be9cb1ce75",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        12,
+        26,
+        12
+      ],
+      "to": [
+        13,
+        28,
+        16
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            109,
+            94,
+            110,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15,
+            73,
+            19,
+            75
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            112,
+            94,
+            113,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            21,
+            73,
+            25,
+            75
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            63,
+            78,
+            64,
+            82
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            66,
+            78,
+            67,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "name": "Iron crest seat",
+      "type": "cube",
+      "uuid": "486c0d51-22df-5f23-a75f-49059ef7ec13",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        6,
+        29,
+        11
+      ],
+      "to": [
+        10,
+        31,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            27,
+            73,
+            31,
+            75
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            115,
+            94,
+            116,
+            96
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            33,
+            73,
+            37,
+            75
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            118,
+            94,
+            119,
+            96
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            69,
+            78,
+            73,
+            79
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            38,
+            79,
+            42,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crest crown",
+      "type": "cube",
+      "uuid": "4f4b39dd-37a7-5172-a9d8-dfb44b5ecbc3",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7,
+        31,
+        12
+      ],
+      "to": [
+        9,
+        32,
+        15
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            1,
+            95,
+            3,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            10,
+            87,
+            13,
+            88
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            5,
+            95,
+            7,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            15,
+            87,
+            18,
+            88
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            73,
+            83,
+            75,
+            86
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            77,
+            83,
+            79,
+            86
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sanguine crest shoulders",
+      "type": "cube",
+      "uuid": "7b17d9e2-3518-54f9-8670-501fe858af35",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        7,
+        29,
+        10
+      ],
+      "to": [
+        9,
+        30,
+        11
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            60,
+            95,
+            62,
+            96
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            65,
+            98,
+            66,
+            99
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            90,
+            95,
+            92,
+            96
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            68,
+            98,
+            69,
+            99
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            94,
+            95,
+            96,
+            96
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            9,
+            96,
+            11,
+            97
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sanguine crest point",
+      "type": "cube",
+      "uuid": "69e7168e-dcb8-5cb4-a27f-f0aab66ced29",
+      "box_uv": false,
+      "autouv": 0,
+      "from": [
+        8,
+        28,
+        11
+      ],
+      "to": [
+        9,
+        29,
+        12
+      ],
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            71,
+            98,
+            72,
+            99
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            74,
+            98,
+            75,
+            99
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            77,
+            98,
+            78,
+            99
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            80,
+            98,
+            81,
+            99
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            83,
+            98,
+            84,
+            99
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            86,
+            98,
+            87,
+            99
+          ]
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Bloodwood cabinet and feet",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "e3c07edd-3186-5566-8244-d1712f8adcc2",
+      "isOpen": false,
+      "children": [
+        "9685790d-f4b0-50f9-975a-668ff05f8dcd",
+        "bfd6dacb-93cf-5b7c-8072-5518d9905cb6",
+        "7fae80d8-67db-57b1-90a5-7d4b7c54fe7d",
+        "a833c9f9-d154-54b9-b95d-26f81d03262b",
+        "5e2e798a-cd3b-520e-b8fd-dee5a33c69b3",
+        "6e126962-6dfd-5f4e-ac7c-f6992297ad54",
+        "045c750c-bfff-59d6-b7db-2267ac19d190",
+        "660095ad-c51d-5b0d-8f9f-535759482d78",
+        "c4473819-10de-546f-a575-637633844a03",
+        "c0f8d38e-689a-5148-b0f9-64a6f41302b4",
+        "60bc6289-3078-5d93-95c4-3aa981efdb9d",
+        "4ca53f2f-4214-5bd6-9a8b-937418f9e1af",
+        "4d1e1d28-5115-5544-a69c-bacf8f52fc79",
+        "a345b8bb-ec71-54ed-99a4-e135d9a870e4",
+        "2717ae6e-46c7-5ff3-9a42-fc00951775ef",
+        "0b387fc7-5d3e-5640-b900-1442a59b9224",
+        "82123313-0ace-5370-8a2f-521f21c8d441",
+        "ba4c7031-04a0-50c9-b065-e63e371e44c6",
+        "b9a96f9e-6a7a-5531-80b8-4e98f2bf9cae",
+        "8c423f56-d2da-5d89-b5f2-e1d797dbada4",
+        "6bde1ad6-9886-5619-ba3b-f61f11866c14",
+        "d080c226-a65a-5817-9416-7af153dc1ce1"
+      ]
+    },
+    {
+      "name": "Inset drawers and fittings",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "b007c152-04c9-5a09-a20f-9d8645aea76f",
+      "isOpen": false,
+      "children": [
+        "843e2109-094c-527a-974d-61d8b8abd198",
+        "8cc51dd9-8303-56d3-ba17-2eb733d495c1",
+        "a2b42916-8cad-58a3-b504-509d268554a2",
+        "fb0f854b-2bf0-5926-8c30-c18bece63fe4",
+        "65a931e7-94b5-5e3a-bf4b-e76d414f8a1c",
+        "0708d92d-9b0e-5a2c-8d8a-b7f7ebf59ca5",
+        "fb0f2f5f-e255-58fa-96d6-07a3e4d889e2",
+        "e95297f8-53a3-5a2b-990b-bb52753680a1",
+        "5a1f7cbb-9332-5b6c-ba26-7d59043b3df7",
+        "56b8397f-63c9-5a01-ad7e-b1fa53ec2f83",
+        "e6a6c660-30a9-5bb7-bfc8-69e2dd39b90b"
+      ]
+    },
+    {
+      "name": "Dressing counter",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "70be0529-4974-5e53-abdc-16e2d81e06a0",
+      "isOpen": false,
+      "children": [
+        "8baae2d5-8255-5cf8-91d6-ef74464a3989",
+        "835ec837-6bc7-538d-b4d3-b5d4c4fc1dbd",
+        "5b4f04ca-daa0-56f5-a9fb-b82949cb6afe",
+        "a76303e6-be1c-5d03-975d-b5c943a05a94",
+        "b2faa555-67df-5f5b-a2f8-0fe1db35c1ef"
+      ]
+    },
+    {
+      "name": "Hematic iron frame",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "73ea96ad-5df3-5bdf-a6a8-6a134768f8c8",
+      "isOpen": false,
+      "children": [
+        "8f658b08-a142-5e48-b1dc-066453b15a7a",
+        "27bb145e-92d5-5695-8de4-9cfc5abc545f",
+        "6f8226bc-22ab-54eb-8451-c8b63e96479e",
+        "65402f2a-d203-5951-ba06-e88573206b4a",
+        "9cab9791-b0cc-5ed0-b67f-dbcec11dc950",
+        "642c9415-4637-5f8f-9f1b-f21b0013c556",
+        "78c1104a-ebec-5bca-9b1b-acad88338331",
+        "0427ca9c-1916-55d1-a0f4-28bb068b78e5",
+        "db0481f4-567c-532c-92c9-c3c2180c8623",
+        "973f8b83-20df-5024-9d0f-bf7b88d94614",
+        "17f3434d-6b44-57a9-bc3a-69bddc1549e6",
+        "cf5e0558-4191-5e93-b39f-a4a65f45a94b",
+        "85ff791a-c199-5fc8-90a3-93bc29a7c613",
+        "14fe001b-56c4-54f0-aea8-61050672f184",
+        "b35c2673-bcbd-5ac6-8307-0085156e286e",
+        "9ad72d5d-3a1a-523d-875a-d8f2faeb42af",
+        "b1c35987-085b-56ba-9193-5935b62e116e",
+        "d487c19a-eb0f-5949-8d9a-b4be9cb1ce75",
+        "486c0d51-22df-5f23-a75f-49059ef7ec13",
+        "4f4b39dd-37a7-5172-a9d8-dfb44b5ecbc3",
+        "7b17d9e2-3518-54f9-8670-501fe858af35",
+        "69e7168e-dcb8-5cb4-a27f-f0aab66ced29"
+      ]
+    },
+    {
+      "name": "Sanguine mirror",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "uuid": "34232492-5b67-5548-9dd9-2fabb316fb39",
+      "isOpen": false,
+      "children": [
+        "d6ac7a02-5c9f-5234-bae2-00a81b57e3a8",
+        "8fdb0233-57f2-5054-9ed4-ee5ce0c39731",
+        "6ffda7ca-e2c5-501e-adbe-76a9aa830a79",
+        "c98811ca-a5ea-5a1b-b7f6-7a634d1724c3",
+        "4c198585-9c7b-5bb7-beb1-26aa15c13fb2"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "scarlet_vanity.png",
+      "relative_path": "scarlet_vanity.png",
+      "id": "0",
+      "uuid": "b0d0fac0-d0f5-5d51-887d-d83423164ead",
+      "mode": "bitmap",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "saved": true,
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

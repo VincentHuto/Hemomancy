@@ -2103,7 +2103,7 @@ public final class StrandGameTests {
 
 	// ── Crimson Flame Conjuration: painted fire ──
 
-	/** Flame is laid where the aim rests as it moves; each goes out by itself; the caster's edit, so it needs footing. */
+	/** Flame is laid where the aim rests as it moves and goes out by itself; it is drawn, never a fire block (2026-11-29). */
 	@GameTest(template = EMPTY, timeoutTicks = 200)
 	public static void crimsonFlamePaintsALineThatBurnsOut(GameTestHelper helper) {
 		clear(helper);
@@ -2125,15 +2125,12 @@ public final class StrandGameTests {
 			}
 		});
 		helper.runAtTickTime(14, () -> {
-			int burning = 0;
-			for (int x = 8; x <= 12; x++) if (helper.getLevel().getBlockState(at(helper, x, 1, 8)).is(BlockInit.crimson_flames.get())) burning++;
-			helper.assertTrue(painted[0] == 5 && burning == 5, "five cells of aim painted " + painted[0] + " flames, " + burning + " burning");
+			int blocks = 0;
+			for (int x = 8; x <= 12; x++) if (!helper.getLevel().getBlockState(at(helper, x, 1, 8)).isAir()) blocks++;
+			helper.assertTrue(painted[0] == 5 && blocks == 0, "five cells of aim painted " + painted[0] + " flames and set " + blocks + " blocks");
 		});
 		helper.runAtTickTime(14 + com.vincenthuto.hemomancy.common.manipulation.flammeus.FlamePaintSculpting.FLAME_TICKS + 6, () -> {
 			try {
-				for (int x = 8; x <= 12; x++) {
-					helper.assertTrue(!helper.getLevel().getBlockState(at(helper, x, 1, 8)).is(BlockInit.crimson_flames.get()), "a painted flame outlived its time at x " + x);
-				}
 				helper.assertTrue(com.vincenthuto.hemomancy.common.manipulation.flammeus.FlamePaintSculpting.standing(player) == 0, "burnt-out flames are still counted");
 			} finally {
 				captured.close();
@@ -2167,9 +2164,6 @@ public final class StrandGameTests {
 						"the flare took " + (before - inFlame.getHealth()) + " off the husk standing in it");
 				helper.assertTrue(SchoolStates.has(inFlame, SchoolState.SEARING), "the flare did not sear");
 				helper.assertTrue(outside.getHealth() == 300.0F, "the flare struck a husk six blocks from the line");
-				for (int x = 9; x <= 11; x++) {
-					helper.assertTrue(!helper.getLevel().getBlockState(at(helper, x, 1, 8)).is(BlockInit.crimson_flames.get()), "the flare left a flame standing");
-				}
 				helper.assertTrue(com.vincenthuto.hemomancy.common.manipulation.flammeus.FlamePaintSculpting.standing(player) == 0
 						&& !sculpting.accent(player), "a spent line flared again");
 				inFlame.discard();
@@ -2554,9 +2548,9 @@ public final class StrandGameTests {
 			helper.assertTrue(claim.selected().sculpting() instanceof com.vincenthuto.hemomancy.common.manipulation.flammeus.FlamePaintSculpting,
 					"bare stone was not the painting's: " + claim.selected().sculpting());
 			lash(player);
-			helper.assertTrue(helper.getLevel().getBlockState(at(helper, 10, 1, 8)).is(BlockInit.crimson_flames.get()), "no flame was painted on bare stone");
+			helper.assertTrue(com.vincenthuto.hemomancy.common.manipulation.flammeus.FlamePaintSculpting.standing(player) == 1
+					&& helper.getLevel().getBlockState(at(helper, 10, 1, 8)).isAir(), "no flame was painted on bare stone, or a block was set");
 			SculptingSessions.end(player, true);
-			helper.getLevel().setBlock(at(helper, 10, 1, 8), Blocks.AIR.defaultBlockState(), 3);
 		}
 		helper.succeed();
 	}

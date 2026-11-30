@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.util.zip.GZIPInputStream;
 
 import static com.vincenthuto.hemomancy.support.SourceAssertions.assertContains;
+import static com.vincenthuto.hemomancy.support.SourceAssertions.assertNotContains;
 import static com.vincenthuto.hemomancy.support.SourceAssertions.read;
 
 class VeinMasonMissionSourceTest {
@@ -41,7 +42,6 @@ class VeinMasonMissionSourceTest {
 				"data/hemomancy/advancement/hemomancy/vein_mason_reward_claimed.json")),
 				"advancements.hemomancy.vein_mason_reward_claimed.title");
 		assertContains("anchorite line mentions Vein-Mason title", lang, "Vein-Mason");
-		assertContains("anchorite line coaches cerebral station", lang, "Cerebral Scarring Station");
 		assertContains("anchorite line coaches brazier", lang, "empty, lit Iron Brazier");
 	}
 
@@ -73,7 +73,9 @@ class VeinMasonMissionSourceTest {
 				"\"location\": \"hemomancy:masons_respite\"");
 		assertContains("masons respite biome tag exists", biomeTag, "minecraft:forest");
 		assertContains("masons respite map target tag references structure", mapTag, "hemomancy:masons_respite");
-		assertContains("masons respite template has scar station", templateText, "hemomancy:scar_station");
+		assertContains("masons respite template has the Somnolent Seat the carve starts from", templateText,
+				"hemomancy:somnolent_seat");
+		assertNotContains("masons respite template keeps no retired scar station", templateText, "hemomancy:scar_station");
 		assertContains("masons respite template has mason effigy", templateText, "hemomancy:mason_effigy");
 		assertContains("masons respite template has brazier", templateText, "hemomancy:iron_brazier");
 	}

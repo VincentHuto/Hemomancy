@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.flammeus;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -12,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import com.vincenthuto.hemomancy.common.util.PlayerBlockEdits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +80,7 @@ public class CrimsonFlameConjurationManip extends BloodManipulation {
 			player.displayClientMessage(Component.translatable("message.hemomancy.crimson_flame_conjuration_manip.cannot_place_flames_there"), true);
 			return;
 		}
-		world.playSound(null, firePos, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8f, 0.9f);
+		world.playSound(null, firePos, SoundInit.MANIPULATION_CRIMSON_FLAME_CONJURATION_IGNITE.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
 
         if (world instanceof ServerLevel level) {
             com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.burst(level,

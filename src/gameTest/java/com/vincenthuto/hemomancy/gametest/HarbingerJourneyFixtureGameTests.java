@@ -119,7 +119,7 @@ public final class HarbingerJourneyFixtureGameTests {
 				"artificer_three_answers_inspection", "artificer_three_answers_counsel",
 				"artificer_barbed_research", "artificer_barbed_research_reward",
 				"artificer_fork_demonstration", "artificer_fork_fitting",
-				"adept_rite", "vein_mason_lesson", "first_scar_carved", "first_scar_learned",
+				"adept_rite", "vein_mason_lesson", "first_scar_learned",
 				"first_effigy_pattern", "first_effigy_loadout", "vein_mason_reward", "illuminatus_rite",
 				"vein_mason_d5_strain", "vein_mason_d5_diagnosis", "vein_mason_d5_treatment",
 				"vein_mason_d5_fortification", "vein_mason_d5_reward",
@@ -131,7 +131,7 @@ public final class HarbingerJourneyFixtureGameTests {
 				"artificer_crimson_vestment_counsel", "artificer_blood_lust_upgrade",
 				"artificer_blood_lust_demonstration", "artificer_blood_lust_fitting",
 				"founding_fane", "sanctified_rite", "vein_mason_d6_referral", "vein_mason_d6_counsel",
-				"vein_mason_d6_first_route", "vein_mason_d6_scar_carved", "vein_mason_d6_scar_learned",
+				"vein_mason_d6_first_route", "vein_mason_d6_scar_learned",
 				"vein_mason_d6_loadout", "vein_mason_d6_second_route", "vein_mason_d6_reward",
 				"chamber_returned", "covenant_throne_bound",
 				"covenant_vigil", "archon_rite", "artificer_weight_of_frame_briefing",
@@ -303,7 +303,7 @@ public final class HarbingerJourneyFixtureGameTests {
 			HemoJourneyResult reset = HemoJourneySnapshot.resetForJourney(player);
 			helper.assertTrue(reset.passed(), "Living Staff reset must succeed");
 			HemoCapabilityAccess.getBloodVolume(player).setActive(true);
-			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(1);
+			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(2);
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.LIVING_STAFF_CRAFTED, origin);
 			helper.assertTrue(helper.getLevel().getBlockState(origin.above(2)).is(Blocks.IRON_BARS),
@@ -1086,15 +1086,12 @@ public final class HarbingerJourneyFixtureGameTests {
 			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_FIRST_ROUTE, origin).passed(),
 					"A real matching manipulation cast must satisfy the first routing checkpoint");
 
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_CARVED, origin);
-			((ScarStationBlockEntity) helper.getLevel().getBlockEntity(origin.above())).craftEvent();
-			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_CARVED, origin).passed(),
-					"The real station carve must satisfy the continuation-scar checkpoint");
-
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_LEARNED, origin);
-			absorbPreparedScar(player, origin.above());
+			com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarLearning.learn(player,
+					com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson.strongestForPlayer(player, 2)
+							.patternScarId());
 			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_SCAR_LEARNED, origin).passed(),
-					"The real scar-learning brazier rite must satisfy the checkpoint");
+					"The scar a finished Chamber carve learns must satisfy the checkpoint");
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_LOADOUT, origin);
 			absorbPreparedScar(player, origin.above());
@@ -1879,19 +1876,10 @@ public final class HarbingerJourneyFixtureGameTests {
 		ServerPlayer player = detachedTestPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 10, 14));
 		try {
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin);
-			helper.assertTrue(helper.getLevel().getBlockEntity(origin.above()) instanceof ScarStationBlockEntity station
-					&& station.hasValidRecipe() && station.areScarsMatching(),
-					"Scar station must start with the lesson recipe and carved pattern ready");
-			HemoJourneyFixtures.cleanup(player, origin);
-			helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-					HemoJourneyFixtures.bounds(origin)).isEmpty(), "Scar station cleanup dropped supplied inputs");
-
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_LEARNED, origin);
-			helper.assertTrue(helper.getLevel().getBlockState(origin.above()).getValue(BrazierBlock.RITUAL_PHASE) > 0
-					&& helper.getLevel().getBlockEntity(origin.above()) instanceof IronBrazierBlockEntity brazier
-					&& brazier.getOfferingDisplayStack().getItem() instanceof ItemScar,
-					"Learning brazier must be lit with the lesson scar loaded");
+			helper.assertTrue(player.getMainHandItem().is(com.vincenthuto.hemomancy.common.init.ItemInit.vivianite_scalpel.get())
+					&& ItemScarPattern.getScarIds(player.getOffhandItem()).size() == 1,
+					"The carve fixture must hand over the Vivianite Scalpel and the lesson's pattern paper");
 			HemoJourneyFixtures.cleanup(player, origin);
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_EFFIGY_PATTERN, origin);
@@ -1919,22 +1907,11 @@ public final class HarbingerJourneyFixtureGameTests {
 		ServerPlayer player = connectedTestPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 10, 14));
 		try {
-			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin);
-			ScarStationBlockEntity station = (ScarStationBlockEntity) helper.getLevel().getBlockEntity(origin.above());
-			station.craftEvent();
-			com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.grantIfNotDone(player,
-					com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_SCAR_CARVED);
-			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.FIRST_SCAR_CARVED, origin).passed(),
-					"Prepared scar station outcome must satisfy its checkpoint");
-			HemoJourneyFixtures.cleanup(player, origin);
-
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_SCAR_LEARNED, origin);
-			IronBrazierBlockEntity brazier = (IronBrazierBlockEntity) helper.getLevel().getBlockEntity(origin.above());
-			ItemStack scar = brazier.getOfferingDisplayStack().copy();
-			ScarBrazierRite.burn(helper.getLevel(), origin.above(), player, scar,
-					com.vincenthuto.hemomancy.common.rite.ScarBrazierInteractionRules.Burn.LEARN);
+			com.vincenthuto.hemomancy.common.capability.player.harbinger.scar.ScarLearning.learn(player,
+					com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson.forPlayer(player).patternScarId());
 			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.FIRST_SCAR_LEARNED, origin).passed(),
-					"Scar learning outcome must satisfy its checkpoint");
+					"The scar a finished Chamber carve learns must satisfy its checkpoint");
 			HemoJourneyFixtures.cleanup(player, origin);
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.FIRST_EFFIGY_PATTERN, origin);

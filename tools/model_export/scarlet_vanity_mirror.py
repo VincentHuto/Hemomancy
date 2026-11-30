@@ -1,152 +1,87 @@
-"""Author the Scarlet Vanity's mirror: the tall frame standing on the back of the desk, its upper cell.
+"""Export the Scarlet Vanity from its painted Blockbench art (docs/art/stations/scarlet_vanity/).
 
-The desk (models/block/scarlet_vanity.json) is the lower cell and is hand-authored; this script owns the
-upper cell (models/block/scarlet_vanity_mirror.json) and the item model, which is the desk with the mirror
-stacked on it and a dark pane where the glass goes.
+The vanity is two cells tall: the desk (the bloodwood cabinet, drawers, dressing counter and mirror sill) is the lower
+cell, models/block/scarlet_vanity.json; the hematic iron frame standing on the sill is the upper cell,
+models/block/scarlet_vanity_mirror.json, written 16 pixels down. A cube goes to the cell it starts in, so the frame's
+stepped toes (y 15..18) stay with the desk. Coordinates are the north-facing block's model pixels, the player at z = 0
+(the front), the mirror at the back.
 
-The frame is blood wood with hematic iron at the posts, ears, crest and side scrolls (no copper or brass on
-Harbinger furniture). Its top is an arch stepped one pixel column at a time: low at the shoulders, rising to a
-crest at the centre and to scrolled ears at the corners. The glass itself is not modelled: ScarletVanityRenderer
-draws it as one quad that the vanity_mirror shader cuts to GLASS_TOP below, so the table there and the shader's
-GLASS_TOP must stay the same, and so must the glass rectangle in VanityMirrorRules.
+The art paints the glass ("Sanguine mirror": five columns, x 3..13, from y 16 up to an arch, front face z 13). The block
+models leave it out: ScarletVanityRenderer draws the glass as one quad at that face, and the vanity_mirror shader cuts
+the quad to the arch and draws the players in front of it. So VanityMirrorRules (GLASS_X0/X1/Y0/Y1/Z) and the shader's
+GLASS_TOP and origin must match the art; this script reads them from the art, prints them, and fails if the Java or
+shader numbers drift. The item has no renderer, so the item model keeps the painted glass.
 
-Coordinates are block pixels for facing=north (the vanity's front is -z), authored in the desk's frame (the desk
-top is y 13, its backsplash ends at y 16) and shifted down 16 for the upper cell. Run from the repository root:
+Writes the two block models, models/item/scarlet_vanity.json and textures/block/scarlet_vanity.png.
+Run from the repository root:
     python tools/model_export/scarlet_vanity_mirror.py
 """
-import json
+from __future__ import annotations
+
+import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-MODELS = ROOT / "src/main/resources/assets/hemomancy/models"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blockbench_art as bb  # noqa: E402
 
-# The glass: x 3..13, from y 17 up to its column's top. One top per pixel column, x = 3 .. 12.
-GLASS_X = (3, 13)
-GLASS_BOTTOM = 17.0
-GLASS_TOP = [29.0, 28.5, 28.5, 29.5, 30.5, 30.5, 29.5, 28.5, 28.5, 29.0]
+NAME = 'scarlet_vanity'
+ART = bb.ART / 'stations' / NAME / f'{NAME}.bbmodel'
+GLASS_GROUP = 'Sanguine mirror'
+RULES = bb.ROOT / 'src/main/java/com/vincenthuto/hemomancy/client/render/world/VanityMirrorRules.java'
+SHADER = bb.ASSETS / 'shaders/core/world/vanity_mirror.fsh'
 
-# Depths: the frame's face, the glass (drawn by the renderer), the backing board, the back.
-FRAME_FRONT = 13.5
-BOARD_FRONT = 14.4
-BACK = 15.0
-POST_TOP = 30.5
-
-TEXTURES = {
-    "particle": "hemomancy:block/blood_wood_planks",
-    "dark": "hemomancy:block/blood_wood_planks",
-    "trim": "hemomancy:block/chiseled_hematic_iron_block",
+DISPLAY = {
+    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 1.5, 0], 'scale': [0.25, 0.25, 0.25]},
+    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, -1.5, 0], 'scale': [0.3, 0.3, 0.3]},
+    'ground': {'translation': [0, 2, 0], 'scale': [0.18, 0.18, 0.18]},
+    'gui': {'rotation': [30, -135, 0], 'translation': [0, -3, 0], 'scale': [0.36, 0.36, 0.36]},
+    'fixed': {'translation': [0, -4, 0], 'scale': [0.4, 0.4, 0.4]},
 }
 
 
-def face_uvs(lo, hi):
-    """Each face's UV read straight off the box, one texel per pixel, as Blockbench's auto UV does."""
-    x1, y1, z1 = lo
-    x2, y2, z2 = hi
-    # Side faces read the cell the element starts in.
-    floor = (y1 // 16) * 16
-    top, bottom = max(0.0, 16.0 - (y2 - floor)), 16.0 - (y1 - floor)
-    return {
-        "north": [16 - x2, top, 16 - x1, bottom],
-        "south": [x1, top, x2, bottom],
-        "east": [16 - z2, top, 16 - z1, bottom],
-        "west": [z1, top, z2, bottom],
-        "up": [x1, z1, x2, z2],
-        "down": [x1, 16 - z2, x2, 16 - z1],
-    }
+def glass(project):
+    """The glass rectangle and the top of each pixel column of it, read off the art."""
+    cubes = project.elements(include=[GLASS_GROUP])
+    lo, hi = project.bounds(cubes)
+    tops = []
+    for x in range(int(lo[0]), int(hi[0])):
+        tops.append(max(c['to'][1] for c in cubes if c['from'][0] <= x and c['to'][0] >= x + 1))
+    return {'x0': lo[0], 'x1': hi[0], 'y0': lo[1], 'y1': hi[1], 'z': lo[2], 'tops': tops}
 
 
-def box(name, lo, hi, texture, rotation=None):
-    faces = {side: {"uv": [round(c, 4) for c in uv], "texture": "#" + texture}
-             for side, uv in face_uvs(lo, hi).items()}
-    element = {"name": name, "from": list(lo), "to": list(hi), "faces": faces}
-    if rotation:
-        element["rotation"] = rotation
-    return element
+def _num(value):
+    return f'{float(value):.1f}'
 
 
-def mirror_elements():
-    """The frame in the desk's frame (y 16 is the top of the desk's backsplash)."""
-    out = []
-    x0, x1 = GLASS_X
-    # The bottom rail sits on the backsplash, a little proud of the frame.
-    out.append(box("bottom_rail", (2, 16, 13.25), (14, GLASS_BOTTOM, 15.25), "dark"))
-    out.append(box("bottom_bead", (2.5, GLASS_BOTTOM, 13.25), (13.5, GLASS_BOTTOM + 0.25, 13.5), "trim"))
-    # The posts, up to the ears.
-    out.append(box("left_post", (2, GLASS_BOTTOM, FRAME_FRONT), (3, POST_TOP, BACK), "trim"))
-    out.append(box("right_post", (13, GLASS_BOTTOM, FRAME_FRONT), (14, POST_TOP, BACK), "trim"))
-    # The ears: a scroll knob over each post, curling outward.
-    out.append(box("left_ear", (1.5, POST_TOP, 13.75), (3.25, POST_TOP + 1, 14.75), "trim"))
-    out.append(box("right_ear", (12.75, POST_TOP, 13.75), (14.5, POST_TOP + 1, 14.75), "trim"))
-    # The top rail and the backing board, one pixel column at a time.
-    for i, top in enumerate(GLASS_TOP):
-        x = x0 + i
-        out.append(box(f"top_rail_{i}", (x, top, FRAME_FRONT), (x + 1, top + 1, BACK), "dark"))
-        out.append(box(f"board_{i}", (x, GLASS_BOTTOM, BOARD_FRONT), (x + 1, top, BACK), "dark"))
-    # The crest over the centre columns.
-    centre = max(GLASS_TOP) + 1
-    out.append(box("crest", (6.5, centre, 13.75), (9.5, centre + 0.5, 14.75), "trim"))
-    out.append(box("crest_finial", (7.5, centre + 0.5, 13.75), (8.5, 32, 14.75), "trim"))
-    # The side scrolls bracing the posts on the backsplash: an upright and a knob turned on its corner.
-    for side, (sx0, sx1) in (("left", (1, 2)), ("right", (14, 15))):
-        out.append(box(f"{side}_scroll", (sx0, 16, 13.75), (sx1, 19.5, 14.75), "trim"))
-        cx = (sx0 + sx1) / 2
-        out.append(box(f"{side}_scroll_knob", (cx - 0.6, 19.5, 13.65), (cx + 0.6, 20.7, 14.85), "trim",
-                       {"angle": 45, "axis": "z", "origin": [cx, 20.1, 14.25]}))
-    return out
-
-
-def shifted(elements, dy):
-    out = []
-    for element in elements:
-        moved = json.loads(json.dumps(element))
-        moved["from"][1] += dy
-        moved["to"][1] += dy
-        if "rotation" in moved:
-            moved["rotation"]["origin"][1] += dy
-        out.append(moved)
-    return out
-
-
-def write(path, model):
-    path.write_text(json.dumps(model, indent="\t") + "\n", encoding="utf-8")
-    print("wrote", path.relative_to(ROOT))
+def check_renderer(g):
+    """Fail when VanityMirrorRules or the shader no longer match the painted glass."""
+    rules = RULES.read_text(encoding='utf-8')
+    for field, value in (('GLASS_X0', g['x0']), ('GLASS_X1', g['x1']), ('GLASS_Y0', g['y0']),
+                         ('GLASS_Y1', g['y1']), ('GLASS_Z', g['z'])):
+        found = re.search(rf'{field}\s*=\s*([-\d.]+)F', rules)
+        assert found and float(found.group(1)) == float(value), \
+            f'VanityMirrorRules.{field} should be {value}F (art {GLASS_GROUP})'
+    shader = SHADER.read_text(encoding='utf-8')
+    tops = ', '.join(_num(t) for t in g['tops'])
+    assert f'float[{len(g["tops"])}]({tops})' in shader, f'vanity_mirror.fsh GLASS_TOP should be ({tops})'
 
 
 def main():
-    mirror = mirror_elements()
-    write(MODELS / "block/scarlet_vanity_mirror.json", {
-        "credit": "Generated by tools/model_export/scarlet_vanity_mirror.py",
-        "parent": "block/block",
-        "ambientocclusion": False,
-        "render_type": "cutout",
-        "textures": TEXTURES,
-        "elements": shifted(mirror, -16),
-    })
-
-    desk = json.loads((MODELS / "block/scarlet_vanity.json").read_text(encoding="utf-8"))
-    textures = dict(desk["textures"])
-    textures.update(TEXTURES)
-    textures["particle"] = desk["textures"]["particle"]
-    textures["pane"] = "hemomancy:block/black_terracotta"
-    # The item has no renderer to draw the glass, so it gets a dark pane in its place.
-    pane = box("pane", (GLASS_X[0], GLASS_BOTTOM, BOARD_FRONT - 0.05), (GLASS_X[1], min(GLASS_TOP), BOARD_FRONT),
-               "pane")
-    write(MODELS / "item/scarlet_vanity.json", {
-        "credit": "Generated by tools/model_export/scarlet_vanity_mirror.py: the desk with its mirror",
-        "parent": "block/block",
-        "ambientocclusion": False,
-        "render_type": "cutout",
-        "textures": textures,
-        "elements": desk["elements"] + mirror + [pane],
-        "display": {
-            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.25, 0.25, 0.25]},
-            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, -1.5, 0], "scale": [0.3, 0.3, 0.3]},
-            "ground": {"translation": [0, 2, 0], "scale": [0.18, 0.18, 0.18]},
-            "gui": {"rotation": [30, -135, 0], "translation": [0, -3, 0], "scale": [0.36, 0.36, 0.36]},
-            "fixed": {"translation": [0, -4, 0], "scale": [0.4, 0.4, 0.4]},
-        },
-    })
+    project = bb.Project.load(ART)
+    texture = bb.copy_atlas(project, NAME)
+    frame = project.elements(exclude=[GLASS_GROUP])
+    lower = [c for c in frame if c['from'][1] < 16]
+    upper = [c for c in frame if c['from'][1] >= 16]
+    bb.block_model(NAME, lower, project, texture, display=DISPLAY)
+    bb.block_model(f'{NAME}_mirror', upper, project, texture, offset=(0, 16, 0))
+    item = bb.block_model(NAME, project.elements(), project, texture, display=DISPLAY, folder='item')
+    assert 'elements' in item, 'the item model should stay vanilla JSON'
+    g = glass(project)
+    print(f'{NAME}: desk {len(lower)} cubes, frame {len(upper)} cubes; glass x {g["x0"]}..{g["x1"]}, '
+          f'y {g["y0"]}..{g["y1"]}, front z {g["z"]}, column tops {g["tops"]}')
+    check_renderer(g)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

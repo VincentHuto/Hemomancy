@@ -18,7 +18,7 @@ public final class HarbingerRecipeMapDefinitions {
 	private static final Set<String> WORKING_CRAFTS = Set.of(
 			"resonant_forge", "scarlet_vanity", "somatic_loom", "mycelial_lantern", "fungal_implantation_pylon",
 			"sporitic_thurible", "enzymatic_scriptorium", "mnemonic_reliquary", "staff_cradle", "somnolent_seat",
-			"mason_effigy", "runic_chisel_station", "dendritic_distributor", "morphling_incubator",
+			"mason_effigy", "dendritic_distributor", "morphling_incubator",
 			"morphling_cradle", "vacant_effigy", "sanguine_monolith", "covenant_throne", "vascular_effigy");
 
 	private static String craftingPath(String path) {
@@ -82,7 +82,7 @@ public final class HarbingerRecipeMapDefinitions {
 				"living_staff", "vial_centrifuge", "ghastly_alembic", "hematic_stake", "mycelial_synapse");
 		registerCrafting("Apparatus", "mnemonic_reliquary", "staff_cradle", "somatic_loom", "sporitic_thurible", "morphling_incubator",
 				"morphling_cradle", "mycelial_lantern");
-		registerCrafting("Ritual Infrastructure", "runic_chisel_station", "dendritic_distributor",
+		registerCrafting("Ritual Infrastructure", "dendritic_distributor",
 				"sanguine_monolith", "covenant_throne");
 		registerCrafting("Constructs/Effigies", "mason_effigy", "vacant_effigy",
 				"vascular_effigy");
@@ -197,11 +197,11 @@ public final class HarbingerRecipeMapDefinitions {
 		linkCrafting("blood_structure/mycelial_lantern", "blood_structure/sporitic_thurible", RecipeMapLink.Kind.CONCEPTUAL);
 		linkCrafting("blood_structure/vial_centrifuge", "blood_structure/morphling_incubator", RecipeMapLink.Kind.CONCEPTUAL);
 		linkCrafting("blood_structure/vial_centrifuge", "blood_structure/mycelial_lantern", RecipeMapLink.Kind.CONCEPTUAL);
-		linkCrafting("blood_structure/runic_chisel_station", "blood_structure/hematic_stake", RecipeMapLink.Kind.CONCEPTUAL);
+		linkCrafting("blood_structure/mason_effigy", "blood_structure/hematic_stake", RecipeMapLink.Kind.CONCEPTUAL);
 		linkCrafting("blood_structure/hematic_stake", "blood_structure/mycelial_synapse", RecipeMapLink.Kind.CONCEPTUAL);
-		linkCrafting("blood_structure/runic_chisel_station", "blood_structure/dendritic_distributor", RecipeMapLink.Kind.CONCEPTUAL);
-		linkCrafting("blood_structure/runic_chisel_station", "blood_structure/covenant_throne", RecipeMapLink.Kind.CONCEPTUAL);
-		linkCrafting("blood_structure/runic_chisel_station", "blood_structure/sanguine_monolith", RecipeMapLink.Kind.CONCEPTUAL);
+		linkCrafting("blood_structure/mason_effigy", "blood_structure/dendritic_distributor", RecipeMapLink.Kind.CONCEPTUAL);
+		linkCrafting("blood_structure/mason_effigy", "blood_structure/covenant_throne", RecipeMapLink.Kind.CONCEPTUAL);
+		linkCrafting("blood_structure/mason_effigy", "blood_structure/sanguine_monolith", RecipeMapLink.Kind.CONCEPTUAL);
 		linkCrafting("blood_structure/sanguine_monolith", "blood_structure/covenant_throne", RecipeMapLink.Kind.PROGRESSION);
 		linkCrafting("blood_structure/vacant_effigy", "blood_structure/vascular_effigy", RecipeMapLink.Kind.CONCEPTUAL);
 		// </recipe-map-editor>

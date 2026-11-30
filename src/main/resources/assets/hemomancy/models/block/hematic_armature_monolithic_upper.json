@@ -1,23 +1,14 @@
 {
  "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "hemomancy:block/hematic_iron_block",
-  "pillar": "hemomancy:block/hematic_iron_pillar",
-  "netherite": "minecraft:block/netherite_block",
-  "chisel": "hemomancy:block/chiseled_hematic_iron_block",
-  "iron": "hemomancy:block/hematic_iron_block",
-  "chain": "hemomancy:block/hematic_iron_chain",
-  "mono": "minecraft:block/polished_blackstone",
-  "monobrick": "minecraft:block/polished_blackstone_bricks",
-  "venous": "hemomancy:block/chiseled_polished_venous_stone",
-  "bone": "minecraft:block/bone_block_side",
-  "bonecap": "minecraft:block/bone_block_top",
-  "vein": "hemomancy:block/hemorrhagic_crust"
+  "particle": "hemomancy:block/hematic_armature",
+  "atlas": "hemomancy:block/hematic_armature"
  },
  "elements": [
   {
-   "name": "post",
+   "name": "Post 01",
    "from": [
     -10.0,
     -16,
@@ -31,53 +22,53 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      1.28125,
+      0.0625,
+      1.40625,
+      1.5
      ],
-     "texture": "#pillar"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      0,
-      10.0,
-      16
-     ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      1.46875,
+      0.0625,
+      1.59375,
+      1.5
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.65625,
+      0.0625,
+      1.78125,
+      1.5
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      1.84375,
+      0.0625,
+      1.96875,
+      1.5
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      6.0,
-      10.0,
-      10.0
+      0.03125,
+      8.5,
+      0.15625,
+      8.75
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 05",
    "from": [
     -10.4,
     -8,
@@ -91,62 +82,62 @@
    "faces": {
     "north": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      8.90938,
+      10.26562,
+      9.05938,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.72813,
+      10.76562,
+      8.74062,
+      10.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      9.12813,
+      10.26562,
+      9.27813,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.6,
-      5.6,
-      6.0,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.6,
-      5.6,
-      6.0,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 06",
    "from": [
     -10.0,
     -8,
@@ -160,62 +151,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
+      2.3125,
+      10.51562,
+      2.4375,
+      10.60938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      8.72813,
+      10.76562,
+      8.74062,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      2.5,
+      10.51562,
+      2.625,
+      10.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      9.00938,
+      10.76562,
+      9.02187,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      5.6,
-      10.0,
-      6.0
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      5.6,
-      10.0,
-      6.0
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 07",
    "from": [
     -6.0,
     -8,
@@ -229,62 +220,62 @@
    "faces": {
     "north": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.72813,
+      10.76562,
+      8.74062,
+      10.85938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      8.03438,
+      10.26562,
+      8.18438,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.00938,
+      10.76562,
+      9.02187,
+      10.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      9.34688,
+      10.26562,
+      9.49688,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      10.0,
-      5.6,
-      10.4,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      10.0,
-      5.6,
-      10.4,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 08",
    "from": [
     -10.0,
     -8,
@@ -298,62 +289,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
+      2.6875,
+      10.51562,
+      2.8125,
+      10.60938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.82188,
+      10.76562,
+      8.83437,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      10.51562,
+      1.875,
+      10.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      10.0,
-      10.0,
-      10.4
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      10.0,
-      10.0,
-      10.4
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_capital",
+   "name": "Post capital 01",
    "from": [
     -11.0,
     6.5,
@@ -367,62 +358,62 @@
    "faces": {
     "north": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      15.0625,
+      6.14062,
+      15.25,
+      6.54688
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      15.3125,
+      6.14062,
+      15.5,
+      6.54688
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.5625,
+      6.14062,
+      15.75,
+      6.54688
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      0.03125,
+      7.01562,
+      0.21875,
+      7.42188
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.0,
-      5.0,
-      11.0,
-      11.0
+      12.5,
+      7.0,
+      12.6875,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.0,
-      5.0,
-      11.0,
-      11.0
+      12.75,
+      7.0,
+      12.9375,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 01",
    "from": [
     -9.25,
     13.0,
@@ -436,62 +427,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.5,
-      9.25,
-      3.0
+      8.44531,
+      8.89062,
+      8.52344,
+      9.04688
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.5,
-      9.25,
-      3.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.5,
-      8.518,
-      3.0
+      14.42132,
+      8.89062,
+      14.45368,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.60156,
+      8.89062,
+      8.67969,
+      9.04688
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.5,
-      8.518,
-      3.0
+      14.54632,
+      8.89062,
+      14.57868,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.32031,
+      10.78014,
+      1.39844,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 02",
    "from": [
     -8.5178,
     13.04,
@@ -505,62 +496,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.482,
-      0.54,
-      8.518,
-      2.96
+      14.67132,
+      8.89312,
+      14.70368,
+      9.04437
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      7.482,
-      0.54,
-      8.518,
-      2.96
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.75,
-      0.54,
-      9.25,
-      2.96
+      8.75781,
+      8.89312,
+      8.83594,
+      9.04437
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.79632,
+      8.89312,
+      14.82868,
+      9.04437
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.75,
-      0.54,
-      9.25,
-      2.96
+      8.91406,
+      8.89312,
+      8.99219,
+      9.04437
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.482,
-      6.75,
-      8.518,
-      9.25
+      14.92132,
+      8.89062,
+      14.95368,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.482,
-      6.75,
-      8.518,
-      9.25
+      15.04632,
+      8.89062,
+      15.07868,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 03",
    "from": [
     -9.25,
     13.08,
@@ -572,7 +563,7 @@
     8.5178
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      -8.0,
@@ -583,62 +574,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.58,
-      9.25,
-      2.92
+      9.07031,
+      8.89562,
+      9.14844,
+      9.04187
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.58,
-      9.25,
-      2.92
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.58,
-      8.518,
-      2.92
+      15.17132,
+      8.89562,
+      15.20368,
+      9.04187
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.22656,
+      8.89562,
+      9.30469,
+      9.04187
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.58,
-      8.518,
-      2.92
+      15.29632,
+      8.89562,
+      15.32868,
+      9.04187
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.32031,
+      10.78014,
+      1.39844,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 04",
    "from": [
     -9.25,
     13.12,
@@ -650,7 +641,7 @@
     8.5178
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      -8.0,
@@ -661,62 +652,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.62,
-      9.25,
-      2.88
+      9.38281,
+      8.89813,
+      9.46094,
+      9.03937
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.62,
-      9.25,
-      2.88
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.62,
-      8.518,
-      2.88
+      15.42132,
+      8.89813,
+      15.45368,
+      9.03937
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.53906,
+      8.89813,
+      9.61719,
+      9.03937
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.62,
-      8.518,
-      2.88
+      15.54632,
+      8.89813,
+      15.57868,
+      9.03937
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.32031,
+      10.78014,
+      1.39844,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_plate",
+   "name": "Post plate 02",
    "from": [
     -9.6,
     -16,
@@ -730,44 +721,44 @@
    "faces": {
     "north": {
      "uv": [
-      6.4,
-      8.5,
-      9.6,
-      16.0
+      2.41875,
+      0.0625,
+      2.51875,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      8.5,
-      6.0,
-      16.0
+      2.79062,
+      0.0625,
+      2.80313,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      8.5,
-      6.0,
-      16.0
+      2.88437,
+      0.0625,
+      2.89688,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.73125,
+      11.58125,
+      7.83125,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_plate",
+   "name": "Post plate 03",
    "from": [
     -9.6,
     -6.5,
@@ -781,53 +772,53 @@
    "faces": {
     "north": {
      "uv": [
-      6.4,
-      4.0,
-      9.6,
-      16.0
+      14.73125,
+      5.25,
+      14.83125,
+      6.0
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      4.0,
-      6.0,
-      16.0
+      3.63437,
+      6.125,
+      3.64688,
+      6.875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      4.0,
-      6.0,
-      16.0
+      3.72812,
+      6.125,
+      3.74063,
+      6.875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.73125,
+      11.58125,
+      7.83125,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.91875,
+      11.58125,
+      8.01875,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post",
+   "name": "Post 02",
    "from": [
     22.0,
     -16,
@@ -841,53 +832,53 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      2.03125,
+      0.0625,
+      2.15625,
+      1.5
      ],
-     "texture": "#pillar"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      0,
-      10.0,
-      16
-     ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      1.46875,
+      0.0625,
+      1.59375,
+      1.5
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      2.21875,
+      0.0625,
+      2.34375,
+      1.5
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.0,
-      0,
-      10.0,
-      16
+      1.84375,
+      0.0625,
+      1.96875,
+      1.5
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      6.0,
-      10.0,
-      10.0
+      0.40625,
+      8.5,
+      0.53125,
+      8.75
      ],
-     "texture": "#pillar"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 13",
    "from": [
     21.6,
     -8,
@@ -901,62 +892,62 @@
    "faces": {
     "north": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      10.44063,
+      10.26562,
+      10.59063,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      10.44063,
+      10.26562,
+      10.59063,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.6,
-      5.6,
-      6.0,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.6,
-      5.6,
-      6.0,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 14",
    "from": [
     22.0,
     -8,
@@ -970,62 +961,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
+      3.4375,
+      10.51562,
+      3.5625,
+      10.60938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.9375,
+      10.51562,
+      2.0625,
+      10.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      6.0,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      5.6,
-      10.0,
-      6.0
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      5.6,
-      10.0,
-      6.0
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 15",
    "from": [
     26.0,
     -8,
@@ -1039,62 +1030,62 @@
    "faces": {
     "north": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      9.56563,
+      10.26562,
+      9.71563,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.82188,
+      10.76562,
+      8.83437,
+      10.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      6.5,
-      10.4,
-      8.0
+      8.25313,
+      10.26562,
+      8.40313,
+      10.35938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      10.0,
-      5.6,
-      10.4,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      10.0,
-      5.6,
-      10.4,
-      10.4
+      15.60313,
+      7.56875,
+      15.61562,
+      7.86875
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_band",
+   "name": "Post band 16",
    "from": [
     22.0,
     -8,
@@ -1108,62 +1099,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
+      1.5625,
+      10.51562,
+      1.6875,
+      10.60938
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      6.5,
-      10.0,
-      8.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.91563,
+      10.76562,
+      8.92812,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.0625,
+      10.51562,
+      3.1875,
+      10.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      10.0,
-      6.5,
-      10.4,
-      8.0
+      8.72813,
+      10.76562,
+      8.74062,
+      10.85938
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      10.0,
-      10.0,
-      10.4
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      10.0,
-      10.0,
-      10.4
+      6.40625,
+      11.58125,
+      6.53125,
+      11.60625
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_capital",
+   "name": "Post capital 02",
    "from": [
     21.0,
     6.5,
@@ -1177,62 +1168,62 @@
    "faces": {
     "north": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      0.28125,
+      7.01562,
+      0.46875,
+      7.42188
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      15.3125,
+      6.14062,
+      15.5,
+      6.54688
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.53125,
+      7.01562,
+      0.71875,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.0,
-      3.0,
-      11.0,
-      9.5
+      0.03125,
+      7.01562,
+      0.21875,
+      7.42188
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.0,
-      5.0,
-      11.0,
-      11.0
+      12.5,
+      7.0,
+      12.6875,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      5.0,
-      5.0,
-      11.0,
-      11.0
+      12.75,
+      7.0,
+      12.9375,
+      7.375
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 05",
    "from": [
     22.75,
     13.0,
@@ -1246,62 +1237,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.5,
-      9.25,
-      3.0
+      9.69531,
+      8.89062,
+      9.77344,
+      9.04688
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.5,
-      9.25,
-      3.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.5,
-      8.518,
-      3.0
+      14.42132,
+      8.89062,
+      14.45368,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.85156,
+      8.89062,
+      9.92969,
+      9.04688
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.5,
-      8.518,
-      3.0
+      14.54632,
+      8.89062,
+      14.57868,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.63281,
+      10.78014,
+      1.71094,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 06",
    "from": [
     23.4822,
     13.04,
@@ -1315,62 +1306,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.482,
-      0.54,
-      8.518,
-      2.96
+      15.67132,
+      8.89312,
+      15.70368,
+      9.04437
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      7.482,
-      0.54,
-      8.518,
-      2.96
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.75,
-      0.54,
-      9.25,
-      2.96
+      8.75781,
+      8.89312,
+      8.83594,
+      9.04437
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.79632,
+      8.89312,
+      15.82868,
+      9.04437
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.75,
-      0.54,
-      9.25,
-      2.96
+      8.91406,
+      8.89312,
+      8.99219,
+      9.04437
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.482,
-      6.75,
-      8.518,
-      9.25
+      15.92132,
+      8.89062,
+      15.95368,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.482,
-      6.75,
-      8.518,
-      9.25
+      15.04632,
+      8.89062,
+      15.07868,
+      9.04688
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 07",
    "from": [
     22.75,
     13.08,
@@ -1382,7 +1373,7 @@
     8.5178
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      24.0,
@@ -1393,62 +1384,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.58,
-      9.25,
-      2.92
+      10.00781,
+      8.89562,
+      10.08594,
+      9.04187
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.58,
-      9.25,
-      2.92
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.58,
-      8.518,
-      2.92
+      15.17132,
+      8.89562,
+      15.20368,
+      9.04187
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.16406,
+      8.89562,
+      10.24219,
+      9.04187
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.58,
-      8.518,
-      2.92
+      15.29632,
+      8.89562,
+      15.32868,
+      9.04187
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.63281,
+      10.78014,
+      1.71094,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_finial",
+   "name": "Post finial 08",
    "from": [
     22.75,
     13.12,
@@ -1460,7 +1451,7 @@
     8.5178
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      24.0,
@@ -1471,62 +1462,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.75,
-      0.62,
-      9.25,
-      2.88
+      10.32031,
+      8.89813,
+      10.39844,
+      9.03937
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.75,
-      0.62,
-      9.25,
-      2.88
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.482,
-      0.62,
-      8.518,
-      2.88
+      15.42132,
+      8.89813,
+      15.45368,
+      9.03937
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.47656,
+      8.89813,
+      10.55469,
+      9.03937
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.482,
-      0.62,
-      8.518,
-      2.88
+      15.54632,
+      8.89813,
+      15.57868,
+      9.03937
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.63281,
+      10.78014,
+      1.71094,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.75,
-      7.482,
-      9.25,
-      8.518
+      1.47656,
+      10.78014,
+      1.55469,
+      10.84486
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_plate",
+   "name": "Post plate 05",
    "from": [
     22.4,
     -16,
@@ -1540,44 +1531,44 @@
    "faces": {
     "north": {
      "uv": [
-      6.4,
-      8.5,
-      9.6,
-      16.0
+      2.60625,
+      0.0625,
+      2.70625,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      8.5,
-      6.0,
-      16.0
+      2.97812,
+      0.0625,
+      2.99063,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      8.5,
-      6.0,
-      16.0
+      3.07187,
+      0.0625,
+      3.08438,
+      0.53125
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.73125,
+      11.58125,
+      7.83125,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "post_plate",
+   "name": "Post plate 06",
    "from": [
     22.4,
     -6.5,
@@ -1591,53 +1582,53 @@
    "faces": {
     "north": {
      "uv": [
-      6.4,
-      4.0,
-      9.6,
-      16.0
+      14.91875,
+      5.25,
+      15.01875,
+      6.0
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.6,
-      4.0,
-      6.0,
-      16.0
+      3.82187,
+      6.125,
+      3.83438,
+      6.875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.6,
-      4.0,
-      6.0,
-      16.0
+      3.91562,
+      6.125,
+      3.92813,
+      6.875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.73125,
+      11.58125,
+      7.83125,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.4,
-      5.6,
-      9.6,
-      6.0
+      7.91875,
+      11.58125,
+      8.01875,
+      11.60625
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "crossbeam",
+   "name": "Crossbeam 01",
    "from": [
     -10.5,
     7.5,
@@ -1651,62 +1642,62 @@
    "faces": {
     "north": {
      "uv": [
-      0,
-      4.5,
-      16,
-      8.5
+      0.6875,
+      8.0625,
+      1.84375,
+      8.3125
      ],
-     "texture": "#iron"
-    },
-    "south": {
-     "uv": [
-      0,
-      4.5,
-      16,
-      8.5
-     ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.5,
-      4.5,
-      9.5,
-      8.5
+      0.75,
+      8.5,
+      0.84375,
+      8.75
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      3.125,
+      8.0625,
+      4.28125,
+      8.3125
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.5,
-      4.5,
-      9.5,
-      8.5
+      0.90625,
+      8.5,
+      1.0,
+      8.75
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      0,
-      6.5,
-      16,
-      9.5
+      4.40625,
+      8.5,
+      5.5625,
+      8.6875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      0,
-      6.5,
-      16,
-      9.5
+      5.625,
+      8.5,
+      6.78125,
+      8.6875
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "beam_eye",
+   "name": "Beam eye 01",
    "from": [
     1.25,
     6.25,
@@ -1720,62 +1711,62 @@
    "faces": {
     "north": {
      "uv": [
-      1.25,
-      8.5,
-      2.75,
-      9.75
+      4.91406,
+      10.77344,
+      4.96094,
+      10.85156
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      1.25,
-      8.5,
-      2.75,
-      9.75
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.25,
-      8.5,
-      8.75,
-      9.75
+      5.04,
+      10.77344,
+      5.085,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.16406,
+      10.77344,
+      5.21094,
+      10.85156
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.25,
-      8.5,
-      8.75,
-      9.75
+      5.29,
+      10.77344,
+      5.335,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      1.25,
-      7.25,
-      2.75,
-      8.75
+      5.41406,
+      10.7675,
+      5.46094,
+      10.8575
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      1.25,
-      7.25,
-      2.75,
-      8.75
+      2.16406,
+      10.7675,
+      2.21094,
+      10.8575
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "beam_eye",
+   "name": "Beam eye 02",
    "from": [
     13.25,
     6.25,
@@ -1789,62 +1780,62 @@
    "faces": {
     "north": {
      "uv": [
-      13.25,
-      8.5,
-      14.75,
-      9.75
+      4.91406,
+      10.77344,
+      4.96094,
+      10.85156
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      13.25,
-      8.5,
-      14.75,
-      9.75
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.25,
-      8.5,
-      8.75,
-      9.75
+      5.04,
+      10.77344,
+      5.085,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.16406,
+      10.77344,
+      5.21094,
+      10.85156
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.25,
-      8.5,
-      8.75,
-      9.75
+      5.29,
+      10.77344,
+      5.335,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      13.25,
-      7.25,
-      14.75,
-      8.75
+      5.41406,
+      10.7675,
+      5.46094,
+      10.8575
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      13.25,
-      7.25,
-      14.75,
-      8.75
+      2.16406,
+      10.7675,
+      2.21094,
+      10.8575
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "knee_brace",
+   "name": "Knee brace 01",
    "from": [
     -7.5,
     3.25,
@@ -1856,7 +1847,7 @@
     8.75
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "z",
     "origin": [
      -2.5,
@@ -1867,62 +1858,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      11.25,
-      16.0,
-      12.75
+      7.625,
+      9.76562,
+      7.9375,
+      9.85938
      ],
-     "texture": "#iron"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      11.25,
-      16.0,
-      12.75
-     ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.25,
-      11.25,
-      8.75,
-      12.75
+      5.53906,
+      10.76562,
+      5.58594,
+      10.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.625,
+      9.76562,
+      7.9375,
+      9.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.25,
-      11.25,
-      8.75,
-      12.75
+      5.53906,
+      10.76562,
+      5.58594,
+      10.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      7.25,
-      16.0,
-      8.75
+      8.0,
+      9.76562,
+      8.3125,
+      9.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      7.25,
-      16.0,
-      8.75
+      8.375,
+      9.76562,
+      8.6875,
+      9.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "knee_brace",
+   "name": "Knee brace 02",
    "from": [
     13.5,
     3.25,
@@ -1934,7 +1925,7 @@
     8.75
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "z",
     "origin": [
      18.5,
@@ -1945,62 +1936,338 @@
    "faces": {
     "north": {
      "uv": [
-      6.0,
-      11.25,
-      16.0,
-      12.75
+      7.625,
+      9.76562,
+      7.9375,
+      9.85938
      ],
-     "texture": "#iron"
-    },
-    "south": {
-     "uv": [
-      6.0,
-      11.25,
-      16.0,
-      12.75
-     ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.25,
-      11.25,
-      8.75,
-      12.75
+      5.53906,
+      10.76562,
+      5.58594,
+      10.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.625,
+      9.76562,
+      7.9375,
+      9.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.25,
-      11.25,
-      8.75,
-      12.75
+      5.53906,
+      10.76562,
+      5.58594,
+      10.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.0,
-      7.25,
-      16.0,
-      8.75
+      8.0,
+      9.76562,
+      8.3125,
+      9.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.0,
-      7.25,
-      16.0,
-      8.75
+      8.375,
+      9.76562,
+      8.6875,
+      9.85938
      ],
-     "texture": "#iron"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Post band pin 02",
+   "from": [
+    -8.58,
+    -7.64,
+    5.37
+   ],
+   "to": [
+    -7.42,
+    -6.86,
+    5.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.79438,
+      11.56938,
+      13.83063,
+      11.61813
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      1.07453,
+      11.75688,
+      1.08172,
+      11.80563
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.79438,
+      11.56938,
+      13.83063,
+      11.61813
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      1.07453,
+      11.75688,
+      1.08172,
+      11.80563
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.91938,
+      11.58656,
+      13.95563,
+      11.60094
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      13.91938,
+      11.58656,
+      13.95563,
+      11.60094
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Post band pin 04",
+   "from": [
+    23.42,
+    -7.64,
+    5.37
+   ],
+   "to": [
+    24.58,
+    -6.86,
+    5.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.79438,
+      11.56938,
+      13.83063,
+      11.61813
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      1.07453,
+      11.75688,
+      1.08172,
+      11.80563
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.79438,
+      11.56938,
+      13.83063,
+      11.61813
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      1.07453,
+      11.75688,
+      1.08172,
+      11.80563
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.91938,
+      11.58656,
+      13.95563,
+      11.60094
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      13.91938,
+      11.58656,
+      13.95563,
+      11.60094
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Beam central ferrule 01",
+   "from": [
+    6.75,
+    8.12,
+    6.19
+   ],
+   "to": [
+    9.25,
+    10.71,
+    6.52
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.97656,
+      8.88781,
+      8.05469,
+      9.04969
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      1.44797,
+      9.20031,
+      1.45828,
+      9.36219
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.97656,
+      8.88781,
+      8.05469,
+      9.04969
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      1.44797,
+      9.20031,
+      1.45828,
+      9.36219
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      8.78906,
+      11.58344,
+      8.86719,
+      11.60406
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      8.94531,
+      11.58344,
+      9.02344,
+      11.60406
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Beam bone index 01",
+   "from": [
+    7.42,
+    8.87,
+    5.97
+   ],
+   "to": [
+    8.58,
+    10.16,
+    6.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.79437,
+      10.77219,
+      4.83062,
+      10.85281
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.41828,
+      10.77219,
+      10.42547,
+      10.85281
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      4.79437,
+      10.77219,
+      4.83062,
+      10.85281
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.41828,
+      10.77219,
+      10.42547,
+      10.85281
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      13.04438,
+      11.58656,
+      13.08063,
+      11.60094
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      13.16938,
+      11.58656,
+      13.20563,
+      11.60094
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Restraint chain 03",
    "from": [
     0.5,
     -16.0,
@@ -2012,7 +2279,7 @@
     8.005
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      2.0,
@@ -2023,26 +2290,26 @@
    "faces": {
     "north": {
      "uv": [
-      0,
-      0.0,
-      3,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      0,
-      0.0,
-      3,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 04",
    "from": [
     0.5,
     -16.0,
@@ -2054,7 +2321,7 @@
     8.005
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      2.0,
@@ -2065,26 +2332,26 @@
    "faces": {
     "north": {
      "uv": [
-      3,
-      0.0,
-      6,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      3,
-      0.0,
-      6,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 05",
    "from": [
     0.5,
     0.0,
@@ -2096,7 +2363,7 @@
     8.005
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      2.0,
@@ -2107,26 +2374,26 @@
    "faces": {
     "north": {
      "uv": [
-      0,
-      9.75,
-      3,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      0,
-      9.75,
-      3,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 06",
    "from": [
     0.5,
     0.0,
@@ -2138,7 +2405,7 @@
     8.005
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      2.0,
@@ -2149,26 +2416,26 @@
    "faces": {
     "north": {
      "uv": [
-      3,
-      9.75,
-      6,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      3,
-      9.75,
-      6,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 09",
    "from": [
     12.5,
     -16.0,
@@ -2180,7 +2447,7 @@
     8.005
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      14.0,
@@ -2191,26 +2458,26 @@
    "faces": {
     "north": {
      "uv": [
-      0,
-      0.0,
-      3,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      0,
-      0.0,
-      3,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 10",
    "from": [
     12.5,
     -16.0,
@@ -2222,7 +2489,7 @@
     8.005
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      14.0,
@@ -2233,26 +2500,26 @@
    "faces": {
     "north": {
      "uv": [
-      3,
-      0.0,
-      6,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      3,
-      0.0,
-      6,
-      16
+      14.5,
+      0.0625,
+      14.59375,
+      1.0625
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 11",
    "from": [
     12.5,
     0.0,
@@ -2264,7 +2531,7 @@
     8.005
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      14.0,
@@ -2275,26 +2542,26 @@
    "faces": {
     "north": {
      "uv": [
-      0,
-      9.75,
-      3,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      0,
-      9.75,
-      3,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "restraint_chain",
+   "name": "Restraint chain 12",
    "from": [
     12.5,
     0.0,
@@ -2306,7 +2573,7 @@
     8.005
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      14.0,
@@ -2317,26 +2584,26 @@
    "faces": {
     "north": {
      "uv": [
-      3,
-      9.75,
-      6,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     },
     "south": {
      "uv": [
-      3,
-      9.75,
-      6,
-      16
+      3.0625,
+      7.02344,
+      3.15625,
+      7.41406
      ],
-     "texture": "#chain"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cornerstone",
+   "name": "Cornerstone 01",
    "from": [
     1,
     11.5,
@@ -2350,62 +2617,62 @@
    "faces": {
     "north": {
      "uv": [
-      1,
-      8.5,
-      15,
-      16.0
+      9.3125,
+      6.14062,
+      9.75,
+      6.60938
      ],
-     "texture": "#mono"
-    },
-    "south": {
-     "uv": [
-      1,
-      8.5,
-      15,
-      16.0
-     ],
-     "texture": "#mono"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4,
-      8.5,
-      12,
-      16.0
+      11.3125,
+      6.14062,
+      11.5625,
+      6.60938
      ],
-     "texture": "#mono"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.8125,
+      6.14062,
+      10.25,
+      6.60938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4,
-      8.5,
-      12,
-      16.0
+      11.625,
+      6.14062,
+      11.875,
+      6.60938
      ],
-     "texture": "#mono"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      1,
-      4,
-      15,
-      12
+      10.3125,
+      6.125,
+      10.75,
+      6.625
      ],
-     "texture": "#mono"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      1,
-      4,
-      15,
-      12
+      10.8125,
+      6.125,
+      11.25,
+      6.625
      ],
-     "texture": "#mono"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cornerstone_lintel",
+   "name": "Cornerstone lintel 01",
    "from": [
     0.25,
     18,
@@ -2419,62 +2686,62 @@
    "faces": {
     "north": {
      "uv": [
-      0.25,
-      12.25,
-      15.75,
-      14.0
+      5.66406,
+      9.19531,
+      6.14844,
+      9.30469
      ],
-     "texture": "#monobrick"
-    },
-    "south": {
-     "uv": [
-      0.25,
-      12.25,
-      15.75,
-      14.0
-     ],
-     "texture": "#monobrick"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      3.25,
-      12.25,
-      12.75,
-      14.0
+      14.00781,
+      9.75781,
+      14.30469,
+      9.86719
      ],
-     "texture": "#monobrick"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.22656,
+      9.19531,
+      6.71094,
+      9.30469
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      3.25,
-      12.25,
-      12.75,
-      14.0
+      14.38281,
+      9.75781,
+      14.67969,
+      9.86719
      ],
-     "texture": "#monobrick"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      0.25,
-      3.25,
-      15.75,
-      12.75
+      4.00781,
+      6.14062,
+      4.49219,
+      6.73438
      ],
-     "texture": "#monobrick"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      0.25,
-      3.25,
-      15.75,
-      12.75
+      4.57031,
+      6.14062,
+      5.05469,
+      6.73438
      ],
-     "texture": "#monobrick"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cornerstone_rune",
+   "name": "Cornerstone rune 01",
    "from": [
     4.5,
     13,
@@ -2488,53 +2755,53 @@
    "faces": {
     "north": {
      "uv": [
-      4.5,
-      11.5,
-      11.5,
-      16.0
+      12.3125,
+      7.57812,
+      12.53125,
+      7.85938
      ],
-     "texture": "#venous"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      3.7,
-      11.5,
-      4.0,
-      16.0
+      0.60469,
+      8.07812,
+      0.61406,
+      8.35938
      ],
-     "texture": "#venous"
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      3.7,
-      11.5,
-      4.0,
-      16.0
+      0.60469,
+      8.07812,
+      0.61406,
+      8.35938
      ],
-     "texture": "#venous"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.5,
-      3.7,
-      11.5,
-      4.0
+      9.625,
+      11.39687,
+      9.84375,
+      11.41563
      ],
-     "texture": "#venous"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.5,
-      3.7,
-      11.5,
-      4.0
+      9.625,
+      11.39687,
+      9.84375,
+      11.41563
      ],
-     "texture": "#venous"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_seat",
+   "name": "Heart seat 01",
    "from": [
     4.5,
     19.75,
@@ -2548,62 +2815,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.5,
-      11.5,
-      11.5,
-      12.25
+      9.90625,
+      11.38281,
+      10.125,
+      11.42969
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.5,
-      11.5,
-      11.5,
-      12.25
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.55,
-      11.5,
-      9.45,
-      12.25
+      9.25157,
+      11.57031,
+      9.34218,
+      11.61719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.1875,
+      11.38281,
+      10.40625,
+      11.42969
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.55,
-      11.5,
-      9.45,
-      12.25
+      9.40782,
+      11.57031,
+      9.49843,
+      11.61719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      0.875,
+      8.87814,
+      1.09375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      1.15625,
+      8.87814,
+      1.375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_seat",
+   "name": "Heart seat 02",
    "from": [
     6.5503,
     19.79,
@@ -2617,62 +2884,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.55,
-      11.54,
-      9.45,
-      12.21
+      9.56407,
+      11.57281,
+      9.65468,
+      11.61469
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.55,
-      11.54,
-      9.45,
-      12.21
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4.5,
-      11.54,
-      11.5,
-      12.21
+      10.46875,
+      11.38531,
+      10.6875,
+      11.42719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      9.72032,
+      11.57281,
+      9.81093,
+      11.61469
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4.5,
-      11.54,
-      11.5,
-      12.21
+      10.75,
+      11.38531,
+      10.96875,
+      11.42719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.55,
-      4.5,
-      9.45,
-      11.5
+      3.84532,
+      7.0,
+      3.93593,
+      7.4375
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.55,
-      4.5,
-      9.45,
-      11.5
+      4.00157,
+      7.0,
+      4.09218,
+      7.4375
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_seat",
+   "name": "Heart seat 03",
    "from": [
     4.5,
     19.83,
@@ -2684,7 +2951,7 @@
     9.4497
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -2695,62 +2962,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.5,
-      11.58,
-      11.5,
-      12.17
+      11.03125,
+      11.38781,
+      11.25,
+      11.42469
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.5,
-      11.58,
-      11.5,
-      12.17
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.55,
-      11.58,
-      9.45,
-      12.17
+      9.87657,
+      11.57531,
+      9.96718,
+      11.61219
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      11.3125,
+      11.38781,
+      11.53125,
+      11.42469
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.55,
-      11.58,
-      9.45,
-      12.17
+      10.03282,
+      11.57531,
+      10.12343,
+      11.61219
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      0.875,
+      8.87814,
+      1.09375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      1.15625,
+      8.87814,
+      1.375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_seat",
+   "name": "Heart seat 04",
    "from": [
     4.5,
     19.87,
@@ -2762,7 +3029,7 @@
     9.4497
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -2773,62 +3040,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.5,
-      11.62,
-      11.5,
-      12.13
+      11.59375,
+      11.39031,
+      11.8125,
+      11.42219
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.5,
-      11.62,
-      11.5,
-      12.13
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.55,
-      11.62,
-      9.45,
-      12.13
+      10.18907,
+      11.57781,
+      10.27968,
+      11.60969
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      11.875,
+      11.39031,
+      12.09375,
+      11.42219
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.55,
-      11.62,
-      9.45,
-      12.13
+      10.34532,
+      11.57781,
+      10.43593,
+      11.60969
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      0.875,
+      8.87814,
+      1.09375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.5,
-      6.55,
-      11.5,
-      9.45
+      1.15625,
+      8.87814,
+      1.375,
+      9.05936
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_shoulder",
+   "name": "Heart shoulder 01",
    "from": [
     4.6,
     27.0,
@@ -2842,62 +3109,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.6,
-      4.25,
-      11.4,
-      5.0
+      12.15938,
+      11.38281,
+      12.37188,
+      11.42969
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.6,
-      4.25,
-      11.4,
-      5.0
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.592,
-      4.25,
-      9.408,
-      5.0
+      10.50287,
+      11.57031,
+      10.59088,
+      11.61719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.44063,
+      11.38281,
+      12.65313,
+      11.42969
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.592,
-      4.25,
-      9.408,
-      5.0
+      10.65912,
+      11.57031,
+      10.74713,
+      11.61719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.44063,
+      8.88073,
+      1.65313,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.72188,
+      8.88073,
+      1.93438,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_shoulder",
+   "name": "Heart shoulder 02",
    "from": [
     6.5917,
     27.04,
@@ -2911,62 +3178,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.592,
-      4.29,
-      9.408,
-      4.96
+      10.81537,
+      11.57281,
+      10.90338,
+      11.61469
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      6.592,
-      4.29,
-      9.408,
-      4.96
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4.6,
-      4.29,
-      11.4,
-      4.96
+      12.72188,
+      11.38531,
+      12.93438,
+      11.42719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.97162,
+      11.57281,
+      11.05963,
+      11.61469
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4.6,
-      4.29,
-      11.4,
-      4.96
+      13.00313,
+      11.38531,
+      13.21563,
+      11.42719
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.592,
-      4.6,
-      9.408,
-      11.4
+      4.15912,
+      7.00625,
+      4.24713,
+      7.43125
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.592,
-      4.6,
-      9.408,
-      11.4
+      4.31537,
+      7.00625,
+      4.40338,
+      7.43125
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_shoulder",
+   "name": "Heart shoulder 03",
    "from": [
     4.6,
     27.08,
@@ -2978,7 +3245,7 @@
     9.4083
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -2989,62 +3256,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.6,
-      4.33,
-      11.4,
-      4.92
+      13.28438,
+      11.38781,
+      13.49688,
+      11.42469
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.6,
-      4.33,
-      11.4,
-      4.92
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.592,
-      4.33,
-      9.408,
-      4.92
+      11.12787,
+      11.57531,
+      11.21588,
+      11.61219
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      13.56563,
+      11.38781,
+      13.77813,
+      11.42469
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.592,
-      4.33,
-      9.408,
-      4.92
+      11.28412,
+      11.57531,
+      11.37213,
+      11.61219
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.44063,
+      8.88073,
+      1.65313,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.72188,
+      8.88073,
+      1.93438,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_shoulder",
+   "name": "Heart shoulder 04",
    "from": [
     4.6,
     27.12,
@@ -3056,7 +3323,7 @@
     9.4083
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -3067,62 +3334,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.6,
-      4.37,
-      11.4,
-      4.88
+      13.84688,
+      11.39031,
+      14.05938,
+      11.42219
      ],
-     "texture": "#netherite"
-    },
-    "south": {
-     "uv": [
-      4.6,
-      4.37,
-      11.4,
-      4.88
-     ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.592,
-      4.37,
-      9.408,
-      4.88
+      11.44037,
+      11.57781,
+      11.52838,
+      11.60969
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.12813,
+      11.39031,
+      14.34063,
+      11.42219
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.592,
-      4.37,
-      9.408,
-      4.88
+      11.59662,
+      11.57781,
+      11.68463,
+      11.60969
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.44063,
+      8.88073,
+      1.65313,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.6,
-      6.592,
-      11.4,
-      9.408
+      1.72188,
+      8.88073,
+      1.93438,
+      9.05677
      ],
-     "texture": "#netherite"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_neck",
+   "name": "Heart neck 01",
    "from": [
     6.25,
     27.75,
@@ -3136,62 +3403,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.25,
-      3.0,
-      9.75,
-      4.25
+      14.32031,
+      10.52344,
+      14.42969,
+      10.60156
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      6.25,
-      3.0,
-      9.75,
-      4.25
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.275,
-      3.0,
-      8.725,
-      4.25
+      6.78985,
+      10.77344,
+      6.83515,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.50781,
+      10.52344,
+      14.61719,
+      10.60156
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.275,
-      3.0,
-      8.725,
-      4.25
+      6.91485,
+      10.77344,
+      6.96015,
+      10.85156
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.69531,
+      10.51719,
+      14.80469,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.88281,
+      10.51719,
+      14.99219,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_neck",
+   "name": "Heart neck 02",
    "from": [
     7.2751,
     27.79,
@@ -3205,62 +3472,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.275,
-      3.04,
-      8.725,
-      4.21
+      7.03985,
+      10.77594,
+      7.08515,
+      10.84906
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      7.275,
-      3.04,
-      8.725,
-      4.21
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.25,
-      3.04,
-      9.75,
-      4.21
+      15.07031,
+      10.52594,
+      15.17969,
+      10.59906
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.16485,
+      10.77594,
+      7.21015,
+      10.84906
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.25,
-      3.04,
-      9.75,
-      4.21
+      15.25781,
+      10.52594,
+      15.36719,
+      10.59906
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.275,
-      6.25,
-      8.725,
-      9.75
+      2.9461,
+      8.51562,
+      2.9914,
+      8.73438
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.275,
-      6.25,
-      8.725,
-      9.75
+      3.0711,
+      8.51562,
+      3.1164,
+      8.73438
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_neck",
+   "name": "Heart neck 03",
    "from": [
     6.25,
     27.83,
@@ -3272,7 +3539,7 @@
     8.7249
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -3283,62 +3550,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.25,
-      3.08,
-      9.75,
-      4.17
+      15.44531,
+      10.52844,
+      15.55469,
+      10.59656
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      6.25,
-      3.08,
-      9.75,
-      4.17
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.275,
-      3.08,
-      8.725,
-      4.17
+      7.28985,
+      10.77844,
+      7.33515,
+      10.84656
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      15.63281,
+      10.52844,
+      15.74219,
+      10.59656
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.275,
-      3.08,
-      8.725,
-      4.17
+      7.41485,
+      10.77844,
+      7.46015,
+      10.84656
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.69531,
+      10.51719,
+      14.80469,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.88281,
+      10.51719,
+      14.99219,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_neck",
+   "name": "Heart neck 04",
    "from": [
     6.25,
     27.87,
@@ -3350,7 +3617,7 @@
     8.7249
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -3361,62 +3628,62 @@
    "faces": {
     "north": {
      "uv": [
-      6.25,
-      3.12,
-      9.75,
-      4.13
+      15.82031,
+      10.53094,
+      15.92969,
+      10.59406
      ],
-     "texture": "#chisel"
-    },
-    "south": {
-     "uv": [
-      6.25,
-      3.12,
-      9.75,
-      4.13
-     ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.275,
-      3.12,
-      8.725,
-      4.13
+      7.53985,
+      10.78094,
+      7.58515,
+      10.84406
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.03906,
+      10.78094,
+      0.14844,
+      10.84406
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.275,
-      3.12,
-      8.725,
-      4.13
+      7.66485,
+      10.78094,
+      7.71015,
+      10.84406
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.69531,
+      10.51719,
+      14.80469,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      6.25,
-      7.275,
-      9.75,
-      8.725
+      14.88281,
+      10.51719,
+      14.99219,
+      10.60781
      ],
-     "texture": "#chisel"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_knob",
+   "name": "Heart knob 01",
    "from": [
     7.0,
     29.0,
@@ -3430,62 +3697,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.0,
-      1.5,
-      9.0,
-      3.0
+      7.78125,
+      10.76562,
+      7.84375,
+      10.85938
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.0,
-      1.5,
-      9.0,
-      3.0
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.586,
-      1.5,
-      8.414,
-      3.0
+      10.97143,
+      10.76562,
+      10.99732,
+      10.85938
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      7.78125,
+      10.76562,
+      7.84375,
+      10.85938
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.586,
-      1.5,
-      8.414,
-      3.0
+      10.97143,
+      10.76562,
+      10.99732,
+      10.85938
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      11.90625,
+      11.56786,
+      11.96875,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      12.03125,
+      11.56786,
+      12.09375,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_knob",
+   "name": "Heart knob 02",
    "from": [
     7.5858,
     29.04,
@@ -3499,62 +3766,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.586,
-      1.54,
-      8.414,
-      2.96
+      11.06518,
+      10.76813,
+      11.09107,
+      10.85688
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.586,
-      1.54,
-      8.414,
-      2.96
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.0,
-      1.54,
-      9.0,
-      2.96
+      7.90625,
+      10.76813,
+      7.96875,
+      10.85688
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      11.06518,
+      10.76813,
+      11.09107,
+      10.85688
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.0,
-      1.54,
-      9.0,
-      2.96
+      7.90625,
+      10.76813,
+      7.96875,
+      10.85688
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.586,
-      7.0,
-      8.414,
-      9.0
+      9.28393,
+      10.75,
+      9.30982,
+      10.875
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.586,
-      7.0,
-      8.414,
-      9.0
+      9.37768,
+      10.75,
+      9.40357,
+      10.875
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_knob",
+   "name": "Heart knob 03",
    "from": [
     7.0,
     29.08,
@@ -3566,7 +3833,7 @@
     8.4142
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -3577,62 +3844,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.0,
-      1.58,
-      9.0,
-      2.92
+      8.03125,
+      10.77062,
+      8.09375,
+      10.85437
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.0,
-      1.58,
-      9.0,
-      2.92
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.586,
-      1.58,
-      8.414,
-      2.92
+      11.15893,
+      10.77062,
+      11.18482,
+      10.85437
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.03125,
+      10.77062,
+      8.09375,
+      10.85437
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.586,
-      1.58,
-      8.414,
-      2.92
+      11.15893,
+      10.77062,
+      11.18482,
+      10.85437
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      11.90625,
+      11.56786,
+      11.96875,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      12.03125,
+      11.56786,
+      12.09375,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_knob",
+   "name": "Heart knob 04",
    "from": [
     7.0,
     29.12,
@@ -3644,7 +3911,7 @@
     8.4142
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      8.0,
@@ -3655,62 +3922,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.0,
-      1.62,
-      9.0,
-      2.88
+      8.15625,
+      10.77313,
+      8.21875,
+      10.85187
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.0,
-      1.62,
-      9.0,
-      2.88
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.586,
-      1.62,
-      8.414,
-      2.88
+      11.25268,
+      10.77313,
+      11.27857,
+      10.85187
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      8.15625,
+      10.77313,
+      8.21875,
+      10.85187
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.586,
-      1.62,
-      8.414,
-      2.88
+      11.25268,
+      10.77313,
+      11.27857,
+      10.85187
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      11.90625,
+      11.56786,
+      11.96875,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.0,
-      7.586,
-      9.0,
-      8.414
+      12.03125,
+      11.56786,
+      12.09375,
+      11.61964
      ],
-     "texture": "#bonecap"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_rib",
+   "name": "Heart rib 01",
    "from": [
     11.05,
     20.5,
@@ -3724,62 +3991,62 @@
    "faces": {
     "north": {
      "uv": [
-      11.05,
-      5,
-      11.85,
-      11.5
+      4.97187,
+      7.01562,
+      4.99688,
+      7.42188
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      11.05,
-      5,
-      11.85,
-      11.5
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      11.05,
-      7.6,
-      11.85,
-      8.4
+      0.87813,
+      11.75625,
+      0.90313,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      11.05,
-      7.6,
-      11.85,
-      8.4
+      0.97188,
+      11.75625,
+      0.99687,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_rib",
+   "name": "Heart rib 02",
    "from": [
     7.6,
     20.5,
@@ -3793,62 +4060,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      11.05,
-      5,
-      11.85,
-      11.5
+      4.97187,
+      7.01562,
+      4.99688,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      11.05,
-      5,
-      11.85,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.6,
-      11.05,
-      8.4,
-      11.85
+      0.87813,
+      11.75625,
+      0.90313,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.6,
-      11.05,
-      8.4,
-      11.85
+      0.97188,
+      11.75625,
+      0.99687,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_rib",
+   "name": "Heart rib 03",
    "from": [
     4.15,
     20.5,
@@ -3862,62 +4129,62 @@
    "faces": {
     "north": {
      "uv": [
-      4.15,
-      5,
-      4.95,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      4.15,
-      5,
-      4.95,
-      11.5
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.15937,
+      7.01562,
+      5.18438,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      4.15,
-      7.6,
-      4.95,
-      8.4
+      0.87813,
+      11.75625,
+      0.90313,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      4.15,
-      7.6,
-      4.95,
-      8.4
+      0.97188,
+      11.75625,
+      0.99687,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "heart_rib",
+   "name": "Heart rib 04",
    "from": [
     7.6,
     20.5,
@@ -3931,1028 +4198,62 @@
    "faces": {
     "north": {
      "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.6,
-      5,
-      8.4,
-      11.5
-     ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      4.15,
-      5,
-      4.95,
-      11.5
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.06562,
+      7.01562,
+      5.09063,
+      7.42188
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      4.15,
-      5,
-      4.95,
-      11.5
+      5.15937,
+      7.01562,
+      5.18438,
+      7.42188
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.6,
-      4.15,
-      8.4,
-      4.95
+      0.87813,
+      11.75625,
+      0.90313,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      7.6,
-      4.15,
-      8.4,
-      4.95
+      0.97188,
+      11.75625,
+      0.99687,
+      11.80625
      ],
-     "texture": "#bone"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    -15,
-    12
-   ],
-   "to": [
-    9.5,
-    -12.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      12.5,
-      9.5,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      12.5,
-      9.5,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      12.5,
-      15,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      12.5,
-      15,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    -14.5,
-    15
-   ],
-   "to": [
-    8.5,
-    -13,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      13,
-      8.5,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      13,
-      8.5,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      13,
-      16,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      13,
-      16,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "transverse_process",
-   "from": [
-    5.0,
-    -14.25,
-    13
-   ],
-   "to": [
-    11.0,
-    -13.25,
-    14
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      5.0,
-      13.25,
-      11.0,
-      14.25
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      13.25,
-      11.0,
-      14.25
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      13,
-      13.25,
-      14,
-      14.25
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      13,
-      13.25,
-      14,
-      14.25
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      5.0,
-      13,
-      11.0,
-      14
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      5.0,
-      13,
-      11.0,
-      14
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    -11,
-    12
-   ],
-   "to": [
-    9.5,
-    -8.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      8.5,
-      9.5,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      8.5,
-      9.5,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      8.5,
-      15,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      8.5,
-      15,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    -10.5,
-    15
-   ],
-   "to": [
-    8.5,
-    -9,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      9,
-      8.5,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      9,
-      8.5,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      9,
-      16,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      9,
-      16,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    -7,
-    12
-   ],
-   "to": [
-    9.5,
-    -4.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      4.5,
-      9.5,
-      7.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      4.5,
-      9.5,
-      7.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      4.5,
-      15,
-      7.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      4.5,
-      15,
-      7.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    -6.5,
-    15
-   ],
-   "to": [
-    8.5,
-    -5,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      5,
-      8.5,
-      6.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      5,
-      8.5,
-      6.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      5,
-      16,
-      6.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      5,
-      16,
-      6.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    -3,
-    12
-   ],
-   "to": [
-    9.5,
-    -0.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      0.5,
-      9.5,
-      3.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      0.5,
-      9.5,
-      3.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      0.5,
-      15,
-      3.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      0.5,
-      15,
-      3.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    -2.5,
-    15
-   ],
-   "to": [
-    8.5,
-    -1,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      1,
-      8.5,
-      2.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      1,
-      8.5,
-      2.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      1,
-      16,
-      2.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      1,
-      16,
-      2.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "transverse_process",
-   "from": [
-    5.0,
-    -2.25,
-    13
-   ],
-   "to": [
-    11.0,
-    -1.25,
-    14
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      5.0,
-      1.25,
-      11.0,
-      2.25
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      5.0,
-      1.25,
-      11.0,
-      2.25
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      13,
-      1.25,
-      14,
-      2.25
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      13,
-      1.25,
-      14,
-      2.25
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      5.0,
-      13,
-      11.0,
-      14
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      5.0,
-      13,
-      11.0,
-      14
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    1,
-    12
-   ],
-   "to": [
-    9.5,
-    3.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      12.5,
-      9.5,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      12.5,
-      9.5,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      12.5,
-      15,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      12.5,
-      15,
-      15.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    1.5,
-    15
-   ],
-   "to": [
-    8.5,
-    3,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      13,
-      8.5,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      13,
-      8.5,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      13,
-      16,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      13,
-      16,
-      14.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "vertebra",
-   "from": [
-    6.5,
-    5,
-    12
-   ],
-   "to": [
-    9.5,
-    7.5,
-    15
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.5,
-      8.5,
-      9.5,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      6.5,
-      8.5,
-      9.5,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      12,
-      8.5,
-      15,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      12,
-      8.5,
-      15,
-      11.0
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      6.5,
-      12,
-      9.5,
-      15
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinous_process",
-   "from": [
-    7.5,
-    5.5,
-    15
-   ],
-   "to": [
-    8.5,
-    7,
-    16
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      7.5,
-      9,
-      8.5,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "south": {
-     "uv": [
-      7.5,
-      9,
-      8.5,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "east": {
-     "uv": [
-      15,
-      9,
-      16,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "west": {
-     "uv": [
-      15,
-      9,
-      16,
-      10.5
-     ],
-     "texture": "#bone"
-    },
-    "up": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    },
-    "down": {
-     "uv": [
-      7.5,
-      15,
-      8.5,
-      16
-     ],
-     "texture": "#bone"
-    }
-   }
-  },
-  {
-   "name": "spinal_cord",
+   "name": "Spinal cord 01",
    "from": [
     7.4,
     -16,
@@ -4966,48 +4267,393 @@
    "faces": {
     "north": {
      "uv": [
-      7.4,
-      0,
-      8.6,
-      16
+      0.04375,
+      0.0625,
+      0.08125,
+      1.4375
      ],
-     "texture": "#vein"
-    },
-    "south": {
-     "uv": [
-      7.4,
-      0,
-      8.6,
-      16
-     ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      12.9,
-      0,
-      14.1,
-      16
+      0.04375,
+      0.0625,
+      0.08125,
+      1.4375
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      0.04375,
+      0.0625,
+      0.08125,
+      1.4375
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      12.9,
-      0,
-      14.1,
-      16
+      0.04375,
+      0.0625,
+      0.08125,
+      1.4375
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      7.4,
-      12.9,
-      8.6,
-      14.1
+      8.29375,
+      10.775,
+      8.33125,
+      10.85
      ],
-     "texture": "#vein"
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Spine segment 06",
+   "from": [
+    6.72,
+    -13.5,
+    12.17
+   ],
+   "to": [
+    9.28,
+    -11.2,
+    14.88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.94438,
+      8.88406,
+      11.02438,
+      9.05344
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      11.10063,
+      8.88406,
+      11.18063,
+      9.05344
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Spine segment 07",
+   "from": [
+    6.72,
+    -7.8,
+    12.17
+   ],
+   "to": [
+    9.28,
+    -5.5,
+    14.88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.94438,
+      8.88406,
+      11.02438,
+      9.05344
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      11.10063,
+      8.88406,
+      11.18063,
+      9.05344
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Spine segment 08",
+   "from": [
+    6.72,
+    -2.1,
+    12.17
+   ],
+   "to": [
+    9.28,
+    0.2,
+    14.88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.94438,
+      8.88406,
+      11.02438,
+      9.05344
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      11.10063,
+      8.88406,
+      11.18063,
+      9.05344
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Spine clamp 03",
+   "from": [
+    5.42,
+    -1.35,
+    13.17
+   ],
+   "to": [
+    10.58,
+    -0.65,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.54438,
+      11.57188,
+      1.70562,
+      11.61562
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      14.04484,
+      11.57188,
+      14.08016,
+      11.61562
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      1.54438,
+      11.57188,
+      1.70562,
+      11.61562
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      14.04484,
+      11.57188,
+      14.08016,
+      11.61562
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      7.54437,
+      10.27719,
+      7.70562,
+      10.34781
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      7.79437,
+      10.27719,
+      7.95562,
+      10.34781
+     ],
+     "texture": "#atlas"
+    }
+   }
+  },
+  {
+   "name": "Spine segment 09",
+   "from": [
+    6.72,
+    2.5,
+    12.17
+   ],
+   "to": [
+    9.28,
+    4.8,
+    14.88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "east": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      10.63188,
+      8.89687,
+      10.71188,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "west": {
+     "uv": [
+      10.78578,
+      8.89687,
+      10.87047,
+      9.04063
+     ],
+     "texture": "#atlas"
+    },
+    "up": {
+     "uv": [
+      10.94438,
+      8.88406,
+      11.02438,
+      9.05344
+     ],
+     "texture": "#atlas"
+    },
+    "down": {
+     "uv": [
+      11.10063,
+      8.88406,
+      11.18063,
+      9.05344
+     ],
+     "texture": "#atlas"
     }
    }
   }

@@ -247,6 +247,7 @@ public final class LiberDiscoveryEvents {
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_DEGREE_8_APOTHEOS,  LiberEntryDefinitions.TRUTH);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_DEGREE_8_SILENTIUM, LiberEntryDefinitions.TRUTH);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON, LiberEntryDefinitions.SCAR_PRACTICE);
+		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_VEIN_MASON_FIRST_LESSON, LiberEntryDefinitions.SCAR_CARVING);
 		// Harbinger milestone advancements
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_BLOOD_IS_BOUND,                LiberEntryDefinitions.BLOOD_MEMORIES);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_CRIMSON_LODGE_CONSECRATED,     LiberEntryDefinitions.BLOOD_MEMORIES);

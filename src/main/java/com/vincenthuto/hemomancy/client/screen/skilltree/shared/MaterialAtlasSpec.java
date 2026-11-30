@@ -203,8 +203,6 @@ public final class MaterialAtlasSpec {
 			int[] at = MORPHLING_STRAIN_COORDINATES[i];
 			entryAt(MorphlingStrains.ALL.get(i).itemPath(), h, "morphlings", d(3), at[0], at[1], "morphling_polyp");
 		}
-		entryAt("scar_station", h, "scars_patterns", d(4), 401, 275, "mason_effigy");
-		entryAt("scar_blank", h, "scars_patterns", d(4), 349, 260, "scar_station");
 		entryAt("living_syringe", h, "alchemy_enzymes", d(2), 805, 1006, "vivacious_enzyme");
 		entryAt("enthralling_filament", h, "new_category", d(2), 1055, 345);
 		entryAt("hematic_iron_knapper", h, "living_implements", d(2), 284, 760, "hematic_iron_scrap");

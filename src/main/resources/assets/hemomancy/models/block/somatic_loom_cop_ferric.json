@@ -3,12 +3,12 @@
  "render_type": "minecraft:cutout",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/gray_wool",
-  "ferric": "minecraft:block/gray_wool"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "cop_ferric",
+   "name": "Cop ferric 001",
    "from": [
     21.45,
     8.1,
@@ -16,59 +16,59 @@
    ],
    "to": [
     23.15,
-    9.1,
+    11.4,
     6.9521
    ],
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
+      5.32188,
+      3.45938,
+      5.42813,
+      3.66563
      ],
-     "texture": "#ferric"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.9,
-      7.15,
-      7.9
-     ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      6.9,
-      6.952,
-      7.9
+      14.63424,
+      3.45938,
+      14.67826,
+      3.66563
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.32188,
+      3.45938,
+      5.42813,
+      3.66563
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      6.9,
-      6.952,
-      7.9
+      14.63424,
+      3.45938,
+      14.67826,
+      3.66563
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      6.248,
-      7.15,
-      6.952
+      13.82188,
+      7.75924,
+      13.92812,
+      7.80326
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ferric",
+   "name": "Cop ferric 002",
    "from": [
     21.9479,
     8.14,
@@ -76,59 +76,59 @@
    ],
    "to": [
     22.6521,
-    9.06,
+    11.36,
     7.45
    ],
    "faces": {
     "north": {
      "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
+      14.82174,
+      3.46188,
+      14.86576,
+      3.66312
      ],
-     "texture": "#ferric"
-    },
-    "south": {
-     "uv": [
-      5.948,
-      6.94,
-      6.652,
-      7.86
-     ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      5.75,
-      6.94,
-      7.45,
-      7.86
+      5.57188,
+      3.46188,
+      5.67813,
+      3.66312
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      14.82174,
+      3.46188,
+      14.86576,
+      3.66312
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      5.75,
-      6.94,
-      7.45,
-      7.86
+      5.57188,
+      3.46188,
+      5.67813,
+      3.66312
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.948,
-      5.75,
-      6.652,
-      7.45
+      8.13424,
+      6.38438,
+      8.17826,
+      6.49063
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ferric",
+   "name": "Cop ferric 003",
    "from": [
     21.45,
     8.18,
@@ -136,11 +136,11 @@
    ],
    "to": [
     23.15,
-    9.02,
+    11.32,
     6.9521
    ],
    "rotation": {
-    "angle": 45,
+    "angle": 45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -151,53 +151,53 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
+      5.82188,
+      3.46437,
+      5.92813,
+      3.66063
      ],
-     "texture": "#ferric"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      6.98,
-      7.15,
-      7.82
-     ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      6.98,
-      6.952,
-      7.82
+      15.00924,
+      3.46437,
+      15.05326,
+      3.66063
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      5.82188,
+      3.46437,
+      5.92813,
+      3.66063
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      6.98,
-      6.952,
-      7.82
+      15.00924,
+      3.46437,
+      15.05326,
+      3.66063
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      6.248,
-      7.15,
-      6.952
+      13.82188,
+      7.75924,
+      13.92812,
+      7.80326
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     }
    }
   },
   {
-   "name": "cop_ferric",
+   "name": "Cop ferric 004",
    "from": [
     21.45,
     8.22,
@@ -205,11 +205,11 @@
    ],
    "to": [
     23.15,
-    8.98,
+    11.28,
     6.9521
    ],
    "rotation": {
-    "angle": -45,
+    "angle": -45.0,
     "axis": "y",
     "origin": [
      22.3,
@@ -220,48 +220,48 @@
    "faces": {
     "north": {
      "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
+      6.07188,
+      3.46687,
+      6.17813,
+      3.65813
      ],
-     "texture": "#ferric"
-    },
-    "south": {
-     "uv": [
-      5.45,
-      7.02,
-      7.15,
-      7.78
-     ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      6.248,
-      7.02,
-      6.952,
-      7.78
+      15.19674,
+      3.46687,
+      15.24076,
+      3.65813
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      6.07188,
+      3.46687,
+      6.17813,
+      3.65813
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      6.248,
-      7.02,
-      6.952,
-      7.78
+      15.19674,
+      3.46687,
+      15.24076,
+      3.65813
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      5.45,
-      6.248,
-      7.15,
-      6.952
+      13.82188,
+      7.75924,
+      13.92812,
+      7.80326
      ],
-     "texture": "#ferric"
+     "texture": "#atlas"
     }
    }
   }

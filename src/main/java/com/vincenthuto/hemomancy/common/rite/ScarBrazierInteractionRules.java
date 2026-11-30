@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.rite;
 public final class ScarBrazierInteractionRules {
 	public enum Burn {
 		NONE,
-		LEARN,
 		COMMIT,
 		CLEAR
 	}
@@ -11,13 +10,9 @@ public final class ScarBrazierInteractionRules {
 	private ScarBrazierInteractionRules() {
 	}
 
-	public static Burn selectOffering(boolean lit, boolean scarItem, boolean preparedPattern,
-			boolean blankMotifPaper) {
+	public static Burn selectOffering(boolean lit, boolean preparedPattern, boolean blankMotifPaper) {
 		if (!lit) {
 			return Burn.NONE;
-		}
-		if (scarItem) {
-			return Burn.LEARN;
 		}
 		if (preparedPattern) {
 			return Burn.COMMIT;

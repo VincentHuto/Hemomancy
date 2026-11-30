@@ -15,13 +15,18 @@ import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborCanopyGeometry
 import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborFruitGeometry;
 import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborOfWillLayout;
 import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborOfWillVisualRules;
+import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborSkeleton;
 import com.vincenthuto.hemomancy.common.entity.utility.arbor.ArborSkillPresentation;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 
 import java.util.ArrayList;
@@ -55,6 +60,11 @@ public final class ArborOfWillRenderer extends EntityRenderer<ArborOfWillEntity>
     private static final RenderType MYCELIUM_TYPE = RenderType.entityCutout(LEAVES);
     private static final RenderType LEAF_TYPE = RenderType.entityCutoutNoCull(LEAVES);
     private static final RenderType FUNGUS_TYPE = RenderType.entityCutout(FUNGUS);
+    /** Where the Mind Spike goes in, above the Arbor's base, and how far its middle stands out of the bark. */
+    private static final double LODGE_HEIGHT = ArborOfWillEntity.SPIKE_HEIGHT;
+    private static final double SPIKE_STANDOUT = .18D;
+    private static final float SPIKE_SCALE = .72F;
+    private static ItemStack lodgedSpike;
 
     public ArborOfWillRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -90,6 +100,9 @@ public final class ArborOfWillRenderer extends EntityRenderer<ArborOfWillEntity>
         renderSkillOrchard(arbor, stack, buffers, placements, progress, whorls, time, partial);
         renderHeartPulse(pose, buffers, height, time);
         renderPomeWounds(arbor, pose, buffers);
+        if (arbor.spiked()) {
+            renderLodgedSpike(arbor, stack, buffers, light, time);
+        }
         if (arbor.degree() >= 8) {
             renderApotheosisGlow(pose, buffers, arbor.degree(), time);
         }
@@ -183,6 +196,36 @@ public final class ArborOfWillRenderer extends EntityRenderer<ArborOfWillEntity>
         out.addVertex(m, (float) (a.x() + side.x()), (float) (a.y() + side.y()), (float) (a.z() + side.z())).setColor(red, green, blue, alpha);
         out.addVertex(m, (float) (b.x() + side.x()), (float) (b.y() + side.y()), (float) (b.z() + side.z())).setColor(red, endGreen, blue, endAlpha);
         out.addVertex(m, (float) (b.x() - side.x()), (float) (b.y() - side.y()), (float) (b.z() - side.z())).setColor(red, endGreen, blue, endAlpha);
+    }
+
+    /**
+     * The owner's Mind Spike, driven into the trunk on the gate's side at chest height and left there: the item tipped
+     * down into the bark, with a short lit split where it went in.
+     */
+    private static void renderLodgedSpike(ArborOfWillEntity arbor, PoseStack stack, MultiBufferSource buffers,
+            int light, float time) {
+        double top = ArborBarkMeshes.trunkHeight(arbor.degree()) * ArborSkeleton.TRUNK_SPAN;
+        double phi = Math.PI * 0.5D;
+        ArborCanopyGeometry.Point entry = ArborBarkMeshes.surfacePoint(LODGE_HEIGHT, phi, top, 0.0D);
+        float pulse = .55F + .25F * (float) Math.sin(time * .11F);
+        glowStrip(buffers, stack.last(), ArborBarkMeshes.surfacePoint(LODGE_HEIGHT - .24, phi, top, .012),
+                ArborBarkMeshes.surfacePoint(LODGE_HEIGHT + .2, phi, top, .012), .012, .94F, .04F, .07F, pulse);
+
+        stack.pushPose();
+        stack.translate(entry.x(), entry.y(), entry.z() + SPIKE_STANDOUT);
+        // Sprite tip runs +x+y; turn it along +x, then into the trunk (-z), then tip it down into the bark.
+        stack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-22.0F));
+        stack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+        stack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-45.0F));
+        stack.scale(SPIKE_SCALE, SPIKE_SCALE, SPIKE_SCALE);
+        Minecraft.getInstance().getItemRenderer().renderStatic(lodgedSpike(), ItemDisplayContext.NONE, light,
+                OverlayTexture.NO_OVERLAY, stack, buffers, arbor.level(), arbor.getId());
+        stack.popPose();
+    }
+
+    private static ItemStack lodgedSpike() {
+        if (lodgedSpike == null) lodgedSpike = new ItemStack(ItemInit.mind_spike.get());
+        return lodgedSpike;
     }
 
     /** Glowing seams inside the Pome gashes cut into the cached bark. */

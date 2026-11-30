@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -13,6 +16,9 @@ import net.minecraft.world.entity.player.Player;
  */
 public final class ManipulationChargeClock {
 	private static final Map<UUID, Start> STARTS = new HashMap<>();
+	/** When each charging player's swell last started: its loop is 40 ticks, laid again a little early so it overlaps. */
+	private static final Map<UUID, Long> SWELLS = new HashMap<>();
+	static final int CHARGE_LOOP_TICKS = 36;
 
 	private ManipulationChargeClock() {
 	}
@@ -25,11 +31,20 @@ public final class ManipulationChargeClock {
 	public static void observe(Player player, String manipulation, int held) {
 		if (held <= 0) {
 			STARTS.remove(player.getUUID());
+			SWELLS.remove(player.getUUID());
 			return;
 		}
 		Start start = STARTS.get(player.getUUID());
 		if (held == 1 || start == null || !start.manipulation.equals(manipulation)) {
 			STARTS.put(player.getUUID(), new Start(manipulation, player.level().getGameTime()));
+		}
+		// The swell plays while the charge is held, paced by the server's clock however often the client reports.
+		long now = player.level().getGameTime();
+		Long swell = SWELLS.get(player.getUUID());
+		BloodManipulation charged = swell == null || now - swell >= CHARGE_LOOP_TICKS ? ManipulationInit.getByName(manipulation) : null;
+		if (charged != null && charged.getType() == EnumManipulationType.CHARGED) {
+			SWELLS.put(player.getUUID(), now);
+			player.level().playSound(null, player.blockPosition(), SoundInit.MAGIC_CHARGE.get(), SoundSource.PLAYERS, 0.7F, 1.0F);
 		}
 	}
 
@@ -55,11 +70,13 @@ public final class ManipulationChargeClock {
 	/** A charged cast resolved; the next one needs a fresh key-down. */
 	public static void release(Player player) {
 		STARTS.remove(player.getUUID());
+		SWELLS.remove(player.getUUID());
 	}
 
 	/** Called by {@code TransientServerStateEvents} when a server starts and stops. */
 	public static void clearSessionState() {
 		STARTS.clear();
+		SWELLS.clear();
 	}
 
 	private record Start(String manipulation, long at) {

@@ -139,7 +139,7 @@ public final class BloodStructureCrafting {
 				} else {
 					player.displayClientMessage(
 							Component.translatable("message.hemomancy.blood_structure_crafting.not_enough_blood_can_be_drawn"), true);
-					player.playNotifySound(SoundInit.RITE_CANCEL.get(), SoundSource.PLAYERS, 0.35f, 1.25f);
+					player.playNotifySound(SoundInit.BLOOD_REFUSAL.get(), SoundSource.PLAYERS, 0.35f, 1.0f);
 					handled = true;
 				}
 				break;

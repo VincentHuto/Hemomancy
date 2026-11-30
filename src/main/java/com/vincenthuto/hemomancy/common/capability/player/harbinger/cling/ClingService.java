@@ -5,6 +5,7 @@ import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
@@ -16,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -62,7 +62,7 @@ public final class ClingService {
 		Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5D));
 		ManipulationVisuals.burst(player.serverLevel(), ManipulationVisuals.Form.ANIMUS_CONJURE, player.position()
 				.add(0.0D, player.getBbHeight() * 0.5D, 0.0D), at, 0.45D, 10);
-		player.level().playSound(null, at.x, at.y, at.z, SoundEvents.ROOTED_DIRT_PLACE, SoundSource.PLAYERS, 0.9F, 0.6F);
+		player.level().playSound(null, at.x, at.y, at.z, SoundInit.PLAYER_CLING_ATTACH.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
 		HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_CLINGING);
 	}
 
@@ -76,7 +76,7 @@ public final class ClingService {
 		if (reasonKey != null) {
 			player.displayClientMessage(Component.translatable(reasonKey).withStyle(ChatFormatting.GRAY), true);
 		}
-		player.level().playSound(null, player.blockPosition(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.PLAYERS, 0.6F, 0.8F);
+		player.level().playSound(null, player.blockPosition(), SoundInit.PLAYER_CLING_RELEASE.get(), SoundSource.PLAYERS, 0.6F, 1.0F);
 	}
 
 	/** Sends the cling to the owner and everyone tracking them. */

@@ -18,7 +18,9 @@ import org.joml.Matrix4f;
 /**
  * Draws what moves inside and around the baked Morphling Incubator model: the blood in its glass tank,
  * the incubated item floating under the umbilical cord, and the orbiting catalysts. Tank dimensions
- * mirror tools/model_export/morphling_incubator.py.
+ * mirror tools/model_export/morphling_incubator.py, which holds the painted art (docs/art/stations/morphling_incubator)
+ * to them: the blood is the art's hidden "Incubation blood reference" (apothem 4.4 px from the floor at 5.55 px) and
+ * fills to just under the placenta, and the item floats where its "Suspended polyp reference" hangs.
  */
 public class MorphlingIncubatorRenderer implements BlockEntityRenderer<MorphlingIncubatorBlockEntity> {
 	private static final float FLUID_RADIUS = 4.4F / 16F;

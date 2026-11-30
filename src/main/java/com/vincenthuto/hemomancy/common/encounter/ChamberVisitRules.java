@@ -15,13 +15,9 @@ public final class ChamberVisitRules {
 
 	public static int durationTicks(int degree, ChamberVisitMode mode, boolean attuned) {
 		if (mode == ChamberVisitMode.GUIDED) return 2_400;
-		if (attuned || mode == ChamberVisitMode.ATTUNED || mode == ChamberVisitMode.ADMIN) return 0;
-		if (mode == ChamberVisitMode.DREAM) return Math.max(1, Math.min(2, degree)) * 1_200;
-		return switch (Math.max(3, degree)) {
-			case 3 -> 6_000;
-			case 4 -> 12_000;
-			default -> 24_000;
-		};
+		if (mode == ChamberVisitMode.DREAM && !attuned) return Math.max(1, Math.min(2, degree)) * 1_200;
+		// A Seat visit, attuned or not, runs on no clock: it ends at the paired Seat (owner's ruling, 2026-11-29).
+		return 0;
 	}
 
 	public static int radiusForDegree(int degree) {
@@ -42,6 +38,6 @@ public final class ChamberVisitRules {
 
 	public static boolean isProtected(ChamberVisitMode mode) {
 		return mode == ChamberVisitMode.DREAM || mode == ChamberVisitMode.GUIDED
-				|| mode == ChamberVisitMode.TIMED_CHAIR;
+				|| mode == ChamberVisitMode.CHAIR;
 	}
 }

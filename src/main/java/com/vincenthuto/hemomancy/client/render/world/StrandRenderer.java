@@ -810,11 +810,12 @@ public final class StrandRenderer {
 			body[i] = 0.2D * Math.sin(Math.PI * Math.min(1.0D, 0.25D + t * 0.75D)) + 0.02D;
 			core[i] = body[i] * 0.3D;
 		}
-		ribbonPath(p, pale, shaft, eye, StrandSchoolGeometry.scaled(body, 1.7D), WISP, seed + 3, TINT, alpha * 0.6F);
-		ribbonPath(p, glass, shaft, eye, body, RIBBON, seed, TINT, alpha);
-		ribbonPath(p, glass, shaft, eye, StrandSchoolGeometry.scaled(body, 0.7D), RIBBON, seed + 6, TINT, alpha);
-		ribbonPath(p, pale, shaft, eye, core, RIBBON, seed + 1, TINT, alpha);
-		card(p, pale, point, right, up, 0.22D, 0.22D, FOCUS, seed + 2, TINT, alpha);
+		// Every layer faces the eye along the same spine, so each sits a hair nearer the eye than the one under it;
+		// coplanar they fight for depth, worst in first person where the shaft fills the view.
+		ribbonPath(p, pale, towardEye(shaft, eye, 0), eye, StrandSchoolGeometry.scaled(body, 1.7D), WISP, seed + 3, TINT, alpha * 0.6F);
+		ribbonPath(p, glass, towardEye(shaft, eye, 1), eye, body, RIBBON, seed, TINT, alpha);
+		ribbonPath(p, glass, towardEye(shaft, eye, 2), eye, StrandSchoolGeometry.scaled(body, 0.7D), RIBBON, seed + 6, TINT, alpha);
+		ribbonPath(p, pale, towardEye(shaft, eye, 3), eye, core, RIBBON, seed + 1, TINT, alpha);
 		if (trail > 0.02D) {
 			// Frost torn off the shaft as it flies.
 			List<Vec3> wake = new ArrayList<>(7);
@@ -824,6 +825,19 @@ public final class StrandRenderer {
 			}
 			ribbonPath(p, pale, wake, eye, 0.16D, 0.02D, WISP, seed + 5, TINT, alpha * 0.7F * (float) trail);
 		}
+	}
+
+	/** The path moved {@code layer} small steps toward the eye, so stacked eye-facing ribbons keep their order. */
+	private static List<Vec3> towardEye(List<Vec3> path, Vec3 eye, int layer) {
+		if (layer == 0) return path;
+		List<Vec3> moved = new ArrayList<>(path.size());
+		for (Vec3 at : path) {
+			Vec3 look = eye.subtract(at);
+			double distance = look.length();
+			// A step that grows with distance, since depth precision falls off the further away the shaft is.
+			moved.add(distance < 1.0E-4D ? at : at.add(look.scale(layer * Math.max(0.004D, distance * 0.002D) / distance)));
+		}
+		return moved;
 	}
 
 	/**

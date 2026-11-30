@@ -1,0 +1,10 @@
+{
+  "type": "hutoslib:page",
+  "decal": false,
+  "ordinality": 30,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Carving a Scar",
+  "subtitle": "Cut in your own Chamber",
+  "text": "A scar is carved in your own Chamber of Will, not at a bench. Sneak and sit on a Somnolent Seat to go there. Drive the Mind Spike the Vein-Mason gave you into your Arbor once and the sky cracks; it stays cracked. Light each layer's offering in one of your room's Braziers. Hold the pattern paper in your off hand and the Vivianite Scalpel in your main hand, aim at the crack and hold use to open the cut. Cut each layer's cells on the brain. A closed layer burns its offering and costs 25 mL; a stray cut costs 5 mL and wears the scalpel. Press your inventory key (E by default) or sneak to withdraw. Finished layers stay if you leave. The last layer teaches the scar. Tier three needs Deep Inscription.",
+  "icon": "hemomancy:vivianite_scalpel"
+}

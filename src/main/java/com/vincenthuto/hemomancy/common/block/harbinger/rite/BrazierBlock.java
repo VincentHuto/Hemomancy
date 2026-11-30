@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodAbsorptionItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodProjectionItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
@@ -21,7 +22,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
@@ -79,8 +79,8 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 	/** Ritual phase: 0 = unlit, 1 = lit; 2 is retired (see the class comment) and treated as lit. */
 	public static final IntegerProperty RITUAL_PHASE = IntegerProperty.create("ritual_phase", 0, 2);
 
-	// Coal bed from the same model, and the blood pool and flame tips BrazierFlames draws when lit, in blocks above
-	// the brazier's base.
+	// The art's "Cold coal bed" top (docs/art/stations/iron_brazier, Coal bed 01), and the blood pool and flame tips
+	// BrazierFlames draws when lit, in blocks above a standing brazier's base (BrazierMount drops the other mounts).
 	private static final double COAL_TOP = 11.3D / 16.0D;
 	private static final double POOL_TOP = 12.3D / 16.0D;
 	private static final double FLAME_TOP = 23.0D / 16.0D;
@@ -228,6 +228,8 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 		IronBrazierBlockEntity brazierTE = be instanceof IronBrazierBlockEntity brazier ? brazier : null;
 		if (player.isShiftKeyDown() && brazierTE != null && brazierTE.hasOffering()) {
 			ItemStack extracted = brazierTE.extractOffering();
+			worldIn.playSound(null, pos, SoundInit.BLOCK_IRON_BRAZIER_OFFERING.get(), SoundSource.BLOCKS, 0.7F,
+					0.9F + worldIn.random.nextFloat() * 0.15F);
 			if (!player.getInventory().add(extracted)) {
 				player.drop(extracted, false);
 			}
@@ -248,6 +250,8 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 		if (!brazier.insertOffering(player, stack)) {
 			return false;
 		}
+		level.playSound(null, pos, SoundInit.BLOCK_IRON_BRAZIER_OFFERING.get(), SoundSource.BLOCKS, 0.7F,
+				0.95F + level.random.nextFloat() * 0.15F);
 		if (level instanceof ServerLevel serverLevel) {
 			BrazierSpecialOfferingEffects.spawn(serverLevel, pos, feedbackStack, lit, true);
 		}
@@ -295,7 +299,7 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 			brazier.setPooledBlood(pooled - drawn);
 			if (!BrazierBloodInteractionRules.isDry(pooled - drawn)) {
 				if (level.getGameTime() % 8L == 0L) {
-					level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.3F, 1.35F);
+					level.playSound(null, pos, SoundInit.BLOOD_ABSORB_DRAW.get(), SoundSource.BLOCKS, 0.3F, 1.0F);
 				}
 				return drawn;
 			}
@@ -305,7 +309,7 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 					pos.getZ() + 0.5D, 18, 0.18D, 0.12D, 0.18D, 0.025D);
 			level.sendParticles(HemoParticleData.emberSpark(SANGUINE_EMBER, 0.06F, 0.8F, 18), pos.getX() + 0.5D,
 					coals, pos.getZ() + 0.5D, 10, 0.2D, 0.04D, 0.2D, 0.02D);
-			level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.55F, 1.0F);
+			level.playSound(null, pos, SoundInit.BLOCK_IRON_BRAZIER_EXTINGUISH.get(), SoundSource.BLOCKS, 0.55F, 1.0F);
 			return drawn;
 		}
 		// An offering is drawn out by whichever brazier rite claims it (Memory, Scar, Living Weapon Graft, then the
@@ -335,7 +339,7 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 		brazier.setPooledBlood(brazier.getPooledBlood() + poured);
 		if (!BrazierBloodInteractionRules.isFull(brazier.getPooledBlood(), BLOOD_TO_LIGHT)) {
 			if (level.getGameTime() % 8L == 0L) {
-				level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.3F, 1.35F);
+				level.playSound(null, pos, SoundInit.BLOOD_POUR_IRON_BOWL.get(), SoundSource.BLOCKS, 0.3F, 1.0F);
 			}
 			return poured;
 		}
@@ -344,7 +348,7 @@ public class BrazierBlock extends Block implements EntityBlock, SimpleWaterlogge
 		HLParticleUtils.spawnPoof(level, pos, HemoParticleData.bloodCell(ParticleColor.BLOOD));
 		BrazierSpecialOfferingEffects.spawn(level, pos, offering, true,
 				BrazierSpecialOfferingRules.shouldEmitOnIgnition(false, true, !offering.isEmpty()));
-		level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.55F, 0.75F);
+		level.playSound(null, pos, SoundInit.BLOCK_IRON_BRAZIER_IGNITE.get(), SoundSource.BLOCKS, 0.55F, 1.0F);
 		return poured;
 	}
 

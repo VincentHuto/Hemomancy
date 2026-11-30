@@ -29,8 +29,9 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 /**
  * Where the boss scene director meets the game: it ticks the scene and the skip, borrows and returns the camera type
  * for cinematic shots, turns the camera (the shot's look, or the scene's offsets and shake on the player's own view),
- * holds movement input, and hides the vanilla HUD while the scene asks. The camera's position for a shot is placed by
- * {@code MixinCamera} through {@link #shotPosition}.
+ * holds movement input, and hides the vanilla HUD while the scene asks. A shot holds the camera through
+ * {@link #TAKEOVER}, the first of {@link CameraTakeovers}: {@code MixinCamera} places it and the takeovers' angle
+ * handler turns it.
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID, value = Dist.CLIENT)
 public final class BossSceneClientEvents {
@@ -69,35 +70,58 @@ public final class BossSceneClientEvents {
 		DIRECTOR.playerCloned();
 	}
 
+	/** A cinematic shot's hold on the camera, asked first by {@link CameraTakeovers}. */
+	public static final CameraTakeover TAKEOVER = new CameraTakeover() {
+		@Override
+		public Vec3 position(float partialTick) {
+			return shotPosition(partialTick);
+		}
+
+		@Override
+		public float[] angles(float partialTick) {
+			return shotAngles(partialTick);
+		}
+	};
+
+	/**
+	 * Turns the player's own view by the scene's offsets and shake. A cinematic shot's look is the camera takeover's
+	 * ({@link #shotAngles}), set by {@link CameraTakeovers}.
+	 */
 	@SubscribeEvent
 	public static void turnCamera(ViewportEvent.ComputeCameraAngles event) {
 		if (!DIRECTOR.presenting()) return;
-		BossScene scene = DIRECTOR.scene();
 		float partial = (float) event.getPartialTick();
-		float t = DIRECTOR.time(partial);
+		if (shotPosition(partial) != null) return;
+		CameraOffsets offsets = DIRECTOR.scene().offsets(DIRECTOR.time(partial));
+		float[] shake = shake(offsets, partial);
+		event.setRoll(event.getRoll() + offsets.roll() + shake[0] * 0.5F);
+		event.setPitch(event.getPitch() + offsets.pitch() + shake[1] * 0.45F);
+		event.setYaw(event.getYaw() + offsets.yaw());
+	}
+
+	/** The shot's look this frame with only the shake riding on it, or null when no shot holds the camera. */
+	@Nullable
+	static float[] shotAngles(float partial) {
+		if (!DIRECTOR.presenting()) return null;
 		Vec3 shot = shotPosition(partial);
-		if (shot != null) {
-			float[] look = CinematicShot.lookAngles(shot, lookTarget(DIRECTOR.boss(), scene.shot().at(t), partial));
-			event.setYaw(look[0]);
-			event.setPitch(look[1]);
-			event.setRoll(0.0F);
-		}
-		CameraOffsets offsets = scene.offsets(t);
+		if (shot == null) return null;
+		BossScene scene = DIRECTOR.scene();
+		float t = DIRECTOR.time(partial);
+		float[] look = CinematicShot.lookAngles(shot, lookTarget(DIRECTOR.boss(), scene.shot().at(t), partial));
+		float[] shake = shake(scene.offsets(t), partial);
+		// a shot keeps its framing: only the shake rides on it
+		return new float[] {look[0], look[1] + shake[1] * 0.45F, shake[0] * 0.5F};
+	}
+
+	/** The scene's shake this frame as {roll, pitch}, before the shot or view scales it. */
+	private static float[] shake(CameraOffsets offsets, float partial) {
 		Minecraft minecraft = Minecraft.getInstance();
 		float time = (minecraft.player == null ? 0 : minecraft.player.tickCount) + partial;
 		// two detuned waves, so the shake never reads as a metronome
 		float shake = HemoClientConfig.bossSceneShake() ? offsets.shake() : 0.0F;
-		float shakeRoll = shake * (Mth.sin(time * 1.31F) * 0.6F + Mth.sin(time * 2.17F) * 0.4F);
-		float shakePitch = shake * (Mth.cos(time * 1.53F) * 0.6F + Mth.sin(time * 2.71F + 1.0F) * 0.4F);
-		if (shot != null) {
-			// a shot keeps its framing: only the shake rides on it
-			event.setRoll(shakeRoll * 0.5F);
-			event.setPitch(event.getPitch() + shakePitch * 0.45F);
-			return;
-		}
-		event.setRoll(event.getRoll() + offsets.roll() + shakeRoll * 0.5F);
-		event.setPitch(event.getPitch() + offsets.pitch() + shakePitch * 0.45F);
-		event.setYaw(event.getYaw() + offsets.yaw());
+		float roll = shake * (Mth.sin(time * 1.31F) * 0.6F + Mth.sin(time * 2.17F) * 0.4F);
+		float pitch = shake * (Mth.cos(time * 1.53F) * 0.6F + Mth.sin(time * 2.71F + 1.0F) * 0.4F);
+		return new float[] {roll, pitch};
 	}
 
 	/** The camera's position for this frame's shot, or null when the player keeps their own view. */

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.congeatio;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
@@ -216,7 +217,7 @@ public final class GlacialGraspSculpting implements VerbSculpting {
 		Vec3 centre = target.getBoundingBox().getCenter();
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.CRUOR_BREAK, centre, centre.add(0.0D, 0.5D, 0.0D),
 				Math.max(0.8D, target.getBbWidth()), 18);
-		level.playSound(null, target.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.7F);
+		level.playSound(null, target.blockPosition(), SoundInit.MANIPULATION_GLACIAL_GRASP_SHATTER.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 		SPENT.put(player.getUUID(), level.getGameTime() + GlacialGraspRules.SPENT_TICKS);
 		// A squeeze ends the hold as a hand closing, never a release: no Sentence follows it.
 		SculptingSessions.end(player, false);

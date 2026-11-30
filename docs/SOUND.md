@@ -129,6 +129,32 @@ search phrases; it is a dated snapshot and is not edited.
 - Blood moveset stage 3 (Tenebris, 2026-11-26): no new file. The slip plays Void Shroud's cast event at the caster, the
   shade step Umbral Step's at the landing, and the back press's Reversal its own cast sound and the Enderman teleport,
   as its R does. Whether either wants a file of its own waits on UN-44 (BM-115).
+- Scar carving (2026-11-29): eight `scar_carving.*` events and nine files edited from Game Audio Pro without an owner
+  pick (`scar_carving/*.ogg`, rows in SOUND_CREDITS.md; built by `.superpowers/sdd/2026-11-29-scar-carving/sound_build.py`).
+  The Spike's impact, the rumble and the sky crack play in the world at the impact; the cut opening, and a carve whose
+  layers were all kept already, play at the body. Once the view is out the camera hangs about 50 blocks from the body,
+  so the blade drag (at most every 4 ticks while cells open), a stray, a layer closing and the finished scar play
+  unplaced to the owner only, from `client/render/world/scarcarve/ScarCarveSounds`. No bell, brass or copper: wet
+  foley, leather, an ice crack, deep booms. They wait on UN-44's listening like the rest.
+- Sound S3/S4, first pass (2026-11-29): built from the owner's partial `gap_picks.json` (153 of the 411 priority 1
+  events picked; bosses, Saints and creature voices skipped because the library is thin on creatures). 152 events, 250
+  files, made by `.superpowers/sdd/2026-11-29-sound-s3/sound_build.py` (local) and registered by `register.py` beside
+  it. How a pick list was read: takes of one name family are variants, one file each (at most four); takes of
+  different families are layers mixed into one file, variant *i* layering take *i* of each family. Heartbeats layer one
+  thud twice, 230 ms apart, the second at 0.6. Every file is trimmed of lead silence, high-passed at 35 Hz, filtered
+  and pitched per family where the pick needed it (the silenced pistol under Blood Shot is pitched to 0.8 and
+  low-passed at 2.2 kHz so it reads as a wet shot, not a gun), cut to the audit's length, faded, limited and peak
+  normalised to -3 dBFS (loops -6 dBFS), mono. A looping event's file has a crossfaded seam. Event volumes in
+  `sounds.json` are 0.85 for one-shots, 0.7 for loops, lower for frequent ticks (the termite's chew 0.4). 37 events
+  that existed were repointed (6 cast events among them, now in `ManipulationCastSoundsTest.SOURCED`); 115 are new,
+  each with its own subtitle. `entity.circus_carousel.*` in the audit is today's `entity.impaled_procession.*`. The
+  Freesound files these replaced (the troupe's windup, phase change and finale, the procession's anchor and thread,
+  Riposte's parry clang, the rite culmination boom) are in `removed_assets/`.
+- Same pass: Funeral Bell's toll is held on its vanilla bell alias. The owner picked a bell take, which UN-13 A rules
+  out for Harbinger content; it waits on the owner (UN-44). Eight events were marked "none fit" and keep their
+  stand-ins: `magic.out_of_blood`, `item.living_spear.flare`, `station.somatic_loom.charge`,
+  `station.somatic_loom.trace_retract`, `entity.erythromycelium_eruptus.swell`, `rite.brazier.memory`, `rite.floor_form`,
+  `rite.sigil_awaken`.
 
 ## Open questions
 
@@ -149,3 +175,4 @@ blood moveset's Mortar-ready stand-in is BM-10.
 - 2026-11-14: the owner answered UN-11, UN-13, UN-14 and UN-18 and accepted UN-12, UN-16, UN-17, UN-36 and UN-70.
 - 2026-11-16: B35 built the cast events, the Mycophant rename and trim, the termite and thorn thinning, the two dropped
   doubles, and the credits file with its test.
+- 2026-11-29: the first Sound S3/S4 pass from the owner's picks: 152 events, 250 Game Audio Pro files.

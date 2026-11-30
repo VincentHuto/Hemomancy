@@ -148,8 +148,8 @@ Hemomancy's JEI integration covers the custom crafting systems. This branch load
 
 #### Recipe Categories
 
-**Cerebral Scarring Station**
-- Shows scar carving recipes (`ScarStationRecipeCategory`)
+**Scar Carving**
+- Shows each scar's layered pattern and the offering each layer burns, with the Vivianite Scalpel as catalyst (`ScarCarvingRecipeCategory`)
 
 **Blood Structure Crafting**
 - Shows floorless structure recipes (Living Staff, Liber, Centrifuge, Alembic...)

@@ -3,12 +3,12 @@
  "render_type": "translucent",
  "ambientocclusion": false,
  "textures": {
-  "particle": "minecraft:block/red_stained_glass",
-  "liq_animus": "minecraft:block/red_stained_glass"
+  "particle": "hemomancy:block/somatic_loom",
+  "atlas": "hemomancy:block/somatic_loom"
  },
  "elements": [
   {
-   "name": "vial_animus",
+   "name": "Vial animus 001",
    "from": [
     -7.3,
     3.7,
@@ -16,63 +16,63 @@
    ],
    "to": [
     -5.3,
-    4.7,
+    6.1,
     1.0
    ],
    "faces": {
     "north": {
      "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
+      12.8125,
+      4.51875,
+      12.9375,
+      4.66875
      ],
-     "texture": "#liq_animus"
-    },
-    "south": {
-     "uv": [
-      8.7,
-      11.3,
-      10.7,
-      12.3
-     ],
-     "texture": "#liq_animus"
+     "texture": "#atlas"
     },
     "east": {
      "uv": [
-      14.0,
-      11.3,
-      16.0,
-      12.3
+      12.8125,
+      4.51875,
+      12.9375,
+      4.66875
      ],
-     "texture": "#liq_animus"
+     "texture": "#atlas"
+    },
+    "south": {
+     "uv": [
+      12.8125,
+      4.51875,
+      12.9375,
+      4.66875
+     ],
+     "texture": "#atlas"
     },
     "west": {
      "uv": [
-      14.0,
-      11.3,
-      16.0,
-      12.3
+      12.8125,
+      4.51875,
+      12.9375,
+      4.66875
      ],
-     "texture": "#liq_animus"
+     "texture": "#atlas"
     },
     "up": {
      "uv": [
-      8.7,
-      14.0,
-      10.7,
-      16.0
+      11.375,
+      6.125,
+      11.5,
+      6.25
      ],
-     "texture": "#liq_animus"
+     "texture": "#atlas"
     },
     "down": {
      "uv": [
-      8.7,
-      14.0,
-      10.7,
-      16.0
+      11.625,
+      6.125,
+      11.75,
+      6.25
      ],
-     "texture": "#liq_animus"
+     "texture": "#atlas"
     }
    }
   }

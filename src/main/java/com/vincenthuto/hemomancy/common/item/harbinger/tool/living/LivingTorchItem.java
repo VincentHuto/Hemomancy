@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodAccounting;
@@ -81,8 +82,8 @@ public class LivingTorchItem extends LivingToolItem {
 		if (!level.isClientSide) {
 			REACHED.put(player.getUUID(), new HashSet<>());
 			PacketHandler.syncPlayerAnimation(player, PlayerAnimationKind.LIVING_TORCH_BREATH, true, hand);
-			level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE,
-					SoundSource.PLAYERS, 0.8F, 0.72F);
+			level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_TORCH_WINDUP.get(),
+					SoundSource.PLAYERS, 0.8F, 1.0F);
 		}
 		return new InteractionResultHolder<>(InteractionResult.CONSUME, stack);
 	}
@@ -105,8 +106,8 @@ public class LivingTorchItem extends LivingToolItem {
 		}
 		int elapsed = getUseDuration(stack, living) - remainingUseDuration;
 		if (elapsed == LivingTorchBreathRules.WINDUP_TICKS - 1) {
-			level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_BREATH,
-					SoundSource.PLAYERS, 0.7F, 0.7F);
+			level.playSound(null, player.blockPosition(), SoundInit.ITEM_LIVING_TORCH_BREATH_START.get(),
+					SoundSource.PLAYERS, 0.7F, 1.0F);
 		}
 		if (!LivingTorchBreathRules.shouldDrainBlood(elapsed)) return;
 		if (!LivingTorchBreathRules.canPay(blood.getBloodVolume())) {

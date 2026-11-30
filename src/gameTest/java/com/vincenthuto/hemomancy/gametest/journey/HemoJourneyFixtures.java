@@ -15,7 +15,6 @@ import com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerAlchemistDi
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.*;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
-import com.vincenthuto.hemomancy.common.event.MachineAccessEvents;
 import com.vincenthuto.hemomancy.common.init.*;
 import com.vincenthuto.hemomancy.common.item.component.LivingWeaponForm;
 import com.vincenthuto.hemomancy.common.item.component.LivingWeaponGraftData;
@@ -245,10 +244,12 @@ public final class HemoJourneyFixtures {
 				case ARTIFICER_BARBED_RESEARCH_REWARD -> spawnAlchemist(level, origin);
 				case ARTIFICER_FORK_DEMONSTRATION -> prepareForkDemonstration(player, level, origin);
 				case VEIN_MASON_LESSON -> prepareVeinMasonLesson(player, level, origin);
-				case FIRST_SCAR_CARVED -> prepareFirstScarCarve(player, origin);
-				case FIRST_SCAR_LEARNED -> prepareScarBrazier(player, origin, false);
+				case FIRST_SCAR_LEARNED -> {
+					prepareVeinMasonRank(player);
+					prepareScarCarve(player, VeinMasonScarLesson.forPlayer(player));
+				}
 				case FIRST_EFFIGY_PATTERN -> prepareFirstEffigyPattern(player, origin);
-				case FIRST_EFFIGY_LOADOUT -> prepareScarBrazier(player, origin, true);
+				case FIRST_EFFIGY_LOADOUT -> prepareLoadoutBrazier(player, origin);
 				case VEIN_MASON_REWARD -> prepareVeinMason(player, level, origin);
 				case VEIN_MASON_D5_STRAIN -> prepareVeinMasonD5Strain(player, level, origin);
 				case VEIN_MASON_D5_DIAGNOSIS, VEIN_MASON_D5_REWARD -> prepareVeinMason(player, level, origin);
@@ -289,9 +290,11 @@ public final class HemoJourneyFixtures {
 					spawnMnemonist(level, origin);
 				}
 				case VEIN_MASON_D6_FIRST_ROUTE, VEIN_MASON_D6_SECOND_ROUTE -> prepareMatchingNoeticCast(player, level, origin);
-				case VEIN_MASON_D6_SCAR_CARVED -> prepareContinuationScarCarve(player, origin);
-				case VEIN_MASON_D6_SCAR_LEARNED -> prepareContinuationScarBrazier(player, origin, false);
-				case VEIN_MASON_D6_LOADOUT -> prepareContinuationScarBrazier(player, origin, true);
+				case VEIN_MASON_D6_SCAR_LEARNED -> {
+					prepareVeinMasonD6(player);
+					prepareScarCarve(player, VeinMasonScarLesson.strongestForPlayer(player, 2));
+				}
+				case VEIN_MASON_D6_LOADOUT -> prepareContinuationLoadoutBrazier(player, origin);
 				case CHAMBER_RETURNED -> HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(6);
 				case COVENANT_THRONE_BOUND -> {
 					set(player, origin.above(), BlockInit.covenant_throne.get());
@@ -338,7 +341,6 @@ public final class HemoJourneyFixtures {
 				if (player.getVehicle() instanceof com.vincenthuto.hemomancy.common.entity.utility.ArmatureRestraintEntity restraint
 						&& restraint.isForArmature(pos)) player.stopRiding();
 				if (level.getBlockEntity(pos) instanceof SomaticLoomBlockEntity loom) loom.contents.clear();
-				if (level.getBlockEntity(pos) instanceof ScarStationBlockEntity station) station.contents.clear();
 				if (level.getBlockEntity(pos) instanceof GhastlyAlembicBlockEntity alembic) alembic.clearContent();
 				if (level.getBlockEntity(pos) instanceof MycelialLanternBlockEntity lantern) lantern.clearContent();
 				if (level.getBlockEntity(pos) instanceof HematicArmatureBlockEntity armature) armature.clearContent();
@@ -526,7 +528,6 @@ public final class HemoJourneyFixtures {
 			case WOVEN_VESSEL_TURN_IN -> HarbingerAdvancementGranter.isMnemonistWovenVesselComplete(player);
 			case FIRST_MEMORY_WOVEN -> HarbingerAdvancementGranter.isMnemonistFirstWeaveComplete(player);
 			case VEIN_MASON_LESSON -> HarbingerAdvancementGranter.isVeinMasonFirstLesson(player);
-			case FIRST_SCAR_CARVED -> HarbingerAdvancementGranter.isVeinMasonFirstScarCarved(player);
 			case FIRST_SCAR_LEARNED -> HarbingerAdvancementGranter.isVeinMasonFirstScarLearned(player);
 			case FIRST_EFFIGY_PATTERN -> HarbingerAdvancementGranter.isVeinMasonFirstEffigyPattern(player);
 			case FIRST_EFFIGY_LOADOUT -> HarbingerAdvancementGranter.isVeinMasonFirstEffigyLoadout(player);
@@ -574,25 +575,33 @@ public final class HemoJourneyFixtures {
 			case WOVEN_VESSEL_TURN_IN -> List.of(new ItemStack(ItemInit.bleeding_bulb.get()),
 					new ItemStack(ItemInit.vivacious_enzyme.get(), 3));
 			case FIRST_MEMORY_WOVEN -> List.of(new ItemStack(ItemInit.memory_blood_shot.get()));
-			case VEIN_MASON_LESSON -> List.of(new ItemStack(ItemInit.scar_pattern.get()),
-					new ItemStack(ItemInit.scar_blank.get()),
-					new ItemStack(VeinMasonScarLesson.forPlayer(player).catalyst()),
-					new ItemStack(ItemInit.hematic_iron_knapper.get()));
+			case VEIN_MASON_LESSON -> firstLessonKit(player);
 			case FIRST_EFFIGY_PATTERN -> List.of(new ItemStack(ItemInit.scar_pattern.get()));
-			case VEIN_MASON_REWARD -> List.of(new ItemStack(ItemInit.scar_pattern.get()),
-					new ItemStack(ItemInit.scar_blank.get()),
-					new ItemStack(VeinMasonScarLesson.continuationForPlayer(player).catalyst()),
-					new ItemStack(ItemInit.runic_motif_paper.get(), 4));
-			case VEIN_MASON_D5_REWARD -> List.of(new ItemStack(ItemInit.scar_pattern.get()),
-					new ItemStack(ItemInit.scar_blank.get()),
-					new ItemStack(VeinMasonScarLesson.strongestForPlayer(player, 2).catalyst()),
-					new ItemStack(ItemInit.runic_motif_paper.get(), 4));
-			case VEIN_MASON_D6_REWARD -> List.of(new ItemStack(ItemInit.scar_pattern.get()),
-					new ItemStack(ItemInit.scar_blank.get()),
-					new ItemStack(VeinMasonScarLesson.strongestForPlayer(player, 3).catalyst()),
-					new ItemStack(ItemInit.runic_motif_paper.get(), 8));
+			case VEIN_MASON_REWARD -> laterKit(player, VeinMasonScarLesson.continuationForPlayer(player), 4);
+			case VEIN_MASON_D5_REWARD -> laterKit(player, VeinMasonScarLesson.strongestForPlayer(player, 2), 4);
+			case VEIN_MASON_D6_REWARD -> laterKit(player, VeinMasonScarLesson.strongestForPlayer(player, 3), 8);
 			default -> List.of();
 		};
+	}
+
+	/** The first kit (2026-11-29): the pattern, a Mind Spike, one offering per layer and a Vivianite Scalpel. */
+	private static List<ItemStack> firstLessonKit(ServerPlayer player) {
+		List<ItemStack> kit = new ArrayList<>();
+		kit.add(new ItemStack(ItemInit.scar_pattern.get()));
+		kit.add(new ItemStack(ItemInit.mind_spike.get()));
+		kit.addAll(VeinMasonScarLesson.forPlayer(player).offerings(player.level()));
+		kit.add(new ItemStack(ItemInit.vivianite_scalpel.get()));
+		return kit;
+	}
+
+	/** A later kit: the pattern, the scar's catalyst read from its recipe, and motif paper. */
+	private static List<ItemStack> laterKit(ServerPlayer player, VeinMasonScarLesson.Lesson lesson, int motifs) {
+		List<ItemStack> kit = new ArrayList<>();
+		kit.add(new ItemStack(ItemInit.scar_pattern.get()));
+		ItemStack catalyst = lesson.catalyst(player.level());
+		if (!catalyst.isEmpty()) kit.add(catalyst);
+		kit.add(new ItemStack(ItemInit.runic_motif_paper.get(), motifs));
+		return kit;
 	}
 
 	private static AABB expectedSpawnBounds(HemoJourneyStage stage, BlockPos origin) {
@@ -661,7 +670,7 @@ public final class HemoJourneyFixtures {
 		if (stage == HemoJourneyStage.MORTAL_DISPLAY || stage == HemoJourneyStage.FIRST_REMNANT_DISCOVERED
 				|| stage == HemoJourneyStage.FIRST_BLOODCRAFT_PROOFS
 				|| stage == HemoJourneyStage.FORMATION_PROJECTED
-				|| stage == HemoJourneyStage.FIRST_MEMORY_WOVEN || stage == HemoJourneyStage.FIRST_SCAR_CARVED
+				|| stage == HemoJourneyStage.FIRST_MEMORY_WOVEN
 				|| stage == HemoJourneyStage.FIRST_SCAR_LEARNED || stage == HemoJourneyStage.FIRST_EFFIGY_PATTERN
 				|| stage == HemoJourneyStage.FIRST_EFFIGY_LOADOUT
 				|| stage == HemoJourneyStage.BODY_ANSWERS_TINCTURE
@@ -1248,27 +1257,20 @@ public final class HemoJourneyFixtures {
 		if (!level.addFreshEntity(mason)) throw new IllegalStateException("Vein-Mason could not be spawned");
 	}
 
-	private static void prepareFirstScarCarve(ServerPlayer player, BlockPos origin) {
-		prepareVeinMasonRank(player);
-		BlockPos stationPos = origin.above();
-		set(player, stationPos, BlockInit.scar_station.get());
-		if (!(fixtureLevel(player).getBlockEntity(stationPos) instanceof ScarStationBlockEntity station)) {
-			throw new IllegalStateException("Cerebral Scarring Station block entity was not created");
-		}
-		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(player);
-		station.setItem(0, new ItemStack(ItemInit.scar_blank.get()));
-		station.setItem(1, new ItemStack(lesson.catalyst()));
-		station.setItem(3, new ItemStack(ItemInit.hematic_iron_knapper.get()));
-		station.setItem(4, lesson.patternStack());
-		if (station.getCurrentRecipe() == null || !station.tryLoadPatternFromSlot() || !station.areScarsMatching()) {
-			throw new IllegalStateException("First scar recipe could not be prepared");
-		}
+	/**
+	 * The carve happens in the player's own Chamber (2026-11-29), so the fixture only hands over what the student carries
+	 * to it: the Vivianite Scalpel in the main hand and the lesson's pattern paper in the off hand.
+	 */
+	private static void prepareScarCarve(ServerPlayer player, VeinMasonScarLesson.Lesson lesson) {
+		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemInit.vivianite_scalpel.get()));
+		player.setItemSlot(EquipmentSlot.OFFHAND, lesson.patternStack());
+		HemoCapabilityAccess.getBloodVolume(player).setActive(true);
 	}
 
-	private static void prepareScarBrazier(ServerPlayer player, BlockPos origin, boolean preparedLoadout) {
+	private static void prepareLoadoutBrazier(ServerPlayer player, BlockPos origin) {
 		prepareVeinMasonRank(player);
 		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.forPlayer(player);
-		if (preparedLoadout) HemoCapabilityAccess.getScarState(player).addKnownCerebralScar(lesson.patternScarId());
+		HemoCapabilityAccess.getScarState(player).addKnownCerebralScar(lesson.patternScarId());
 		BlockPos brazierPos = origin.above();
 		set(player, brazierPos, BlockInit.iron_brazier.get());
 		fixtureLevel(player).setBlock(brazierPos,
@@ -1276,15 +1278,12 @@ public final class HemoJourneyFixtures {
 		if (!(fixtureLevel(player).getBlockEntity(brazierPos) instanceof IronBrazierBlockEntity brazier)) {
 			throw new IllegalStateException("Iron Brazier block entity was not created");
 		}
-		ItemStack offering = preparedLoadout
-				? ItemScarPattern.createPreparedPattern(List.of(lesson.patternScarId()))
-				: new ItemStack(lesson.scar().get());
+		ItemStack offering = ItemScarPattern.createPreparedPattern(List.of(lesson.patternScarId()));
 		if (!brazier.insertOffering(null, offering)) throw new IllegalStateException("Scar offering could not be prepared");
 		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemInit.blood_absorption.get()));
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);
-		blood.setBloodVolume(Math.max(blood.getBloodVolume(), preparedLoadout
-				? ScarBrazierRite.LOADOUT_BLOOD_COST : ScarBrazierRite.LEARN_BLOOD_COST));
+		blood.setBloodVolume(Math.max(blood.getBloodVolume(), ScarBrazierRite.LOADOUT_BLOOD_COST));
 	}
 
 	private static void prepareFirstEffigyPattern(ServerPlayer player, BlockPos origin) {
@@ -1400,28 +1399,10 @@ public final class HemoJourneyFixtures {
 		};
 	}
 
-	private static void prepareContinuationScarCarve(ServerPlayer player, BlockPos origin) {
-		prepareVeinMasonD6(player);
-		BlockPos stationPos = origin.above();
-		set(player, stationPos, BlockInit.scar_station.get());
-		if (!(fixtureLevel(player).getBlockEntity(stationPos) instanceof ScarStationBlockEntity station)) {
-			throw new IllegalStateException("Continuation Cerebral Scarring Station block entity was not created");
-		}
-		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.strongestForPlayer(player, 2);
-		station.setItem(0, new ItemStack(ItemInit.scar_blank.get()));
-		station.setItem(1, new ItemStack(lesson.catalyst()));
-		station.setItem(3, new ItemStack(ItemInit.hematic_iron_knapper.get()));
-		station.setItem(4, lesson.patternStack());
-		if (station.getCurrentRecipe() == null || !station.tryLoadPatternFromSlot() || !station.areScarsMatching()) {
-			throw new IllegalStateException("Continuation scar recipe could not be prepared");
-		}
-		MachineAccessEvents.awardMachineCrafted(player, BlockInit.scar_station.get());
-	}
-
-	private static void prepareContinuationScarBrazier(ServerPlayer player, BlockPos origin, boolean loadout) {
+	private static void prepareContinuationLoadoutBrazier(ServerPlayer player, BlockPos origin) {
 		prepareVeinMasonD6(player);
 		VeinMasonScarLesson.Lesson lesson = VeinMasonScarLesson.strongestForPlayer(player, 2);
-		if (loadout) HemoCapabilityAccess.getScarState(player).addKnownCerebralScar(lesson.patternScarId());
+		HemoCapabilityAccess.getScarState(player).addKnownCerebralScar(lesson.patternScarId());
 		BlockPos brazierPos = origin.above();
 		set(player, brazierPos, BlockInit.iron_brazier.get());
 		fixtureLevel(player).setBlock(brazierPos,
@@ -1429,13 +1410,13 @@ public final class HemoJourneyFixtures {
 		if (!(fixtureLevel(player).getBlockEntity(brazierPos) instanceof IronBrazierBlockEntity brazier)) {
 			throw new IllegalStateException("Continuation Iron Brazier block entity was not created");
 		}
-		ItemStack offering = loadout ? lesson.patternStack() : new ItemStack(lesson.scar().get());
-		if (!brazier.insertOffering(null, offering)) throw new IllegalStateException("Continuation scar offering could not be prepared");
+		if (!brazier.insertOffering(null, lesson.patternStack())) {
+			throw new IllegalStateException("Continuation scar offering could not be prepared");
+		}
 		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemInit.blood_absorption.get()));
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);
-		blood.setBloodVolume(Math.max(blood.getBloodVolume(), loadout
-				? ScarBrazierRite.LOADOUT_BLOOD_COST : ScarBrazierRite.LEARN_BLOOD_COST));
+		blood.setBloodVolume(Math.max(blood.getBloodVolume(), ScarBrazierRite.LOADOUT_BLOOD_COST));
 	}
 
 	private static void buildVotaryRite(ServerPlayer player, BlockPos origin) {

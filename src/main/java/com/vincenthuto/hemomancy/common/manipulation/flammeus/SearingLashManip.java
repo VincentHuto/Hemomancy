@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.flammeus;
 
+import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.shared.skill.SkillPointHelper;
@@ -11,7 +12,6 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -55,8 +55,8 @@ public class SearingLashManip extends BloodManipulation {
 					SearingLashRules.VISUAL_TICKS, SearingLashRules.encode(player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT));
 			if (ManipulationCombatHelper.hurt(this, player, target, level, damage, SEARING_TICKS, 1)
 					&& !target.fireImmune()) target.igniteForSeconds(FIRE_SECONDS);
-			level.playSound(null, target.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8F, 1.2F);
-			level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.3F);
+			level.playSound(null, target.blockPosition(), SoundInit.MANIPULATION_SEARING_LASH_HIT.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+			level.playSound(null, player.blockPosition(), SoundInit.MANIPULATION_SEARING_LASH_SWING.get(), SoundSource.PLAYERS, 0.6F, 1.0F);
 		}
 	}
 

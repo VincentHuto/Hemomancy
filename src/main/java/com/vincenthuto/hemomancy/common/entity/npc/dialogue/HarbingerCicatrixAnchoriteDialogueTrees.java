@@ -18,6 +18,8 @@ public final class HarbingerCicatrixAnchoriteDialogueTrees {
 	public static final String EVENT_REPLACE_D4 = "vein_mason_replace_d4";
 	public static final String EVENT_REPLACE_D5 = "vein_mason_replace_d5";
 	public static final String EVENT_REPLACE_D6 = "vein_mason_replace_d6";
+	/** A lost Mind Spike, replaced while the student's sky is still whole (2026-11-29). */
+	public static final String EVENT_REPLACE_SPIKE = "vein_mason_replace_spike";
 
 	private HarbingerCicatrixAnchoriteDialogueTrees() {
 	}
@@ -135,23 +137,32 @@ public final class HarbingerCicatrixAnchoriteDialogueTrees {
 				)))
 				.addNode(new DialogueNode("first_lesson_given", List.of(
 						"hemomancy.anchorite.first_lesson.given.line1",
-						"hemomancy.anchorite.first_lesson.given.line2"
+						"hemomancy.anchorite.first_lesson.given.line2",
+						"hemomancy.anchorite.first_lesson.given.line3"
 				), List.of(
 						new DialogueOption("hemomancy.dialogue.anchorite.option.leave", null, null)
 				)))
 				.build();
 	}
 
+	/**
+	 * The first scar given but not yet carved: the carve's steps again, from the Respite's Somnolent Seat to the last
+	 * layer, and the replacements for a lost pattern or a lost Mind Spike when either applies.
+	 */
 	private static DialogueTree carveReminder(int entityId, AnchoriteProgressSnapshot progress) {
 		List<DialogueOption> options = new java.util.ArrayList<>();
 		if (progress.replacementTier() > 0) options.add(new DialogueOption(
 				"hemomancy.dialogue.anchorite.option.replace_pattern", null, EVENT_REPLACE_D4,
 				DialogueOptionPresentation.prompt("hemomancy.anchorite.replace_pattern.prompt")));
+		if (progress.spikeReplacement()) options.add(new DialogueOption(
+				"hemomancy.dialogue.anchorite.option.replace_spike", null, EVENT_REPLACE_SPIKE,
+				DialogueOptionPresentation.prompt("hemomancy.anchorite.replace_spike.prompt")));
 		options.add(new DialogueOption("hemomancy.dialogue.anchorite.option.leave", null, null));
 		return DialogueTree.builder(SPEAKER, ANCHORITE_ICON, entityId)
 				.addNode(new DialogueNode("greeting", List.of(
 						"hemomancy.anchorite.carve_reminder.line1",
-						"hemomancy.anchorite.carve_reminder.line2"
+						"hemomancy.anchorite.carve_reminder.line2",
+						"hemomancy.anchorite.carve_reminder.line3"
 				), options))
 				.build();
 	}

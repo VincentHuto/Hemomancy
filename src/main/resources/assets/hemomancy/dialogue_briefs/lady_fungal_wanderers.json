@@ -596,7 +596,7 @@
     "tone": "polite, practical"
   },
   "hemomancy.hermit.adept.hint": {
-    "about": "the Hermit naming the Rite of the Crimson Lodge as next, preceded by the Vein-Mason's pattern at the Cerebral Scarring Station and Brazier lesson, and noting more manipulation slots and skill tree are open",
+    "about": "the Hermit naming the Rite of the Crimson Lodge as next, preceded by the Vein-Mason's pattern and Mind Spike and a scar cut in the player's own Chamber of Will, and noting more manipulation slots and skill tree are open",
     "tone": "plain instruction"
   },
   "hemomancy.hermit.adept.line1": {
@@ -608,7 +608,7 @@
     "tone": "dry approval"
   },
   "hemomancy.hermit.adept.scar_crafting": {
-    "about": "the Hermit giving the scar steps: knapper at the Cerebral Scarring Station, carve a blank scar, bring materials of its temper, then take it to the Vein-Mason's Brazier lesson where it opens",
+    "about": "the Hermit giving the scar steps: the Vein-Mason sends you into your Chamber with a Mind Spike and a scalpel, light offerings of the scar's temper in the Braziers there, cut the pattern into your brain layer by layer, and a cut off the pattern bleeds and costs you",
     "tone": "practical"
   },
   "hemomancy.hermit.adept.scar_intro": {

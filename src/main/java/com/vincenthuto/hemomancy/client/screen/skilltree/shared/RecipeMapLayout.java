@@ -27,10 +27,11 @@ public final class RecipeMapLayout {
 	static final double LABEL_GAP_RADIANS = Math.toRadians(14.0);
 	static final int LABEL_MARGIN = 100;
 	/**
-	 * Surface degrees sit two radii further out than the skill tree's rings: the Rites &amp; Crafts map carries about
-	 * twenty families, and the inner radii cannot seat the five Degree 1 floorless crafts beside the rest.
+	 * Surface rings (Degrees 0 to 4) are packed close around the hub: the early rings hold only a handful of rites and
+	 * crafts, and each ring seats its own nodes near their family's direction (owner, 2026-11-28: the map was far too
+	 * spread out at the low degrees). Rings step a node and a gap apart, so neighbours on adjacent rings never touch.
 	 */
-	private static final int SURFACE_RING_SKIP = 2;
+	private static final int[] SURFACE_RING_RADII = {70, 115, 160, 205, 250};
 	/** Deep degrees start at the fourth radius, so D5, the busiest deep ring, gets a usable circumference. */
 	private static final int DEEP_RING_OFFSET = -2;
 	private static final double NORTH = -Math.PI / 2.0;
@@ -39,8 +40,8 @@ public final class RecipeMapLayout {
 
 	public static int ringRadius(int degree) {
 		int clamped = Math.max(0, Math.min(8, degree));
-		return ConcentricTreeGeometry.radiusForDegree(
-				clamped <= SkillTreeLayerRules.SURFACE_MAX_DEGREE ? clamped + SURFACE_RING_SKIP : clamped + DEEP_RING_OFFSET);
+		if (clamped <= SkillTreeLayerRules.SURFACE_MAX_DEGREE) return SURFACE_RING_RADII[clamped];
+		return ConcentricTreeGeometry.radiusForDegree(clamped + DEEP_RING_OFFSET);
 	}
 
 	public static int outerRingRadius(SkillTreeLayer layer) {
@@ -149,6 +150,10 @@ public final class RecipeMapLayout {
 			start += width;
 		}
 
+		if (layer == SkillTreeLayer.SURFACE) {
+			packRings(layer, cells, sectors, placements);
+			return;
+		}
 		for (Sector sector : sectors) {
 			if (sector.layer() != layer) continue;
 			for (Map.Entry<Integer, List<RecipeMapEntry>> cellEntry : cells.get(sector.family()).entrySet()) {
@@ -166,6 +171,70 @@ public final class RecipeMapLayout {
 			}
 		}
 	}
+
+	/**
+	 * Seats each ring on its own: every family's nodes on that ring form one run centred on the family's wedge, and
+	 * runs that would touch are pushed apart along the ring, keeping the families' order. A sparse inner ring keeps
+	 * its few nodes close to their family instead of reserving room sized for the busiest ring.
+	 */
+	private static void packRings(SkillTreeLayer layer, Map<String, Map<Integer, List<RecipeMapEntry>>> cells,
+			List<Sector> sectors, Map<RecipeMapKey, Placement> placements) {
+		Map<Integer, List<Run>> rings = new TreeMap<>();
+		for (Sector sector : sectors) {
+			if (sector.layer() != layer) continue;
+			for (Map.Entry<Integer, List<RecipeMapEntry>> cellEntry : cells.get(sector.family()).entrySet()) {
+				List<RecipeMapEntry> cell = cellEntry.getValue();
+				cell.sort(Comparator.comparingInt(RecipeMapEntry::order).thenComparing(entry -> entry.id().toString()));
+				rings.computeIfAbsent(cellEntry.getKey(), ignored -> new ArrayList<>())
+						.add(new Run(cell, sector.midAngle()));
+			}
+		}
+		double low = NORTH + LABEL_GAP_RADIANS / 2.0;
+		double high = NORTH + Math.PI * 2.0 - LABEL_GAP_RADIANS / 2.0;
+		for (Map.Entry<Integer, List<Run>> ring : rings.entrySet()) {
+			int radius = ringRadius(ring.getKey());
+			double slot = slotAngle(radius);
+			List<Run> runs = ring.getValue();
+			double total = runs.stream().mapToDouble(run -> run.cell().size() * slot).sum();
+			double fit = Math.min(1.0, (high - low) / total);
+			// Clusters of touching runs, each placed at the mean of its runs' wishes, merged until none overlap.
+			List<List<Run>> clusters = new ArrayList<>();
+			for (Run run : runs) clusters.add(new ArrayList<>(List.of(run)));
+			boolean merged = true;
+			while (merged) {
+				merged = false;
+				for (int i = 0; i + 1 < clusters.size(); i++) {
+					double[] a = span(clusters.get(i), slot * fit, low, high);
+					double[] b = span(clusters.get(i + 1), slot * fit, low, high);
+					if (a[1] > b[0] + 1e-9) {
+						clusters.get(i).addAll(clusters.remove(i + 1));
+						merged = true;
+						break;
+					}
+				}
+			}
+			for (List<Run> cluster : clusters) {
+				double angle = span(cluster, slot * fit, low, high)[0] + slot * fit / 2.0;
+				for (Run run : cluster) {
+					for (RecipeMapEntry entry : run.cell()) {
+						placements.put(entry.key(), new Placement(angle, radius));
+						angle += slot * fit;
+					}
+				}
+			}
+		}
+	}
+
+	/** Start and end angle of a cluster centred on the weighted mean of its runs' wishes, kept inside the ring. */
+	private static double[] span(List<Run> cluster, double slot, double low, double high) {
+		int count = cluster.stream().mapToInt(run -> run.cell().size()).sum();
+		double wish = cluster.stream().mapToDouble(run -> run.wish() * run.cell().size()).sum() / count;
+		double width = count * slot;
+		double start = Math.max(low, Math.min(high - width, wish - width / 2.0));
+		return new double[] {start, start + width};
+	}
+
+	private record Run(List<RecipeMapEntry> cell, double wish) {}
 
 	static double slotAngle(int radius) {
 		return 2.0 * Math.asin(Math.min(1.0, SLOT_SPACING / (2.0 * radius)));
