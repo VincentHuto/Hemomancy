@@ -67,7 +67,7 @@ starts its clock when it is made: bottled, looted, given, or poured from a machi
 Alembic, a flask gives vials only for its fresh share. Drink Blood Rocks, flasks or jugs in quick succession and each
 gives less: all of it, then 80, 60, 40 and 25%, until three minutes pass without a drink.
 
-No recipe makes a Sanguine Formation. Every Formation is blood that set: in a Condenser, from the Formation key, as a
+No recipe makes a Sanguine Formation. Every Formation is blood that set: in a Condenser, as a
 neglected tank's clot or an old flask's, and now and then from a bleeding creature. A gourd works only in the Scarlet
 Vanity's gourd slot: carried in the pack or held, it keeps its blood but does not grow, feed you, siphon kills or feed a
 suture.

@@ -563,7 +563,7 @@ package's "My calls", gathered in one list (with counts per package) in the clos
 [archive/tracks/core_loop/BUILD_LOG_ROUND2.md](archive/tracks/core_loop/BUILD_LOG_ROUND2.md). The ones that still change play most:
 
 - **Prices and paces.** Every price and pace is a first value, kept to be tuned in play (RV-28): the plain Sculptings 4 to 48 mL/s (rechecked from code 2026-11-16),
-  the 300 mL Formation key, 2 mL per point of hardness to dig. The three lashes cost 15 mL/s (Blood Lash, 8 mL a tap),
+  2 mL per point of hardness to dig. The three lashes cost 15 mL/s (Blood Lash, 8 mL a tap),
   40 mL/s (Gloam Laceration, 12 mL a tap) and 60 mL/s (Searing Lash, 24 mL a tap). The eight rebuilt held
   manipulations cost 35 to 60 mL/s.
 - **The world's answer.** Blood Moons come about one night in fourteen in a quiet world.

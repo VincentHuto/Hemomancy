@@ -32,7 +32,6 @@ public final class LivingStaffWeaponFormEvents {
 			LivingArsenalInventoryGuard.sanitizePlayerInventory(player);
 		} else if (LivingStaffWeaponFormHelper.isTransformedStaffWeapon(tossed)) {
 			Player player = event.getPlayer();
-			LivingStaffWeaponFormHelper.removePairedOffhandClaw(player, tossed);
 			event.getEntity().setItem(LivingStaffWeaponFormHelper.restoredStaffStack(tossed, player.registryAccess()));
 			LivingArsenalInventoryGuard.sanitizePlayerInventory(player);
 		}

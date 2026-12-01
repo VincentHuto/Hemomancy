@@ -250,6 +250,8 @@ public class LivingToolItem extends DiggerItem implements IDispellable, ITemperA
 
 	@Override
 	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		// A weapon-art sweep pays and rolls once, on its first body.
+		if (com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtStrikes.repeatHit(attacker)) return true;
 		if (target.level().random.nextBoolean()) {
 			if (attacker instanceof Player) {
 				if (!attacker.level().isClientSide) {

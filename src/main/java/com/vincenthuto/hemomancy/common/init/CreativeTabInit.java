@@ -61,6 +61,7 @@ public final class CreativeTabInit {
 	/** The WIP tab in display order. Each entry is also kept out of the main tab. */
 	private static final List<DeferredHolder<?, ? extends ItemLike>> WIP = List.of(
 			ItemInit.CHAMBER_OF_WILL_TELEPORTER,
+			ItemInit.peoples_steeple,
 			ItemInit.structure_spawner,
 			ItemInit.structure_scanner,
 			ItemInit.debug_showcase,

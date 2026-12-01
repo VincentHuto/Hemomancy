@@ -1,6 +1,5 @@
 package com.vincenthuto.hemomancy.client.event;
 
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.BurnSporeLoadKeyPacket;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.data.*;
 import com.vincenthuto.hemomancy.client.registry.KeyMappings;
@@ -15,19 +14,17 @@ import com.vincenthuto.hemomancy.common.item.harbinger.bloodline.VasculariumChar
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.MarionetteCrossbarItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.BloodAbsorptionItem;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodCraftingKeyPressPacket;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodFormationKeyPressPacket;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.ToggleGourdKeyPacket;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.ToggleSilentSlippingC2SPacket;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.ChangeSelectedManipPacket;
 import com.vincenthuto.hemomancy.common.network.capa.unstained.UseStillArtKeyPacket;
 import com.vincenthuto.hemomancy.common.network.morphling.OpenMorphlingJarPacket;
+import com.vincenthuto.hemomancy.common.util.ProgressionGates;
 import com.vincenthuto.hutoslib.client.HLClientUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -78,46 +75,9 @@ public final class ClientInputEvents {
         }
     }
 
-    static void handleLivingBaghnakhAutoAttack() {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen != null || minecraft.player == null || minecraft.gameMode == null) {
-            return;
-        }
-        Player player = minecraft.player;
-        if (!player.getMainHandItem().is(ItemInit.living_baghnakh.get())) {
-            return;
-        }
-        if (!minecraft.options.keyAttack.isDown()) {
-            return;
-        }
-        if (player.getAttackStrengthScale(0.0F) < 1.0F) {
-            return;
-        }
-        if (!(minecraft.hitResult instanceof EntityHitResult entityHit)) {
-            return;
-        }
-        minecraft.gameMode.attack(player, entityHit.getEntity());
-        player.swing(InteractionHand.MAIN_HAND);
-        player.resetAttackStrengthTicker();
-    }
-
     static void handleCommonClientTickInput() {
-        if (KeyMappings.bloodFormation.consumeClick()) {
-            PacketHandler.sendToServer(new BloodFormationKeyPressPacket());
-        }
-
-        if (KeyMappings.bloodCrafting.consumeClick()) {
-            PacketHandler.sendToServer(new BloodCraftingKeyPressPacket());
-        }
-
         if (KeyMappings.toggleGourd.consumeClick()) {
             PacketHandler.sendToServer(new ToggleGourdKeyPacket());
-        }
-        if (KeyMappings.burnSpores.consumeClick()) {
-            PacketHandler.sendToServer(new BurnSporeLoadKeyPacket());
-        }
-        if (KeyMappings.bloodBallDrop.consumeClick()) {
-            BloodBallClientData.drop();
         }
         if (KeyMappings.openMorphlingJarViewer.consumeClick()) {
             PacketHandler.sendToServer(new OpenMorphlingJarPacket());
@@ -223,33 +183,34 @@ public final class ClientInputEvents {
     static void handleRadialMenuTick() {
         Minecraft mc = Minecraft.getInstance();
         handleCrossbarRadialTick(mc);
-        if (mc.screen == null && KeyMappings.selectStillArt.consumeClick() && mc.player != null
-                && HemoCapabilityAccess.getUnstainedProgress(mc.player).hasClarityUnlocked()) {
-            mc.setScreen(new RadialChooseStillArtScreen());
-        }
         if (mc.screen == null) {
-            boolean vascCharmKeyIsDown = KeyMappings.openVascCharmMenu.isDown();
-
-            if (vascCharmKeyIsDown && !menuKey) {
-
-                while (KeyMappings.openVascCharmMenu.consumeClick()) {
-                    if (mc.screen == null && mc.player != null && HemoCapabilityAccess.isPossessing(mc.player)) {
-                        // A will away from its body sees the possession wheel, never its own manipulations.
-                        mc.setScreen(new PossessedRadialScreen());
-                    } else if (mc.screen == null && mc.player != null) {
-                        var inv = HemoCapabilityAccess.getEquipment(mc.player);
-                        if (inv.getStackInSlot(5).getItem() instanceof VasculariumCharmItem charm) {
-                            mc.setScreen(new RadialChooseManipScreen(inv));
-                        }
-                    }
+            boolean radialKeyIsDown = KeyMappings.openRadial.isDown();
+            if (radialKeyIsDown && !menuKey) {
+                while (KeyMappings.openRadial.consumeClick()) {
+                    if (mc.screen == null && mc.player != null) openRadial(mc, mc.player);
                 }
             }
-            menuKey = vascCharmKeyIsDown;
-
+            menuKey = radialKeyIsDown;
         } else {
             menuKey = true;
         }
+    }
 
+    /** The one radial key, answered by the path the player walks. */
+    private static void openRadial(Minecraft mc, Player player) {
+        if (HemoCapabilityAccess.isPossessing(player)) {
+            // A will away from its body sees the possession wheel, never its own manipulations.
+            mc.setScreen(new PossessedRadialScreen());
+        } else if (ProgressionGates.isUnstained(player)) {
+            if (HemoCapabilityAccess.getUnstainedProgress(player).hasClarityUnlocked()) {
+                mc.setScreen(new RadialChooseStillArtScreen());
+            }
+        } else {
+            var inv = HemoCapabilityAccess.getEquipment(player);
+            if (inv.getStackInSlot(5).getItem() instanceof VasculariumCharmItem) {
+                mc.setScreen(new RadialChooseManipScreen(inv));
+            }
+        }
     }
 
     private static void handleCrossbarRadialTick(Minecraft mc) {

@@ -146,19 +146,24 @@ public final class LivingWeaponCombatGameTests {
     }
 
     @GameTest(templateNamespace = "living_weapon_validation", template = "empty", batch = "living_weapons")
-    public static void synchronizedAxeSwingUsesTwentyTicksAndLeavesOtherWeaponsAlone(GameTestHelper h) throws Exception {
+    public static void weaponArtLivingFormsKeepVanillasSwingLength(GameTestHelper h) throws Exception {
+        // Weapon arts play their own motions (2026-11-30, stages 1 and 2): no Living form stretches vanilla's swing.
         ServerPlayer p = player(h);
         try {
             var duration = LivingEntity.class.getDeclaredMethod("getCurrentSwingDuration");
             duration.setAccessible(true);
-            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.living_axe.get()));
-            p.swingingArm = InteractionHand.MAIN_HAND;
-            h.assertTrue((int)duration.invoke(p) == 20, "Axe is still using the six-tick vanilla swing");
-            p.setItemInHand(InteractionHand.OFF_HAND, p.getMainHandItem());
-            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.living_blade.get()));
-            h.assertTrue((int)duration.invoke(p) == 10, "An idle offhand axe changed the main-hand blade swing");
-            p.swingingArm = InteractionHand.OFF_HAND;
-            h.assertTrue((int)duration.invoke(p) == 20, "Offhand axe did not use its overhead timing");
+            var weapons = new net.minecraft.world.item.Item[]{ItemInit.living_axe.get(), ItemInit.living_blade.get(),
+                    ItemInit.living_spear.get(), ItemInit.living_torch.get(), ItemInit.living_baghnakh.get(),
+                    ItemInit.living_flail.get(), ItemInit.living_sickle.get()};
+            for (var weapon : weapons) {
+                for (InteractionHand hand : InteractionHand.values()) {
+                    p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+                    p.setItemInHand(hand, new ItemStack(weapon));
+                    p.swingingArm = hand;
+                    h.assertTrue((int) duration.invoke(p) == 6, "A weapon-art Living form stretched the swing: " + weapon);
+                }
+            }
             h.succeed();
         } finally { p.discard(); }
     }
@@ -169,10 +174,9 @@ public final class LivingWeaponCombatGameTests {
         try {
             var duration = LivingEntity.class.getDeclaredMethod("getCurrentSwingDuration");
             duration.setAccessible(true);
-            var weapons = new net.minecraft.world.item.Item[]{ItemInit.living_blade.get(), ItemInit.living_spear.get(),
-                    ItemInit.living_torch.get(), ItemInit.sanguis_lancea.get(), ItemInit.living_baghnakh.get(),
-                    ItemInit.living_flail.get(), ItemInit.living_sickle.get()};
-            int[] ticks = {10, 10, 10, 12, 7, 18, 9};
+            var weapons = new net.minecraft.world.item.Item[]{ItemInit.sanguis_lancea.get(),
+                    ItemInit.annettas_sanguis_lancea.get()};
+            int[] ticks = {12, 12};
             for (int i = 0; i < weapons.length; i++) {
                 for (InteractionHand hand : InteractionHand.values()) {
                     p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

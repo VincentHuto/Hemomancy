@@ -171,7 +171,9 @@ public final class ItemClientExtensions {
 			Map.entry(AbsolutionDaggerItem.class, ItemClientExtensions::absolutionDaggerItem),
 			Map.entry(AnnettasSanguisLanceaItem.class, ItemClientExtensions::annettasSanguisLanceaItem),
 			Map.entry(SilthmereGlaiveItem.class, ItemClientExtensions::silthmereGlaiveItem),
-			Map.entry(UnstainedWarhammerItem.class, ItemClientExtensions::unstainedWarhammerItem));
+			Map.entry(UnstainedWarhammerItem.class, ItemClientExtensions::unstainedWarhammerItem),
+			Map.entry(com.vincenthuto.hemomancy.common.item.unstained.tool.PeoplesSteepleItem.class,
+					ItemClientExtensions::peoplesSteepleItem));
 	static final Map<String, Function<Item, IClientItemExtensions>> BY_ITEM_ID = Map.ofEntries(
 			Map.entry("hematic_armature", ItemClientExtensions::hematicArmatureBlockItem),
 			Map.entry("puppeteers_spindle", ItemClientExtensions::puppeteersSpindleBlockItem),
@@ -874,6 +876,25 @@ public final class ItemClientExtensions {
 		};
 	}
 
+	static IClientItemExtensions peoplesSteepleItem(Item item) {
+		return new IClientItemExtensions() {
+			private final BlockEntityWithoutLevelRenderer renderer =
+					new com.vincenthuto.hemomancy.client.render.item.unstained.PeoplesSteepleItemRenderer(null, null);
+
+			@Override
+			public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
+					ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
+				return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+						equipProgress, partialTick);
+			}
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				return renderer;
+			}
+		};
+	}
+
 	static IClientItemExtensions unstainedWarhammerItem(Item item) {
 		return new IClientItemExtensions() {
 			private final BlockEntityWithoutLevelRenderer renderer = new UnstainedWarhammerItemRenderer(null, null);
@@ -899,10 +920,9 @@ public final class ItemClientExtensions {
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
-
-
 
 		@Override
 		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -911,14 +931,18 @@ public final class ItemClientExtensions {
 		}
 	}
 
-	/** The claws keep their baked model; only the rake motion replaces vanilla's swing. */
+	/**
+	 * The claws keep their baked model; their rakes are weapon-art moves, each played by the hand that strikes it (the
+	 * off hand's claw is the main stack drawn again, {@code TwoHandedHandEvents}).
+	 */
 	private static final class LivingBaghnakhItemClientExtensions implements IClientItemExtensions {
 		private static final LivingBaghnakhItemClientExtensions INSTANCE = new LivingBaghnakhItemClientExtensions();
 
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 	}
 
@@ -926,7 +950,8 @@ public final class ItemClientExtensions {
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 
 
@@ -943,7 +968,8 @@ public final class ItemClientExtensions {
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 
 		public static final RenderPropLivingFlail INSTANCE = new RenderPropLivingFlail();
@@ -960,7 +986,8 @@ public final class ItemClientExtensions {
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 
 		private static final LivingSickleItemClientExtensions INSTANCE = new LivingSickleItemClientExtensions();
@@ -976,7 +1003,8 @@ public final class ItemClientExtensions {
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 
 
@@ -991,10 +1019,20 @@ public final class ItemClientExtensions {
 	}
 
 	static final class RenderPropLivingTorch implements IClientItemExtensions {
+		/**
+		 * Swings are weapon-art moves. While the breath is drawn the hand rests where vanilla holds it, because
+		 * {@code LivingTorchClientEvents} lays the breath's own lift on top and finds the crown from that resting hand.
+		 */
 		@Override
 		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-			return LivingWeaponPlayerPose.applyFirstPerson(poses, player, arm, stack, equipProgress, swingProgress);
+			if (player.isUsingItem() && player.getUseItem().getItem() == stack.getItem()
+					|| com.vincenthuto.hemomancy.client.player.PlayerAnimationClientState.isBreathing(player)) {
+				poses.translate(arm == HumanoidArm.RIGHT ? .56F : -.56F, -.52F - equipProgress * .6F, -.72F);
+				return true;
+			}
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
 		}
 
 		public static final RenderPropLivingTorch INSTANCE = new RenderPropLivingTorch();

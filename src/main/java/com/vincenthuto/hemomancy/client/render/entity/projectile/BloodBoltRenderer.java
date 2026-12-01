@@ -1,91 +1,54 @@
 package com.vincenthuto.hemomancy.client.render.entity.projectile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.vincenthuto.hemomancy.Hemomancy;
+import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.common.entity.projectile.BloodBoltEntity;
-import com.vincenthuto.hutoslib.math.Vector3;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 
-public class BloodBoltRenderer extends EntityRenderer<BloodBoltEntity> {
+public final class BloodBoltRenderer extends EntityRenderer<BloodBoltEntity> {
+    private final ItemRenderer itemRenderer;
+    private final ItemStack bolt = new ItemStack(ItemInit.blood_bolt.get());
 
-	protected static final ResourceLocation TEXTURE = Hemomancy.rloc("textures/entity/blood_bolt/model_blood_bolt.png");
+    public BloodBoltRenderer(EntityRendererProvider.Context context) {
+        super(context);
+        itemRenderer = context.getItemRenderer();
+    }
 
-	public BloodBoltRenderer(Context renderManagerIn) {
-		super(renderManagerIn);
-	}
+    @Override
+    public void render(BloodBoltEntity entity, float yaw, float partialTick, PoseStack pose,
+                       MultiBufferSource buffers, int light) {
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.getYRot()) - 90.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
 
-	public void drawVertex(Matrix4f matrix, Matrix3f normals, VertexConsumer vertexBuilder, int offsetX, int offsetY,
-			int offsetZ, float textureX, float textureY, int p_229039_9_, int p_229039_10_, int p_229039_11_,
-			int packedLightIn) {
-		Vector3f normal = new Vector3f(p_229039_9_, p_229039_11_, p_229039_10_).mul(normals).normalize();
-		vertexBuilder.addVertex(matrix, offsetX, offsetY, offsetZ).setColor(255, 255, 255, 255)
-				.setUv(textureX, textureY).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLightIn)
-				.setNormal(normal.x(), normal.y(), normal.z());
-	}
+        float shake = entity.shakeTime - partialTick;
+        if (shake > 0.0F) {
+            pose.mulPose(Axis.ZP.rotationDegrees(-Mth.sin(shake * 3.0F) * shake));
+        }
 
-	@Override
-	public ResourceLocation getTextureLocation(BloodBoltEntity entity) {
-		return TEXTURE;
-	}
+        // The item points along -Z. Extend its tip past the arrow's resting position into the hit surface.
+        pose.mulPose(Axis.YN.rotationDegrees(90.0F));
+        pose.translate(0.0, 0.0, -0.06);
+        pose.scale(0.85F, 0.85F, 0.85F);
+        pose.translate(0.0, (8.0 - 8.28) / 16.0, (8.0 + 1.25) / 16.0);
+        itemRenderer.renderStatic(bolt, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose,
+                buffers, entity.level(), entity.getId());
+        pose.popPose();
+        super.render(entity, yaw, partialTick, pose, buffers, light);
+    }
 
-	@Override
-	public void render(BloodBoltEntity entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
-			MultiBufferSource bufferIn, int packedLightIn) {
-		matrixStackIn.pushPose();
-		matrixStackIn.mulPose(
-				Vector3.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F).toMoj());
-		matrixStackIn.mulPose(Vector3.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())).toMoj());
-		int i = 0;
-		float f = 0.0F;
-		float f1 = 0.5F;
-		float f2 = 0.0F;
-		float f3 = 0.15625F;
-		float f4 = 0.0F;
-		float f5 = 0.15625F;
-		float f6 = 0.15625F;
-		float f7 = 0.3125F;
-		float f8 = 0.05625F;
-		float f9 = entityIn.shakeTime - partialTicks;
-		if (f9 > 0.0F) {
-			float f10 = -Mth.sin(f9 * 3.0F) * f9;
-			matrixStackIn.mulPose(Vector3.ZP.rotationDegrees(f10).toMoj());
-		}
-
-		matrixStackIn.mulPose(Vector3.XP.rotationDegrees(45.0F).toMoj());
-		matrixStackIn.scale(0.05625F, 0.05625F, 0.05625F);
-		matrixStackIn.translate(-4.0D, 0.0D, 0.0D);
-		VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutout(TEXTURE));
-		PoseStack.Pose matrixstack$entry = matrixStackIn.last();
-		Matrix4f matrix4f = matrixstack$entry.pose();
-		Matrix3f matrix3f = matrixstack$entry.normal();
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, -2, 0.0F, 0.15625F, -1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, 2, 0.15625F, 0.15625F, -1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, 2, 0.15625F, 0.3125F, -1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, -2, 0.0F, 0.3125F, -1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, -2, 0.0F, 0.15625F, 1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, 2, 0.15625F, 0.15625F, 1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, 2, 0.15625F, 0.3125F, 1, 0, 0, packedLightIn);
-		this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, -2, 0.0F, 0.3125F, 1, 0, 0, packedLightIn);
-
-		for (int j = 0; j < 4; ++j) {
-			matrixStackIn.mulPose(Vector3.XP.rotationDegrees(90.0F).toMoj());
-			this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -8, -2, 0, 0.0F, 0.0F, 0, 1, 0, packedLightIn);
-			this.drawVertex(matrix4f, matrix3f, ivertexbuilder, 8, -2, 0, 0.5F, 0.0F, 0, 1, 0, packedLightIn);
-			this.drawVertex(matrix4f, matrix3f, ivertexbuilder, 8, 2, 0, 0.5F, 0.15625F, 0, 1, 0, packedLightIn);
-			this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -8, 2, 0, 0.0F, 0.15625F, 0, 1, 0, packedLightIn);
-		}
-
-		matrixStackIn.popPose();
-		super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
-	}
+    @Override
+    public ResourceLocation getTextureLocation(BloodBoltEntity entity) {
+        return TextureAtlas.LOCATION_BLOCKS;
+    }
 }

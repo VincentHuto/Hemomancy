@@ -1,6 +1,9 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.item.TakesBothHands;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
 import com.vincenthuto.hemomancy.common.entity.projectile.DirectedBloodOrbEntity;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
@@ -23,12 +26,28 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class LivingSpearItem extends LivingToolItem {
+/**
+ * The Living Spear, Lux's form. Its swings are weapon-art moves ({@link LivingSpearArtRules}) and it always takes both
+ * hands; its use is still the Illuminated lunge (hold, release) and its sneak-use the Temper's guard.
+ */
+public class LivingSpearItem extends LivingToolItem implements WeaponArtItem, TakesBothHands {
 
 	public static final String TAG_LUX_CHARGE = "LuxChargeDamage";
 
 	public LivingSpearItem(float speedIn, float attackDamageIn, Tier tier, Properties builderIn) {
 		super(speedIn, attackDamageIn, -2.3f, EnumBloodTemper.LUX, tier, builderIn);
+	}
+
+	/** Thrusts down the look and a sweep of the haft (weapon arts, 2026-11-30). */
+	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return LivingSpearArtRules.MOVESET;
+	}
+
+	/** The long haft is held in both hands, always. */
+	@Override
+	public boolean takesBothHands(ItemStack stack) {
+		return true;
 	}
 
 	@Override

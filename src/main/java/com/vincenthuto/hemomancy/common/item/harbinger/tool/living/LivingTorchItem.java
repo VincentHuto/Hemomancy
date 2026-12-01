@@ -8,6 +8,8 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PlayerAnimationKind;
 import com.vincenthuto.hemomancy.common.rite.ActiveCardinalRite;
@@ -34,7 +36,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-public class LivingTorchItem extends LivingToolItem {
+public class LivingTorchItem extends LivingToolItem implements WeaponArtItem {
 	private static final BloodAccounting.Source BREATH = BloodAccounting.Source.of("living_torch_breath", Category.TOOL, false);
 	/**
 	 * The bodies each breath has reached, by breather: a body flares only on the first pulse of a breath to reach it
@@ -44,6 +46,15 @@ public class LivingTorchItem extends LivingToolItem {
 	private static final Map<UUID, Set<UUID>> REACHED = new HashMap<>();
 	public LivingTorchItem(float speedIn, float attackDamageIn, Tier tier, Properties builderIn) {
 		super(speedIn, attackDamageIn, -2.1f, EnumBloodTemper.FLAMMEUS, tier, builderIn);
+	}
+
+	/**
+	 * Its swings are weapon-art moves (stage 2, 2026-11-30): a jab and a swung brand. Use stays the breath, which the
+	 * moveset leaves alone (no heavy or channel).
+	 */
+	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return LivingTorchArtRules.MOVESET;
 	}
 
 	@Override

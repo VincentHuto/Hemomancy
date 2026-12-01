@@ -56,7 +56,7 @@ def export_obj(stage, model):
     (MESH / f"{NAME}{stage}.obj").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def load_ammo(model, stretch, offset):
+def load_firework(model):
     if "children" in model:
         return model["children"]["ammo"]
     elements = [e for e in model["elements"] if e.get("rotation", {}).get("axis") == "z"]
@@ -65,7 +65,7 @@ def load_ammo(model, stretch, offset):
         for point in (e["from"], e["to"], e["rotation"]["origin"]):
             point[0] -= 0.25
             point[1] += 0.65
-            point[2] = round(point[2] * stretch + offset, 4)
+            point[2] += 1
     keys = {f["texture"][1:] for e in elements for f in e["faces"].values()}
     textures = {key: model["textures"][key] for key in sorted(keys)}
     return {"textures": dict(textures, particle=ATLAS), "elements": elements}
@@ -115,12 +115,14 @@ def main():
         if not stage:
             output["overrides"] = overrides
         fittings.write(ITEM / f"{NAME}{stage}.json", output)
-    for stage, stretch, offset in (("_arrow", 2.1, 1.65), ("_firework", 1, 1)):
-        path = ITEM / f"{NAME}{stage}.json"
-        ammo = load_ammo(json.loads(path.read_text(encoding="utf-8")), stretch, offset)
-        output = item_model("_pulling_2", display)
-        output["children"]["ammo"] = ammo
-        fittings.write(path, output)
+    loaded_bolt = item_model("_pulling_2", display)
+    loaded_bolt["children"]["ammo"] = {"parent": "hemomancy:item/blood_bolt"}
+    fittings.write(ITEM / f"{NAME}_arrow.json", loaded_bolt)
+
+    firework_path = ITEM / f"{NAME}_firework.json"
+    loaded_firework = item_model("_pulling_2", display)
+    loaded_firework["children"]["ammo"] = load_firework(json.loads(firework_path.read_text(encoding="utf-8")))
+    fittings.write(firework_path, loaded_firework)
     fittings.write_item_fittings("crossbow")
 
 

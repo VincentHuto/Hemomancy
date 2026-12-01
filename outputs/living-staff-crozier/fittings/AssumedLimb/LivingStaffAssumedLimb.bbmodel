@@ -1,0 +1,8424 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "Living Staff - Assumed Limb",
+  "model_identifier": "living_staff_assumed_limb",
+  "modded_entity_version": "1.17",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    2.5,
+    6,
+    1.8
+  ],
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Planted point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0.5,
+        0
+      ],
+      "uv_offset": [
+        24,
+        12
+      ],
+      "type": "cube",
+      "uuid": "0e392096-6e74-5dfe-8974-2ca1e4bd776d",
+      "from": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            13,
+            26,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            13,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            13,
+            28,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            13,
+            27,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            13,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            12,
+            26,
+            13
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Tapered ferrule",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        2,
+        0
+      ],
+      "uv_offset": [
+        16,
+        22
+      ],
+      "type": "cube",
+      "uuid": "5cf15b6e-9cf3-5da8-b209-7a5dfe7ed6bf",
+      "from": [
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        3.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            24,
+            20,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            24,
+            18,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            24,
+            24,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            24,
+            22,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            24,
+            18,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            22,
+            20,
+            24
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Drawn lower haft",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        14,
+        0
+      ],
+      "uv_offset": [
+        0,
+        0
+      ],
+      "type": "cube",
+      "uuid": "8642d17a-f270-5235-b504-d058631da967",
+      "from": [
+        -1.0,
+        3.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        25.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            4,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            2,
+            8,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            6,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            2,
+            2,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            4,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Drawn upper haft",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        38,
+        0
+      ],
+      "uv_offset": [
+        8,
+        0
+      ],
+      "type": "cube",
+      "uuid": "35510e89-3587-5e5a-9398-4c1bb7084e76",
+      "from": [
+        -1.0,
+        31.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        45.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            2,
+            12,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            2,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            2,
+            10,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            0,
+            12,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Iron throat",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        44,
+        0
+      ],
+      "uv_offset": [
+        48,
+        23
+      ],
+      "type": "cube",
+      "uuid": "bd796f2b-c82b-559e-a14f-8746970da865",
+      "from": [
+        -1.5,
+        43.0,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        45.0,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            26,
+            54,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            26,
+            51,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            57,
+            26,
+            60,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            26,
+            57,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            26,
+            51,
+            23
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            57,
+            23,
+            54,
+            26
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Living core",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "uv_offset": [
+        20,
+        0
+      ],
+      "type": "cube",
+      "uuid": "c113ed5f-be61-55a8-b18e-ed74b2e533b2",
+      "from": [
+        -1.0,
+        25.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        31.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            2,
+            24,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            2,
+            22,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            2,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            2,
+            26,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            2,
+            22,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            0,
+            24,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Bonded palm",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "uv_offset": [
+        36,
+        0
+      ],
+      "type": "cube",
+      "uuid": "5b419518-bb48-57bb-8f86-7a59d66fa064",
+      "from": [
+        -1.5,
+        26.0,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        30.0,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            3,
+            42,
+            7
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            3,
+            39,
+            7
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            3,
+            48,
+            7
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            3,
+            45,
+            7
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            3,
+            39,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            0,
+            42,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.275,
+        27.615,
+        1.635
+      ],
+      "uv_offset": [
+        56,
+        5
+      ],
+      "type": "cube",
+      "uuid": "185e2734-b6e4-5ef8-b799-56374072284d",
+      "from": [
+        -0.775,
+        26.115,
+        1.135
+      ],
+      "to": [
+        0.225,
+        29.115,
+        2.135
+      ],
+      "rotation": [
+        1.6075948,
+        0,
+        -20.9055693
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            6,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            6,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            5,
+            58,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.555,
+        29.77,
+        1.47
+      ],
+      "uv_offset": [
+        60,
+        5
+      ],
+      "type": "cube",
+      "uuid": "817892a7-39ee-58b4-98d8-7dd1bac277d4",
+      "from": [
+        0.055,
+        28.27,
+        0.97
+      ],
+      "to": [
+        1.055,
+        31.27,
+        1.97
+      ],
+      "rotation": [
+        -10.6630308,
+        0,
+        -21.2505055
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            6,
+            62,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            6,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            6,
+            64,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            6,
+            63,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            6,
+            61,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            5,
+            62,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.84,
+        32.03,
+        1.08
+      ],
+      "uv_offset": [
+        48,
+        0
+      ],
+      "type": "cube",
+      "uuid": "18677c1c-7e9a-55cb-bd98-8556aa8c84d8",
+      "from": [
+        0.34,
+        30.03,
+        0.58
+      ],
+      "to": [
+        1.34,
+        34.03,
+        1.58
+      ],
+      "rotation": [
+        -8.4828309,
+        0,
+        4.5021895
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            1,
+            50,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            1,
+            49,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            1,
+            52,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            1,
+            51,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            1,
+            49,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            0,
+            50,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 4",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.49,
+        34.7,
+        0.695
+      ],
+      "uv_offset": [
+        52,
+        0
+      ],
+      "type": "cube",
+      "uuid": "e22152ca-d901-56a8-b3a9-c958f8508d6c",
+      "from": [
+        -0.01,
+        32.7,
+        0.195
+      ],
+      "to": [
+        0.99,
+        36.7,
+        1.195
+      ],
+      "rotation": [
+        -7.8075213,
+        0,
+        10.1246717
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            1,
+            54,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            1,
+            53,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            1,
+            56,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            1,
+            55,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            1,
+            53,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            0,
+            54,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.455,
+        31.22,
+        1.135
+      ],
+      "uv_offset": [
+        52,
+        10
+      ],
+      "type": "cube",
+      "uuid": "47994e45-d059-559b-a168-a62da997356b",
+      "from": [
+        -0.045,
+        30.22,
+        0.635
+      ],
+      "to": [
+        0.955,
+        32.22,
+        1.635
+      ],
+      "rotation": [
+        -12.2389771,
+        0,
+        46.5154079
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            11,
+            54,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            11,
+            53,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            11,
+            56,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            11,
+            55,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            11,
+            53,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            10,
+            54,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.335,
+        32.4,
+        0.88
+      ],
+      "uv_offset": [
+        28,
+        6
+      ],
+      "type": "cube",
+      "uuid": "688ed5b9-7d64-57bb-887e-b7e75b3bc1ff",
+      "from": [
+        -0.835,
+        30.9,
+        0.38
+      ],
+      "to": [
+        0.165,
+        33.9,
+        1.38
+      ],
+      "rotation": [
+        -8.0076139,
+        0,
+        22.9580555
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            7,
+            30,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            7,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            7,
+            32,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            7,
+            31,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            7,
+            29,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            6,
+            30,
+            7
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.565,
+        33.835,
+        0.625
+      ],
+      "uv_offset": [
+        44,
+        11
+      ],
+      "type": "cube",
+      "uuid": "bee218af-1b5b-5cfa-b2ee-d51c3e3f3146",
+      "from": [
+        -1.065,
+        32.835,
+        0.125
+      ],
+      "to": [
+        -0.065,
+        34.835,
+        1.125
+      ],
+      "rotation": [
+        -11.403043,
+        0,
+        -5.9881484
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45,
+            12,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            12,
+            45,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            12,
+            48,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            12,
+            47,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46,
+            12,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            47,
+            11,
+            46,
+            12
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.91,
+        25.525,
+        1.39
+      ],
+      "uv_offset": [
+        32,
+        6
+      ],
+      "type": "cube",
+      "uuid": "76601fd4-bd11-53de-95e3-993ce5fa91e9",
+      "from": [
+        -1.41,
+        24.025,
+        0.89
+      ],
+      "to": [
+        -0.41,
+        27.025,
+        1.89
+      ],
+      "rotation": [
+        12.5376484,
+        0,
+        -11.6074157
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            7,
+            34,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            7,
+            33,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            7,
+            36,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            7,
+            35,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            7,
+            33,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            6,
+            34,
+            7
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.855,
+        23.565,
+        1.04
+      ],
+      "uv_offset": [
+        36,
+        7
+      ],
+      "type": "cube",
+      "uuid": "7ba6c7b0-54c5-5c14-83de-c0a7c2e75aff",
+      "from": [
+        -1.355,
+        22.065,
+        0.54
+      ],
+      "to": [
+        -0.355,
+        25.065,
+        1.54
+      ],
+      "rotation": [
+        7.4986281,
+        0,
+        13.317634
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            8,
+            38,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            8,
+            37,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            8,
+            40,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            8,
+            39,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            8,
+            37,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            38,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.42,
+        21.165,
+        0.695
+      ],
+      "uv_offset": [
+        56,
+        0
+      ],
+      "type": "cube",
+      "uuid": "4351473e-28b1-57dd-b386-331add6ddfc3",
+      "from": [
+        -0.92,
+        19.165,
+        0.195
+      ],
+      "to": [
+        0.08,
+        23.165,
+        1.195
+      ],
+      "rotation": [
+        8.4606562,
+        0,
+        7.9243206
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            1,
+            58,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            1,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            1,
+            60,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            1,
+            59,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            1,
+            57,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            0,
+            58,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.07,
+        26.35,
+        1.35
+      ],
+      "uv_offset": [
+        40,
+        7
+      ],
+      "type": "cube",
+      "uuid": "9eb84b01-5b82-5115-bfd8-8dc1fa03feaa",
+      "from": [
+        -0.43,
+        24.85,
+        0.85
+      ],
+      "to": [
+        0.57,
+        27.85,
+        1.85
+      ],
+      "rotation": [
+        19.7106538,
+        0,
+        40.1559996
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41,
+            8,
+            42,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            8,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43,
+            8,
+            44,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            8,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            8,
+            41,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43,
+            7,
+            42,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.685,
+        24.685,
+        0.89
+      ],
+      "uv_offset": [
+        44,
+        7
+      ],
+      "type": "cube",
+      "uuid": "cd8fc7d1-d5cf-54d6-9a03-e17175e40e2b",
+      "from": [
+        0.185,
+        23.185,
+        0.39
+      ],
+      "to": [
+        1.185,
+        26.185,
+        1.39
+      ],
+      "rotation": [
+        8.8488523,
+        0,
+        4.1849161
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45,
+            8,
+            46,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            8,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            8,
+            48,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            8,
+            47,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46,
+            8,
+            45,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            47,
+            7,
+            46,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.635,
+        23.005,
+        0.605
+      ],
+      "uv_offset": [
+        60,
+        13
+      ],
+      "type": "cube",
+      "uuid": "f2ff3fd7-76cb-5e71-b8dd-ec3532f30d24",
+      "from": [
+        0.135,
+        22.005,
+        0.105
+      ],
+      "to": [
+        1.135,
+        24.005,
+        1.105
+      ],
+      "rotation": [
+        10.6172562,
+        0,
+        -10.8043946
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            14,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            14,
+            61,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            14,
+            64,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            14,
+            63,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            14,
+            61,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            13,
+            62,
+            14
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.265,
+        27.89,
+        -1.585
+      ],
+      "uv_offset": [
+        16,
+        8
+      ],
+      "type": "cube",
+      "uuid": "0fb34835-a596-5513-8c73-769979dd0766",
+      "from": [
+        -0.235,
+        26.39,
+        -2.085
+      ],
+      "to": [
+        0.765,
+        29.39,
+        -1.085
+      ],
+      "rotation": [
+        -2.508649,
+        0,
+        21.2505055
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            9,
+            18,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            9,
+            17,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            9,
+            20,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            9,
+            19,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            9,
+            17,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            8,
+            18,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.605,
+        30.23,
+        -1.43
+      ],
+      "uv_offset": [
+        20,
+        8
+      ],
+      "type": "cube",
+      "uuid": "84f7a4a7-ef47-5146-b91b-f77b5b183fc8",
+      "from": [
+        -1.105,
+        28.73,
+        -1.93
+      ],
+      "to": [
+        -0.105,
+        31.73,
+        -0.93
+      ],
+      "rotation": [
+        9.6013205,
+        0,
+        19.5296394
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            9,
+            22,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            9,
+            21,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            9,
+            24,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            9,
+            23,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            9,
+            21,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            8,
+            22,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.805,
+        32.78,
+        -1.045
+      ],
+      "uv_offset": [
+        60,
+        0
+      ],
+      "type": "cube",
+      "uuid": "d69d6a5f-c945-51eb-ad83-e16558042caa",
+      "from": [
+        -1.305,
+        30.78,
+        -1.545
+      ],
+      "to": [
+        -0.305,
+        34.78,
+        -0.545
+      ],
+      "rotation": [
+        7.1419414,
+        0,
+        -8.8553267
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            1,
+            62,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            1,
+            61,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            1,
+            64,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            1,
+            63,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            1,
+            61,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            0,
+            62,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 4",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.425,
+        35.125,
+        -0.68
+      ],
+      "uv_offset": [
+        24,
+        8
+      ],
+      "type": "cube",
+      "uuid": "2258fa23-c6e7-5942-825f-3d0596d6168d",
+      "from": [
+        -0.925,
+        33.625,
+        -1.18
+      ],
+      "to": [
+        0.075,
+        36.625,
+        -0.18
+      ],
+      "rotation": [
+        10.9831251,
+        0,
+        -9.7028572
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            9,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            9,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            9,
+            28,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            9,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            9,
+            25,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            8,
+            26,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.17,
+        30.04,
+        -1.295
+      ],
+      "uv_offset": [
+        56,
+        9
+      ],
+      "type": "cube",
+      "uuid": "dba3a32e-89d7-509c-95ea-ebf92789af5e",
+      "from": [
+        -0.33,
+        28.54,
+        -1.795
+      ],
+      "to": [
+        0.67,
+        31.54,
+        -0.795
+      ],
+      "rotation": [
+        17.5446736,
+        0,
+        -42.273689
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            10,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            10,
+            57,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            10,
+            60,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            10,
+            59,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            10,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            9,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.665,
+        31.645,
+        -0.915
+      ],
+      "uv_offset": [
+        60,
+        9
+      ],
+      "type": "cube",
+      "uuid": "d4e891de-c87b-5152-a446-d958ffd13e55",
+      "from": [
+        0.165,
+        30.145,
+        -1.415
+      ],
+      "to": [
+        1.165,
+        33.145,
+        -0.415
+      ],
+      "rotation": [
+        7.8256584,
+        0,
+        0.2715419
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            10,
+            62,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            10,
+            61,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            10,
+            64,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            10,
+            63,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            10,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            9,
+            62,
+            10
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.525,
+        33.245,
+        -0.625
+      ],
+      "uv_offset": [
+        40,
+        16
+      ],
+      "type": "cube",
+      "uuid": "693d241a-fc7f-595a-a283-38477c4d7422",
+      "from": [
+        0.025,
+        32.245,
+        -1.125
+      ],
+      "to": [
+        1.025,
+        34.245,
+        -0.125
+      ],
+      "rotation": [
+        14.4802615,
+        0,
+        13.9124947
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41,
+            17,
+            42,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            17,
+            41,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43,
+            17,
+            44,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            17,
+            43,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            17,
+            41,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43,
+            16,
+            42,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.845,
+        26.0,
+        -1.355
+      ],
+      "uv_offset": [
+        28,
+        10
+      ],
+      "type": "cube",
+      "uuid": "e5e0d872-eaa0-58a1-971d-3205964536e0",
+      "from": [
+        0.345,
+        24.5,
+        -1.855
+      ],
+      "to": [
+        1.345,
+        27.5,
+        -0.855
+      ],
+      "rotation": [
+        -11.4011258,
+        0,
+        9.9924145
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            11,
+            30,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            11,
+            29,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            11,
+            32,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            11,
+            31,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            11,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            10,
+            30,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.82,
+        23.655,
+        -0.995
+      ],
+      "uv_offset": [
+        48,
+        5
+      ],
+      "type": "cube",
+      "uuid": "313648b5-90cc-5f0c-99fc-728dd4107f44",
+      "from": [
+        0.32,
+        21.655,
+        -1.495
+      ],
+      "to": [
+        1.32,
+        25.655,
+        -0.495
+      ],
+      "rotation": [
+        -6.3070358,
+        0,
+        -9.2110265
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            6,
+            50,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            6,
+            49,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            6,
+            52,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            6,
+            51,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            6,
+            49,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            5,
+            50,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.445,
+        21.2,
+        -0.67
+      ],
+      "uv_offset": [
+        32,
+        10
+      ],
+      "type": "cube",
+      "uuid": "6884ad42-0a85-5411-91af-5f75be19bf68",
+      "from": [
+        -0.055,
+        19.7,
+        -1.17
+      ],
+      "to": [
+        0.945,
+        22.7,
+        -0.17
+      ],
+      "rotation": [
+        -8.7338434,
+        0,
+        -8.0955243
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            11,
+            34,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            11,
+            33,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            11,
+            36,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            11,
+            35,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            11,
+            33,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            10,
+            34,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.465,
+        24.545,
+        -1.025
+      ],
+      "uv_offset": [
+        60,
+        16
+      ],
+      "type": "cube",
+      "uuid": "a947de7a-ef1c-5947-87ac-dfecc32ddafb",
+      "from": [
+        -0.035,
+        23.545,
+        -1.525
+      ],
+      "to": [
+        0.965,
+        25.545,
+        -0.525
+      ],
+      "rotation": [
+        -9.3933175,
+        0,
+        -54.36651
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            17,
+            62,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            17,
+            61,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            17,
+            64,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            17,
+            63,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            17,
+            61,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            16,
+            62,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.375,
+        23.37,
+        -0.79
+      ],
+      "uv_offset": [
+        48,
+        10
+      ],
+      "type": "cube",
+      "uuid": "ad79e8b8-e1f2-55cb-97e5-8d496765042a",
+      "from": [
+        -0.875,
+        21.87,
+        -1.29
+      ],
+      "to": [
+        0.125,
+        24.87,
+        -0.29
+      ],
+      "rotation": [
+        -8.3494054,
+        0,
+        -19.6538241
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            11,
+            50,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            11,
+            49,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            11,
+            52,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            11,
+            51,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            11,
+            49,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            10,
+            50,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.585,
+        21.95,
+        -0.55
+      ],
+      "uv_offset": [
+        48,
+        19
+      ],
+      "type": "cube",
+      "uuid": "8be8ddb3-a51c-53e5-aeae-034ddf2a8e7a",
+      "from": [
+        -1.085,
+        20.95,
+        -1.05
+      ],
+      "to": [
+        -0.085,
+        22.95,
+        -0.05
+      ],
+      "rotation": [
+        -10.409136,
+        0,
+        5.7105931
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            20,
+            50,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            20,
+            49,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            20,
+            52,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            20,
+            51,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            20,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            19,
+            50,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower iron fissure",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.42,
+        10.85,
+        0.71
+      ],
+      "uv_offset": [
+        16,
+        0
+      ],
+      "type": "cube",
+      "uuid": "6437688b-0143-5636-b7dd-4088cd43f4aa",
+      "from": [
+        -0.08,
+        7.35,
+        0.21
+      ],
+      "to": [
+        0.92,
+        14.35,
+        1.21
+      ],
+      "rotation": [
+        0,
+        0,
+        1.2498914
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            1,
+            18,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            1,
+            17,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            1,
+            20,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            1,
+            19,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            1,
+            17,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            0,
+            18,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower iron fissure reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.405,
+        10.95,
+        -0.7
+      ],
+      "uv_offset": [
+        28,
+        0
+      ],
+      "type": "cube",
+      "uuid": "27de2b65-e693-5783-b129-202f678ed0a3",
+      "from": [
+        -0.905,
+        8.45,
+        -1.2
+      ],
+      "to": [
+        0.095,
+        13.45,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        -2.0952526
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            1,
+            30,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            1,
+            29,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            1,
+            32,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            1,
+            31,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            1,
+            29,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            0,
+            30,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Throat fissure",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.365,
+        42.1,
+        0.83
+      ],
+      "uv_offset": [
+        32,
+        0
+      ],
+      "type": "cube",
+      "uuid": "5de9b54e-169e-5ee1-8588-7d0debaf5ec7",
+      "from": [
+        -0.865,
+        39.6,
+        0.33
+      ],
+      "to": [
+        0.135,
+        44.6,
+        1.33
+      ],
+      "rotation": [
+        0,
+        0,
+        -3.8616074
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            1,
+            34,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            1,
+            33,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            1,
+            36,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            1,
+            35,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            1,
+            33,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            0,
+            34,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Throat fissure reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.31,
+        42.4,
+        -0.85
+      ],
+      "uv_offset": [
+        52,
+        5
+      ],
+      "type": "cube",
+      "uuid": "b76c62c9-075c-5ec8-baf9-f206e919848b",
+      "from": [
+        -0.19,
+        40.4,
+        -1.35
+      ],
+      "to": [
+        0.81,
+        44.4,
+        -0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7161599
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            6,
+            54,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            6,
+            53,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            6,
+            56,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            55,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            53,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            5,
+            54,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        43.05,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        44.05,
+        1.5
+      ],
+      "origin": [
+        0,
+        43.55,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "stretch": [
+        1.083333,
+        1.03,
+        1.083333
+      ],
+      "name": "Vertebral socket 1",
+      "uuid": "3fb39c91-bdb1-5967-9a13-507dd4cf728a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            35,
+            6,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            35,
+            3,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9,
+            35,
+            12,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            35,
+            9,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            35,
+            3,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            32,
+            6,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        43.66,
+        -1.5
+      ],
+      "to": [
+        1.0,
+        44.66,
+        1.5
+      ],
+      "origin": [
+        0,
+        44.16,
+        0
+      ],
+      "stretch": [
+        1.225,
+        0.65,
+        0.91
+      ],
+      "name": "Sinew joint 1",
+      "uuid": "89415237-a38e-5166-8906-44af55abfff2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            35,
+            17,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            35,
+            15,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            35,
+            22,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            35,
+            20,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            35,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            32,
+            17,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        44.55,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        45.55,
+        1.5
+      ],
+      "origin": [
+        0,
+        45.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        13
+      ],
+      "stretch": [
+        1.083333,
+        1.03,
+        1.083333
+      ],
+      "name": "Vertebral socket 2",
+      "uuid": "68408254-714c-5c3c-bc37-7b2d22681e58",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            35,
+            6,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            35,
+            3,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9,
+            35,
+            12,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            35,
+            9,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            35,
+            3,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            32,
+            6,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        45.16,
+        -1.5
+      ],
+      "to": [
+        1.0,
+        46.16,
+        1.5
+      ],
+      "origin": [
+        0,
+        45.66,
+        0
+      ],
+      "stretch": [
+        1.225,
+        0.65,
+        0.91
+      ],
+      "name": "Sinew joint 2",
+      "uuid": "36628c46-ef5b-5b28-b9f1-0627f862e1d7",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            35,
+            17,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            35,
+            15,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            35,
+            22,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            35,
+            20,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            35,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            32,
+            17,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.82,
+        46.03,
+        -1.5
+      ],
+      "to": [
+        1.18,
+        47.03,
+        1.5
+      ],
+      "origin": [
+        -0.32,
+        46.53,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        26
+      ],
+      "stretch": [
+        1.083333,
+        1.03,
+        1.083333
+      ],
+      "name": "Vertebral socket 3",
+      "uuid": "0691815d-b6a1-55b3-8b51-0d4174deca92",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            35,
+            6,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            35,
+            3,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9,
+            35,
+            12,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            35,
+            9,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            35,
+            3,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            32,
+            6,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.32,
+        46.64,
+        -1.5
+      ],
+      "to": [
+        0.68,
+        47.64,
+        1.5
+      ],
+      "origin": [
+        -0.32,
+        47.14,
+        0
+      ],
+      "stretch": [
+        1.225,
+        0.65,
+        0.91
+      ],
+      "name": "Sinew joint 3",
+      "uuid": "b0aab67a-8044-5832-92e6-1686d76dc390",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            35,
+            17,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            35,
+            15,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            35,
+            22,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            35,
+            20,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            35,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            32,
+            17,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.665,
+        46.35,
+        -1.5
+      ],
+      "to": [
+        0.335,
+        49.35,
+        1.5
+      ],
+      "origin": [
+        -1.165,
+        47.85,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        22.67796
+      ],
+      "stretch": [
+        1.066667,
+        1.131539,
+        0.866667
+      ],
+      "name": "Palm bone",
+      "uuid": "a8262368-3a0b-5696-8b1e-6e154931e4e5",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        22,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            35,
+            28,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            35,
+            25,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            35,
+            34,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            35,
+            31,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            35,
+            25,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            32,
+            28,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.265,
+        46.575,
+        0.79
+      ],
+      "to": [
+        -0.265,
+        49.575,
+        1.79
+      ],
+      "origin": [
+        -1.265,
+        48.075,
+        1.29
+      ],
+      "rotation": [
+        4.900713,
+        0,
+        23.667737
+      ],
+      "stretch": [
+        0.75,
+        0.978409,
+        0.8
+      ],
+      "name": "Palm sinew",
+      "uuid": "44bf75fe-57e6-5e6d-8c5d-2f35e081a0af",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        34,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            35,
+            33,
+            37,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            33,
+            35,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            33,
+            40,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            33,
+            38,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            33,
+            35,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            32,
+            37,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -4.175,
+        48.45,
+        -1.0
+      ],
+      "to": [
+        -2.175,
+        52.45,
+        1.0
+      ],
+      "origin": [
+        -3.175,
+        50.45,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        29.124053
+      ],
+      "stretch": [
+        0.75,
+        1.09164,
+        0.75
+      ],
+      "name": "Index phalanx 1",
+      "uuid": "380a3f62-5c49-50b2-aab2-9f12698ba3e4",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            34,
+            44,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            34,
+            42,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            34,
+            48,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            34,
+            46,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            34,
+            42,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            32,
+            44,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -5.15,
+        51.7,
+        -1.0
+      ],
+      "to": [
+        -3.15,
+        52.7,
+        1.0
+      ],
+      "origin": [
+        -4.15,
+        52.2,
+        0
+      ],
+      "stretch": [
+        0.865,
+        0.8,
+        0.81
+      ],
+      "name": "Index knuckle 1",
+      "uuid": "9e120e5d-ebb7-529e-86d3-172ccb03a55f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -4.475,
+        51.925,
+        -1.0
+      ],
+      "to": [
+        -3.475,
+        56.925,
+        1.0
+      ],
+      "origin": [
+        -3.975,
+        54.425,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -4.497152
+      ],
+      "stretch": [
+        1.5,
+        0.964748,
+        0.75
+      ],
+      "name": "Index phalanx 2",
+      "uuid": "904a297c-fcc5-5c5b-a6da-dacb0864ba7d",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        56,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            58,
+            34,
+            59,
+            39
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            34,
+            58,
+            39
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            61,
+            34,
+            62,
+            39
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            59,
+            34,
+            61,
+            39
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            59,
+            34,
+            58,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            60,
+            32,
+            59,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -4.8,
+        56.15,
+        -1.0
+      ],
+      "to": [
+        -2.8,
+        57.15,
+        1.0
+      ],
+      "origin": [
+        -3.8,
+        56.65,
+        0
+      ],
+      "stretch": [
+        0.865,
+        0.8,
+        0.81
+      ],
+      "name": "Index knuckle 2",
+      "uuid": "246aa4c3-84a0-5a79-a6f6-a4d76b7ca248",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -3.64,
+        56.2,
+        -1.0
+      ],
+      "to": [
+        -1.64,
+        60.2,
+        1.0
+      ],
+      "origin": [
+        -2.64,
+        58.2,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -36.810708
+      ],
+      "stretch": [
+        0.75,
+        1.058001,
+        0.75
+      ],
+      "name": "Index phalanx 3",
+      "uuid": "74060934-3d2f-5abc-965a-8476270fbfa5",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            34,
+            44,
+            38
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            34,
+            42,
+            38
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            34,
+            48,
+            38
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            34,
+            46,
+            38
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            34,
+            42,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            32,
+            44,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.48,
+        59.25,
+        -1.0
+      ],
+      "to": [
+        -0.48,
+        60.25,
+        1.0
+      ],
+      "origin": [
+        -1.48,
+        59.75,
+        0
+      ],
+      "stretch": [
+        0.865,
+        0.8,
+        0.81
+      ],
+      "name": "Index knuckle 3",
+      "uuid": "99e4875d-3f4e-5df9-9cb9-7691a9aadf1c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.75,
+        57.775,
+        -1.0
+      ],
+      "to": [
+        1.25,
+        61.775,
+        1.0
+      ],
+      "origin": [
+        0.25,
+        59.775,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -89.172084
+      ],
+      "stretch": [
+        0.75,
+        0.955091,
+        0.75
+      ],
+      "name": "Index phalanx 4",
+      "uuid": "f3d9ce39-3e16-5355-bee6-e5513c983eb7",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            41,
+            4,
+            45
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            41,
+            2,
+            45
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            41,
+            8,
+            45
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            41,
+            6,
+            45
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            41,
+            2,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            39,
+            4,
+            41
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.98,
+        59.3,
+        -1.0
+      ],
+      "to": [
+        2.98,
+        60.3,
+        1.0
+      ],
+      "origin": [
+        1.98,
+        59.8,
+        0
+      ],
+      "stretch": [
+        0.865,
+        0.8,
+        0.81
+      ],
+      "name": "Index knuckle 4",
+      "uuid": "78981564-1a04-51de-b22e-dd7457b6ccf3",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0658,
+        58.3505,
+        -0.5
+      ],
+      "to": [
+        3.0658,
+        60.3505,
+        0.5
+      ],
+      "origin": [
+        2.5658,
+        59.3505,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -127.499991
+      ],
+      "stretch": [
+        1.425,
+        0.918385,
+        1.425
+      ],
+      "name": "Index hooked nail root",
+      "uuid": "75ff85cc-1a33-59ee-b0e8-0dde1a4ebf68",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            40,
+            10,
+            42
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            40,
+            9,
+            42
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11,
+            40,
+            12,
+            42
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            40,
+            11,
+            42
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            40,
+            9,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            39,
+            10,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.0758,
+        58.0755,
+        -0.5
+      ],
+      "to": [
+        4.0758,
+        59.0755,
+        0.5
+      ],
+      "origin": [
+        3.5758,
+        58.5755,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -127.499991
+      ],
+      "stretch": [
+        0.78375,
+        1.219384,
+        0.78375
+      ],
+      "name": "Index hooked nail tip",
+      "uuid": "089c609f-9688-50a8-9fc9-041859d44162",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            40,
+            14,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            40,
+            13,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            40,
+            16,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            40,
+            15,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            40,
+            13,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            39,
+            14,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.79,
+        48.725,
+        -1.735
+      ],
+      "to": [
+        -1.79,
+        53.725,
+        -0.735
+      ],
+      "origin": [
+        -2.29,
+        51.225,
+        -1.235
+      ],
+      "rotation": [
+        -7.983848,
+        0,
+        14.438421
+      ],
+      "stretch": [
+        1.42,
+        0.979167,
+        1.42
+      ],
+      "name": "Middle phalanx 1",
+      "uuid": "aebead9a-8800-57a3-a227-6885b3f380f4",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        16,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            40,
+            18,
+            45
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            40,
+            17,
+            45
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            40,
+            20,
+            45
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            40,
+            19,
+            45
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            40,
+            17,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            39,
+            18,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -3.85,
+        52.9,
+        -2.55
+      ],
+      "to": [
+        -1.85,
+        53.9,
+        -0.55
+      ],
+      "origin": [
+        -2.85,
+        53.4,
+        -1.55
+      ],
+      "stretch": [
+        0.825,
+        0.8,
+        0.77
+      ],
+      "name": "Middle knuckle 1",
+      "uuid": "128e8f2a-773c-5444-a51f-c4171fd8a3da",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.65,
+        53.05,
+        -2.175
+      ],
+      "to": [
+        -1.65,
+        57.05,
+        -1.175
+      ],
+      "origin": [
+        -2.15,
+        55.05,
+        -1.675
+      ],
+      "rotation": [
+        -3.989408,
+        0,
+        -22.988717
+      ],
+      "stretch": [
+        1.42,
+        0.988349,
+        1.42
+      ],
+      "name": "Middle phalanx 2",
+      "uuid": "4023c034-0706-52eb-a884-ba371737934b",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            40,
+            22,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            40,
+            21,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            40,
+            24,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            40,
+            23,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            40,
+            21,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            39,
+            22,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.45,
+        56.2,
+        -2.8
+      ],
+      "to": [
+        -0.45,
+        57.2,
+        -0.8
+      ],
+      "origin": [
+        -1.45,
+        56.7,
+        -1.8
+      ],
+      "stretch": [
+        0.825,
+        0.8,
+        0.77
+      ],
+      "name": "Middle knuckle 2",
+      "uuid": "94f0874c-7a55-51cb-bcb5-b9bb2cca9c82",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.55,
+        55.675,
+        -2.25
+      ],
+      "to": [
+        0.45,
+        58.675,
+        -1.25
+      ],
+      "origin": [
+        -0.05,
+        57.175,
+        -1.75
+      ],
+      "rotation": [
+        1.937043,
+        0,
+        -71.25866
+      ],
+      "stretch": [
+        1.42,
+        1.106154,
+        1.42
+      ],
+      "name": "Middle phalanx 3",
+      "uuid": "b7d8ac01-43df-5f6b-b76a-74d2ebcf9fe2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        24,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            40,
+            26,
+            43
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            40,
+            25,
+            43
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            40,
+            28,
+            43
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            40,
+            27,
+            43
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            40,
+            25,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            39,
+            26,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.35,
+        57.15,
+        -2.7
+      ],
+      "to": [
+        2.35,
+        58.15,
+        -0.7
+      ],
+      "origin": [
+        1.35,
+        57.65,
+        -1.7
+      ],
+      "stretch": [
+        0.825,
+        0.8,
+        0.77
+      ],
+      "name": "Middle knuckle 3",
+      "uuid": "ca6abb46-32a7-5631-abf3-87aa3d69bfd2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.372,
+        56.302,
+        -2.084
+      ],
+      "to": [
+        2.372,
+        58.302,
+        -1.084
+      ],
+      "origin": [
+        1.872,
+        57.302,
+        -1.584
+      ],
+      "rotation": [
+        10.475682,
+        0,
+        -123.690068
+      ],
+      "stretch": [
+        1.349,
+        0.818,
+        1.349
+      ],
+      "name": "Middle hooked nail root",
+      "uuid": "15ecb47c-a030-54cf-a9ab-74f0b79ea9cf",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            40,
+            10,
+            42
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            40,
+            9,
+            42
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11,
+            40,
+            12,
+            42
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            40,
+            11,
+            42
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            40,
+            9,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            39,
+            10,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.272,
+        56.202,
+        -1.884
+      ],
+      "to": [
+        3.272,
+        57.202,
+        -0.884
+      ],
+      "origin": [
+        2.772,
+        56.702,
+        -1.384
+      ],
+      "rotation": [
+        10.475682,
+        0,
+        -123.690068
+      ],
+      "stretch": [
+        0.74195,
+        1.074,
+        0.74195
+      ],
+      "name": "Middle hooked nail tip",
+      "uuid": "22e86a05-1c04-595b-9838-ed4c3337124d",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            40,
+            14,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            40,
+            13,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            40,
+            16,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            40,
+            15,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            40,
+            13,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            39,
+            14,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.6,
+        48.225,
+        0.83
+      ],
+      "to": [
+        -1.6,
+        52.225,
+        1.83
+      ],
+      "origin": [
+        -2.1,
+        50.225,
+        1.33
+      ],
+      "rotation": [
+        12.831947,
+        0,
+        19.249526
+      ],
+      "stretch": [
+        1.3,
+        0.9455,
+        1.3
+      ],
+      "name": "Ring phalanx 1",
+      "uuid": "3d3edffd-56f7-5f7b-b91e-1bd741a76a51",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        28,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            40,
+            30,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            40,
+            29,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            40,
+            32,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            40,
+            31,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            40,
+            29,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            39,
+            30,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -3.65,
+        51.3,
+        1.21
+      ],
+      "to": [
+        -1.65,
+        52.3,
+        2.21
+      ],
+      "origin": [
+        -2.65,
+        51.8,
+        1.71
+      ],
+      "stretch": [
+        0.765,
+        0.8,
+        1.42
+      ],
+      "name": "Ring knuckle 1",
+      "uuid": "a457a932-5e3a-54b0-87ef-293d5721b10b",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            40,
+            35,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            40,
+            33,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            40,
+            38,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            40,
+            36,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            40,
+            33,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            39,
+            35,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.8,
+        51.725,
+        1.48
+      ],
+      "to": [
+        -1.8,
+        54.725,
+        2.48
+      ],
+      "origin": [
+        -2.3,
+        53.225,
+        1.98
+      ],
+      "rotation": [
+        10.426074,
+        0,
+        -13.799485
+      ],
+      "stretch": [
+        1.3,
+        1.114658,
+        1.3
+      ],
+      "name": "Ring phalanx 2",
+      "uuid": "a4efd224-0816-5f18-8deb-209e6b334090",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        38,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            40,
+            40,
+            43
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            40,
+            39,
+            43
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41,
+            40,
+            42,
+            43
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            40,
+            41,
+            43
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            40,
+            39,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41,
+            39,
+            40,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.95,
+        54.15,
+        1.75
+      ],
+      "to": [
+        -0.95,
+        55.15,
+        2.75
+      ],
+      "origin": [
+        -1.95,
+        54.65,
+        2.25
+      ],
+      "stretch": [
+        0.765,
+        0.8,
+        1.42
+      ],
+      "name": "Ring knuckle 2",
+      "uuid": "884a4b91-30f0-5c13-9008-de29b1c0b958",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            40,
+            35,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            40,
+            33,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            40,
+            38,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            40,
+            36,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            40,
+            33,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            39,
+            35,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.45,
+        53.8,
+        1.975
+      ],
+      "to": [
+        -0.45,
+        56.8,
+        2.975
+      ],
+      "origin": [
+        -0.95,
+        55.3,
+        2.475
+      ],
+      "rotation": [
+        10.683284,
+        0,
+        -56.976132
+      ],
+      "stretch": [
+        1.3,
+        0.929149,
+        1.3
+      ],
+      "name": "Ring phalanx 3",
+      "uuid": "0e365bcc-cfab-5bd7-a510-75353d4cab3d",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        24,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            40,
+            26,
+            43
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            40,
+            25,
+            43
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            40,
+            28,
+            43
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            40,
+            27,
+            43
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            40,
+            25,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            39,
+            26,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.95,
+        55.45,
+        2.2
+      ],
+      "to": [
+        1.05,
+        56.45,
+        3.2
+      ],
+      "origin": [
+        0.05,
+        55.95,
+        2.7
+      ],
+      "stretch": [
+        0.765,
+        0.8,
+        1.42
+      ],
+      "name": "Ring knuckle 3",
+      "uuid": "06578f69-068c-5f9b-8cbe-3793cb40ffbf",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            40,
+            35,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            40,
+            33,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            40,
+            38,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            40,
+            36,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            40,
+            33,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            39,
+            35,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.044,
+        55.247,
+        2.2232
+      ],
+      "to": [
+        0.956,
+        56.247,
+        3.2232
+      ],
+      "origin": [
+        0.456,
+        55.747,
+        2.7232
+      ],
+      "rotation": [
+        2.925849,
+        0,
+        -116.565051
+      ],
+      "stretch": [
+        1.235,
+        1.269028,
+        1.235
+      ],
+      "name": "Ring hooked nail root",
+      "uuid": "54a6060f-0210-56ad-805a-6d9b0008331f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        42,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            40,
+            44,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            42,
+            40,
+            43,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            40,
+            46,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            40,
+            45,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            40,
+            43,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            39,
+            44,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.656,
+        54.897,
+        2.2632
+      ],
+      "to": [
+        1.656,
+        55.897,
+        3.2632
+      ],
+      "origin": [
+        1.156,
+        55.397,
+        2.7632
+      ],
+      "rotation": [
+        2.925849,
+        0,
+        -116.565051
+      ],
+      "stretch": [
+        0.7,
+        0.808262,
+        0.7
+      ],
+      "name": "Ring hooked nail tip",
+      "uuid": "9e836093-8c18-54a0-a519-32a6693fb688",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            40,
+            14,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            40,
+            13,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            40,
+            16,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            40,
+            15,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            40,
+            13,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            39,
+            14,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.35,
+        46.475,
+        -0.79
+      ],
+      "to": [
+        1.65,
+        49.475,
+        1.21
+      ],
+      "origin": [
+        0.65,
+        47.975,
+        0.21
+      ],
+      "rotation": [
+        1.842811,
+        0,
+        -74.845932
+      ],
+      "stretch": [
+        0.775,
+        0.94925,
+        0.775
+      ],
+      "name": "Thumb phalanx 1",
+      "uuid": "6a21db7f-08f1-5d39-9132-db978f5696dc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        46,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            41,
+            50,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            41,
+            48,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            41,
+            54,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            41,
+            52,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            41,
+            48,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            39,
+            50,
+            41
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.85,
+        47.8,
+        -0.75
+      ],
+      "to": [
+        2.85,
+        48.8,
+        1.25
+      ],
+      "origin": [
+        1.85,
+        48.3,
+        0.25
+      ],
+      "stretch": [
+        0.89,
+        0.8,
+        0.835
+      ],
+      "name": "Thumb knuckle 1",
+      "uuid": "16438f2f-75da-54d5-839c-f6765a22c95c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.175,
+        47.325,
+        -0.75
+      ],
+      "to": [
+        4.175,
+        50.325,
+        1.25
+      ],
+      "origin": [
+        3.175,
+        48.825,
+        0.25
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -68.385221
+      ],
+      "stretch": [
+        0.775,
+        1.070146,
+        0.775
+      ],
+      "name": "Thumb phalanx 2",
+      "uuid": "e19843da-182d-5708-b3bf-28b6b37a94da",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        54,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            56,
+            41,
+            58,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            41,
+            56,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            41,
+            62,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            41,
+            60,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            41,
+            56,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            60,
+            39,
+            58,
+            41
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        48.85,
+        -0.75
+      ],
+      "to": [
+        5.5,
+        49.85,
+        1.25
+      ],
+      "origin": [
+        4.5,
+        49.35,
+        0.25
+      ],
+      "stretch": [
+        0.89,
+        0.8,
+        0.835
+      ],
+      "name": "Thumb knuckle 2",
+      "uuid": "15b5c747-0c82-5172-8eb2-6aeb74373735",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        4.4,
+        48.825,
+        -0.85
+      ],
+      "to": [
+        6.4,
+        51.825,
+        1.15
+      ],
+      "origin": [
+        5.4,
+        50.325,
+        0.15
+      ],
+      "rotation": [
+        -4.309918,
+        0,
+        -42.70939
+      ],
+      "stretch": [
+        0.775,
+        1.007099,
+        0.775
+      ],
+      "name": "Thumb phalanx 3",
+      "uuid": "8d6040bf-3697-5ff1-8058-ac95dbc53889",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        46,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            41,
+            50,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            41,
+            48,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            41,
+            54,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            41,
+            52,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            41,
+            48,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            39,
+            50,
+            41
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.3,
+        50.8,
+        -0.95
+      ],
+      "to": [
+        7.3,
+        51.8,
+        1.05
+      ],
+      "origin": [
+        6.3,
+        51.3,
+        0.05
+      ],
+      "stretch": [
+        0.89,
+        0.8,
+        0.835
+      ],
+      "name": "Thumb knuckle 3",
+      "uuid": "43d7ab35-a22b-512e-9ff1-c3337db2bd27",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.01,
+        51.06,
+        -0.95
+      ],
+      "to": [
+        7.01,
+        54.06,
+        1.05
+      ],
+      "origin": [
+        6.01,
+        52.56,
+        0.05
+      ],
+      "rotation": [
+        0.0,
+        0,
+        12.961402
+      ],
+      "stretch": [
+        0.775,
+        0.981961,
+        0.775
+      ],
+      "name": "Thumb phalanx 4",
+      "uuid": "72a63817-d278-52fe-8cd9-d45fb68c0e95",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        54,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            56,
+            41,
+            58,
+            44
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            41,
+            56,
+            44
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            41,
+            62,
+            44
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            41,
+            60,
+            44
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            41,
+            56,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            60,
+            39,
+            58,
+            41
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        4.72,
+        53.32,
+        -0.95
+      ],
+      "to": [
+        6.72,
+        54.32,
+        1.05
+      ],
+      "origin": [
+        5.72,
+        53.82,
+        0.05
+      ],
+      "stretch": [
+        0.89,
+        0.8,
+        0.835
+      ],
+      "name": "Thumb knuckle 4",
+      "uuid": "61700fe3-ecbe-59f5-809d-d8c64f7a437b",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            34,
+            52,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            34,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            34,
+            56,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            34,
+            54,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            34,
+            50,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            32,
+            52,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        4.8807,
+        53.5752,
+        -0.45
+      ],
+      "to": [
+        5.8807,
+        54.5752,
+        0.55
+      ],
+      "origin": [
+        5.3807,
+        54.0752,
+        0.05
+      ],
+      "rotation": [
+        0.0,
+        0,
+        53.051829
+      ],
+      "stretch": [
+        1.4725,
+        1.20912,
+        1.4725
+      ],
+      "name": "Thumb hooked nail root",
+      "uuid": "7ad55cac-3b2b-53d2-a379-339bd15a6f04",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        42,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            40,
+            44,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            42,
+            40,
+            43,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            40,
+            46,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            40,
+            45,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            40,
+            43,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            39,
+            44,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        4.2957,
+        54.0152,
+        -0.450001
+      ],
+      "to": [
+        5.2957,
+        55.0152,
+        0.549999
+      ],
+      "origin": [
+        4.7957,
+        54.5152,
+        0.05
+      ],
+      "rotation": [
+        0.0,
+        0,
+        53.051829
+      ],
+      "stretch": [
+        0.809875,
+        0.76488,
+        0.809875
+      ],
+      "name": "Thumb hooked nail tip",
+      "uuid": "fdd69a5b-9cfd-559e-a816-f81006afd427",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            40,
+            14,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            40,
+            13,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            15,
+            40,
+            16,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            40,
+            15,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            40,
+            13,
+            39
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            39,
+            14,
+            40
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.965,
+        48.65,
+        -0.275
+      ],
+      "to": [
+        0.035,
+        50.65,
+        0.725
+      ],
+      "origin": [
+        -0.465,
+        49.65,
+        0.225
+      ],
+      "rotation": [
+        1.633913,
+        0,
+        -40.140386
+      ],
+      "stretch": [
+        0.62,
+        1.056784,
+        0.7
+      ],
+      "name": "Orb tendon 01",
+      "uuid": "7cdd9af3-47cd-54aa-80f8-b0a785fe4624",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            46,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            46,
+            1,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            46,
+            4,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            46,
+            3,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            46,
+            1,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            45,
+            2,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.44,
+        49.96,
+        -0.35
+      ],
+      "to": [
+        1.44,
+        52.96,
+        0.65
+      ],
+      "origin": [
+        0.94,
+        51.46,
+        0.15
+      ],
+      "rotation": [
+        -4.039461,
+        0,
+        -36.384352
+      ],
+      "stretch": [
+        0.62,
+        1.066385,
+        0.7
+      ],
+      "name": "Orb tendon 02",
+      "uuid": "d37059b2-62b5-5147-922e-d17f98bdff3f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            46,
+            6,
+            49
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            46,
+            5,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            46,
+            8,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            46,
+            7,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            46,
+            5,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            45,
+            6,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.54,
+        49.315,
+        -0.275
+      ],
+      "to": [
+        4.54,
+        51.315,
+        0.725
+      ],
+      "origin": [
+        4.04,
+        50.315,
+        0.225
+      ],
+      "rotation": [
+        1.905559,
+        0,
+        20.243688
+      ],
+      "stretch": [
+        0.55,
+        0.931831,
+        0.65
+      ],
+      "name": "Orb tether from thumb 01",
+      "uuid": "fa8cee8e-fd9b-53cd-aa7e-48938e2707e3",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            46,
+            10,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            46,
+            9,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11,
+            46,
+            12,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            46,
+            11,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            46,
+            9,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            45,
+            10,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.015,
+        50.76,
+        -0.325
+      ],
+      "to": [
+        4.015,
+        52.76,
+        0.675
+      ],
+      "origin": [
+        3.515,
+        51.76,
+        0.175
+      ],
+      "rotation": [
+        -5.450525,
+        0,
+        19.702858
+      ],
+      "stretch": [
+        0.55,
+        0.969589,
+        0.65
+      ],
+      "name": "Orb tether from thumb 02",
+      "uuid": "e591885d-394f-5d45-beaa-f1b28be7fdd0",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            46,
+            10,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            46,
+            9,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11,
+            46,
+            12,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            46,
+            11,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            46,
+            9,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            45,
+            10,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        52.23,
+        -1.5
+      ],
+      "to": [
+        4.0,
+        55.23,
+        1.5
+      ],
+      "origin": [
+        2.5,
+        53.73,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        30
+      ],
+      "stretch": [
+        0.86,
+        0.916667,
+        0.86
+      ],
+      "name": "Living blood orb",
+      "uuid": "943cbff9-9331-5e44-a57a-37a003925c14",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            48,
+            18,
+            51
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            48,
+            15,
+            51
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            48,
+            24,
+            51
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            48,
+            21,
+            51
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            48,
+            15,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            45,
+            18,
+            48
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        52.23,
+        -1.0
+      ],
+      "to": [
+        3.5,
+        55.23,
+        1.0
+      ],
+      "origin": [
+        2.5,
+        53.73,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        30
+      ],
+      "stretch": [
+        0.85,
+        1.16,
+        0.925
+      ],
+      "name": "Blood sphere crown",
+      "uuid": "dfbf79ee-f19a-5839-b28e-05832a69799c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        24,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            47,
+            28,
+            50
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            47,
+            26,
+            50
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30,
+            47,
+            32,
+            50
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            47,
+            30,
+            50
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            47,
+            26,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            45,
+            28,
+            47
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.79,
+        53.5,
+        -1.89
+      ],
+      "to": [
+        2.79,
+        54.5,
+        -0.89
+      ],
+      "origin": [
+        2.29,
+        54.0,
+        -1.39
+      ],
+      "rotation": [
+        0,
+        0,
+        35
+      ],
+      "stretch": [
+        1.08,
+        1.26,
+        0.61
+      ],
+      "name": "Orb bright facet",
+      "uuid": "5737c75a-13ce-5337-a883-7089ee74b8ee",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            46,
+            34,
+            47
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            46,
+            33,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            46,
+            36,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            46,
+            35,
+            47
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            46,
+            33,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            45,
+            34,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.79,
+        53.5,
+        0.89
+      ],
+      "to": [
+        2.79,
+        54.5,
+        1.89
+      ],
+      "origin": [
+        2.29,
+        54.0,
+        1.39
+      ],
+      "rotation": [
+        0,
+        0,
+        35
+      ],
+      "stretch": [
+        1.08,
+        1.26,
+        0.61
+      ],
+      "name": "Orb bright facet",
+      "uuid": "a7b27eaf-6a08-58bb-84e7-fe0b8bd9c5bb",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            46,
+            34,
+            47
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            46,
+            33,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            46,
+            36,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            46,
+            35,
+            47
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            46,
+            33,
+            45
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            45,
+            34,
+            46
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Living Staff - Assumed Limb",
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Hematic iron haft",
+      "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 1,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Hand graft",
+      "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Assumed Limb fitting",
+      "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+          "isOpen": true,
+          "children": [
+            "0e392096-6e74-5dfe-8974-2ca1e4bd776d",
+            "5cf15b6e-9cf3-5da8-b209-7a5dfe7ed6bf",
+            "8642d17a-f270-5235-b504-d058631da967",
+            "35510e89-3587-5e5a-9398-4c1bb7084e76",
+            "bd796f2b-c82b-559e-a14f-8746970da865",
+            "6437688b-0143-5636-b7dd-4088cd43f4aa",
+            "27de2b65-e693-5783-b129-202f678ed0a3",
+            "5de9b54e-169e-5ee1-8588-7d0debaf5ec7",
+            "b76c62c9-075c-5ec8-baf9-f206e919848b"
+          ]
+        },
+        {
+          "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+          "isOpen": true,
+          "children": [
+            "c113ed5f-be61-55a8-b18e-ed74b2e533b2",
+            "5b419518-bb48-57bb-8f86-7a59d66fa064",
+            "185e2734-b6e4-5ef8-b799-56374072284d",
+            "817892a7-39ee-58b4-98d8-7dd1bac277d4",
+            "18677c1c-7e9a-55cb-bd98-8556aa8c84d8",
+            "e22152ca-d901-56a8-b3a9-c958f8508d6c",
+            "47994e45-d059-559b-a168-a62da997356b",
+            "688ed5b9-7d64-57bb-887e-b7e75b3bc1ff",
+            "bee218af-1b5b-5cfa-b2ee-d51c3e3f3146",
+            "76601fd4-bd11-53de-95e3-993ce5fa91e9",
+            "7ba6c7b0-54c5-5c14-83de-c0a7c2e75aff",
+            "4351473e-28b1-57dd-b386-331add6ddfc3",
+            "9eb84b01-5b82-5115-bfd8-8dc1fa03feaa",
+            "cd8fc7d1-d5cf-54d6-9a03-e17175e40e2b",
+            "f2ff3fd7-76cb-5e71-b8dd-ec3532f30d24",
+            "0fb34835-a596-5513-8c73-769979dd0766",
+            "84f7a4a7-ef47-5146-b91b-f77b5b183fc8",
+            "d69d6a5f-c945-51eb-ad83-e16558042caa",
+            "2258fa23-c6e7-5942-825f-3d0596d6168d",
+            "dba3a32e-89d7-509c-95ea-ebf92789af5e",
+            "d4e891de-c87b-5152-a446-d958ffd13e55",
+            "693d241a-fc7f-595a-a283-38477c4d7422",
+            "e5e0d872-eaa0-58a1-971d-3205964536e0",
+            "313648b5-90cc-5f0c-99fc-728dd4107f44",
+            "6884ad42-0a85-5411-91af-5f75be19bf68",
+            "a947de7a-ef1c-5947-87ac-dfecc32ddafb",
+            "ad79e8b8-e1f2-55cb-97e5-8d496765042a",
+            "8be8ddb3-a51c-53e5-aeae-034ddf2a8e7a"
+          ]
+        },
+        {
+          "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+          "isOpen": true,
+          "children": [
+            "3fb39c91-bdb1-5967-9a13-507dd4cf728a",
+            "89415237-a38e-5166-8906-44af55abfff2",
+            "68408254-714c-5c3c-bc37-7b2d22681e58",
+            "36628c46-ef5b-5b28-b9f1-0627f862e1d7",
+            "0691815d-b6a1-55b3-8b51-0d4174deca92",
+            "b0aab67a-8044-5832-92e6-1686d76dc390",
+            "a8262368-3a0b-5696-8b1e-6e154931e4e5",
+            "44bf75fe-57e6-5e6d-8c5d-2f35e081a0af",
+            "380a3f62-5c49-50b2-aab2-9f12698ba3e4",
+            "9e120e5d-ebb7-529e-86d3-172ccb03a55f",
+            "904a297c-fcc5-5c5b-a6da-dacb0864ba7d",
+            "246aa4c3-84a0-5a79-a6f6-a4d76b7ca248",
+            "74060934-3d2f-5abc-965a-8476270fbfa5",
+            "99e4875d-3f4e-5df9-9cb9-7691a9aadf1c",
+            "f3d9ce39-3e16-5355-bee6-e5513c983eb7",
+            "78981564-1a04-51de-b22e-dd7457b6ccf3",
+            "75ff85cc-1a33-59ee-b0e8-0dde1a4ebf68",
+            "089c609f-9688-50a8-9fc9-041859d44162",
+            "aebead9a-8800-57a3-a227-6885b3f380f4",
+            "128e8f2a-773c-5444-a51f-c4171fd8a3da",
+            "4023c034-0706-52eb-a884-ba371737934b",
+            "94f0874c-7a55-51cb-bcb5-b9bb2cca9c82",
+            "b7d8ac01-43df-5f6b-b76a-74d2ebcf9fe2",
+            "ca6abb46-32a7-5631-abf3-87aa3d69bfd2",
+            "15ecb47c-a030-54cf-a9ab-74f0b79ea9cf",
+            "22e86a05-1c04-595b-9838-ed4c3337124d",
+            "3d3edffd-56f7-5f7b-b91e-1bd741a76a51",
+            "a457a932-5e3a-54b0-87ef-293d5721b10b",
+            "a4efd224-0816-5f18-8deb-209e6b334090",
+            "884a4b91-30f0-5c13-9008-de29b1c0b958",
+            "0e365bcc-cfab-5bd7-a510-75353d4cab3d",
+            "06578f69-068c-5f9b-8cbe-3793cb40ffbf",
+            "54a6060f-0210-56ad-805a-6d9b0008331f",
+            "9e836093-8c18-54a0-a519-32a6693fb688",
+            "6a21db7f-08f1-5d39-9132-db978f5696dc",
+            "16438f2f-75da-54d5-839c-f6765a22c95c",
+            "e19843da-182d-5708-b3bf-28b6b37a94da",
+            "15b5c747-0c82-5172-8eb2-6aeb74373735",
+            "8d6040bf-3697-5ff1-8058-ac95dbc53889",
+            "43d7ab35-a22b-512e-9ff1-c3337db2bd27",
+            "72a63817-d278-52fe-8cd9-d45fb68c0e95",
+            "61700fe3-ecbe-59f5-809d-d8c64f7a437b",
+            "7ad55cac-3b2b-53d2-a379-339bd15a6f04",
+            "fdd69a5b-9cfd-559e-a816-f81006afd427",
+            "7cdd9af3-47cd-54aa-80f8-b0a785fe4624",
+            "d37059b2-62b5-5147-922e-d17f98bdff3f",
+            "fa8cee8e-fd9b-53cd-aa7e-48938e2707e3",
+            "e591885d-394f-5d45-beaa-f1b28be7fdd0",
+            "943cbff9-9331-5e44-a57a-37a003925c14",
+            "dfbf79ee-f19a-5839-b28e-05832a69799c",
+            "5737c75a-13ce-5337-a883-7089ee74b8ee",
+            "a7b27eaf-6a08-58bb-84e7-fe0b8bd9c5bb"
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": [],
+  "textures": [
+    {
+      "name": "living_staff_assumed_limb.png",
+      "relative_path": "living_staff_assumed_limb.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "78aba39c-4e3b-5bd4-bf4d-1c8962381c1e",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

@@ -26,6 +26,10 @@ public final class HemoParticleData {
         return ParticleInit.lethean_drip.get();
     }
 
+    public static ParticleOptions steepleAsh() {
+        return ParticleInit.steeple_ash.get();
+    }
+
     public static ParticleOptions glow(ParticleColor color) {
         return new ColorParticleData(HLParticleInit.glow.get(), color);
     }

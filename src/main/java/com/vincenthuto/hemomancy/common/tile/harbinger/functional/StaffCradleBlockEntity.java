@@ -185,9 +185,8 @@ public class StaffCradleBlockEntity extends HemoBlockEntity {
 	private static ItemStack takeStaff(ServerPlayer player) {
 		ItemStack held = player.getMainHandItem();
 		if (LivingStaffWeaponFormHelper.isTransformedStaffWeapon(held)) {
-			// A form in hand goes back to the Staff it holds; the paired off-hand claw goes with it.
+			// A form in hand goes back to the Staff it holds.
 			ItemStack staff = LivingStaffWeaponFormHelper.restoredStaffStack(held, player.registryAccess());
-			LivingStaffWeaponFormHelper.removePairedOffhandClaw(player, held);
 			player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 			player.getInventory().setChanged();
 			return staff;

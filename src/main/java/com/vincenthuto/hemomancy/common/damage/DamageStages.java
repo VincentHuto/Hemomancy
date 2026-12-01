@@ -55,6 +55,7 @@ public final class DamageStages {
 		ThelemicMemoryEvents.applySanguineFists(event);
 		UnstainedMilestoneHandler.applyAbsolvedBonus(event);
 		ManipulationReactiveEvents.applyPenumbralAmbush(event);
+		com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtStrikes.applyStrike(event);
 	}
 
 	@SubscribeEvent(priority = EventPriority.NORMAL)

@@ -1,6 +1,9 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.init.SoundInit;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtService;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.KeepsItsSneakUse;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
@@ -33,8 +36,11 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Sneak and use cycles the sickle's mode, so its sneak-use stays its own and never raises a guard (blood moveset, stage 3). */
-public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse {
+/**
+ * Sneak and use cycles the sickle's mode, so its sneak-use stays its own and never raises a guard (blood moveset, stage 3).
+ * Its swings are weapon-art moves (stage 2, 2026-11-30) that follow the mode: quick reaps, or slower hooking draws.
+ */
+public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse, WeaponArtItem {
 	public static final String MODE_KEY = "HemomancySickleMode";
 	private static final ParticleColor SICKLE_BLOOD = new ParticleColor(220, 0, 20);
 
@@ -44,19 +50,24 @@ public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse
 	}
 
 	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return LivingSickleArtRules.moveset(mode(stack));
+	}
+
+	/**
+	 * Short Reap's execution: a body at or below 30% health when the reap reaches it takes the flat bonus on that hit. A
+	 * temporary pruning sickle adds nothing.
+	 */
+	@Override
+	public float strikeBonus(ServerPlayer player, ItemStack stack, LivingEntity target) {
+		if (LivingSicklePruning.isTemporarySickle(stack) || mode(stack) != LivingSickleMode.SHORT_REAP) return 0.0F;
+		return LivingSickleCombatRules.executionBonus(target.getHealth(), target.getMaxHealth());
+	}
+
+	@Override
 	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 		if (LivingSicklePruning.isTemporarySickle(stack)) return true;
-		boolean hit = super.hurtEnemy(stack, target, attacker);
-		if (!hit || LivingStaffWeaponFormHelper.wasRestoredOutOfHand(stack, attacker)
-				|| attacker.level().isClientSide
-				|| !(attacker instanceof Player player)) return hit;
-
-		if (mode(stack) != LivingSickleMode.SHORT_REAP) return true;
-		float executionBonus = LivingSickleCombatRules.executionBonus(target.getHealth(), target.getMaxHealth());
-		if (target.isAlive() && executionBonus > 0.0F) {
-			target.hurt(attacker.damageSources().playerAttack(player), executionBonus);
-		}
-		return true;
+		return super.hurtEnemy(stack, target, attacker);
 	}
 
 	@Override
@@ -96,6 +107,8 @@ public class LivingSickleItem extends LivingToolItem implements KeepsItsSneakUse
 				.withStyle(mode == LivingSickleMode.SHORT_REAP ? ChatFormatting.RED : ChatFormatting.DARK_RED), true);
 		player.playSound(mode == LivingSickleMode.SHORT_REAP ? SoundEvents.BEACON_ACTIVATE : SoundEvents.CHAIN_PLACE,
 				0.65F, mode == LivingSickleMode.SHORT_REAP ? 1.25F : 0.72F);
+		// The other mode has other moves: a swing still playing is cut and the next press starts the new chain.
+		if (player instanceof ServerPlayer server) WeaponArtService.stateChanged(server, stack, 0);
 	}
 
 	private void performSpin(ServerLevel level, Player player, InteractionHand hand) {

@@ -1,0 +1,7168 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "Living Staff - Worn Vow",
+  "model_identifier": "living_staff_worn_vow",
+  "modded_entity_version": "1.17",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    2.5,
+    6,
+    1.8
+  ],
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Planted point",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0.5,
+        0
+      ],
+      "uv_offset": [
+        24,
+        12
+      ],
+      "type": "cube",
+      "uuid": "0e392096-6e74-5dfe-8974-2ca1e4bd776d",
+      "from": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            13,
+            26,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            13,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            13,
+            28,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            13,
+            27,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            13,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            12,
+            26,
+            13
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Tapered ferrule",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        2,
+        0
+      ],
+      "uv_offset": [
+        16,
+        22
+      ],
+      "type": "cube",
+      "uuid": "5cf15b6e-9cf3-5da8-b209-7a5dfe7ed6bf",
+      "from": [
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        3.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            24,
+            20,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            24,
+            18,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            24,
+            24,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            24,
+            22,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            24,
+            18,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            22,
+            20,
+            24
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Drawn lower haft",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        14,
+        0
+      ],
+      "uv_offset": [
+        0,
+        0
+      ],
+      "type": "cube",
+      "uuid": "8642d17a-f270-5235-b504-d058631da967",
+      "from": [
+        -1.0,
+        3.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        25.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            4,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            2,
+            8,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            2,
+            6,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            2,
+            2,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            4,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Drawn upper haft",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        38,
+        0
+      ],
+      "uv_offset": [
+        8,
+        0
+      ],
+      "type": "cube",
+      "uuid": "35510e89-3587-5e5a-9398-4c1bb7084e76",
+      "from": [
+        -1.0,
+        31.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        45.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            2,
+            12,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            2,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            2,
+            10,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            0,
+            12,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Iron throat",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        44,
+        0
+      ],
+      "uv_offset": [
+        48,
+        23
+      ],
+      "type": "cube",
+      "uuid": "bd796f2b-c82b-559e-a14f-8746970da865",
+      "from": [
+        -1.5,
+        43.0,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        45.0,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            26,
+            54,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            26,
+            51,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            57,
+            26,
+            60,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            26,
+            57,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            26,
+            51,
+            23
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            57,
+            23,
+            54,
+            26
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Living core",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "uv_offset": [
+        20,
+        0
+      ],
+      "type": "cube",
+      "uuid": "c113ed5f-be61-55a8-b18e-ed74b2e533b2",
+      "from": [
+        -1.0,
+        25.0,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        31.0,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            2,
+            24,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            2,
+            22,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            2,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            2,
+            26,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            2,
+            22,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            0,
+            24,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Bonded palm",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "uv_offset": [
+        36,
+        0
+      ],
+      "type": "cube",
+      "uuid": "5b419518-bb48-57bb-8f86-7a59d66fa064",
+      "from": [
+        -1.5,
+        26.0,
+        -1.5
+      ],
+      "to": [
+        1.5,
+        30.0,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            3,
+            42,
+            7
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            3,
+            39,
+            7
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            3,
+            48,
+            7
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            3,
+            45,
+            7
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            3,
+            39,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            0,
+            42,
+            3
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.275,
+        27.615,
+        1.635
+      ],
+      "uv_offset": [
+        56,
+        5
+      ],
+      "type": "cube",
+      "uuid": "185e2734-b6e4-5ef8-b799-56374072284d",
+      "from": [
+        -0.775,
+        26.115,
+        1.135
+      ],
+      "to": [
+        0.225,
+        29.115,
+        2.135
+      ],
+      "rotation": [
+        1.6075948,
+        0,
+        -20.9055693
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            6,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            6,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            5,
+            58,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.555,
+        29.77,
+        1.47
+      ],
+      "uv_offset": [
+        60,
+        5
+      ],
+      "type": "cube",
+      "uuid": "817892a7-39ee-58b4-98d8-7dd1bac277d4",
+      "from": [
+        0.055,
+        28.27,
+        0.97
+      ],
+      "to": [
+        1.055,
+        31.27,
+        1.97
+      ],
+      "rotation": [
+        -10.6630308,
+        0,
+        -21.2505055
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            6,
+            62,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            6,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            6,
+            64,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            6,
+            63,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            6,
+            61,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            5,
+            62,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.84,
+        32.03,
+        1.08
+      ],
+      "uv_offset": [
+        48,
+        0
+      ],
+      "type": "cube",
+      "uuid": "18677c1c-7e9a-55cb-bd98-8556aa8c84d8",
+      "from": [
+        0.34,
+        30.03,
+        0.58
+      ],
+      "to": [
+        1.34,
+        34.03,
+        1.58
+      ],
+      "rotation": [
+        -8.4828309,
+        0,
+        4.5021895
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            1,
+            50,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            1,
+            49,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            1,
+            52,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            1,
+            51,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            1,
+            49,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            0,
+            50,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending vessel 4",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.49,
+        34.7,
+        0.695
+      ],
+      "uv_offset": [
+        52,
+        0
+      ],
+      "type": "cube",
+      "uuid": "e22152ca-d901-56a8-b3a9-c958f8508d6c",
+      "from": [
+        -0.01,
+        32.7,
+        0.195
+      ],
+      "to": [
+        0.99,
+        36.7,
+        1.195
+      ],
+      "rotation": [
+        -7.8075213,
+        0,
+        10.1246717
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            1,
+            54,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            1,
+            53,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            1,
+            56,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            1,
+            55,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            1,
+            53,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            0,
+            54,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.455,
+        31.22,
+        1.135
+      ],
+      "uv_offset": [
+        52,
+        10
+      ],
+      "type": "cube",
+      "uuid": "47994e45-d059-559b-a168-a62da997356b",
+      "from": [
+        -0.045,
+        30.22,
+        0.635
+      ],
+      "to": [
+        0.955,
+        32.22,
+        1.635
+      ],
+      "rotation": [
+        -12.2389771,
+        0,
+        46.5154079
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            11,
+            54,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            11,
+            53,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            11,
+            56,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            11,
+            55,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            11,
+            53,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            10,
+            54,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.335,
+        32.4,
+        0.88
+      ],
+      "uv_offset": [
+        28,
+        6
+      ],
+      "type": "cube",
+      "uuid": "688ed5b9-7d64-57bb-887e-b7e75b3bc1ff",
+      "from": [
+        -0.835,
+        30.9,
+        0.38
+      ],
+      "to": [
+        0.165,
+        33.9,
+        1.38
+      ],
+      "rotation": [
+        -8.0076139,
+        0,
+        22.9580555
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            7,
+            30,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            7,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            7,
+            32,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            7,
+            31,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            7,
+            29,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            6,
+            30,
+            7
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm ascending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.565,
+        33.835,
+        0.625
+      ],
+      "uv_offset": [
+        44,
+        11
+      ],
+      "type": "cube",
+      "uuid": "bee218af-1b5b-5cfa-b2ee-d51c3e3f3146",
+      "from": [
+        -1.065,
+        32.835,
+        0.125
+      ],
+      "to": [
+        -0.065,
+        34.835,
+        1.125
+      ],
+      "rotation": [
+        -11.403043,
+        0,
+        -5.9881484
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45,
+            12,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            12,
+            45,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            12,
+            48,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            12,
+            47,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46,
+            12,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            47,
+            11,
+            46,
+            12
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.91,
+        25.525,
+        1.39
+      ],
+      "uv_offset": [
+        32,
+        6
+      ],
+      "type": "cube",
+      "uuid": "76601fd4-bd11-53de-95e3-993ce5fa91e9",
+      "from": [
+        -1.41,
+        24.025,
+        0.89
+      ],
+      "to": [
+        -0.41,
+        27.025,
+        1.89
+      ],
+      "rotation": [
+        12.5376484,
+        0,
+        -11.6074157
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            7,
+            34,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            7,
+            33,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            7,
+            36,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            7,
+            35,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            7,
+            33,
+            6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            6,
+            34,
+            7
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.855,
+        23.565,
+        1.04
+      ],
+      "uv_offset": [
+        36,
+        7
+      ],
+      "type": "cube",
+      "uuid": "7ba6c7b0-54c5-5c14-83de-c0a7c2e75aff",
+      "from": [
+        -1.355,
+        22.065,
+        0.54
+      ],
+      "to": [
+        -0.355,
+        25.065,
+        1.54
+      ],
+      "rotation": [
+        7.4986281,
+        0,
+        13.317634
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            8,
+            38,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            8,
+            37,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            8,
+            40,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            8,
+            39,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            8,
+            37,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            38,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.42,
+        21.165,
+        0.695
+      ],
+      "uv_offset": [
+        56,
+        0
+      ],
+      "type": "cube",
+      "uuid": "4351473e-28b1-57dd-b386-331add6ddfc3",
+      "from": [
+        -0.92,
+        19.165,
+        0.195
+      ],
+      "to": [
+        0.08,
+        23.165,
+        1.195
+      ],
+      "rotation": [
+        8.4606562,
+        0,
+        7.9243206
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            1,
+            58,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            1,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            1,
+            60,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            1,
+            59,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            1,
+            57,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            0,
+            58,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.07,
+        26.35,
+        1.35
+      ],
+      "uv_offset": [
+        40,
+        7
+      ],
+      "type": "cube",
+      "uuid": "9eb84b01-5b82-5115-bfd8-8dc1fa03feaa",
+      "from": [
+        -0.43,
+        24.85,
+        0.85
+      ],
+      "to": [
+        0.57,
+        27.85,
+        1.85
+      ],
+      "rotation": [
+        19.7106538,
+        0,
+        40.1559996
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41,
+            8,
+            42,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            8,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43,
+            8,
+            44,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            8,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            8,
+            41,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43,
+            7,
+            42,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.685,
+        24.685,
+        0.89
+      ],
+      "uv_offset": [
+        44,
+        7
+      ],
+      "type": "cube",
+      "uuid": "cd8fc7d1-d5cf-54d6-9a03-e17175e40e2b",
+      "from": [
+        0.185,
+        23.185,
+        0.39
+      ],
+      "to": [
+        1.185,
+        26.185,
+        1.39
+      ],
+      "rotation": [
+        8.8488523,
+        0,
+        4.1849161
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            45,
+            8,
+            46,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            8,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            47,
+            8,
+            48,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            8,
+            47,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            46,
+            8,
+            45,
+            7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            47,
+            7,
+            46,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Palm descending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.635,
+        23.005,
+        0.605
+      ],
+      "uv_offset": [
+        60,
+        13
+      ],
+      "type": "cube",
+      "uuid": "f2ff3fd7-76cb-5e71-b8dd-ec3532f30d24",
+      "from": [
+        0.135,
+        22.005,
+        0.105
+      ],
+      "to": [
+        1.135,
+        24.005,
+        1.105
+      ],
+      "rotation": [
+        10.6172562,
+        0,
+        -10.8043946
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            14,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            14,
+            61,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            14,
+            64,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            14,
+            63,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            14,
+            61,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            13,
+            62,
+            14
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.265,
+        27.89,
+        -1.585
+      ],
+      "uv_offset": [
+        16,
+        8
+      ],
+      "type": "cube",
+      "uuid": "0fb34835-a596-5513-8c73-769979dd0766",
+      "from": [
+        -0.235,
+        26.39,
+        -2.085
+      ],
+      "to": [
+        0.765,
+        29.39,
+        -1.085
+      ],
+      "rotation": [
+        -2.508649,
+        0,
+        21.2505055
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            9,
+            18,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            9,
+            17,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            9,
+            20,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            9,
+            19,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            9,
+            17,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            8,
+            18,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.605,
+        30.23,
+        -1.43
+      ],
+      "uv_offset": [
+        20,
+        8
+      ],
+      "type": "cube",
+      "uuid": "84f7a4a7-ef47-5146-b91b-f77b5b183fc8",
+      "from": [
+        -1.105,
+        28.73,
+        -1.93
+      ],
+      "to": [
+        -0.105,
+        31.73,
+        -0.93
+      ],
+      "rotation": [
+        9.6013205,
+        0,
+        19.5296394
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            9,
+            22,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            9,
+            21,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            9,
+            24,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            9,
+            23,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            9,
+            21,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            8,
+            22,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.805,
+        32.78,
+        -1.045
+      ],
+      "uv_offset": [
+        60,
+        0
+      ],
+      "type": "cube",
+      "uuid": "d69d6a5f-c945-51eb-ad83-e16558042caa",
+      "from": [
+        -1.305,
+        30.78,
+        -1.545
+      ],
+      "to": [
+        -0.305,
+        34.78,
+        -0.545
+      ],
+      "rotation": [
+        7.1419414,
+        0,
+        -8.8553267
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            1,
+            62,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            1,
+            61,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            1,
+            64,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            1,
+            63,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            1,
+            61,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            0,
+            62,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending vessel 4",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.425,
+        35.125,
+        -0.68
+      ],
+      "uv_offset": [
+        24,
+        8
+      ],
+      "type": "cube",
+      "uuid": "2258fa23-c6e7-5942-825f-3d0596d6168d",
+      "from": [
+        -0.925,
+        33.625,
+        -1.18
+      ],
+      "to": [
+        0.075,
+        36.625,
+        -0.18
+      ],
+      "rotation": [
+        10.9831251,
+        0,
+        -9.7028572
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            9,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            9,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            9,
+            28,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            9,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            9,
+            25,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            8,
+            26,
+            9
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.17,
+        30.04,
+        -1.295
+      ],
+      "uv_offset": [
+        56,
+        9
+      ],
+      "type": "cube",
+      "uuid": "dba3a32e-89d7-509c-95ea-ebf92789af5e",
+      "from": [
+        -0.33,
+        28.54,
+        -1.795
+      ],
+      "to": [
+        0.67,
+        31.54,
+        -0.795
+      ],
+      "rotation": [
+        17.5446736,
+        0,
+        -42.273689
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            10,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            10,
+            57,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            10,
+            60,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            10,
+            59,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            10,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            9,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.665,
+        31.645,
+        -0.915
+      ],
+      "uv_offset": [
+        60,
+        9
+      ],
+      "type": "cube",
+      "uuid": "d4e891de-c87b-5152-a446-d958ffd13e55",
+      "from": [
+        0.165,
+        30.145,
+        -1.415
+      ],
+      "to": [
+        1.165,
+        33.145,
+        -0.415
+      ],
+      "rotation": [
+        7.8256584,
+        0,
+        0.2715419
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            10,
+            62,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            10,
+            61,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            10,
+            64,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            10,
+            63,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            10,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            9,
+            62,
+            10
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle ascending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.525,
+        33.245,
+        -0.625
+      ],
+      "uv_offset": [
+        40,
+        16
+      ],
+      "type": "cube",
+      "uuid": "693d241a-fc7f-595a-a283-38477c4d7422",
+      "from": [
+        0.025,
+        32.245,
+        -1.125
+      ],
+      "to": [
+        1.025,
+        34.245,
+        -0.125
+      ],
+      "rotation": [
+        14.4802615,
+        0,
+        13.9124947
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            41,
+            17,
+            42,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            17,
+            41,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43,
+            17,
+            44,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            17,
+            43,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            42,
+            17,
+            41,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            43,
+            16,
+            42,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.845,
+        26.0,
+        -1.355
+      ],
+      "uv_offset": [
+        28,
+        10
+      ],
+      "type": "cube",
+      "uuid": "e5e0d872-eaa0-58a1-971d-3205964536e0",
+      "from": [
+        0.345,
+        24.5,
+        -1.855
+      ],
+      "to": [
+        1.345,
+        27.5,
+        -0.855
+      ],
+      "rotation": [
+        -11.4011258,
+        0,
+        9.9924145
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            11,
+            30,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            11,
+            29,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            11,
+            32,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            11,
+            31,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            11,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            10,
+            30,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.82,
+        23.655,
+        -0.995
+      ],
+      "uv_offset": [
+        48,
+        5
+      ],
+      "type": "cube",
+      "uuid": "313648b5-90cc-5f0c-99fc-728dd4107f44",
+      "from": [
+        0.32,
+        21.655,
+        -1.495
+      ],
+      "to": [
+        1.32,
+        25.655,
+        -0.495
+      ],
+      "rotation": [
+        -6.3070358,
+        0,
+        -9.2110265
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            6,
+            50,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            6,
+            49,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            6,
+            52,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            6,
+            51,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            6,
+            49,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            5,
+            50,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending vessel 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.445,
+        21.2,
+        -0.67
+      ],
+      "uv_offset": [
+        32,
+        10
+      ],
+      "type": "cube",
+      "uuid": "6884ad42-0a85-5411-91af-5f75be19bf68",
+      "from": [
+        -0.055,
+        19.7,
+        -1.17
+      ],
+      "to": [
+        0.945,
+        22.7,
+        -0.17
+      ],
+      "rotation": [
+        -8.7338434,
+        0,
+        -8.0955243
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            11,
+            34,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            11,
+            33,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            11,
+            36,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            11,
+            35,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            11,
+            33,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            10,
+            34,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 1",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.465,
+        24.545,
+        -1.025
+      ],
+      "uv_offset": [
+        60,
+        16
+      ],
+      "type": "cube",
+      "uuid": "a947de7a-ef1c-5947-87ac-dfecc32ddafb",
+      "from": [
+        -0.035,
+        23.545,
+        -1.525
+      ],
+      "to": [
+        0.965,
+        25.545,
+        -0.525
+      ],
+      "rotation": [
+        -9.3933175,
+        0,
+        -54.36651
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            61,
+            17,
+            62,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            17,
+            61,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            63,
+            17,
+            64,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            17,
+            63,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            62,
+            17,
+            61,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            16,
+            62,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 2",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.375,
+        23.37,
+        -0.79
+      ],
+      "uv_offset": [
+        48,
+        10
+      ],
+      "type": "cube",
+      "uuid": "ad79e8b8-e1f2-55cb-97e5-8d496765042a",
+      "from": [
+        -0.875,
+        21.87,
+        -1.29
+      ],
+      "to": [
+        0.125,
+        24.87,
+        -0.29
+      ],
+      "rotation": [
+        -8.3494054,
+        0,
+        -19.6538241
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            11,
+            50,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            11,
+            49,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            11,
+            52,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            11,
+            51,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            11,
+            49,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            10,
+            50,
+            11
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Knuckle descending branch 3",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.585,
+        21.95,
+        -0.55
+      ],
+      "uv_offset": [
+        48,
+        19
+      ],
+      "type": "cube",
+      "uuid": "8be8ddb3-a51c-53e5-aeae-034ddf2a8e7a",
+      "from": [
+        -1.085,
+        20.95,
+        -1.05
+      ],
+      "to": [
+        -0.085,
+        22.95,
+        -0.05
+      ],
+      "rotation": [
+        -10.409136,
+        0,
+        5.7105931
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            20,
+            50,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            20,
+            49,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            20,
+            52,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            20,
+            51,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            20,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            19,
+            50,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower iron fissure",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.42,
+        10.85,
+        0.71
+      ],
+      "uv_offset": [
+        16,
+        0
+      ],
+      "type": "cube",
+      "uuid": "6437688b-0143-5636-b7dd-4088cd43f4aa",
+      "from": [
+        -0.08,
+        7.35,
+        0.21
+      ],
+      "to": [
+        0.92,
+        14.35,
+        1.21
+      ],
+      "rotation": [
+        0,
+        0,
+        1.2498914
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            1,
+            18,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            1,
+            17,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            1,
+            20,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            1,
+            19,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            1,
+            17,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            0,
+            18,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Lower iron fissure reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.405,
+        10.95,
+        -0.7
+      ],
+      "uv_offset": [
+        28,
+        0
+      ],
+      "type": "cube",
+      "uuid": "27de2b65-e693-5783-b129-202f678ed0a3",
+      "from": [
+        -0.905,
+        8.45,
+        -1.2
+      ],
+      "to": [
+        0.095,
+        13.45,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        -2.0952526
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            1,
+            30,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            1,
+            29,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            1,
+            32,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            1,
+            31,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            1,
+            29,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            0,
+            30,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Throat fissure",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.365,
+        42.1,
+        0.83
+      ],
+      "uv_offset": [
+        32,
+        0
+      ],
+      "type": "cube",
+      "uuid": "5de9b54e-169e-5ee1-8588-7d0debaf5ec7",
+      "from": [
+        -0.865,
+        39.6,
+        0.33
+      ],
+      "to": [
+        0.135,
+        44.6,
+        1.33
+      ],
+      "rotation": [
+        0,
+        0,
+        -3.8616074
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            1,
+            34,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            1,
+            33,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            1,
+            36,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            1,
+            35,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            1,
+            33,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            0,
+            34,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Throat fissure reverse",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.31,
+        42.4,
+        -0.85
+      ],
+      "uv_offset": [
+        52,
+        5
+      ],
+      "type": "cube",
+      "uuid": "b76c62c9-075c-5ec8-baf9-f206e919848b",
+      "from": [
+        -0.19,
+        40.4,
+        -1.35
+      ],
+      "to": [
+        0.81,
+        44.4,
+        -0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7161599
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            6,
+            54,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            6,
+            53,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            6,
+            56,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            55,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            53,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            5,
+            54,
+            6
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Crozier stalk",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.65,
+        48.4,
+        0.06
+      ],
+      "uv_offset": [
+        0,
+        24
+      ],
+      "type": "cube",
+      "uuid": "42d13a82-fd6c-5fb0-9854-b8e4340d1b3f",
+      "from": [
+        -1.65,
+        47.4,
+        -0.94
+      ],
+      "to": [
+        0.35,
+        49.4,
+        1.06
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            26,
+            4,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            26,
+            2,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            26,
+            8,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            26,
+            6,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            26,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            24,
+            4,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        11.1
+      ],
+      "stretch": [
+        0.94,
+        3.56,
+        1.0
+      ]
+    },
+    {
+      "name": "Left crozier segment 01",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.59197,
+        46.696691,
+        0.085547
+      ],
+      "uv_offset": [
+        0,
+        24
+      ],
+      "type": "cube",
+      "uuid": "6d46f5e6-d993-5d4b-8582-ec8b94e71193",
+      "from": [
+        -1.59197,
+        45.696691,
+        -0.914453
+      ],
+      "to": [
+        0.40803,
+        47.696691,
+        1.085547
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            26,
+            4,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            26,
+            2,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            26,
+            8,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            26,
+            6,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            26,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            24,
+            4,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        177.0,
+        14.0,
+        -136.0
+      ],
+      "stretch": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 02",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.090295,
+        49.009335,
+        0.505267
+      ],
+      "uv_offset": [
+        36,
+        11
+      ],
+      "type": "cube",
+      "uuid": "165c3661-84e4-5864-9e65-58553801a96d",
+      "from": [
+        -2.090295,
+        47.509335,
+        -0.494733
+      ],
+      "to": [
+        -0.090295,
+        50.509335,
+        1.505267
+      ],
+      "rotation": [
+        167.942737,
+        7.767685,
+        178.546851
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            13,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            13,
+            38,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            13,
+            44,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            13,
+            42,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            13,
+            38,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42,
+            11,
+            40,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.405437,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 03",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -2.080397,
+        51.818957,
+        0.959177
+      ],
+      "uv_offset": [
+        52,
+        13
+      ],
+      "type": "cube",
+      "uuid": "a782b2e8-0258-5e6b-a7b5-4ac4069e0549",
+      "from": [
+        -3.080397,
+        50.318957,
+        -0.040823
+      ],
+      "to": [
+        -1.080397,
+        53.318957,
+        1.959177
+      ],
+      "rotation": [
+        177.0,
+        14.0,
+        -136.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            15,
+            56,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            15,
+            54,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            15,
+            60,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            56,
+            15,
+            58,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            56,
+            15,
+            54,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58,
+            13,
+            56,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.101333,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 04",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.412978,
+        52.845966,
+        0.849012
+      ],
+      "uv_offset": [
+        44,
+        14
+      ],
+      "type": "cube",
+      "uuid": "40aa09a7-37c1-567e-91fa-1d4879ecb201",
+      "from": [
+        -5.412978,
+        51.345966,
+        -0.150988
+      ],
+      "to": [
+        -3.412978,
+        54.345966,
+        1.849012
+      ],
+      "rotation": [
+        -172.0593,
+        11.944989,
+        -89.799498
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            16,
+            48,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            16,
+            46,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50,
+            16,
+            52,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            16,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            14,
+            48,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.075453,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 05",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -7.104639,
+        51.58296,
+        0.197983
+      ],
+      "uv_offset": [
+        8,
+        16
+      ],
+      "type": "cube",
+      "uuid": "2b1e08aa-27dc-5384-969f-af3f8342e824",
+      "from": [
+        -8.104639,
+        50.08296,
+        -0.802017
+      ],
+      "to": [
+        -6.104639,
+        53.08296,
+        1.197983
+      ],
+      "rotation": [
+        -165.981544,
+        2.910809,
+        -45.273609
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            18,
+            12,
+            21
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            18,
+            10,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            18,
+            16,
+            21
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            18,
+            14,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            18,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            16,
+            12,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.451333,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 06",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -8.442536,
+        48.711926,
+        -0.602024
+      ],
+      "uv_offset": [
+        16,
+        17
+      ],
+      "type": "cube",
+      "uuid": "aa6b5f57-315c-5687-ba98-364f0a8fc14e",
+      "from": [
+        -9.442536,
+        47.211926,
+        -1.602024
+      ],
+      "to": [
+        -7.442536,
+        50.211926,
+        0.397976
+      ],
+      "rotation": [
+        -167.942737,
+        -7.767685,
+        -1.453149
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            19,
+            20,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            19,
+            18,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            19,
+            24,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            19,
+            22,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            19,
+            18,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            17,
+            20,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.240445,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 07",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -7.699459,
+        46.392488,
+        -0.985581
+      ],
+      "uv_offset": [
+        24,
+        19
+      ],
+      "type": "cube",
+      "uuid": "8a5c7acb-d2f2-54b0-8d91-42ba2c56cd81",
+      "from": [
+        -8.699459,
+        44.892488,
+        -1.985581
+      ],
+      "to": [
+        -6.699459,
+        47.892488,
+        0.014419
+      ],
+      "rotation": [
+        -177.0,
+        -14.0,
+        44.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            21,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            21,
+            26,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30,
+            21,
+            32,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            21,
+            30,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            21,
+            26,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            19,
+            28,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        0.868,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 08",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -5.613055,
+        45.613537,
+        -0.856285
+      ],
+      "uv_offset": [
+        40,
+        19
+      ],
+      "type": "cube",
+      "uuid": "8b1644c1-7722-5c2e-b6f1-06aec2c6ac8b",
+      "from": [
+        -6.613055,
+        44.113537,
+        -1.856285
+      ],
+      "to": [
+        -4.613055,
+        47.113537,
+        0.143715
+      ],
+      "rotation": [
+        172.0593,
+        -11.944989,
+        90.200502
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            21,
+            44,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            21,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            21,
+            48,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            21,
+            46,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            21,
+            42,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            19,
+            44,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.075453,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 09",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.531734,
+        46.287348,
+        -0.419651
+      ],
+      "uv_offset": [
+        32,
+        21
+      ],
+      "type": "cube",
+      "uuid": "9051bda6-b492-5e85-bba2-82ad6b10f38c",
+      "from": [
+        -4.531734,
+        44.787348,
+        -1.419651
+      ],
+      "to": [
+        -2.531734,
+        47.787348,
+        0.580349
+      ],
+      "rotation": [
+        165.981544,
+        -2.910809,
+        134.726391
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            23,
+            36,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            23,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            23,
+            40,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            23,
+            38,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            23,
+            34,
+            21
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            21,
+            36,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.6475,
+        0.868,
+        0.7
+      ]
+    },
+    {
+      "name": "Left crozier segment 10",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -2.802494,
+        47.921916,
+        0.03328
+      ],
+      "uv_offset": [
+        40,
+        24
+      ],
+      "type": "cube",
+      "uuid": "567dcaf5-36bb-5619-9a05-358b35e44e3f",
+      "from": [
+        -3.802494,
+        46.921916,
+        -0.96672
+      ],
+      "to": [
+        -1.802494,
+        48.921916,
+        1.03328
+      ],
+      "rotation": [
+        167.942737,
+        7.767685,
+        178.546851
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            26,
+            44,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            26,
+            42,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            26,
+            48,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            26,
+            46,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            26,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            24,
+            44,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.56,
+        1.19995,
+        0.595
+      ]
+    },
+    {
+      "name": "Left crozier segment 11",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.300264,
+        49.430976,
+        0.281233
+      ],
+      "uv_offset": [
+        32,
+        26
+      ],
+      "type": "cube",
+      "uuid": "a5655553-ae59-5800-875b-85ef26d29639",
+      "from": [
+        -3.800264,
+        48.930976,
+        -0.718767
+      ],
+      "to": [
+        -2.800264,
+        49.930976,
+        1.281233
+      ],
+      "rotation": [
+        177.0,
+        14.0,
+        -136.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            28,
+            35,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            28,
+            34,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            28,
+            38,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            28,
+            37,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            28,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            26,
+            35,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.854,
+        1.729,
+        0.595
+      ]
+    },
+    {
+      "name": "Left crozier segment 12",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.028525,
+        49.931533,
+        0.282641
+      ],
+      "uv_offset": [
+        14,
+        26
+      ],
+      "type": "cube",
+      "uuid": "2273cc2e-bba9-56c4-bb50-9186c46cb7e8",
+      "from": [
+        -4.528525,
+        48.931533,
+        -0.717359
+      ],
+      "to": [
+        -3.528525,
+        50.931533,
+        1.282641
+      ],
+      "rotation": [
+        -172.0593,
+        11.944989,
+        -89.799498
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            17,
+            30
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            30
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            28,
+            20,
+            30
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            28,
+            19,
+            30
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            26,
+            17,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.644,
+        0.402233,
+        0.4095
+      ]
+    },
+    {
+      "name": "Right crozier segment 01",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0.576579,
+        46.710517,
+        -0.097379
+      ],
+      "uv_offset": [
+        0,
+        24
+      ],
+      "type": "cube",
+      "uuid": "75abd1f9-2da9-5682-ac1a-6ba69fed22a9",
+      "from": [
+        -0.423421,
+        45.710517,
+        -1.097379
+      ],
+      "to": [
+        1.576579,
+        47.710517,
+        0.902621
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            26,
+            4,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            26,
+            2,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            26,
+            8,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            26,
+            6,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            26,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            24,
+            4,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        -4.0,
+        14.0,
+        -44.0
+      ],
+      "stretch": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 02",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.030654,
+        49.062911,
+        0.083929
+      ],
+      "uv_offset": [
+        36,
+        11
+      ],
+      "type": "cube",
+      "uuid": "0f2a5c5c-a0ad-578d-b42a-cb220dc93adc",
+      "from": [
+        0.030654,
+        47.562911,
+        -0.916071
+      ],
+      "to": [
+        2.030654,
+        50.562911,
+        1.083929
+      ],
+      "rotation": [
+        7.25396,
+        12.645884,
+        2.296182
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            13,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            13,
+            38,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            13,
+            44,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            13,
+            42,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            13,
+            38,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42,
+            11,
+            40,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.405437,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 03",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.96162,
+        51.925657,
+        0.219212
+      ],
+      "uv_offset": [
+        52,
+        13
+      ],
+      "type": "cube",
+      "uuid": "fd83ff71-3f3a-5d46-b6f8-9865b48ff525",
+      "from": [
+        0.96162,
+        50.425657,
+        -0.780788
+      ],
+      "to": [
+        2.96162,
+        53.425657,
+        1.219212
+      ],
+      "rotation": [
+        -4.0,
+        14.0,
+        -44.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            15,
+            56,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            15,
+            54,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            15,
+            60,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            56,
+            15,
+            58,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            56,
+            15,
+            54,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58,
+            13,
+            56,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.101333,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 04",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        4.24125,
+        53.000234,
+        -0.176252
+      ],
+      "uv_offset": [
+        44,
+        14
+      ],
+      "type": "cube",
+      "uuid": "a8b3bef8-e618-50c7-b346-d9c01a217f77",
+      "from": [
+        3.24125,
+        51.500234,
+        -1.176252
+      ],
+      "to": [
+        5.24125,
+        54.500234,
+        0.823748
+      ],
+      "rotation": [
+        -12.744596,
+        7.07708,
+        -89.300016
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            16,
+            48,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            16,
+            46,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50,
+            16,
+            52,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            16,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            14,
+            48,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.075453,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 05",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        6.912252,
+        51.755786,
+        -0.938593
+      ],
+      "uv_offset": [
+        8,
+        16
+      ],
+      "type": "cube",
+      "uuid": "ee59ec98-d2f8-56f4-a52c-a42b85b4b81f",
+      "from": [
+        5.912252,
+        50.255786,
+        -1.938593
+      ],
+      "to": [
+        7.912252,
+        53.255786,
+        0.061407
+      ],
+      "rotation": [
+        -14.032837,
+        -3.880998,
+        -133.03083
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            18,
+            12,
+            21
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            18,
+            10,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            18,
+            16,
+            21
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            18,
+            14,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            18,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            16,
+            12,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.451333,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 06",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8.275662,
+        48.861832,
+        -1.601133
+      ],
+      "uv_offset": [
+        16,
+        17
+      ],
+      "type": "cube",
+      "uuid": "12f9cbf1-be1f-5c71-82d4-784506f62054",
+      "from": [
+        7.275662,
+        47.361832,
+        -2.601133
+      ],
+      "to": [
+        9.275662,
+        50.361832,
+        -0.601133
+      ],
+      "rotation": [
+        -7.25396,
+        -12.645884,
+        -177.703818
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            19,
+            20,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            19,
+            18,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            19,
+            24,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            19,
+            22,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            19,
+            18,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            17,
+            20,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.240445,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 07",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        7.579675,
+        46.500092,
+        -1.730969
+      ],
+      "uv_offset": [
+        24,
+        19
+      ],
+      "type": "cube",
+      "uuid": "1dc03e69-2ac8-57d6-a1f2-169be44da7f1",
+      "from": [
+        6.579675,
+        45.000092,
+        -2.730969
+      ],
+      "to": [
+        8.579675,
+        48.000092,
+        -0.730969
+      ],
+      "rotation": [
+        4.0,
+        -14.0,
+        136.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            21,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            21,
+            26,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30,
+            21,
+            32,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            21,
+            30,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            21,
+            26,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            19,
+            28,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        0.868,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 08",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        5.538023,
+        45.680939,
+        -1.36055
+      ],
+      "uv_offset": [
+        40,
+        19
+      ],
+      "type": "cube",
+      "uuid": "915e3d9e-5139-5bf9-ba52-2a76a71e8aa8",
+      "from": [
+        4.538023,
+        44.180939,
+        -2.36055
+      ],
+      "to": [
+        6.538023,
+        47.180939,
+        -0.36055
+      ],
+      "rotation": [
+        12.744596,
+        -7.07708,
+        90.699984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            21,
+            44,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            21,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            21,
+            48,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            21,
+            46,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            21,
+            42,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            19,
+            44,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.7,
+        1.075453,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 09",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.478369,
+        46.335287,
+        -0.80718
+      ],
+      "uv_offset": [
+        32,
+        21
+      ],
+      "type": "cube",
+      "uuid": "854bca06-9e5c-59fa-b751-00eb9eebfac4",
+      "from": [
+        2.478369,
+        44.835287,
+        -1.80718
+      ],
+      "to": [
+        4.478369,
+        47.835287,
+        0.19282
+      ],
+      "rotation": [
+        14.032837,
+        3.880998,
+        46.96917
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            23,
+            36,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            23,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            23,
+            40,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            23,
+            38,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            23,
+            34,
+            21
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            21,
+            36,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.6475,
+        0.868,
+        0.7
+      ]
+    },
+    {
+      "name": "Right crozier segment 10",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        2.733384,
+        47.983999,
+        -0.439081
+      ],
+      "uv_offset": [
+        40,
+        24
+      ],
+      "type": "cube",
+      "uuid": "0a42ef29-be91-5982-ad97-c6f80a58b585",
+      "from": [
+        1.733384,
+        46.983999,
+        -1.439081
+      ],
+      "to": [
+        3.733384,
+        48.983999,
+        0.560919
+      ],
+      "rotation": [
+        7.25396,
+        12.645884,
+        2.296182
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            26,
+            44,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            26,
+            42,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            26,
+            48,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            26,
+            46,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            26,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            24,
+            44,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.56,
+        1.19995,
+        0.595
+      ]
+    },
+    {
+      "name": "Right crozier segment 11",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.200145,
+        49.520915,
+        -0.358201
+      ],
+      "uv_offset": [
+        32,
+        26
+      ],
+      "type": "cube",
+      "uuid": "8d5c469a-ce75-5323-9a30-bb2bb7d40e4e",
+      "from": [
+        2.700145,
+        49.020915,
+        -1.358201
+      ],
+      "to": [
+        3.700145,
+        50.020915,
+        0.641799
+      ],
+      "rotation": [
+        -4.0,
+        14.0,
+        -44.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            28,
+            35,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            28,
+            34,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            28,
+            38,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            28,
+            37,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            28,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            26,
+            35,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.854,
+        1.729,
+        0.595
+      ]
+    },
+    {
+      "name": "Right crozier segment 12",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.909845,
+        50.038145,
+        -0.4568
+      ],
+      "uv_offset": [
+        14,
+        26
+      ],
+      "type": "cube",
+      "uuid": "fbf77176-a88e-5520-becc-45ac7c0241bb",
+      "from": [
+        3.409845,
+        49.038145,
+        -1.4568
+      ],
+      "to": [
+        4.409845,
+        51.038145,
+        0.5432
+      ],
+      "rotation": [
+        -12.744596,
+        7.07708,
+        -89.300016
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            17,
+            30
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            30
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            28,
+            20,
+            30
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            28,
+            19,
+            30
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            26,
+            17,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.644,
+        0.402233,
+        0.4095
+      ]
+    },
+    {
+      "name": "Crown crozier segment 01",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.402702,
+        52.438197,
+        0.151549
+      ],
+      "uv_offset": [
+        0,
+        24
+      ],
+      "type": "cube",
+      "uuid": "9955da41-a45b-51e1-b41a-9a29604de56c",
+      "from": [
+        -2.402702,
+        51.438197,
+        -0.848451
+      ],
+      "to": [
+        -0.402702,
+        53.438197,
+        1.151549
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            26,
+            4,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            26,
+            2,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            26,
+            8,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            26,
+            6,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            26,
+            2,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            24,
+            4,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        4.0,
+        -3.0,
+        0.0
+      ],
+      "stretch": [
+        0.74,
+        0.74,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 02",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -2.796067,
+        54.560515,
+        0.227136
+      ],
+      "uv_offset": [
+        36,
+        11
+      ],
+      "type": "cube",
+      "uuid": "86885c7b-8f64-548d-a533-019efdb9d00b",
+      "from": [
+        -3.796067,
+        53.060515,
+        -0.772864
+      ],
+      "to": [
+        -1.796067,
+        56.060515,
+        1.227136
+      ],
+      "rotation": [
+        0.70455,
+        -4.948759,
+        45.07434
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            13,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            13,
+            38,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            13,
+            44,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            13,
+            42,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            13,
+            38,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42,
+            11,
+            40,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.485748,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 03",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -4.192211,
+        57.420927,
+        0.355747
+      ],
+      "uv_offset": [
+        52,
+        13
+      ],
+      "type": "cube",
+      "uuid": "49918330-0d18-56e3-b00f-11c81fc5f09e",
+      "from": [
+        -5.192211,
+        55.920927,
+        -0.644253
+      ],
+      "to": [
+        -3.192211,
+        58.920927,
+        1.355747
+      ],
+      "rotation": [
+        4.0,
+        -3.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            15,
+            56,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            15,
+            54,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            15,
+            60,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            56,
+            15,
+            58,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            56,
+            15,
+            54,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58,
+            13,
+            56,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.164266,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 04",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -3.185069,
+        59.912549,
+        0.580028
+      ],
+      "uv_offset": [
+        44,
+        14
+      ],
+      "type": "cube",
+      "uuid": "80405fad-1d31-5c56-8ce5-63b9aadabdf9",
+      "from": [
+        -4.185069,
+        58.412549,
+        -0.419972
+      ],
+      "to": [
+        -2.185069,
+        61.412549,
+        1.580028
+      ],
+      "rotation": [
+        4.949131,
+        0.701923,
+        -44.864879
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            16,
+            48,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            16,
+            46,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50,
+            16,
+            52,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            16,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            14,
+            48,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.136908,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 05",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.140544,
+        60.927467,
+        0.812138
+      ],
+      "uv_offset": [
+        8,
+        16
+      ],
+      "type": "cube",
+      "uuid": "e18b9d9e-e6ef-59bd-897b-84d9b7721aec",
+      "from": [
+        -1.140544,
+        59.427467,
+        -0.187862
+      ],
+      "to": [
+        0.859456,
+        62.427467,
+        1.812138
+      ],
+      "rotation": [
+        3.007312,
+        3.994509,
+        -89.790316
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            18,
+            12,
+            21
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            18,
+            10,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            18,
+            16,
+            21
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            18,
+            14,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            18,
+            10,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            16,
+            12,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.534266,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 06",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.096832,
+        59.727793,
+        0.899283
+      ],
+      "uv_offset": [
+        16,
+        17
+      ],
+      "type": "cube",
+      "uuid": "a1fc03f4-d6d9-55c7-9987-7fc1e104f6b8",
+      "from": [
+        2.096832,
+        58.227793,
+        -0.100717
+      ],
+      "to": [
+        4.096832,
+        61.227793,
+        1.899283
+      ],
+      "rotation": [
+        -0.70455,
+        4.948759,
+        -134.92566
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            19,
+            20,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            19,
+            18,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            19,
+            24,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            19,
+            22,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            19,
+            18,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            17,
+            20,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.311328,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 07",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        4.30628,
+        57.421133,
+        0.798177
+      ],
+      "uv_offset": [
+        24,
+        19
+      ],
+      "type": "cube",
+      "uuid": "a5fd68cd-7585-5bc1-b317-944d3c91fde0",
+      "from": [
+        3.30628,
+        55.921133,
+        -0.201823
+      ],
+      "to": [
+        5.30628,
+        58.921133,
+        1.798177
+      ],
+      "rotation": [
+        -4.0,
+        3.0,
+        -180.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            21,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            21,
+            26,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30,
+            21,
+            32,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            21,
+            30,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            21,
+            26,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            19,
+            28,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        0.9176,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 08",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        3.297865,
+        55.298712,
+        0.598196
+      ],
+      "uv_offset": [
+        40,
+        19
+      ],
+      "type": "cube",
+      "uuid": "22d71272-856b-513d-8475-b97041649bc6",
+      "from": [
+        2.297865,
+        53.798712,
+        -0.401804
+      ],
+      "to": [
+        4.297865,
+        56.798712,
+        1.598196
+      ],
+      "rotation": [
+        -4.949131,
+        -0.701923,
+        135.135121
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            21,
+            44,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            21,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            21,
+            48,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            21,
+            46,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            21,
+            42,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            19,
+            44,
+            21
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.74,
+        1.136908,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 09",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        1.176918,
+        54.283588,
+        0.417446
+      ],
+      "uv_offset": [
+        32,
+        21
+      ],
+      "type": "cube",
+      "uuid": "54530e46-790f-5df9-9e97-7ef450f3a758",
+      "from": [
+        0.176918,
+        52.783588,
+        -0.582554
+      ],
+      "to": [
+        2.176918,
+        55.783588,
+        1.417446
+      ],
+      "rotation": [
+        -3.007312,
+        -3.994509,
+        90.209684
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            23,
+            36,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            23,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            23,
+            40,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            23,
+            38,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            23,
+            34,
+            21
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            21,
+            36,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.6845,
+        0.9176,
+        0.74
+      ]
+    },
+    {
+      "name": "Crown crozier segment 10",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -0.641627,
+        54.990673,
+        0.368681
+      ],
+      "uv_offset": [
+        40,
+        24
+      ],
+      "type": "cube",
+      "uuid": "613be9ef-17dd-5d45-b7f1-957ab1701779",
+      "from": [
+        -1.641627,
+        53.990673,
+        -0.631319
+      ],
+      "to": [
+        0.358373,
+        55.990673,
+        1.368681
+      ],
+      "rotation": [
+        0.70455,
+        -4.948759,
+        45.07434
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            26,
+            44,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            26,
+            42,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            26,
+            48,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            26,
+            46,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            26,
+            42,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            24,
+            44,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.592,
+        1.268518,
+        0.629
+      ]
+    },
+    {
+      "name": "Crown crozier segment 11",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.417574,
+        56.501974,
+        0.435327
+      ],
+      "uv_offset": [
+        32,
+        26
+      ],
+      "type": "cube",
+      "uuid": "5bd62c54-e14d-545e-bbe5-b4cacc70cc6c",
+      "from": [
+        -1.917574,
+        56.001974,
+        -0.564673
+      ],
+      "to": [
+        -0.917574,
+        57.001974,
+        1.435327
+      ],
+      "rotation": [
+        4.0,
+        -3.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            28,
+            35,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            28,
+            34,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            28,
+            38,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            28,
+            37,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            28,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            26,
+            35,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.9028,
+        1.8278,
+        0.629
+      ]
+    },
+    {
+      "name": "Crown crozier segment 12",
+      "box_uv": true,
+      "render_order": "default",
+      "export": true,
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        -1.240919,
+        57.416263,
+        0.510091
+      ],
+      "uv_offset": [
+        14,
+        26
+      ],
+      "type": "cube",
+      "uuid": "7bebcea6-c99e-569a-aadf-077f55fce30d",
+      "from": [
+        -1.740919,
+        56.416263,
+        -0.489909
+      ],
+      "to": [
+        -0.740919,
+        58.416263,
+        1.510091
+      ],
+      "rotation": [
+        4.949131,
+        0.701923,
+        -44.864879
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            17,
+            30
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            30
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            28,
+            20,
+            30
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            28,
+            19,
+            30
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            26,
+            17,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "stretch": [
+        0.6808,
+        0.425218,
+        0.4329
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Living Staff - Worn Vow",
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Hematic iron haft",
+      "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 1,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Hand graft",
+      "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Worn Vow fitting",
+      "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Left crozier",
+      "uuid": "beb8599d-d0ba-5544-af33-0242888f60c5",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        -0.1,
+        46.2,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Right crozier",
+      "uuid": "77a0870d-bfea-5bb0-9c59-f1d682ed8c23",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0.1,
+        46.2,
+        -0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Crown crozier",
+      "uuid": "79168e8c-a9c7-5935-9280-7faea27fb6e3",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        -1.4,
+        51.7,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+          "isOpen": true,
+          "children": [
+            "0e392096-6e74-5dfe-8974-2ca1e4bd776d",
+            "5cf15b6e-9cf3-5da8-b209-7a5dfe7ed6bf",
+            "8642d17a-f270-5235-b504-d058631da967",
+            "35510e89-3587-5e5a-9398-4c1bb7084e76",
+            "bd796f2b-c82b-559e-a14f-8746970da865",
+            "6437688b-0143-5636-b7dd-4088cd43f4aa",
+            "27de2b65-e693-5783-b129-202f678ed0a3",
+            "5de9b54e-169e-5ee1-8588-7d0debaf5ec7",
+            "b76c62c9-075c-5ec8-baf9-f206e919848b"
+          ]
+        },
+        {
+          "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+          "isOpen": true,
+          "children": [
+            "c113ed5f-be61-55a8-b18e-ed74b2e533b2",
+            "5b419518-bb48-57bb-8f86-7a59d66fa064",
+            "185e2734-b6e4-5ef8-b799-56374072284d",
+            "817892a7-39ee-58b4-98d8-7dd1bac277d4",
+            "18677c1c-7e9a-55cb-bd98-8556aa8c84d8",
+            "e22152ca-d901-56a8-b3a9-c958f8508d6c",
+            "47994e45-d059-559b-a168-a62da997356b",
+            "688ed5b9-7d64-57bb-887e-b7e75b3bc1ff",
+            "bee218af-1b5b-5cfa-b2ee-d51c3e3f3146",
+            "76601fd4-bd11-53de-95e3-993ce5fa91e9",
+            "7ba6c7b0-54c5-5c14-83de-c0a7c2e75aff",
+            "4351473e-28b1-57dd-b386-331add6ddfc3",
+            "9eb84b01-5b82-5115-bfd8-8dc1fa03feaa",
+            "cd8fc7d1-d5cf-54d6-9a03-e17175e40e2b",
+            "f2ff3fd7-76cb-5e71-b8dd-ec3532f30d24",
+            "0fb34835-a596-5513-8c73-769979dd0766",
+            "84f7a4a7-ef47-5146-b91b-f77b5b183fc8",
+            "d69d6a5f-c945-51eb-ad83-e16558042caa",
+            "2258fa23-c6e7-5942-825f-3d0596d6168d",
+            "dba3a32e-89d7-509c-95ea-ebf92789af5e",
+            "d4e891de-c87b-5152-a446-d958ffd13e55",
+            "693d241a-fc7f-595a-a283-38477c4d7422",
+            "e5e0d872-eaa0-58a1-971d-3205964536e0",
+            "313648b5-90cc-5f0c-99fc-728dd4107f44",
+            "6884ad42-0a85-5411-91af-5f75be19bf68",
+            "a947de7a-ef1c-5947-87ac-dfecc32ddafb",
+            "ad79e8b8-e1f2-55cb-97e5-8d496765042a",
+            "8be8ddb3-a51c-53e5-aeae-034ddf2a8e7a"
+          ]
+        },
+        {
+          "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+          "isOpen": true,
+          "children": [
+            "42d13a82-fd6c-5fb0-9854-b8e4340d1b3f",
+            {
+              "uuid": "beb8599d-d0ba-5544-af33-0242888f60c5",
+              "isOpen": false,
+              "children": [
+                "6d46f5e6-d993-5d4b-8582-ec8b94e71193",
+                "165c3661-84e4-5864-9e65-58553801a96d",
+                "a782b2e8-0258-5e6b-a7b5-4ac4069e0549",
+                "40aa09a7-37c1-567e-91fa-1d4879ecb201",
+                "2b1e08aa-27dc-5384-969f-af3f8342e824",
+                "aa6b5f57-315c-5687-ba98-364f0a8fc14e",
+                "8a5c7acb-d2f2-54b0-8d91-42ba2c56cd81",
+                "8b1644c1-7722-5c2e-b6f1-06aec2c6ac8b",
+                "9051bda6-b492-5e85-bba2-82ad6b10f38c",
+                "567dcaf5-36bb-5619-9a05-358b35e44e3f",
+                "a5655553-ae59-5800-875b-85ef26d29639",
+                "2273cc2e-bba9-56c4-bb50-9186c46cb7e8"
+              ]
+            },
+            {
+              "uuid": "77a0870d-bfea-5bb0-9c59-f1d682ed8c23",
+              "isOpen": false,
+              "children": [
+                "75abd1f9-2da9-5682-ac1a-6ba69fed22a9",
+                "0f2a5c5c-a0ad-578d-b42a-cb220dc93adc",
+                "fd83ff71-3f3a-5d46-b6f8-9865b48ff525",
+                "a8b3bef8-e618-50c7-b346-d9c01a217f77",
+                "ee59ec98-d2f8-56f4-a52c-a42b85b4b81f",
+                "12f9cbf1-be1f-5c71-82d4-784506f62054",
+                "1dc03e69-2ac8-57d6-a1f2-169be44da7f1",
+                "915e3d9e-5139-5bf9-ba52-2a76a71e8aa8",
+                "854bca06-9e5c-59fa-b751-00eb9eebfac4",
+                "0a42ef29-be91-5982-ad97-c6f80a58b585",
+                "8d5c469a-ce75-5323-9a30-bb2bb7d40e4e",
+                "fbf77176-a88e-5520-becc-45ac7c0241bb"
+              ]
+            },
+            {
+              "uuid": "79168e8c-a9c7-5935-9280-7faea27fb6e3",
+              "isOpen": false,
+              "children": [
+                "9955da41-a45b-51e1-b41a-9a29604de56c",
+                "86885c7b-8f64-548d-a533-019efdb9d00b",
+                "49918330-0d18-56e3-b00f-11c81fc5f09e",
+                "80405fad-1d31-5c56-8ce5-63b9aadabdf9",
+                "e18b9d9e-e6ef-59bd-897b-84d9b7721aec",
+                "a1fc03f4-d6d9-55c7-9987-7fc1e104f6b8",
+                "a5fd68cd-7585-5bc1-b317-944d3c91fde0",
+                "22d71272-856b-513d-8475-b97041649bc6",
+                "54530e46-790f-5df9-9e97-7ef450f3a758",
+                "613be9ef-17dd-5d45-b7f1-957ab1701779",
+                "5bd62c54-e14d-545e-bbe5-b4cacc70cc6c",
+                "7bebcea6-c99e-569a-aadf-077f55fce30d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": [],
+  "textures": [
+    {
+      "name": "living_staff_worn_vow.png",
+      "relative_path": "living_staff_worn_vow.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "7f4643f8-393f-5736-bd7a-4917c3e1dad8",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAKhklEQVR4nO1ZeWxUxxn/Zvet7bW9XnwfYGJOY2wMjdJIMVWiRqqqlkjQoAJpi9qkSVXAQKKmRwiXDWlIQFUINL2iJmkIYBrAOCSRmghUmjacScA2YDAGe30vPtfrc3en+r7n7zG7NqwTo/z1ftJoZ+bNfO+b7563AobxnYcXSlDw0bEjQh3f6Xlh/DTp8g3CEY/LmFuTOENKKaF2sB8CgQAc7W00nq1NmilvDPQZ63Fc7fXA+31NQe9EukgDUe8fAuz7/f4R655PzZHVPR4o8daL0ca/S5opXUOD8E7XDRo/l5wtr/f1wv4el9BgnHgkOkNmREZTf0vybLnBfVGEW5+qRVJ/qz1XnuzpgGSLDSDGAb93Jsl1zeXGfovFQoemX98gCVKIYPJLYybJCVYNpsc6YLtzjvy8pxtwPMMRR+OzXR2QYIugtdtSZ8svvB56nhVlh+1xc6T20IMLSMSTp82Ay5XlkJqWQYvnF3xX5ubPoznE1OwcqDj/OaSkphvPc/LyoXnPO0EMLXRkEr1EYYWWgA+yIu00XxyTI+v7+6BZ+uhQrNk7AQ+LGse12L/dHlyDTWi2oDmwWEcILBRa6AS/xOfzkcTDAdfjOtYW72fmrcJKY6vVSg18PghnIUgL9yZbbdDg80PAH4BMLQKskXZ61wvOPNkwoLtWh29whDAQSIPfi33kBxvxMMyfEAL0VV8zOoYGjF9kotM3SAJ393nHRTcz1jFijhXCB0fkp6cbwtLUxYmuRoBhE6f+vHsNE0Jpqz6IDIczr9tBlz4yp9McDzDQTbHPpKC2req/xFCaPVrW9HnhPW8DjadGz5bXvD2wz1NH40xXBAXFF7uqhKYeggMOM6lKzemIHfFynGvVNNKgP+AHj1UYB0JauD9USGU99eI5e7as6/UaUXquY5Z0eftovMCeLlUazBO7GCuCecQgODc+kcbbYmfLT3s9QEHWDlBsz5FVQ33gtFhhWkwslGTMl4fqaykIkvCy58uv3QWWxWZKjMoYpV9Ky5WPOSbTGKP4+3Mflpji8qJjIdZihQ2tF8Wfu2pEYlQk3BwahFfbroo/dtaIfiGhfWgA/tR5jQTo6vHc8Z2qElix2OKi7eFjgCp9DhwUPIYDC+Zym9UC7X4fbG+7IjDfz4lxwKV+L7zWUS2Q6TibDcp7uohh9snQYIXj7t4++LEzi9LaFHs07J9ZIHmMaQsFxGkPNbpjYj4RY4tAWmwh7K6qNcVGRQYFwe7ePghyAWYqVGoMigsZk271AeBHcffIOc546r8Ukysv9HlhfnoGQFMj7HDmy888XWSClKfj9LzM72FmMJ7wO7nPmmWBsSLUA98uLVKQFfov+n1WlJ1ixAvnj+kxwKbHjK3NF8VdcQFmjIGSZeBhkWE+NPq5ByTU9Hrh2YYLAquzTr8P6gYHYNmV/4lQq+A6AFtFS4shKNYy0sP9GNR+01QhMPBFaFZoHeiHP3ReE+hyqAC0ICyEcMwW9nJ6ngzKAm2ZGTBJ6U9UpN3Z7aE+Sx1/uzw91HfYo0B06oUKNvQtGNY0WxLvQ4spSEsH2SThJUcuWQgFpQgghvAQJd56WLFyneyxWqH53Gl4T0o48em/DJOcHuswSll0iaTIKNA0DbbH6BaGB54aHQM7JuTTOMs5ASq6O0GgWYQqTyh+jURYslx3h8Pe7lqx4Pwx0b30h1C7eBE05M2CHY5IeNFdJX7bXCmQyYHCFfBhqhN+3Vgu2NdVYSLw3Sq48uP4w2ANokthEFX3qOuwz3UB+r56Fna9QCAwshL8quC0F1rmLln8uGysvQHZs/Jg+RO/kGc2Fo0atSnIWgQ8ET9NIrOJB0qhY+kPID4pmZ4VFq6XSe+WweWejqB9LDiKHbYIcokSL5AFHZcSWsq/gJf9fjjhrjLUP8UeLWsH+mGbpy78ZUitBTqzMiFVcZE0v58YRm0lv1sG7UsWQXJaOmlv7dpNcsL+Q1B08A168arC9bKm5gY0z82FoyEmjQwzkB7+qvUI9lm4aFH7e1ywctXzsh0A6s6dhkZNg+OffDimqgxdJh7vDFF60LZwoAk1tdDxWMCuxFagVnn8jnCVX+hzNeCFruNUp5r3T+OyJLakfx4BzWoFZ0IiJCSnkAVtSA52GURYCzh2vIwkuyJnnZx37zeh4rMzNH/y1Mfi5KmPDZNVGzONWnt8wlS63KCFWFY9BYkpqTRfVPyq9O/+KxS3VhD9wtUbiLkLZ08R/bfQQnbrN1G63390DHZ56wXSQ9p4QNuaX4K7OZ2Evblop5SvvQ6uwd6gSxC7CI/10jn6VikM48TfO/RqDH0OAgHobLtJQjhU+g+aR4Zvp9Gx3CUwazhAGPf9i726v3CZHVrsjMUF1O8DFibCzLH50k1J0+BnzikSm6/kAKSkpJA5Ydu0+RX58/hbh2NfDUVoccMVJQMtCOnH7z9E9FPSM6gVb9klN6flG/cCrge4AuXaQv1ewArB1vLoIzDk80FrUyO1nTuLRFGL/rGFLUNg5gt32WkbDoIsmND7NDLPJi5WPmlEbTRx366/wBZ3pWEhwu2Gdncr7Sva/DTNo7+yefKB1ApRD3r6/m4h4OqwC76JLrL5aeqvT5str/z7E+OT152gZ4l6Y2wJt0GtrUPr7NCgp45HswS1iFLn1VoeGx489LqtfnBRMxPfFTJtEVRIocthSz10lIIgW+yaNRvlxpS8kUEwoPiPKn1m+I3OGiONud1uuNnSTM83bVxD82gB6lcX9WA4jyaOdNCFbEuXUBBEYFTu37sPXm/XY8iq5esltLaShSBPxUXPGDEE9yeUHIauxxZTmsXnuB/T7LUBvRrlYMfCHS3bjBZzNBgn3uy6TlSLt+6mN1dfuUjzpWV7hJrXw4FTmRovEKHfAxhsbXjZ2eepM+ZRIfw8MSkJXLXXaR77vlGEooVjjAliZda57FEyJ8Tq1RtkwoFS4MDyVYExAH8xhmDlx2kSTTa+5DDUDehRXw3UapGkgpWAOLjvLYADe6h/vvKMKC3T+6HQTvznA6KSl/8Ned/9D0D5udP0As7zzKCa2xFcy2Opi+NoeyRUX66ikhfxQMFDcvqsbHj2V08ZeR61iyaO9A8fedsIgvirxhF2R2zsgrguVkqK6AhOs+OFFm6BegdXKzkWiLtVv6IeLS3V50FXQmtrK1y+fCksAyhQps2NY5Ea7EZLoXcDgjVgtQiIWf4TaHDV0oOJmfcABqm/tVXr/97ET6ea/5X2q0EcPJM4k3L1zg59XSg4Bkyy2emu0Nyop6D0iZmAJs6VINLH31A6yB++d3JkDLlIU4OL4sTkrKm0/9K37jPW3l9QQFaIaG9vM+YTEhIBrRHBFnnXgmAgTEWnflVWU576bCxQo7tqGWyBbIXxlZehI3eWYYlsjS0HD9P8CP4gDFgz+XHxcH7h92guv/QDqPR2kya+nZoBx1sayXQfTEqFxVf1T9NjRRD9rnY66FxnAjxZd/bu2vptoIVbwFriwyMuLPo+iLf3kiY6BvQ/N5Bx7H9ZGCavXvO7ar40HRMmTJgwYcKECRMmTJgwYcKECRMmTJgwYcKECRMmTJgwYcKECRMmYFT8H1soYCXAPdYKAAAAAElFTkSuQmCC"
+    }
+  ]
+}

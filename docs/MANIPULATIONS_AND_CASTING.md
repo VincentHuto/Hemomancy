@@ -139,8 +139,11 @@ and `.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/`. Numbers: `HEMOM
   fitting's own material and motif, `tools/model_export/living_form_fittings.py`; the seven renderer-drawn forms draw
   `models/item/form_fitting/<form>_<fitting>` through `FormFittingRenderer`, the baghnakh and crossbow pick a fitted
   model by override on the `hemomancy:staff_fitting` item property), rite escrow (the planted Staff draws its own component, sent with the rite) and Conjure Staff
-  recovering it from the pack. A fitting is cosmetic. The Vanity's fitting slot is gone; a fitting still in its old
+  recovering it from the pack; a dispelled Staff (or form) leaves its fitting with the player and the next conjured Staff
+  wears it again (2026-11-30). A fitting is cosmetic. The Vanity's fitting slot is gone; a fitting still in its old
   equipment index (8, retired) is returned by the `PendingDelivery` claim `LivingStaffFittingHelper.VANITY_RETURN`.
+  The crozier and the seven fitted Staffs use OBJ meshes exported from `outputs/living-staff-crozier/` by
+  `tools/model_export/living_staff.py`. Planted croziers shed the hand graft and keep the living core intact.
 - **Builders' calls** (all first values; the ones that change play are BM-127, BM-128, BM-131 to BM-133 and BM-138 to
   BM-142 in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) section 4, judged in sitting 26, PR-42 and PR-43; BM-126, BM-129,
   BM-130 and BM-134 went with the correction): under "Calls made without the user".
@@ -270,11 +273,13 @@ day. A Living weapon form is the Temper's weapon, flicked out of the held Staff 
   school's (`FormGuard`; the Sickle keeps its sneak-use mode switch); the Cradle's heavy family does not apply while the
   form is out (`Moveset.activeFamily` empty), and the flick back restores it at once. Every return path (blood failure,
   death, logout, dimension change, toss, containers, Persistent Arsenal, the Cradle's seat) still gives the Staff back.
+  Since 2026-11-30 every form but the Crossbow swings its light chain through weapon arts (the Axe, then stage 2 below);
+  each hit of a move is a full player attack at full strength, so the finishers read from a swing still fire on it.
 - **Finishers.** Each heavy spends its Temper's state on the body it reaches; numbers in the form's rules class, damage
   through the school prepare and commit, no blood spent, cues from the existing toolkit:
   - Blade: an unleashed Blade's full-charge hit on 3 Pressure ruptures it (`SchoolStateRules.ruptureDamage`, 2 a level;
     the school's own branch, gated by `LivingBladeItem.wieldsUnleashed` since BM-151); a tame hit lays Pressure and never
-    ruptures.
+    ruptures. Every unleashed weapon-art cut is at full strength, so each cut that reaches a 3-Pressure body ruptures it.
   - Torch: a body already Searing when a breath first reaches it flares once, 2 a second of Searing left (to 5
     seconds), and the Searing is spent; a body the breath itself lit never flares in that breath
     (`LivingTorchBreathRules`).
@@ -295,9 +300,9 @@ day. A Living weapon form is the Temper's weapon, flicked out of the held Staff 
   - Sickle: a body already Necrotic when the Blood Hook catches it is drained: its banked Necrosis (to 6) is spent and
     heals the caster by as much through the ordinary heal (`LivingSickleDrainEvents`).
   - Claws: a rake on an Obscured body from behind (within 60 degrees of its back) is a critical (x1.5) and spends the
-    Obscured (`LivingClawsCombatEvents`, `LivingClawsRules`). The blindside shows two crossing Tenebris rakes
-    (`UMBRA_SLASH`) across the back, Tenebris's cast impact at its heaviest, a puff of shadow and the Umbral Rend tear,
-    and sounds the `umbral_rend` cast event, low, over the bite.
+    Obscured (`LivingClawsCombatEvents`, `LivingClawsRules`); a weapon-art rake from either hand counts. The blindside
+    shows two crossing Tenebris rakes (`UMBRA_SLASH`) across the back, Tenebris's cast impact at its heaviest, a puff of
+    shadow and the Umbral Rend tear, and sounds the `umbral_rend` cast event, low, over the bite.
   The four of the Blade, Torch, Flail and Axe go through one hook in `SchoolCombatEvents` (`LivingFormFinishers`); the
   HUD names the finisher under the heavy slot while a form is out.
 - **Off the radial and the Reliquary.** `ReliquaryPool` refuses a form; an old save's equipped form is put down at login
@@ -310,6 +315,10 @@ day. A Living weapon form is the Temper's weapon, flicked out of the held Staff 
 - **The pickaxe retired; Hewing at Degree 1.** The Living Pickaxe and Conjure Pickaxe went to `removed_assets/`. Hematic
   Hewing is Mediocritas (Degree 1), keeping its ring tiers and its price by hardness; Lode Draw hangs from it on the
   tree.
+
+**The Living Axe on weapon arts (2026-11-30).** The Axe still comes out of the Staff and goes back with G, still digs, and its use still unleashes and rests it; its swings, reach and swing effects are weapon arts (`LivingAxeArtRules`, `docs/HEMOMANCY_REFERENCE.md` "Weapon arts and the two-hand lock"). Tame it is one-handed: a forehand chop (the old Ferric axe stroke), a backhand chop and an overhead hew. Unleashed its haft stretches over 10 ticks and it takes both hands: two wide sweeps (170 degrees, 4 blocks; they rip lodged needles as before) and a hew into the ground whose 3-block ring replaced the old area hit on every unleashed swing. It defines no weapon guard or movement, so its sneak-use is still the Temper moveset's guard and its movement key the Temper's. Rulings that bind: a weapon's guard takes sneak-use only when the weapon defines a special guard of its own, otherwise the Temper moveset's guard answers as before; the Temper's guard and movement are key-driven moveset actions, never part of a weapon.
+
+**The other Living forms on weapon arts (stage 2, 2026-11-30).** The Blade, Spear, Torch, Flail, Sickle and Claws swing through weapon arts like the Axe (`docs/superpowers/plans/2026-11-30-weapon-arts-stage2-living-forms.md`). Each has a light chain only, its moves and numbers in its own `Living<Form>ArtRules` (starting values) and its motions, ported from its old stroke, in `client/player/Living<Form>Motions`; each form's use, sneak-use, G back to the Staff and movement key are unchanged. The Blade cuts forehand then backhand, one-handed in either state (unleashed further, slower, heavier and leaving a blood streak); its tame extra 5 is a flat strike bonus, its unleashed extra 20 wound, heal and blood price land once per move, and its toggle is refused mid-cut. The Spear takes both hands (`TakesBothHands`, carried like the Steeple's sword-spear): three thrusts and a haft sweep; its hits charge and burst the Lux meter, and the Illuminated lunge on use is unchanged. The Torch jabs and swings its brand, one-handed. The Flail smashes overhand and sweeps flat, slow and heavy, each knocking back; while its head is thrown its moveset is empty and a press does nothing. The Sickle's moveset follows its mode (Short Reap three quick arcs with the execution bonus as a strike bonus, Blood Hook two slower hooking draws), and a mode change cuts a swing still playing. The Claws no longer put a second claw item in the off hand: they are `TakesBothHands` with `mirroredInOffHand`, so the real off-hand item stays in its slot, hidden and unusable, while a copy of the claw is drawn in the off hand in both views; the chain alternates main and off hand (R, L, R, L; the off-hand rakes are marked with `WeaponArtMotions.registerOffHand`), and holding attack keeps raking (`WeaponArtItem.repeatsWhileHeld`, which replaced the client auto-attack and the swing-arm flip). Only the Axe digs, so a left click on a block with any other form swings instead of breaking it; the two-handed Spear and Claws leave no shield or other off-hand use while they are out. With no move playing, a weapon-art item's first person still shows vanilla's swing for a use that swings the arm (the Sickle's spin and hook). `LivingWeaponPlayerPose` keeps only the Axe's source stroke and the Lancea's; the Lancea keeps its 12-tick swing length. Rulings that bind: no Living form fills the off hand (the owner's request of 2026-11-30); a per-hit extra that is not the weapon's attack lands once per move.
 
 ### The weapon grip and the open grip (stage 1)
 

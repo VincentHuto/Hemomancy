@@ -128,6 +128,9 @@ public class HemoServerConfig {
 	public static ModConfigSpec.IntValue DRUDGE_REQUIRED_DEGREE;
 	public static ModConfigSpec.IntValue DRUDGE_WORK_RADIUS;
 
+	/** Whether a weapon-art strike pushes its wielder forward along the move (off by default: the owner's note of 2026-11-30). */
+	public static ModConfigSpec.BooleanValue WEAPON_ART_LUNGE;
+
 	/** How many blocks a Lidless Door crossing is. */
 	public static ModConfigSpec.IntValue LIDLESS_PASSAGE_LENGTH;
 
@@ -147,6 +150,11 @@ public class HemoServerConfig {
         builder.push("lidless_door");
         LIDLESS_PASSAGE_LENGTH = builder.comment("How many blocks a player walks through the void behind a Lidless Door before stepping out its far side.")
                 .defineInRange("passage_length", 16, 4, 64);
+        builder.pop();
+        builder.push("weapon_arts");
+        WEAPON_ART_LUNGE = builder.translation("hemomancy.configuration.weaponArtLunge")
+                .comment("Whether weapon-art strikes (the People's Steeple, the Living Axe) push their wielder forward along the move. False leaves the wielder where they stand.")
+                .define("lunge", false);
         builder.pop();
         builder.push("living_land");
         LIVING_LAND_LIFTS_BLOCKS = builder.comment("Whether Living Land lifts real blocks (put back when the strike or raise ends). When false its strikes are conjured copies of the ground, the world is never changed, and the patch cannot be raised.")

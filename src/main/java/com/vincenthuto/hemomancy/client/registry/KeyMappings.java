@@ -20,10 +20,6 @@ public final class KeyMappings {
     }
 
 
-    public static final KeyMapping bloodFormation = new KeyMapping("key.hemomancy.bloodformation.desc", GLFW.GLFW_KEY_J,
-            "key.hemomancy.category");
-    public static final KeyMapping bloodCrafting = new KeyMapping("key.hemomancy.bloodcrafting.desc", GLFW.GLFW_KEY_K,
-            "key.hemomancy.category");
     public static final KeyMapping cycleSelectedManip = new KeyMapping("key.hemomancy.cyclemanip.desc", GLFW.GLFW_KEY_C,
             "key.hemomancy.category");
     public static final KeyMapping useQuickManip = new KeyMapping("key.hemomancy.quickusemanip.desc", GLFW.GLFW_KEY_R,
@@ -32,20 +28,16 @@ public final class KeyMappings {
             "key.hemomancy.category");
     public static final KeyMapping useStillArt = new KeyMapping("key.hemomancy.usestillart.desc", GLFW.GLFW_KEY_R,
             "key.hemomancy.category");
-    public static final KeyMapping selectStillArt = new KeyMapping("key.hemomancy.selectstillart.desc", GLFW.GLFW_KEY_Z,
-            "key.hemomancy.category");
-    public static final KeyMapping OPEN_CHARM_SLOT_KEYBIND = new KeyMapping("key.charm_slot.slot", GLFW.GLFW_KEY_B,
-            "key.hemomancy.category");
-    public static final KeyMapping openVascCharmMenu = new KeyMapping("key.charm_slot.open", GLFW.GLFW_KEY_X,
+    /**
+     * The radial key: one wheel for either path. A will away from its body sees the possession wheel, an Unstained player
+     * the Still Arts, a Harbinger wearing a Vascularium Charm their equipped manipulations. Z by default.
+     */
+    public static final KeyMapping openRadial = new KeyMapping("key.hemomancy.openradial.desc", GLFW.GLFW_KEY_Z,
             "key.hemomancy.category");
     public static final KeyMapping toggleGourd = new KeyMapping("key.hemomancy.togglegourd.desc", GLFW.GLFW_KEY_H,
             "key.hemomancy.category");
-    public static final KeyMapping burnSpores = new KeyMapping("key.hemomancy.burnspores.desc", GLFW.GLFW_KEY_U,
-            "key.hemomancy.category");
     public static final KeyMapping openMorphlingJarViewer = new KeyMapping("key.hemomancy.openmorphlingjar.desc",
             GLFW.GLFW_KEY_N, "key.hemomancy.category");
-    public static final KeyMapping bloodBallDrop = new KeyMapping("key.hemomancy.bloodballdrop.desc", GLFW.GLFW_KEY_V,
-            "key.hemomancy.category");
     /**
      * The flick key (weapon forms in the moveset, 2026-11-28): with the Living Staff in hand it flicks out the weapon form
      * of the Temper set at the Staff Cradle, and with the form out it flicks back to the Staff. G by default.
@@ -77,18 +69,12 @@ public final class KeyMappings {
 
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(bloodFormation);
-        event.register(burnSpores);
-        event.register(bloodCrafting);
         event.register(cycleSelectedManip);
         event.register(useManip);
         event.register(useStillArt);
-        event.register(selectStillArt);
-        event.register(OPEN_CHARM_SLOT_KEYBIND);
-        event.register(openVascCharmMenu);
+        event.register(openRadial);
         event.register(toggleGourd);
         event.register(openMorphlingJarViewer);
-        event.register(bloodBallDrop);
         event.register(movesetFlick);
         event.register(movesetMove);
 

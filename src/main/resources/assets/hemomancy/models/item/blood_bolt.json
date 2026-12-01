@@ -1,6 +1,452 @@
 {
-  "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "hemomancy:item/blood_bolt"
-  }
+    "bolt": "hemomancy:item/blood_bolt_model",
+    "particle": "#bolt"
+  },
+  "display": {
+    "gui": {
+      "rotation": [62, -35, 0],
+      "scale": [1.5, 1.5, 1.02]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 2, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "fixed": {
+      "rotation": [90, 0, -43],
+      "scale": [0.92, 0.92, 0.92]
+    },
+    "thirdperson_righthand": {
+      "rotation": [-16, 0, 0]
+    },
+    "firstperson_righthand": {
+      "rotation": [14, -25, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "firstperson_lefthand": {
+      "rotation": [14, 25, 0],
+      "scale": [0.85, 0.85, 0.85]
+    }
+  },
+  "elements": [
+    {
+      "name": "Piercing tip",
+      "from": [7.905, 8.185, -1.25],
+      "to": [8.095, 8.375, -0.36],
+      "rotation": {
+        "origin": [8, 8.28, -1.25],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Cutting bevel",
+      "from": [7.78, 8.06, -0.39],
+      "to": [8.22, 8.5, 0.29],
+      "rotation": {
+        "origin": [8, 8.28, -0.39],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Hematic iron head",
+      "from": [7.61, 7.89, 0.25],
+      "to": [8.39, 8.67, 2.7],
+      "rotation": {
+        "origin": [8, 8.28, 0.25],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Barbed edge",
+      "from": [7.36, 8.205, 1.86],
+      "to": [8.64, 8.435, 2.48],
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Barbed ridge",
+      "from": [7.91, 7.61, 1.9],
+      "to": [8.15, 8.95, 2.51],
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Sinew socket",
+      "from": [7.665, 7.965, 2.64],
+      "to": [8.335, 8.595, 3.56],
+      "faces": {
+        "north": {
+          "uv": [5, 5, 7, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [4.5, 4.5, 7.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [5, 9, 7, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [4.5, 8.5, 7.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [4.5, 0.5, 7.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [4.5, 12.5, 7.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Amber binding",
+      "from": [7.73, 8.02, 3.49],
+      "to": [8.27, 8.54, 3.97],
+      "faces": {
+        "north": {
+          "uv": [13, 5, 15, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [12.5, 4.5, 15.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [13, 9, 15, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [12.5, 8.5, 15.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [12.5, 0.5, 15.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [12.5, 12.5, 15.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Red shaft",
+      "from": [7.8, 8.065, 3.91],
+      "to": [8.2, 8.495, 14.94],
+      "faces": {
+        "north": {
+          "uv": [5, 5, 7, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [4.5, 4.5, 7.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [5, 9, 7, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [4.5, 8.5, 7.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [4.5, 0.5, 7.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [4.5, 12.5, 7.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Lateral fletching",
+      "from": [7.56, 8.22, 12.75],
+      "to": [8.44, 8.46, 14.89],
+      "faces": {
+        "north": {
+          "uv": [9, 5, 11, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [8.5, 4.5, 11.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [9, 9, 11, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [8.5, 8.5, 11.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [8.5, 0.5, 11.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [8.5, 12.5, 11.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Fletching tips",
+      "from": [7.4, 8.24, 13.66],
+      "to": [8.6, 8.42, 15.05],
+      "faces": {
+        "north": {
+          "uv": [9, 5, 11, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [8.5, 4.5, 11.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [9, 9, 11, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [8.5, 8.5, 11.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [8.5, 0.5, 11.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [8.5, 12.5, 11.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Raised vane",
+      "from": [7.91, 8.23, 12.71],
+      "to": [8.13, 8.79, 14.98],
+      "faces": {
+        "north": {
+          "uv": [9, 5, 11, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [8.5, 4.5, 11.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [9, 9, 11, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [8.5, 8.5, 11.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [8.5, 0.5, 11.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [8.5, 12.5, 11.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Raised vane tip",
+      "from": [7.93, 8.455, 13.69],
+      "to": [8.09, 8.905, 14.92],
+      "faces": {
+        "north": {
+          "uv": [9, 5, 11, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [8.5, 4.5, 11.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [9, 9, 11, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [8.5, 8.5, 11.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [8.5, 0.5, 11.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [8.5, 12.5, 11.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "Iron nock",
+      "from": [7.725, 8.0, 14.88],
+      "to": [8.275, 8.56, 16.22],
+      "faces": {
+        "north": {
+          "uv": [1, 5, 3, 6.5],
+          "texture": "#bolt"
+        },
+        "east": {
+          "uv": [0.5, 4.5, 3.5, 7.5],
+          "texture": "#bolt"
+        },
+        "south": {
+          "uv": [1, 9, 3, 10.5],
+          "texture": "#bolt"
+        },
+        "west": {
+          "uv": [0.5, 8.5, 3.5, 11.5],
+          "texture": "#bolt"
+        },
+        "up": {
+          "uv": [0.5, 0.5, 3.5, 3.5],
+          "texture": "#bolt"
+        },
+        "down": {
+          "uv": [0.5, 12.5, 3.5, 15.5],
+          "texture": "#bolt"
+        }
+      }
+    }
+  ]
 }

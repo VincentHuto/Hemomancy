@@ -233,6 +233,49 @@ public class RitesAndCraftsTabController implements IProgressTab {
 				heldItem, hitBlock, bloodCost);
 	}
 
+	private static final float PREVIEW_ZOOM_STEP = 1.15F;
+
+	private static float clampZoom(float zoom) {
+		return Math.max(0.5F, Math.min(6F, zoom));
+	}
+
+	/** How much wider an overlay panel grows per step while its details do not fit. */
+	private static final int WIDEN_STEP = 16;
+
+	/**
+	 * The canvas's inspector with the details at the top and the structure preview under them. The panel
+	 * stays as slim as it can: it grows over the map, a step at a time, only while the selection's details
+	 * and the least preview do not fit its height.
+	 */
+	private RecipeMapInspectorLayout inspectorLayout(ProgressScreenContext ctx) {
+		RecipeMapInspectorLayout layout = mapCanvas.inspectorLayout(ctx);
+		RecipeMapKey selected = mapCanvas.selected();
+		if (!layout.expanded() || selected == null) return layout;
+		int width = layout.panel().width();
+		int needed = detailsHeight(ctx, selected, width);
+		while (!layout.fits(needed) && width < layout.maxPanelWidth()) {
+			width = Math.min(layout.maxPanelWidth(), width + WIDEN_STEP);
+			needed = detailsHeight(ctx, selected, width);
+		}
+		return layout.resized(width, needed);
+	}
+
+	private int detailsHeight(ProgressScreenContext ctx, RecipeMapKey selected, int panelWidth) {
+		int width = RecipeMapInspectorLayout.infoContentWidth(panelWidth);
+		return switch (selected.kind()) {
+			case CRAFTING -> {
+				CraftingMapRecipe recipe = mapCrafts.get(selected.id());
+				yield recipe == null ? 0 : CraftingTabView.measureInspectorDetails(ctx.font(), recipe, width);
+			}
+			case RITE -> RitesTabView.measureInspectorDetails(ctx.font(), riteState,
+					mapRites.get(selected.id()), null, null, width);
+			case SIGIL -> RitesTabView.measureInspectorDetails(ctx.font(), riteState,
+					null, IchorianSigilRegistry.get(selected.id()), null, width);
+			case FLOOR -> RitesTabView.measureInspectorDetails(ctx.font(), riteState,
+					null, null, CardinalRiteFloorRegistry.get(selected.id()).orElse(null), width);
+		};
+	}
+
 	private boolean craftSelected() {
 		RecipeMapKey selected = mapCanvas.selected();
 		return selected != null && selected.kind() == RecipeMapEntry.Kind.CRAFTING;
@@ -246,7 +289,7 @@ public class RitesAndCraftsTabController implements IProgressTab {
 		if (selected.kind() == RecipeMapEntry.Kind.CRAFTING) {
 			if (!craftState.craftingDragging) craftState.craftingRotationAngle += partial * 0.4f;
 			CraftingTabView.drawMapInspector(gfx, ctx, craftState, mapCrafts.get(selected.id()),
-					mapCanvas.inspectorLayout(ctx), mx, my);
+					inspectorLayout(ctx), mx, my);
 			return;
 		}
 		CardinalRiteRecipe rite = selected.kind() == RecipeMapEntry.Kind.RITE ? mapRites.get(selected.id()) : null;
@@ -255,7 +298,7 @@ public class RitesAndCraftsTabController implements IProgressTab {
 		CardinalRiteFloorDefinition floor = selected.kind() == RecipeMapEntry.Kind.FLOOR
 				? CardinalRiteFloorRegistry.get(selected.id()).orElse(null) : null;
 		if (!riteState.riteDragging) riteState.riteRotationAngle += partial * 0.4f;
-		RitesTabView.drawMapInspector(gfx, ctx, riteState, rite, sigil, floor, mapCanvas.inspectorLayout(ctx), mx, my, partial);
+		RitesTabView.drawMapInspector(gfx, ctx, riteState, rite, sigil, floor, inspectorLayout(ctx), mx, my, partial);
 	}
 
 	@Override public void renderOverlay(GuiGraphics gfx, ProgressScreenContext ctx, int mx, int my) {}
@@ -263,6 +306,10 @@ public class RitesAndCraftsTabController implements IProgressTab {
 	@Override
 	public void renderTooltip(GuiGraphics gfx, ProgressScreenContext ctx, int mx, int my) {
 		mapCanvas.renderTooltip(gfx, ctx, mx, my, riteState.tabColor);
+		if (mapCanvas.selected() != null && inspectorLayout(ctx).expanded()) {
+			if (craftSelected()) CraftingTabView.renderInspectorTooltip(gfx, ctx, craftState, mx, my);
+			else RitesTabView.renderInspectorTooltip(gfx, ctx, riteState, mx, my);
+		}
 	}
 
 	@Override
@@ -275,7 +322,7 @@ public class RitesAndCraftsTabController implements IProgressTab {
 				return true;
 			}
 		}
-		RecipeMapInspectorLayout inspector = mapCanvas.inspectorLayout(ctx);
+		RecipeMapInspectorLayout inspector = inspectorLayout(ctx);
 		if (mapCanvas.selected() != null && inspector.isOverToggle(mx, my)) {
 			mapCanvas.toggleInspector();
 			return true;
@@ -342,12 +389,17 @@ public class RitesAndCraftsTabController implements IProgressTab {
 
 	@Override
 	public boolean mouseScrolled(ProgressScreenContext ctx, double mx, double my, double delta) {
-		RecipeMapInspectorLayout inspector = mapCanvas.inspectorLayout(ctx);
+		RecipeMapInspectorLayout inspector = inspectorLayout(ctx);
 		if (inspector.expanded() && inspector.panel().contains(mx, my)) {
 			if (inspector.info().contains(mx, my)) {
 				int step = (int) (-delta * 14);
 				if (craftSelected()) craftState.craftingInfoScroll = Math.max(0, craftState.craftingInfoScroll + step);
 				else riteState.riteInfoScroll = Math.max(0, riteState.riteInfoScroll + step);
+			} else if (inspector.preview().contains(mx, my)) {
+				// The wheel zooms the structure, so a small preview can still be read up close.
+				float factor = (float) Math.pow(PREVIEW_ZOOM_STEP, delta);
+				if (craftSelected()) craftState.previewZoom = clampZoom(craftState.previewZoom * factor);
+				else riteState.previewZoom = clampZoom(riteState.previewZoom * factor);
 			}
 			return true;
 		}
@@ -357,8 +409,10 @@ public class RitesAndCraftsTabController implements IProgressTab {
 	private void applyMapSelection(RecipeMapKey key) {
 		riteState.riteInfoScroll = 0;
 		riteState.riteVisibleLayer = -1;
+		riteState.previewZoom = 1F;
 		craftState.craftingInfoScroll = 0;
 		craftState.craftingVisibleLayer = -1;
+		craftState.previewZoom = 1F;
 		if (key.kind() == RecipeMapEntry.Kind.SIGIL) {
 			riteState.selectedIchorianSigilId = key.id();
 			Minecraft minecraft = Minecraft.getInstance();

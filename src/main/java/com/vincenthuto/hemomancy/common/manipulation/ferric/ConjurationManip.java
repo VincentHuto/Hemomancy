@@ -11,6 +11,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.ICellHand;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.IDispellable;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingArsenalInventoryGuard;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
@@ -96,8 +97,11 @@ public class ConjurationManip extends BloodManipulation {
 		if (!(mainStack.getItem() instanceof IDispellable)) return false;
 		dispelled(player, mainStack);
 		// A Staff weapon form carries the Staff inside it, and the Staff carries what its conjure paid.
-		double bloodRefund = dispelRefund(LivingStaffWeaponFormHelper.isTransformedStaffWeapon(mainStack)
-				? LivingStaffWeaponFormHelper.restoredStaffStack(mainStack, player.registryAccess()) : mainStack);
+		ItemStack conjured = LivingStaffWeaponFormHelper.isTransformedStaffWeapon(mainStack)
+				? LivingStaffWeaponFormHelper.restoredStaffStack(mainStack, player.registryAccess()) : mainStack;
+		double bloodRefund = dispelRefund(conjured);
+		// The dispelled Staff is gone; its fitting waits with the player for the next conjure.
+		LivingStaffFittingHelper.keepOnDispel(player, conjured);
 		mainStack.shrink(1);
 		// Income goes through the ledger, which records it and sends the owner sync.
 		if (bloodRefund > 0.0D) {

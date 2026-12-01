@@ -82,13 +82,6 @@ public final class LivingStaffWeaponFormHelper {
 		return true;
 	}
 
-	public static void removePairedOffhandClaw(Player player, ItemStack mainHandClaw) {
-		if (LivingStaffWeaponFormRules.isPairedClawForm(
-				currentFormName(mainHandClaw), currentFormName(player.getOffhandItem()))) {
-			player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-		}
-	}
-
 	public static boolean restoreStaffAfterBloodFailure(ItemStack stack, LivingEntity entity) {
 		return restoreStaffAfterBloodFailure(stack, entity, InteractionHand.MAIN_HAND);
 	}
@@ -180,10 +173,7 @@ public final class LivingStaffWeaponFormHelper {
 		// A form carries the Staff's growth rings: the digging forms mine at the tier they earned (Track 8).
 		LivingStaffGrowth.refreshStamp(player, weapon);
 		player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
-		if (LivingStaffWeaponFormRules.shouldEquipPairedOffhandClaw(formName, player.getOffhandItem().isEmpty())) {
-			player.setItemInHand(InteractionHand.OFF_HAND,
-					createWeaponFormStack(formName, sourceStaff, player.registryAccess()));
-		}
+		// The main hand only: the Claws hold the off hand through the two-hand lock, never with a second item there.
 		LivingArsenalInventoryGuard.sanitizePlayerInventory(player);
 		return true;
 	}

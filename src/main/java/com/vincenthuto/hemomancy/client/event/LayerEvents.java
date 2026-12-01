@@ -77,6 +77,8 @@ public class LayerEvents {
 		event.registerLayerDefinition(AnnettasSanguisLanceaModel.LAYER_LOCATION, AnnettasSanguisLanceaModel::createBodyLayer);
 		event.registerLayerDefinition(SporiticThuribleModel.LAYER_LOCATION, SporiticThuribleModel::createBodyLayer);
 		event.registerLayerDefinition(UnstainedWarhammerModel.LAYER_LOCATION, UnstainedWarhammerModel::createBodyLayer);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.item.unstained.PeoplesSteepleModel.LAYER_LOCATION,
+				com.vincenthuto.hemomancy.client.model.item.unstained.PeoplesSteepleModel::createBodyLayer);
 		event.registerLayerDefinition(SilthmereGlaiveModel.LAYER_LOCATION, SilthmereGlaiveModel::createBodyLayer);
 		event.registerLayerDefinition(AbsolutionDaggerModel.LAYER_LOCATION, AbsolutionDaggerModel::createBodyLayer);
 		event.registerLayerDefinition(SuspendedVivianiteModel.LAYER_LOCATION, SuspendedVivianiteModel::createBodyLayer);

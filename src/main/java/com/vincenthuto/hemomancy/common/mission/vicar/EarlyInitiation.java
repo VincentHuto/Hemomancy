@@ -218,8 +218,7 @@ public final class EarlyInitiation {
         HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_HERMIT_ROAD_LEDGER_GRANTED);
         player.displayClientMessage(Component.translatable("hemomancy.initiation.welcome"), false);
         player.displayClientMessage(Component.translatable("hemomancy.tutorial.current_controls",
-                Component.keybind("key.hemomancy.bloodformation.desc"), Component.keybind("key.hemomancy.bloodcrafting.desc"),
-                Component.keybind("key.hemomancy.cyclemanip.desc"), Component.keybind("key.charm_slot.open")), false);
+                Component.keybind("key.hemomancy.cyclemanip.desc"), Component.keybind("key.hemomancy.openradial.desc")), false);
     }
     private static void visuals(ServerPlayer player, Ceremony c, long elapsed) {
         for (int i = 0; i < 10; i++) {

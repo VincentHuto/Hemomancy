@@ -34,7 +34,6 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSickleP
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules;
 import com.vincenthuto.hemomancy.common.item.shared.MnemonicBlueprintTarget;
-import com.vincenthuto.hemomancy.common.network.capa.harbinger.BurnSporeLoadKeyPacket;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.ImprintMnemonicBlueprintPacket;
 import com.vincenthuto.hemomancy.common.recipe.ArmatureUpgradeRecipe;
 import com.vincenthuto.hemomancy.common.recipe.RiteDiscoveryRules;
@@ -2131,10 +2130,10 @@ public final class PlaythroughEndgameGameTests {
 		return probe.finish();
 	}
 
-	/** The Burn Spores key, as the client sends it. */
+	/** A spore burn, straight through the service (the Burn Spores key is gone until the burn is refactored). */
 	private static Outcome burnSpores(PlaythroughPlayer p) {
 		Outcome.Probe probe = Outcome.begin(p, null, "burn spores");
-		BurnSporeLoadKeyPacket.handle(new BurnSporeLoadKeyPacket(), PayloadContexts.of(p.player()));
+		com.vincenthuto.hemomancy.common.capability.player.harbinger.spore.SporeLoadService.burn(p.player());
 		return probe.finish();
 	}
 

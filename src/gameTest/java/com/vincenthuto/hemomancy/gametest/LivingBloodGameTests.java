@@ -13,7 +13,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
-import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BodyFormationDraw;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.routing.BloodRoutingEvents;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.routing.BloodRoutingHelper;
@@ -858,34 +857,6 @@ public final class LivingBloodGameTests {
 						"the body paid what the worn gourd covered");
 			} finally {
 				BloodRoutingSavedData.get(level).removeLink(pos);
-			}
-		}
-		helper.succeed();
-	}
-
-	// ── Side doors closed ──
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void theFormationKeyCostsMoreThanTheCondenser(GameTestHelper helper) {
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			IBloodVolume blood = activeBlood(player, 1_000.0D);
-			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
-			player.setPos(helper.absolutePos(new BlockPos(2, 1, 2)).getCenter());
-			{
-				BodyFormationDraw.draw(player);
-				helper.assertTrue(blood.getBloodVolume() == 1_000.0D - BodyFormationDraw.COST,
-						"the key did not take its price, left " + blood.getBloodVolume());
-				helper.assertTrue(BodyFormationDraw.COST > CoagulationRules.condenserMlPerFormation(0),
-						"the key is not dearer than the cauldron");
-				List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-						new AABB(player.blockPosition()).inflate(3.0D), e -> e.getItem().is(ItemInit.sanguine_formation.get()));
-				helper.assertTrue(drops.size() == 1 && drops.get(0).getItem().getCount() == 1,
-						"the key did not make exactly one Formation");
-				drops.forEach(ItemEntity::discard);
-				blood.setBloodVolume(BodyFormationDraw.COST - 1.0D);
-				BodyFormationDraw.draw(player);
-				helper.assertTrue(blood.getBloodVolume() == BodyFormationDraw.COST - 1.0D, "the key took a price it could not meet");
 			}
 		}
 		helper.succeed();

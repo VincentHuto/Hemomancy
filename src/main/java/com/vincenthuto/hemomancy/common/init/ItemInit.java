@@ -1058,6 +1058,9 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> silthmere_glaive = HANDHELDITEMS.register("silthmere_glaive",
             () -> new SilthmereGlaiveItem(4, -2.8f, EnumModToolTiers.UNSTAINED,
                     new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> peoples_steeple = HANDHELDITEMS.register("peoples_steeple",
+            () -> new com.vincenthuto.hemomancy.common.item.unstained.tool.PeoplesSteepleItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item, Item> pale_silver_bell = HANDHELDITEMS.register("pale_silver_bell",
             () -> new PaleSilverBellItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> lethean_chalice = SPECIALITEMS.register("lethean_chalice",

@@ -800,7 +800,7 @@ public class MnemonicReliquaryScreen extends AbstractContainerScreen<MnemonicRel
 		return List.of(
 				Component.translatable("screen.hemomancy.mnemonic_reliquary.counter.title").withStyle(s -> s.withBold(true)),
 				Component.translatable("screen.hemomancy.mnemonic_reliquary.counter.radial",
-						KeyMappings.openVascCharmMenu.getTranslatedKeyMessage(), KeyMappings.useManip.getTranslatedKeyMessage())
+						KeyMappings.openRadial.getTranslatedKeyMessage(), KeyMappings.useManip.getTranslatedKeyMessage())
 						.withStyle(ChatFormatting.GRAY),
 				Component.translatable("screen.hemomancy.mnemonic_reliquary.counter.cradle").withStyle(ChatFormatting.DARK_GRAY));
 	}

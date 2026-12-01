@@ -5,6 +5,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import com.vincenthuto.hemomancy.Hemomancy;
+import com.vincenthuto.hemomancy.client.player.WarpChairCamera;
 import com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveView;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -14,14 +15,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
- * The ordered takeovers of the camera: boss scenes first, the scar carve second. A boss scene and a carve never run
- * together; the order only says who wins if they ever did. {@code MixinCamera} places the camera from
+ * The ordered takeovers of the camera: boss scenes first, the scar carve second, a seated Somnolent Seat's view of
+ * the sleeper third. They rarely run together; the order only says who wins if they ever did. {@code MixinCamera} places the camera from
  * {@link #position}, and {@link #turnCamera} sets its angles. The handler runs at high priority so the shakes other
  * handlers add on top of the view (a rite's impact, a boss scene's offsets) still land on a taken camera.
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID, value = Dist.CLIENT)
 public final class CameraTakeovers {
-	private static final List<CameraTakeover> ORDER = List.of(BossSceneClientEvents.TAKEOVER, ScarCarveView.TAKEOVER);
+	private static final List<CameraTakeover> ORDER = List.of(BossSceneClientEvents.TAKEOVER, ScarCarveView.TAKEOVER,
+			WarpChairCamera.TAKEOVER);
 
 	private CameraTakeovers() {
 	}

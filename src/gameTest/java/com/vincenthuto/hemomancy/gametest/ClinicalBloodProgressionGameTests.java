@@ -1381,28 +1381,6 @@ public final class ClinicalBloodProgressionGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty") public static void observationalFormationKeyDoesNotSpendBlood(GameTestHelper h) {
-        var actor = player(h, 3);
-        try {
-            fillObservationalDropInventory(actor, new ItemStack(Items.IRON_SWORD), "GUIDED");
-            var blood = HemoCapabilityAccess.getBloodVolume(actor);
-            blood.setActive(true);
-            blood.setBloodVolume(1000);
-            var before = actor.getInventory().save(new net.minecraft.nbt.ListTag());
-            var context = new net.neoforged.neoforge.network.handling.ServerPayloadContext(actor.connection,
-                    com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodFormationKeyPressPacket.TYPE.id());
-            com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodFormationKeyPressPacket.handle(
-                    new com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodFormationKeyPressPacket(), context);
-            h.assertTrue(blood.getBloodVolume() == 1000
-                            && before.equals(actor.getInventory().save(new net.minecraft.nbt.ListTag())),
-                    "Observational formation key spent blood or changed inventory");
-        } finally {
-            actor.getPersistentData().remove("hemomancy:chamber_visit_active");
-            actor.discard();
-        }
-        h.succeed();
-    }
-
     @GameTest(template = "empty") public static void observationalRecoveryClearsCursorBeforeRestoringInventory(GameTestHelper h) {
         for (String mode : List.of("DREAM", "GUIDED")) {
             var actor = player(h, 3);
@@ -1505,19 +1483,21 @@ public final class ClinicalBloodProgressionGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty") public static void observationalDropKeepsTransformedStaffAndPairedOffhand(GameTestHelper h) {
+    @GameTest(template = "empty") public static void observationalDropKeepsTransformedStaffAndEmptyOffhand(GameTestHelper h) {
         var actor = player(h, 3);
         try {
             fillObservationalDropInventory(actor, new ItemStack(ItemInit.living_staff.get()), "GUIDED");
             HemoCapabilityAccess.getBloodVolume(actor).setActive(true);
             HemoCapabilityAccess.getBloodVolume(actor).setBloodVolume(1000);
+            // The claws take both hands through the two-hand lock: no second claw is put in the off hand.
             h.assertTrue(LivingStaffWeaponFormHelper.takeForm(actor, ManipulationInit.conjure_claws.get())
-                            && actor.getOffhandItem().is(ItemInit.living_baghnakh.get()),
-                    "Fixture did not form paired claws from its Staff");
+                            && actor.getMainHandItem().is(ItemInit.living_baghnakh.get())
+                            && actor.getOffhandItem().isEmpty(),
+                    "Fixture did not form the claws from its Staff, or filled the off hand");
             var before = actor.getInventory().save(new net.minecraft.nbt.ListTag());
             h.assertTrue(!actor.drop(false), "Observational weapon-form drop entered the world");
             h.assertTrue(before.equals(actor.getInventory().save(new net.minecraft.nbt.ListTag())),
-                    "Cancelled drop restored the Staff form or removed its paired offhand");
+                    "Cancelled drop restored the Staff form or changed the off hand");
         } finally {
             actor.getPersistentData().remove("hemomancy:chamber_visit_active");
             actor.discard();

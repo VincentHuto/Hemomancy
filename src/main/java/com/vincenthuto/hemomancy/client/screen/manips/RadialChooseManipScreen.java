@@ -269,7 +269,7 @@ public class RadialChooseManipScreen extends Screen {
 		if (!(vascCharmEquipped.getItem() instanceof VasculariumCharmItem)) {
 			Minecraft.getInstance().setScreen(null);
 		}
-		if (!KeyMappings.isKeyDown(KeyMappings.openVascCharmMenu)) {
+		if (!KeyMappings.isKeyDown(KeyMappings.openRadial)) {
 			this.processClick(false);
 		}
 	}

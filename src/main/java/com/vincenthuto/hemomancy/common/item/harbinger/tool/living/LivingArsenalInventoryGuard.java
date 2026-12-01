@@ -40,8 +40,12 @@ public final class LivingArsenalInventoryGuard {
 		}
 		ItemStack recoveredStaff = findRecoverableStaff(player);
 		removeAllLivingArsenal(player);
-		player.setItemInHand(InteractionHand.MAIN_HAND,
-				recoveredStaff.isEmpty() ? new ItemStack(ItemInit.living_staff.get()) : recoveredStaff);
+		ItemStack staff = recoveredStaff;
+		if (staff.isEmpty()) {
+			staff = new ItemStack(ItemInit.living_staff.get());
+			LivingStaffFittingHelper.restoreOnConjure(player, staff);
+		}
+		player.setItemInHand(InteractionHand.MAIN_HAND, staff);
 		sanitizePlayerInventory(player);
 		return true;
 	}
@@ -57,22 +61,19 @@ public final class LivingArsenalInventoryGuard {
 		if (keepSlot < 0) {
 			return;
 		}
-		boolean keepPairedOffhandClaw = LivingStaffWeaponFormRules.isPairedClawForm(
-				LivingStaffWeaponFormHelper.currentFormName(player.getMainHandItem()),
-				LivingStaffWeaponFormHelper.currentFormName(player.getOffhandItem()));
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 			ItemStack stack = inventory.getItem(slot);
 			if (!isLivingArsenalItem(stack)) {
 				continue;
 			}
-			if (slot == keepSlot || keepPairedOffhandClaw && stack == player.getOffhandItem()) {
+			if (LivingStaffWeaponFormRules.keepsArsenalStack(slot, keepSlot)) {
 				stack.setCount(1);
-				if (!persistentArsenal && slot != inventory.selected && !keepPairedOffhandClaw
+				if (!persistentArsenal && slot != inventory.selected
 						&& LivingSicklePruning.isTemporarySickle(stack)) {
 					stack = LivingSicklePruning.restoredWeaponStack(stack, player.registryAccess());
 					inventory.setItem(slot, stack);
 				}
-				if (!persistentArsenal && slot != inventory.selected && !keepPairedOffhandClaw
+				if (!persistentArsenal && slot != inventory.selected
 						&& LivingStaffWeaponFormHelper.isTransformedStaffWeapon(stack)) {
 					inventory.setItem(slot, LivingStaffWeaponFormHelper.restoredStaffStack(stack, player.registryAccess()));
 				}

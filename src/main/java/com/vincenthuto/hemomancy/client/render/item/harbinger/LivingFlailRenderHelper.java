@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.model.item.LivingFlailModel;
+import com.vincenthuto.hemomancy.client.player.LivingFlailMotions;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.client.render.HemoRenderTypes;
 import com.vincenthuto.hemomancy.client.render.RenderTypeInit;
@@ -260,9 +261,11 @@ public final class LivingFlailRenderHelper {
 			double side = movement.x * Math.cos(yawRad) - movement.z * Math.sin(yawRad);
 			double forward = movement.x * Math.sin(yawRad) + movement.z * Math.cos(yawRad);
 			double attack = holder.swingTime > 0 ? 0.24 : 0.0;
+			// A weapon-art move trails the head through its wind-up and flings it through the strike.
+			Vec3 pull = LivingFlailMotions.headPull(holder);
 			double limit = firstPerson ? 0.36 : 0.48;
-			double targetX = Mth.clamp(-side * 10.5 - yawDelta * 0.006, -limit, limit);
-			double targetZ = Mth.clamp(-forward * 9.5 - attack, -limit, limit);
+			double targetX = Mth.clamp(-side * 10.5 - yawDelta * 0.006 + pull.x, -limit, limit);
+			double targetZ = Mth.clamp(-forward * 9.5 - attack + pull.z, -limit, limit);
 			if (firstPerson) {
 				targetX *= 1.2;
 				targetZ *= 1.2;

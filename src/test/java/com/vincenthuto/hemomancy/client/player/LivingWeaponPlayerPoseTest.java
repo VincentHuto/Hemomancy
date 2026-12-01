@@ -47,7 +47,7 @@ class LivingWeaponPlayerPoseTest {
 
 	@Test
 	void heavyBlowsLiftThenLandAtSpeed() {
-		for (Stroke stroke : new Stroke[]{Stroke.AXE, Stroke.FLAIL}) {
+		for (Stroke stroke : new Stroke[]{Stroke.AXE}) {
 			float rest = tipY(stroke, 0);
 			float apex = tipY(stroke, stroke.contact - .10F);
 			float contact = tipY(stroke, stroke.contact);
@@ -67,47 +67,13 @@ class LivingWeaponPlayerPoseTest {
 
 	@Test
 	void thrustsDrawBackThenDriveForward() {
-		for (Stroke stroke : new Stroke[]{Stroke.SPEAR, Stroke.LANCEA, Stroke.TORCH}) {
+		for (Stroke stroke : new Stroke[]{Stroke.LANCEA}) {
 			float rest = gripZ(stroke, 0);
 			float contact = gripZ(stroke, stroke.contact);
 			assertTrue(contact < rest - .3F, stroke + " must reach out past the resting grip");
 			assertTrue(arm(stroke, stroke.contact).armXRot() < -1.2F, stroke + " third person extends the arm forward");
 		}
-		assertTrue(gripZ(Stroke.SPEAR, .22F) > gripZ(Stroke.SPEAR, 0), "The spear draws back along its shaft first");
 		assertTrue(arm(Stroke.LANCEA, .24F).armXRot() < -2.4F, "The lancea is raised overhand before it drives");
-	}
-
-	@Test
-	void bladeComboCutsDownThenAnswersRisingTheOtherWay() {
-		Vector3f foreStart = tipDir(Stroke.BLADE_FOREHAND, .20F), foreEnd = tipDir(Stroke.BLADE_FOREHAND, .40F);
-		Vector3f backStart = tipDir(Stroke.BLADE_BACKHAND, .20F), backEnd = tipDir(Stroke.BLADE_BACKHAND, .40F);
-		assertTrue(foreEnd.y < foreStart.y && foreEnd.x < foreStart.x, "The forehand cuts down and across");
-		assertTrue(backEnd.y > backStart.y && backEnd.x > backStart.x, "The backhand rises back the other way");
-		assertTrue(arm(Stroke.BLADE_FOREHAND, .20F).armXRot() < -2.0F, "The forehand is cocked high");
-		assertTrue(arm(Stroke.BLADE_BACKHAND, .20F).armYRot() < 0, "The backhand winds across the body");
-	}
-
-	@Test
-	void rakesAlternateDirection() {
-		float inward = tipDir(Stroke.RAKE_INWARD, .36F).x - tipDir(Stroke.RAKE_INWARD, .18F).x;
-		float outward = tipDir(Stroke.RAKE_OUTWARD, .36F).x - tipDir(Stroke.RAKE_OUTWARD, .18F).x;
-		assertTrue(inward < 0 && outward > 0, "Consecutive rakes tear in opposite directions");
-		assertTrue(tipY(Stroke.RAKE_INWARD, .36F) < tipY(Stroke.RAKE_INWARD, .18F), "Both rakes tear downward");
-		assertTrue(tipY(Stroke.RAKE_OUTWARD, .36F) < tipY(Stroke.RAKE_OUTWARD, .18F));
-	}
-
-	@Test
-	void sickleHooksInwardAndPullsTheCutBack() {
-		float cocked = .24F, hooked = Stroke.SICKLE.contact, drawn = .58F;
-		assertTrue(tipDir(Stroke.SICKLE, hooked).x < tipDir(Stroke.SICKLE, cocked).x - .5F, "The reap lays the blade over across the body");
-		assertTrue(gripZ(Stroke.SICKLE, hooked) < gripZ(Stroke.SICKLE, 0) - .1F, "The point reaches out to bite");
-		assertTrue(gripZ(Stroke.SICKLE, drawn) > gripZ(Stroke.SICKLE, hooked) + .15F, "The hook draws back toward the reaper");
-		var high = arm(Stroke.SICKLE, cocked);
-		var bite = arm(Stroke.SICKLE, hooked);
-		var low = arm(Stroke.SICKLE, drawn);
-		assertTrue(high.armXRot() < -2.2F && high.armYRot() > .5F, "Third person cocks the sickle high outside");
-		assertTrue(bite.armYRot() < -.5F, "Then hooks inward across the body");
-		assertTrue(low.armXRot() > -.6F && low.armYRot() < bite.armYRot(), "And draws through to finish low before the far hip");
 	}
 
 	@Test

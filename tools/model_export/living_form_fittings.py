@@ -1,11 +1,9 @@
 """The Living Staff's fitting on its eight weapon forms (2026-11-27 follow-up).
 
 A fitting seated at the Staff Cradle is the `hemomancy:staff_fitting` component on the Staff, and every weapon form made
-from that Staff carries it. The Staff itself shows the fitting as a new head (tools/staff_fittings/gen_staff_fittings.py,
-a local script). A form keeps its own head, so here the fitting is worked onto the form's hilt instead: a collar on the
-haft just under the head or guard, carrying the fitting's motif small, and a cap on the pommel. Both are painted from the
-fitting's own 16 by 16 sheet (`textures/item/living_staff_<fitting>.png`, the Staff's), one texel per model unit, so a
-fitted form wears the same hematic iron, bone, lacquer and palette as its fitted Staff, at block texel density.
+from that Staff carries it. The Staff's own appearance is exported by tools/model_export/living_staff.py. A weapon form
+shows its fitting on the hilt: a collar just under the head or guard and a cap on the pommel. Both use the existing
+16 by 16 fitting material sheets (`textures/item/living_staff_<fitting>.png`) at one texel per model unit.
 
 Two kinds of form:
 
@@ -19,7 +17,7 @@ Two kinds of form:
 
     python tools/model_export/living_form_fittings.py
 
-Run from the repository root. The cell layout of each sheet below must match the Staff's generator's materials.
+Run from the repository root. Each material index below refers to a cell in an existing fitting sheet.
 """
 import copy
 import json

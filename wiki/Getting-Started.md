@@ -290,10 +290,9 @@ Click a card to see which of your stacks would pay it. NPCs appraise what you of
 - **`R`**: Use the selected manipulation
 - **`C`**: Cycle known manipulations
 - **`G`**: flick the Living Staff into the weapon form of the Temper set at the Staff Cradle, and back
-- **`X`** (the wheel): its inner ring sets your verb, conjures and turns the cell hand, and changes the Staff's grip
-- **`J`**: Blood Formation; **`K`**: bloodcraft (start a Blood Structure or rite)
+- **`Z`** (the wheel): a Harbinger's manipulation wheel, whose inner ring sets your verb, conjures and turns the cell hand, and changes the Staff's grip; an Unstained player's Still Art wheel
+- **`Left Control`**: blood movement (rush, cling, Tendon Line)
 - **`N`**: Morphling Jar; **`H`**: open or close the worn gourd
-- **`B`**: charm slot; **`X`**: vascular charm menu; **`V`**: drop a blood ball
 - **`Left Mouse`** with a lash selected: a lash tap
 
 Check Options > Controls > Hemomancy for full keybind list.

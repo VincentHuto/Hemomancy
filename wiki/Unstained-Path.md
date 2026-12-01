@@ -105,7 +105,7 @@ The Unstained counter-arts. No rite grants one; each comes with a clarity-stage 
 | Resolute | Quietus Bell, Pale Intercession |
 | Enlightened | Autoimmune Edge |
 
-Use Still Art (default R) casts the selected art; Select Still Art (default Z) picks one.
+Use Still Art (default R) casts the selected art; Open Radial (default Z) opens the Still Art wheel to pick one.
 
 ---
 

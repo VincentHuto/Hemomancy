@@ -27,9 +27,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * The Living Claws' rake finisher (weapon forms in the moveset, 2026-11-28): a rake, the auto-rake's included, on an
+ * The Living Claws' rake finisher (weapon forms in the moveset, 2026-11-28): a rake, held rakes' included, on an
  * Obscured body from behind ({@link LivingClawsRules#fromBehind}) is a critical whatever the raker's footing, and the
- * Obscured is spent once the rake lands, its shade torn open. Any other rake is the claws' plain swing.
+ * Obscured is spent once the rake lands, its shade torn open. Any other rake is the claws' plain swing. A weapon-art
+ * rake ({@code WeaponArtStrikes}) is a full player attack, so the critical event fires for it as for a plain swing.
  */
 @EventBusSubscriber(modid = Hemomancy.MOD_ID)
 public final class LivingClawsCombatEvents {

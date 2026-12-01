@@ -1,16 +1,11 @@
 package com.vincenthuto.hemomancy.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.player.*;
 import com.vincenthuto.hemomancy.client.render.layer.player.HematicMicroscopeLayer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -19,7 +14,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 @EventBusSubscriber(modid = Hemomancy.MOD_ID, value = Dist.CLIENT)
@@ -62,33 +56,7 @@ public final class HematicMicroscopeClientEvents {
         return held;
     }
     private static void renderArm(RenderHandEvent event, Vector3f grip, float tick, boolean right) {
-        var mc = Minecraft.getInstance();
-        if (mc.player.isInvisible()) return;
-        var model = ((PlayerRenderer) mc.getEntityRenderDispatcher().getRenderer(mc.player)).getModel();
-        var arm = right ? model.rightArm : model.leftArm;
-        var sleeve = right ? model.rightSleeve : model.leftSleeve;
-        var savedArm = arm.storePose(); var savedSleeve = sleeve.storePose();
-        boolean armVisible = arm.visible, sleeveVisible = sleeve.visible;
-        var poses = event.getPoseStack();
-        poses.pushPose();
-        try {
-            var direction = new Vector3f(grip).sub(new Vector3f(right ? .45F : -.45F, -.65F, .05F)).normalize();
-            poses.translate(grip.x, grip.y, grip.z);
-            poses.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 1, 0), direction));
-            // Turn the skin's inner fist faces inward without changing the wrist anchor.
-            poses.mulPose(Axis.YP.rotationDegrees(180));
-            poses.translate(0, -.625F, 0);
-            arm.setPos(0, 0, 0); arm.setRotation(0, 0, 0); arm.visible = true;
-            sleeve.copyFrom(arm);
-            sleeve.visible = mc.player.isModelPartShown(right ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE);
-            int color = Math.round(255 * HematicMicroscopePose.weight(tick)) << 24 | 0xFFFFFF;
-            var vertices = event.getMultiBufferSource().getBuffer(RenderType.entityTranslucent(mc.player.getSkin().texture()));
-            arm.render(poses, vertices, event.getPackedLight(), OverlayTexture.NO_OVERLAY, color);
-            sleeve.render(poses, vertices, event.getPackedLight(), OverlayTexture.NO_OVERLAY, color);
-        } finally {
-            arm.loadPose(savedArm); sleeve.loadPose(savedSleeve);
-            arm.visible = armVisible; sleeve.visible = sleeveVisible;
-            poses.popPose();
-        }
+        int color = Math.round(255 * HematicMicroscopePose.weight(tick)) << 24 | 0xFFFFFF;
+        FirstPersonArm.draw(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), grip, right, color);
     }
 }

@@ -7,10 +7,14 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution.Category;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtStrikes;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,7 +29,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public class LivingBladeItem extends LivingToolItem {
+public class LivingBladeItem extends LivingToolItem implements WeaponArtItem {
 	/** Reserve-protected (F-15): a dormant volume pays nothing, and a short one loses the weapon without paying. */
 	private static final BloodAccounting.Source BLOOD_PRICE = BloodAccounting.Source.of("living_blade", Category.TOOL, true);
 
@@ -59,6 +63,18 @@ public class LivingBladeItem extends LivingToolItem {
 		return tag.contains(TAG_TOGGLED_AT) ? tag.getLong(TAG_TOGGLED_AT) : NEVER_TOGGLED;
 	}
 
+	/** Its cuts are weapon-art moves (stage 2, 2026-11-30): a forehand and a backhand, longer and heavier unleashed. */
+	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return LivingBladeArtRules.moveset(isUnleashed(stack));
+	}
+
+	/** The tame blade's extra 5 is a flat bonus on each body it cuts; unleashed its extra wound lands once per move. */
+	@Override
+	public float strikeBonus(ServerPlayer player, ItemStack stack, LivingEntity target) {
+		return isUnleashed(stack) ? 0 : LivingBladeArtRules.TAME_BONUS;
+	}
+
 	/** Changing form is played on the blade itself; only a new item or slot lowers and raises it. */
 	@Override
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
@@ -87,13 +103,16 @@ public class LivingBladeItem extends LivingToolItem {
 		if (LivingStaffWeaponFormHelper.wasRestoredOutOfHand(stack, attacker)) {
 			return true;
 		}
-		if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_STATE)) {
+		// Unleashed, the heal, the extra wound and the price answer the move once, on its first body, not once per body a cut
+		// sweeps through. A player's tame extra is its strike bonus; a Will's tame Blade, which swings no weapon art, keeps
+		// the old extra wound.
+		if (isUnleashed(stack) && !WeaponArtStrikes.repeatHit(attacker)) {
 			attacker.heal(this.getLivingAttackDamage() / 2);
-			target.hurt(TemperWeaponHelper.createWeaponDamageSource(target, attacker), 20);
+			target.hurt(TemperWeaponHelper.createWeaponDamageSource(target, attacker), LivingBladeArtRules.UNLEASHED_WOUND);
 			if (!attacker.level().isClientSide && attacker instanceof Player playerIn) {
 				IBloodVolume playerVolume = HemoCapabilityAccess.getBloodVolume(playerIn)
 						;
-				float damageMod = this.getLivingAttackDamage() * 75f;
+				float damageMod = this.getLivingAttackDamage() * LivingBladeArtRules.UNLEASHED_PRICE_PER_DAMAGE;
 				if (!playerVolume.isActive()) {
 					return true;
 				}
@@ -106,9 +125,8 @@ public class LivingBladeItem extends LivingToolItem {
 				}
 
 			}
-		} else {
-			target.hurt(TemperWeaponHelper.createWeaponDamageSource(target, attacker), 5);
-
+		} else if (!isUnleashed(stack) && !(attacker instanceof Player)) {
+			target.hurt(TemperWeaponHelper.createWeaponDamageSource(target, attacker), LivingBladeArtRules.TAME_BONUS);
 		}
 		return true;
 	}
@@ -118,6 +136,10 @@ public class LivingBladeItem extends LivingToolItem {
 		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
 		if (guard != null) return guard;
 		ItemStack stack = playerIn.getMainHandItem();
+		// No toggle mid-cut: the moveset would change under a playing move (integrator's ruling, as the Axe refuses).
+		if (!worldIn.isClientSide && com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtService.busy(playerIn)) {
+			return InteractionResultHolder.fail(stack);
+		}
 		if (stack.getItem() instanceof LivingBladeItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			if (!compound.getBoolean(TAG_STATE)) {

@@ -404,6 +404,7 @@ test under `src/test/java/.../architecture/` is listed here.
 | Data | `GeneratedResourceShadowGuardrailTest` | 13 | No shadowed generated files; two datagen providers |
 | Data | `RecipeSerializerGuardrailTest` | 13 | One recipe JSON bridge; station recipes off `CustomRecipe` |
 | Data | `JigsawStructureGuardrailTest` | 13 | One jigsaw codec and placement call |
+| Combat | `WeaponArtGuardrailTest` | weapon arts (2026-11-30) | A `WeaponArtItem` swings only through weapon arts (the old stroke tables never name it); `common/item/weaponart` names no manipulation, Temper or moveset class |
 | Packages | `EncounterPackageGuardrailTest` | 13 | Encounter managers in `common/encounter` |
 | Packages | `PackageLayoutGuardrailTest` | â€“ | Function-first top-level packages under `common/` and `client/`; no feature folders, and no folder anywhere in `src/` named for the core loop (core-loop Track 11) |
 | Tooling | `BuildRunTableGuardrailTest` | 13 | Base runs only in `build.gradle`; both run tables applied |

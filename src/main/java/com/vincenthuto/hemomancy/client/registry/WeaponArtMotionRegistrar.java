@@ -1,0 +1,58 @@
+package com.vincenthuto.hemomancy.client.registry;
+
+import com.vincenthuto.hemomancy.Hemomancy;
+import com.vincenthuto.hemomancy.client.player.LivingAxeMotions;
+import com.vincenthuto.hemomancy.client.player.LivingBladeMotions;
+import com.vincenthuto.hemomancy.client.player.LivingTorchMotions;
+import com.vincenthuto.hemomancy.client.player.PeoplesSteepleMotions;
+import com.vincenthuto.hemomancy.client.player.UnstainedWeaponPlayerPose;
+import com.vincenthuto.hemomancy.client.player.WeaponArtMotions;
+import com.vincenthuto.hemomancy.client.render.world.WeaponTrailRenderer;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
+import com.vincenthuto.hemomancy.common.item.unstained.tool.SteepleFlame;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Registers each weapon-art weapon's motions and swing-trail look at client setup. */
+@EventBusSubscriber(modid = Hemomancy.MOD_ID, value = Dist.CLIENT)
+public final class WeaponArtMotionRegistrar {
+	private WeaponArtMotionRegistrar() {
+	}
+
+	@SubscribeEvent
+	public static void register(FMLClientSetupEvent event) {
+		PeoplesSteepleMotions.register();
+		LivingAxeMotions.register();
+		com.vincenthuto.hemomancy.client.player.LivingClawsMotions.register();
+		com.vincenthuto.hemomancy.client.player.LivingSickleMotions.register();
+		com.vincenthuto.hemomancy.client.player.LivingSpearMotions.register();
+		com.vincenthuto.hemomancy.client.player.LivingFlailMotions.register();
+		LivingBladeMotions.register();
+		LivingTorchMotions.register();
+		// Two hands, resting (the owner's notes of 2026-11-30): the sword-spear lies out across the body, tip to the left,
+		// the weapon hand just short of the butt and the free hand just behind the guard; the unleashed axe takes the same
+		// carry, held by the heel with the free hand behind the head. First person: out and up toward the crosshair, the
+		// butt or heel running off the bottom-right where the weapon hand is.
+		WeaponArtMotions.registerCarry(ItemInit.peoples_steeple.get(), new WeaponArtMotions.Carry(
+				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
+				-.32F, .10F, -.20F, 0, -.72F, .82F));
+		WeaponArtMotions.registerCarry(ItemInit.living_axe.get(), new WeaponArtMotions.Carry(
+				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
+				-.26F, .06F, -.08F, 0, -.72F, .82F));
+		// The Living Spear rests in the sword-spear's carry, held at its rear grip with the free hand on the forward grip;
+		// its first-person frame is sized so the same offsets place it (LivingSpearItemRenderer).
+		WeaponArtMotions.registerCarry(ItemInit.living_spear.get(), new WeaponArtMotions.Carry(
+				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
+				-.32F, .10F, -.20F, 0, -.72F, .82F));
+		WeaponTrailRenderer.register(ItemInit.living_axe.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
+		WeaponTrailRenderer.register(ItemInit.living_spear.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
+		WeaponTrailRenderer.register(ItemInit.living_blade.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
+		WeaponTrailRenderer.register(ItemInit.peoples_steeple.get(),
+				(stack, gameTime) -> WeaponTrailRenderer.ghostflame(SteepleFlame.lit(stack, gameTime)));
+	}
+}

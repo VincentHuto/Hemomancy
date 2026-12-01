@@ -1,150 +1,193 @@
-import sys
-from PIL import Image
-OUT=sys.argv[1]; PREVIEW=sys.argv[2]
-def hx(s): s=s.lstrip('#'); return tuple(int(s[i:i+2],16) for i in (0,2,4))+(255,)
-COMMON={
- 'o':'#170f12',              # outline
- # hematic iron
- 'D':'#34303a','M':'#565260','L':'#7e7a88','H':'#aaa6b2',
- # blood
- 'r':'#5c0c14','R':'#9e1a24','E':'#d4363c',
- # socket (staff collar, matches the staff's venous stone)
- 's':'#4a2226','S':'#7a4448','T':'#a06a6a',
+"""Paint the seven 16×16 Living Staff fitting items and an inventory-size comparison."""
+
+import argparse
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+SPRITES = {
+    "worn_vow": ({"d": "#29242c", "s": "#4d4b57", "g": "#767582", "h": "#a7a3ad",
+                  "r": "#79182c", "R": "#a92d40"}, """
+        ................
+        ......dhhs......
+        .....dgRRsd.....
+        .....hr..rs.....
+        .....gr..rd.....
+        .....sRRRsd.....
+        ..dhs.drdd.shd..
+        .dgrrs.r..dgrsd.
+        .gr..rdg.ds..rs.
+        .gr..RRg.sR..rd.
+        .dRRrs.R.drrRsd.
+        ..dsdd.s..ddsd..
+        ......sgs.......
+        ......drs.......
+        ......dsd.......
+        ................
+    """),
+    "barbed": ({"d": "#401721", "v": "#741f32", "r": "#a23249", "R": "#c9505b",
+                  "h": "#e3807b", "p": "#f3aa97"}, """
+        ................
+        ...p......h.p...
+        ...h..p...R.h...
+        .h.R..R..Rv.R...
+        .R.rv.rR.vRr..p.
+        ..vrRh.vrrv..Rh.
+        pRv.rv.vrr.hrv..
+        .hv..vrrvvvRr...
+        ..vRrrhRvrv...p.
+        .h.vRrvv.vrRvR..
+        ..rvr.rvvrv.r...
+        .....rrrvv......
+        ......rvv.......
+        ......dvd.......
+        ......dvd.......
+        ................
+    """),
+    "chitinite": ({"d": "#25272b", "s": "#404147", "g": "#66676a", "h": "#93918a",
+                   "H": "#bab8aa", "t": "#6a8988", "r": "#6e2733"}, """
+        ................
+        ......gHHs......
+        ....hHgdsgh.....
+        ...Hhds....gd...
+        ..Hgs.......hs..
+        ..hgd.......sg..
+        .Hgds........d..
+        .hgst...........
+        .dHgds.......sh.
+        ..hHgds....ghhd.
+        ...gHggdshHhgd..
+        ....dsghHhgdd...
+        ......dgsd......
+        ......drsd......
+        ......dssd......
+        ................
+    """),
+    "prismatic": ({"d": "#26192e", "s": "#422748", "m": "#694170", "v": "#82388d",
+                   "p": "#bc58cc", "h": "#ed94e5", "w": "#f9e9ef", "q": "#c5a3c4"}, """
+        ................
+        ......h.........
+        ...h..hp........
+        ...hp.hpp.......
+        ..pvpphvv..h....
+        ..pvphvvm.hpv...
+        ..mvpvvm.hpv....
+        ..smpvwqhpv..h..
+        ..svvwqqpv..hp..
+        ...mpvqpm.hpv...
+        ...svvmmpmpv....
+        ....smvvvms.....
+        .....dmmmd......
+        ......sds.......
+        ......sds.......
+        ................
+    """),
+    "crimson_vestment": ({"d": "#352326", "b": "#6d4c39", "g": "#b18a50", "h": "#dfbd77",
+                          "H": "#f3d99a", "r": "#711b30", "R": "#a63345"}, """
+        ................
+        .....ghHg.......
+        ....gHHhhgb.....
+        ...gHhhhhggb....
+        ...hhgggghgb....
+        ...hgddgddgb....
+        ...ghddgddhb....
+        ....hghdhgb.....
+        ....bghghb......
+        .....gdhgb......
+        .....bhghb......
+        ......ghb.......
+        ......RRr.......
+        ......Rrr.......
+        ......bgb.......
+        ................
+    """),
+    "monolithic_frame": ({"d": "#211921", "s": "#453943", "g": "#665661", "h": "#95808a",
+                          "r": "#9e2338", "R": "#ef414e", "m": "#342434"}, """
+        ................
+        .hg.hhhhhhh.gh..
+        ..hRggggggRh....
+        .hg...mmmd.gh...
+        .hg..mdRmd.gh...
+        .gs..mRmmd.gs...
+        .gs..mRRd..gs...
+        .gs..mdRm..gs...
+        .gs..mRmd..gs...
+        .gs.mdRmd..gs...
+        ..hRddmd..Rh....
+        ...hggggggh.....
+        ......ggd.......
+        ......drs.......
+        ......dss.......
+        ................
+    """),
+    "assumed_limb": ({"d": "#593b35", "b": "#8d6456", "g": "#c1a183", "h": "#e6cbab",
+                      "H": "#f1dfbd", "r": "#94273a", "R": "#d14650", "a": "#fa7667"}, """
+        ................
+        ......ghhg......
+        ....hHhggdh.....
+        ...hHg...d......
+        ..hHghhg........
+        ..hghHd....d....
+        ..ghg...rRhg....
+        ..ghb..RaRhHb...
+        ..bHgrrRRr.hg...
+        ...hgrrRrd.hh...
+        ...gHbd..ghgb...
+        ....ghhhHhgb....
+        .....dgghgb.....
+        ......rdr.......
+        ......gbg.......
+        ................
+    """),
 }
-SPRITES={}
-SPRITES['worn_vow_fitting']=({},[
-"................",
-".......oo.......",
-"......oHMo......",
-"...oo.oLDo.oo...",
-"..oHMooLDooLDo..",
-"..oLDoLMMDoMDo..",
-"..oooooooooooo..",
-"..oHLLLLLLLMDo..",
-"..oLMRRRRRRMDo..",
-"..oLMMMRRMMMDo..",
-"..oLMMMRRMMMDo..",
-"..oLMMMrrMMDDo..",
-"..ooDDDDDDDDoo..",
-"....oooooooo....",
-"......oTSo......",
-"......oSso......"])
-SPRITES['barbed_fitting']=({'P':'#f2b8bc','O':'#e07a3a','Q':'#ffb070','c':'#b82a44','C':'#d84a5e'},[
-".......oo.......",
-".......oPo......",
-"...oo..oCo..oo..",
-"..oPo.oCcRo.oPo.",
-"..oCRooCcRooCRo.",
-".oPoCRoCcRoCRoPo",
-".oCRoCRCRRCRoCRo",
-"..oCRoCOQRoRCRo.",
-"..oCcRoOQRoCcRo.",
-"...oCcRoOooCRo..",
-"...oCcCcRCcRro..",
-"....oRcRRRRro...",
-".....oorrrroo...",
-"......oTSo......",
-"......oSso......",
-"................"])
-SPRITES['chitinite_fitting']=({'D':'#2c3448','M':'#4c5a76','L':'#7486a6','H':'#a6b6d0','G':'#3fb8c0','J':'#9ff4f0','K':'#1e6e78'},[
-"......oooo......",
-".....oJJGGo.....",
-"..o..oJGGKo..o..",
-".oHo..oKKo..oMo.",
-".oLo...oo...oDo.",
-".oLMo..oo..oMDo.",
-"..oLo.oLDo.oMo..",
-"..oLMooLDooMDo..",
-"...oLMMLMMMDo...",
-"....oLLLMMDo....",
-"....oooooooo....",
-"....oHLLMMDo....",
-".....oooooo.....",
-"......oTSo......",
-"......oSso......",
-"................"])
-SPRITES['prismatic_fitting']=({'a':'#2a1032','b':'#40184c','d':'#5e2a6c','P':'#ff9cf4','Q':'#e050e0','V':'#a020b0','W':'#fff0ff'},[
-".......oo.......",
-"......oWQo......",
-"......oPQo...o..",
-"...o..oPVo..oQo.",
-"..oWo.oPVo.oPVo.",
-"..oPQooPVooPVo..",
-"..oPVoWPQVoPVo..",
-".ooPVoPQVVoQVoo.",
-".oWooooooooooWo.",
-".odbbbbbbbbbbao.",
-".odbbbbbbbbbbao.",
-"..odbbbbbbbbao..",
-"...ooaaaaaaoo...",
-"......oTSo......",
-"......oSso......",
-"................"])
-SPRITES['crimson_vestment_fitting']=({'g':'#3a3a44','G':'#62626e','F':'#8c8c98','B':'#efe3c8','b':'#c0ae8e','k':'#24161a'},[
-".....oooooo.....",
-".....oFGGgoo....",
-".....oGGGgoRo...",
-".....oRRRrooo...",
-"..oooooooooooo..",
-"...oooooooooo...",
-"....oBBBBbbo....",
-"....oBkBBkbo....",
-"....oBBBBBbo....",
-"....oBBkkbbo....",
-"....oRbbbbro....",
-"...oERRRRRRro...",
-"...oRRrrrrrro...",
-"....oooooooo....",
-"......oTSo......",
-"......oSso......"])
-SPRITES['monolithic_frame_fitting']=({'g':'#6e6878','F':'#4a4652','f':'#2e2a34','m':'#1e1418','n':'#3e2c34'},[
-".oooooooooooooo.",
-".oRggggggggggRo.",
-".oFFFFFFFFFFFfo.",
-".oFoooooooooofo.",
-".oFo..oooo..ofo.",
-".oFo.onmmno.ofo.",
-".oFo.oRERro.ofo.",
-".oFo.onmmno.ofo.",
-".oFo.oRERro.ofo.",
-".oFo.onmmno.ofo.",
-".oFo..oooo..ofo.",
-".oFoooooooooofo.",
-".oRFFFFFFFFFFRo.",
-".oooooooooooooo.",
-"......oTSo......",
-"......oSso......"])
-SPRITES['assumed_limb_fitting']=({'B':'#f0e2c4','b':'#c8b28c','d':'#8e7858','w':'#fff8e8'},[
-"................",
-"....o.oo.o......",
-"...oEoEEoEo.....",
-"...oBoBRoBo.o...",
-"...oBoBwoBooEo..",
-"...oBoBboBooBo..",
-"...oboBboboBbo..",
-"...oBBBBBBbbo...",
-"..oRRRRRRRRRro..",
-"...owBBBBBbbo...",
-"....oobbbbdo....",
-".....oRrRro.....",
-".....owBbdo.....",
-".....oRrRro.....",
-"......oTSo......",
-"......oSso......"])
-tiles=[]
-for name,(extra,rows) in SPRITES.items():
-    pal=dict(COMMON); pal.update(extra)
-    assert len(rows)==16 and all(len(r)==16 for r in rows),(name,[len(r) for r in rows])
-    im=Image.new('RGBA',(16,16),(0,0,0,0))
-    for y,row in enumerate(rows):
-        for x,ch in enumerate(row):
-            if ch!='.': im.putpixel((x,y),hx(pal[ch]))
-    if OUT!='-': im.save(f'{OUT}/{name}.png')
-    tiles.append(im)
-W=192
-sheet=Image.new('RGBA',((W+10)*len(tiles)+10,W+20+48),(139,139,139,255))
-for k,t in enumerate(tiles):
-    r=t.resize((W,W),Image.NEAREST); sheet.paste(r,(10+k*(W+10),10),r)
-    s=t.resize((48,48),Image.NEAREST); sheet.paste(s,(10+k*(W+10),W+15),s)
-    sheet.paste(t,(70+k*(W+10),W+30),t)
-sheet.save(PREVIEW)
+
+
+def draw_sprite(palette, pattern):
+    rows = pattern.split()
+    if len(rows) != 16 or any(len(row) != 16 for row in rows):
+        raise ValueError(f"Expected a 16×16 sprite, got {list(map(len, rows))}")
+    image = Image.new("RGBA", (16, 16))
+    colors = {key: tuple(bytes.fromhex(value[1:])) + (255,) for key, value in palette.items()}
+    for y, row in enumerate(rows):
+        for x, texel in enumerate(row):
+            if texel != ".":
+                image.putpixel((x, y), colors[texel])
+    return image
+
+
+def preview_sheet(icons):
+    width = 144
+    sheet = Image.new("RGB", (width * len(icons), 206), "#16171b")
+    draw = ImageDraw.Draw(sheet)
+    label = ImageFont.load_default(size=13)
+    for i, (name, icon) in enumerate(icons.items()):
+        x = i * width
+        draw.text((x + width / 2, 18), name.replace("_", " ").title(), font=label, fill="#e5e2e7", anchor="mm")
+        for ty in range(0, 104, 8):
+            for tx in range(0, 104, 8):
+                fill = "#24262d" if (tx // 8 + ty // 8) % 2 else "#292b33"
+                draw.rectangle((x + 20 + tx, 31 + ty, x + 27 + tx, 38 + ty), fill=fill)
+        enlarged = icon.resize((96, 96), Image.Resampling.NEAREST)
+        sheet.paste(enlarged, (x + 24, 35), enlarged)
+        for tx, background, edge in ((47, "#d1d1d1", "#878787"), (79, "#27282d", "#474850")):
+            draw.rectangle((x + tx - 2, 156, x + tx + 17, 175), fill=background, outline=edge)
+            sheet.paste(icon, (x + tx, 158), icon)
+    draw.text((sheet.width / 2, 189), "16 px inventory scale", font=label, fill="#a9aab4", anchor="mm")
+    return sheet
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", help="Item texture directory. Use - to render only the comparison.")
+    parser.add_argument("preview", type=Path)
+    args = parser.parse_args()
+    icons = {name: draw_sprite(palette, rows) for name, (palette, rows) in SPRITES.items()}
+    if args.output != "-":
+        directory = Path(args.output)
+        for name, icon in icons.items():
+            icon.save(directory / f"{name}_fitting.png")
+    preview_sheet(icons).save(args.preview)
+
+
+if __name__ == "__main__":
+    main()

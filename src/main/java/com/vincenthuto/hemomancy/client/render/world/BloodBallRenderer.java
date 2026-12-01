@@ -16,10 +16,7 @@ import org.joml.Matrix4f;
  *
  * <p>The sphere is built from latitude / longitude quad-bands.  Each vertex radius is perturbed
  * by layered sine waves to give the surface an organic, sloshing liquid feel.  The overall ball
- * pulses gently in size.  When dropped it fades out as it falls under gravity.</p>
- *
- * <p><b>Squish on impact:</b> ~20 ticks after being dropped a damped sinusoidal Y-compression
- * / XZ-expansion plays out, simulating the ball hitting the ground and recovering.</p>
+ * pulses gently in size.</p>
  *
  * <p><b>Stretch while swinging:</b> while following the player the sphere is elongated along
  * its velocity direction (and correspondingly squeezed perpendicular) — the faster the ball
@@ -52,10 +49,6 @@ public class BloodBallRenderer {
 	private static final float PULSE_BASE = 0.95f;
 	private static final float PULSE_AMP = 0.05f;
 	private static final double PULSE_SPEED = 0.07;
-
-	// ── Squish on impact ──
-	/** Maximum Y-axis compression at the peak of the squish animation. */
-	private static final float SQUISH_AMP = 0.45f;
 
 	// ── Stretch while swinging ──
 	/**
@@ -94,25 +87,8 @@ public class BloodBallRenderer {
 		Vec3 renderPos = prevPos != null ? prevPos.lerp(pos, partialTick) : pos;
 		Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
 
-		float fadeAlpha = 1.0f;
-		if (BloodBallClientData.isDropped()) {
-			fadeAlpha = (float) BloodBallClientData.getFadeTicks() / BloodBallClientData.MAX_FADE_TICKS;
-			fadeAlpha = Math.max(0f, Math.min(1f, fadeAlpha));
-		}
-
 		float jiggle = BloodBallClientData.getJigglePhase();
 		float pulse = PULSE_BASE + PULSE_AMP * (float) Math.sin(currentTime * PULSE_SPEED);
-
-		// ── Squish-on-impact: Y compression + XZ expansion ──────────────────
-		int squishTicks = BloodBallClientData.getSquishTicks();
-		float squishYScale = 1f;
-		float squishXZScale = 1f;
-		if (squishTicks > 0) {
-			float t = 1f - (float) squishTicks / BloodBallClientData.MAX_SQUISH_TICKS;
-			float squishAmt = SQUISH_AMP * (float) Math.sin(Math.PI * t);
-			squishYScale = Math.max(0.05f, 1f - squishAmt);
-			squishXZScale = (float) (1.0 / Math.sqrt(squishYScale));
-		}
 
 		// ── Stretch-while-swinging: elongate along velocity direction ─────
 		Vec3 swingDelta = BloodBallClientData.getSwingDelta();
@@ -129,20 +105,17 @@ public class BloodBallRenderer {
 
 		poseStack.pushPose();
 		poseStack.translate(renderPos.x - cam.x, renderPos.y - cam.y-1, renderPos.z - cam.z);
-		if (squishTicks > 0) {
-			poseStack.scale(squishXZScale, squishYScale, squishXZScale);
-		}
 		Matrix4f mat = poseStack.last().pose();
 
 		VertexConsumer coreVC = buffer.getBuffer(RenderTypeInit.RITE_BOUNDARY_CORE);
 		renderSphere(coreVC, mat, BASE_RADIUS * pulse, currentTime, jiggle,
-				CORE_R, CORE_G, CORE_B, CORE_A * fadeAlpha,
+				CORE_R, CORE_G, CORE_B, CORE_A,
 				sdX, sdY, sdZ, stretchFactor);
 		buffer.endBatch(RenderTypeInit.RITE_BOUNDARY_CORE);
 
 		VertexConsumer glowVC = buffer.getBuffer(RenderTypeInit.RITE_BOUNDARY_GLOW);
 		renderSphere(glowVC, mat, (BASE_RADIUS + GLOW_EXTRA) * pulse, currentTime, jiggle,
-				GLOW_R, GLOW_G, GLOW_B, GLOW_A * fadeAlpha,
+				GLOW_R, GLOW_G, GLOW_B, GLOW_A,
 				sdX, sdY, sdZ, stretchFactor);
 		buffer.endBatch(RenderTypeInit.RITE_BOUNDARY_GLOW);
 

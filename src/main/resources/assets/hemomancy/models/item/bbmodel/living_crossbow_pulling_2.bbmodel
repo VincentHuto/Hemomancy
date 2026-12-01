@@ -24,13 +24,13 @@
       "uuid": "b4bc541d-b535-4b2f-ba02-b36f7300078b",
       "box_uv": false,
       "from": [
-        7,
-        5,
-        3
+        6.96,
+        4.94,
+        3.06
       ],
       "to": [
-        9,
-        7,
+        9.04,
+        7.06,
         16
       ],
       "autouv": 0,
@@ -103,13 +103,13 @@
       "uuid": "a2991dac-2599-433a-b15a-c6d060303445",
       "box_uv": false,
       "from": [
-        7,
-        7,
+        7.17,
+        6.86,
         2
       ],
       "to": [
-        9,
-        8,
+        8.83,
+        7.97,
         11
       ],
       "autouv": 0,
@@ -182,13 +182,13 @@
       "uuid": "cd16104c-9ba6-4d9b-a209-6746e2dcbf8f",
       "box_uv": false,
       "from": [
-        7.5,
-        4,
+        7.43,
+        4.22,
         2
       ],
       "to": [
-        8.5,
-        5,
+        8.57,
+        5.18,
         8
       ],
       "autouv": 0,
@@ -262,12 +262,12 @@
       "box_uv": false,
       "from": [
         7,
-        3,
+        2.88,
         11
       ],
       "to": [
         9,
-        6,
+        6.06,
         14
       ],
       "autouv": 0,
@@ -345,12 +345,12 @@
       "uuid": "e2200a09-abc8-4c6f-a86e-cc1bbe284658",
       "box_uv": false,
       "from": [
-        7,
+        6.94,
         2,
-        11
+        10.87
       ],
       "to": [
-        9,
+        9.06,
         3,
         13
       ],
@@ -429,14 +429,14 @@
       "uuid": "fcaef525-1529-4920-ad04-24fa0bd3a5ad",
       "box_uv": false,
       "from": [
-        7,
-        5,
-        16
+        7.19,
+        5.16,
+        15.77
       ],
       "to": [
-        9,
-        7,
-        17
+        8.81,
+        6.77,
+        17.12
       ],
       "autouv": 0,
       "color": 0,
@@ -501,90 +501,6 @@
           "texture": 0
         }
       }
-    },
-    {
-      "name": "Tail spur",
-      "type": "cube",
-      "uuid": "23618c2f-f7ce-4462-ba89-ccc5347617dc",
-      "box_uv": false,
-      "from": [
-        7.5,
-        4,
-        14
-      ],
-      "to": [
-        8.5,
-        5,
-        17
-      ],
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        8,
-        5,
-        14
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            49,
-            1,
-            50,
-            4
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            52,
-            1,
-            53,
-            4
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            24,
-            21,
-            27,
-            22
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            29,
-            21,
-            32,
-            22
-          ],
-          "texture": 0
-        },
-        "north": {
-          "uv": [
-            39,
-            32,
-            40,
-            33
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            42,
-            32,
-            43,
-            33
-          ],
-          "texture": 0
-        }
-      },
-      "rotation": [
-        -22.5,
-        0,
-        0
-      ]
     },
     {
       "name": "Seared trigger",
@@ -676,14 +592,14 @@
       "uuid": "b54cc0a0-819f-45cf-9bd9-937bd6ed37df",
       "box_uv": false,
       "from": [
-        7.5,
-        7,
-        11
+        7.61,
+        6.9,
+        10.87
       ],
       "to": [
-        8.5,
-        8,
-        13
+        8.39,
+        7.71,
+        12.76
       ],
       "autouv": 0,
       "color": 0,
@@ -756,13 +672,13 @@
       "box_uv": false,
       "from": [
         6,
-        5,
-        3
+        4.81,
+        3.14
       ],
       "to": [
         10,
-        7,
-        5
+        7.82,
+        5.13
       ],
       "autouv": 0,
       "color": 0,
@@ -829,177 +745,19 @@
       }
     },
     {
-      "name": "Vascular knot",
-      "type": "cube",
-      "uuid": "9680358b-4c9c-4785-9ba6-1053d72ff074",
-      "box_uv": false,
-      "from": [
-        7,
-        4,
-        3
-      ],
-      "to": [
-        9,
-        5,
-        5
-      ],
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        7,
-        4,
-        3
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            53,
-            13,
-            55,
-            15
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            57,
-            13,
-            59,
-            15
-          ],
-          "texture": 0
-        },
-        "north": {
-          "uv": [
-            13,
-            30,
-            15,
-            31
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            17,
-            30,
-            19,
-            31
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            21,
-            30,
-            23,
-            31
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            25,
-            30,
-            27,
-            31
-          ],
-          "texture": 0
-        }
-      }
-    },
-    {
-      "name": "Marrow sight",
-      "type": "cube",
-      "uuid": "62284a2f-e150-404c-8794-7cde635b4d1f",
-      "box_uv": false,
-      "from": [
-        7.5,
-        8,
-        2
-      ],
-      "to": [
-        8.5,
-        9,
-        3
-      ],
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        7.5,
-        8,
-        2
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            57,
-            32,
-            58,
-            33
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            60,
-            32,
-            61,
-            33
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            13,
-            33,
-            14,
-            34
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            16,
-            33,
-            17,
-            34
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            19,
-            33,
-            20,
-            34
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            22,
-            33,
-            23,
-            34
-          ],
-          "texture": 0
-        }
-      }
-    },
-    {
       "name": "Marrow spring",
       "type": "cube",
       "uuid": "31cbbd9e-8f54-4bfc-b00e-463dd59fc1ef",
       "box_uv": false,
       "from": [
-        9.45,
-        7.5,
-        3.0
+        8.99,
+        7.22,
+        2.84
       ],
       "to": [
         13.45,
-        8.5,
-        5.0
+        8.73,
+        5.16
       ],
       "autouv": 0,
       "color": 0,
@@ -1077,13 +835,13 @@
       "box_uv": false,
       "from": [
         9.45,
-        6.5,
-        3.5
+        7.03,
+        3.68
       ],
       "to": [
         12.45,
-        7.5,
-        4.5
+        7.43,
+        4.32
       ],
       "autouv": 0,
       "color": 0,
@@ -1160,21 +918,21 @@
       "uuid": "1646f834-c1e7-418d-b9c9-50b1549e2646",
       "box_uv": false,
       "from": [
-        12.090362710484726,
-        7.5,
-        6.005610655525265
+        12.090363,
+        7.41,
+        5.875611
       ],
       "to": [
-        15.090362710484726,
-        8.5,
-        7.005610655525265
+        15.090363,
+        8.59,
+        7.135611
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        12.090362710484726,
+        12.090363,
         7.5,
-        6.505610655525265
+        6.505611
       ],
       "faces": {
         "north": {
@@ -1244,21 +1002,21 @@
       "uuid": "e94b7f62-e4f9-4dd1-8286-ceb77e32afeb",
       "box_uv": false,
       "from": [
-        13.16414744820484,
-        7.5,
-        8.417370663701732
+        13.164147,
+        7.56,
+        8.517371
       ],
       "to": [
-        16.164147448204837,
-        8.5,
-        9.417370663701732
+        16.164147,
+        8.42,
+        9.317371
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        13.16414744820484,
+        13.164147,
         7.5,
-        8.917370663701732
+        8.917371
       ],
       "faces": {
         "north": {
@@ -1328,21 +1086,21 @@
       "uuid": "8ee0a6bb-ac06-4e75-b664-12098c11e750",
       "box_uv": false,
       "from": [
-        12.730898666389916,
-        7.5,
-        10.966496842389402
+        12.870899,
+        7.65,
+        11.106497
       ],
       "to": [
-        13.730898666389916,
-        8.5,
-        11.966496842389402
+        13.590899,
+        8.35,
+        11.826497
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        13.230898666389916,
+        13.230899,
         8.0,
-        11.466496842389402
+        11.466497
       ],
       "faces": {
         "north": {
@@ -1412,21 +1170,21 @@
       "uuid": "d5439661-3d4d-4bdc-b5da-84ca30f6e96b",
       "box_uv": false,
       "from": [
-        2.5500000000000007,
-        7.5,
-        2.9999999999999996
+        2.55,
+        7.22,
+        2.84
       ],
       "to": [
-        6.550000000000001,
-        8.5,
-        5.0
+        7.01,
+        8.73,
+        5.16
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        6.550000000000001,
+        6.55,
         7.5,
-        3.9999999999999996
+        4.0
       ],
       "faces": {
         "up": {
@@ -1496,21 +1254,21 @@
       "uuid": "e31fec31-0806-4ab4-9a56-69e05f3cc272",
       "box_uv": false,
       "from": [
-        3.5500000000000007,
-        6.5,
-        3.4999999999999996
+        3.55,
+        7.03,
+        3.68
       ],
       "to": [
-        6.550000000000001,
-        7.5,
-        4.5
+        6.55,
+        7.43,
+        4.32
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        6.550000000000001,
+        6.55,
         7.5,
-        3.9999999999999996
+        4.0
       ],
       "faces": {
         "north": {
@@ -1580,21 +1338,21 @@
       "uuid": "2395559e-6bc0-490a-9089-23e74f4c014b",
       "box_uv": false,
       "from": [
-        0.9096372895152736,
-        7.5,
-        6.005610655525265
+        0.909637,
+        7.41,
+        5.875611
       ],
       "to": [
-        3.9096372895152736,
-        8.5,
-        7.005610655525265
+        3.909637,
+        8.59,
+        7.135611
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        3.9096372895152736,
+        3.909637,
         7.5,
-        6.505610655525265
+        6.505611
       ],
       "faces": {
         "north": {
@@ -1664,21 +1422,21 @@
       "uuid": "238e6a27-e2c6-418a-8a58-519ace00cbb3",
       "box_uv": false,
       "from": [
-        -0.16414744820484017,
-        7.5,
-        8.417370663701732
+        -0.164147,
+        7.56,
+        8.517371
       ],
       "to": [
-        2.83585255179516,
-        8.5,
-        9.417370663701732
+        2.835853,
+        8.42,
+        9.317371
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        2.83585255179516,
+        2.835853,
         7.5,
-        8.917370663701732
+        8.917371
       ],
       "faces": {
         "north": {
@@ -1748,21 +1506,21 @@
       "uuid": "826dcab2-1d7e-46c1-9995-6ca402928d4b",
       "box_uv": false,
       "from": [
-        2.269101333610085,
-        7.5,
-        10.966496842389402
+        2.409101,
+        7.65,
+        11.106497
       ],
       "to": [
-        3.269101333610085,
-        8.5,
-        11.966496842389402
+        3.129101,
+        8.35,
+        11.826497
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        2.769101333610085,
+        2.769101,
         8.0,
-        11.466496842389402
+        11.466497
       ],
       "faces": {
         "north": {
@@ -1834,9 +1592,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        9.077023768820975,
+        9.077024,
         6.75,
-        4.553072084791387
+        4.553072
       ],
       "faces": {
         "north": {
@@ -1895,14 +1653,14 @@
         }
       },
       "from": [
-        9.077023768820975,
-        6.75,
-        4.053072084791387
+        9.077024,
+        6.94,
+        4.143072
       ],
       "to": [
-        13.077023768820975,
-        7.75,
-        5.053072084791387
+        13.077024,
+        7.87,
+        4.963072
       ],
       "rotation": [
         0,
@@ -1918,9 +1676,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        10.658858080438703,
+        10.658858,
         6.75,
-        8.105930118908269
+        8.10593
       ],
       "faces": {
         "north": {
@@ -1979,14 +1737,14 @@
         }
       },
       "from": [
-        10.658858080438703,
-        6.75,
-        7.605930118908269
+        10.658858,
+        7.08,
+        7.72593
       ],
       "to": [
-        12.658858080438703,
-        7.75,
-        8.605930118908269
+        12.658858,
+        7.79,
+        8.48593
       ],
       "rotation": [
         0,
@@ -2002,9 +1760,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        11.926814954620689,
+        11.926815,
         6.75,
-        9.267474506873983
+        9.267475
       ],
       "faces": {
         "north": {
@@ -2063,14 +1821,14 @@
         }
       },
       "from": [
-        11.926814954620689,
-        6.75,
-        8.767474506873983
+        11.926815,
+        7.23,
+        9.027475
       ],
       "to": [
-        13.926814954620689,
-        7.75,
-        9.767474506873983
+        13.926815,
+        7.72,
+        9.507475
       ],
       "rotation": [
         0,
@@ -2086,9 +1844,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        11.860211402371199,
+        11.860211,
         7.35,
-        6.231990366439751
+        6.23199
       ],
       "faces": {
         "north": {
@@ -2147,102 +1905,18 @@
         }
       },
       "from": [
-        11.860211402371199,
-        7.35,
-        5.731990366439751
+        11.860211,
+        7.46,
+        5.91199
       ],
       "to": [
-        13.860211402371199,
-        8.35,
-        6.731990366439751
+        13.860211,
+        8.22,
+        6.55199
       ],
       "rotation": [
         0,
         14,
-        0
-      ]
-    },
-    {
-      "name": "Talon tip",
-      "type": "cube",
-      "uuid": "df829bdc-747d-4656-98a1-3e46f544720a",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        13.71721576014489,
-        7.35,
-        5.691587909737788
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            98,
-            4,
-            99,
-            5
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            101,
-            4,
-            102,
-            5
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            104,
-            4,
-            105,
-            5
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            107,
-            4,
-            108,
-            5
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            110,
-            4,
-            111,
-            5
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            113,
-            4,
-            114,
-            5
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        13.71721576014489,
-        7.35,
-        5.191587909737788
-      ],
-      "to": [
-        14.71721576014489,
-        8.35,
-        6.191587909737788
-      ],
-      "rotation": [
-        0,
-        39,
         0
       ]
     },
@@ -2323,90 +1997,6 @@
         9.45,
         7.6,
         6.2
-      ],
-      "rotation": [
-        -22.5,
-        0,
-        0
-      ]
-    },
-    {
-      "name": "Rail buttress",
-      "type": "cube",
-      "uuid": "dd9ee2bc-314b-4db0-8744-00ffbb9f4839",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        8.95,
-        6.6,
-        7.9
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            71,
-            7,
-            72,
-            9
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            74,
-            7,
-            75,
-            9
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            77,
-            7,
-            78,
-            9
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            80,
-            7,
-            81,
-            9
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            83,
-            7,
-            84,
-            8
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            86,
-            7,
-            87,
-            8
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        8.45,
-        5.6,
-        7.4
-      ],
-      "to": [
-        9.45,
-        7.6,
-        8.4
       ],
       "rotation": [
         -22.5,
@@ -2651,102 +2241,18 @@
         }
       },
       "from": [
-        8.55,
-        5.35,
+        8.74,
+        5.77,
         8
       ],
       "to": [
-        9.55,
-        6.35,
+        9.36,
+        6.24,
         12
       ],
       "rotation": [
         0,
         0,
-        0
-      ]
-    },
-    {
-      "name": "Rear split stock spur",
-      "type": "cube",
-      "uuid": "3d7bc06d-eda7-4f43-878e-4d28c636b06e",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        8.73,
-        5.3,
-        15
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            74,
-            11,
-            75,
-            12
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            77,
-            11,
-            80,
-            12
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            89,
-            11,
-            90,
-            12
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            92,
-            11,
-            95,
-            12
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            97,
-            11,
-            98,
-            14
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            107,
-            11,
-            108,
-            14
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        8.23,
-        4.8,
-        15
-      ],
-      "to": [
-        9.23,
-        5.8,
-        18
-      ],
-      "rotation": [
-        0,
-        -22.5,
         0
       ]
     },
@@ -2758,9 +2264,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        6.9229762311790255,
+        6.922976,
         6.75,
-        4.553072084791387
+        4.553072
       ],
       "faces": {
         "north": {
@@ -2819,14 +2325,14 @@
         }
       },
       "from": [
-        2.9229762311790255,
-        6.75,
-        4.053072084791387
+        2.922976,
+        6.94,
+        4.143072
       ],
       "to": [
-        6.9229762311790255,
-        7.75,
-        5.053072084791387
+        6.922976,
+        7.87,
+        4.963072
       ],
       "rotation": [
         0,
@@ -2842,9 +2348,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        5.341141919561297,
+        5.341142,
         6.75,
-        8.105930118908267
+        8.10593
       ],
       "faces": {
         "north": {
@@ -2903,14 +2409,14 @@
         }
       },
       "from": [
-        3.341141919561297,
-        6.75,
-        7.605930118908267
+        3.341142,
+        7.08,
+        7.72593
       ],
       "to": [
-        5.341141919561297,
-        7.75,
-        8.605930118908267
+        5.341142,
+        7.79,
+        8.48593
       ],
       "rotation": [
         0,
@@ -2926,9 +2432,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        4.073185045379312,
+        4.073185,
         6.75,
-        9.267474506873983
+        9.267475
       ],
       "faces": {
         "north": {
@@ -2987,14 +2493,14 @@
         }
       },
       "from": [
-        2.0731850453793124,
-        6.75,
-        8.767474506873983
+        2.073185,
+        7.23,
+        9.027475
       ],
       "to": [
-        4.073185045379312,
-        7.75,
-        9.767474506873983
+        4.073185,
+        7.72,
+        9.507475
       ],
       "rotation": [
         0,
@@ -3010,9 +2516,9 @@
       "autouv": 0,
       "color": 0,
       "origin": [
-        4.139788597628801,
+        4.139789,
         7.35,
-        6.231990366439751
+        6.23199
       ],
       "faces": {
         "north": {
@@ -3071,102 +2577,18 @@
         }
       },
       "from": [
-        2.139788597628801,
-        7.35,
-        5.731990366439751
+        2.139789,
+        7.46,
+        5.91199
       ],
       "to": [
-        4.139788597628801,
-        8.35,
-        6.731990366439751
+        4.139789,
+        8.22,
+        6.55199
       ],
       "rotation": [
         0,
         -14,
-        0
-      ]
-    },
-    {
-      "name": "Talon tip",
-      "type": "cube",
-      "uuid": "47c832b5-321c-4a40-a853-ed26e7c1e58a",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        2.282784239855109,
-        7.35,
-        5.691587909737788
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            73,
-            17,
-            74,
-            18
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            76,
-            17,
-            77,
-            18
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            89,
-            17,
-            90,
-            18
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            92,
-            17,
-            93,
-            18
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            110,
-            17,
-            111,
-            18
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            118,
-            17,
-            119,
-            18
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        1.282784239855109,
-        7.35,
-        5.191587909737788
-      ],
-      "to": [
-        2.282784239855109,
-        8.35,
-        6.191587909737788
-      ],
-      "rotation": [
-        0,
-        -39,
         0
       ]
     },
@@ -3247,90 +2669,6 @@
         7.55,
         7.6,
         6.2
-      ],
-      "rotation": [
-        -22.5,
-        0,
-        0
-      ]
-    },
-    {
-      "name": "Rail buttress",
-      "type": "cube",
-      "uuid": "69093d1b-72cc-407c-86a2-519b29d725e9",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        7.05,
-        6.6,
-        7.9
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            85,
-            19,
-            86,
-            21
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            95,
-            19,
-            96,
-            21
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            98,
-            19,
-            99,
-            21
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            101,
-            19,
-            102,
-            21
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            104,
-            19,
-            105,
-            20
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            107,
-            19,
-            108,
-            20
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        6.55,
-        5.6,
-        7.4
-      ],
-      "to": [
-        7.55,
-        7.6,
-        8.4
       ],
       "rotation": [
         -22.5,
@@ -3575,102 +2913,18 @@
         }
       },
       "from": [
-        6.45,
-        5.35,
+        6.64,
+        5.77,
         8
       ],
       "to": [
-        7.45,
-        6.35,
+        7.26,
+        6.24,
         12
       ],
       "rotation": [
         0,
         0,
-        0
-      ]
-    },
-    {
-      "name": "Rear split stock spur",
-      "type": "cube",
-      "uuid": "2c624d53-4aac-4fa2-b39d-ff99a5c6e10d",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        7.27,
-        5.3,
-        15
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            83,
-            23,
-            84,
-            24
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            68,
-            24,
-            71,
-            25
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            110,
-            23,
-            111,
-            24
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            86,
-            24,
-            89,
-            25
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            73,
-            24,
-            74,
-            27
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            116,
-            24,
-            117,
-            27
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        6.77,
-        4.8,
-        15
-      ],
-      "to": [
-        7.77,
-        5.8,
-        18
-      ],
-      "rotation": [
-        0,
-        22.5,
         0
       ]
     },
@@ -3744,100 +2998,16 @@
       },
       "from": [
         7.5,
-        8,
+        7.87,
         3
       ],
       "to": [
         8.5,
-        9,
+        8.65,
         5
       ],
       "rotation": [
         -22.5,
-        0,
-        0
-      ]
-    },
-    {
-      "name": "Latch ridge",
-      "type": "cube",
-      "uuid": "8d7a3763-b101-4c41-8024-123885543c9a",
-      "box_uv": false,
-      "autouv": 0,
-      "color": 0,
-      "origin": [
-        8,
-        7.85,
-        12.55
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            125,
-            25,
-            126,
-            26
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            91,
-            26,
-            93,
-            27
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            83,
-            26,
-            84,
-            27
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            95,
-            26,
-            97,
-            27
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            99,
-            26,
-            100,
-            28
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            110,
-            26,
-            111,
-            28
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        7.5,
-        7.85,
-        12.55
-      ],
-      "to": [
-        8.5,
-        8.85,
-        14.55
-      ],
-      "rotation": [
-        22.5,
         0,
         0
       ]
@@ -3848,21 +3018,21 @@
       "uuid": "e5c9c51e-4820-4ae0-a32a-06ec3f356396",
       "box_uv": false,
       "from": [
-        1,
-        7.5,
-        15.618130871626892
+        2.769101,
+        7.84,
+        11.306497
       ],
       "to": [
-        8,
-        8.5,
-        16.618130871626892
+        9.769101,
+        8.17,
+        11.626497
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
-        8,
-        8,
-        16.118130871626892
+        2.769101,
+        8.005,
+        11.466497
       ],
       "faces": {
         "north": {
@@ -3876,18 +3046,18 @@
         },
         "south": {
           "uv": [
-            9,
+            44,
             17,
-            16,
+            51,
             18
           ],
           "texture": 0
         },
         "up": {
           "uv": [
-            44,
+            9,
             17,
-            51,
+            16,
             18
           ],
           "texture": 0
@@ -3922,7 +3092,7 @@
       },
       "rotation": [
         0,
-        -41.64544623472477,
+        -41.645446,
         0
       ]
     },
@@ -3933,20 +3103,20 @@
       "box_uv": false,
       "from": [
         8,
-        7.5,
-        15.618130871626892
+        7.81,
+        15.958131
       ],
       "to": [
-        15,
-        8.5,
-        16.618130871626892
+        15.0,
+        8.2,
+        16.278131
       ],
       "autouv": 0,
       "color": 0,
       "origin": [
         8,
-        8,
-        16.118130871626892
+        8.005,
+        16.118131
       ],
       "faces": {
         "north": {
@@ -3960,18 +3130,18 @@
         },
         "south": {
           "uv": [
-            1,
+            36,
             17,
-            8,
+            43,
             18
           ],
           "texture": 0
         },
         "up": {
           "uv": [
-            36,
+            1,
             17,
-            43,
+            8,
             18
           ],
           "texture": 0
@@ -4006,7 +3176,7 @@
       },
       "rotation": [
         0,
-        41.64544623472477,
+        41.645446,
         0
       ]
     }
@@ -4029,22 +3199,16 @@
         "aa7fe49a-41a5-4861-b637-020f2d596418",
         "e2200a09-abc8-4c6f-a86e-cc1bbe284658",
         "fcaef525-1529-4920-ad04-24fa0bd3a5ad",
-        "23618c2f-f7ce-4462-ba89-ccc5347617dc",
         "1a508f2d-da75-45bf-bd3c-9fccf1def947",
         "b54cc0a0-819f-45cf-9bd9-937bd6ed37df",
         "c338e324-dd6e-4dbb-a5bc-32099fd039bc",
-        "dd9ee2bc-314b-4db0-8744-00ffbb9f4839",
         "b6891139-d05a-466a-b056-0b1290b49d6b",
         "571b859c-3d0e-4c70-a778-6c5b6231a3b8",
         "dc97c481-bdac-482b-88fa-1d149b45f380",
-        "3d7bc06d-eda7-4f43-878e-4d28c636b06e",
         "0e732b88-6871-4673-a30e-34d3c82be8c1",
-        "69093d1b-72cc-407c-86a2-519b29d725e9",
         "13853c66-3700-4b34-83e4-35a958be30ab",
         "36292e4e-51f0-4432-9325-ddf6d76db06f",
-        "541bc638-c6e0-41a5-93c1-f5dbd9d28a3a",
-        "2c624d53-4aac-4fa2-b39d-ff99a5c6e10d",
-        "8d7a3763-b101-4c41-8024-123885543c9a"
+        "541bc638-c6e0-41a5-93c1-f5dbd9d28a3a"
       ]
     },
     {
@@ -4059,8 +3223,6 @@
       "isOpen": true,
       "children": [
         "20696656-194d-4637-b46d-a72980fed592",
-        "9680358b-4c9c-4785-9ba6-1053d72ff074",
-        "62284a2f-e150-404c-8794-7cde635b4d1f",
         "8fd70140-1c21-4170-9476-d854fa36b92d"
       ]
     },
@@ -4083,8 +3245,7 @@
         "566e4b60-17e4-4e28-a79c-d9f65ddba57e",
         "72383a81-225a-4439-9259-69ccaa0dd285",
         "e8720b0d-9a36-4d0b-820f-2b76d86a3973",
-        "e9f56450-2b7e-4e5c-b682-fe3ea6f42d18",
-        "df829bdc-747d-4656-98a1-3e46f544720a"
+        "e9f56450-2b7e-4e5c-b682-fe3ea6f42d18"
       ]
     },
     {
@@ -4106,8 +3267,7 @@
         "e22d3018-7e0e-47f8-8b37-d7282407ab42",
         "71b6efbf-4961-4d7a-8310-e74ecd705ed9",
         "54182c00-2d5d-4595-b893-f6aa729df72e",
-        "36f38831-539c-4c21-95b9-5046f39875f5",
-        "47c832b5-321c-4a40-a853-ed26e7c1e58a"
+        "36f38831-539c-4c21-95b9-5046f39875f5"
       ]
     },
     {
@@ -4140,7 +3300,7 @@
       "internal": true,
       "mode": "bitmap",
       "saved": true,
-      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAJ/UlEQVR4nO2bf1BUxx3Av5de/IGVSoKFHAp6qYAZtZEEsFZTJUMk0YomLYkTI1YLRFMQiklHOi2kf2hbQ+OPiVZtHGkyrWmmsaFmcmiESY0/Y4gDLT+soAS4HK1J/NGAGtvX2X237+3u7bt77w6EePuZ0d23b98+3tvd7893tryYqQoAwK/LHkMF5FT8EZdZd96Byz+MsuHy6aVLcNna3gk0E+K+rtUPnfhQq0efbMBl8uivguuTT9W+w4b5bUO0XPkPc0xIjI7E5ZbW88x1NOevX9fqk7+3AET0VR9gxr8twq4+79xkcNW1wD+995/E3T9QH3QO4bg/CdynWnE/BN0X1dt6e/Hx7rIncBl1dxwuP2vr9rmf6BxpIzT+9Qgux90zAZdjZqv3NcOolNdst5nuLbklUZc/AHjq25gTZCde6rvG7Py6o+8x/X7w/UeFA5PdeN670620iY6JxOi60cuUsyLGCO/f6fEI21dMdDDHZ707MlyxE9H/3Po/M6L/dz1duPyaczwuk7zlR55vmBqYiGg0wby4NmrjrxMdj7NHMAsgVPL3kAVxGYq9YpnQ6nqFOR590QE5TodfsX17VCQkZKbifv7EdlfTeSy20Rh/ernW0t9M1A2i6oCqauFAA0TMywJodloay26087/sjI+NFbZXU7YJIgPEEiRcsP/GddrQkDLDmY6PtXrnx26tHu0tkUQhBlz1ObeP4YcW3EKvWCbnSR90nr8WqHH5a9E1u3oasdU6GRZg4zaccCaQtx6EDRAsiQl3afVOD6VfOy/AYGLWBqiqSdPq7544qdVntLcjgc5dXRtQLF9ud8PW6lNau8ib0DjWbjgOgh7np8ULhUPQ7W8GoRUDLoBLFy4wRmBb+1nm/AP3TRNeR3Ym77rREmZhdCTe4eg8fa4oaULQ14Yz2RGXhXYHcRURUwquavXV66gFQHQisb6JsfVp9J2mjcAH06frB/sPwmCw+LtPCkX/eqf6PI6cTFwiXx3BRjXEOzEU+msc3pAUITJKA6EtgEe+rU6sq/oko6dZZ8w8tHv1yHg9WPRjKmBCJmJLejwOnNwjuDa7NE+rf5MKNu32tu1ZMoN5QU/ueNfS35k7Txf7GY4Ora7UT7U0TnyuvvteKvuhVm9ZfzrocYpShvf7IuGx8xE3UYTNrBFIMxEGB9oQpXF13MBlFjn2Ruryc1mbgGBLadTqb1febhgVRJQ0HLZ9nvu4UPKQPkbX0hJi8uZdhuOsLdzuY1fwkckXtq7S+uwoY11Y0n/n8natP8JOdj7vDbzXexGX76xQAz1Rd6ursfHMWDADHy7Vbkoe3NtPFDKlj+3cAuMnuKspZDv2lkE06YHo97e3ZVcldsNWT5w+KG7Yq4V9zPHefT24vOQ9jnRm4BIFauLWPG/LqspTiEpS6iO1Bflw6Rem79m9uVy5eFgXwb1wyPS1RBWSd/bsY2d88gY1Pa22F6fNVgYlDoAiVv7cKz7ggl5GIEs07RdpPqL2YRgOdR9+hl9f45n/wtTEr+DyRvebWt9F86PgRjfqo1M/0q32H3kcH8+dHgX9QVOLKgEROSsf9zmPnq0gMxUiFuTbciDDcHJyVmYw1xDItVmnkk1NLC22cx9SPa9Ip0NbyOiYXiR6hJPmMqPyNkKiYu93f3uKuVDxYBGMoTTU+byetRtQli8fxLYEj51EzoxI31Flye0yesEkXTnUSC67V6tHPnQvNsRQ/Y355nZmS9UM5QrU4PqVT1C+YB5AWzL1HoxdM1pakqCOQQqY6UdL01Cxby9OwoPTYpcGid2/vMWKXdIPlQCnYNWmVn0RFXwnaF21/EeLcXm45hDMnvcgLmlQG3D6lfRTzwH8rPJ/uPzI44F4pJ70QCVu+/lbbCCL50RBLv77x8WqCxYlajoEEUBk+ZMFAH4wSvSg6/kFYJbIEcO0qCP2HDgJQGwJBE4QCXjhtxts/WYE0ouo6p1K8SKqoRZRDb+IAC+ivrNzwi5+Hyprn16nlO9kJ9WKAR72PtSz5Wram7xAIgECsW1DJe5X60Y5hAYqh1DL7HIj6x21B0oDG+UXChfeD/2VILK3XcvGlQvDPdB2LRYiEliReeDvelvckWO4nDMpGeZMAnDVqi7TiIx/QagU5ZUqP/kVcb0egP2nv4BOTyLjZaA2dI42QEnbP3aoenGl96W52s4BoH/0y4wfDq66Y4wI5yflKEnQCBI19HXbliwKuFDoyecDPqG4dfRimJK/VKvTKoV4BttgqTLgEuBqrRrqLUQPqQBc7VIXRlOP6kq9/gFKQIxkrqn/QC+RIVqUNzjpWye1Q64dDX08eqJFUUBRv4FAXwx6aJkme3O5ghZJ2KsAq5NSsP4phbfG74vB3hLecRVr1MCS2fHM5gU25iZqdWLgIVatGKHV+94fbTkxZN9Yocr3fZuqtcbFxYUGbQnez6TU4E3J5uM+AYhgUC3pI1rUDpE3dxmOKdBuJXkovU2PokG2XkcTM/NbTsb1JPqWTErW3GQFieIMx+taH8VjLQFEQ94B2vVETTRTi4GezJYU9LzqOxw/Vde5nY16Mio597hhXsDvNwYW4x0hSQDy0PxKR8d0iHP3Rj2aR6B1cCn4d6VuFi4qQWOUrOnNTLWk+wMlnfoTOmFEJ4b8IVWABdDE8gmXgdLl6F47l7sN7qW393b/TXh9x8H3hUYjHxew79u0VSD6fdvoL2STsp7C5duVeyFYKhZN9NlJWOxz4osW+/7EGv0DCSL6abFPXt7L16M0Dydn8TKlqUX/HgDAN9NJSzKSyRTRPXOWVo/jPp1HlO90UkZnGrR3qF9aOd20m6bmSFavK/XrJRx36l/+5sNVS6qBR0oAgVoqaTistZlN1gQaZ+3MWQOu5uiE0Qpq4U6iFi5vGsoFYAFR7IBMMorIQQjE3zU2qHuNSlGjf2YjgCRaSLCtXfWcQkQiIjZ6rKl8vz8jEBHICDyXrqeERfySsupFv4Ej8MkTcjwy1X8+3xbzjN8k2M1m/57fa5O3YPkyv38bvQD4CbWKZQnwxjpaJP4b/9/sLWmam3TxlzBfb390Qwv+g4vS04aE5T9UCDTpNKFOOo38cWiYYyfxfS2GXqdaxUSs8/5wc4g31NSG9xv27b3qL3941qzUPRGaCk4FENHveIJ8ecyKfvfe0PMUtzKWVUB6rO/nUaY//4p5xvbitLFS9A8hpAoIc2xKz0tKIHFJ563pjxytSoBNmXrgqPgg+1NsK9BBKfrjTTOSin6WEoGrFW5YVgH0C2QnUde9aan+XTzJ0EGqgDCHkQBXxqhftyLUb/RVRmT4fvwRDLTILYnR4wQDw/MDPH6YqoCbO4mSgUaqAIlEIpFIJBKJRCKRSCQSiUQikUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEvhy8n9RE2JWZk3GAQAAAABJRU5ErkJggg=="
+      "source": "data:image/png;base64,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"
     }
   ],
   "display": {

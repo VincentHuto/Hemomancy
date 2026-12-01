@@ -52,6 +52,11 @@ def reviewClients = [
     // person (LivingAxeClientReview); drop {"op":"create","name":"AxeReview","seed":"1"} after startup
     livingAxeReviewClient: [dir: 'build/living-axe-review', user: 'AxeReview', size: review,
                             props: ['hemomancy.livingAxeReview': 'true']],
+    // Weapon arts (2026-11-30): the People's Steeple and the Living Axe on stands at each state, the Steeple's ground flame,
+    // and the player two-handed, mid-swing with its trail and in first person (WeaponArtClientReview); drop
+    // {"op":"create","name":"WeaponArtReview","seed":"1"} after startup
+    weaponArtReviewClient: [dir: 'build/weapon-art-review', user: 'WeaponArtReview', size: review,
+                            props: ['hemomancy.weaponArtReview': 'true']],
     // The Alembic drip, Suture Node seep, Engram bite and Armature wind-up and upgrade bursts (HarbingerStationClientReview)
     // Every station of the 2026-11-28 art pass, each stage and brazier mount/phase, item frames, hotbar, and the
     // Hematic Microscope's right- and left-handed viewing pose (StationArtClientReview)
@@ -315,6 +320,10 @@ def reviewClients = [
     morphlingStrainReviewClient: [dir: 'build/morphling-strain-review', user: 'StrainReview', size: review,
                                   props: ['hemomancy.morphlingStrainReview': 'true',
                                           'hemomancy.morphlingStrainReview.only': gradleOr('morphlingStrainReviewOnly', '')]],
+    // The Rites & Crafts inspector with a rite, a floor, a sigil and a craft selected, at GUI scales 3 and 2
+    // (RecipeMapInspectorClientReview); drop {"op":"create","name":"InspectorReview","seed":"1"} after startup
+    recipeMapInspectorReviewClient: [dir: 'build/recipe-map-inspector-review', user: 'InspectorReview', size: review,
+                                     props: ['hemomancy.recipeMapInspectorReview': 'true']],
     creativeTabReviewClient: [dir: 'build/creative-tab-review', user: 'CreativeReview', size: review,
                               props: ['hemomancy.creativeTabReview': 'true',
                                       'hemomancy.creativeTabReviewLabel': gradleOr('creativeLabel', 'after')]],

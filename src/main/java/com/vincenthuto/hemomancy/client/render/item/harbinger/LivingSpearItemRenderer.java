@@ -22,10 +22,20 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Vector3f;
 
 public class LivingSpearItemRenderer extends BlockEntityWithoutLevelRenderer {
 
 	static final ResourceLocation TEXTURE = Hemomancy.rloc("textures/entity/model_living_spear_hand.png");
+
+	/** The rear grip's middle in model pixels: where the weapon hand closes. */
+	private static final Vector3f REAR_GRIP = new Vector3f(-1.5F, -11F, 7.5F);
+	/** The forward grip's lower end in model pixels: where the busy off hand closes, a forearm's length up the haft. */
+	private static final Vector3f OFF_HAND_GRIP = new Vector3f(-1.5F, -29F, 7.5F);
+	/** First-person size: the sword-spear's reach in the same carry, a little longer for the longer weapon. */
+	private static final float FIRST_PERSON_SCALE = .30F;
+	/** Model pixels the shaft slides back through the hands while the lunge charges. */
+	private static final float DRAW_BACK_PX = 8F;
 
 	public final LivingSpearModel spearModel;
 
@@ -78,38 +88,50 @@ public class LivingSpearItemRenderer extends BlockEntityWithoutLevelRenderer {
 		pose.translate(1.5F / 16, 36.0F / 16, -7.5F / 16);
 	}
 
+	/**
+	 * Where the busy off hand closes on the spear: the forward grip, ahead of the weapon hand on the rear grip.
+	 * {@code poses} is the held item's pose as the item renderer receives it, and is changed.
+	 */
+	public static Vector3f offHandGrip(ItemStack stack, ItemDisplayContext context, PoseStack poses) {
+		applyHeldPose(stack, context, poses, Minecraft.getInstance().player);
+		return poses.last().pose().transformPosition(new Vector3f(OFF_HAND_GRIP.x / 16F, OFF_HAND_GRIP.y / 16F,
+				OFF_HAND_GRIP.z / 16F));
+	}
+
 	private static void applyHeldPose(ItemStack stack, ItemDisplayContext context, PoseStack ms, LocalPlayer player) {
+		boolean itemIsInUse = player != null && player.getUseItem() == stack && player.getUseItemRemainingTicks() > 0;
+		if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+				|| context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
+			// Two-handed (weapon arts, 2026-11-30): the sword-spear's own first-person frame, held at the rear grip, so the
+			// shared carry lays it out across the view as it does the People's Steeple. Charging the lunge (or holding the
+			// guard) draws the shaft back through the hands.
+			// The item model's first-person display lifts it 2 px; taken back off so the frame is the Steeple's exactly.
+			ms.translate(.5F, .5F - 2F / 16F, .5F);
+			ms.mulPose(Axis.XP.rotationDegrees(180.0F));
+			ms.mulPose(Axis.YP.rotationDegrees(90.0F));
+			ms.mulPose(Axis.ZP.rotationDegrees(-18.0F));
+			ms.scale(FIRST_PERSON_SCALE, FIRST_PERSON_SCALE, FIRST_PERSON_SCALE);
+			ms.translate(-REAR_GRIP.x / 16F, (-REAR_GRIP.y + (itemIsInUse ? DRAW_BACK_PX : 0)) / 16F, -REAR_GRIP.z / 16F);
+			return;
+		}
 		ms.mulPose(new Quaternion(Vector3.XP, 180, true).toMoj());
 		ms.mulPose(new Quaternion(Vector3.YP, 180, true).toMoj());
 
-		boolean itemIsInUse = player != null && player.getUseItem() == stack && player.getUseItemRemainingTicks() > 0;
 		InteractionHand activeHand = player == null ? InteractionHand.MAIN_HAND : player.getUsedItemHand();
 		ms.scale(0.65f, 0.65f, 0.65f);
 		ms.translate(-0.675, 0, 0.25);
-		if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
-				|| context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-			ms.mulPose(new Quaternion(Vector3.XP, 65, true).toMoj());
-			ms.translate(0, 0.2, -0.25);
-		}
 
 		if (itemIsInUse) {
+			// The lunge's raised throw (vanilla's spear pose; the two-handed carry yields to it while use is held).
 			if (activeHand == InteractionHand.MAIN_HAND) {
 				if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) {
 					ms.mulPose(new Quaternion(Vector3.XP, 180, true).toMoj());
 					ms.translate(0, 1, -1);
 				}
-				if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
-					ms.mulPose(new Quaternion(Vector3.XP, -20, true).toMoj());
-					ms.translate(-0.55, 0, 0);
-				}
 			} else {
 				if (context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
 					ms.mulPose(new Quaternion(Vector3.XP, 180, true).toMoj());
 					ms.translate(0, -0.55, 0);
-				}
-				if (context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-					ms.mulPose(new Quaternion(Vector3.XP, -20, true).toMoj());
-					ms.translate(0.55, 0, 0);
 				}
 			}
 		}

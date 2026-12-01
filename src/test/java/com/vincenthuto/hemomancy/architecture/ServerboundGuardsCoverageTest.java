@@ -57,8 +57,7 @@ class ServerboundGuardsCoverageTest {
 			Map.entry("ToggleGourdKeyPacket", "Toggles the gourd in the sender's own scar slot."),
 			Map.entry("ToggleSilentSlippingC2SPacket", "Toggles the sender's own armour ability."),
 			Map.entry("UpdateCurrentMemoryPacket", "Selects from the sender's own known muscle memories."),
-			Map.entry("UpdateSelectedStillArtPacket", "Selects from the sender's own unlocked Still Arts."),
-			Map.entry("BurnSporeLoadKeyPacket", "Acts on the sender's own spore load; SporeLoadService checks the gates."));
+			Map.entry("UpdateSelectedStillArtPacket", "Selects from the sender's own unlocked Still Arts."));
 
 	@Test
 	void everyServerboundPayloadIsGuardedOrExplained() throws Exception {

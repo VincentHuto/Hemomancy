@@ -30,11 +30,12 @@ public final class LivingStaffWeaponFormRules {
 		return CONJURE_AXE.equals(manipName);
 	}
 
-	public static boolean shouldEquipPairedOffhandClaw(String formName, boolean offhandEmpty) {
-		return CONJURE_CLAWS.equals(formName) && offhandEmpty;
-	}
-
-	public static boolean isPairedClawForm(String mainHandFormName, String offhandFormName) {
-		return CONJURE_CLAWS.equals(mainHandFormName) && CONJURE_CLAWS.equals(offhandFormName);
+	/**
+	 * Whether the Living arsenal stack in {@code slot} stays when the player's arsenal is tidied: only the one at
+	 * {@code keepSlot}. No form ever fills the off hand (the Claws show in both hands through the two-hand lock, the
+	 * owner's request of 2026-11-30), so any second arsenal stack, an old off-hand claw included, goes.
+	 */
+	public static boolean keepsArsenalStack(int slot, int keepSlot) {
+		return slot == keepSlot;
 	}
 }

@@ -113,6 +113,8 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.leech.get(), LeechRenderer::new);
         event.registerEntityRenderer(EntityInit.bloodlicker.get(), BloodlickerRenderer::new);
         event.registerEntityRenderer(EntityInit.unsettled_ichor.get(), UnsettledIchorRenderer::new);
+        event.registerEntityRenderer(EntityInit.purifying_flame.get(),
+                com.vincenthuto.hemomancy.client.render.entity.misc.PurifyingFlameRenderer::new);
         event.registerEntityRenderer(EntityInit.living_land_strike.get(),
                 com.vincenthuto.hemomancy.client.render.entity.misc.LivingLandStrikeRenderer::new);
         // The tide and the slab are drawn by the world-effect pass (blood moveset, stage 3); the entities draw nothing.

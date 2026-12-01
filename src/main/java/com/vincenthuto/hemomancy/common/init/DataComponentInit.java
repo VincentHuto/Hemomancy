@@ -131,6 +131,22 @@ public class DataComponentInit {
 					.persistent(FieldCaseContents.CODEC)
 					.networkSynchronized(FieldCaseContents.STREAM_CODEC));
 
+	/** The People's Steeple's mode: greatsword or sword-spear. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.vincenthuto.hemomancy.common.item.unstained.tool.SteepleForm>> STEEPLE_FORM = COMPONENTS
+			.registerComponentType("steeple_form", builder -> builder
+					.persistent(com.vincenthuto.hemomancy.common.item.unstained.tool.SteepleForm.CODEC)
+					.networkSynchronized(com.vincenthuto.hemomancy.common.item.unstained.tool.SteepleForm.STREAM_CODEC));
+	/** The level game time the Steeple's flame goes out; it rides the stack, so it outlasts a change of mode. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> STEEPLE_FLAME_UNTIL = COMPONENTS
+			.registerComponentType("steeple_flame_until", builder -> builder
+					.persistent(Codec.LONG)
+					.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG));
+	/** The level game time a weapon-art weapon last changed state (a hilt drawn out, a haft stretched), for its animation. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> WEAPON_STATE_CHANGED = COMPONENTS
+			.registerComponentType("weapon_state_changed", builder -> builder
+					.persistent(Codec.LONG)
+					.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG));
+
 	private DataComponentInit() {
 	}
 }

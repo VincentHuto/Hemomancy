@@ -1,21 +1,18 @@
 # Registered Hemomancy payloads for this PROTOCOL_VERSION, checked by PayloadProtocolVersionTest.
 # When the set changes, bump PacketHandler.PROTOCOL_VERSION and rewrite this file.
-version 75
+version 77
 playToServer ActivateArmorSetAbilityC2SPacket
 playBidirectional AntecedentEffectPacket
 playToServer ArborFruitInteractPacket
 playToServer AxonalInputPacket
 playToClient AxonalStatePacket
-playToServer BloodCraftingKeyPressPacket
 playToClient BloodFlowPacket
-playToServer BloodFormationKeyPressPacket
 playToClient BloodTemperamentServerPacket
 playToServer BloodVerbChoicePacket
 playToServer BloodVolumeClientPacket
 playToClient BloodVolumeServerPacket
 playToClient BossBarFramePacket
 playToClient BossScenePacket
-playToServer BurnSporeLoadKeyPacket
 playToServer CPacketFlight
 playToClient CardinalRiteEventPacket
 playToClient CardinalRiteImpactPacket
@@ -199,4 +196,7 @@ playToServer UseStillArtKeyPacket
 playToClient VascularSystemServerPacket
 playToClient VerbRefusalPacket
 playToClient WardStrikePacket
+playToClient WeaponArtCuePacket
+playToServer WeaponArtPressPacket
+playToServer WeaponStateTogglePacket
 playToClient WillPresenceCuePacket

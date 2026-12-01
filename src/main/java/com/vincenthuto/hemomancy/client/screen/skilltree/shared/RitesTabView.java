@@ -77,26 +77,6 @@ public final class RitesTabView {
 		return alpha << 24 | argb & 0x00FFFFFF;
 	}
 
-	private static void drawScrollingTitle(GuiGraphics gfx, ProgressScreenContext ctx,
-										   String title, int x, int y, int width, int color) {
-		Component styledTitle = Component.literal(title)
-				.withStyle(s -> s.withColor(color).withBold(true));
-		int titleWidth = ctx.font().width(title);
-		if (titleWidth <= width) {
-			gfx.drawString(ctx.font(), styledTitle, x, y, 0);
-			return;
-		}
-
-		int gap = 24;
-		int travel = width + titleWidth + gap;
-		float scroll = (System.currentTimeMillis() % (travel * 45L)) / 45.0F;
-		int drawX = x + width - Mth.floor(scroll);
-		gfx.enableScissor(x, y - 2, x + width, y + 12);
-		gfx.drawString(ctx.font(), styledTitle, drawX, y, 0);
-		gfx.drawString(ctx.font(), styledTitle, drawX + travel, y, 0);
-		gfx.disableScissor();
-	}
-
 	// ────────────────────────────────────────────────────────────
 	//  Top-level draw call
 	// ────────────────────────────────────────────────────────────
@@ -357,7 +337,7 @@ public final class RitesTabView {
 			RecipeMapInspectorLayout layout, int mouseX, int mouseY, float partial) {
 		gfx.pose().pushPose();
 		gfx.pose().translate(0, 0, 500);
-		RecipeMapInspectorView.drawChrome(gfx, ctx, layout, 0xF20A0308, state.tabColor, mouseX, mouseY);
+		RecipeMapInspectorView.drawChrome(gfx, ctx, layout, 0xFF0A0308, state.tabColor, mouseX, mouseY);
 		if (!layout.expanded()) {
 			gfx.pose().popPose();
 			return;
@@ -384,71 +364,18 @@ public final class RitesTabView {
 				rite == null && floor == null ? 0 : state.riteMaxLayer, state.riteVisibleLayer,
 				state.tabColor, mouseX, mouseY);
 
-		RecipeMapInspectorLayout.IntRect info = layout.info().inset(10, 8, 10, 8);
-		if (sigil != null) {
-			drawSigilInfo(gfx, ctx, state, sigil, info);
-		} else if (rite != null) {
-			drawInfoPanel(gfx, ctx, state, rite, info.left(), info.top(), info.width(), mouseX, mouseY);
-		} else if (floor != null) {
-			drawFloorInfo(gfx, ctx, state, floor, info);
+		RecipeMapInspectorLayout.IntRect info = layout.infoContent();
+		state.inspectorHotspots.clear();
+		if (sigil != null || rite != null || floor != null) {
+			int x = info.left();
+			int top = info.top() - state.riteInfoScroll;
+			int w = info.width();
+			drawDetails(gfx, ctx, state, d -> sigil != null ? sigilDetails(d, sigil, x, top, w)
+							: rite != null ? riteDetails(d, state, rite, x, top, w) : floorDetails(d, floor, x, top, w),
+					x, info.top(), w, info.bottom(),
+					measureInspectorDetails(ctx.font(), state, rite, sigil, floor, w), layout.cornerIndent());
 		}
 		gfx.pose().popPose();
-	}
-
-	private static void drawFloorInfo(GuiGraphics gfx, ProgressScreenContext ctx, RitesTabState state,
-			CardinalRiteFloorDefinition floor, RecipeMapInspectorLayout.IntRect info) {
-		gfx.enableScissor(info.left(), info.top(), info.right(), info.bottom());
-		int y = info.top() - state.riteInfoScroll;
-		Component tier = CardinalRiteFloorDefinition.tierName(floor.tier());
-		Component style = CardinalRiteFloorDefinition.styleName(floor.style());
-		gfx.drawString(ctx.font(), HemoText.translatable("screen.hemomancy.rites_tab_view.floor",
-				tier,
-				style).withStyle(text -> text.withBold(true)), info.left(), y, 0xFFE8B75A, false);
-		y += 18;
-		for (FormattedCharSequence line : ctx.font().split(Component.translatable("screen.hemomancy.rites_tab_view.focused_construction_view_of_this_ritual"), info.width())) {
-			gfx.drawString(ctx.font(), line, info.left(), y, 0xFFBBBBBB, false);
-			y += 10;
-		}
-		y += 8;
-		int cube = 2 * floor.half() + 1;
-		for (Component line : List.of(Component.translatable("screen.hemomancy.rites_tab_view.style", style),
-				Component.translatable("screen.hemomancy.rites_tab_view.rite_form", tier),
-				Component.translatable("screen.hemomancy.rites_tab_view.floor_size",
-						floor.tier().getSize(), floor.tier().getSize()),
-				Component.translatable("screen.hemomancy.rites_tab_view.footprint_radius",
-						String.format(java.util.Locale.ROOT, "%.1f", floor.footprintRadius())),
-				Component.translatable("screen.hemomancy.rites_tab_view.braziers_count_in", cube, cube, cube))) {
-			gfx.drawString(ctx.font(), line, info.left(), y, 0xFF999999, false);
-			y += 12;
-		}
-		gfx.disableScissor();
-	}
-
-	private static void drawSigilInfo(GuiGraphics gfx, ProgressScreenContext ctx, RitesTabState state,
-			IchorianSigilDefinition sigil, RecipeMapInspectorLayout.IntRect info) {
-		gfx.enableScissor(info.left(), info.top(), info.right(), info.bottom());
-		int y = info.top() - state.riteInfoScroll;
-		gfx.drawString(ctx.font(), sigil.displayName().withStyle(style -> style.withBold(true)),
-				info.left(), y, 0xFFE8B75A, false);
-		y += 16;
-		for (FormattedCharSequence line : ctx.font().split(sigil.displayPurpose(), info.width())) {
-			gfx.drawString(ctx.font(), line, info.left(), y, 0xFFBBBBBB, false);
-			y += 10;
-		}
-		y += 6;
-		for (Component line : List.of(
-				Component.translatable("screen.hemomancy.rites_tab_view.kind", Component.translatable(switch (sigil.kind()) {
-					case SUPPORT -> "ichorian_sigil_kind.hemomancy.support";
-					case RESPONSE -> "ichorian_sigil_kind.hemomancy.response";
-				})),
-				Component.translatable("screen.hemomancy.rites_tab_view.sigil_tier", sigil.tier()),
-				Component.translatable("screen.hemomancy.rites_tab_view.stability", sigil.stability()),
-				Component.translatable("screen.hemomancy.rites_tab_view.capacity", sigil.capacityMl()),
-				Component.translatable("screen.hemomancy.rites_tab_view.inscription_cost", sigil.bloodCostMl()))) {
-			gfx.drawString(ctx.font(), line, info.left(), y, 0xFF999999, false);
-			y += 12;
-		}
-		gfx.disableScissor();
 	}
 
 	private static int drawIchorianDropdown(GuiGraphics gfx, ProgressScreenContext ctx,
@@ -597,8 +524,7 @@ public final class RitesTabView {
 		float sizeX = maxX - minX + 1;
 		float sizeY = maxY - minY + 1;
 		float sizeZ = maxZ - minZ + 1;
-		float maxDim = Math.max(sizeX, Math.max(sizeY, sizeZ));
-		float scale  = Math.min(areaW, areaH) / (maxDim * 1.8f);
+		float scale = RecipeMapInspectorLayout.previewScale(areaW, areaH, sizeX, sizeY, sizeZ, state.previewZoom);
 
 		int centerX = areaX + areaW / 2;
 		int centerY = areaY + areaH / 2;
@@ -675,10 +601,6 @@ public final class RitesTabView {
 		return currentStack.getHoverName().getString();
 	}
 
-	private static List<FormattedCharSequence> wrappedLines(net.minecraft.client.gui.Font font, String text, int width) {
-		return font.split(Component.literal(text), Math.max(1, width));
-	}
-
 	static record OfferingDisplayEntry(Ingredient ingredient, int count) {
 		ItemStack stack(long cycleIndex) {
 			ItemStack[] accepted = ingredient.getItems();
@@ -698,217 +620,21 @@ public final class RitesTabView {
 		return List.copyOf(entries);
 	}
 
-	static String offeringRowText(int count, String itemName) {
-		return " x" + count + "  " + itemName;
-	}
-
 	public static void drawInfoPanel(GuiGraphics gfx, ProgressScreenContext ctx,
 									 RitesTabState state, CardinalRiteRecipe rite,
 									 int panelX, int panelY, int panelW,
 									 int mouseX, int mouseY) {
-		int clipTop    = panelY;
-		int clipBottom = ctx.guiTop() + ctx.guiHeight() - 8;
-		int visibleH   = clipBottom - clipTop;
+		drawInfoPanel(gfx, ctx, state, rite, panelX, panelY, panelW, ctx.guiTop() + ctx.guiHeight() - 8, mouseX, mouseY);
+	}
 
-		int totalH   = measureInfoPanelHeight(ctx.font(), ctx.playerDegree(), rite, panelW, state.enableDegreeLock);
-		int maxScroll = Math.max(0, totalH - visibleH);
-		if (state.riteInfoScroll > maxScroll) state.riteInfoScroll = maxScroll;
-
-		gfx.enableScissor(panelX - 2, clipTop, panelX + panelW + 2, clipBottom);
-
-		int y     = panelY - state.riteInfoScroll;
-		int lineH = 12;
-
-		// Name
-		String name = rite.displayName().getString();
-		if (name == null || name.isEmpty()) {
-			String p = rite.getId().getPath();
-			if (p.contains("/")) p = p.substring(p.lastIndexOf('/') + 1);
-			name = HLTextUtils.toProperCase(p.replace("_", " "));
-		}
-		drawScrollingTitle(gfx, ctx, name, panelX, y, panelW-17, state.nameColor);
-		y += lineH;
-		if (rite.hasLayeredStation()) {
-			Component floor = CardinalRiteFloorRegistry.get(rite.getFloorId())
-					.<Component>map(CardinalRiteFloorDefinition::styleAndTier)
-					.orElseGet(() -> Component.literal(HLTextUtils.toProperCase(rite.getFloorId().getPath().replace('_', ' '))));
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.minimum_floor",
-					HemoText.translatable("screen.hemomancy.rites_tab_view.higher_same_style_tiers_valid",
-		floor).withStyle(s -> s.withColor(0xBB7777))).withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			String structure = rite.getRequiredStructure() == null ? "screen.hemomancy.rites_tab_view.none"
-					: rite.shouldConsumeRequiredStructure() ? "screen.hemomancy.rites_tab_view.consumed_on_success"
-					: "screen.hemomancy.rites_tab_view.reusable";
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.upper_structure",
-					Component.translatable(structure).withStyle(s -> s.withColor(0xAAAAAA))).withStyle(s -> s.withColor(0x888888)),
-					panelX, y, 0);
-			y += lineH;
-		}
-		y += 4;
-		gfx.fill(panelX, y, panelX + panelW, y + 1, state.separatorColor);
-		y += 6;
-
-		// Description
-		String desc = rite.displayDescription().getString();
-		if (desc != null && !desc.isEmpty()) {
-			for (String line : ScreenDrawUtils.wrapText(ctx.font(), desc, panelW)) {
-				gfx.drawString(ctx.font(), Component.literal(line)
-						.withStyle(s -> s.withColor(0x999999).withItalic(true)), panelX, y, 0);
-				y += lineH;
-			}
-			y += 4;
-		}
-
-		// Rite form controls structure size / cast time, not progression access.
-		CardinalRiteType type = rite.getRiteType();
-		gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.rite_form",
-				CardinalRiteFloorDefinition.tierWithSize(type).withStyle(s -> s.withColor(state.tabColor & 0xFFFFFF))).withStyle(s -> s.withColor(0x888888)),
-				panelX, y, 0);
-		y += lineH;
-
-		// Upfront blood cost (interactive ceremonies feed their declared anchors instead).
-		MutableComponent bloodLabel = rite.hasInteractiveCeremony() && rite.getBloodCost() == 0.0D
-				? Component.translatable("screen.hemomancy.rites_tab_view.none")
-				: Component.translatable("screen.hemomancy.rites_tab_view.ml", (int) rite.getBloodCost());
-		gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.upfront_blood",
-				bloodLabel
-						.withStyle(s -> s.withColor(0xAA4444))).withStyle(s -> s.withColor(0x888888)),
-				panelX, y, 0);
-		y += lineH;
-
-		// Required degree (only shown when degree locking is active)
-		if (state.enableDegreeLock) {
-			int reqDeg = RecipeDegreeGates.getRequiredDegree(rite);
-			if (reqDeg > 0) {
-				MutableComponent degName = RecipeDegreeGates.requirementLabel(rite);
-				boolean meets = Minecraft.getInstance().player != null
-						&& RecipeDegreeGates.playerMeets(Minecraft.getInstance().player, rite);
-				int degColor = meets ? 0xFF88CC88 : 0xFFCC4444;
-				gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.requires",
-						degName.withStyle(s -> s.withColor(degColor))).withStyle(s -> s.withColor(0x888888)),
-						panelX, y, 0);
-				y += lineH;
-			}
-		}
-
-		// Cast time
-		float seconds = (rite.hasInteractiveCeremony()
-				? rite.getCeremony().targetDurationTicks()
-				: type.getCastingDurationTicks()) / 20f;
-		gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.cast_time",
-				HemoText.translatable("screen.hemomancy.rites_tab_view.seconds", String.format("%.1f", seconds)).withStyle(s -> s.withColor(0xAAAA88))).withStyle(s -> s.withColor(0x888888)),
-				panelX, y, 0);
-		y += lineH + 6;
-
-		// Result item
-		ItemStack result = rite.getResult();
-		if (result != null && !result.isEmpty()) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.result").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			gfx.renderItem(result, panelX, y);
-			gfx.renderItemDecorations(ctx.font(), result, panelX, y);
-			List<String> resultLines = ScreenDrawUtils.wrapText(ctx.font(),
-					result.getHoverName().getString(), panelW - 20);
-			for (int li = 0; li < resultLines.size(); li++) {
-				int ix = li == 0 ? panelX + 20 : panelX + 4;
-				gfx.drawString(ctx.font(), Component.literal(resultLines.get(li))
-						.withStyle(s -> s.withColor(0xDDDDDD)), ix, y + 4 + li * lineH, 0);
-			}
-			y += Math.max(20, resultLines.size() * lineH + 4);
-		}
-		y += 6;
-		if (rite.hasMedium()) {
-			ItemStack[] media = rite.getMedium().getItems();
-			ItemStack medium = media.length == 0 ? ItemStack.EMPTY
-					: media[(int) (materialCycleIndex() % media.length)];
-			if (!medium.isEmpty()) {
-				gfx.renderItem(medium, panelX + 2, y);
-				String label = rite.shouldConsumeMediumOnSuccess() ? "screen.hemomancy.rites_tab_view.medium"
-						: "screen.hemomancy.rites_tab_view.preserved_medium";
-				gfx.drawString(ctx.font(), Component.translatable(label).withStyle(s -> s.withColor(0x888888))
-						.append(medium.getHoverName().copy().withStyle(s -> s.withColor(0xCC9966))),
-						panelX + 20, y + 4, 0);
-				y += 20;
-			}
-		}
-		if (rite.isPuppeteerTrial()) {
-			String summon = rite.getPuppeteerTrial().summonName();
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.victory_binding",
-					Component.translatableWithFallback("entity.hemomancy." + summon,
-									HLTextUtils.toProperCase(summon.replace('_', ' ')))
-							.withStyle(s -> s.withColor(0xFFAAAA))).withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			for (String line : ScreenDrawUtils.wrapText(ctx.font(),
-					Component.translatable("screen.hemomancy.rites_tab_view.defeat_the_manifested_puppet").getString(), panelW)) {
-				gfx.drawString(ctx.font(), line, panelX, y, 0xFFAAAAAA, false);
-				y += lineH;
-			}
-			y += 6;
-		}
-
-		// Lit brazier offerings
-		List<OfferingDisplayEntry> offerings = offeringDisplayEntries(rite.getBrazierSignature());
-		if (!offerings.isEmpty()) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.lit_brazier_offerings").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			int offeringTextX = panelX + 20;
-			int offeringWrapW = panelW - 24;
-			long cycleIndex = materialCycleIndex();
-			for (OfferingDisplayEntry offering : offerings) {
-				ItemStack offeringStack = offering.stack(cycleIndex);
-				if (offeringStack.isEmpty()) continue;
-				gfx.renderItem(offeringStack, panelX + 2, y);
-				List<FormattedCharSequence> offeringLines = wrappedLines(ctx.font(),
-						offeringRowText(offering.count(), offeringStack.getHoverName().getString()), offeringWrapW);
-				for (int li = 0; li < offeringLines.size(); li++) {
-					gfx.drawString(ctx.font(), offeringLines.get(li),
-							offeringTextX, y + 4 + li * lineH, 0xCC9966);
-				}
-				y += Math.max(18, offeringLines.size() * lineH + 4);
-			}
-			y += 6;
-		}
-
-		// Block materials list
-		{
-			List<MnemonicBlueprintPattern.MaterialCount> materials =
-					MnemonicBlueprintPattern.fromRite(rite).materialCounts(false);
-			if (!materials.isEmpty()) {
-				gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.rites_tab_view.materials").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-				y += lineH;
-				int materialTextX = panelX + 20;
-				int materialWrapW = panelW - 24;
-				long cycleIndex = materialCycleIndex();
-				for (MnemonicBlueprintPattern.MaterialCount material : materials) {
-					MultiblockPatternKey key = material.key();
-					Block block = key.displayBlock(cycleIndex);
-					if (block == null || block == Blocks.AIR) continue;
-					ItemStack bs = materialStackFor(block);
-					if (!bs.isEmpty()) {
-						gfx.renderItem(bs, panelX + 2, y);
-						String prefix = " x" + material.count() + "  ";
-						List<FormattedCharSequence> matLines = wrappedLines(ctx.font(),
-								prefix + materialLabelFor(key, bs), materialWrapW);
-						for (int li = 0; li < matLines.size(); li++) {
-							gfx.drawString(ctx.font(), matLines.get(li),
-									materialTextX, y + 4 + li * lineH, 0xAAAAAA);
-						}
-						y += Math.max(18, matLines.size() * lineH + 4);
-					}
-				}
-			}
-		}
-
-		gfx.disableScissor();
-
-		if (totalH > visibleH) {
-			if (state.riteInfoScroll > 0)
-				gfx.drawCenteredString(ctx.font(), "\u25B2",
-						panelX + panelW / 2, clipTop, 0xAAFFFFFF);
-			if (state.riteInfoScroll < maxScroll)
-				gfx.drawCenteredString(ctx.font(), "\u25BC",
-						panelX + panelW / 2, clipBottom - 10, 0xAAFFFFFF);
-		}
+	/** Draws the rite's details in a column, clipped to {@code clipBottom} and scrolled by the state. */
+	public static void drawInfoPanel(GuiGraphics gfx, ProgressScreenContext ctx,
+									 RitesTabState state, CardinalRiteRecipe rite,
+									 int panelX, int panelY, int panelW, int clipBottom,
+									 int mouseX, int mouseY) {
+		drawDetails(gfx, ctx, state, d -> riteDetails(d, state, rite, panelX,
+				panelY - state.riteInfoScroll, panelW), panelX, panelY, panelW, clipBottom,
+				measureInfoPanelHeight(ctx.font(), ctx.playerDegree(), rite, panelW, state.enableDegreeLock), 0);
 	}
 
 	/** Measures the total (un-clipped) height of the rite info panel. */
@@ -916,82 +642,200 @@ public final class RitesTabView {
 											  int playerDegree,
 											  CardinalRiteRecipe rite, int panelW,
 											  boolean enableDegreeLock) {
-		int y     = 0;
-		int lineH = 12;
+		RitesTabState probe = new RitesTabState();
+		probe.enableDegreeLock = enableDegreeLock;
+		return riteDetails(InspectorDetails.measuring(font), probe, rite, 0, 0, panelW);
+	}
 
+	/** Height the inspector's details need for whichever of rite, sigil or floor is shown. */
+	public static int measureInspectorDetails(net.minecraft.client.gui.Font font, RitesTabState state,
+			CardinalRiteRecipe rite, IchorianSigilDefinition sigil, CardinalRiteFloorDefinition floor, int width) {
+		InspectorDetails d = InspectorDetails.measuring(font).cornerIndent(RecipeMapInspectorLayout.TITLE_INDENT, RecipeMapInspectorLayout.CORNER_CLEARANCE);
+		if (sigil != null) return sigilDetails(d, sigil, 0, 0, width);
+		if (rite != null) return riteDetails(d, state, rite, 0, 0, width);
+		if (floor != null) return floorDetails(d, floor, 0, 0, width);
+		return 0;
+	}
+
+	/** Names the slot under the pointer, if any. */
+	public static void renderInspectorTooltip(GuiGraphics gfx, ProgressScreenContext ctx,
+			RitesTabState state, int mouseX, int mouseY) {
+		InspectorDetails.renderTooltip(gfx, ctx.font(), state.inspectorHotspots, mouseX, mouseY);
+	}
+
+	private static void drawDetails(GuiGraphics gfx, ProgressScreenContext ctx, RitesTabState state,
+			java.util.function.ToIntFunction<InspectorDetails> pass, int x, int top, int w, int clipBottom, int totalH,
+			int titleIndent) {
+		int maxScroll = Math.max(0, totalH - (clipBottom - top));
+		if (state.riteInfoScroll > maxScroll) state.riteInfoScroll = maxScroll;
+		state.inspectorHotspots.clear();
+		gfx.enableScissor(x - 2, top, x + w + 2, clipBottom);
+		pass.applyAsInt(InspectorDetails.drawing(gfx, ctx.font(), state.inspectorHotspots, state.separatorColor,
+				top, clipBottom).cornerIndent(titleIndent, top + RecipeMapInspectorLayout.CORNER_CLEARANCE));
+		gfx.disableScissor();
+		RecipeMapInspectorView.drawScrollbar(gfx, x + w + 4, top, clipBottom,
+				state.riteInfoScroll, maxScroll, totalH, state.tabColor);
+	}
+
+	private static int floorDetails(InspectorDetails d, CardinalRiteFloorDefinition floor, int x, int top, int w) {
+		Component tier = CardinalRiteFloorDefinition.tierName(floor.tier());
+		Component style = CardinalRiteFloorDefinition.styleName(floor.style());
+		int y = d.title(HemoText.translatable("screen.hemomancy.rites_tab_view.floor", tier, style)
+				.withStyle(text -> text.withBold(true)), x, top, w, 0xFFE8B75A);
+		y = d.rule(x, y, w);
+		y = d.lines(Component.translatable("screen.hemomancy.rites_tab_view.focused_construction_view_of_this_ritual"),
+				x, y, w, 0xFFBBBBBB);
+		y += 4;
+		int cube = 2 * floor.half() + 1;
+		y = d.pairs(List.of(Component.translatable("screen.hemomancy.rites_tab_view.style", style),
+				Component.translatable("screen.hemomancy.rites_tab_view.rite_form", tier),
+				Component.translatable("screen.hemomancy.rites_tab_view.floor_size",
+						floor.tier().getSize(), floor.tier().getSize()),
+				Component.translatable("screen.hemomancy.rites_tab_view.footprint_radius",
+						String.format(java.util.Locale.ROOT, "%.1f", floor.footprintRadius())),
+				Component.translatable("screen.hemomancy.rites_tab_view.braziers_count_in", cube, cube, cube)), x, y, w, 0xFF999999);
+		return y - top;
+	}
+
+	private static int sigilDetails(InspectorDetails d, IchorianSigilDefinition sigil, int x, int top, int w) {
+		int y = d.title(sigil.displayName().withStyle(style -> style.withBold(true)), x, top, w, 0xFFE8B75A);
+		y = d.rule(x, y, w);
+		y = d.lines(sigil.displayPurpose(), x, y, w, 0xFFBBBBBB);
+		y += 4;
+		y = d.pairs(List.of(
+				Component.translatable("screen.hemomancy.rites_tab_view.kind", Component.translatable(switch (sigil.kind()) {
+					case SUPPORT -> "ichorian_sigil_kind.hemomancy.support";
+					case RESPONSE -> "ichorian_sigil_kind.hemomancy.response";
+				})),
+				Component.translatable("screen.hemomancy.rites_tab_view.sigil_tier", sigil.tier()),
+				Component.translatable("screen.hemomancy.rites_tab_view.stability", sigil.stability()),
+				Component.translatable("screen.hemomancy.rites_tab_view.capacity", sigil.capacityMl()),
+				Component.translatable("screen.hemomancy.rites_tab_view.inscription_cost", sigil.bloodCostMl())), x, y, w, 0xFF999999);
+		return y - top;
+	}
+
+	/**
+	 * The rite's details: name, floor, description, its numbers, then the medium and result as one labelled
+	 * row of slots and the offerings and materials as slot grids with counts.
+	 */
+	/** "Degree 6" rather than "Degree 6 - Sanctified of the Bloodline Covenant": the number is what the pane needs. */
+	private static MutableComponent shortRequirement(MutableComponent label) {
+		if (label.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents named
+				&& named.getKey().equals("message.hemomancy.recipe_degree_gates.degree_named")
+				&& named.getArgs().length > 0) {
+			return Component.translatable("message.hemomancy.recipe_degree_gates.degree", named.getArgs()[0]);
+		}
+		return label;
+	}
+
+	private static int riteDetails(InspectorDetails d, RitesTabState state, CardinalRiteRecipe rite,
+			int x, int top, int w) {
 		String name = rite.displayName().getString();
 		if (name == null || name.isEmpty()) {
 			String p = rite.getId().getPath();
 			if (p.contains("/")) p = p.substring(p.lastIndexOf('/') + 1);
 			name = HLTextUtils.toProperCase(p.replace("_", " "));
 		}
-		y += lineH + 4 + 1 + 6;
+		int y = d.title(Component.literal(name).withStyle(s -> s.withColor(state.nameColor & 0xFFFFFF).withBold(true)),
+				x, top, w, 0xFFFFFFFF);
+		if (rite.hasLayeredStation()) {
+			Component floor = CardinalRiteFloorRegistry.get(rite.getFloorId())
+					.<Component>map(CardinalRiteFloorDefinition::styleAndTier)
+					.orElseGet(() -> Component.literal(HLTextUtils.toProperCase(rite.getFloorId().getPath().replace('_', ' '))));
+			y = d.lines(Component.translatable("screen.hemomancy.rites_tab_view.minimum_floor",
+					HemoText.translatable("screen.hemomancy.rites_tab_view.higher_same_style_tiers_valid", floor)
+							.withStyle(s -> s.withColor(0xBB7777))).withStyle(s -> s.withColor(0x888888)), x, y, w, 0xFFFFFFFF);
+			if (rite.getRequiredStructure() != null) {
+				String structure = rite.shouldConsumeRequiredStructure() ? "screen.hemomancy.rites_tab_view.consumed_on_success"
+						: "screen.hemomancy.rites_tab_view.reusable";
+				y = d.lines(Component.translatable("screen.hemomancy.rites_tab_view.upper_structure",
+						Component.translatable(structure).withStyle(s -> s.withColor(0xAAAAAA)))
+						.withStyle(s -> s.withColor(0x888888)), x, y, w, 0xFFFFFFFF);
+			}
+		}
+		y = d.rule(x, y, w);
 
 		String desc = rite.displayDescription().getString();
-		if (desc != null && !desc.isEmpty())
-			y += ScreenDrawUtils.wrapText(font, desc, panelW).size() * lineH + 4;
-
-		y += lineH; // rite form
-		if (rite.hasLayeredStation()) y += lineH * 2;
-		y += lineH; // blood cost
-
-		if (enableDegreeLock) {
-			int reqDeg = RecipeDegreeGates.getRequiredDegree(rite);
-			if (reqDeg > 0) y += lineH;
+		if (desc != null && !desc.isEmpty()) {
+			y = d.lines(Component.literal(desc).withStyle(s -> s.withColor(0x999999).withItalic(true)), x, y, w, 0xFFFFFFFF);
+			y += 4;
 		}
 
-		y += lineH + 6; // cast time
+		CardinalRiteType type = rite.getRiteType();
+		List<Component> stats = new ArrayList<>();
+		stats.add(Component.translatable("screen.hemomancy.rites_tab_view.rite_form",
+				CardinalRiteFloorDefinition.tierWithSize(type).withStyle(s -> s.withColor(state.tabColor & 0xFFFFFF)))
+				.withStyle(s -> s.withColor(0x888888)));
+		MutableComponent bloodLabel = rite.hasInteractiveCeremony() && rite.getBloodCost() == 0.0D
+				? Component.translatable("screen.hemomancy.rites_tab_view.none")
+				: Component.translatable("screen.hemomancy.rites_tab_view.ml", (int) rite.getBloodCost());
+		stats.add(Component.translatable("screen.hemomancy.rites_tab_view.upfront_blood",
+				bloodLabel.withStyle(s -> s.withColor(0xCC5555))).withStyle(s -> s.withColor(0x888888)));
+		if (state.enableDegreeLock && RecipeDegreeGates.getRequiredDegree(rite) > 0) {
+			MutableComponent degName = shortRequirement(RecipeDegreeGates.requirementLabel(rite));
+			boolean meets = Minecraft.getInstance().player != null
+					&& RecipeDegreeGates.playerMeets(Minecraft.getInstance().player, rite);
+			int degColor = meets ? 0x88CC88 : 0xCC4444;
+			stats.add(Component.translatable("screen.hemomancy.rites_tab_view.requires",
+					degName.withStyle(s -> s.withColor(degColor))).withStyle(s -> s.withColor(0x888888)));
+		}
+		float seconds = (rite.hasInteractiveCeremony()
+				? rite.getCeremony().targetDurationTicks()
+				: type.getCastingDurationTicks()) / 20f;
+		stats.add(Component.translatable("screen.hemomancy.rites_tab_view.cast_time",
+				HemoText.translatable("screen.hemomancy.rites_tab_view.seconds", String.format("%.1f", seconds))
+						.withStyle(s -> s.withColor(0xAAAA88))).withStyle(s -> s.withColor(0x888888)));
+		y = d.pairs(stats, x, y, w, 0xFFFFFFFF);
+		y += 3;
 
+		if (rite.isPuppeteerTrial()) {
+			String summon = rite.getPuppeteerTrial().summonName();
+			y = d.lines(Component.translatable("screen.hemomancy.rites_tab_view.victory_binding",
+					Component.translatableWithFallback("entity.hemomancy." + summon,
+									HLTextUtils.toProperCase(summon.replace('_', ' ')))
+							.withStyle(s -> s.withColor(0xFFAAAA))).withStyle(s -> s.withColor(0x888888)), x, y, w, 0xFFFFFFFF);
+			y = d.lines(Component.translatable("screen.hemomancy.rites_tab_view.defeat_the_manifested_puppet"),
+					x, y, w, 0xFFAAAAAA);
+			y += 3;
+		}
+
+		// Medium, an arrow to the result, then the offerings and materials, side by side while there is room.
+		List<InspectorDetails.Group> groups = new ArrayList<>();
+		long cycleIndex = materialCycleIndex();
+		if (rite.hasMedium()) {
+			ItemStack[] media = rite.getMedium().getItems();
+			ItemStack medium = media.length == 0 ? ItemStack.EMPTY : media[(int) (cycleIndex % media.length)];
+			if (!medium.isEmpty()) {
+				groups.add(new InspectorDetails.Group(Component.translatable(rite.shouldConsumeMediumOnSuccess()
+						? "screen.hemomancy.rites_tab_view.slot_medium"
+						: "screen.hemomancy.rites_tab_view.slot_kept_medium"), List.of(InspectorDetails.Slot.of(medium)), null));
+			}
+		}
 		ItemStack result = rite.getResult();
 		if (result != null && !result.isEmpty()) {
-			y += lineH;
-			y += Math.max(20, ScreenDrawUtils.wrapText(font,
-					result.getHoverName().getString(), panelW - 20).size() * lineH + 4);
+			groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.rites_tab_view.slot_result"),
+					List.of(InspectorDetails.Slot.of(result)), groups.isEmpty() ? null : "→"));
 		}
-		y += 6;
-		if (rite.hasMedium()) y += 20;
-		if (rite.isPuppeteerTrial()) {
-			y += lineH;
-			y += ScreenDrawUtils.wrapText(font,
-					Component.translatable("screen.hemomancy.rites_tab_view.defeat_the_manifested_puppet").getString(),
-					panelW).size() * lineH + 6;
+		List<InspectorDetails.Slot> offerings = new ArrayList<>();
+		for (OfferingDisplayEntry offering : offeringDisplayEntries(rite.getBrazierSignature())) {
+			ItemStack stack = offering.stack(cycleIndex);
+			if (!stack.isEmpty()) offerings.add(new InspectorDetails.Slot(stack, offering.count(), stack.getHoverName()));
 		}
-
-		List<OfferingDisplayEntry> offerings = offeringDisplayEntries(rite.getBrazierSignature());
-		if (!offerings.isEmpty()) {
-			y += lineH;
-			int offeringWrapW = panelW - 24;
-			long cycleIndex = materialCycleIndex();
-			for (OfferingDisplayEntry offering : offerings) {
-				ItemStack offeringStack = offering.stack(cycleIndex);
-				if (offeringStack.isEmpty()) continue;
-				y += Math.max(18, wrappedLines(font,
-						offeringRowText(offering.count(), offeringStack.getHoverName().getString()), offeringWrapW).size() * lineH + 4);
-			}
-			y += 6;
+		groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.rites_tab_view.slot_offerings"),
+				offerings, null));
+		List<InspectorDetails.Slot> materials = new ArrayList<>();
+		for (MnemonicBlueprintPattern.MaterialCount material : MnemonicBlueprintPattern.fromRite(rite).materialCounts(false)) {
+			MultiblockPatternKey key = material.key();
+			Block block = key.displayBlock(cycleIndex);
+			if (block == null || block == Blocks.AIR) continue;
+			ItemStack bs = materialStackFor(block);
+			if (!bs.isEmpty()) materials.add(new InspectorDetails.Slot(bs, material.count(),
+					Component.literal(materialLabelFor(key, bs))));
 		}
-
-		{
-			List<MnemonicBlueprintPattern.MaterialCount> materials =
-					MnemonicBlueprintPattern.fromRite(rite).materialCounts(false);
-			if (!materials.isEmpty()) {
-				y += lineH;
-				int materialWrapW = panelW - 24;
-				long cycleIndex = materialCycleIndex();
-				for (MnemonicBlueprintPattern.MaterialCount material : materials) {
-					MultiblockPatternKey key = material.key();
-					Block block = key.displayBlock(cycleIndex);
-					if (block == null || block == Blocks.AIR) continue;
-					ItemStack bs = materialStackFor(block);
-					if (!bs.isEmpty()) {
-						String prefix = " x" + material.count() + "  ";
-						y += Math.max(18, wrappedLines(font,
-								prefix + materialLabelFor(key, bs), materialWrapW).size() * lineH + 4);
-					}
-				}
-			}
-		}
-		return y;
+		groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.rites_tab_view.slot_materials"),
+				materials, null));
+		y = d.groups(groups, x, y, w);
+		return y - top;
 	}
 
 	// ────────────────────────────────────────────────────────────

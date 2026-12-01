@@ -17,6 +17,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFi
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
+import com.vincenthuto.hemomancy.common.manipulation.ferric.ConjurationManip;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.EntryEquip;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FamilyEntries;
@@ -457,6 +458,47 @@ public final class StaffCradleGameTests {
 			helper.assertTrue(player.getInventory().contains(new ItemStack(ItemInit.worn_vow_fitting.get()))
 					&& LivingStaffFittingHelper.staffVisualFor(player.getMainHandItem()) == 0,
 					"the fitting was not handed back, or stayed on the Staff");
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * A dispelled Staff is gone, but its fitting is not: it waits with the player (still counted as theirs) and the next
+	 * conjured Staff wears it again, whether the Staff or one of its weapon forms was dispelled.
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void aFittingSurvivesDispellingTheStaff(GameTestHelper helper) {
+		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
+			ServerPlayer player = captured.online().player;
+			ready(helper, player);
+			net.minecraft.world.item.Item fitting = ItemInit.worn_vow_fitting.get();
+			int visual = LivingStaffFittingHelper.WORN_VOW_VISUAL;
+			LivingStaffFittingHelper.fit(player.getMainHandItem(), new ItemStack(fitting));
+
+			for (boolean asForm : new boolean[] {false, true}) {
+				if (asForm) {
+					helper.assertTrue(LivingStaffWeaponFormHelper.takeForm(player,
+							ManipulationInit.getByName(LivingStaffWeaponFormRules.CONJURE_AXE))
+							&& LivingStaffWeaponFormHelper.isTransformedStaffWeapon(player.getMainHandItem()),
+							"fixture: the axe form did not answer");
+				}
+				helper.assertTrue(ConjurationManip.dispelHeld(player)
+						&& player.getMainHandItem().isEmpty() && carriedStaffs(player) == 0,
+						"fixture: the Staff was not dispelled (form " + asForm + ")");
+				helper.assertTrue(ArtificerAssignments.hasFitting(player, fitting),
+						"the fitting of a dispelled Staff counted as lost (form " + asForm + ")");
+				ManipulationInit.conjure_staff.get().getAction(player, player.level(), ItemStack.EMPTY, player.blockPosition());
+				helper.assertTrue(player.getMainHandItem().is(ItemInit.living_staff.get())
+						&& LivingStaffFittingHelper.staffVisualFor(player.getMainHandItem()) == visual,
+						"the reconjured Staff lost its fitting (form " + asForm + ")");
+				helper.assertTrue(HemoCapabilityAccess.getLivingStaffProgress(player).getDispelledFitting() == null,
+						"the kept fitting was not cleared once the Staff wore it again");
+			}
+
+			LivingStaffFittingHelper.unfit(player.getMainHandItem());
+			helper.assertTrue(ConjurationManip.dispelHeld(player)
+					&& HemoCapabilityAccess.getLivingStaffProgress(player).getDispelledFitting() == null,
+					"a bare Staff's dispel kept a fitting");
 		}
 		helper.succeed();
 	}

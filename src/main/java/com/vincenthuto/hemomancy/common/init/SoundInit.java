@@ -412,6 +412,16 @@ public class SoundInit {
 	public static final DeferredHolder<SoundEvent, SoundEvent> SCAR_CARVING_STRAY = registerSoundEvent("scar_carving.stray");
 	public static final DeferredHolder<SoundEvent, SoundEvent> SCAR_CARVING_LAYER_CLOSE = registerSoundEvent("scar_carving.layer_close");
 	public static final DeferredHolder<SoundEvent, SoundEvent> SCAR_CARVING_COMPLETE = registerSoundEvent("scar_carving.complete");
+	// The People's Steeple and the Living Axe's haft (weapon arts, 2026-11-30).
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_EXTEND = registerSoundEvent("item.peoples_steeple.extend");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_RETRACT = registerSoundEvent("item.peoples_steeple.retract");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_SWING_HEAVY = registerSoundEvent("item.peoples_steeple.swing_heavy");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_POKE = registerSoundEvent("item.peoples_steeple.poke");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_IGNITE = registerSoundEvent("item.peoples_steeple.ignite");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_FLAME = registerSoundEvent("item.peoples_steeple.flame");
+	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_BURST = registerSoundEvent("item.peoples_steeple.burst");
+	public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_AXE_HAFT_STRETCH = registerSoundEvent("item.living_axe.haft_stretch");
+	public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_AXE_HAFT_DRAW = registerSoundEvent("item.living_axe.haft_draw");
 
 
 	// Sound S3/S4 (2026-11-29): events for moments that borrowed a vanilla cue or had none, each with a file edited from Game Audio Pro.

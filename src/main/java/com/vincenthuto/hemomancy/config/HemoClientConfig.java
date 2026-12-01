@@ -9,6 +9,7 @@ public class HemoClientConfig {
     public static ModConfigSpec.BooleanValue CINEMATIC_BOSS_SCENES;
     public static ModConfigSpec.BooleanValue BOSS_SCENE_SHAKE;
     public static ModConfigSpec.BooleanValue DIALOGUE_BRIEF_MODE;
+    public static ModConfigSpec.BooleanValue WEAPON_ART_FOV_SHIFT;
 
 	public static ModConfigSpec.IntValue HUD_LOCATION;
 	public static ModConfigSpec.BooleanValue SHOW_BLOOD_VOLUME_HUD;
@@ -94,6 +95,10 @@ public class HemoClientConfig {
 	MORPHLING_HUD_MODE = CLIENT_BUILDER
 		.comment("Equipped morphling display: ATTACHED uses a static 32px gripping sprite, LEGACY_ICON uses the item sprite, and OFF hides it.")
 		.defineEnum("morphlingHudMode", MorphlingHudMode.ATTACHED);
+
+	WEAPON_ART_FOV_SHIFT = CLIENT_BUILDER.translation("hemomancy.configuration.weaponArtFovShift")
+		.comment("Let a weapon-art wind-up's slowed step narrow the view, as vanilla does for any slowing. Off holds the view steady while you attack.")
+		.define("weaponArtFovShift", false);
 
 	LASH_CAMERA_DAMPING = CLIENT_BUILDER.translation("hemomancy.configuration.lashCameraDamping")
 		.comment("How much the view is held steady while a lash is swung. 1.0 caps how fast the view may turn so a flick swings the lash and only nudges the view; 0.0 turns the view with the mouse as usual and the lash follows the crosshair.")
@@ -211,6 +216,10 @@ public class HemoClientConfig {
 
 	public static double lashCameraDamping() {
 		return LASH_CAMERA_DAMPING == null ? 1.0D : LASH_CAMERA_DAMPING.get();
+	}
+
+	public static boolean weaponArtFovShift() {
+		return WEAPON_ART_FOV_SHIFT != null && WEAPON_ART_FOV_SHIFT.get();
 	}
 
 	public static boolean dialogueBriefMode() {

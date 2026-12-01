@@ -41,6 +41,8 @@ public class RitesTabState {
 
 	// ── 3D model rotation ────────────────────────────────────────
 	public float riteRotationAngle = 0f;
+	/** The wheel's zoom on the inspector's structure preview; 1 fits it to the preview. */
+	public float previewZoom = 1f;
 	public boolean riteDragging = false;
 	public double riteDragLastX = 0;
 
@@ -52,6 +54,8 @@ public class RitesTabState {
 	// ── Scroll offsets ───────────────────────────────────────────
 	public int riteSidebarScroll = 0;
 	public int riteInfoScroll = 0;
+	/** Hover targets in the inspector's details, rebuilt every frame they are drawn. */
+	public final List<InspectorDetails.Hotspot> inspectorHotspots = new ArrayList<>();
 	public boolean showIchorianSigils = true;
 	public boolean ichorianSigilsExpanded = false;
 	public ResourceLocation selectedIchorianSigilId;

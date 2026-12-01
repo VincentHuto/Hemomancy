@@ -185,8 +185,8 @@ Entities cast through a parallel path:
   `purpose`: `self`, `world`, `making` or `bond`. Working crafts live under `working/`.
 - **Floors and sigils.** These come from the `CardinalRiteFloorLoader` and
   `IchorianSigilLoader` reload listeners. Special floors declare their purpose.
-- **Activation.** `CardinalRiteActivation.tryStart`, reached from the Living Staff, the Sanguine Formation
-  and (for Unstained rites) the blood crafting key, whose packet only delegates (step 11).
+- **Activation.** `CardinalRiteActivation.tryStart`, reached from the Living Staff and the Sanguine Formation
+  (the blood crafting key that reached it for Unstained rites was removed on 2026-11-30).
 - **Running rites.** `ActiveCardinalRite` holds a rite's state, with each kind's own state in
   `PuppeteerTrialState`, `WorkingCraftState`, `StationUpgradeState` and `SuccessionState`.
   `HarbingerCardinalRiteEvents.onLevelTick` runs one shared course and asks the rite's `RiteKind`

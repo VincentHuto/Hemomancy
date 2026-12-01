@@ -394,7 +394,9 @@ public final class RecipeMapCanvas {
 	private void drawControls(GuiGraphics gfx, ProgressScreenContext ctx, int mouseX, int mouseY, int accent,
 			RecipeMapInspectorLayout.IntRect viewport) {
 		gfx.pose().pushPose();
-		gfx.pose().translate(0, 0, 650);
+		// Above the map but under the inspector (z 500), so a panel grown over the map covers them; recent
+		// icons add 150 for item depth and still stay under it.
+		gfx.pose().translate(0, 0, 300);
 		RecipeMapControlsLayout.Result controls = RecipeMapControlsLayout.calculate(viewport);
 		ProgressFilterControlsView.draw(gfx, ctx, controls.degree(), (degreeFilter == null
 				? Component.translatable("screen.hemomancy.recipe_map_canvas.degree_all")
@@ -544,10 +546,6 @@ public final class RecipeMapCanvas {
 			RecipeMapInspectorLayout.IntRect empty = new RecipeMapInspectorLayout.IntRect(
 					ctx.guiLeft() + ctx.guiWidth(), ctx.guiTop(), 0, 0);
 			return new RecipeMapInspectorLayout(full, empty, empty, empty, false, false);
-		}
-		if (selected.kind() == RecipeMapEntry.Kind.CRAFTING) {
-			return RecipeMapInspectorLayout.calculateCrafting(
-					ctx.guiLeft(), ctx.guiTop(), ctx.guiWidth(), ctx.guiHeight(), inspectorExpanded);
 		}
 		return RecipeMapInspectorLayout.calculate(
 				ctx.guiLeft(), ctx.guiTop(), ctx.guiWidth(), ctx.guiHeight(), inspectorExpanded);

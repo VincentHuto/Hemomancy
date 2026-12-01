@@ -8,7 +8,7 @@ Status (2026-11-14): the owner answered every rite row on 2026-11-13 and the ove
 
 A Harbinger Cardinal Rite is a floor, a Cardinal Focus at its centre, lit Iron Braziers carrying the recipe's offering signature, a medium seated in the Focus and a planted Living Staff. `HarbingerCardinalRiteEvents` ticks every rite; `ActiveCardinalRite` persists it; activation validates the floor, degree, offerings and the completion effect's `ACTIVATION` refusal before anything is escrowed; the daemon rises from the staff, anchors fill, the seal, the offering procession and a culmination follow; every ending passes through `CardinalRiteTermination` (`docs/HEMOMANCY_REFERENCE.md` §5.3).
 
-Only the Living Staff starts a Harbinger rite: every recipe names `"focus": "living_staff"`. A Sanguine Formation is a medium and seats in a Focus; its own trigger starts no current rite. Unstained rites start from the blood crafting key.
+Only the Living Staff starts a Harbinger rite: every recipe names `"focus": "living_staff"`. A Sanguine Formation is a medium and seats in a Focus; its own trigger starts no current rite. Unstained rites have no trigger since the blood crafting key was removed (2026-11-30); they wait on the Unstained ritual system.
 
 Timers and edges: an untouched consecration collapses after ten minutes (not a station upgrade's); a caster away or in another dimension for 200 ticks abandons a ceremony, but station upgrades and Working crafts wait for their caster with no limit and hold their escrow; instability's bleed bites only in an ordeal; the wave deck is shuffled unseeded at the seal. Ordeal waves are rows of `CardinalRiteWave`. A rite's completion effect is the `completion_effect` its recipe names.
 

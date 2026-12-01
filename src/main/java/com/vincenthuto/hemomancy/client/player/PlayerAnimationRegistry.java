@@ -46,6 +46,7 @@ public final class PlayerAnimationRegistry {
 			claims("blood_vial_injection", PlayerAnimationRegistry::injection),
 			claims("living_syringe_draw", PlayerAnimationRegistry::syringeDraw),
 			claims("living_torch_breath", PlayerAnimationRegistry::torchBreath),
+			claims("weapon_art", WeaponArtPose::thirdPerson),
 			claims("unstained_weapon_swing", PlayerAnimationRegistry::unstainedSwing),
 			claims("living_weapon_stroke", PlayerAnimationRegistry::livingStroke),
 			claims("animus_moveset", (entity, model, partialTick) ->

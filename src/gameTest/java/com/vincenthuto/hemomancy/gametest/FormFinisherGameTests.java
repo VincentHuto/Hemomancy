@@ -1,5 +1,9 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
+import com.vincenthuto.hemomancy.common.item.TwoHandLock;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtService;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.damage.SchoolDamage;
 import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
@@ -49,6 +53,8 @@ public final class FormFinisherGameTests {
 	private static final String EMPTY = "empty";
 	private static final double BLOOD = 4_000.0D;
 	private static final float EPSILON = 0.01F;
+	/** The Living Axe's unleashed hit price and the Living tools' rolled price (its attack damage is 1: 75 and 25 mL). */
+	private static final double UNLEASHED_PRICE = 75.0D, ROLLED_PRICE = 25.0D;
 
 	private FormFinisherGameTests() {
 	}
@@ -223,34 +229,134 @@ public final class FormFinisherGameTests {
 
 	// ── The Axe: the unleashed swing, and the needles in a needled body are ripped out ──
 
-	@GameTest(template = EMPTY, timeoutTicks = 40)
+	@GameTest(template = EMPTY, timeoutTicks = 160)
 	public static void theAxesUnleashedSwingRipsNeedlesOut(GameTestHelper helper) {
+		clear(helper);
+		CapturedPlayer captured = CapturedPlayer.create(helper);
+		ServerPlayer player = captured.player;
+		ItemStack axe = flick(helper, player, EnumBloodTemper.FERRIC, LivingStaffWeaponFormRules.CONJURE_AXE,
+				ItemInit.living_axe.get());
+		Vindicator needled = body(helper, feet(helper, 9.5D, 7.5D));
+		Vindicator bare = body(helper, feet(helper, 11.5D, 7.5D));
+		aim(player, feet(helper, 10.5D, 7.5D), feet(helper, 10.5D, 10.5D));
+		player.setOnGround(true);
+		for (int i = 0; i < 3; i++) LodgedNeedles.lodge(player, needled, null);
+		SchoolStates.apply(player, bare, SchoolState.LODESTONE, 160);
+		helper.assertTrue(LodgedNeedles.count(needled) == 3 && SchoolStates.has(bare, SchoolState.LODESTONE)
+				&& LodgedNeedles.count(bare) == 0, "the fixture did not lodge three needles and leave bare Lodestone");
+		float[] before = new float[2];
+		helper.startSequence()
+				// A tame chop cuts the front only: neither body at the axe's sides is touched, and the needles stay.
+				.thenExecute(() -> WeaponArtService.press(player))
+				.thenWaitUntil(() -> helper.assertTrue(!WeaponArtService.busy(player), "the tame chop is still playing"))
+				.thenExecute(() -> {
+					helper.assertTrue(LodgedNeedles.count(needled) == 3, "a tame chop ripped needles out");
+					helper.assertTrue(lost(bare, bare.getMaxHealth()) == 0.0F, "a tame chop reached the axe's side");
+					axe.use(player.level(), player, InteractionHand.MAIN_HAND);
+					helper.assertTrue(LivingAxeItem.isUnleashed(axe), "the axe's heavy did not unleash it");
+					before[0] = needled.getHealth();
+					before[1] = bare.getHealth();
+				})
+				.thenWaitUntil(() -> helper.assertTrue(!WeaponArtService.switching(player), "the haft is still stretching"))
+				// The unleashed sweep's wide arc takes both sides.
+				.thenExecute(() -> WeaponArtService.press(player))
+				// Read in the tick the sweep lands: a Blood Loss it rolled can bleed a body only once its brief immunity is over.
+				.thenWaitUntil(() -> helper.assertTrue(lost(bare, before[1]) > 0.0F && lost(needled, before[0]) > 0.0F,
+						"the unleashed sweep has not landed on both bodies"))
+				.thenExecute(() -> {
+					float bareLoss = lost(bare, before[1]);
+					near(helper, lost(needled, before[0]) - bareLoss, LivingAxeRipRules.ripDamage(3), "the rip added");
+					helper.assertTrue(LodgedNeedles.count(needled) == 0, "the rip left needles in the body");
+					helper.assertTrue(SchoolStates.has(needled, SchoolState.LODESTONE), "the rip took the Lodestone as well as the needles");
+					helper.assertTrue(SchoolStates.has(bare, SchoolState.LODESTONE), "the swing lost a bare body its Lodestone");
+					captured.close();
+				})
+				.thenSucceed();
+	}
+
+	// ── The Axe on weapon arts (2026-11-30): its hands follow its state; its guard is still the Temper's ──
+
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void theUnleashedAxeIsTwoHanded(GameTestHelper helper) {
 		clear(helper);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			ItemStack axe = flick(helper, player, EnumBloodTemper.FERRIC, LivingStaffWeaponFormRules.CONJURE_AXE,
 					ItemInit.living_axe.get());
-			Vindicator needled = body(helper, feet(helper, 9.5D, 7.5D));
-			Vindicator bare = body(helper, feet(helper, 11.5D, 7.5D));
+			helper.assertTrue(!TwoHandLock.locked(player), "the tame axe took both hands");
+			axe.use(player.level(), player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(TwoHandLock.locked(player), "the unleashed axe left a hand free");
+			helper.assertTrue(WeaponArtService.switching(player), "unleashing had no lockout while the haft stretched");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void theAxesSneakUseStillRaisesTheTempersGuard(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
+			ServerPlayer player = captured.player;
+			ItemStack axe = flick(helper, player, EnumBloodTemper.FERRIC, LivingStaffWeaponFormRules.CONJURE_AXE,
+					ItemInit.living_axe.get());
+			player.setShiftKeyDown(true);
+			axe.use(player.level(), player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(FormGuard.channelling(player), "sneak and use with the axe did not raise the Temper's guard");
+			helper.assertTrue(!LivingAxeItem.isUnleashed(axe), "the guard's press also unleashed the axe");
+			player.stopUsingItem();
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * An unleashed sweep through two bodies pays the Axe's price once: its unleashed hit's 75 mL, and at most the Living
+	 * tools' 25 mL roll, never once per body (the roll is the level's, so the bound holds on every run).
+	 */
+	@GameTest(template = EMPTY, timeoutTicks = 120)
+	public static void anUnleashedSweepPaysOncePerMove(GameTestHelper helper) {
+		clear(helper);
+		CapturedPlayer captured = CapturedPlayer.create(helper);
+		ServerPlayer player = captured.player;
+		ItemStack axe = flick(helper, player, EnumBloodTemper.FERRIC, LivingStaffWeaponFormRules.CONJURE_AXE,
+				ItemInit.living_axe.get());
+		axe.use(player.level(), player, InteractionHand.MAIN_HAND);
+		Vindicator one = body(helper, feet(helper, 9.5D, 7.5D));
+		Vindicator two = body(helper, feet(helper, 11.5D, 7.5D));
+		aim(player, feet(helper, 10.5D, 7.5D), feet(helper, 10.5D, 10.5D));
+		double[] blood = new double[1];
+		helper.startSequence()
+				.thenWaitUntil(() -> helper.assertTrue(!WeaponArtService.switching(player), "the haft is still stretching"))
+				.thenExecute(() -> {
+					blood[0] = HemoCapabilityAccess.getBloodVolume(player).getBloodVolume();
+					WeaponArtService.press(player);
+				})
+				.thenWaitUntil(() -> helper.assertTrue(one.getHealth() < one.getMaxHealth() && two.getHealth() < two.getMaxHealth(),
+						"the sweep has not landed on both bodies"))
+				.thenExecute(() -> {
+					double spent = blood[0] - HemoCapabilityAccess.getBloodVolume(player).getBloodVolume();
+					helper.assertTrue(spent >= UNLEASHED_PRICE - EPSILON, "the unleashed sweep cost " + spent + " mL, under its price");
+					helper.assertTrue(spent <= UNLEASHED_PRICE + ROLLED_PRICE + EPSILON,
+							"a sweep through two bodies cost " + spent + " mL, more than one move's price");
+					captured.close();
+				})
+				.thenSucceed();
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void miningWithTheAxeHurtsNobody(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
+			ServerPlayer player = captured.player;
+			ItemStack axe = flick(helper, player, EnumBloodTemper.FERRIC, LivingStaffWeaponFormRules.CONJURE_AXE,
+					ItemInit.living_axe.get());
+			axe.use(player.level(), player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(LivingAxeItem.isUnleashed(axe), "the axe did not unleash");
+			Vindicator near = body(helper, feet(helper, 11.5D, 7.5D));
 			aim(player, feet(helper, 10.5D, 7.5D), feet(helper, 10.5D, 10.5D));
 			player.setOnGround(true);
-			for (int i = 0; i < 3; i++) LodgedNeedles.lodge(player, needled, null);
-			SchoolStates.apply(player, bare, SchoolState.LODESTONE, 160);
-			helper.assertTrue(LodgedNeedles.count(needled) == 3 && SchoolStates.has(bare, SchoolState.LODESTONE)
-					&& LodgedNeedles.count(bare) == 0, "the fixture did not lodge three needles and leave bare Lodestone");
-			// A tame swing hits nothing round the axe and leaves the needles.
+			float health = near.getHealth();
+			// The swing a mining stroke sends: it used to hurt everything within three blocks while unleashed.
 			axe.getItem().onEntitySwing(axe, player);
-			helper.assertTrue(LodgedNeedles.count(needled) == 3, "a tame swing ripped needles out");
-			axe.use(player.level(), player, InteractionHand.MAIN_HAND);
-			helper.assertTrue(LivingAxeItem.isUnleashed(axe), "the axe's heavy did not unleash it");
-			float needledBefore = needled.getHealth(), bareBefore = bare.getHealth();
-			axe.getItem().onEntitySwing(axe, player);
-			float bareLoss = lost(bare, bareBefore);
-			helper.assertTrue(bareLoss > 0.0F, "the unleashed swing missed the bare body");
-			near(helper, lost(needled, needledBefore) - bareLoss, LivingAxeRipRules.ripDamage(3), "the rip added");
-			helper.assertTrue(LodgedNeedles.count(needled) == 0, "the rip left needles in the body");
-			helper.assertTrue(SchoolStates.has(needled, SchoolState.LODESTONE), "the rip took the Lodestone as well as the needles");
-			helper.assertTrue(SchoolStates.has(bare, SchoolState.LODESTONE), "the swing lost a bare body its Lodestone");
+			helper.assertTrue(near.getHealth() == health, "a mining swing hurt a body beside the axe");
 		}
 		helper.succeed();
 	}

@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": { "count": 1, "id": "hemomancy:peoples_steeple" },
+    "title": { "translate": "advancements.hemomancy.peoples_steeple.title" },
+    "description": { "translate": "advancements.hemomancy.peoples_steeple.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "parent": "hemomancy:hemomancy/unstained",
+  "criteria": {
+    "holds_the_steeple": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "hemomancy:peoples_steeple" } ] }
+    }
+  },
+  "requirements": [["holds_the_steeple"]]
+}

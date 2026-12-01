@@ -72,7 +72,7 @@ public class PacketHandler {
     // 65: blood moveset stage 3, batch A appended ManipulationVisuals forms and the SEAR strand accent (sent by ordinal).
     // 66: blood moveset stage 3, batch B added DeadPledgeSyncPacket and GravewalkPacket and appended ManipulationVisuals
     // forms (Ductilis, Lux, Mortem, Tenebris).
-    public static final String PROTOCOL_VERSION = "75";
+    public static final String PROTOCOL_VERSION = "77";
 
     // ─────────────────────────────────────────────────────────────────────────
     // ─────────────────────────────────────────────────────────────────────────
@@ -127,7 +127,6 @@ public class PacketHandler {
         net.playToServer(PossessionActionPacket.TYPE, PossessionActionPacket.STREAM_CODEC, PossessionActionPacket::handle);
         net.playToServer(PossessionSkipPacket.TYPE, PossessionSkipPacket.STREAM_CODEC, PossessionSkipPacket::handle);
         net.playToClient(PossessionScenePacket.TYPE, PossessionScenePacket.STREAM_CODEC, ClientPayloadHandlers::dispatch);
-        net.playToServer(BurnSporeLoadKeyPacket.TYPE, BurnSporeLoadKeyPacket.STREAM_CODEC, BurnSporeLoadKeyPacket::handle);
         net.playToServer(com.vincenthuto.hemomancy.common.network.succession.ResidentsRequestPacket.TYPE,
                 com.vincenthuto.hemomancy.common.network.succession.ResidentsRequestPacket.STREAM_CODEC,
                 com.vincenthuto.hemomancy.common.network.succession.ResidentsRequestPacket::handle);
@@ -263,6 +262,15 @@ public class PacketHandler {
         net.playToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.StrandSnapPacket.TYPE,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.StrandSnapPacket.STREAM_CODEC,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.StrandSnapPacket::handle);
+        net.playToServer(com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtPressPacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtPressPacket.STREAM_CODEC,
+                com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtPressPacket::handle);
+        net.playToServer(com.vincenthuto.hemomancy.common.network.weaponart.WeaponStateTogglePacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.weaponart.WeaponStateTogglePacket.STREAM_CODEC,
+                com.vincenthuto.hemomancy.common.network.weaponart.WeaponStateTogglePacket::handle);
+        net.playToClient(com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtCuePacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtCuePacket.STREAM_CODEC,
+                ClientPayloadHandlers::dispatch);
         net.playToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.LashTapPacket.TYPE,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.LashTapPacket.STREAM_CODEC,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.LashTapPacket::handle);
@@ -324,8 +332,6 @@ public class PacketHandler {
                 PacketSpawnVeinSpiderCourier.STREAM_CODEC, ClientPayloadHandlers::dispatch);
 
         // ── Key-bind packets ──────────────────────────────────────────────────
-        net.playToServer(BloodFormationKeyPressPacket.TYPE, BloodFormationKeyPressPacket.STREAM_CODEC, BloodFormationKeyPressPacket::handle);
-        net.playToServer(BloodCraftingKeyPressPacket.TYPE, BloodCraftingKeyPressPacket.STREAM_CODEC, BloodCraftingKeyPressPacket::handle);
         net.playToServer(ActivateArmorSetAbilityC2SPacket.TYPE, ActivateArmorSetAbilityC2SPacket.STREAM_CODEC,
                 ActivateArmorSetAbilityC2SPacket::handle);
         net.playToServer(ToggleCleatsPacket.TYPE, ToggleCleatsPacket.STREAM_CODEC, ToggleCleatsPacket::handle);

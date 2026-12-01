@@ -107,6 +107,16 @@ public class EntityInit {
                             .updateInterval(4)
                             .build(Hemomancy.rloc("hydra_rising_head").toString()));
 
+    /** A patch of the People's Steeple's cleansing flame left on the ground by a burning heavy blow. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.utility.PurifyingFlameEntity>> purifying_flame =
+            ENTITY_TYPES.register("purifying_flame",
+                    () -> EntityType.Builder.<com.vincenthuto.hemomancy.common.entity.utility.PurifyingFlameEntity>of(
+                                    com.vincenthuto.hemomancy.common.entity.utility.PurifyingFlameEntity::new, MobCategory.MISC)
+                            .sized(1.2F, 0.6F)
+                            .clientTrackingRange(8)
+                            .updateInterval(10)
+                            .build(Hemomancy.rloc("purifying_flame").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<UnsettledIchorEntity>> unsettled_ichor =
             ENTITY_TYPES.register("unsettled_ichor",
                     () -> EntityType.Builder.<UnsettledIchorEntity>of(UnsettledIchorEntity::new, MobCategory.MISC)

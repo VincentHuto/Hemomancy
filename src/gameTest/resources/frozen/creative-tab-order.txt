@@ -870,6 +870,7 @@ hemomancy:spawn_egg_naeglerophaeon
 hemomancy:spawn_egg_choir_keeper
 # hemomancywip
 hemomancy:chamber_of_will_teleporter
+hemomancy:peoples_steeple
 hemomancy:structure_spawner
 hemomancy:structure_scanner
 hemomancy:debug_showcase

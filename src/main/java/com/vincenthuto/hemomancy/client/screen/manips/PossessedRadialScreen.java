@@ -222,6 +222,6 @@ public class PossessedRadialScreen extends Screen {
 			mc.setScreen(null);
 			return;
 		}
-		if (followsKey && menu.isReady() && !KeyMappings.isKeyDown(KeyMappings.openVascCharmMenu)) menu.clickItem();
+		if (followsKey && menu.isReady() && !KeyMappings.isKeyDown(KeyMappings.openRadial)) menu.clickItem();
 	}
 }

@@ -95,6 +95,11 @@ public final class ClientBridgeImpl implements ClientBridge {
 	}
 
 	@Override
+	public void predictWeaponArtHeavy(Player player, int heldTicks) {
+		com.vincenthuto.hemomancy.client.player.WeaponArtClientState.predictHeavy(player, heldTicks);
+	}
+
+	@Override
 	public boolean isCrossingLidlessDoor(Player player) {
 		return com.vincenthuto.hemomancy.client.data.LidlessPassageClientState.isCrossing(player);
 	}

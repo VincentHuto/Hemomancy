@@ -54,4 +54,7 @@ public class ParticleInit {
 			() -> new SimpleParticleType(false));
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> lethean_drip = PARTICLE_TYPES.register(
 			"lethean_drip", () -> new SimpleParticleType(false));
+	/** Grey-white ash shed by the People's Steeple's cleansing flame: it tumbles and drifts down. */
+	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> steeple_ash = PARTICLE_TYPES.register(
+			"steeple_ash", () -> new SimpleParticleType(false));
 }

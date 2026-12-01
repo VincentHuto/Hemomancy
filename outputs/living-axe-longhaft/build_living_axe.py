@@ -46,6 +46,12 @@ def noise(*k):
 cubes = []  # dicts: name, group, from, to, mat
 
 
+# The tame axe's living haft draws in to TAME_HAFT of its 16 px and the head rides down with it; unleashing stretches
+# it back out over UNLEASH_TICKS with a small recoil. Read by tools/model_export/living_axe.py.
+TAME_HAFT, UNLEASH_TICKS = 3, 10
+RING_Y = [20, 24, 28]
+
+
 def cube(name, group, frm, to, mat):
     size = [b - a for a, b in zip(frm, to)]
     assert all(abs(s - round(s)) < 1e-9 and s >= 1 for s in size), (name, size)
@@ -58,6 +64,9 @@ cube("Heel ferrule", "Haft", (-1.5, 1, -1.5), (1.5, 3, 1.5), "iron")
 cube("Rear grip", "Grips", (-1, 3, -1), (1, 15, 1), "wrap")
 cube("Rear grip binding", "Grips", (-1.5, 15, -1.5), (1.5, 16, 1.5), "bone")
 cube("Living haft", "Haft", (-1, 16, -1), (1, 32, 1), "flesh")
+# Bone rings sunk in the living haft: drawn tame they shrink back inside it; unleashed they part along the stretched sinew.
+for _k, _y in enumerate(RING_Y):
+    cube(f"Bone ring {_k}", "Bone rings", (-1.5, _y, -1.5), (1.5, _y + 1, 1.5), "bone")
 cube("Forward grip lower binding", "Grips", (-1.5, 32, -1.5), (1.5, 33, 1.5), "bone")
 cube("Forward grip", "Grips", (-1, 33, -1), (1, 43, 1), "wrap")
 cube("Forward grip upper binding", "Grips", (-1.5, 43, -1.5), (1.5, 44, 1.5), "bone")
@@ -315,9 +324,54 @@ def uid(*k):
     return str(uuid.uuid5(NS, "/".join(map(str, k))))
 
 
-GROUP_ORDER = ["Haft", "Grips", "Head socket", "Bearded blade", "Back beak"]
+GROUP_ORDER = ["Haft", "Grips", "Head socket", "Bearded blade", "Back beak", "Bone rings"]
 GROUP_ORIGIN = {"Haft": [0, 0, 0], "Grips": [0, 0, 0], "Head socket": [0, 56, 0],
-                "Bearded blade": [1.5, 56, 0], "Back beak": [-1.5, 56, 0]}
+                "Bearded blade": [1.5, 56, 0], "Back beak": [-1.5, 56, 0], "Bone rings": [0, 24, 0]}
+# Bones for the unleash animation: the rear assembly stays in the hand, the haft stretches from its foot, the rest rides.
+REAR = {"Heel point", "Heel ferrule", "Rear grip", "Rear grip binding"}
+BONES = ["Rear assembly", "Living haft", "Bone rings", "Upper"]
+BONE_ORIGIN = {"Rear assembly": [0, 9, 0], "Living haft": [0, 16, 0], "Bone rings": [0, 16, 0], "Upper": [0, 32, 0]}
+
+
+def bone_of(cb):
+    if cb["name"] in REAR:
+        return "Rear assembly"
+    if cb["name"] == "Living haft":
+        return "Living haft"
+    if cb["group"] == "Bone rings":
+        return "Bone rings"
+    return "Upper"
+
+
+def keyframe(channel, time, x, y, z):
+    return {"channel": channel, "data_points": [{"x": f"{x:g}", "y": f"{y:g}", "z": f"{z:g}"}],
+            "uuid": uid("key", channel, time, x, y, z), "time": round(time, 4), "color": -1,
+            "interpolation": "catmullrom"}
+
+
+def axe_frames(direction):
+    """(tick, haft scale, upper drop, ring drops, ring scale): unleash stretches out with a recoil; rest draws back."""
+    s0 = TAME_HAFT / 16
+    drop = 16 - TAME_HAFT
+    rows = [(0, s0, -drop, .6), (4, .55, -drop * .5, .8), (8, 1.06, 1, 1.05), (UNLEASH_TICKS, 1, 0, 1)]
+    if direction == "rest":
+        rows = [(UNLEASH_TICKS - t, *rest) for t, *rest in reversed(rows)]
+    return rows
+
+
+def axe_animation(name, direction):
+    bone = {b: uid("bone", b) for b in BONES}
+    animators = {
+        bone["Living haft"]: {"name": "Living haft", "type": "bone", "keyframes": [
+            keyframe("scale", t / 20, 1, sc, 1) for t, sc, *_ in axe_frames(direction)]},
+        bone["Upper"]: {"name": "Upper", "type": "bone", "keyframes": [
+            keyframe("position", t / 20, 0, dy, 0) for t, _, dy, _ in axe_frames(direction)]},
+        bone["Bone rings"]: {"name": "Bone rings", "type": "bone", "keyframes": [
+            keyframe("scale", t / 20, rs, max(sc, .2), rs) for t, sc, _, rs in axe_frames(direction)]},
+    }
+    return {"uuid": uid("animation", name), "name": name, "loop": "once", "override": False,
+            "length": UNLEASH_TICKS / 20, "snapping": 20, "selected": False, "anim_time_update": "",
+            "blend_weight": "", "start_delay": "", "loop_delay": "", "animators": animators}
 
 
 def bb_faces(cb):
@@ -343,22 +397,23 @@ def project(png_bytes):
             "faces": bb_faces(cb), "type": "cube", "uuid": uid("cube", cb["name"]),
         })
     groups, outliner = [], []
-    for gi, g in enumerate(GROUP_ORDER):
-        gid = uid("group", g)
+    for bi, b in enumerate(BONES):
+        bid = uid("bone", b)
         groups.append({
-            "name": g, "uuid": gid, "export": True, "locked": False, "scope": 0, "selected": False,
-            "visibility": True, "origin": GROUP_ORIGIN[g], "rotation": [0, 0, 0], "color": gi,
+            "name": b, "uuid": bid, "export": True, "locked": False, "scope": 0, "selected": False,
+            "visibility": True, "origin": BONE_ORIGIN[b], "rotation": [0, 0, 0], "color": bi,
             "children": [], "reset": False, "shade": True, "mirror_uv": False, "autouv": 0,
             "isOpen": False, "primary_selected": False,
         })
-        outliner.append({"uuid": gid, "isOpen": False,
-                         "children": [uid("cube", cb["name"]) for cb in cubes if cb["group"] == g]})
+        outliner.append({"uuid": bid, "isOpen": True,
+                         "children": [uid("cube", cb["name"]) for cb in cubes if bone_of(cb) == b]})
     return {
         "meta": {"format_version": "5.0", "model_format": "modded_entity", "box_uv": True},
         "name": "Living Axe", "model_identifier": "LivingAxe",
         "modded_entity_version": "1.17", "modded_entity_flip_y": True,
         "visible_box": [2, 4.5, 2], "resolution": {"width": TEX_W, "height": TEX_H},
         "elements": elements, "groups": groups, "outliner": outliner,
+        "animations": [axe_animation("unleash", "unleash"), axe_animation("rest", "rest")],
         "textures": [{
             "name": "living_axe.png", "relative_path": "living_axe.png", "folder": "", "namespace": "",
             "id": "0", "group": "", "scope": 0, "width": TEX_W, "height": TEX_H,
@@ -450,7 +505,7 @@ def main():
     render(img, 90, 0, 8, OUT / "preview_side.png")
     full = Image.open(OUT / "preview_three_quarter.png")
     full.crop((0, 0, full.width, full.width)).resize((full.width * 2, full.width * 2), Image.NEAREST).save(OUT / "preview_head.png")
-    print(f"{len(cubes)} cubes")
+    print(f"{len(cubes)} cubes, 2 animations")
 
 
 if __name__ == "__main__":

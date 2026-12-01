@@ -344,7 +344,6 @@ src/test/java/com/vincenthuto/hemomancy/architecture/RepositoryTextEncodingTest.
 src/test/java/com/vincenthuto/hemomancy/architecture/RepositoryTextEncodingTest.java,junit,tools/worldgen/mausoleum,tool,exact-dir
 src/test/java/com/vincenthuto/hemomancy/architecture/ResourceLocationStyleGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/Hemomancy.java,java,by-name
 src/test/java/com/vincenthuto/hemomancy/architecture/RiteKindGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/event/BloodStructureTickEvents.java,java,helper
-src/test/java/com/vincenthuto/hemomancy/architecture/RiteKindGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/network/capa/harbinger/BloodCraftingKeyPressPacket.java,java,helper
 src/test/java/com/vincenthuto/hemomancy/architecture/RiteKindGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/CardinalRiteActivation.java,java,helper
 src/test/java/com/vincenthuto/hemomancy/architecture/RiteKindGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/CardinalRiteCompletionEffects.java,java,helper
 src/test/java/com/vincenthuto/hemomancy/architecture/RiteKindGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/rite/harbinger/HarbingerCardinalRiteEvents.java,java,helper
@@ -455,6 +454,7 @@ src/test/java/com/vincenthuto/hemomancy/architecture/VerdigrisPaletteGuardrailTe
 src/test/java/com/vincenthuto/hemomancy/architecture/VerdigrisPaletteGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/event/ConsecrationHandler.java,java,exact
 src/test/java/com/vincenthuto/hemomancy/architecture/VerdigrisPaletteGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/event/ViridSalisTrailHandler.java,java,exact
 src/test/java/com/vincenthuto/hemomancy/architecture/VerdigrisPaletteGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/rite/unstained/UnstainedRiteParticles.java,java,exact
+src/test/java/com/vincenthuto/hemomancy/architecture/WeaponArtGuardrailTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/item/weaponart,java,helper
 src/test/java/com/vincenthuto/hemomancy/architecture/WillEntityClientIsolationTest.java,junit,src/main/java/com/vincenthuto/hemomancy/common/entity/mob/monster/will/WillEntity.java,java,helper
 src/test/java/com/vincenthuto/hemomancy/client/font/AbocipherFontResourceTest.java,junit,src/main/resources,other,exact-dir
 src/test/java/com/vincenthuto/hemomancy/client/font/AbocipherFontResourceTest.java,junit,src/main/resources/assets/hemomancy/font/abocipher.json,resource,base-dir

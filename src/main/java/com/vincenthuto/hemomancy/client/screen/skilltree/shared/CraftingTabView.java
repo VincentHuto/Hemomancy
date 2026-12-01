@@ -49,14 +49,6 @@ public final class CraftingTabView {
 		return currentStack.getHoverName().getString();
 	}
 
-	private static List<FormattedCharSequence> wrappedLines(net.minecraft.client.gui.Font font, String text, int width) {
-		return font.split(Component.literal(text), Math.max(1, width));
-	}
-
-	static String offeringRowText(int count, String itemName) {
-		return " x" + count + "  " + itemName;
-	}
-
 	// ────────────────────────────────────────────────────────────
 	//  Top-level draw call
 	// ────────────────────────────────────────────────────────────
@@ -272,8 +264,7 @@ public final class CraftingTabView {
 		float sizeX = maxX - minX + 1;
 		float sizeY = maxY - minY + 1;
 		float sizeZ = maxZ - minZ + 1;
-		float maxDim = Math.max(sizeX, Math.max(sizeY, sizeZ));
-		float scale  = Math.min(areaW, areaH) / (maxDim * 1.8f);
+		float scale = RecipeMapInspectorLayout.previewScale(areaW, areaH, sizeX, sizeY, sizeZ, state.previewZoom);
 
 		int centerX = areaX + areaW / 2;
 		int centerY = areaY + areaH / 2;
@@ -333,21 +324,23 @@ public final class CraftingTabView {
 			CraftingMapRecipe recipe, RecipeMapInspectorLayout layout, int mouseX, int mouseY) {
 		gfx.pose().pushPose();
 		gfx.pose().translate(0, 0, 500);
-		RecipeMapInspectorView.drawChrome(gfx, ctx, layout, 0xF20A0303, state.tabColor, mouseX, mouseY);
+		state.inspectorHotspots.clear();
+		RecipeMapInspectorView.drawChrome(gfx, ctx, layout, 0xFF0A0303, state.tabColor, mouseX, mouseY);
 		if (!layout.expanded()) {
 			gfx.pose().popPose();
 			return;
 		}
 		RecipeMapInspectorLayout.IntRect preview = layout.previewContent();
 		gfx.enableScissor(preview.left(), preview.top(), preview.right(), preview.bottom());
-		if (recipe != null) drawModel(gfx, state, preview.left(), preview.top(), preview.width() - 18, preview.height(), recipe);
+		if (recipe != null) drawModel(gfx, state, preview.left(), preview.top(), preview.width(), preview.height(), recipe);
 		gfx.disableScissor();
 		RecipeMapInspectorView.drawPreviewControls(gfx, ctx, layout,
 				recipe == null ? 0 : state.craftingMaxLayer, state.craftingVisibleLayer,
 				state.tabColor, mouseX, mouseY);
 		if (recipe != null) {
-			RecipeMapInspectorLayout.IntRect info = layout.info().inset(10, 22, 10, 8);
-			drawInfoPanel(gfx, ctx, state, recipe, info.left(), info.top(), info.width());
+			RecipeMapInspectorLayout.IntRect info = layout.infoContent();
+			drawDetailsColumn(gfx, ctx, state, recipe, info.left(), info.top(), info.width(), info.bottom(),
+					layout.cornerIndent());
 		}
 		gfx.pose().popPose();
 	}
@@ -368,236 +361,113 @@ public final class CraftingTabView {
 	public static void drawInfoPanel(GuiGraphics gfx, ProgressScreenContext ctx,
 									 CraftingTabState state, CraftingMapRecipe recipe,
 									 int panelX, int panelY, int panelW) {
-		int clipTop    = panelY;
-		int clipBottom = ctx.guiTop() + ctx.guiHeight() - 8;
-		int visibleH   = clipBottom - clipTop;
+		drawDetailsColumn(gfx, ctx, state, recipe, panelX, panelY, panelW, ctx.guiTop() + ctx.guiHeight() - 8, 0);
+	}
 
-		int totalH   = measureInfoPanelHeight(ctx.font(), recipe, panelW);
+	/** Draws the craft's details in a column, clipped to {@code clipBottom} and scrolled by the state. */
+	private static void drawDetailsColumn(GuiGraphics gfx, ProgressScreenContext ctx,
+									 CraftingTabState state, CraftingMapRecipe recipe,
+									 int panelX, int panelY, int panelW, int clipBottom, int titleIndent) {
+		int visibleH = clipBottom - panelY;
+		int totalH = details(InspectorDetails.measuring(ctx.font()).cornerIndent(titleIndent, RecipeMapInspectorLayout.CORNER_CLEARANCE), 0, recipe, 0, 0, panelW);
 		int maxScroll = Math.max(0, totalH - visibleH);
 		if (state.craftingInfoScroll > maxScroll) state.craftingInfoScroll = maxScroll;
 
-		gfx.enableScissor(panelX - 2, clipTop, panelX + panelW + 2, clipBottom);
-
-		int y     = panelY - state.craftingInfoScroll;
-		int lineH = 12;
-
-		// Name
-		String name = CraftingTabState.displayName(recipe);
-		for (String line : ScreenDrawUtils.wrapText(ctx.font(), name, panelW)) {
-			gfx.drawString(ctx.font(), Component.literal(line)
-					.withStyle(s -> s.withColor(state.tabColor & 0xFFFFFF).withBold(true)), panelX, y, 0);
-			y += lineH;
-		}
-		y += 4;
-		gfx.fill(panelX, y, panelX + panelW, y + 1, state.separatorColor);
-		y += 6;
-
-		// Blood cost
-		gfx.drawString(ctx.font(), (recipe.isWorking() ? Component.translatable("screen.hemomancy.crafting_tab_view.feed") : Component.translatable("screen.hemomancy.crafting_tab_view.blood_cost")).withStyle(s -> s.withColor(0x888888))
-				.append(HemoText.translatable("screen.hemomancy.crafting_tab_view.ml",
-						(int) recipe.getBloodCost()).withStyle(s -> s.withColor(0xAA4444))),
-				panelX, y, 0);
-		y += lineH + 4;
-
-		if (recipe.isWorking()) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.crafting_tab_view.floor",
-					recipe.floorLabel().copy()
-							.withStyle(s -> s.withColor(0xDDDDDD))).withStyle(s -> s.withColor(0x888888)),
-					panelX, y, 0);
-			y += lineH + 4;
-		}
-
-		// Held item
-		ItemStack heldItem = recipe.getHeldItem();
-		if (heldItem != null && !heldItem.isEmpty()) {
-			gfx.drawString(ctx.font(), (recipe.isWorking() ? Component.translatable("screen.hemomancy.crafting_tab_view.seat_in_the_focus") : Component.translatable("screen.hemomancy.crafting_tab_view.held_item")).withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			gfx.renderItem(heldItem, panelX, y);
-			gfx.renderItemDecorations(ctx.font(), heldItem, panelX, y);
-			List<String> heldLines = ScreenDrawUtils.wrapText(ctx.font(),
-					heldItem.getHoverName().getString(), panelW - 20);
-			for (int li = 0; li < heldLines.size(); li++) {
-				int ix = li == 0 ? panelX + 20 : panelX + 4;
-				gfx.drawString(ctx.font(), Component.literal(heldLines.get(li))
-						.withStyle(s -> s.withColor(0xDDDDDD)), ix, y + 4 + li * lineH, 0);
-			}
-			y += Math.max(20, heldLines.size() * lineH + 4);
-		}
-
-		// Hit block
-		Block hitBlock = recipe.getHitBlock();
-		if (hitBlock != null && hitBlock != Blocks.AIR) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.crafting_tab_view.activate_on").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			ItemStack hitStack = new ItemStack(hitBlock);
-			if (!hitStack.isEmpty()) {
-				gfx.renderItem(hitStack, panelX, y);
-				List<String> hitLines = ScreenDrawUtils.wrapText(ctx.font(),
-						hitStack.getHoverName().getString(), panelW - 20);
-				for (int li = 0; li < hitLines.size(); li++) {
-					int ix = li == 0 ? panelX + 20 : panelX + 4;
-					gfx.drawString(ctx.font(), Component.literal(hitLines.get(li))
-							.withStyle(s -> s.withColor(0xDDDDDD)), ix, y + 4 + li * lineH, 0);
-				}
-				y += Math.max(20, hitLines.size() * lineH + 4);
-			}
-		}
-		y += 4;
-
-		// Result
-		ItemStack result = recipe.getResult();
-		if (result != null && !result.isEmpty()) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.crafting_tab_view.result").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			gfx.renderItem(result, panelX, y);
-			gfx.renderItemDecorations(ctx.font(), result, panelX, y);
-			List<String> resultLines = ScreenDrawUtils.wrapText(ctx.font(),
-					result.getHoverName().getString(), panelW - 20);
-			for (int li = 0; li < resultLines.size(); li++) {
-				int ix = li == 0 ? panelX + 20 : panelX + 4;
-				gfx.drawString(ctx.font(), Component.literal(resultLines.get(li))
-						.withStyle(s -> s.withColor(0xDDDDDD)), ix, y + 4 + li * lineH, 0);
-			}
-			y += Math.max(20, resultLines.size() * lineH + 4);
-		}
-		y += 6;
-
-		// Brazier offerings
-		if (!recipe.getOfferings().isEmpty()) {
-			gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.crafting_tab_view.brazier_offerings").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-			y += lineH;
-			int offeringTextX = panelX + 20;
-			int offeringWrapW = panelW - 24;
-			for (CraftingMapRecipe.Offering offering : recipe.getOfferings()) {
-				List<ItemStack> stacks = List.of(offering.ingredient().getItems());
-				if (stacks.isEmpty()) {
-					continue;
-				}
-				ItemStack display = stacks.get((int) (materialCycleIndex() % stacks.size()));
-				gfx.renderItem(display, panelX + 2, y);
-				List<FormattedCharSequence> offeringLines = wrappedLines(ctx.font(),
-						offeringRowText(offering.count(), display.getHoverName().getString()), offeringWrapW);
-				for (int li = 0; li < offeringLines.size(); li++) {
-					gfx.drawString(ctx.font(), offeringLines.get(li),
-							offeringTextX, y + 4 + li * lineH, 0xAAAAAA);
-				}
-				y += Math.max(18, offeringLines.size() * lineH + 4);
-			}
-			y += 4;
-		}
-
-		// Block materials list
-		if (recipe.getPattern() != null) {
-			List<MultiblockPattern.MaterialCount> materials = recipe.getPattern().getMaterialCounts(false);
-			if (!materials.isEmpty()) {
-				gfx.drawString(ctx.font(), Component.translatable("screen.hemomancy.crafting_tab_view.materials").withStyle(s -> s.withColor(0x888888)), panelX, y, 0);
-				y += lineH;
-				int materialTextX = panelX + 20;
-				int materialWrapW = panelW - 24;
-				long cycleIndex = materialCycleIndex();
-				for (MultiblockPattern.MaterialCount material : materials) {
-					MultiblockPatternKey key = material.key();
-					Block block = key.displayBlock(cycleIndex);
-					if (block == null || block == Blocks.AIR) continue;
-					ItemStack bs = new ItemStack(block);
-					if (!bs.isEmpty()) {
-						gfx.renderItem(bs, panelX + 2, y);
-						String prefix = " x" + material.count() + "  ";
-						List<FormattedCharSequence> matLines = wrappedLines(ctx.font(),
-								prefix + materialLabelFor(key, bs), materialWrapW);
-						for (int li = 0; li < matLines.size(); li++) {
-							gfx.drawString(ctx.font(), matLines.get(li),
-									materialTextX, y + 4 + li * lineH, 0xAAAAAA);
-						}
-						y += Math.max(18, matLines.size() * lineH + 4);
-					}
-				}
-			}
-		}
-
+		state.inspectorHotspots.clear();
+		gfx.enableScissor(panelX - 2, panelY, panelX + panelW + 2, clipBottom);
+		details(InspectorDetails.drawing(gfx, ctx.font(), state.inspectorHotspots, state.separatorColor,
+				panelY, clipBottom).cornerIndent(titleIndent, panelY + RecipeMapInspectorLayout.CORNER_CLEARANCE), state.tabColor, recipe, panelX, panelY - state.craftingInfoScroll, panelW);
 		gfx.disableScissor();
-
-		if (totalH > visibleH) {
-			if (state.craftingInfoScroll > 0)
-				gfx.drawCenteredString(ctx.font(), "\u25B2",
-						panelX + panelW / 2, clipTop, 0xAAFFFFFF);
-			if (state.craftingInfoScroll < maxScroll)
-				gfx.drawCenteredString(ctx.font(), "\u25BC",
-						panelX + panelW / 2, clipBottom - 10, 0xAAFFFFFF);
-		}
+		RecipeMapInspectorView.drawScrollbar(gfx, panelX + panelW + 4, panelY, clipBottom,
+				state.craftingInfoScroll, maxScroll, totalH, state.tabColor);
 	}
 
 	/** Measures the total (un-clipped) height of the crafting info panel. */
 	public static int measureInfoPanelHeight(net.minecraft.client.gui.Font font,
 											  CraftingMapRecipe recipe, int panelW) {
-		int y     = 0;
-		int lineH = 12;
+		return details(InspectorDetails.measuring(font), 0, recipe, 0, 0, panelW);
+	}
 
-		String name = CraftingTabState.displayName(recipe);
-		y += ScreenDrawUtils.wrapText(font, name, panelW).size() * lineH + 4 + 1 + 6;
-		y += lineH + 4; // blood cost
-		if (recipe.isWorking()) y += lineH + 4; // floor
+	/** Height of the craft's details as the recipe-map inspector draws them. */
+	public static int measureInspectorDetails(net.minecraft.client.gui.Font font, CraftingMapRecipe recipe, int width) {
+		return details(InspectorDetails.measuring(font).cornerIndent(RecipeMapInspectorLayout.TITLE_INDENT, RecipeMapInspectorLayout.CORNER_CLEARANCE),
+				0, recipe, 0, 0, width);
+	}
 
-		ItemStack heldItem = recipe.getHeldItem();
-		if (heldItem != null && !heldItem.isEmpty()) {
-			y += lineH;
-			y += Math.max(20, ScreenDrawUtils.wrapText(font,
-					heldItem.getHoverName().getString(), panelW - 20).size() * lineH + 4);
+	/** Draws the tooltip of the slot under the pointer, if any. */
+	public static void renderInspectorTooltip(GuiGraphics gfx, ProgressScreenContext ctx,
+			CraftingTabState state, int mouseX, int mouseY) {
+		InspectorDetails.renderTooltip(gfx, ctx.font(), state.inspectorHotspots, mouseX, mouseY);
+	}
+
+	/**
+	 * The craft's details: title, cost, then the recipe as one labelled row of slots (held item + the block
+	 * it is used on, an arrow to the result) and the offerings and materials as slot grids with counts.
+	 */
+	private static int details(InspectorDetails d, int tabColor, CraftingMapRecipe recipe, int x, int top, int w) {
+		int y = d.title(Component.literal(CraftingTabState.displayName(recipe))
+				.withStyle(s -> s.withColor(tabColor & 0xFFFFFF).withBold(true)), x, top, w, 0xFFFFFFFF);
+		y += 1;
+		y = d.lines((recipe.isWorking()
+				? Component.translatable("screen.hemomancy.crafting_tab_view.feed")
+				: Component.translatable("screen.hemomancy.crafting_tab_view.blood_cost"))
+				.withStyle(s -> s.withColor(0x888888))
+				.append(HemoText.translatable("screen.hemomancy.crafting_tab_view.ml",
+						(int) recipe.getBloodCost()).withStyle(s -> s.withColor(0xCC5555))), x, y, w, 0xFFFFFFFF);
+		if (recipe.isWorking()) {
+			y = d.lines(Component.translatable("screen.hemomancy.crafting_tab_view.floor",
+					recipe.floorLabel().copy().withStyle(s -> s.withColor(0xDDDDDD)))
+					.withStyle(s -> s.withColor(0x888888)), x, y, w, 0xFFFFFFFF);
 		}
+		y = d.rule(x, y, w);
 
+		// The recipe reads as a row (held item + the block it is used on, an arrow to the result), with the
+		// offerings and materials beside it when there is room.
+		List<InspectorDetails.Group> groups = new java.util.ArrayList<>();
+		ItemStack held = recipe.getHeldItem();
+		if (held != null && !held.isEmpty()) {
+			groups.add(new InspectorDetails.Group(Component.translatable(recipe.isWorking()
+					? "screen.hemomancy.crafting_tab_view.slot_focus"
+					: "screen.hemomancy.crafting_tab_view.slot_held_item"), List.of(InspectorDetails.Slot.of(held)), null));
+		}
 		Block hitBlock = recipe.getHitBlock();
-		if (hitBlock != null && hitBlock != Blocks.AIR) {
-			y += lineH;
-			ItemStack hitStack = new ItemStack(hitBlock);
-			if (!hitStack.isEmpty()) {
-				y += Math.max(20, ScreenDrawUtils.wrapText(font,
-						hitStack.getHoverName().getString(), panelW - 20).size() * lineH + 4);
-			}
+		ItemStack hit = hitBlock == null || hitBlock == Blocks.AIR ? ItemStack.EMPTY : new ItemStack(hitBlock);
+		if (!hit.isEmpty()) {
+			groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.crafting_tab_view.slot_hit_block"),
+					List.of(InspectorDetails.Slot.of(hit)), "+"));
 		}
-		y += 4;
-
 		ItemStack result = recipe.getResult();
 		if (result != null && !result.isEmpty()) {
-			y += lineH;
-			y += Math.max(20, ScreenDrawUtils.wrapText(font,
-					result.getHoverName().getString(), panelW - 20).size() * lineH + 4);
-		}
-		y += 6;
-		if (!recipe.getOfferings().isEmpty()) {
-			y += lineH;
-			int offeringWrapW = panelW - 24;
-			for (CraftingMapRecipe.Offering offering : recipe.getOfferings()) {
-				List<ItemStack> stacks = List.of(offering.ingredient().getItems());
-				if (stacks.isEmpty()) {
-					continue;
-				}
-				ItemStack display = stacks.get((int) (materialCycleIndex() % stacks.size()));
-				y += Math.max(18, wrappedLines(font,
-						offeringRowText(offering.count(), display.getHoverName().getString()), offeringWrapW).size() * lineH + 4);
-			}
-			y += 4;
+			groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.crafting_tab_view.slot_result"),
+					List.of(InspectorDetails.Slot.of(result)), groups.isEmpty() ? null : "→"));
 		}
 
+		long cycleIndex = materialCycleIndex();
+		List<InspectorDetails.Slot> offerings = new java.util.ArrayList<>();
+		for (CraftingMapRecipe.Offering offering : recipe.getOfferings()) {
+			List<ItemStack> stacks = List.of(offering.ingredient().getItems());
+			if (stacks.isEmpty()) continue;
+			ItemStack display = stacks.get((int) (cycleIndex % stacks.size()));
+			offerings.add(new InspectorDetails.Slot(display, offering.count(), display.getHoverName()));
+		}
+		groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.crafting_tab_view.slot_offerings"),
+				offerings, null));
+
+		List<InspectorDetails.Slot> materials = new java.util.ArrayList<>();
 		if (recipe.getPattern() != null) {
-			List<MultiblockPattern.MaterialCount> materials = recipe.getPattern().getMaterialCounts(false);
-			if (!materials.isEmpty()) {
-				y += lineH;
-				int materialWrapW = panelW - 24;
-				long cycleIndex = materialCycleIndex();
-				for (MultiblockPattern.MaterialCount material : materials) {
-					MultiblockPatternKey key = material.key();
-					Block block = key.displayBlock(cycleIndex);
-					if (block == null || block == Blocks.AIR) continue;
-					ItemStack bs = new ItemStack(block);
-					if (!bs.isEmpty()) {
-						String prefix = " x" + material.count() + "  ";
-						y += Math.max(18, wrappedLines(font,
-								prefix + materialLabelFor(key, bs), materialWrapW).size() * lineH + 4);
-					}
-				}
+			for (MultiblockPattern.MaterialCount material : recipe.getPattern().getMaterialCounts(false)) {
+				MultiblockPatternKey key = material.key();
+				Block block = key.displayBlock(cycleIndex);
+				if (block == null || block == Blocks.AIR) continue;
+				ItemStack bs = new ItemStack(block);
+				if (bs.isEmpty()) continue;
+				materials.add(new InspectorDetails.Slot(bs, material.count(), Component.literal(materialLabelFor(key, bs))));
 			}
 		}
-		return y;
+		groups.add(new InspectorDetails.Group(Component.translatable("screen.hemomancy.crafting_tab_view.slot_materials"),
+				materials, null));
+		y = d.groups(groups, x, y, w);
+		return y - top;
 	}
 
 	// ────────────────────────────────────────────────────────────

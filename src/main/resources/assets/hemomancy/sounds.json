@@ -1394,5 +1394,14 @@
   "ui.hud.heartbeat": {"subtitle": "subtitle.hemomancy.ui.hud.heartbeat", "sounds": [{"name": "hemomancy:ui/hud/heartbeat1", "volume": 0.5}]},
   "vein.travel.eject": {"subtitle": "subtitle.hemomancy.vein.travel.eject", "sounds": [{"name": "hemomancy:vein/travel/eject1", "volume": 0.85}]},
   "vein.travel.open": {"subtitle": "subtitle.hemomancy.vein.travel.open", "sounds": [{"name": "hemomancy:vein/travel/open1", "volume": 0.85}]},
-  "progression.blood_awaken": {"subtitle": "subtitle.hemomancy.progression.blood_awaken", "sounds": [{"name": "hemomancy:progression/blood_awaken1", "volume": 0.85}]}
+  "progression.blood_awaken": {"subtitle": "subtitle.hemomancy.progression.blood_awaken", "sounds": [{"name": "hemomancy:progression/blood_awaken1", "volume": 0.85}]},
+  "item.peoples_steeple.extend": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.extend", "sounds": [{"name": "hemomancy:peoples_steeple/extend1", "volume": 0.85}]},
+  "item.peoples_steeple.retract": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.retract", "sounds": [{"name": "hemomancy:peoples_steeple/retract1", "volume": 0.85}]},
+  "item.peoples_steeple.swing_heavy": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.swing_heavy", "sounds": [{"name": "hemomancy:peoples_steeple/swing_heavy1", "volume": 0.85}, {"name": "hemomancy:peoples_steeple/swing_heavy2", "volume": 0.85}]},
+  "item.peoples_steeple.poke": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.poke", "sounds": [{"name": "hemomancy:peoples_steeple/poke1", "volume": 0.8}, {"name": "hemomancy:peoples_steeple/poke2", "volume": 0.8}]},
+  "item.peoples_steeple.ignite": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.ignite", "sounds": [{"name": "hemomancy:peoples_steeple/ignite1", "volume": 0.9}]},
+  "item.peoples_steeple.flame": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.flame", "sounds": [{"name": "hemomancy:peoples_steeple/flame_loop1", "volume": 0.45}]},
+  "item.peoples_steeple.burst": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.burst", "sounds": [{"name": "hemomancy:peoples_steeple/burst1", "volume": 0.85}]},
+  "item.living_axe.haft_stretch": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_axe.haft_stretch", "sounds": [{"name": "hemomancy:living_axe/haft_stretch1", "volume": 0.8}]},
+  "item.living_axe.haft_draw": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_axe.haft_draw", "sounds": [{"name": "hemomancy:living_axe/haft_draw1", "volume": 0.8}]}
 }

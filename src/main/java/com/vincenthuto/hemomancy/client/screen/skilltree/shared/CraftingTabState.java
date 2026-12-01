@@ -39,6 +39,8 @@ public class CraftingTabState {
 
 	// ── 3D model rotation ────────────────────────────────────────
 	public float craftingRotationAngle = 0f;
+	/** The wheel's zoom on the inspector's structure preview; 1 fits it to the preview. */
+	public float previewZoom = 1f;
 	public boolean craftingDragging = false;
 	public double craftingDragLastX = 0;
 
@@ -50,6 +52,8 @@ public class CraftingTabState {
 	// ── Scroll offsets ───────────────────────────────────────────
 	public int craftingSidebarScroll = 0;
 	public int craftingInfoScroll = 0;
+	/** Hover targets in the inspector's details, rebuilt every frame they are drawn. */
+	public final List<InspectorDetails.Hotspot> inspectorHotspots = new ArrayList<>();
 
 	// ── Theme / behaviour flags ───────────────────────────────────
 	/** Accent colour used for borders, header text, layer buttons, and accents (default: Harbinger red). */

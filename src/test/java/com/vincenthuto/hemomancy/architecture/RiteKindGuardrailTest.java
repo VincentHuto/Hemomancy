@@ -130,19 +130,6 @@ class RiteKindGuardrailTest {
 	}
 
 	@Test
-	void theBloodCraftingKeyOnlyDelegates() {
-		String handle = SourceAssertions.methodBody(SourceAssertions.readMainJava(
-				"common/network/capa/harbinger/BloodCraftingKeyPressPacket.java"), "public static void handle(");
-		SourceAssertions.assertContains("structures are crafted by BloodStructureCrafting", handle,
-				"BloodStructureCrafting.tryCraft(");
-		SourceAssertions.assertContains("rites are started by CardinalRiteActivation", handle, "CardinalRiteActivation.tryStart(");
-		for (String gameplay : List.of("CardinalRiteSavedData", "BloodAccounting", "RecipeDegreeGates",
-				"PendingBloodCraftManager")) {
-			SourceAssertions.assertNotContains("the key packet keeps no gameplay: " + gameplay, handle, gameplay);
-		}
-	}
-
-	@Test
 	void riteCompletionIsCalledNotReflected() throws IOException {
 		try (Stream<Path> files = Files.walk(RepoPaths.GAMETEST_JAVA)) {
 			for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {

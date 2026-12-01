@@ -20,6 +20,8 @@ public final class ParticleProviderRegistrar {
 	public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
 		event.registerSpriteSet(ParticleInit.abocipher.get(), AbocipherParticleFactory::new);
 		event.registerSpriteSet(ParticleInit.lethean_drip.get(), LetheanDripParticle.Provider::new);
+		event.registerSpriteSet(ParticleInit.steeple_ash.get(),
+				com.vincenthuto.hemomancy.client.particle.SteepleAshParticle.Provider::new);
 		event.registerSpriteSet(ParticleInit.blood_avatar_hit.get(), BloodAvatarHitParticleFactory::new);
 		event.registerSpriteSet(ParticleInit.hit_glow.get(), HitGlowParticleFactory::new);
 		event.registerSpriteSet(ParticleInit.will_absorption_glow.get(), WillAbsorptionGlowParticleFactory::new);

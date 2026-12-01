@@ -2,8 +2,10 @@ package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.PendingDelivery;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.livingstaff.ILivingStaffProgress;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.livingstaff.SeatedStaffReturns;
 import com.vincenthuto.hemomancy.common.init.DataComponentInit;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.menu.tile.functional.StaffCradleMenu;
 import com.vincenthuto.hemomancy.common.rite.ActiveCardinalRite;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteSavedData;
@@ -11,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -20,7 +23,7 @@ import java.util.List;
  * The Living Staff's fitting (the Staff Cradle, 2026-11-27): one Living Staff Fitting seated on the Staff's head, stored
  * on the Staff itself as the {@code hemomancy:staff_fitting} component. The Staff's model reads it from the stack, so
  * the look travels with the Staff through its weapon forms (which keep the Staff inside them), a rite's Focus and the
- * conjured Staff. A fitting stays cosmetic: nothing else reads it.
+ * conjured Staff; a dispelled Staff leaves it with the player for the next conjure. A fitting stays cosmetic: nothing else reads it.
  */
 public final class LivingStaffFittingHelper {
 	public static final int WORN_VOW_VISUAL = 9;
@@ -100,12 +103,35 @@ public final class LivingStaffFittingHelper {
 	}
 
 	/**
+	 * A Staff about to be dispelled leaves its fitting with the player (the Living Staff progress attachment), since the
+	 * dispelled stack is gone. Anything else dispelled leaves nothing.
+	 */
+	public static void keepOnDispel(ServerPlayer player, ItemStack staff) {
+		if (player == null || staff == null || !staff.is(ItemInit.living_staff.get())) return;
+		Item fitting = fittingItem(staff);
+		if (fitting instanceof LivingStaffFittingItem) {
+			HemoCapabilityAccess.getLivingStaffProgress(player).setDispelledFitting(fitting);
+		}
+	}
+
+	/** A freshly conjured Staff takes back the fitting its dispelled one left with the player, once. */
+	public static void restoreOnConjure(Player player, ItemStack staff) {
+		if (player == null || player.level().isClientSide || staff == null || !staff.is(ItemInit.living_staff.get())) return;
+		ILivingStaffProgress progress = HemoCapabilityAccess.getLivingStaffProgress(player);
+		Item fitting = progress.getDispelledFitting();
+		if (fitting == null) return;
+		if (fitting instanceof LivingStaffFittingItem && fittingItem(staff) == null) fit(staff, new ItemStack(fitting));
+		progress.setDispelledFitting(null);
+	}
+
+	/**
 	 * Whether {@code fitting} is seated on the player's Staff wherever that Staff is: anywhere in the inventory, inside a
-	 * weapon form they hold, seated in the Staff Cradle whose menu they have open, owed back from a Cradle, or planted in
+	 * weapon form they hold, kept from a dispelled Staff, seated in the Staff Cradle whose menu they have open, owed back from a Cradle, or planted in
 	 * a rite's Focus. Lets a reissue check count a fitting the player has already put on.
 	 */
 	public static boolean carriesFitted(ServerPlayer player, Item fitting) {
 		if (player == null || fitting == null) return false;
+		if (HemoCapabilityAccess.getLivingStaffProgress(player).getDispelledFitting() == fitting) return true;
 		HolderLookup.Provider registries = player.registryAccess();
 		for (ItemStack stack : player.getInventory().items) if (fittedWith(stack, fitting, registries)) return true;
 		for (ItemStack stack : player.getInventory().offhand) if (fittedWith(stack, fitting, registries)) return true;

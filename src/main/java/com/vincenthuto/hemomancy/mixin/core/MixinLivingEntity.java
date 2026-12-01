@@ -4,14 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vincenthuto.hemomancy.mixin.util.MixinHooks;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingAxeItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBaghnakhItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingBladeItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingFlailItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSickleItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSickleMode;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingTorchItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.SanguisLanceaItem;
 import com.vincenthuto.hemomancy.common.item.unstained.tool.AnnettasSanguisLanceaItem;
 import com.vincenthuto.hemomancy.common.item.unstained.tool.AbsolutionDaggerItem;
@@ -63,14 +55,9 @@ public abstract class MixinLivingEntity extends Entity {
 	private static int hemomancy$weaponSwingTicks(ItemStack stack) {
 		Item item = stack.getItem();
 		if (item instanceof UnstainedWarhammerItem) return 22;
-		if (item instanceof LivingAxeItem) return 20;
-		if (item instanceof LivingFlailItem) return 18;
 		if (item instanceof SilthmereGlaiveItem) return 16;
-		if (item instanceof LivingSickleItem) return LivingSickleItem.mode(stack) == LivingSickleMode.BLOOD_HOOK ? 14 : 9;
 		if (item instanceof SanguisLanceaItem || item instanceof AnnettasSanguisLanceaItem) return 12;
-		if (item instanceof LivingBladeItem || item instanceof LivingSpearItem || item instanceof LivingTorchItem) return 10;
 		if (item instanceof AbsolutionDaggerItem) return 9;
-		if (item instanceof LivingBaghnakhItem) return 7;
 		return 6;
 	}
 

@@ -271,6 +271,7 @@ public final class TransientServerStateEvents {
 		com.vincenthuto.hemomancy.common.encounter.ChamberOfWillManager.clearSessionState();
 		com.vincenthuto.hemomancy.common.rite.harbinger.CardinalRiteSync.clearSessionState();
 		com.vincenthuto.hemomancy.common.manipulation.saint.CanonGiftState.clearSessionState();
+		com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtSessions.clearSessionState();
 	}
 
 	/** Ends one player's session state. Teardowns that cancel, restore or move something run before plain removals. */
@@ -278,6 +279,7 @@ public final class TransientServerStateEvents {
 		if (player instanceof ServerPlayer serverPlayer) {
 			com.vincenthuto.hemomancy.common.entity.npc.dialogue.OfferedDialogues.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.util.ServerboundRateLimiter.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtSessions.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.damage.SchoolSwitches.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationDiagnosticsSync.logout(serverPlayer);

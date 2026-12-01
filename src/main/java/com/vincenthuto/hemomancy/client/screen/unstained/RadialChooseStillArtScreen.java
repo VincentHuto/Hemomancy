@@ -162,7 +162,7 @@ public class RadialChooseStillArtScreen extends Screen {
 		if (!menu.isReady()) {
 			return;
 		}
-		if (!KeyMappings.isKeyDown(KeyMappings.selectStillArt)) {
+		if (!KeyMappings.isKeyDown(KeyMappings.openRadial)) {
 			processClick();
 		}
 	}

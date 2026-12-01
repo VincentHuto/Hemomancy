@@ -1,0 +1,8979 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "Living Staff - Crimson Vestment",
+  "model_identifier": "living_staff_crimson_vestment",
+  "modded_entity_version": "1.17",
+  "modded_entity_flip_y": true,
+  "visible_box": [
+    2.5,
+    6,
+    1.8
+  ],
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "from": [
+        -0.5,
+        -0.19,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        0.81,
+        0.5
+      ],
+      "origin": [
+        0,
+        0.31,
+        0
+      ],
+      "stretch": [
+        1.38,
+        0.62,
+        0.6624
+      ],
+      "name": "Ferrule toe face",
+      "uuid": "04714a1e-f4a4-504b-b657-1a8a889c8e1a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        -0.19,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        0.81,
+        0.5
+      ],
+      "origin": [
+        0,
+        0.31,
+        0
+      ],
+      "stretch": [
+        0.6624,
+        0.614,
+        1.38
+      ],
+      "name": "Ferrule toe sides",
+      "uuid": "7e5457ef-b59e-587c-b5ab-b2270d6b7a0f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8312,
+        -0.19,
+        -0.8312
+      ],
+      "to": [
+        0.1688,
+        0.81,
+        0.1688
+      ],
+      "origin": [
+        -0.33119999999999994,
+        0.31,
+        -0.33119999999999994
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.50742,
+        0.608,
+        0.50742
+      ],
+      "name": "Ferrule toe chamfer",
+      "uuid": "5aeab2aa-cefc-5e58-bfbf-9576853cf1d5",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8312,
+        -0.19,
+        -0.1688
+      ],
+      "to": [
+        0.1688,
+        0.81,
+        0.8312
+      ],
+      "origin": [
+        -0.33119999999999994,
+        0.31,
+        0.33119999999999994
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.50742,
+        0.608,
+        0.50742
+      ],
+      "name": "Ferrule toe chamfer",
+      "uuid": "5ba517cc-b90d-51fa-9693-67b09d894b3b",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1688,
+        -0.19,
+        -0.8312
+      ],
+      "to": [
+        0.8312,
+        0.81,
+        0.1688
+      ],
+      "origin": [
+        0.33119999999999994,
+        0.31,
+        -0.33119999999999994
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.50742,
+        0.608,
+        0.50742
+      ],
+      "name": "Ferrule toe chamfer",
+      "uuid": "22b249a8-1bf5-511b-a0ee-f249ebfb1a59",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1688,
+        -0.19,
+        -0.1688
+      ],
+      "to": [
+        0.8312,
+        0.81,
+        0.8312
+      ],
+      "origin": [
+        0.33119999999999994,
+        0.31,
+        0.33119999999999994
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.50742,
+        0.608,
+        0.50742
+      ],
+      "name": "Ferrule toe chamfer",
+      "uuid": "a6e9f968-def5-5e45-988d-4264ba93cc36",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        0.765,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        2.765,
+        0.5
+      ],
+      "origin": [
+        0,
+        1.765,
+        0
+      ],
+      "stretch": [
+        1.49,
+        1.155,
+        0.7152
+      ],
+      "name": "Brass ferrule face",
+      "uuid": "3302eeee-a6c6-5737-b3db-16e1e028c91f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        0.765,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        2.765,
+        0.5
+      ],
+      "origin": [
+        0,
+        1.765,
+        0
+      ],
+      "stretch": [
+        0.7152,
+        1.152,
+        1.49
+      ],
+      "name": "Brass ferrule sides",
+      "uuid": "c91984ca-db20-5e69-a8a3-f4e348850882",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8576,
+        0.765,
+        -0.8576
+      ],
+      "to": [
+        0.1424,
+        2.765,
+        0.1424
+      ],
+      "origin": [
+        -0.3576,
+        1.765,
+        -0.3576
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.547866,
+        1.149,
+        0.547866
+      ],
+      "name": "Brass ferrule chamfer",
+      "uuid": "d6412ae6-3139-5e2e-af40-434fe1cafe52",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8576,
+        0.765,
+        -0.1424
+      ],
+      "to": [
+        0.1424,
+        2.765,
+        0.8576
+      ],
+      "origin": [
+        -0.3576,
+        1.765,
+        0.3576
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.547866,
+        1.149,
+        0.547866
+      ],
+      "name": "Brass ferrule chamfer",
+      "uuid": "c506e0e6-099c-5195-b125-d92e3735f8dc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1424,
+        0.765,
+        -0.8576
+      ],
+      "to": [
+        0.8576,
+        2.765,
+        0.1424
+      ],
+      "origin": [
+        0.3576,
+        1.765,
+        -0.3576
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.547866,
+        1.149,
+        0.547866
+      ],
+      "name": "Brass ferrule chamfer",
+      "uuid": "82d00a85-dbe4-5222-8494-b4850b521b36",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1424,
+        0.765,
+        -0.1424
+      ],
+      "to": [
+        0.8576,
+        2.765,
+        0.8576
+      ],
+      "origin": [
+        0.3576,
+        1.765,
+        0.3576
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.547866,
+        1.149,
+        0.547866
+      ],
+      "name": "Brass ferrule chamfer",
+      "uuid": "ed43c518-1cdb-5700-926f-5899a2dee660",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        2.545,
+        -0.5
+      ],
+      "to": [
+        1.0,
+        3.545,
+        0.5
+      ],
+      "origin": [
+        0,
+        3.045,
+        0
+      ],
+      "stretch": [
+        0.79,
+        0.31,
+        0.7584
+      ],
+      "name": "Ferrule lip face",
+      "uuid": "c6e38d7b-8544-536a-94ab-3265c9fc69b0",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            11,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            1,
+            9,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            11,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        2.545,
+        -1.0
+      ],
+      "to": [
+        0.5,
+        3.545,
+        1.0
+      ],
+      "origin": [
+        0,
+        3.045,
+        0
+      ],
+      "stretch": [
+        0.7584,
+        0.304,
+        0.79
+      ],
+      "name": "Ferrule lip sides",
+      "uuid": "189360d5-7bc2-5fbf-8923-6f642e29041c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            2,
+            17,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            2,
+            20,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            2,
+            19,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            2,
+            16,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            0,
+            17,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8792,
+        2.545,
+        -0.8792
+      ],
+      "to": [
+        0.1208,
+        3.545,
+        0.1208
+      ],
+      "origin": [
+        -0.3792,
+        3.045,
+        -0.3792
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.580958,
+        0.298,
+        0.580958
+      ],
+      "name": "Ferrule lip chamfer",
+      "uuid": "da77a6e5-d219-52af-bb07-52ea143f7efc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8792,
+        2.545,
+        -0.1208
+      ],
+      "to": [
+        0.1208,
+        3.545,
+        0.8792
+      ],
+      "origin": [
+        -0.3792,
+        3.045,
+        0.3792
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.580958,
+        0.298,
+        0.580958
+      ],
+      "name": "Ferrule lip chamfer",
+      "uuid": "71efef4a-032a-5354-9c7f-4358a002b46f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1208,
+        2.545,
+        -0.8792
+      ],
+      "to": [
+        0.8792,
+        3.545,
+        0.1208
+      ],
+      "origin": [
+        0.3792,
+        3.045,
+        -0.3792
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.580958,
+        0.298,
+        0.580958
+      ],
+      "name": "Ferrule lip chamfer",
+      "uuid": "317e37bb-1a79-5535-a92b-e74157d5055f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1208,
+        2.545,
+        -0.1208
+      ],
+      "to": [
+        0.8792,
+        3.545,
+        0.8792
+      ],
+      "origin": [
+        0.3792,
+        3.045,
+        0.3792
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.580958,
+        0.298,
+        0.580958
+      ],
+      "name": "Ferrule lip chamfer",
+      "uuid": "37511eab-ead8-5597-ac2a-0376105bd77d",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        3.025,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        21.025,
+        0.5
+      ],
+      "origin": [
+        0,
+        12.025,
+        0
+      ],
+      "stretch": [
+        1.27,
+        0.991667,
+        1.27
+      ],
+      "name": "Tapered ebony lower shaft",
+      "uuid": "9d41663a-aa9c-5f75-b41b-0a882e0c74c3",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        24,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            1,
+            26,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            1,
+            25,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            1,
+            28,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            1,
+            27,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            1,
+            25,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            0,
+            26,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        20.835,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        36.835,
+        0.5
+      ],
+      "origin": [
+        0,
+        28.835,
+        0
+      ],
+      "stretch": [
+        1.47,
+        0.986875,
+        1.47
+      ],
+      "name": "Tapered ebony middle shaft",
+      "uuid": "3c0f396f-27b3-5008-951c-557f27edb103",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        28,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            1,
+            30,
+            17
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            1,
+            29,
+            17
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            31,
+            1,
+            32,
+            17
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            1,
+            31,
+            17
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            1,
+            29,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            0,
+            30,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        36.625,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        51.625,
+        1.0
+      ],
+      "origin": [
+        0,
+        44.125,
+        0
+      ],
+      "stretch": [
+        0.835,
+        0.987333,
+        0.835
+      ],
+      "name": "Tapered ebony upper shaft",
+      "uuid": "819d7ea1-60e6-5fd9-9c4f-a90244c939c2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        32,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            2,
+            36,
+            17
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            2,
+            34,
+            17
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            2,
+            40,
+            17
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            2,
+            38,
+            17
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            2,
+            34,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            0,
+            36,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        45.46,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        46.46,
+        1.0
+      ],
+      "origin": [
+        0,
+        45.959999999999994,
+        0
+      ],
+      "stretch": [
+        0.925,
+        0.54,
+        0.925
+      ],
+      "name": "Lower gilt grip bead",
+      "uuid": "9094537f-bdd5-59a8-8f25-b596df89a31c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            2,
+            44,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            2,
+            42,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            2,
+            48,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            2,
+            46,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            2,
+            42,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            0,
+            44,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        46.34,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        50.34,
+        1.0
+      ],
+      "origin": [
+        0,
+        48.34,
+        0
+      ],
+      "stretch": [
+        0.925,
+        1.085,
+        0.925
+      ],
+      "name": "Crimson grosgrain binding",
+      "uuid": "46a9259c-94ca-5617-98a5-e53e3f686a0f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        48,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            2,
+            52,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            2,
+            50,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            2,
+            56,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            2,
+            54,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            2,
+            50,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            0,
+            52,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        50.2,
+        -1.0
+      ],
+      "to": [
+        1.0,
+        51.2,
+        1.0
+      ],
+      "origin": [
+        0,
+        50.7,
+        0
+      ],
+      "stretch": [
+        0.97,
+        0.44,
+        0.97
+      ],
+      "name": "Upper gilt grip bead",
+      "uuid": "28c9311d-8263-5f25-86d6-cd55eadcbd10",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            2,
+            44,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            2,
+            42,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            2,
+            48,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            2,
+            46,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            2,
+            42,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            0,
+            44,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        46.22,
+        -1.4
+      ],
+      "to": [
+        0.5,
+        50.22,
+        -0.4
+      ],
+      "origin": [
+        0.0,
+        48.22,
+        -0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        8
+      ],
+      "stretch": [
+        0.44,
+        1.01,
+        0.28
+      ],
+      "name": "Silk binding seam",
+      "uuid": "b95286d8-f858-5fe6-a264-ff993fde7195",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        56,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            1,
+            58,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            1,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            1,
+            60,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            1,
+            59,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            1,
+            57,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            0,
+            58,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        46.22,
+        0.4
+      ],
+      "to": [
+        0.5,
+        50.22,
+        1.4
+      ],
+      "origin": [
+        0.0,
+        48.22,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        8
+      ],
+      "stretch": [
+        0.44,
+        1.01,
+        0.28
+      ],
+      "name": "Silk binding seam",
+      "uuid": "37c84e1c-ab26-5c4b-a8ec-d1c8def995e6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        56,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            1,
+            58,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            1,
+            57,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            1,
+            60,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            1,
+            59,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            1,
+            57,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            0,
+            58,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        50.705,
+        -0.5
+      ],
+      "to": [
+        1.0,
+        51.705,
+        0.5
+      ],
+      "origin": [
+        0,
+        51.205,
+        0
+      ],
+      "stretch": [
+        1.115,
+        0.67,
+        1.0704
+      ],
+      "name": "Handle collar face",
+      "uuid": "849263ce-df81-5f73-a20a-0b54d94fcc88",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            20,
+            3,
+            21
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            20,
+            1,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            20,
+            6,
+            21
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            20,
+            4,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            20,
+            1,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5,
+            19,
+            3,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        50.705,
+        -1.0
+      ],
+      "to": [
+        0.5,
+        51.705,
+        1.0
+      ],
+      "origin": [
+        0,
+        51.205,
+        0
+      ],
+      "stretch": [
+        1.0704,
+        0.664,
+        1.115
+      ],
+      "name": "Handle collar sides",
+      "uuid": "f89fa802-c643-5d0c-a0d1-a027197309cc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        6,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            21,
+            9,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            21,
+            8,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            11,
+            21,
+            12,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            9,
+            21,
+            11,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9,
+            21,
+            8,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10,
+            19,
+            9,
+            21
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0352,
+        50.705,
+        -1.0352
+      ],
+      "to": [
+        -0.0352,
+        51.705,
+        -0.0352
+      ],
+      "origin": [
+        -0.5352,
+        51.205,
+        -0.5352
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.819962,
+        0.658,
+        0.819962
+      ],
+      "name": "Handle collar chamfer",
+      "uuid": "6a22ef95-5a67-5b07-9998-fba332a33fab",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0352,
+        50.705,
+        0.0352
+      ],
+      "to": [
+        -0.0352,
+        51.705,
+        1.0352
+      ],
+      "origin": [
+        -0.5352,
+        51.205,
+        0.5352
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.819962,
+        0.658,
+        0.819962
+      ],
+      "name": "Handle collar chamfer",
+      "uuid": "a7c729ad-aae5-500c-a767-478db85fae29",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.0352,
+        50.705,
+        -1.0352
+      ],
+      "to": [
+        1.0352,
+        51.705,
+        -0.0352
+      ],
+      "origin": [
+        0.5352,
+        51.205,
+        -0.5352
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.819962,
+        0.658,
+        0.819962
+      ],
+      "name": "Handle collar chamfer",
+      "uuid": "6962484e-a2bf-5081-9d46-4d62b570ab3e",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.0352,
+        50.705,
+        0.0352
+      ],
+      "to": [
+        1.0352,
+        51.705,
+        1.0352
+      ],
+      "origin": [
+        0.5352,
+        51.205,
+        0.5352
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.819962,
+        0.658,
+        0.819962
+      ],
+      "name": "Handle collar chamfer",
+      "uuid": "38b99ffa-e233-5c36-b989-09b5eaa1ecfa",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        51.365,
+        -0.5
+      ],
+      "to": [
+        1.0,
+        52.365,
+        0.5
+      ],
+      "origin": [
+        0,
+        51.864999999999995,
+        0
+      ],
+      "stretch": [
+        1.065,
+        0.87,
+        1.0224
+      ],
+      "name": "Turned handle neck face",
+      "uuid": "a5199fbc-5636-50b9-b049-26f44e3ac032",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            11,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            1,
+            9,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            11,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        51.365,
+        -1.0
+      ],
+      "to": [
+        0.5,
+        52.365,
+        1.0
+      ],
+      "origin": [
+        0,
+        51.864999999999995,
+        0
+      ],
+      "stretch": [
+        1.0224,
+        0.864,
+        1.065
+      ],
+      "name": "Turned handle neck sides",
+      "uuid": "dd350034-0533-51d5-b4af-deb53666f8f2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            2,
+            17,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            2,
+            20,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            2,
+            19,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            2,
+            16,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            0,
+            17,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0112,
+        51.365,
+        -1.0112
+      ],
+      "to": [
+        -0.0112,
+        52.365,
+        -0.0112
+      ],
+      "origin": [
+        -0.5112,
+        51.864999999999995,
+        -0.5112
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.783192,
+        0.858,
+        0.783192
+      ],
+      "name": "Turned handle neck chamfer",
+      "uuid": "ccd1c849-ac9a-50f8-96c1-780cc43a53d6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0112,
+        51.365,
+        0.0112
+      ],
+      "to": [
+        -0.0112,
+        52.365,
+        1.0112
+      ],
+      "origin": [
+        -0.5112,
+        51.864999999999995,
+        0.5112
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.783192,
+        0.858,
+        0.783192
+      ],
+      "name": "Turned handle neck chamfer",
+      "uuid": "e7125aab-25b0-57c4-935b-5b79c240319c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.0112,
+        51.365,
+        -1.0112
+      ],
+      "to": [
+        1.0112,
+        52.365,
+        -0.0112
+      ],
+      "origin": [
+        0.5112,
+        51.864999999999995,
+        -0.5112
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.783192,
+        0.858,
+        0.783192
+      ],
+      "name": "Turned handle neck chamfer",
+      "uuid": "97b53099-6373-56e3-aad6-0820ac553491",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.0112,
+        51.365,
+        0.0112
+      ],
+      "to": [
+        1.0112,
+        52.365,
+        1.0112
+      ],
+      "origin": [
+        0.5112,
+        51.864999999999995,
+        0.5112
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.783192,
+        0.858,
+        0.783192
+      ],
+      "name": "Turned handle neck chamfer",
+      "uuid": "d4135eae-7166-54cc-bae4-214eb65d9182",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        52.025,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        53.025,
+        0.5
+      ],
+      "origin": [
+        0,
+        52.525000000000006,
+        0
+      ],
+      "stretch": [
+        0.946667,
+        0.49,
+        1.3632
+      ],
+      "name": "Skull pedestal face",
+      "uuid": "a74bc8ec-2a47-58fa-8a42-48d1b9df00d6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        12,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            20,
+            16,
+            21
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12,
+            20,
+            13,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            20,
+            20,
+            21
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            20,
+            17,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            20,
+            13,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            19,
+            16,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        52.025,
+        -1.5
+      ],
+      "to": [
+        0.5,
+        53.025,
+        1.5
+      ],
+      "origin": [
+        0,
+        52.525000000000006,
+        0
+      ],
+      "stretch": [
+        1.3632,
+        0.484,
+        0.946667
+      ],
+      "name": "Skull pedestal sides",
+      "uuid": "d70e7052-26c6-5888-aec0-9ad0002a276a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            22,
+            24,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            22,
+            23,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            22,
+            28,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            22,
+            27,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            22,
+            23,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            25,
+            19,
+            24,
+            22
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.1816,
+        52.025,
+        -1.1816
+      ],
+      "to": [
+        -0.1816,
+        53.025,
+        -0.1816
+      ],
+      "origin": [
+        -0.6816,
+        52.525000000000006,
+        -0.6816
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.044256,
+        0.478,
+        1.044256
+      ],
+      "name": "Skull pedestal chamfer",
+      "uuid": "d122ba46-be13-5dcb-bb61-e33eb01140e2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.1816,
+        52.025,
+        0.1816
+      ],
+      "to": [
+        -0.1816,
+        53.025,
+        1.1816
+      ],
+      "origin": [
+        -0.6816,
+        52.525000000000006,
+        0.6816
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.044256,
+        0.478,
+        1.044256
+      ],
+      "name": "Skull pedestal chamfer",
+      "uuid": "6ec91ef0-c2ad-575c-80c0-295faf54c79a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.1816,
+        52.025,
+        -1.1816
+      ],
+      "to": [
+        1.1816,
+        53.025,
+        -0.1816
+      ],
+      "origin": [
+        0.6816,
+        52.525000000000006,
+        -0.6816
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.044256,
+        0.478,
+        1.044256
+      ],
+      "name": "Skull pedestal chamfer",
+      "uuid": "cebb873c-0bf6-5714-b866-e43095d7a2c4",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.1816,
+        52.025,
+        0.1816
+      ],
+      "to": [
+        1.1816,
+        53.025,
+        1.1816
+      ],
+      "origin": [
+        0.6816,
+        52.525000000000006,
+        0.6816
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.044256,
+        0.478,
+        1.044256
+      ],
+      "name": "Skull pedestal chamfer",
+      "uuid": "47f0cace-67ab-5072-b637-54315370509e",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        53.89,
+        -2.03
+      ],
+      "to": [
+        2.0,
+        57.89,
+        0.97
+      ],
+      "origin": [
+        0,
+        55.89,
+        -0.53
+      ],
+      "stretch": [
+        1.0725,
+        0.9825,
+        0.973333
+      ],
+      "name": "Cranial shell",
+      "uuid": "d5b80ad5-d53b-504a-8d72-52db31b1c94a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        28,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            31,
+            22,
+            35,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            22,
+            31,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            22,
+            42,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            22,
+            38,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            22,
+            31,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            19,
+            35,
+            22
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.5,
+        56.655,
+        -1.0
+      ],
+      "to": [
+        2.5,
+        57.655,
+        1.0
+      ],
+      "origin": [
+        0,
+        57.155,
+        0
+      ],
+      "stretch": [
+        0.918,
+        1.09,
+        1.1016
+      ],
+      "name": "Upper cranium face",
+      "uuid": "60275069-f8d5-598f-9473-eed96d97a2ee",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        42,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            44,
+            21,
+            49,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            42,
+            21,
+            44,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            21,
+            56,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            21,
+            51,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            49,
+            21,
+            44,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            19,
+            49,
+            21
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        56.655,
+        -2.5
+      ],
+      "to": [
+        1.0,
+        57.655,
+        2.5
+      ],
+      "origin": [
+        0,
+        57.155,
+        0
+      ],
+      "stretch": [
+        1.1016,
+        1.084,
+        0.918
+      ],
+      "name": "Upper cranium sides",
+      "uuid": "b368369c-239f-5a1c-be1b-60d62ef85bff",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            31,
+            7,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            31,
+            5,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            31,
+            14,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            31,
+            12,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            31,
+            5,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9,
+            26,
+            7,
+            31
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.1016,
+        56.655,
+        -2.1016
+      ],
+      "to": [
+        -0.1016,
+        57.655,
+        -0.1016
+      ],
+      "origin": [
+        -1.1016,
+        57.155,
+        -1.1016
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.843861,
+        1.078,
+        0.843861
+      ],
+      "name": "Upper cranium chamfer",
+      "uuid": "fc294e19-c3d5-5a99-ab5a-9d14df9b9c94",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            18,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            28,
+            22,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            28,
+            20,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            26,
+            18,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.1016,
+        56.655,
+        0.1016
+      ],
+      "to": [
+        -0.1016,
+        57.655,
+        2.1016
+      ],
+      "origin": [
+        -1.1016,
+        57.155,
+        1.1016
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.843861,
+        1.078,
+        0.843861
+      ],
+      "name": "Upper cranium chamfer",
+      "uuid": "ece4bb38-5b3f-5d40-9fae-4bf288f7a54a",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            18,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            28,
+            22,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            28,
+            20,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            26,
+            18,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.1016,
+        56.655,
+        -2.1016
+      ],
+      "to": [
+        2.1016,
+        57.655,
+        -0.1016
+      ],
+      "origin": [
+        1.1016,
+        57.155,
+        -1.1016
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.843861,
+        1.078,
+        0.843861
+      ],
+      "name": "Upper cranium chamfer",
+      "uuid": "17d1b292-edff-501f-a52c-48dfa85ffaeb",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            18,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            28,
+            22,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            28,
+            20,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            26,
+            18,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.1016,
+        56.655,
+        0.1016
+      ],
+      "to": [
+        2.1016,
+        57.655,
+        2.1016
+      ],
+      "origin": [
+        1.1016,
+        57.155,
+        1.1016
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        0.843861,
+        1.078,
+        0.843861
+      ],
+      "name": "Upper cranium chamfer",
+      "uuid": "fd8df1d3-f466-57ee-ace2-0742e60b5610",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            28,
+            18,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            28,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            28,
+            22,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            28,
+            20,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            28,
+            16,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            26,
+            18,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        57.5,
+        -1.0
+      ],
+      "to": [
+        2.0,
+        58.5,
+        1.0
+      ],
+      "origin": [
+        0,
+        58.0,
+        0
+      ],
+      "stretch": [
+        1.005,
+        0.64,
+        0.9648
+      ],
+      "name": "Rounded crown face",
+      "uuid": "9002beac-f497-5eb2-b058-74e79b7888ef",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        22,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            28,
+            28,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            28,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            30,
+            28,
+            34,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            28,
+            30,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            28,
+            24,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            26,
+            28,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        57.5,
+        -2.0
+      ],
+      "to": [
+        1.0,
+        58.5,
+        2.0
+      ],
+      "origin": [
+        0,
+        58.0,
+        0
+      ],
+      "stretch": [
+        0.9648,
+        0.634,
+        1.005
+      ],
+      "name": "Rounded crown sides",
+      "uuid": "c4b382fa-c37f-5b22-a524-17fa589d41b8",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        34,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            30,
+            40,
+            31
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            30,
+            38,
+            31
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            44,
+            30,
+            46,
+            31
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            30,
+            44,
+            31
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            30,
+            38,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            42,
+            26,
+            40,
+            30
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.4648,
+        57.5,
+        -1.4648
+      ],
+      "to": [
+        -0.4648,
+        58.5,
+        -0.4648
+      ],
+      "origin": [
+        -0.9647999999999999,
+        58.0,
+        -0.9647999999999999
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.478136,
+        0.628,
+        1.478136
+      ],
+      "name": "Rounded crown chamfer",
+      "uuid": "f612bb8e-3d54-5484-8e2e-fb45749f9132",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.4648,
+        57.5,
+        0.4648
+      ],
+      "to": [
+        -0.4648,
+        58.5,
+        1.4648
+      ],
+      "origin": [
+        -0.9647999999999999,
+        58.0,
+        0.9647999999999999
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.478136,
+        0.628,
+        1.478136
+      ],
+      "name": "Rounded crown chamfer",
+      "uuid": "7592c454-d54b-5867-b01d-ca0e87d42151",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.4648,
+        57.5,
+        -1.4648
+      ],
+      "to": [
+        1.4648,
+        58.5,
+        -0.4648
+      ],
+      "origin": [
+        0.9647999999999999,
+        58.0,
+        -0.9647999999999999
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.478136,
+        0.628,
+        1.478136
+      ],
+      "name": "Rounded crown chamfer",
+      "uuid": "3f2c5fea-7a6d-5a73-825a-fc0b0256e3ba",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.4648,
+        57.5,
+        0.4648
+      ],
+      "to": [
+        1.4648,
+        58.5,
+        1.4648
+      ],
+      "origin": [
+        0.9647999999999999,
+        58.0,
+        0.9647999999999999
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.478136,
+        0.628,
+        1.478136
+      ],
+      "name": "Rounded crown chamfer",
+      "uuid": "782e2b0e-1c82-554e-9708-bf48d42348c4",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        57.935,
+        -1.0
+      ],
+      "to": [
+        1.5,
+        58.935,
+        1.0
+      ],
+      "origin": [
+        0,
+        58.435,
+        0
+      ],
+      "stretch": [
+        1.046667,
+        0.29,
+        0.7536
+      ],
+      "name": "Crown crest face",
+      "uuid": "ef2c7695-8255-5b9d-ab8a-96a49543da4e",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        46,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            48,
+            28,
+            51,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            28,
+            48,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            28,
+            56,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            51,
+            28,
+            53,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            28,
+            48,
+            26
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            26,
+            51,
+            28
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        57.935,
+        -1.5
+      ],
+      "to": [
+        1.0,
+        58.935,
+        1.5
+      ],
+      "origin": [
+        0,
+        58.435,
+        0
+      ],
+      "stretch": [
+        0.7536,
+        0.284,
+        1.046667
+      ],
+      "name": "Crown crest sides",
+      "uuid": "b745f22e-1456-569d-9ed4-b0898f51f9f7",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            35,
+            5,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            35,
+            3,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8,
+            35,
+            10,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            35,
+            8,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            35,
+            3,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            32,
+            5,
+            35
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.2536,
+        57.935,
+        -1.2536
+      ],
+      "to": [
+        -0.2536,
+        58.935,
+        -0.2536
+      ],
+      "origin": [
+        -0.7536,
+        58.435,
+        -0.7536
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.154564,
+        0.278,
+        1.154564
+      ],
+      "name": "Crown crest chamfer",
+      "uuid": "aff060a5-b6f2-5edd-a297-d6096120bc2f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.2536,
+        57.935,
+        0.2536
+      ],
+      "to": [
+        -0.2536,
+        58.935,
+        1.2536
+      ],
+      "origin": [
+        -0.7536,
+        58.435,
+        0.7536
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.154564,
+        0.278,
+        1.154564
+      ],
+      "name": "Crown crest chamfer",
+      "uuid": "7a23aa1e-b941-5a36-9809-b5b515c7c010",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.2536,
+        57.935,
+        -1.2536
+      ],
+      "to": [
+        1.2536,
+        58.935,
+        -0.2536
+      ],
+      "origin": [
+        0.7536,
+        58.435,
+        -0.7536
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.154564,
+        0.278,
+        1.154564
+      ],
+      "name": "Crown crest chamfer",
+      "uuid": "a7d93eb0-6acf-57e5-826f-7604bd698fa2",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.2536,
+        57.935,
+        0.2536
+      ],
+      "to": [
+        1.2536,
+        58.935,
+        1.2536
+      ],
+      "origin": [
+        0.7536,
+        58.435,
+        0.7536
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "stretch": [
+        1.154564,
+        0.278,
+        1.154564
+      ],
+      "name": "Crown crest chamfer",
+      "uuid": "a8e0351e-109b-5e80-b411-c517bfb75455",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        54.44,
+        -2.18
+      ],
+      "to": [
+        1.5,
+        57.44,
+        -1.18
+      ],
+      "origin": [
+        0,
+        55.94,
+        -1.68
+      ],
+      "stretch": [
+        1.106667,
+        0.92,
+        1.06
+      ],
+      "name": "Back of cranium",
+      "uuid": "573427bf-59b8-53d8-a9ce-e65e350d041d",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        14,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            33,
+            18,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            33,
+            15,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            33,
+            22,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            33,
+            19,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            33,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            32,
+            18,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        54.84,
+        0.54
+      ],
+      "to": [
+        1.5,
+        56.84,
+        1.54
+      ],
+      "origin": [
+        0,
+        55.84,
+        1.04
+      ],
+      "stretch": [
+        1.106667,
+        0.815,
+        0.6
+      ],
+      "name": "Recess under the brow",
+      "uuid": "6129d278-5c12-5780-b862-228a2649fdc4",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        22,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            33,
+            26,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            33,
+            23,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            27,
+            33,
+            30,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            33,
+            27,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            33,
+            23,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            29,
+            32,
+            26,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        56.41,
+        0.71
+      ],
+      "to": [
+        2.0,
+        57.41,
+        1.71
+      ],
+      "origin": [
+        0,
+        56.91,
+        1.21
+      ],
+      "stretch": [
+        0.97,
+        0.82,
+        1.39
+      ],
+      "name": "Forehead",
+      "uuid": "1f68691e-cb62-5c92-bc41-8ccd5b4c4c25",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        30,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            31,
+            33,
+            35,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            33,
+            31,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            33,
+            40,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            33,
+            36,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            33,
+            31,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            32,
+            35,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        55.47,
+        1.2
+      ],
+      "to": [
+        0.5,
+        56.47,
+        2.2
+      ],
+      "origin": [
+        0,
+        55.97,
+        1.7
+      ],
+      "stretch": [
+        0.61,
+        1.01,
+        1.04
+      ],
+      "name": "Nasal bridge",
+      "uuid": "7f765c80-4422-5a52-9987-782ebe5d9bde",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        54.2,
+        0.14
+      ],
+      "to": [
+        1.0,
+        55.2,
+        2.14
+      ],
+      "origin": [
+        0,
+        54.7,
+        1.14
+      ],
+      "stretch": [
+        1.11,
+        0.69,
+        0.87
+      ],
+      "name": "Upper jaw",
+      "uuid": "36209711-9779-52cd-9ab7-8e2270c89581",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            2,
+            44,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            2,
+            42,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            2,
+            48,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            2,
+            46,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            2,
+            42,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            0,
+            44,
+            2
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.45,
+        55.02,
+        -0.06
+      ],
+      "to": [
+        -1.45,
+        57.02,
+        1.94
+      ],
+      "origin": [
+        -1.95,
+        56.02,
+        0.94
+      ],
+      "stretch": [
+        0.8,
+        0.9,
+        0.96
+      ],
+      "name": "Temple",
+      "uuid": "85640df2-daa4-5327-850a-6afab6ffbc42",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            34,
+            43,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            34,
+            42,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            34,
+            46,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            43,
+            34,
+            45,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43,
+            34,
+            42,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            44,
+            32,
+            43,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.96,
+        56.02,
+        1.24
+      ],
+      "to": [
+        0.04,
+        57.02,
+        2.24
+      ],
+      "origin": [
+        -0.96,
+        56.52,
+        1.74
+      ],
+      "rotation": [
+        0,
+        0,
+        -7
+      ],
+      "stretch": [
+        0.81,
+        0.54,
+        0.88
+      ],
+      "name": "Overhanging brow",
+      "uuid": "091af857-5eb8-53b0-8cef-f227bb72bbb1",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            11,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            1,
+            9,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            11,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.85,
+        54.55,
+        1.03
+      ],
+      "to": [
+        -0.85,
+        55.55,
+        2.03
+      ],
+      "origin": [
+        -1.35,
+        55.05,
+        1.53
+      ],
+      "rotation": [
+        0,
+        0,
+        -15
+      ],
+      "stretch": [
+        1.46,
+        0.71,
+        1.23
+      ],
+      "name": "Cheekbone",
+      "uuid": "c8a92822-6825-5f85-9373-68a9b6290143",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.605,
+        54.67,
+        1.48
+      ],
+      "to": [
+        0.395,
+        55.67,
+        2.48
+      ],
+      "origin": [
+        -0.105,
+        55.17,
+        1.98
+      ],
+      "rotation": [
+        0,
+        0,
+        18
+      ],
+      "stretch": [
+        0.25,
+        0.53,
+        0.28
+      ],
+      "name": "Nasal aperture",
+      "uuid": "2b97858e-5a08-59e8-9ab4-dfc94faa1142",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        46,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47,
+            33,
+            48,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            33,
+            47,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            33,
+            50,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            33,
+            49,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            33,
+            47,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            49,
+            32,
+            48,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.78,
+        53.07,
+        0.22
+      ],
+      "to": [
+        -0.78,
+        55.07,
+        1.22
+      ],
+      "origin": [
+        -1.28,
+        54.07,
+        0.72
+      ],
+      "rotation": [
+        0,
+        0,
+        10
+      ],
+      "stretch": [
+        0.64,
+        0.86,
+        1.03
+      ],
+      "name": "Jaw hinge",
+      "uuid": "bd84e1b5-0c0b-5432-9602-9403bc4e0391",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.54,
+        52.84,
+        0.72
+      ],
+      "to": [
+        -0.54,
+        53.84,
+        1.72
+      ],
+      "origin": [
+        -1.04,
+        53.34,
+        1.22
+      ],
+      "rotation": [
+        0,
+        0,
+        -14
+      ],
+      "stretch": [
+        0.76,
+        0.79,
+        1.32
+      ],
+      "name": "Mandible curve",
+      "uuid": "84f583d4-cfb6-5b6e-a830-b20705a64530",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.45,
+        55.02,
+        -0.06
+      ],
+      "to": [
+        2.45,
+        57.02,
+        1.94
+      ],
+      "origin": [
+        1.95,
+        56.02,
+        0.94
+      ],
+      "stretch": [
+        0.8,
+        0.9,
+        0.96
+      ],
+      "name": "Temple",
+      "uuid": "5d38396b-02fa-57ba-b66b-188c59db5f19",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        40,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            42,
+            34,
+            43,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            34,
+            42,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            45,
+            34,
+            46,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            43,
+            34,
+            45,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43,
+            34,
+            42,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            44,
+            32,
+            43,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.04,
+        56.02,
+        1.24
+      ],
+      "to": [
+        1.96,
+        57.02,
+        2.24
+      ],
+      "origin": [
+        0.96,
+        56.52,
+        1.74
+      ],
+      "rotation": [
+        0,
+        0,
+        7
+      ],
+      "stretch": [
+        0.81,
+        0.54,
+        0.88
+      ],
+      "name": "Overhanging brow",
+      "uuid": "b6be760d-f792-5eb3-90f0-a14e4084dce1",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            11,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            1,
+            9,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            11,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.85,
+        54.55,
+        1.03
+      ],
+      "to": [
+        1.85,
+        55.55,
+        2.03
+      ],
+      "origin": [
+        1.35,
+        55.05,
+        1.53
+      ],
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "stretch": [
+        1.46,
+        0.71,
+        1.23
+      ],
+      "name": "Cheekbone",
+      "uuid": "7e0f5b8f-d085-52a1-b01f-2b6af3826db6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.395,
+        54.67,
+        1.48
+      ],
+      "to": [
+        0.605,
+        55.67,
+        2.48
+      ],
+      "origin": [
+        0.105,
+        55.17,
+        1.98
+      ],
+      "rotation": [
+        0,
+        0,
+        -18
+      ],
+      "stretch": [
+        0.25,
+        0.53,
+        0.28
+      ],
+      "name": "Nasal aperture",
+      "uuid": "7e694187-bf3f-59ed-b825-13c1abbba28c",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        46,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47,
+            33,
+            48,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            46,
+            33,
+            47,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            33,
+            50,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            33,
+            49,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            33,
+            47,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            49,
+            32,
+            48,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.78,
+        53.07,
+        0.22
+      ],
+      "to": [
+        1.78,
+        55.07,
+        1.22
+      ],
+      "origin": [
+        1.28,
+        54.07,
+        0.72
+      ],
+      "rotation": [
+        0,
+        0,
+        -10
+      ],
+      "stretch": [
+        0.64,
+        0.86,
+        1.03
+      ],
+      "name": "Jaw hinge",
+      "uuid": "1608b43f-98b9-591b-83a9-a52d64f97c04",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            6,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            7,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            5,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            6,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.54,
+        52.84,
+        0.72
+      ],
+      "to": [
+        1.54,
+        53.84,
+        1.72
+      ],
+      "origin": [
+        1.04,
+        53.34,
+        1.22
+      ],
+      "rotation": [
+        0,
+        0,
+        14
+      ],
+      "stretch": [
+        0.76,
+        0.79,
+        1.32
+      ],
+      "name": "Mandible curve",
+      "uuid": "f739f70a-9cad-56c4-87f3-00863379c869",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        52.65,
+        0.81
+      ],
+      "to": [
+        1.0,
+        53.65,
+        1.81
+      ],
+      "origin": [
+        0,
+        53.15,
+        1.31
+      ],
+      "stretch": [
+        1.15,
+        0.68,
+        1.35
+      ],
+      "name": "Lower mandible",
+      "uuid": "85f8523c-54e8-5e15-afe2-1c0fa48d6edc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        8,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            11,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            1,
+            9,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            12,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            1,
+            9,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            11,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        53.53,
+        1.21
+      ],
+      "to": [
+        1.0,
+        54.53,
+        2.21
+      ],
+      "origin": [
+        0,
+        54.03,
+        1.71
+      ],
+      "stretch": [
+        1.02,
+        0.67,
+        0.31
+      ],
+      "name": "Recess between the teeth",
+      "uuid": "ec735399-e140-5bf4-859b-cbe106b88fd7",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        50,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            33,
+            53,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            50,
+            33,
+            51,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            33,
+            56,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            33,
+            54,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            33,
+            51,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            32,
+            53,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.33,
+        53.84,
+        1.44
+      ],
+      "to": [
+        -0.33,
+        54.84,
+        2.44
+      ],
+      "origin": [
+        -0.83,
+        54.34,
+        1.94
+      ],
+      "stretch": [
+        0.32,
+        0.51,
+        0.43
+      ],
+      "name": "Upper tooth 1",
+      "uuid": "252830de-7e7f-57ba-833b-1c31c10466bc",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.33,
+        53.25,
+        1.38
+      ],
+      "to": [
+        -0.33,
+        54.25,
+        2.38
+      ],
+      "origin": [
+        -0.83,
+        53.75,
+        1.88
+      ],
+      "stretch": [
+        0.31,
+        0.38,
+        0.37
+      ],
+      "name": "Lower tooth 1",
+      "uuid": "38665e64-9636-5042-9add-9a3f9313c9f7",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.92,
+        53.84,
+        1.44
+      ],
+      "to": [
+        0.08,
+        54.84,
+        2.44
+      ],
+      "origin": [
+        -0.42,
+        54.34,
+        1.94
+      ],
+      "stretch": [
+        0.32,
+        0.51,
+        0.43
+      ],
+      "name": "Upper tooth 2",
+      "uuid": "aacd610b-1714-55c5-9ba2-5d002d4fbbec",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.92,
+        53.25,
+        1.38
+      ],
+      "to": [
+        0.08,
+        54.25,
+        2.38
+      ],
+      "origin": [
+        -0.42,
+        53.75,
+        1.88
+      ],
+      "stretch": [
+        0.31,
+        0.38,
+        0.37
+      ],
+      "name": "Lower tooth 2",
+      "uuid": "88827f2d-5d89-570f-ae5b-9a92dd553df3",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        53.84,
+        1.44
+      ],
+      "to": [
+        0.5,
+        54.84,
+        2.44
+      ],
+      "origin": [
+        0,
+        54.34,
+        1.94
+      ],
+      "stretch": [
+        0.32,
+        0.51,
+        0.43
+      ],
+      "name": "Upper tooth 3",
+      "uuid": "5b54bb40-3c32-5b3a-8f47-1b925aa9f1f5",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        53.25,
+        1.38
+      ],
+      "to": [
+        0.5,
+        54.25,
+        2.38
+      ],
+      "origin": [
+        0,
+        53.75,
+        1.88
+      ],
+      "stretch": [
+        0.31,
+        0.38,
+        0.37
+      ],
+      "name": "Lower tooth 3",
+      "uuid": "f26de53b-31c0-58a6-a2f6-3be4f64710f5",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.08,
+        53.84,
+        1.44
+      ],
+      "to": [
+        0.92,
+        54.84,
+        2.44
+      ],
+      "origin": [
+        0.42,
+        54.34,
+        1.94
+      ],
+      "stretch": [
+        0.32,
+        0.51,
+        0.43
+      ],
+      "name": "Upper tooth 4",
+      "uuid": "07f2595d-d060-5a3c-bf22-b0905596d5a6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -0.08,
+        53.25,
+        1.38
+      ],
+      "to": [
+        0.92,
+        54.25,
+        2.38
+      ],
+      "origin": [
+        0.42,
+        53.75,
+        1.88
+      ],
+      "stretch": [
+        0.31,
+        0.38,
+        0.37
+      ],
+      "name": "Lower tooth 4",
+      "uuid": "ecdc1ca4-e787-52b8-9690-67e3cf6be41f",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.33,
+        53.84,
+        1.44
+      ],
+      "to": [
+        1.33,
+        54.84,
+        2.44
+      ],
+      "origin": [
+        0.83,
+        54.34,
+        1.94
+      ],
+      "stretch": [
+        0.32,
+        0.51,
+        0.43
+      ],
+      "name": "Upper tooth 5",
+      "uuid": "789226d0-522a-58af-b7f9-59ecf7a5e67b",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            33,
+            12,
+            34
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            33,
+            11,
+            34
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            33,
+            14,
+            34
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            33,
+            13,
+            34
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            33,
+            11,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            32,
+            12,
+            33
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0.33,
+        53.25,
+        1.38
+      ],
+      "to": [
+        1.33,
+        54.25,
+        2.38
+      ],
+      "origin": [
+        0.83,
+        53.75,
+        1.88
+      ],
+      "stretch": [
+        0.31,
+        0.38,
+        0.37
+      ],
+      "name": "Lower tooth 5",
+      "uuid": "44c1dc73-2115-56a4-b1cc-cc294c0061e8",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            1,
+            22,
+            2
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            1,
+            21,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            24,
+            2
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            1,
+            23,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            1,
+            21,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            0,
+            22,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.0,
+        52.73,
+        -1.08
+      ],
+      "to": [
+        1.0,
+        53.73,
+        0.92
+      ],
+      "origin": [
+        0,
+        53.23,
+        -0.08
+      ],
+      "stretch": [
+        1.19,
+        1.32,
+        1.13
+      ],
+      "name": "Deep-red skull socket",
+      "uuid": "7c2f36e5-9e47-5ac3-8992-66bf8fc919d6",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        56,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            58,
+            34,
+            60,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            56,
+            34,
+            58,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62,
+            34,
+            64,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            34,
+            62,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            34,
+            58,
+            32
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            62,
+            32,
+            60,
+            34
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        53.4,
+        -1.38
+      ],
+      "to": [
+        1.5,
+        54.4,
+        0.62
+      ],
+      "origin": [
+        0,
+        53.9,
+        -0.38
+      ],
+      "stretch": [
+        0.926667,
+        0.63,
+        1.225
+      ],
+      "name": "Deep-red skull seat",
+      "uuid": "cf20cccf-59f3-5f22-bb8a-57a89e75adf0",
+      "box_uv": true,
+      "autouv": 0,
+      "type": "cube",
+      "color": 0,
+      "export": true,
+      "render_order": "default",
+      "uv_offset": [
+        0,
+        36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            38,
+            5,
+            39
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            38,
+            2,
+            39
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            38,
+            10,
+            39
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            38,
+            7,
+            39
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            38,
+            2,
+            36
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8,
+            36,
+            5,
+            38
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Living Staff - Crimson Vestment",
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Ebony shaft and ferrule",
+      "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 1,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Crimson silk grip",
+      "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 2,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Gilt skull finial",
+      "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        0,
+        28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 3,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "57e47ddc-e00c-5031-bcca-cc00f37b1b32",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "abf4ec87-53d7-51af-a6c0-fd885c3fc446",
+          "isOpen": true,
+          "children": [
+            "04714a1e-f4a4-504b-b657-1a8a889c8e1a",
+            "7e5457ef-b59e-587c-b5ab-b2270d6b7a0f",
+            "5aeab2aa-cefc-5e58-bfbf-9576853cf1d5",
+            "5ba517cc-b90d-51fa-9693-67b09d894b3b",
+            "22b249a8-1bf5-511b-a0ee-f249ebfb1a59",
+            "a6e9f968-def5-5e45-988d-4264ba93cc36",
+            "3302eeee-a6c6-5737-b3db-16e1e028c91f",
+            "c91984ca-db20-5e69-a8a3-f4e348850882",
+            "d6412ae6-3139-5e2e-af40-434fe1cafe52",
+            "c506e0e6-099c-5195-b125-d92e3735f8dc",
+            "82d00a85-dbe4-5222-8494-b4850b521b36",
+            "ed43c518-1cdb-5700-926f-5899a2dee660",
+            "c6e38d7b-8544-536a-94ab-3265c9fc69b0",
+            "189360d5-7bc2-5fbf-8923-6f642e29041c",
+            "da77a6e5-d219-52af-bb07-52ea143f7efc",
+            "71efef4a-032a-5354-9c7f-4358a002b46f",
+            "317e37bb-1a79-5535-a92b-e74157d5055f",
+            "37511eab-ead8-5597-ac2a-0376105bd77d",
+            "9d41663a-aa9c-5f75-b41b-0a882e0c74c3",
+            "3c0f396f-27b3-5008-951c-557f27edb103",
+            "819d7ea1-60e6-5fd9-9c4f-a90244c939c2"
+          ]
+        },
+        {
+          "uuid": "68dbead8-6d41-5538-9ade-04a51567923b",
+          "isOpen": true,
+          "children": [
+            "9094537f-bdd5-59a8-8f25-b596df89a31c",
+            "46a9259c-94ca-5617-98a5-e53e3f686a0f",
+            "28c9311d-8263-5f25-86d6-cd55eadcbd10",
+            "b95286d8-f858-5fe6-a264-ff993fde7195",
+            "37c84e1c-ab26-5c4b-a8ec-d1c8def995e6"
+          ]
+        },
+        {
+          "uuid": "197d1b54-00d6-5b1e-ae55-f09a84b6f3e3",
+          "isOpen": true,
+          "children": [
+            "849263ce-df81-5f73-a20a-0b54d94fcc88",
+            "f89fa802-c643-5d0c-a0d1-a027197309cc",
+            "6a22ef95-5a67-5b07-9998-fba332a33fab",
+            "a7c729ad-aae5-500c-a767-478db85fae29",
+            "6962484e-a2bf-5081-9d46-4d62b570ab3e",
+            "38b99ffa-e233-5c36-b989-09b5eaa1ecfa",
+            "a5199fbc-5636-50b9-b049-26f44e3ac032",
+            "dd350034-0533-51d5-b4af-deb53666f8f2",
+            "ccd1c849-ac9a-50f8-96c1-780cc43a53d6",
+            "e7125aab-25b0-57c4-935b-5b79c240319c",
+            "97b53099-6373-56e3-aad6-0820ac553491",
+            "d4135eae-7166-54cc-bae4-214eb65d9182",
+            "a74bc8ec-2a47-58fa-8a42-48d1b9df00d6",
+            "d70e7052-26c6-5888-aec0-9ad0002a276a",
+            "d122ba46-be13-5dcb-bb61-e33eb01140e2",
+            "6ec91ef0-c2ad-575c-80c0-295faf54c79a",
+            "cebb873c-0bf6-5714-b866-e43095d7a2c4",
+            "47f0cace-67ab-5072-b637-54315370509e",
+            "d5b80ad5-d53b-504a-8d72-52db31b1c94a",
+            "60275069-f8d5-598f-9473-eed96d97a2ee",
+            "b368369c-239f-5a1c-be1b-60d62ef85bff",
+            "fc294e19-c3d5-5a99-ab5a-9d14df9b9c94",
+            "ece4bb38-5b3f-5d40-9fae-4bf288f7a54a",
+            "17d1b292-edff-501f-a52c-48dfa85ffaeb",
+            "fd8df1d3-f466-57ee-ace2-0742e60b5610",
+            "9002beac-f497-5eb2-b058-74e79b7888ef",
+            "c4b382fa-c37f-5b22-a524-17fa589d41b8",
+            "f612bb8e-3d54-5484-8e2e-fb45749f9132",
+            "7592c454-d54b-5867-b01d-ca0e87d42151",
+            "3f2c5fea-7a6d-5a73-825a-fc0b0256e3ba",
+            "782e2b0e-1c82-554e-9708-bf48d42348c4",
+            "ef2c7695-8255-5b9d-ab8a-96a49543da4e",
+            "b745f22e-1456-569d-9ed4-b0898f51f9f7",
+            "aff060a5-b6f2-5edd-a297-d6096120bc2f",
+            "7a23aa1e-b941-5a36-9809-b5b515c7c010",
+            "a7d93eb0-6acf-57e5-826f-7604bd698fa2",
+            "a8e0351e-109b-5e80-b411-c517bfb75455",
+            "573427bf-59b8-53d8-a9ce-e65e350d041d",
+            "6129d278-5c12-5780-b862-228a2649fdc4",
+            "1f68691e-cb62-5c92-bc41-8ccd5b4c4c25",
+            "7f765c80-4422-5a52-9987-782ebe5d9bde",
+            "36209711-9779-52cd-9ab7-8e2270c89581",
+            "85640df2-daa4-5327-850a-6afab6ffbc42",
+            "091af857-5eb8-53b0-8cef-f227bb72bbb1",
+            "c8a92822-6825-5f85-9373-68a9b6290143",
+            "2b97858e-5a08-59e8-9ab4-dfc94faa1142",
+            "bd84e1b5-0c0b-5432-9602-9403bc4e0391",
+            "84f583d4-cfb6-5b6e-a830-b20705a64530",
+            "5d38396b-02fa-57ba-b66b-188c59db5f19",
+            "b6be760d-f792-5eb3-90f0-a14e4084dce1",
+            "7e0f5b8f-d085-52a1-b01f-2b6af3826db6",
+            "7e694187-bf3f-59ed-b825-13c1abbba28c",
+            "1608b43f-98b9-591b-83a9-a52d64f97c04",
+            "f739f70a-9cad-56c4-87f3-00863379c869",
+            "85f8523c-54e8-5e15-afe2-1c0fa48d6edc",
+            "ec735399-e140-5bf4-859b-cbe106b88fd7",
+            "252830de-7e7f-57ba-833b-1c31c10466bc",
+            "38665e64-9636-5042-9add-9a3f9313c9f7",
+            "aacd610b-1714-55c5-9ba2-5d002d4fbbec",
+            "88827f2d-5d89-570f-ae5b-9a92dd553df3",
+            "5b54bb40-3c32-5b3a-8f47-1b925aa9f1f5",
+            "f26de53b-31c0-58a6-a2f6-3be4f64710f5",
+            "07f2595d-d060-5a3c-bf22-b0905596d5a6",
+            "ecdc1ca4-e787-52b8-9690-67e3cf6be41f",
+            "789226d0-522a-58af-b7f9-59ecf7a5e67b",
+            "44c1dc73-2115-56a4-b1cc-cc294c0061e8",
+            "7c2f36e5-9e47-5ac3-8992-66bf8fc919d6",
+            "cf20cccf-59f3-5f22-bb8a-57a89e75adf0"
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": [],
+  "textures": [
+    {
+      "name": "living_staff_crimson_vestment.png",
+      "relative_path": "living_staff_crimson_vestment.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "df3b6ee8-7bb3-559f-9ee7-76b2679b5b01",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAALAUlEQVR4nO1aC3AdVRn+9nlfyW2aNE2ZkZI2jzattsUmpQVpQUcHESw0QGMBAVFnHEeFURkG5KFSiqDADM7IDDOMHaulUJ6KzCgqSEuBpqFQYZpHm76SkufNfe7evbt7nP/f3NvcNEmD0yDN3C9zc++ec3b3/P/5/sf+ZyUA2LppnZAkoOn25yQ6funRJiFLwGU/eoqPt2y8UlQtWIiScBAtzS249o7nuZ3Q1/yIoO/y+ltzbe+9fI+wMg4arriP29Ze2iiEAF565Vk+vuySK4WqqHjh5Wdy5zScu1LMn1cNGnjwYAea33s710fYdNMFYs2aWqQzDt7c0Y47N+/K679v3ioxt3oO5hWX4G8tH+CXh97J9V8/Z6HIuA6e6m3PO4cg33PteUJRZPh0FX+6f534xfUrhd+nQtcU/P3x68S2XzWygOHiACzbweeWLcUrv93AbYT2Q70YiCSyh3jhkfXC59Mwc0YQB19/QKxZ9SURChVh5sxSbLj6RnF+w2oxe9ZszCyh4xty17EsC/FEDMlUEo7rYDQG4yb6IikMRA1YtouxQMpLOw4Csppr21BRK2zhQpFkrJ9dk7tfFtLohp9etVxcvKYWSSPDAo9c7ZF48ZH1wnZcLF62FJFoErIkQZIlrLhiY9748849X1TOmw9FUZDJZHD0yGHMPaeSJ0ufrmNHuU+SJMyfXw1XCGiqxn37Wz/ARVUmpOFp1jdUwsw48GkKZFnCW7sOoLwliKiTRljR8ZmqCpT4AxhKm/ArCt7/8DA6zCFPwa4Dkv7pUSxQRwv20PY90kPb9+BUWHvrtuELPTPhOFmWYds2f3Rdh4BggV3X5b6MnYGVsVgBsXjMWxIh4PcHWGGbtjWfmPC23Sdd/7Gai0RAqMgIF6Zjo1jTMWQaKPUFuI1OdoSAT1ZgiZOZo2KKQQK6pH3hUZQ+RHcSOG2l+VtVVRaWFENKUWQFpmly36lAI9KuA11WUKz7ELPSfOxCIKB4ilEmuI56muU9eYLkTYnEMlhIEkrXfbAs0+uXJDiOZ/PEElIGfbLKOBVsUqjrIKRorAwyReI6+YKUk8HWnrYJtahiikFUJyGJ+iQQHZumwb/9Pj8LShMWsoDP52MlpNPpnImcCrd0vH5CwAMff34qphiyJLMCiNa00mQCtMLURkJmqU+g3z7dB9uxWfgsM6Z0fphikKCapsO2MxDCZQWcsHuLBaV2Zgf1s6+WcuOmGupU32Ak5UketnFFZZqrHO5IKQCRgMIfCc3KYkXgzFeAoigIBoM5ilOSQytN8FbZUwz99tjgrTw7s08A8lTfgOyZWGCYBjs4SmroWNO0XB8LDQmyrOR8BJnBtPAB8rAzI+dGgpGAxAT6prbsqtNflgleGPRC4ZTPD1MNtm8ll/TQh8If+QD6cOIzLKhhGMP+wcw5zDPeB6iqCstKw6/7WQkkGGUsZAIkOLEjG+/pmMyCBpC5TAsTEEJA13yeV+cooA1nhHRrLz/ICutFBcF+gZ4FSElnPANs26ZkgFNfygfoOSCVSvJviga04lmhU0YSLq06OQPT8xVTDXWqb5CN6yyw66Jl324J+8Yeu+f9d/BJQ53qG9AqmmkTuuY9Cn/aING/O5oaxOoLa0BlrB07O/DgM3tyWchrT9wgTMvGJd//Y67t2V9fLWhlz66uhaYq6DrYhkTSwvrbvZJXFuLwkyIaSaBk2Q/HzGp2bf6W8OsqHNdF9WeXYkZ5GC2v7YDjCiiyhOUbnjjpvFcfv57Ld1TBoqLI3Jo6KLKMzv3/QSxpIRTw/MjqmzdPKpOSqQRGC5OxXRhpGytXVuHOpobcUnX3xxFPpnMnPP3gVYLGmmmbb+w4Ls6pWQjbdfHyY9/IW+L2juMwzPHtmATp7osjmkjDMC0cP9LHi9A/lEJsxD1HImN7/Ye7h/BRfwL9kQSO90UxGDMxFDf5WqSIyUK9+w9vSWNVW+7asEKkLYcpUhzSuQ5Ik7rmtu0jNPvchBenlTjSPTBu/2DU4CIn1Qy6PoogGNDRG0kimcrADup5Y0nxqiJzTXBWSQA0N2IKKbi0JIiqukXMiL3N73Ia/dQDjUJTZTT+5EThdSxIOM2gwqqmyQj4NCxaugQ9/TGUlxbzRGmVS+QoryJRnFlnZhAu8mFBwwp6dubEaagvipKyYrS88SYLSbRe3Pg76Yxwghvu8ErrHrae1P/GkzcKI53h5IeELwrqzILgoV4E/BqbVCSagusKHO9PMPvSFiVHZ2gUGA2iMbGDvsne40kLuiYjFNT5mNqLi/yIJwwQhQ3TZic5bRRw4FgEZTMCIBaQXFQGF0LBUMxAIpVGcYjKYmQaFhIpr3hKDvcTVcDO398kGlatZCd2rP0DVF3+2Lj29+rj14nKBYtQOiOEXTvfwtd+sDVv7I4nbxQJI8OreU5tHQt0tGM/+wAKA1/53pbh8dvyrrt7y7fFusZLAFVGa/PJ5fAsBloeFX0DCRw70MqJ1rKGet7UGS/0TkoBtu2i82gf5syewXY4EXoGkwgNJnjFiMKj0dUXZ8pHYgbC0RRKwgFeWYoofn38x91I3MTRrgFWWMeRwXHH9Q5QmDYRS1KypaLjcC/8vsk/Q6hjNioy5pTPQP9gAilj7JhKO0OapnCOUF5ahGjcwFmV1ej41/3i/Za9oASHYgwlSCmTKkECRUEfaBuubskSDA4l0dXZzuEq6Nfw9Vu8fcgsiCA0vm8wDp2uNQrv/fVewU+LAigrKUKbSc8UwKH2Vmbuvld+zlWGJV+99+OXxR1X8HYXhSvbEafYGSI8i8nh+UmOA+IpC929Q6DtN4oMo7H00okFm+y91LEaj/XEUDQ7iVDQh3hq7IzsdIMSLTIhYgglMmQy3u6Rjaq6xXj3L3cLojbR/XBbK67OS8j+d0hbH1gnigJe1kWOiWIybYzWn7ecqUS5Pnlqis2hgA5VVbCvZe9pm8D/G9LIA9G1WbTvfofp9/mLL4R01jfz+l94+BphWg6ahh96brtqOaeb9Svmcf/utzvZsWXT6/rqOhH0+ZE0DVZicSCImJHE3oPedhX5EXqo6YskseqCFbBtB4fa9jPryIdcPvx+AoG22sNFfsxafsuJdwpqFrF97m7/kNvOnb9ABGjbzbHh13Ts+HBv3jsClb4wyvUA/h3twvbeDu7Lqwj1dA1wnB6MGRg8nu952/65kZ0eZWj00PPwdy4UlRVhzC0vxtLaCpxdEUbj2mUoC/vx8HdXi+XVC9kJOSO2xlJpE+FAiCf+3G+uEZS7kxMtDQdgpjMYjKYwp7KahSe7JweZvX/ayrBPyIKEpW8qqtC96JrZ7Tdyjqm0gfPrluTON10bfkWFObxRO6YP6Poowg5wKJJCW2dPngJqv3hnHhsevPkLIpqkoqaEjqMR3rOn6/YMGQgHqfjhVXpTFhU4RW6LLGGmeJLrfvz0pEyIHn/pPYXikJ/DW9s/NgpSat2X75rU+ddVLBC0La5JXvVZlSUsCM7EpvkXiF2xbqjNL/6MnU/FrDBTkGI0vSHS2dbKb3uQX6DwVr/We90li6SZYX9BgvcOJhEO+TjZIcEHYgbePdh6WnzEUNxgRgxGk7Asm3ON8rLiSZ+/pWfieUjZH02za4QpHCwOlqFM82NntJtfKPhzf+e0cHbjQc7+yJqF4dK+us377tNa8mGoTfQSEW1VSTK/TUHf9LLBolAZylQ/b92TIl6a5kwooIACCiiggAIKKKCAAgoooIACCiiggAIKKKCAAgrAdMd/AX7EztN9psD4AAAAAElFTkSuQmCC"
+    }
+  ]
+}

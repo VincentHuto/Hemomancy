@@ -106,6 +106,10 @@ public interface ClientBridge {
 		return Optional.empty();
 	}
 
+	/** The local player let go of a weapon-art heavy after {@code heldTicks}: guess its strike before the server cues it. */
+	default void predictWeaponArtHeavy(Player player, int heldTicks) {
+	}
+
 	/** Whether a client-side player is mid-crossing through a Lidless Door, from the last state sync. */
 	default boolean isCrossingLidlessDoor(Player player) {
 		return false;

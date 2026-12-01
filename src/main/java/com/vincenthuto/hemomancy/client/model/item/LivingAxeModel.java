@@ -16,6 +16,12 @@ import net.minecraft.client.renderer.RenderType;
 
 public class LivingAxeModel extends Model {
 	public static final ModelLayerLocation living_axe = new ModelLayerLocation(Hemomancy.rloc("living_axe"), "main");
+	/** The tame haft's length (of 16 px), the unleash's length in ticks, and the bone rings' unleashed heights (Blockbench). */
+	public static final float TAME_HAFT = 3F;
+	public static final int UNLEASH_TICKS = 10;
+	public static final float[] RING_Y = {20F, 24F, 28F};
+	/** The parts that ride down with the head when the haft draws in. */
+	public static final String[] RIDING = {"forward_grip_lower_binding", "forward_grip", "forward_grip_upper_binding", "upper_haft_and_langets", "head_socket", "crown_cap", "crown_spur", "blade_column_00", "blade_column_01", "blade_column_02", "blade_column_03", "blade_column_04", "blade_column_05", "blade_column_06_lower", "blade_column_06_upper", "blade_column_07_lower", "blade_column_07_upper", "blade_column_08", "blade_column_09", "honed_edge", "beak_0", "beak_1", "beak_2", "beak_3"};
 
 	private final ModelPart root;
 
@@ -24,11 +30,16 @@ public class LivingAxeModel extends Model {
 		this.root = root;
 	}
 
+	/** A part of the axe by its cube's name (snake case), for the unleash pose. */
+	public ModelPart part(String name) {
+		return root.getChild("axe").getChild(name);
+	}
+
 	public static LayerDefinition createLayers() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition axe = mesh.getRoot().addOrReplaceChild("axe", CubeListBuilder.create(),
 				PartPose.offsetAndRotation(-1.5F, 3F, 7.5F, 0F, -1.570796327F, 0F));
-		axe.addOrReplaceChild("heel_point", CubeListBuilder.create().texOffs(40, 25).addBox(-0.5F, -1F, -0.5F, 1F, 1F, 1F),
+		axe.addOrReplaceChild("heel_point", CubeListBuilder.create().texOffs(12, 29).addBox(-0.5F, -1F, -0.5F, 1F, 1F, 1F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("heel_ferrule", CubeListBuilder.create().texOffs(12, 18).addBox(-1.5F, -3F, -1.5F, 3F, 2F, 3F),
 				PartPose.ZERO);
@@ -36,21 +47,27 @@ public class LivingAxeModel extends Model {
 				PartPose.ZERO);
 		axe.addOrReplaceChild("rear_grip_binding", CubeListBuilder.create().texOffs(40, 18).addBox(-1.5F, -16F, -1.5F, 3F, 1F, 3F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("living_haft", CubeListBuilder.create().texOffs(0, 0).addBox(-1F, -32F, -1F, 2F, 16F, 2F),
-				PartPose.ZERO);
-		axe.addOrReplaceChild("forward_grip_lower_binding", CubeListBuilder.create().texOffs(52, 18).addBox(-1.5F, -33F, -1.5F, 3F, 1F, 3F),
+		axe.addOrReplaceChild("living_haft", CubeListBuilder.create().texOffs(0, 0).addBox(-1F, -16F, -1F, 2F, 16F, 2F),
+				PartPose.offset(0F, -16F, 0F));
+		axe.addOrReplaceChild("bone_ring_0", CubeListBuilder.create().texOffs(52, 18).addBox(-1.5F, -0.5F, -1.5F, 3F, 1F, 3F),
+				PartPose.offset(0F, -20.5F, 0F));
+		axe.addOrReplaceChild("bone_ring_1", CubeListBuilder.create().texOffs(0, 25).addBox(-1.5F, -0.5F, -1.5F, 3F, 1F, 3F),
+				PartPose.offset(0F, -24.5F, 0F));
+		axe.addOrReplaceChild("bone_ring_2", CubeListBuilder.create().texOffs(12, 25).addBox(-1.5F, -0.5F, -1.5F, 3F, 1F, 3F),
+				PartPose.offset(0F, -28.5F, 0F));
+		axe.addOrReplaceChild("forward_grip_lower_binding", CubeListBuilder.create().texOffs(24, 25).addBox(-1.5F, -33F, -1.5F, 3F, 1F, 3F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("forward_grip", CubeListBuilder.create().texOffs(28, 0).addBox(-1F, -43F, -1F, 2F, 10F, 2F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("forward_grip_upper_binding", CubeListBuilder.create().texOffs(0, 25).addBox(-1.5F, -44F, -1.5F, 3F, 1F, 3F),
+		axe.addOrReplaceChild("forward_grip_upper_binding", CubeListBuilder.create().texOffs(36, 25).addBox(-1.5F, -44F, -1.5F, 3F, 1F, 3F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("upper_haft_and_langets", CubeListBuilder.create().texOffs(48, 0).addBox(-1F, -52F, -1F, 2F, 8F, 2F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("head_socket", CubeListBuilder.create().texOffs(36, 0).addBox(-1.5F, -60F, -1.5F, 3F, 8F, 3F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("crown_cap", CubeListBuilder.create().texOffs(12, 25).addBox(-1F, -62F, -1F, 2F, 2F, 2F),
+		axe.addOrReplaceChild("crown_cap", CubeListBuilder.create().texOffs(48, 25).addBox(-1F, -62F, -1F, 2F, 2F, 2F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("crown_spur", CubeListBuilder.create().texOffs(28, 25).addBox(-0.5F, -64F, -0.5F, 1F, 2F, 1F),
+		axe.addOrReplaceChild("crown_spur", CubeListBuilder.create().texOffs(0, 29).addBox(-0.5F, -64F, -0.5F, 1F, 2F, 1F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("blade_column_00", CubeListBuilder.create().texOffs(60, 0).addBox(-2.5F, -59F, -0.5F, 1F, 6F, 1F),
 				PartPose.ZERO);
@@ -66,7 +83,7 @@ public class LivingAxeModel extends Model {
 				PartPose.ZERO);
 		axe.addOrReplaceChild("blade_column_06_lower", CubeListBuilder.create().texOffs(32, 18).addBox(-8.5F, -55F, -0.5F, 1F, 4F, 1F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("blade_column_06_upper", CubeListBuilder.create().texOffs(20, 25).addBox(-8.5F, -60F, -0.5F, 1F, 3F, 1F),
+		axe.addOrReplaceChild("blade_column_06_upper", CubeListBuilder.create().texOffs(56, 25).addBox(-8.5F, -60F, -0.5F, 1F, 3F, 1F),
 				PartPose.ZERO);
 		axe.addOrReplaceChild("blade_column_07_lower", CubeListBuilder.create().texOffs(4, 18).addBox(-9.5F, -55F, -0.5F, 1F, 6F, 1F),
 				PartPose.ZERO);
@@ -78,13 +95,13 @@ public class LivingAxeModel extends Model {
 				PartPose.ZERO);
 		axe.addOrReplaceChild("honed_edge", CubeListBuilder.create().texOffs(12, 0).addBox(-12.5F, -63F, -0.5F, 1F, 17F, 1F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("beak_0", CubeListBuilder.create().texOffs(24, 25).addBox(1.5F, -58F, -0.5F, 1F, 3F, 1F),
+		axe.addOrReplaceChild("beak_0", CubeListBuilder.create().texOffs(60, 25).addBox(1.5F, -58F, -0.5F, 1F, 3F, 1F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("beak_1", CubeListBuilder.create().texOffs(32, 25).addBox(2.5F, -57F, -0.5F, 1F, 2F, 1F),
+		axe.addOrReplaceChild("beak_1", CubeListBuilder.create().texOffs(4, 29).addBox(2.5F, -57F, -0.5F, 1F, 2F, 1F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("beak_2", CubeListBuilder.create().texOffs(36, 25).addBox(3.5F, -56F, -0.5F, 1F, 2F, 1F),
+		axe.addOrReplaceChild("beak_2", CubeListBuilder.create().texOffs(8, 29).addBox(3.5F, -56F, -0.5F, 1F, 2F, 1F),
 				PartPose.ZERO);
-		axe.addOrReplaceChild("beak_3", CubeListBuilder.create().texOffs(44, 25).addBox(4.5F, -55F, -0.5F, 1F, 1F, 1F),
+		axe.addOrReplaceChild("beak_3", CubeListBuilder.create().texOffs(16, 29).addBox(4.5F, -55F, -0.5F, 1F, 1F, 1F),
 				PartPose.ZERO);
 		return LayerDefinition.create(mesh, 64, 64);
 	}

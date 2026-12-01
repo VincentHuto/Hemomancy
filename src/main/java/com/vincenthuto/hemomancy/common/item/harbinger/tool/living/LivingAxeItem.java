@@ -1,5 +1,14 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tool.living;
 
+import com.vincenthuto.hemomancy.common.item.TakesBothHands;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtRules;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtService;
+import com.vincenthuto.hemomancy.common.init.DataComponentInit;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMove;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.FormGuard;
@@ -31,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class LivingAxeItem extends LivingToolItem {
+public class LivingAxeItem extends LivingToolItem implements WeaponArtItem, TakesBothHands {
 	/** Reserve-protected (F-15): a dormant volume pays nothing, and a short one loses the weapon without paying. */
 	private static final BloodAccounting.Source BLOOD_PRICE = BloodAccounting.Source.of("living_axe", Category.TOOL, true);
 
@@ -52,6 +61,38 @@ public class LivingAxeItem extends LivingToolItem {
 		return true;
 	}
 
+	/** Its swings are weapon-art moves (2026-11-30): chops while tame, sweeps and a ground hew unleashed. */
+	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return LivingAxeArtRules.moveset(isUnleashed(stack));
+	}
+
+	/** Unleashed, the stretched haft takes both hands; tame it is one-handed. */
+	@Override
+	public boolean takesBothHands(ItemStack stack) {
+		return isUnleashed(stack);
+	}
+
+	/** Aimed at a block, the axe mines it instead of swinging. */
+	@Override
+	public boolean digs(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public int stateTransitionTicks(ItemStack stack) {
+		return LivingAxeArtRules.UNLEASH_TICKS;
+	}
+
+	/** The ground hew throws iron up where it lands, as the old unleashed swing's burst did. */
+	@Override
+	public void strikeOpened(ServerPlayer player, ItemStack stack, WeaponMove move) {
+		if (move != LivingAxeArtRules.GROUND_HEW || !(player.level() instanceof ServerLevel serverLevel)) return;
+		float yaw = player.getYRot() * Mth.DEG_TO_RAD;
+		Vec3 struck = player.position().add(-Mth.sin(yaw) * 2.0, 0, Mth.cos(yaw) * 2.0);
+		PacketHandler.sendLivingToolBreakParticles(struck, ParticleColor.BLOOD, 64f, serverLevel);
+	}
+
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
 		super.appendHoverText(stack, context, tooltip, flagIn);
@@ -70,7 +111,8 @@ public class LivingAxeItem extends LivingToolItem {
 		if (LivingStaffWeaponFormHelper.wasRestoredOutOfHand(stack, attacker)) {
 			return true;
 		}
-		if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_STATE)) {
+		if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_STATE)
+				&& !com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtStrikes.repeatHit(attacker)) {
 			attacker.heal(this.getLivingAttackDamage() / 2);
 			if (!attacker.level().isClientSide && attacker instanceof Player playerIn) {
 				IBloodVolume playerVolume = HemoCapabilityAccess.getBloodVolume(playerIn)
@@ -93,54 +135,32 @@ public class LivingAxeItem extends LivingToolItem {
 	}
 
 	@Override
-	public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
-		if (entity instanceof Player) {
-			Player player = (Player) entity;
-			if (stack.getItem() instanceof LivingAxeItem) {
-				CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-				if (compound.getBoolean(TAG_STATE)) {
-					if (player.onGround()) {
-
-//						player.knockback(2F, Mth.sin(player.getXRot() * ((float) Math.PI / 180F)),
-//								(-Mth.cos(player.getXRot() * ((float) Math.PI / 180F))));
-						List<Entity> targets = player.level().getEntities(player, player.getBoundingBox().inflate(3.0));
-						if (player.level() instanceof ServerLevel serverLevel) {
-							Vec3 pos = player.position();
-							PacketHandler.sendLivingToolBreakParticles(pos, ParticleColor.BLOOD, 64f, serverLevel);
-						}
-						if (targets.size() > 0) {
-
-							for (Entity target : targets) {
-								if (target instanceof LivingEntity) {
-									LivingEntity livingTarget = (LivingEntity) target;
-									float dam = 3f / targets.size();
-										livingTarget.hurt(TemperWeaponHelper.createWeaponDamageSource(livingTarget, player), dam);
-								}
-							}
-						}
-					}
-				}
-			}
-
-		}
-		return super.onEntitySwing(stack, entity);
-	}
-
-	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
 		InteractionResultHolder<ItemStack> guard = FormGuard.use(worldIn, playerIn, handIn);
 		if (guard != null) return guard;
 		ItemStack stack = playerIn.getMainHandItem();
+		// No toggle while the haft is still changing (both sides read the stamp), and none mid-swing; a refused client copy
+		// is resent so it never shows the other state.
+		if (WeaponArtRules.changing(stack.get(DataComponentInit.WEAPON_STATE_CHANGED.get()), worldIn.getGameTime(),
+				LivingAxeArtRules.UNLEASH_TICKS)
+				|| playerIn instanceof ServerPlayer server && (WeaponArtService.busy(server) || WeaponArtService.switching(server))) {
+			if (playerIn instanceof ServerPlayer server) server.inventoryMenu.sendAllDataToRemote();
+			return InteractionResultHolder.fail(stack);
+		}
 		if (stack.getItem() instanceof LivingAxeItem) {
 			CompoundTag compound = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			if (!compound.getBoolean(TAG_STATE)) {
 				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_WAKE.get(), 0.40f, 1F);
+				playerIn.playSound(SoundInit.LIVING_AXE_HAFT_STRETCH.get(), 0.8f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			} else {
 				playerIn.playSound(SoundInit.ITEM_LIVING_WEAPON_REST.get(), 0.40f, 1F);
+				playerIn.playSound(SoundInit.LIVING_AXE_HAFT_DRAW.get(), 0.8f, 1F);
 				compound.putBoolean(TAG_STATE, !compound.getBoolean(TAG_STATE));
 			}
 			stack.set(DataComponents.CUSTOM_DATA, CustomData.of(compound));
+			// The haft stretches or draws in: no swing starts until it has (and both hands follow the state).
+			if (playerIn instanceof ServerPlayer server) WeaponArtService.stateChanged(server, stack, LivingAxeArtRules.UNLEASH_TICKS);
 		}
 		return super.use(worldIn, playerIn, handIn);
 	}

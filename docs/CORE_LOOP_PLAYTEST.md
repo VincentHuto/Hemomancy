@@ -173,7 +173,6 @@ blood); `/hemo tank clear` removes it.
 4. Fill a Bloody Flask at the Alembic, carry it for ten minutes, drink it: fresh share as blood, clot as Formations.
 5. Hang a scab spike (`pointed_blood_scorched_scab`) under a filled tank over a cauldron: the drip seats a Sanguine
    Condenser owned by the tank's owner; scrape it empty and it goes back to a cauldron.
-6. Press the Formation key: 300 mL for exactly one Formation.
 
 ### Feel and balance questions
 
@@ -189,8 +188,6 @@ blood); `/hemo tank clear` removes it.
 - The two free Formation sources (the crafting recipe, blood-stained stone at the Alembic) are closed since 2026-11-14
   (LP-1), and a bleeding mob sheds a Formation on 0.02% of its ticks (LP-8). Are Formations too scarce at D1 to D3,
   before the first Condenser?
-- The 300 mL Formation key: right against the Condenser's 150 / 125 / 100 per Formation? (`BodyFormationDraw`;
-  `SanguineCondenserRules`)
 
 ### Known limits
 

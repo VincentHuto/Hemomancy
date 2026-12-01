@@ -40,6 +40,7 @@ ext.gameTestSuites = [
     'chum_validation': [alpha: true, run: 'chumGameTestServer', directory: 'build/chum-gametest'],
     'menagerie_validation': [alpha: true, run: 'menagerieGameTestServer', directory: 'build/menagerie-gametest'],
     'strand_validation': [alpha: true, run: 'strandGameTestServer', directory: 'build/strand-gametest'],
+    'weapon_art_validation': [alpha: true, run: 'weaponArtGameTestServer', directory: 'build/weapon-art-gametest'],
     'staff_mining_validation': [alpha: true, run: 'staffMiningGameTestServer', directory: 'build/staff-mining-gametest'],
     'living_land_validation': [alpha: true, run: 'livingLandGameTestServer', directory: 'build/living-land-gametest'],
     'cling_validation': [alpha: true, run: 'clingGameTestServer', directory: 'build/cling-gametest'],

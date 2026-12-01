@@ -646,8 +646,11 @@ minecraft:data_component_type hemomancy:scriptorium_provenance
 minecraft:data_component_type hemomancy:seed_binding
 minecraft:data_component_type hemomancy:staff_fitting
 minecraft:data_component_type hemomancy:staff_rings
+minecraft:data_component_type hemomancy:steeple_flame_until
+minecraft:data_component_type hemomancy:steeple_form
 minecraft:data_component_type hemomancy:structure_scanner_tooltip
 minecraft:data_component_type hemomancy:tincture_doses
+minecraft:data_component_type hemomancy:weapon_state_changed
 minecraft:dimension hemomancy:chamber_of_will
 minecraft:dimension_type hemomancy:chamber_of_will_type
 minecraft:dimension_type hemomancy:fungal_gardens
@@ -792,6 +795,7 @@ minecraft:entity_type hemomancy:phlegethosoma
 minecraft:entity_type hemomancy:possession_echo
 minecraft:entity_type hemomancy:priestess_eruption
 minecraft:entity_type hemomancy:prism_cuttle
+minecraft:entity_type hemomancy:purifying_flame
 minecraft:entity_type hemomancy:putriciel
 minecraft:entity_type hemomancy:pyrosome
 minecraft:entity_type hemomancy:qliphoth_seed_item
@@ -1394,6 +1398,7 @@ minecraft:item hemomancy:pallid_infusion
 minecraft:item hemomancy:pallid_lantern
 minecraft:item hemomancy:pallid_retort
 minecraft:item hemomancy:pallid_silver_chain
+minecraft:item hemomancy:peoples_steeple
 minecraft:item hemomancy:petrified_follower
 minecraft:item hemomancy:phantasmal_blood_lust_boots
 minecraft:item hemomancy:phantasmal_blood_lust_chest
@@ -1825,6 +1830,7 @@ minecraft:particle_type hemomancy:hit_glow
 minecraft:particle_type hemomancy:lethean_drip
 minecraft:particle_type hemomancy:serpent
 minecraft:particle_type hemomancy:sporitic_spore
+minecraft:particle_type hemomancy:steeple_ash
 minecraft:particle_type hemomancy:will_absorption_glow
 minecraft:potion hemomancy:potion_of_arachnid_anastomosis
 minecraft:potion hemomancy:potion_of_blood_binding
@@ -2027,6 +2033,8 @@ minecraft:sound_event hemomancy:ground.pulse
 minecraft:sound_event hemomancy:item.blood_memory.learn
 minecraft:sound_event hemomancy:item.blood_vial.fill
 minecraft:sound_event hemomancy:item.blood_vial.inject
+minecraft:sound_event hemomancy:item.living_axe.haft_draw
+minecraft:sound_event hemomancy:item.living_axe.haft_stretch
 minecraft:sound_event hemomancy:item.living_crossbow.shoot
 minecraft:sound_event hemomancy:item.living_flail.charge_full
 minecraft:sound_event hemomancy:item.living_flail.impact
@@ -2048,6 +2056,13 @@ minecraft:sound_event hemomancy:item.microscope.examine_loop
 minecraft:sound_event hemomancy:item.microscope.focus
 minecraft:sound_event hemomancy:item.microscope.use
 minecraft:sound_event hemomancy:item.morphling.activate
+minecraft:sound_event hemomancy:item.peoples_steeple.burst
+minecraft:sound_event hemomancy:item.peoples_steeple.extend
+minecraft:sound_event hemomancy:item.peoples_steeple.flame
+minecraft:sound_event hemomancy:item.peoples_steeple.ignite
+minecraft:sound_event hemomancy:item.peoples_steeple.poke
+minecraft:sound_event hemomancy:item.peoples_steeple.retract
+minecraft:sound_event hemomancy:item.peoples_steeple.swing_heavy
 minecraft:sound_event hemomancy:item.qliphoth_pome.communion
 minecraft:sound_event hemomancy:item.qliphoth_pome.eat
 minecraft:sound_event hemomancy:item.silent_archon.severance

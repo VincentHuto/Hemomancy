@@ -71,7 +71,6 @@ public final class ClientTickEvents {
         }
         EndgameBossMusicHandler.tick();
         ArmatureCameraEvents.handleArmatureCameraFallback();
-        ClientInputEvents.handleLivingBaghnakhAutoAttack();
         ClientInputEvents.handleCommonClientTickInput();
     }
 }
