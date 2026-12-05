@@ -55,6 +55,8 @@ public final class WeaponArtSessions {
 		float charge = 1;
 		float startYaw;
 		final IntSet hit = new IntOpenHashSet();
+		/** Whether this move has hurt a body yet: its once-a-move extras go with the first body it hurts. */
+		boolean landed;
 		boolean queued;
 		/** The chain so far: the last light link that finished, when, and as which move. */
 		int lastLink = -1;

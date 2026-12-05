@@ -24,12 +24,13 @@ class TemperGuardrailTest {
 			"src/main/java/com/vincenthuto/hemomancy/common/capability/HemoCapabilityAccess.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/capability/PlayerStateSync.java",
 			"src/main/java/com/vincenthuto/hemomancy/common/network/capa/harbinger/PacketSyncBloodTemper.java",
-			"src/main/java/com/vincenthuto/hemomancy/client/screen/overlay/TemperMarksOverlay.java",
 			"src/main/java/com/vincenthuto/hemomancy/client/screen/item/ScryingDiagnosticsScreen.java",
+			// The Crasis Gauge's face and HUD dial read the local player's own pools (2026-12-03).
+			"src/main/java/com/vincenthuto/hemomancy/client/render/gauge/CrasisReadout.java",
 			// The dev-only /hemo temperpool fixture (round two P11) sets the pool full or empty and puts it back.
 			"src/main/java/com/vincenthuto/hemomancy/common/command/CoreLoopFixtures.java",
-			// CQ-63: the Alchemist's one Titration Bandolier is flagged beside the pool; the gift never reads or fills it.
-			"src/main/java/com/vincenthuto/hemomancy/common/mission/alchemist/TitrationBandolierGift.java");
+			// CQ-63: the Alchemist's one Crasis Gauge is flagged beside the pool; the gift never reads or fills it.
+			"src/main/java/com/vincenthuto/hemomancy/common/mission/alchemist/CrasisGaugeGift.java");
 
 	@Test
 	void onlyTheTemperamentPackageAndItsReadersTouchThePool() throws IOException {
@@ -59,6 +60,8 @@ class TemperGuardrailTest {
 		SourceAssertions.assertContains("a pulse's Temper line prices it", pulse,
 				"ManipulationCostLedger.collect(player, this, costMultiplier, temperCharge)");
 		SourceAssertions.assertContains("a dry pulse works softer", pulse, "pulse.workScale() * strength");
+		SourceAssertions.assertContains("a paroxysm's surge reaches the pulse's hit, never its work", pulse,
+				"temperCharge.work()");
 		// CL-12 (NQ-03-1 A): an unread kind fills its schools at the unread share.
 		SourceAssertions.assertContains("absorbing from a creature fills its schools",
 				SourceAssertions.readMainJava("common/item/harbinger/tool/living/BloodAbsorptionItem.java"),

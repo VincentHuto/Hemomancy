@@ -184,8 +184,9 @@ public final class SchoolCombatEvents {
             // The mix bonus (SS-5): a full Phantasmal set's direct hit feeds on every state of another school.
             if (hit.kind() == SchoolHitContext.Kind.DIRECT && owner != target && SchoolReactions.reacts(owner))
                 damage *= SchoolReactions.mixMultiplier(target, hit.primary());
-            // A cast that ran dry of Temper lands softer (core loop Track 4); a state's payoff bonus is not scaled.
-            damage *= hit.strength();
+            // A cast that ran dry of Temper lands softer (core loop Track 4), a paroxysm's surge harder on a creature;
+            // a state's payoff bonus is not scaled.
+            damage *= SchoolHitContext.strengthAgainst(target instanceof Player, hit.strength());
             damage += stateBonus;
             if (hit.ability().getPath().equals("osseous_bloom"))
                 damage = Math.min(com.vincenthuto.hemomancy.common.manipulation.congeatio.OsseousBloomManip.damageCap(target), damage);

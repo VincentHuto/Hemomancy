@@ -12,6 +12,8 @@
       }
     ]
   },
+  "humoral.paroxysm": {"subtitle": "subtitle.hemomancy.humoral.paroxysm", "sounds": [{"name": "hemomancy:manipulation/blood_rush/cast1", "volume": 0.85, "pitch": 0.8}, {"name": "hemomancy:manipulation/blood_rush/cast2", "volume": 0.85, "pitch": 0.8}, {"name": "hemomancy:manipulation/blood_rush/cast3", "volume": 0.85, "pitch": 0.8}, {"name": "hemomancy:manipulation/blood_rush/cast4", "volume": 0.85, "pitch": 0.8}]},
+  "item.crasis_gauge.glance": {"subtitle": "subtitle.hemomancy.item.crasis_gauge.glance", "sounds": [{"name": "minecraft:item.spyglass.use", "type": "event", "pitch": 1.6, "volume": 0.6}]},
   "item.microscope.use": {
     "subtitle": "subtitle.hemomancy.item.microscope.use",
     "sounds": [

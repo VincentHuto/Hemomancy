@@ -260,7 +260,7 @@ public final class PlaythroughCrimsonTroupeGameTests {
 		String notFoundPavilion = net.minecraft.network.chat.Component.translatable(NOT_FOUND,
 				com.vincenthuto.hemomancy.common.item.harbinger.CircusWaybillItem.seeking(CircusWaybillSearch.PAVILIONS)).getString();
 		String attuned = net.minecraft.network.chat.Component.translatable(ATTUNED).getString();
-		CircusWaybillSearch.clearSessionState();
+		CircusWaybillSearch.logout(p.player().getUUID());
 		Outcome normal = p.use(InteractionHand.MAIN_HAND);
 		PlaythroughLog.note(helper, "waybillFindsNothing", "normal " + normal.saidKeys());
 		normal.said(SEARCHING).didNotSay(ATTUNED);

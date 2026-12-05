@@ -150,7 +150,7 @@ overnight build did is in [owner_answers/BUILD_LOG_2026-11-14.md](owner_answers/
 
 ## 1. Needs your answer
 
-8 rows. You answered all 102 rows on 2026-11-14. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
+12 rows. You answered all 102 rows on 2026-11-14. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
 one line under "Rulings that bind" in its topic doc. What is left: the two rows you asked to have explained first,
 the blood-on-the-ground question, one new question the build raised, one from the school-state design of
 2026-11-22 one the blood moveset's build raised (BM-1; BM-2 was built as recommended, and BM-3, Quick Caster's question, went with the pins on 2026-11-27) and one note from its closing review (BM-124, three forms that are number tiers). BM-4, BM-61, BM-89 and BM-90 were built to their
@@ -193,7 +193,7 @@ cannot be earned.
 | WA-1 | The People's Steeple is creative-only (2026-11-30). How is it won, and who may wield it at full strength? Anyone can now, as with the other Unstained weapons, and a Harbinger may still cast while holding it. | A: a Clarity-path reward (late purity stage), Unstained only. B: a world find anyone can wield, purity scaling its damage. C: as A, and a Harbinger may hold it but not wreathe it. | A, decided with the story you are drafting | the acquisition build | |
 | WA-2 | The Steeple's flame costs nothing yet. Should wreathing it spend something? | A: nothing (the 40-tick channel is the cost). B: a measure of White Humor from the reservoir. C: a Pale Humor Flask's coating. | B, if the White Humor reservoir is meant to fuel Unstained acts | the flame's price | |
 | WA-10 | The unleashed Living Blade's extra 20 wound (`LivingBladeArtRules.UNLEASHED_WOUND`, once per move) is dealt inside `hurtEnemy`, while the target is still invulnerable from the main hit, so a body loses the larger of the two, max(hit, 20), not their sum. On a body at 2 Pressure the main hit can raise it to 3 and the wound then ruptures it. Both are older than weapon arts; stage 2 kept them as they were. | A: keep it (the wound is a floor of 20, and the rupture on the second blow is a feature). B: add the wound to the main hit as a strike bonus on the first body, so the two sum and the rupture reads only the hit. C: deal the wound a tick later, after the invulnerability, so the two sum and the wound can rupture. | B. One hit, one number, and the rupture follows the finisher rule (a full-strength cut on 3 Pressure). | Nothing waits on it; the build gives A. | |
-| WA-11 | Since stage 2 (2026-11-30) no Living form but the Axe digs: weapon arts swing at a block instead of breaking it unless the weapon digs (the spec's rule), so a left click on a block with the Blade, Spear, Torch, Flail, Sickle or Claws swings and breaks nothing. Before, each broke blocks the vanilla way. | A: keep it (forms fight, the Axe and Hematic Hewing dig). B: give some forms digging (say which: the Sickle on plants and leaves, the Claws on dirt, ...). C: every form digs at hand speed when aimed at a block. | A. The Staff's weapon grip already pours nothing into the world, and Hewing is a Degree 1 memory. | Nothing waits on it; the build gives A. | |
+| WA-11 | Since stage 2 (2026-11-30) no Living form but the Axe digs: weapon arts swing at a block instead of breaking it unless the weapon digs (the spec's rule), so a left click on a block with the Blade, Spear, Torch, Flail, Sickle or Claws swings and breaks nothing. Before, each broke blocks the vanilla way. (The Unstained dagger and glaive were ruled on 2026-12-05: they break no block; recorded in the reference.) | A: keep it (forms fight, the Axe and Hematic Hewing dig). B: give some forms digging (say which: the Sickle on plants and leaves, the Claws on dirt, ...). C: every form digs at hand speed when aimed at a block. | A. The Staff's weapon grip already pours nothing into the world, and Hewing is a Degree 1 memory. | Nothing waits on it; the build gives A. | |
 
 ---
 
@@ -233,7 +233,7 @@ task is built. If you disagree with one, write what you want in its last column 
 
 ## 3. Remaining work
 
-45 rows: 19 can be built today, 26 wait on an answer, another task, a play or listening session, or a hold you
+47 rows: 18 can be built today, 29 wait on an answer, another task, a play or listening session, or a hold you
 placed, or are only a watch. Build 2 (2026-11-14 to 2026-11-16, 37 packages, [owner_answers/BUILD_LOG_2.md](owner_answers/BUILD_LOG_2.md))
 built the rest. "Ready" means nothing open touches the row.
 
@@ -246,7 +246,7 @@ built the rest. "Ready" means nothing open touches the row.
 | Verbs, strand skills and cleats | 1 | 0 | 1 | [05-verbs-sculpting-and-strands.md](owner_answers/05-verbs-sculpting-and-strands.md) |
 | Lash and rebuilt held forms | 1 | 0 | 1 | the lash ledger `.superpowers/sdd/2026-11-12-lash-rework/progress.md` |
 | Blood moveset | 12 | 11 | 1 | the specs `superpowers/specs/2026-11-25-blood-moveset-design.md`, `superpowers/specs/2026-11-25-blood-moveset-stage2-tools-design.md` and `superpowers/specs/2026-11-26-blood-moveset-stage3-*.md`, the handoffs `.superpowers/sdd/2026-11-25-blood-moveset/progress.md`, `.superpowers/sdd/2026-11-25-blood-moveset-stage2/progress.md` and `.superpowers/sdd/2026-11-26-moveset-stage3/progress.md` |
-| HUD and the Bandolier | 0 | 0 | 0 | the HUD ledger `.superpowers/sdd/2026-11-12-living-hematic-hud/progress.md` |
+| HUD and the Crasis Gauge | 0 | 0 | 0 | the HUD ledger `.superpowers/sdd/2026-11-12-living-hematic-hud/progress.md` |
 | Creatures and spawns | 0 | 0 | 0 | [06-creatures-and-spawns.md](owner_answers/06-creatures-and-spawns.md) |
 | Bosses | 0 | 0 | 0 | [07-bosses.md](owner_answers/07-bosses.md) |
 | Saints and mausoleums | 5 | 0 | 5 | [08-saints-and-mausoleums.md](owner_answers/08-saints-and-mausoleums.md) |
@@ -259,6 +259,7 @@ built the rest. "Ready" means nothing open touches the row.
 | Dialogue, lessons and Liber | 2 | 1 | 1 | [16-npc-dialogue-canon-and-liber.md](owner_answers/16-npc-dialogue-canon-and-liber.md) |
 | Sound | 3 | 0 | 3 | the sound audit `docs/audits/2026-11-13-sound/README.md` |
 | Architecture, tests and housekeeping | 3 | 1 | 2 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
+| Humoral doctrine | 3 | 0 | 3 | the spec `superpowers/specs/2026-12-01-humoral-constitution-design.md` (project 1 of 4, built 2026-12-01) |
 | School states and the Blood Lust sets | 0 | 0 | 0 | all built 2026-11-24, recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md); the discussion is [archived](archive/plans/Hemomancy-which-reading-states-on-targets-player-s-own-discussion-2026-11-22-172321.md) |
 
 ### Menagerie and the firsts
@@ -368,8 +369,15 @@ built the rest. "Ready" means nothing open touches the row.
 
 | Task | What is left | Size | State |
 | --- | --- | --- | --- |
-| WA-4 (stage 3) | Move the Unstained dagger, glaive and warhammer onto weapon arts, then delete `UnstainedWeaponPlayerPose`'s strokes and `SwingComboTracker`. | M | next (stage 2, the Living forms, built 2026-11-30) |
 | WA-5 | Weapon guards and weapon movements for each weapon (the slots exist and are empty; a weapon guard takes sneak-use only when defined). | M per weapon | waits on your designs |
+
+### Humoral doctrine
+
+| Task | What is left | Size | State |
+| --- | --- | --- | --- |
+| HD-2 | The doctrine text beyond the first lesson: the eight school pages of the Liber and `LORE_REFERENCE` written to their humor, and the other speakers' lines. | M | waits on your read of the built page and lessons |
+| HD-3 | School reframes: each school's look and descriptions pulled toward its humor (Lux as luminous secretion, Tenebris as ink rather than void, Ferric beyond iron, Ductilis as nerve). | L | waits on your design pass |
+| HD-4 | New content: Osseous Bloom to Ferric (check its school states and progression first), and the eight adjacent-school reactions (Hyperaemia, Perfusion, Insulation, Torpor, Adipocere, Mummification, Calcination, Effervescence) through `SchoolReactionRules`. Lux's missing Magister stays D-26. | L | waits on your designs |
 
 ### Architecture, tests and housekeeping
 
@@ -429,7 +437,7 @@ balancing list.
 | PR-17 | Play the menagerie (section 8 of `docs/CORE_LOOP_PLAYTEST.md`): leash hold and upkeep, the vat economy (about 0.3 Temper per mL fed on a 20-health kind, about 0.6 on a cow, on a read kind; an unread kind gives half since B10), how fast unfed vessels die, the rattle, taint speed, the tether and the brood thread. | Now |
 | PR-24 | Play the firsts and the Liber's reveal pace. Brought On and Carried by the Vein now wear the goal frame. Along the Red cannot be earned yet. | Now. Best after CQ-45. |
 | FX-20 | Compare `build/overnight/P05-fix1-shots/vessel-10-bestiary-met-50.png` and `vessel-11-bestiary-studied-50.png` with the `before-` shots in `build/overnight/P05-fx20-scale3/`. Say whether the 130 px list and 108 px text column read, or whether to stack the preview above the text. | Now |
-| CL-12 | Read the new lines: the vessel line and the two Bestiary lines now say an unread kind "gives half its Temper", the new action-bar line "Unread blood. Only half its Temper takes hold until you examine its kind.", the Liber page Unread Humours and the Alchemist's `craft.humours.line1`. Tune the unread share (0.5, `BloodResearch.UNREAD_SHARE`) in play. | Now |
+| CL-12 | Read the new lines: the vessel line and the two Bestiary lines now say an unread kind "gives half its Temper", the new action-bar line "Unread blood. Only half its Temper takes hold until you examine its kind.", the Liber page Unread Humors and the Alchemist's `craft.humors.line1`. Tune the unread share (0.5, `BloodResearch.UNREAD_SHARE`) in play. | Now |
 | B10 (school pages) | Read the seven rewritten school pages in the Liber (Ferric, Fervent, Frigid, Incandescent, Neurotic, Ruinous, Umbral): each held line now says what the held form does since 2026-11-12, and the six cut memories read R-only. | Now |
 | B10 (vessel chrome) | Look at the new `ScreenChromeReview` shot of the Specimen Vat screen: `build/screen-chrome-review/screenshots/chrome-after-specimen_vessel.png`. | Now |
 
@@ -637,16 +645,27 @@ moveset and the closing pass, the framework, batch A, batch B).
 | DU-5 | The Conductive Mark's R cast: 2 levels at once and an arc of 4 a body. Judge it against the arc tap (which needs two taps for the same two levels) and its 50-tick cooldown. | Now |
 | DU-6 (builder's calls) | Lodestone still conducts a Ductilis hit, and a plain Ferric hit on a Disrupted body now reacts with nothing (a burst would spend the Ductilis charge); bosses carry levels and conduct but are never interrupted, slowed or paralysed; the arc spends nothing, so the signal run keeps the node's charge. Keep or change each. | Now |
 
-### HUD and the Bandolier
+### Humoral constitution
 
 | Id | What to play, watch, read or tune | After |
 | --- | --- | --- |
+| HC-1 | Play both bodies from the third Degree and tune every `HumoralRules` number: the band edges (0.35, 0.55, full at 0.15 and 0.85), maturity at 100, the scar pull (5% a point), the coction floor (a quarter of the cap at 0.15 a second) and the eased dry rule (1.10x / 0.95x cast, 1.25x / 0.85x Sculpting), the crisis fill and burn (half again, a quarter), and the paroxysm (8 seconds, 1.3x, half again as long, one level deeper, the vent to zero, 30 seconds between starts). Built without you: one full pool opens all three dominant schools, PvP is untouched, weapon-form melee is outside it, a relog vents it. | Now |
+| HC-2 | Look at and listen to the paroxysm: the surge on the body (`ParoxysmSurgeGeometry`, veins in each dominant school's colour on a racing heartbeat, a chest flare), the status icon, and the sound, which for now is Blood Rush's cast at a lower pitch. A bespoke sound from the Game Audio Pro library is owed. | Now |
+| HC-3 | Open the Scrying podium's new Constitution tab: the compass, the point, the name, the lines. No still was taken; the label text is pinned by `HumoralLabelsTest`. | Now |
+| HC-4 | A watcher who arrives during a paroxysm does not see the surge (its cue is not resent on start of tracking, as the thermal cues are). Say if the eight seconds need it. | Now |
+
+### HUD and the Crasis Gauge
+
+| Id | What to play, watch, read or tune | After |
+| --- | --- | --- |
+| CG-1 | Look at the Crasis Gauge: the bracer on the forearm (`vanity-mirror-9/10-gauge-*.png`), its icon and slot outline, and the HUD dial (`crasis_dial_back`/`_front`, seated on the outward flank; `temper-rack-*.png`). The art is my first pass from `tools/gui/living_hud_art.py` and `tools/model_export/crasis_gauge.py`; the owner is having the model redesigned and the face turned into a radar graph from `docs/superpowers/specs/2026-12-03-crasis-gauge-visual-brief.md` (2026-12-03). | Now |
+| CG-2 | Feel the glance (hold V): the rise over 7 ticks, the first-person framing (the face drawn square to the eye just above the raised forearm, `vanity-mirror-11-glance-first-person.png`), the third-person pose (`-12-`), and what cancels it (any strike, use, cast, flick, real movement-key move, hit). The sound is vanilla's spyglass at a higher pitch for now. | Now |
+| CG-3 | The default display is `WRIST`; say if new players should start on `BOTH`. The dial's needle is short for a balanced body by design; say if it should read longer. | Now |
 | UN-33 | Look at the two HUD changes made after your approval: the Morphling jar as vivianite glass (green back glass, 11 round pores, two beaded with blood, a crimson stopper in an iron collar) and the polished vials (shaded cap, paper label, a front-glass layer drawn twice on a full vial). `runTemperRackReviewClient`. The whole-pixel HUD scale in the same row is ruled. | Any time |
-| UN-46 | In a real session, hover each Temper vial and read its tooltip. Two review runs aborted on the hover check and a later run passed all 44 scenes and 3 hovers. Press F3+T once with the HUD up and see the binding redraw: no test covers the cache after a resource reload. While there, watch the heartbeat quicken at low blood and the gold binding at Apotheos. | Now: the Alchemist gives the Bandolier with her D2 Temper lesson (CQ-63, built 2026-11-15) |
-| UN-45 | Your own planned texture edits for the vial seats. The frames `base_degree_0` to `8` are now written by `tools/gui/vessel_frame_seats.py` from pristine copies in `tools/gui/vessel_frame_source/`. Edit the pristine copies and re-run the script, not the outputs. `exportHudLayouts -Pforce` overwrites hand-edited layouts in `textures/gui/blood_hud/layouts/`. | Any time |
+| UN-45 | Your own planned texture edits for the vessel frames. The frames `base_degree_0` to `8` are written by `tools/gui/vessel_frame_seats.py` (only the crown cut since the vials left the HUD on 2026-12-03) from pristine copies in `tools/gui/vessel_frame_source/`. Edit the pristine copies and re-run the script, not the outputs. `exportHudLayouts -Pforce` overwrites hand-edited layouts in `textures/gui/blood_hud/layouts/`. | Any time |
 | UN-34 | Look at the Sanguine Vigil in a client, dormant and with blood stored: stone plinth, iron shaft with bone vertebrae and sinew stays, catalyst dish, iron yoke with an eye that opens when lit, light 6. Keep or redraw. Say if the dish should show the stored catalyst and the gauge a fill level. It is on or off today. | Now: `runMenagerieReviewClient` shots `vigils`, `vigil-dormant-close`, `vigil-lit-close` (B12) |
 | UN-35 | Play joined vats: set four vats in a square, stack to 2x2x2, lead a horse in, break one vat. The rules you will meet, built without you: only squares join (three vats stay apart), a vessel holding a creature never grows, breaking any vat frees the creature, a joined vessel cannot be lifted with its creature, each vat adds 800 mL of buffer. Say if any should change. | Now: `runMenagerieReviewClient` shots `joined-vats`, `vat-horse-close`, `vat-cube-close` (B12) |
-| B12 (CQ-63, UN-8, UN-56, UN-62, UN-64) | Read the new Alchemist line `hemomancy.dialogue.event.alchemist_bandolier_given` and the changed `hemomancy.alchemist.craft.temper.catalysts.line2`; craft a Bandolier (two leather, a Sinew Cord, three glass bottles); feel Gloam without the Obscured ambush; check a tap on a boat, an item frame or with a sword in the main hand now hits as vanilla; check the lash lets go the moment you release; see the Morphling jar in LEGACY_ICON mode behind its glass. | Any time |
+| B12 (CQ-63, UN-8, UN-56, UN-62, UN-64) | Read the Alchemist line `hemomancy.dialogue.event.alchemist_gauge_given` and `hemomancy.alchemist.craft.temper.catalysts.line2` (both rewritten for the Crasis Gauge 2026-12-03); craft a gauge (hematic iron scrap, bone, a Sinew Cord, vivianite glass); feel Gloam without the Obscured ambush; check a tap on a boat, an item frame or with a sword in the main hand now hits as vanilla; check the lash lets go the moment you release; see the Morphling jar in LEGACY_ICON mode behind its glass. | Any time |
 
 ### Creatures and spawns
 
@@ -840,8 +859,8 @@ moveset and the closing pass, the framework, batch A, batch B).
 
 | Id | What to play, watch, read or tune | After |
 | --- | --- | --- |
-| WA-7 | Play the Steeple's greatsword and sword-spear, the Living Axe and (stage 2, 2026-11-30) the Living Blade, Spear, Torch, Flail, Sickle and Claws: every timing, arc, reach, weight, lunge and slow is a starting value in `PeoplesSteepleRules`, `LivingAxeArtRules`, `LivingBladeArtRules`, `LivingSpearArtRules`, `LivingTorchArtRules`, `LivingFlailArtRules`, `LivingSickleArtRules` and `LivingClawsArtRules`. Feel the two-handed Spear and Claws (no shield while out), the Claws' held rake, the empty Flail while its head is thrown, the Sickle's mode change mid-swing and the Blade's toggle refused mid-cut. Run `runWeaponArtReviewClient` for stills (the forms' are `form-<item>-*`, the Claws' off-hand rake `form-living_baghnakh-off-rake*`). | now |
-| WA-8 | Watch the motions (`PeoplesSteepleMotions`, `LivingAxeMotions`, and since stage 2 `LivingBladeMotions`, `LivingSpearMotions`, `LivingTorchMotions`, `LivingFlailMotions`, `LivingSickleMotions`, `LivingClawsMotions`, each ported from its old stroke), the Spear's two-handed carry, the Claws' mirrored off-hand claw and its rakes in both views, the Blade's and Spear's blood trails, the two-handed rest grip, the hilt and haft changes, the ghost flame on the blade and ground, its trail, embers and ash, and the Axe's blood trail. | now |
+| WA-7 | Play the Steeple's greatsword and sword-spear, the Living Axe and (stage 2, 2026-11-30) the Living Blade, Spear, Torch, Flail, Sickle and Claws: every timing, arc, reach, weight, lunge and slow is a starting value in `PeoplesSteepleRules`, `LivingAxeArtRules`, `LivingBladeArtRules`, `LivingSpearArtRules`, `LivingTorchArtRules`, `LivingFlailArtRules`, `LivingSickleArtRules` and `LivingClawsArtRules`. Feel the two-handed Spear and Claws (no shield while out), the Claws' held rake, the empty Flail while its head is thrown, the Sickle's mode change mid-swing and the Blade's toggle refused mid-cut. Since stage 3 (2026-12-04) also the Absolution Dagger, Silthmere Glaive and Unstained Warhammer (`AbsolutionDaggerArtRules`, `SilthmereGlaiveArtRules`, `UnstainedWarhammerArtRules`): the dagger's thrust is as long as its vanilla attack cooldown; since 2026-12-05 the glaive (pokes, cut, spin, run-through) and the warhammer (two swings and a ringing slam) chain two-handed, so their damage per second against one body and against groups is new and wants playing; the glaive's cut takes every body in its arc rather than three at most, each a full attack (enchantments, durability and its kill purity per body). Run `runWeaponArtReviewClient` for stills (the forms' are `form-<item>-*`, the Claws' off-hand rake `form-living_baghnakh-off-rake*`, the Unstained weapons' `unstained-<item>-*`). | now |
+| WA-8 | Watch the motions (`PeoplesSteepleMotions`, `LivingAxeMotions`, and since stage 2 `LivingBladeMotions`, `LivingSpearMotions`, `LivingTorchMotions`, `LivingFlailMotions`, `LivingSickleMotions`, `LivingClawsMotions`, and since stage 3 `AbsolutionDaggerMotions`, ported from its old stroke; the glaive and warhammer play the Steeple's and the unleashed Axe's motions in the sword-spear's carry, their first-person frames and off-hand grips a first pass, `unstained-*` stills), the Spear's two-handed carry, the Claws' mirrored off-hand claw and its rakes in both views, the Blade's and Spear's blood trails, the two-handed rest grip, the hilt and haft changes, the ghost flame on the blade and ground, its trail, embers and ash, and the Axe's blood trail. | now |
 | WA-9 | Listen to `item.peoples_steeple.*` and `item.living_axe.haft_*`, edited from Game Audio Pro without your pick (UN-44). | now |
 
 ### Architecture, tests and housekeeping
@@ -881,7 +900,7 @@ Deferred or parked by your answers. Listed so they are not lost.
 | PR-28 | Shader proof on a second GPU vendor. NVIDIA-only is accepted for now. | Visuals, particles and texels |
 | VX-3 | A Vascular Dowsing visual upgrade. It stays a UI-like locator unless he asks. | Visuals, particles and texels |
 | VX-9 (glyphs) | Rising glyphs on the Scriptorium, only if he wants letters back. | Visuals, particles and texels |
-| VX-7 (redesign) | Bold Unstained rite visuals, and real rings and falls for the Bells, Clarity Ascension, Glass Lungs, Silver Veil, hand bell, moth shed and White Humour burst. Waits for the Unstained ritual system. | Visuals, particles and texels |
+| VX-7 (redesign) | Bold Unstained rite visuals, and real rings and falls for the Bells, Clarity Ascension, Glass Lungs, Silver Veil, hand bell, moth shed and White Humor burst. Waits for the Unstained ritual system. | Visuals, particles and texels |
 | VX-1 (held forms) | Any upgrade to the eight rebuilt held forms and the three lashes. A new decision after the re-grade in 09 T7. | Visuals, particles and texels |
 | VX-6 (Neural Overload arc) | The audit's optional lightning arc beside Neural Overload's edge glow. Only if the glow reads weak in PR-26. | Visuals, particles and texels |
 | Playthrough (no id) | Unstained playthrough bands, until that path's design settles. | D0 to D6 journey and bloodlines |

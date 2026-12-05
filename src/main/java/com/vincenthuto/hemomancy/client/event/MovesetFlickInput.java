@@ -24,6 +24,7 @@ public final class MovesetFlickInput {
 		boolean pressed = false;
 		while (KeyMappings.movesetFlick.consumeClick()) pressed = true;
 		if (!pressed || player == null || minecraft.screen != null) return;
+		com.vincenthuto.hemomancy.client.player.CrasisGlance.cancel();
 		if (player.getMainHandItem().getItem() instanceof WeaponArtItem art && art.togglesOnFlick(player.getMainHandItem())) {
 			// A weapon whose mode the flick changes (the People's Steeple) takes the key from the Staff's flick.
 			PacketHandler.sendToServer(WeaponStateTogglePacket.INSTANCE);

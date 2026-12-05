@@ -102,7 +102,7 @@ class LivingWeaponPlayerPoseTest {
 		return new Matrix4f(poses.last().pose());
 	}
 
-	private static UnstainedWeaponPlayerPose.ArmPose arm(Stroke stroke, float progress) {
+	private static ArmPose arm(Stroke stroke, float progress) {
 		return LivingWeaponPlayerPose.thirdPerson(stroke, progress, true);
 	}
 

@@ -1014,6 +1014,8 @@ minecraft:item hemomancy:covenant_mantle
 minecraft:item hemomancy:covenant_throne
 minecraft:item hemomancy:cracked_bone_bricks
 minecraft:item hemomancy:cracked_polished_venous_stone_bricks
+minecraft:item hemomancy:crasis_gauge
+minecraft:item hemomancy:crasis_lens
 minecraft:item hemomancy:crimson_flames
 minecraft:item hemomancy:crimson_lacquer
 minecraft:item hemomancy:crimson_vestment_fitting
@@ -1686,7 +1688,6 @@ minecraft:item hemomancy:tincture_laboring_arms
 minecraft:item hemomancy:tincture_predatory_eyes
 minecraft:item hemomancy:tincture_sanguine_fists
 minecraft:item hemomancy:tincture_second_pulse
-minecraft:item hemomancy:titration_bandolier
 minecraft:item hemomancy:toxicognath
 minecraft:item hemomancy:troupe_rigging
 minecraft:item hemomancy:umbral_enzyme
@@ -1803,6 +1804,7 @@ minecraft:mob_effect hemomancy:neural_overload
 minecraft:mob_effect hemomancy:noctifly_agaric
 minecraft:mob_effect hemomancy:obscured
 minecraft:mob_effect hemomancy:paralysis
+minecraft:mob_effect hemomancy:paroxysm
 minecraft:mob_effect hemomancy:pinned
 minecraft:mob_effect hemomancy:poison_resistance
 minecraft:mob_effect hemomancy:rime
@@ -2030,9 +2032,11 @@ minecraft:sound_event hemomancy:entity.will.hurt
 minecraft:sound_event hemomancy:entity.will.materialize
 minecraft:sound_event hemomancy:entity.will.presence_sting
 minecraft:sound_event hemomancy:ground.pulse
+minecraft:sound_event hemomancy:humoral.paroxysm
 minecraft:sound_event hemomancy:item.blood_memory.learn
 minecraft:sound_event hemomancy:item.blood_vial.fill
 minecraft:sound_event hemomancy:item.blood_vial.inject
+minecraft:sound_event hemomancy:item.crasis_gauge.glance
 minecraft:sound_event hemomancy:item.living_axe.haft_draw
 minecraft:sound_event hemomancy:item.living_axe.haft_stretch
 minecraft:sound_event hemomancy:item.living_crossbow.shoot

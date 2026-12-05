@@ -15,7 +15,6 @@ import com.vincenthuto.hemomancy.client.model.armor.SilentArchonArmorModel;
 import com.vincenthuto.hemomancy.client.model.armor.UnstainedArmorModel;
 import com.vincenthuto.hemomancy.client.model.armor.VestmentOfTheFinalMoltArmorModel;
 import com.vincenthuto.hemomancy.client.player.LivingWeaponPlayerPose;
-import com.vincenthuto.hemomancy.client.player.UnstainedWeaponPlayerPose;
 import com.vincenthuto.hemomancy.client.render.item.BloodGourdItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.HemolymphopodaHeadpieceItemRenderer;
 import com.vincenthuto.hemomancy.client.render.item.LanternTickHelmetItemRenderer;
@@ -843,8 +842,8 @@ public final class ItemClientExtensions {
 			@Override
 			public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 					ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-				UnstainedWeaponPlayerPose.firstPersonDagger(poses, swingProgress, equipProgress, arm == HumanoidArm.RIGHT);
-				return true;
+				return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+						equipProgress, partialTick);
 			}
 
 			@Override
@@ -865,8 +864,8 @@ public final class ItemClientExtensions {
 			@Override
 			public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 					ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-				UnstainedWeaponPlayerPose.firstPersonGlaive(poses, swingProgress, equipProgress, arm == HumanoidArm.RIGHT);
-				return true;
+				return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+						equipProgress, partialTick);
 			}
 
 			@Override
@@ -902,8 +901,8 @@ public final class ItemClientExtensions {
 			@Override
 			public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
 					ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
-				UnstainedWeaponPlayerPose.firstPersonHammer(poses, swingProgress, equipProgress, arm == HumanoidArm.RIGHT);
-				return true;
+				return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+						equipProgress, partialTick);
 			}
 
 			@Override

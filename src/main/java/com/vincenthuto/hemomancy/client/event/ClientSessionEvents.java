@@ -46,6 +46,7 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.common.manipulation.mortem.DeadPledgeTally.clearClient();
         com.vincenthuto.hemomancy.client.event.MovesetMoveInput.clear();
         com.vincenthuto.hemomancy.client.event.MovesetFlickInput.clear();
+        com.vincenthuto.hemomancy.client.player.CrasisGlance.clear();
         com.vincenthuto.hemomancy.client.player.WeaponArtClientState.clear();
         com.vincenthuto.hemomancy.client.data.VerbRefusalClientState.clear();
     }
@@ -73,6 +74,7 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.common.manipulation.congeatio.GlacialCourseMove.clearClient();
         com.vincenthuto.hemomancy.client.event.MovesetMoveInput.clear();
         com.vincenthuto.hemomancy.client.event.MovesetFlickInput.clear();
+        com.vincenthuto.hemomancy.client.player.CrasisGlance.clear();
         com.vincenthuto.hemomancy.client.player.WeaponArtClientState.clear();
         com.vincenthuto.hemomancy.client.render.world.WeaponTrailRenderer.clear();
         com.vincenthuto.hemomancy.client.render.world.BloodGuardGeometry.clear();

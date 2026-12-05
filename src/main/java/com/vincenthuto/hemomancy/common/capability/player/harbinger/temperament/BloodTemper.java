@@ -12,13 +12,13 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  * done). Filled by drawing from living creatures and by dissolving catalysts, burned by Sculptings and casts, halved by
  * death. The amounts are bounded by {@link TemperRules#cap}, which reads alignment; the holder does not know
  * alignment, so callers pass the cap. {@code seen} records every school the player has held or run dry in, for the HUD.
- * {@code bandolierGiven} records the Alchemist's one Titration Bandolier (CQ-63); it survives death with the rest.
+ * {@code gaugeGiven} records the Alchemist's one Crasis Gauge (CQ-63); it survives death with the rest.
  */
 public class BloodTemper implements INBTSerializable<CompoundTag> {
 	private static final EnumBloodTemper[] SCHOOLS = EnumBloodTemper.values();
 	private final float[] pool = new float[SCHOOLS.length];
 	private int seen;
-	private boolean bandolierGiven;
+	private boolean gaugeGiven;
 	private transient boolean syncDirty;
 	private transient long lastNoticeTick = Long.MIN_VALUE;
 
@@ -64,12 +64,12 @@ public class BloodTemper implements INBTSerializable<CompoundTag> {
 		return seen;
 	}
 
-	public boolean bandolierGiven() {
-		return bandolierGiven;
+	public boolean gaugeGiven() {
+		return gaugeGiven;
 	}
 
-	public void markBandolierGiven() {
-		bandolierGiven = true;
+	public void markGaugeGiven() {
+		gaugeGiven = true;
 	}
 
 	/** Every school at {@link TemperRules#afterDeath}. */
@@ -119,7 +119,7 @@ public class BloodTemper implements INBTSerializable<CompoundTag> {
 			if (pool[school.ordinal()] > 0.0F) tag.putFloat(school.name(), pool[school.ordinal()]);
 		}
 		tag.putInt("seen", seen);
-		if (bandolierGiven) tag.putBoolean("bandolier_given", true);
+		if (gaugeGiven) tag.putBoolean("gauge_given", true);
 		return tag;
 	}
 
@@ -130,7 +130,7 @@ public class BloodTemper implements INBTSerializable<CompoundTag> {
 			pool[school.ordinal()] = Float.isFinite(value) ? Math.max(0.0F, value) : 0.0F;
 		}
 		seen = tag.getInt("seen");
-		bandolierGiven = tag.getBoolean("bandolier_given");
+		gaugeGiven = tag.getBoolean("gauge_given");
 		syncDirty = true;
 	}
 }

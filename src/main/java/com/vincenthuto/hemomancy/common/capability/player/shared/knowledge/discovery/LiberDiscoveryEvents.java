@@ -166,7 +166,7 @@ public final class LiberDiscoveryEvents {
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("specimen_vat"), LiberEntryDefinitions.MENAGERIE);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("specimen_vat"), LiberEntryDefinitions.THE_BROOD);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("tainted_meat"), LiberEntryDefinitions.MENAGERIE);
-		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("bloody_vial"), LiberEntryDefinitions.UNREAD_HUMOURS);
+		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("bloody_vial"), LiberEntryDefinitions.UNREAD_HUMORS);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("venous_basin"), LiberEntryDefinitions.LIVING_VEINS_AND_BASINS);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("catalyst_feeder"), LiberEntryDefinitions.LIVING_VEINS_AND_BASINS);
 		BookEntryRegistry.registerItemUnlock(Hemomancy.rloc("catalyst_feeder"), LiberEntryDefinitions.THE_GROUND_NETWORK);
@@ -206,7 +206,7 @@ public final class LiberDiscoveryEvents {
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_TAINTED_HARVEST, LiberEntryDefinitions.FED_GROUND);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_CHUM_CATCH, LiberEntryDefinitions.CHUM);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_IN_GLASS, LiberEntryDefinitions.MENAGERIE);
-		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_STUDIED, LiberEntryDefinitions.UNREAD_HUMOURS);
+		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_STUDIED, LiberEntryDefinitions.UNREAD_HUMORS);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_LAND_STRIKE, LiberEntryDefinitions.LIVING_LAND);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_FULL_NIGHT, LiberEntryDefinitions.THE_BODY_AND_THE_DAY);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_MOON_BROUGHT_ON, LiberEntryDefinitions.THE_WORLD_ANSWERS);

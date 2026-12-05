@@ -5,7 +5,10 @@ import com.vincenthuto.hemomancy.client.player.LivingAxeMotions;
 import com.vincenthuto.hemomancy.client.player.LivingBladeMotions;
 import com.vincenthuto.hemomancy.client.player.LivingTorchMotions;
 import com.vincenthuto.hemomancy.client.player.PeoplesSteepleMotions;
-import com.vincenthuto.hemomancy.client.player.UnstainedWeaponPlayerPose;
+import com.vincenthuto.hemomancy.client.player.AbsolutionDaggerMotions;
+import com.vincenthuto.hemomancy.client.player.ArmPose;
+import com.vincenthuto.hemomancy.client.player.SilthmereGlaiveMotions;
+import com.vincenthuto.hemomancy.client.player.UnstainedWarhammerMotions;
 import com.vincenthuto.hemomancy.client.player.WeaponArtMotions;
 import com.vincenthuto.hemomancy.client.render.world.WeaponTrailRenderer;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
@@ -25,6 +28,9 @@ public final class WeaponArtMotionRegistrar {
 	public static void register(FMLClientSetupEvent event) {
 		PeoplesSteepleMotions.register();
 		LivingAxeMotions.register();
+		AbsolutionDaggerMotions.register();
+		SilthmereGlaiveMotions.register();
+		UnstainedWarhammerMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingClawsMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingSickleMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingSpearMotions.register();
@@ -36,19 +42,30 @@ public final class WeaponArtMotionRegistrar {
 		// carry, held by the heel with the free hand behind the head. First person: out and up toward the crosshair, the
 		// butt or heel running off the bottom-right where the weapon hand is.
 		WeaponArtMotions.registerCarry(ItemInit.peoples_steeple.get(), new WeaponArtMotions.Carry(
-				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
 						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
 				-.32F, .10F, -.20F, 0, -.72F, .82F));
 		WeaponArtMotions.registerCarry(ItemInit.living_axe.get(), new WeaponArtMotions.Carry(
-				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
 						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
 				-.26F, .06F, -.08F, 0, -.72F, .82F));
 		// The Living Spear rests in the sword-spear's carry, held at its rear grip with the free hand on the forward grip;
 		// its first-person frame is sized so the same offsets place it (LivingSpearItemRenderer).
 		WeaponArtMotions.registerCarry(ItemInit.living_spear.get(), new WeaponArtMotions.Carry(
-				new UnstainedWeaponPlayerPose.ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
 						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
 				-.32F, .10F, -.20F, 0, -.72F, .82F));
+		// The Silthmere Glaive and the Unstained Warhammer take both hands (the owner's ruling of 2026-12-05): the glaive
+		// rests in the sword-spear's carry, the warhammer in the unleashed axe's; each renderer sizes its first-person frame
+		// so the same offsets place it.
+		WeaponArtMotions.registerCarry(ItemInit.silthmere_glaive.get(), new WeaponArtMotions.Carry(
+				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
+				-.32F, .10F, -.20F, 0, -.72F, .82F));
+		WeaponArtMotions.registerCarry(ItemInit.unstained_warhammer.get(), new WeaponArtMotions.Carry(
+				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
+						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
+				-.26F, .06F, -.08F, 0, -.72F, .82F));
 		WeaponTrailRenderer.register(ItemInit.living_axe.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
 		WeaponTrailRenderer.register(ItemInit.living_spear.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
 		WeaponTrailRenderer.register(ItemInit.living_blade.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());

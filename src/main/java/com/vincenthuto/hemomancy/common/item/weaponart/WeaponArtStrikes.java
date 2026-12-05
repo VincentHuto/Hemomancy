@@ -30,16 +30,35 @@ public final class WeaponArtStrikes {
 	private WeaponArtStrikes() {
 	}
 
-	private record Striking(ServerPlayer player, LivingEntity target, float bonus, boolean first) { }
+	private static final class Striking {
+		final ServerPlayer player;
+		final LivingEntity target;
+		final float bonus;
+		final boolean first;
+		/** The hit reached the damage stage: it hurt the body, not a shield or an invulnerable one. */
+		boolean landed;
 
-	public static void strike(ServerPlayer player, LivingEntity target, WeaponMove move, float charge, float bonus,
+		Striking(ServerPlayer player, LivingEntity target, float bonus, boolean first) {
+			this.player = player;
+			this.target = target;
+			this.bonus = bonus;
+			this.first = first;
+		}
+	}
+
+	/**
+	 * Lands one move's hit on {@code target}; {@code first} while the move has hurt no body yet. Returns whether it hurt
+	 * the body (a shielded or invulnerable body is untouched, and the next body is still the move's first).
+	 */
+	public static boolean strike(ServerPlayer player, LivingEntity target, WeaponMove move, float charge, float bonus,
 			boolean first) {
 		target.invulnerableTime = 0;
 		((LivingEntityAttackStrengthAccessor) player).hemomancy$setAttackStrengthTicker(FULL_STRENGTH);
 		AttributeInstance attack = player.getAttribute(Attributes.ATTACK_DAMAGE);
 		AttributeModifiers.sync(attack, WEIGHT, move.damage() * charge - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
 				true);
-		striking = new Striking(player, target, bonus, first);
+		Striking now = new Striking(player, target, bonus, first);
+		striking = now;
 		try {
 			player.attack(target);
 		} finally {
@@ -50,6 +69,13 @@ public final class WeaponArtStrikes {
 			float yaw = player.getYRot() * Mth.DEG_TO_RAD;
 			target.knockback(move.knockback(), Mth.sin(yaw), -Mth.cos(yaw));
 		}
+		return now.landed;
+	}
+
+	/** Whether {@code attacker} is landing a weapon-art hit right now (a move's strike is inside its attack). */
+	public static boolean striking(net.minecraft.world.entity.player.Player attacker) {
+		Striking now = striking;
+		return now != null && now.player == attacker;
 	}
 
 	/**
@@ -58,14 +84,14 @@ public final class WeaponArtStrikes {
 	 */
 	public static boolean repeatHit(LivingEntity attacker) {
 		Striking now = striking;
-		return now != null && now.player() == attacker && !now.first();
+		return now != null && now.player == attacker && !now.first;
 	}
 
 	/** The move's flat bonus on the hit it is landing; nothing for any other hit. */
 	public static void applyStrike(LivingDamageEvent.Pre event) {
 		Striking now = striking;
-		if (now == null || now.bonus() == 0 || event.getEntity() != now.target()
-				|| event.getSource().getEntity() != now.player()) return;
-		event.setNewDamage(event.getNewDamage() + now.bonus());
+		if (now == null || event.getEntity() != now.target || event.getSource().getEntity() != now.player) return;
+		now.landed = true;
+		if (now.bonus != 0) event.setNewDamage(event.getNewDamage() + now.bonus);
 	}
 }

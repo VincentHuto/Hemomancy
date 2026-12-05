@@ -137,7 +137,6 @@ public final class ManipulationCastFixGameTests {
 		player.setXRot(0.0F);
 		Zombie target = zombie(helper, player.position().add(0.0D, 0.0D, 4.0D));
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(500.0D);
@@ -163,7 +162,6 @@ public final class ManipulationCastFixGameTests {
 					"The shared Blood Binding effect did not immobilize the target");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			target.discard();
 			player.discard();
 		}
@@ -174,7 +172,6 @@ public final class ManipulationCastFixGameTests {
 		ServerPlayer player = player(helper, "blood-binding-miss-test");
 		player.setPos(helper.absoluteVec(new Vec3(2.5D, 2.0D, 2.5D)));
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(500.0D);
@@ -190,7 +187,6 @@ public final class ManipulationCastFixGameTests {
 					"A missed Blood Binding cast still started cooldown");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			player.discard();
 		}
 	}
@@ -203,7 +199,6 @@ public final class ManipulationCastFixGameTests {
 		player.setXRot(0.0F);
 		Zombie target = zombie(helper, player.position().add(0.0D, 0.0D, 4.0D));
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(500.0D);
@@ -220,7 +215,6 @@ public final class ManipulationCastFixGameTests {
 					"Rejected Blood Binding still started cooldown");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			target.discard();
 			player.discard();
 		}
@@ -535,7 +529,6 @@ public final class ManipulationCastFixGameTests {
 	public static void ironheartedRejectsPartialCharge(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "partial-ironheart-test");
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(1_000.0D);
@@ -557,7 +550,6 @@ public final class ManipulationCastFixGameTests {
 					"Rejected partial charge started a cooldown");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			player.discard();
 		}
 	}
@@ -748,7 +740,6 @@ public final class ManipulationCastFixGameTests {
 			batch = "manipulationChannelWard")
 	public static void continuousWardPaysUpkeepAndCoolsDownOnStop(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "continuous-ward-test");
-		BloodManipulation.clearSessionState();
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);
 		blood.setBloodVolume(300.0D);
@@ -789,7 +780,6 @@ public final class ManipulationCastFixGameTests {
 						"Continuous ward cooldown did not begin on stop");
 				helper.succeed();
 			} finally {
-				BloodManipulation.clearSessionState();
 				player.discard();
 			}
 		});
@@ -871,7 +861,6 @@ public final class ManipulationCastFixGameTests {
 			batch = "manipulationChannelMending")
 	public static void sanguineMendingRepairsPerPulseAndCoolsDownOnStop(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "continuous-mending-test");
-		BloodManipulation.clearSessionState();
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);
 		blood.setBloodVolume(500.0D);
@@ -895,7 +884,6 @@ public final class ManipulationCastFixGameTests {
 						"Mending cooldown did not begin on stop");
 				helper.succeed();
 			} finally {
-				BloodManipulation.clearSessionState();
 				player.discard();
 			}
 		});
@@ -905,7 +893,6 @@ public final class ManipulationCastFixGameTests {
 			batch = "manipulationChannelDowsing")
 	public static void vascularDowsingStopsWhenTheNextUpkeepCannotBePaid(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "continuous-dowsing-test");
-		BloodManipulation.clearSessionState();
 		var blood = HemoCapabilityAccess.getBloodVolume(player);
 		blood.setActive(true);
 		blood.setBloodVolume(100.0D);
@@ -926,7 +913,6 @@ public final class ManipulationCastFixGameTests {
 						"Forced Dowsing stop did not apply its cooldown");
 				helper.succeed();
 			} finally {
-				BloodManipulation.clearSessionState();
 				player.discard();
 			}
 		});
@@ -944,7 +930,6 @@ public final class ManipulationCastFixGameTests {
 		helper.getLevel().setBlockAndUpdate(origin, net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState());
 		helper.getLevel().setBlockAndUpdate(branch, net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState());
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(1_000.0D);
@@ -966,7 +951,6 @@ public final class ManipulationCastFixGameTests {
 					"Lignum Mortis did not dismantle its marked logs on release");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			player.discard();
 		}
 	}
@@ -985,7 +969,6 @@ public final class ManipulationCastFixGameTests {
 		helper.getLevel().setBlockAndUpdate(cap,
 				net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState());
 		try {
-			BloodManipulation.clearSessionState();
 			var blood = HemoCapabilityAccess.getBloodVolume(player);
 			blood.setActive(true);
 			blood.setBloodVolume(1_000.0D);
@@ -1003,7 +986,6 @@ public final class ManipulationCastFixGameTests {
 					"A forced Lignum Mortis stop dismantled the mushroom structure");
 			helper.succeed();
 		} finally {
-			BloodManipulation.clearSessionState();
 			player.discard();
 		}
 	}

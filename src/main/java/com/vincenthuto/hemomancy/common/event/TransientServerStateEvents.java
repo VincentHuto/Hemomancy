@@ -124,6 +124,8 @@ public final class TransientServerStateEvents {
 		com.vincenthuto.hemomancy.common.entity.npc.dialogue.OfferedDialogues.clearSessionState();
 		BloodManipulation.clearSessionState();
 		com.vincenthuto.hemomancy.common.damage.SchoolSwitches.clearSessionState();
+		com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralParoxysm.clearSessionState();
+		com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGlancePresence.clearSessionState();
 		HematicCommandManager.clearSessionState();
 		com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash.clearSessionState();
 		StillArt.clearSessionState();
@@ -281,6 +283,8 @@ public final class TransientServerStateEvents {
 			com.vincenthuto.hemomancy.common.util.ServerboundRateLimiter.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtSessions.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.damage.SchoolSwitches.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralParoxysm.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGlancePresence.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationDiagnosticsSync.logout(serverPlayer);
 			ManipulationChannelManager.logout(serverPlayer);

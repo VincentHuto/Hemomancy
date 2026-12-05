@@ -32,11 +32,6 @@ public final class HudLayoutExport {
             String name = layout.fileName();
             List<int[]> images = new ArrayList<>(List.of(layers.art(), layers.dormant(), layers.apotheos()));
             List<String> suffixes = new ArrayList<>(List.of("", "_dormant", "_apotheos"));
-            if (layout.temper()) {
-                int[][] vials = vialLayers(assembly);
-                images.addAll(List.of(vials));
-                suffixes.addAll(List.of("_vials", "_vials_liquid", "_vials_mouth", "_vials_glass"));
-            }
             for (int i = 0; i < images.size(); i++) {
                 File file = new File(dir, name + suffixes.get(i) + ".png");
                 if (file.exists() && !force) {
@@ -50,33 +45,6 @@ public final class HudLayoutExport {
             }
         }
         System.out.println("HUD layouts: wrote " + wrote + ", kept " + kept + " in " + dir);
-    }
-
-    /** The vials as the shared sprites place them: art, liquid in key colours, a mouth dot each, and the front glass. */
-    static int[][] vialLayers(HudAssembly assembly) {
-        int w = assembly.layout().width(), h = assembly.layout().height();
-        int[] art = new int[w * h], liquid = new int[w * h], mouth = new int[w * h], glass = new int[w * h];
-        for (var seat : assembly.vials()) {
-            var sprite = assembly.vialArt().sprite(seat.pointsRight());
-            int key = 0xFF000000 | BakedVials.KEYS[seat.school()];
-            for (int i = 0; i < sprite.dx().length; i++) {
-                int x = seat.mouthX() + sprite.dx()[i], y = seat.mouthY() + sprite.dy()[i];
-                if (x >= 0 && y >= 0 && x < w && y < h) art[y * w + x] = sprite.argb()[i];
-            }
-            for (int i = 0; i < sprite.liquidDx().length; i++) {
-                int x = seat.mouthX() + sprite.liquidDx()[i], y = seat.mouthY() + sprite.liquidDy()[i];
-                if (x >= 0 && y >= 0 && x < w && y < h) liquid[y * w + x] = key;
-            }
-            var front = assembly.vialArt().glass(seat.pointsRight());
-            for (int i = 0; i < front.dx().length; i++) {
-                int x = seat.mouthX() + front.dx()[i], y = seat.mouthY() + front.dy()[i];
-                if (x >= 0 && y >= 0 && x < w && y < h) glass[y * w + x] = front.argb()[i];
-            }
-            if (seat.mouthX() >= 0 && seat.mouthY() >= 0 && seat.mouthX() < w && seat.mouthY() < h) {
-                mouth[seat.mouthY() * w + seat.mouthX()] = key;
-            }
-        }
-        return new int[][]{art, liquid, mouth, glass};
     }
 
     /** Every state the HUD can show, on both sides. */

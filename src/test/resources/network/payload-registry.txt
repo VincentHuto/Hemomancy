@@ -1,6 +1,6 @@
 # Registered Hemomancy payloads for this PROTOCOL_VERSION, checked by PayloadProtocolVersionTest.
 # When the set changes, bump PacketHandler.PROTOCOL_VERSION and rewrite this file.
-version 77
+version 78
 playToServer ActivateArmorSetAbilityC2SPacket
 playBidirectional AntecedentEffectPacket
 playToServer ArborFruitInteractPacket
@@ -26,6 +26,7 @@ playToClient ClairaudiographSoundPacket
 playToServer ClosePendingWhisperPacket
 playToClient ConductionPathPacket
 playToServer CradleMovesetPacket
+playToServer CrasisGlancePacket
 playToClient DatapackSyncPacket
 playToClient DeadPledgeSyncPacket
 playToServer DialogueOptionPacket
@@ -119,6 +120,7 @@ playToClient PacketSyncCircusSchool
 playToClient PacketSyncCling
 playToClient PacketSyncClinicalBlood
 playToClient PacketSyncCourtProgress
+playToClient PacketSyncCrasisGlance
 playToClient PacketSyncDegree
 playToClient PacketSyncFaneBoundaries
 playToClient PacketSyncFungalProjection

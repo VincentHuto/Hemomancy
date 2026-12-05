@@ -15,6 +15,9 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.Manipu
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationEquipHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationSlotSnapshot;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralConstitution;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralReading;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.IBloodTemperament;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.IVascularSystem;
@@ -26,6 +29,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -138,6 +142,7 @@ public class ScryingDiagnosticsScreen extends AbstractContainerScreen<ScryingDia
 			case BLOOD -> drawBloodTab(graphics, player, x + 16, y + CONTENT_TOP);
 			case MANIPULATIONS -> drawManipulationsTab(graphics, player, x + 16, y + CONTENT_TOP);
 			case TEMPER -> drawTemperTab(graphics, player, x + 16, y + CONTENT_TOP);
+			case CONSTITUTION -> drawConstitutionTab(graphics, player, x + 16, y + CONTENT_TOP);
 		}
 	}
 
@@ -165,6 +170,88 @@ public class ScryingDiagnosticsScreen extends AbstractContainerScreen<ScryingDia
 		drawTemper(graphics, player, x, y);
 		drawTemperamentProfile(graphics, player, x, y + 48);
 		drawRiteReadiness(graphics, player, x, y + 122);
+	}
+
+	/**
+	 * The humoral compass: the eight Tempers at their points, the Eukrasia and Leaning rings, and where this body lands,
+	 * with its name and what its band is doing. Below the third Degree the point shows but nothing is settled.
+	 */
+	private void drawConstitutionTab(GuiGraphics graphics, LocalPlayer player, int x, int y) {
+		HumoralReading reading = HumoralConstitution.of(player);
+		int radius = 54;
+		int cx = x + radius + 4;
+		int cy = y + radius + 14;
+		drawSection(graphics, Component.translatable("screen.hemomancy.scrying_diagnostics_tabs.constitution"), x, y);
+		graphics.hLine(cx - radius, cx + radius, cy, BORDER_DARK);
+		graphics.vLine(cx, cy - radius, cy + radius, BORDER_DARK);
+		drawRing(graphics, cx, cy, radius, BORDER);
+		drawRing(graphics, cx, cy, Math.round(radius * HumoralRules.LEANING_EDGE), BAD);
+		drawRing(graphics, cx, cy, Math.round(radius * HumoralRules.EUKRASIA_EDGE), GOOD);
+		for (EnumBloodTemper temper : EnumBloodTemper.values()) {
+			double angle = Math.toRadians(HumoralRules.angle(temper));
+			int px = cx + (int) Math.round(Math.cos(angle) * radius);
+			int py = cy - (int) Math.round(Math.sin(angle) * radius);
+			graphics.fill(px - 3, py - 3, px + 3, py + 3, BORDER_DARK);
+			graphics.fill(px - 2, py - 2, px + 2, py + 2, temperColor(temper));
+		}
+		int px = cx + Math.round(reading.x() * radius);
+		int py = cy - Math.round(reading.y() * radius);
+		graphics.fill(px - 2, py - 2, px + 3, py + 3, BORDER_DARK);
+		graphics.fill(px - 1, py - 1, px + 2, py + 2, 0xFFFFFFFF);
+
+		int textX = x + radius * 2 + 18;
+		int width = 290 - (textX - x);
+		int line = y + 14;
+		line = drawWrapped(graphics, HumoralLabels.label(reading), textX, line, width, reading.settled() ? HEADER : MUTED);
+		line = drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.imbalance",
+				String.format(java.util.Locale.ROOT, "%.2f", reading.imbalance()), percent(reading.maturity())),
+				textX, line + 2, width, TEXT);
+		if (!reading.settled()) {
+			drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.unsettled"), textX, line + 4,
+					width, WARN);
+			return;
+		}
+		if (reading.crisis() > 0.0F) {
+			MutableComponent names = Component.empty();
+			for (int i = 0; i < reading.dominant().size(); i++) {
+				if (i > 0) names.append(Component.translatable("screen.hemomancy.scrying.constitution.separator"));
+				names.append(BloodManipulation.temperName(reading.dominant().get(i)));
+			}
+			line = drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.dominant", names),
+					textX, line + 4, width, TEXT);
+			drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.crisis",
+					percent(reading.crisis()), percent(HumoralRules.CRISIS_FILL * reading.crisis()),
+					percent(HumoralRules.CRISIS_BURN * reading.crisis())), textX, line + 4, width, BAD);
+		} else if (reading.coction() > 0.0F) {
+			drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.coction",
+					percent(reading.coction()), percent(HumoralRules.COCTION_FLOOR_SHARE * reading.coction())),
+					textX, line + 4, width, GOOD);
+		} else {
+			drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.leaning"), textX, line + 4,
+					width, MUTED);
+		}
+	}
+
+	private void drawRing(GuiGraphics graphics, int cx, int cy, int radius, int color) {
+		for (int i = 0; i < 72; i++) {
+			double angle = i * Math.PI * 2 / 72;
+			int px = cx + (int) Math.round(Math.cos(angle) * radius);
+			int py = cy + (int) Math.round(Math.sin(angle) * radius);
+			graphics.fill(px, py, px + 1, py + 1, color);
+		}
+	}
+
+	/** Draws {@code text} wrapped to {@code width}; returns the y below it. */
+	private int drawWrapped(GuiGraphics graphics, Component text, int x, int y, int width, int color) {
+		for (var line : this.font.split(text, width)) {
+			graphics.drawString(this.font, line, x, y, color);
+			y += 10;
+		}
+		return y;
+	}
+
+	private static String percent(float share) {
+		return Math.round(share * 100.0F) + "%";
 	}
 
 	private void drawBloodVolume(GuiGraphics graphics, LocalPlayer player, int x, int y) {

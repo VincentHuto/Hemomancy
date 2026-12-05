@@ -28,7 +28,7 @@ public enum CreativeTabGroup {
 			"blood_absorption", "blood_projection", "living_syringe", "bloody_vial", "cleansing_hemolymph", "vial_rack",
 			"bloody_flask", "bloody_jug", "blood_gourd_white", "blood_gourd_red", "blood_gourd_black","curved_horn",
 			"hematic_microscope", "scrying_dish", "hematic_suture_needle", "vascular_poultice", "vitality_chalice", "vascular_status_gauge",
-			"sanguine_conduit", "charm_of_vascularium", "titration_bandolier", "unsigned_ancestral_ledger",
+			"sanguine_conduit", "charm_of_vascularium", "crasis_lens", "crasis_gauge", "unsigned_ancestral_ledger",
 			"terrestrial_speculum", "mind_spike", "listening_scar", "ahaematic_colloid", "wax_cylinder",
 			"ambergris_cylinder", "corpse_wax_cylinder", "memory_thread", "sporitic_thurible")),
 	STATIONS(List.of(

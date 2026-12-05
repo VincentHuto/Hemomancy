@@ -8,23 +8,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HudAssemblyTest {
     @Test
-    void theTrickleEndsAtTheSurfaceInsideTheGlass() {
-        for (boolean mirrored : new boolean[]{false, true}) {
-            var layout = new BloodHudLayout(true, Reserve.GOURD, true, true, mirrored);
-            var assembly = HudAssembly.build(layout, HudMasksFixture.masks());
-            int surface = assembly.vesselSurfaceY(0.4);
-            var window = HudMasksFixture.vesselWindow();
-            var vessel = layout.vessel();
-            for (var seat : assembly.vials()) {
-                int[][] path = TemperStream.path(seat, surface);
-                int[] end = seat.entryY() < surface ? new int[]{seat.entryX(), surface - 1} : new int[]{seat.entryX(), seat.entryY()};
-                assertArrayEquals(end, path[path.length - 1], "school " + seat.school() + ": above the blood it falls to the"
-                        + " surface, below it it pours straight in");
-                for (int[] p : path) {
-                    if (p[1] <= seat.entryY()) continue;
-                    assertTrue(window.at(p[0] - vessel.x(), p[1] - vessel.y()), "the fall stays inside the glass");
-                }
+    void theDialIsGraftedIntoTheBinding() {
+        for (Reserve reserve : Reserve.values()) for (boolean mirrored : new boolean[]{false, true}) {
+            var layout = new BloodHudLayout(true, reserve, true, false, mirrored);
+            var dial = layout.dialRect();
+            int[] paint = HudAssembly.build(layout, HudMasksFixture.masks()).binding().paint(7, false);
+            // The binding wraps the dial's rim: a ring just outside the dial's art carries binding all round its middle.
+            int y = dial.y() + dial.h() / 2;
+            int outside = mirrored ? dial.x() - 1 : dial.x() + dial.w();
+            boolean bound = false;
+            for (int x = Math.min(outside, dial.x() + dial.w() / 2); x <= Math.max(outside, dial.x() + dial.w() / 2); x++) {
+                if (x >= 0 && x < layout.width() && paint[y * layout.width() + x] != 0) bound = true;
             }
+            assertTrue(bound, layout.key() + ": the dial is joined to the body by binding");
         }
     }
 
@@ -33,36 +29,6 @@ class HudAssemblyTest {
         var assembly = HudAssembly.build(new BloodHudLayout(true, Reserve.NONE, true, false, false), HudMasksFixture.masks());
         assertTrue(assembly.vesselSurfaceY(1.0) < assembly.vesselSurfaceY(0.5));
         assertTrue(assembly.vesselSurfaceY(0.5) < assembly.vesselSurfaceY(0.0));
-    }
-
-    @Test
-    void fittedVialsSitOnTheBinding() {
-        for (Reserve reserve : new Reserve[]{Reserve.GOURD, Reserve.HORN, Reserve.RIB}) for (boolean mirrored : new boolean[]{false, true}) {
-            var layout = new BloodHudLayout(false, reserve, true, false, mirrored);
-            var assembly = HudAssembly.build(layout, HudMasksFixture.masks());
-            var raw = layout.vials();
-            for (int i = 0; i < raw.size(); i++) {
-                var seat = assembly.vials().get(i);
-                int x = assembly.binding().seatX(raw.get(i).fitRow(), seat.pointsRight());
-                assertTrue(Math.abs(seat.mouthX() - x) <= 6 && Math.abs(seat.mouthY() - raw.get(i).fitRow()) <= 6,
-                        reserve + " school " + seat.school());
-            }
-        }
-    }
-
-    @Test
-    void schoolAtFindsEveryVial() {
-        for (boolean blood : new boolean[]{true, false}) {
-            var layout = new BloodHudLayout(blood, blood ? Reserve.NONE : Reserve.GOURD, true, false, false);
-            var assembly = HudAssembly.build(layout, HudMasksFixture.masks());
-            for (var seat : assembly.vials()) {
-                var sprite = assembly.vialArt().sprite(seat.pointsRight());
-                int cx = seat.mouthX() + sprite.dx()[sprite.dx().length / 2];
-                int cy = seat.mouthY() + sprite.dy()[sprite.dy().length / 2];
-                assertEquals(seat.school(), assembly.schoolAt(cx + 0.5f, cy + 0.5f));
-            }
-            assertEquals(-1, assembly.schoolAt(-5, -5));
-        }
     }
 
     @Test
@@ -101,6 +67,7 @@ class HudAssemblyTest {
                 cover(covered, w, masks.vessel(), layout.vessel());
                 cover(covered, w, masks.reserve(reserve), layout.reserveRect());
                 cover(covered, w, masks.jar(), layout.jarRect());
+                cover(covered, w, masks.dial(), layout.dialRect());
                 // Flood the open sky in from the canvas edge; any uncovered pixel it cannot reach is a trapped gap.
                 boolean[] sky = new boolean[w * h];
                 java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
@@ -138,18 +105,6 @@ class HudAssemblyTest {
     }
 
     @Test
-    void streamPathsAreBuiltOncePerBloodLevel() {
-        var assembly = HudAssembly.build(new BloodHudLayout(true, Reserve.NONE, true, false, false), HudMasksFixture.masks());
-        var seat = assembly.vials().get(0);
-        int[][] first = assembly.streamPath(seat, 90);
-        assertSame(first, assembly.streamPath(seat, 90), "same blood level, same cached path");
-        assertArrayEquals(TemperStream.path(seat, 90), first);
-        int[][] lower = assembly.streamPath(seat, 100);
-        assertNotSame(first, lower);
-        assertArrayEquals(TemperStream.path(seat, 100), lower);
-    }
-
-    @Test
     void theAssemblyCacheKeepsOnlyTheRecentStates() {
         var cache = new HudAssemblyCache(2);
         var masks = HudMasksFixture.masks();
@@ -177,8 +132,8 @@ class HudAssemblyTest {
         int pixel = java.util.stream.IntStream.range(0, edited.length).filter(i -> edited[i] != 0).findFirst().orElseThrow();
         edited[pixel] = 0xFF00FF00;
         var baked = new BindingTile(layers.width(), layers.height(), edited, layers.dormant(), layers.apotheos());
-        var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(), plain.vesselWindow(),
-                plain.binding(), plain.vials(), name -> name.equals(layout.fileName()) ? baked : null, name -> null);
+        var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(), plain.dial(),
+                plain.vesselWindow(), plain.binding(), name -> name.equals(layout.fileName()) ? baked : null);
         int[] paint = HudAssembly.build(layout, masks).binding().paint(7, false);
         assertEquals(0xFF00FF00, paint[pixel], "the hand-edited pixel is what shows");
         assertEquals(grown.paint(3, false).length, paint.length);
@@ -189,8 +144,8 @@ class HudAssemblyTest {
         var plain = HudMasksFixture.masks();
         var layout = new BloodHudLayout(true, Reserve.HORN, true, true, true);
         var grown = HudAssembly.build(layout, plain).binding();
-        var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(), plain.vesselWindow(),
-                plain.binding(), plain.vials(), name -> grown.layers(), name -> null);
+        var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(), plain.dial(),
+                plain.vesselWindow(), plain.binding(), name -> grown.layers());
         var baked = HudAssembly.build(layout, masks).binding();
         for (int degree : new int[]{0, 3, 7}) {
             assertArrayEquals(grown.paint(degree, false), baked.paint(degree, false), "degree " + degree);
@@ -206,61 +161,7 @@ class HudAssemblyTest {
             assertTrue(layout.fileName().matches("[a-z_]+"), layout.fileName());
             assertTrue(names.add(layout.fileName()), "unique: " + layout.fileName());
         }
-        assertEquals("vessel_gourd_vials_jar_right", new BloodHudLayout(true, Reserve.GOURD, true, true, true).fileName());
-    }
-
-    @Test
-    void handPlacedVialsKeepTheirSchoolsMouthsAndLiquid() {
-        var plain = HudMasksFixture.masks();
-        for (var layout : new BloodHudLayout[]{new BloodHudLayout(true, Reserve.GOURD, true, true, false),
-                new BloodHudLayout(false, Reserve.HORN, true, false, true), new BloodHudLayout(false, Reserve.NONE, true, false, false)}) {
-            var shared = HudAssembly.build(layout, plain);
-            int[][] layers = HudLayoutExport.vialLayers(shared);
-            var baked = BakedVials.of(layout.width(), layout.height(), layers[0], layers[1], layers[2], layers[3]);
-            var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(),
-                    plain.vesselWindow(), plain.binding(), plain.vials(), name -> null, name -> baked);
-            var assembly = HudAssembly.build(layout, masks);
-            assertSame(baked, assembly.bakedVials());
-            for (var seat : shared.vials()) {
-                var sprite = shared.vialArt().sprite(seat.pointsRight());
-                assertEquals(seat.mouthX(), baked.mouthX(seat.school()), layout.fileName());
-                assertEquals(sprite.liquidDx().length, baked.liquid(seat.school()).length, "every liquid cell kept");
-                int mid = sprite.dx().length / 2;
-                assertEquals(seat.school(), assembly.schoolAt(seat.mouthX() + sprite.dx()[mid] + 0.5f,
-                        seat.mouthY() + sprite.dy()[mid] + 0.5f), "art pixels belong to their own vial");
-            }
-        }
-    }
-
-    @Test
-    void theFrontGlassGoesWithItsVial() {
-        var plain = HudMasksFixture.masks();
-        var layout = new BloodHudLayout(true, Reserve.NONE, true, false, false);
-        var shared = HudAssembly.build(layout, plain);
-        int[][] layers = HudLayoutExport.vialLayers(shared);
-        var baked = BakedVials.of(layout.width(), layout.height(), layers[0], layers[1], layers[2], layers[3]);
-        for (var seat : shared.vials()) {
-            int[] count = {0};
-            baked.forEachGlass(seat.school(), (x, y, argb) -> count[0]++);
-            assertEquals(shared.vialArt().glass(seat.pointsRight()).dx().length, count[0], "school " + seat.school());
-            assertTrue(count[0] > 3, "each vial has highlights and shadow on its front glass");
-        }
-    }
-
-    @Test
-    void aMovedVialMovesItsTrickle() {
-        var plain = HudMasksFixture.masks();
-        var layout = new BloodHudLayout(true, Reserve.NONE, true, false, false);
-        int[][] layers = HudLayoutExport.vialLayers(HudAssembly.build(layout, plain));
-        int w = layout.width();
-        int[] mouth = new int[layers[2].length];
-        for (int i = 0; i < mouth.length; i++) if (layers[2][i] != 0) mouth[i + 3 * w] = layers[2][i];
-        var baked = BakedVials.of(w, layout.height(), layers[0], layers[1], mouth, layers[3]);
-        var masks = new HudMasks(plain.vessel(), plain.gourd(), plain.horn(), plain.rib(), plain.jar(),
-                plain.vesselWindow(), plain.binding(), plain.vials(), name -> null, name -> baked);
-        var before = HudAssembly.build(layout, plain).vials().get(0);
-        var after = HudAssembly.build(layout, masks).vials().get(0);
-        assertEquals(before.mouthY() + 3, after.mouthY(), "the trickle leaves from the painted mouth");
+        assertEquals("vessel_gourd_dial_jar_right", new BloodHudLayout(true, Reserve.GOURD, true, true, true).fileName());
     }
 
     private static void cover(boolean[] covered, int w, HudMask mask, BloodHudLayout.Rect rect) {

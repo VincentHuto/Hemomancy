@@ -5,11 +5,12 @@ import java.util.List;
 
 /**
  * Art-space geometry of the living hematic HUD for one set of visible parts: the vessel (drawn 1:1 at 64×128), an
- * equipped reserve grafted on the inward flank, the Morphling jar above it, and the eight Temper vials. Unmirrored,
+ * equipped reserve grafted on the inward flank, the Morphling jar above it, and the Crasis Gauge's dial seated on the
+ * outward flank, opposite the jar (2026-12-03). Unmirrored,
  * the HUD sits on the left and its inward side faces right; {@code mirrored} moves every position for the right-hand
  * corners while textures stay unflipped.
  */
-public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boolean jar, boolean mirrored) {
+public record BloodHudLayout(boolean blood, Reserve reserve, boolean dial, boolean jar, boolean mirrored) {
     public static final float SCALE = 0.6F;
     public static final int MARGIN = 8;
     public static final int LABEL_BAND = 16;
@@ -19,8 +20,8 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
     public static final int JAR_H = 40;
     /** The jar's glass, relative to the jar, where the Morphling sits. */
     public static final Rect JAR_WINDOW = new Rect(4, 14, 20, 20);
-    /** How far a vial's sprite can reach from its mouth. */
-    public static final int VIAL_REACH = 14;
+    /** The Crasis Gauge's dial, square. */
+    public static final int DIAL = 28;
 
     public enum Reserve {
         NONE(0), GOURD(64), HORN(48), RIB(64);
@@ -42,26 +43,19 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
         }
     }
 
-    /**
-     * One Temper vial. {@code entryX} is where its trickle enters the glass, or -1 with no vessel to feed;
-     * {@code fitRow} is the row whose binding the vial is seated on once the binding is grown, or -1.
-     */
-    public record VialSeat(int school, int mouthX, int mouthY, boolean pointsRight, int entryX, int entryY, int fitRow) {
-    }
-
-    private record Geometry(int width, int height, Rect vessel, Rect reserveRect, Rect jarRect, Rect spine,
-                            List<int[][]> grafts, List<VialSeat> vials) {
+    private record Geometry(int width, int height, Rect vessel, Rect reserveRect, Rect jarRect, Rect dialRect,
+                            List<int[][]> grafts) {
     }
 
     /**
-     * The state's file name under {@code textures/gui/blood_hud/layouts/}, e.g. {@code vessel_gourd_vials_jar_right}:
+     * The state's file name under {@code textures/gui/blood_hud/layouts/}, e.g. {@code vessel_gourd_dial_jar_right}:
      * the parts shown, then {@code _right} for the mirrored right-hand corners.
      */
     public String fileName() {
         StringBuilder name = new StringBuilder();
         if (blood) name.append("vessel_");
         if (reserve != Reserve.NONE) name.append(reserve.name().toLowerCase(java.util.Locale.ROOT)).append('_');
-        if (temper) name.append("vials_");
+        if (dial) name.append("dial_");
         if (jar) name.append("jar_");
         if (name.isEmpty()) name.append("empty_");
         name.setLength(name.length() - 1);
@@ -81,13 +75,12 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
 
     /** A small integer naming this exact state, for array-indexed caches with no per-frame allocation. */
     public int code() {
-        return (blood ? 1 : 0) | (temper ? 2 : 0) | (jar ? 4 : 0) | (mirrored ? 8 : 0) | reserve.ordinal() << 4;
+        return (blood ? 1 : 0) | (dial ? 2 : 0) | (jar ? 4 : 0) | (mirrored ? 8 : 0) | reserve.ordinal() << 4;
     }
 
     private Geometry compute() {
-        Rect vessel = null, reserveRect = null, jarRect = null, spine = null;
+        Rect vessel = null, reserveRect = null, jarRect = null, dialRect = null;
         List<int[][]> grafts = new ArrayList<>();
-        List<VialSeat> vials = new ArrayList<>();
         int h = reserve.height();
         if (blood) {
             vessel = new Rect(0, 0, VESSEL_W, VESSEL_H);
@@ -104,55 +97,46 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
                     grafts.add(new int[][]{{60, 44}, {97, 46}, {99, reserveRect.y() + 10}, {61, reserveRect.y() + 24}});
                 }
             }
-            if (temper) for (int i = 0; i < 4; i++) {
-                int row = 36 + 20 * i;
-                vials.add(new VialSeat(i, 6, row, true, 23, row + 8, -1));
-                vials.add(new VialSeat(7 - i, 57, row, false, 40, row + 8, -1));
+            if (dial) {
+                // On the outward flank, grafted to the vessel's shoulder: the instrument reads the blood beside it.
+                dialRect = new Rect(-34, 44, DIAL, DIAL);
+                grafts.add(new int[][]{{-12, 50}, {8, 52}, {8, 66}, {-12, 68}});
             }
         } else if (reserve != Reserve.NONE) {
             int ry = jar ? 46 : 0;
             reserveRect = new Rect(0, ry, 32, h);
             if (jar) jarRect = new Rect(2, 0, JAR_W, JAR_H);
-            if (temper) for (int i = 0; i < 4; i++) {
-                int row = ry + (h == 48 ? 4 + 12 * i : 6 + 14 * i);
-                vials.add(new VialSeat(i, -7, row, true, -1, -1, row + 4));
-                vials.add(new VialSeat(7 - i, 39, row, false, -1, -1, row + 4));
+            if (dial) {
+                dialRect = new Rect(-32, ry + 6, DIAL, DIAL);
+                grafts.add(new int[][]{{-10, ry + 12}, {6, ry + 14}, {6, ry + 26}, {-10, ry + 28}});
             }
-        } else if (temper) {
-            int top = jar ? 44 : 0;
-            spine = new Rect(-3, top, 7, 62);
-            if (jar) jarRect = new Rect(-14, 0, JAR_W, JAR_H);
-            for (int i = 0; i < 4; i++) {
-                int row = top + 8 + 16 * i;
-                vials.add(new VialSeat(i, -4, row, true, -1, -1, -1));
-                vials.add(new VialSeat(7 - i, 4, row, false, -1, -1, -1));
+        } else if (dial) {
+            int top = jar ? 46 : 0;
+            dialRect = new Rect(0, top, DIAL, DIAL);
+            if (jar) {
+                jarRect = new Rect(0, 0, JAR_W, JAR_H);
+                grafts.add(new int[][]{{9, 36}, {19, 36}, {19, top + 6}, {9, top + 6}});
             }
         } else if (jar) {
             jarRect = new Rect(0, 0, JAR_W, JAR_H);
         }
-        if (vessel == null && reserveRect == null && jarRect == null && spine == null) {
-            return new Geometry(0, 0, null, null, null, null, List.of(), List.of());
+        if (vessel == null && reserveRect == null && jarRect == null && dialRect == null) {
+            return new Geometry(0, 0, null, null, null, null, List.of());
         }
 
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
-        for (Rect r : new Rect[]{vessel, reserveRect, jarRect, spine}) {
+        for (Rect r : new Rect[]{vessel, reserveRect, jarRect, dialRect}) {
             if (r == null) continue;
             minX = Math.min(minX, r.x);
             minY = Math.min(minY, r.y);
             maxX = Math.max(maxX, r.x + r.w);
             maxY = Math.max(maxY, r.y + r.h);
         }
-        for (VialSeat v : vials) {
-            minX = Math.min(minX, v.mouthX - VIAL_REACH);
-            maxX = Math.max(maxX, v.mouthX + VIAL_REACH);
-            minY = Math.min(minY, v.mouthY - VIAL_REACH);
-            maxY = Math.max(maxY, v.mouthY + VIAL_REACH);
-        }
         int dx = MARGIN - minX, dy = MARGIN - minY;
         int width = maxX - minX + 2 * MARGIN;
         int height = maxY - minY + 2 * MARGIN + (vessel != null || reserveRect != null ? LABEL_BAND : 0);
 
-        Rect[] rects = {vessel, reserveRect, jarRect, spine};
+        Rect[] rects = {vessel, reserveRect, jarRect, dialRect};
         for (int i = 0; i < rects.length; i++) {
             if (rects[i] == null) continue;
             Rect r = rects[i].shift(dx, dy);
@@ -167,22 +151,11 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
             }
             placedGrafts.add(placed);
         }
-        List<VialSeat> placedVials = new ArrayList<>();
-        for (VialSeat v : vials) {
-            int mouthX = v.mouthX + dx, entryX = v.entryX < 0 ? -1 : v.entryX + dx;
-            if (mirrored) {
-                mouthX = width - 1 - mouthX;
-                if (entryX >= 0) entryX = width - 1 - entryX;
-            }
-            placedVials.add(new VialSeat(v.school, mouthX, v.mouthY + dy, v.pointsRight != mirrored, entryX,
-                    v.entryY < 0 ? -1 : v.entryY + dy, v.fitRow < 0 ? -1 : v.fitRow + dy));
-        }
-        return new Geometry(width, height, rects[0], rects[1], rects[2], rects[3], List.copyOf(placedGrafts),
-                List.copyOf(placedVials));
+        return new Geometry(width, height, rects[0], rects[1], rects[2], rects[3], List.copyOf(placedGrafts));
     }
 
     public int parts() {
-        return (blood ? 1 : 0) | (reserve != Reserve.NONE ? 2 : 0) | (temper ? 4 : 0) | (jar ? 8 : 0);
+        return (blood ? 1 : 0) | (reserve != Reserve.NONE ? 2 : 0) | (dial ? 4 : 0) | (jar ? 8 : 0);
     }
 
     public boolean empty() {
@@ -213,16 +186,13 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
         return geometry().jarRect;
     }
 
-    public Rect spine() {
-        return geometry().spine;
+    /** The Crasis Gauge's dial, or null when it is not shown. */
+    public Rect dialRect() {
+        return geometry().dialRect;
     }
 
     public List<int[][]> graftPolygons() {
         return geometry().grafts;
-    }
-
-    public List<VialSeat> vials() {
-        return geometry().vials;
     }
 
     public int degreeLabelY() {
@@ -249,7 +219,7 @@ public record BloodHudLayout(boolean blood, Reserve reserve, boolean temper, boo
     }
 
     public String key() {
-        return (blood ? "b" : "-") + reserve.name().charAt(0) + (temper ? "t" : "-") + (jar ? "j" : "-") + (mirrored ? "M" : "");
+        return (blood ? "b" : "-") + reserve.name().charAt(0) + (dial ? "d" : "-") + (jar ? "j" : "-") + (mirrored ? "M" : "");
     }
 
     /**

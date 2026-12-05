@@ -833,10 +833,13 @@ public class BloodManipulation implements EntityCastableManipulation {
 			HemorathEntity.onPlayerBloodSpend(player, paid);
 		}
 		TemperCharge.commit(player, temperCharge);
-		float strength = temperCharge == null ? 1.0F : temperCharge.strength();
+		// The work softens when dry and is never lifted; a paroxysm's surge reaches only the pulse's school hits, which
+		// know their target (the humoral constitution).
+		float strength = temperCharge == null ? 1.0F : temperCharge.work();
 		HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_SCULPTED);
 		if (onPaid != null) onPaid.run();
-		try (var schoolCast = com.vincenthuto.hemomancy.common.damage.SchoolDamage.cast(this, player, 1, strength)) {
+		try (var schoolCast = com.vincenthuto.hemomancy.common.damage.SchoolDamage.cast(this, player, 1,
+				temperCharge == null ? 1.0F : temperCharge.strength())) {
 			sculpting.pulse(player, target, new SculptingPulse(pulse.verb(), paid, pulse.workScale() * strength, pulse.index()));
 		}
 		for (int use = 0; use < creditedUses; use++) recordSuccessfulUse(player);

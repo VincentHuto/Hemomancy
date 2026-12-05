@@ -72,7 +72,7 @@ public class PacketHandler {
     // 65: blood moveset stage 3, batch A appended ManipulationVisuals forms and the SEAR strand accent (sent by ordinal).
     // 66: blood moveset stage 3, batch B added DeadPledgeSyncPacket and GravewalkPacket and appended ManipulationVisuals
     // forms (Ductilis, Lux, Mortem, Tenebris).
-    public static final String PROTOCOL_VERSION = "77";
+    public static final String PROTOCOL_VERSION = "78";
 
     // ─────────────────────────────────────────────────────────────────────────
     // ─────────────────────────────────────────────────────────────────────────
@@ -113,6 +113,9 @@ public class PacketHandler {
                 ClientPayloadHandlers::dispatch);
         net.playToClient(com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncStaffGrip.TYPE,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncStaffGrip.STREAM_CODEC,
+                ClientPayloadHandlers::dispatch);
+        net.playToClient(com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCrasisGlance.TYPE,
+                com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCrasisGlance.STREAM_CODEC,
                 ClientPayloadHandlers::dispatch);
         net.playToClient(com.vincenthuto.hemomancy.common.network.capa.harbinger.VerbRefusalPacket.TYPE,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.VerbRefusalPacket.STREAM_CODEC,
@@ -252,6 +255,9 @@ public class PacketHandler {
         net.playToClient(PacketSyncManipulationSlotDiagnostics.TYPE,
                 PacketSyncManipulationSlotDiagnostics.STREAM_CODEC, ClientPayloadHandlers::dispatch);
         net.playToServer(ChangeSelectedManipPacket.TYPE, ChangeSelectedManipPacket.STREAM_CODEC, ChangeSelectedManipPacket::handle);
+        net.playToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.CrasisGlancePacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.capa.harbinger.CrasisGlancePacket.STREAM_CODEC,
+                com.vincenthuto.hemomancy.common.network.capa.harbinger.CrasisGlancePacket::handle);
         net.playToServer(com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.FormFlickPacket.TYPE,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.FormFlickPacket.STREAM_CODEC,
                 com.vincenthuto.hemomancy.common.network.capa.harbinger.manips.FormFlickPacket::handle);

@@ -225,7 +225,7 @@ public final class CourtDiscoveryGameTests {
 		ServerPlayer player = captured.player;
 		ItemStack chart = new ItemStack(ItemInit.relay_chart.get());
 		player.setItemInHand(InteractionHand.MAIN_HAND, chart);
-		CourtSeatSearch.clearSessionState();
+		CourtSeatSearch.logout(player.getUUID());
 		chart.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
 		// On the flat test floor the probe answers at once, so the hand-back may already have run; the proof is the
 		// thread the search itself ran on.

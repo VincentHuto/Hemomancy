@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.damage;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralStates;
 import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationChannelManager;
@@ -172,14 +173,19 @@ public final class SchoolStates {
         data.observe(now);
         // Disrupted always holds its own span: the old callers' 10-tick durations meant the interrupt, which each level gives.
         int ticks = state == SchoolState.DISRUPTED ? DuctilisChargeRules.DURATION_TICKS : duration > 0 ? duration : state.duration;
+        // The humoral constitution: a paroxysm lays its school's states longer and deeper on a creature; a balanced
+        // body sheds a creature's states sooner.
+        ticks = HumoralStates.ticks(caster, target, state, ticks, hit.strength());
+        int extra = HumoralStates.extraLevels(caster, target, state, hit.strength());
         SchoolCombatState.Entry entry = old == null ? new SchoolCombatState.Entry(hit, now, ticks) : old;
         int count = old == null ? 0 : old.levels;
         int next = switch (state) {
-            case PRESSURE -> SchoolStateRules.pressure(count, false, cap(caster, state));
+            case PRESSURE -> extra > 0 ? SchoolStateRules.build(count, 1 + extra, cap(caster, state))
+                    : SchoolStateRules.pressure(count, false, cap(caster, state));
             case RIME -> hit.ability().getPath().equals("rimebound_sentence") && hit.charge() >= .99f
                     ? SchoolStateRules.sentenceLevels(count)
-                    : SchoolStateRules.rime(count, added, now, entry.lastBuild, cap(caster, state));
-            case DISRUPTED -> SchoolStateRules.build(count, Math.max(1, added), cap(caster, state));
+                    : SchoolStateRules.rime(count, added + extra, now, entry.lastBuild, cap(caster, state));
+            case DISRUPTED -> SchoolStateRules.build(count, Math.max(1, added) + extra, cap(caster, state));
             default -> 1;
         };
         // A full stack (or a Rime too soon to build) is only refreshed: no new level, so no new interrupt.

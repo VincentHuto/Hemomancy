@@ -47,6 +47,9 @@ public final class WeaponArtClientReview {
 	private static final float DISPLAY_SCALE = 1.6F;
 	private static final float BODY_TURN = 40F;
 	private static final List<Shot> SHOTS = new ArrayList<>();
+	/** Shots whose move is cued straight onto the client (as the server's cue would), so any link of a chain is shown. */
+	private static final java.util.Map<String, com.vincenthuto.hemomancy.common.item.weaponart.WeaponMove> CUED =
+			new java.util.HashMap<>();
 	private static int ticks;
 	private static BlockPos origin;
 
@@ -133,6 +136,13 @@ public final class WeaponArtClientReview {
 		if (shot.name().contains("off-rake") && local == shot.pressAt() + 8) {
 			var uuid = mc.player.getUUID();
 			server.execute(() -> WeaponArtService.press(server.getPlayerList().getPlayer(uuid)));
+		}
+		var cued = CUED.get(shot.name());
+		if (cued != null && local == SETTLE - cued.windup() - 1 && mc.level != null) {
+			// Started this tick, so the still lands a tick past the move's contact.
+			com.vincenthuto.hemomancy.client.player.WeaponArtClientState.accept(
+					new com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtCuePacket(mc.player.getId(), cued.id(),
+							mc.level.getGameTime(), 0, 1.0F));
 		}
 		if (shot.pressAt() >= 0 && local == shot.pressAt()) {
 			var uuid = mc.player.getUUID();
@@ -263,12 +273,47 @@ public final class WeaponArtClientReview {
 			SHOTS.add(new Shot("form-" + form + "-first-person-swing", spot, new double[]{x, y + 1.4, z - 8.0},
 					CameraType.FIRST_PERSON, p -> hold(p, new ItemStack(item), off.copy()), SETTLE - 3));
 		}
+		// Stage 3 (2026-12-04): the Unstained dagger, still taken a tick past its contact; since 2026-12-05 the glaive and
+		// warhammer two-handed, at rest and every move of theirs cued straight onto the client mid-strike.
+		var dagger = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Hemomancy.rloc("absolution_dagger"));
+		int daggerContact = SETTLE - com.vincenthuto.hemomancy.common.item.unstained.tool.AbsolutionDaggerArtRules.THRUST.windup() - 1;
+		SHOTS.add(new Shot("unstained-absolution_dagger-swing", spot, new double[]{x, y + 1.0, z - 6.0},
+				CameraType.THIRD_PERSON_FRONT, p -> hold(p, new ItemStack(dagger), ItemStack.EMPTY), daggerContact));
+		SHOTS.add(new Shot("unstained-absolution_dagger-first-person-swing", spot, new double[]{x, y + 1.4, z - 8.0},
+				CameraType.FIRST_PERSON, p -> hold(p, new ItemStack(dagger), ItemStack.EMPTY), daggerContact));
+		var twoHanded = new java.util.LinkedHashMap<String, com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset>();
+		twoHanded.put("silthmere_glaive", com.vincenthuto.hemomancy.common.item.unstained.tool.SilthmereGlaiveArtRules.MOVESET);
+		twoHanded.put("unstained_warhammer", com.vincenthuto.hemomancy.common.item.unstained.tool.UnstainedWarhammerArtRules.MOVESET);
+		for (var weapon : twoHanded.entrySet()) {
+			var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Hemomancy.rloc(weapon.getKey()));
+			// A torch in the off hand: it stays in its slot, hidden, while both hands hold the weapon.
+			SHOTS.add(new Shot("unstained-" + weapon.getKey() + "-rest", spot, new double[]{x, y + 1.0, z - 6.0},
+					CameraType.THIRD_PERSON_FRONT, p -> hold(p, new ItemStack(item), new ItemStack(Items.TORCH)), -1));
+			SHOTS.add(new Shot("unstained-" + weapon.getKey() + "-rest-three-quarter", spot, new double[]{x, y + 1.0, z - 6.0},
+					CameraType.THIRD_PERSON_FRONT, p -> hold(p, new ItemStack(item), new ItemStack(Items.TORCH)), -1));
+			SHOTS.add(new Shot("unstained-" + weapon.getKey() + "-first-person-rest", spot, new double[]{x, y + 1.4, z - 8.0},
+					CameraType.FIRST_PERSON, p -> hold(p, new ItemStack(item), new ItemStack(Items.TORCH)), -1));
+			var moves = new java.util.ArrayList<>(weapon.getValue().lights());
+			weapon.getValue().heavy().ifPresent(held -> moves.add(held.move()));
+			for (var move : moves) {
+				String name = move.id().substring(move.id().indexOf('/') + 1);
+				for (boolean first : new boolean[]{false, true}) {
+					String shot = "unstained-" + weapon.getKey() + "-" + name + (first ? "-first-person" : "");
+					CUED.put(shot, move);
+					SHOTS.add(new Shot(shot, spot, new double[]{x, y + (first ? 1.4 : 1.0), z - (first ? 8.0 : 6.0)},
+							first ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_FRONT,
+							p -> hold(p, new ItemStack(item), ItemStack.EMPTY), -1));
+				}
+			}
+		}
 		// The Claws' second rake is struck by the off hand.
 		var claws = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Hemomancy.rloc("living_baghnakh"));
 		SHOTS.add(new Shot("form-living_baghnakh-off-rake", spot, new double[]{x, y + 1.0, z - 6.0}, CameraType.THIRD_PERSON_FRONT,
 				p -> hold(p, new ItemStack(claws), new ItemStack(Items.SHIELD)), SETTLE - 12));
 		SHOTS.add(new Shot("form-living_baghnakh-off-rake-first-person", spot, new double[]{x, y + 1.4, z - 8.0},
 				CameraType.FIRST_PERSON, p -> hold(p, new ItemStack(claws), new ItemStack(Items.SHIELD)), SETTLE - 12));
+		String only = System.getProperty("hemomancy.weaponArtReviewOnly", "");
+		if (!only.isEmpty()) SHOTS.removeIf(shot -> !shot.name().contains(only));
 		origin = base;
 		Hemomancy.LOGGER.info("WEAPON_ART_REVIEW placed {} shots at {}", SHOTS.size(), base);
 	}

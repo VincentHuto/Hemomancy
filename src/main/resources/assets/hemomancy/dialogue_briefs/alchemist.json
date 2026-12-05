@@ -267,36 +267,36 @@
     "about": "the Alchemist naming three ways to feed a crop: a dripping scab spike, a wet stain beside the soil, or a planting basin, with a stain feeding only briefly",
     "tone": "procedural"
   },
-  "hemomancy.alchemist.craft.humours.dose.line1": {
+  "hemomancy.alchemist.craft.humors.dose.line1": {
     "about": "the Alchemist explaining plain Projection into a passive animal doses it into season (sneak if the Tendon Line is known, or the line takes the animal), at the cost of tainted meat that feeds the player and sickens others",
     "tone": "clinical"
   },
-  "hemomancy.alchemist.craft.humours.dose.line2": {
+  "hemomancy.alchemist.craft.humors.dose.line2": {
     "about": "the Alchemist warning further doses risk the animal going feral for a minute, and that its young may carry the player's school weakly",
     "tone": "dry, cautionary"
   },
-  "hemomancy.alchemist.craft.humours.line1": {
-    "about": "the Alchemist explaining a creature's blood stays an unread humour until a sample of its kind is examined under the Hematic Microscope, and until then a draw gives half its Temper though the blood comes in full",
+  "hemomancy.alchemist.craft.humors.line1": {
+    "about": "the Alchemist explaining a creature's blood stays an unread humor until a sample of its kind is examined under the Hematic Microscope, and until then a draw gives half its Temper though the blood comes in full",
     "tone": "clinical"
   },
-  "hemomancy.alchemist.craft.humours.line2": {
+  "hemomancy.alchemist.craft.humors.line2": {
     "about": "the Alchemist explaining examination knowledge is the examiner's whoever drew the sample, and a traded sample stays unread to someone who has not done the work",
     "tone": "dry"
   },
-  "hemomancy.alchemist.craft.humours.sample.line1": {
+  "hemomancy.alchemist.craft.humors.sample.line1": {
     "about": "the Alchemist giving the sampling cost: a vial takes two health, a Living Syringe one, and the creature cannot be drawn again for half a minute",
     "tone": "exact"
   },
-  "hemomancy.alchemist.craft.humours.sample.line2": {
+  "hemomancy.alchemist.craft.humors.sample.line2": {
     "about": "the Alchemist explaining a kept creature pays in Vigor, and a thick-hided kind refuses a vial anywhere and needs the Living Syringe",
     "tone": "procedural"
   },
-  "hemomancy.alchemist.craft.humours.study.line1": {
+  "hemomancy.alchemist.craft.humors.study.line1": {
     "about": "the Alchemist explaining that three examined individuals, or one kept creature at three Vigor levels, let a vessel's screen show yield and behaviour",
     "tone": "procedural"
   },
-  "hemomancy.alchemist.craft.humours.study.line2": {
-    "about": "the Alchemist explaining every sampled, kept or seen kind gets a Living Bestiary page whose humours stay hollow until examined",
+  "hemomancy.alchemist.craft.humors.study.line2": {
+    "about": "the Alchemist explaining every sampled, kept or seen kind gets a Living Bestiary page whose humors stay hollow until examined",
     "tone": "clinical"
   },
   "hemomancy.alchemist.craft.living_blood.clot.line1": {
@@ -336,8 +336,56 @@
     "tone": "exact, procedural"
   },
   "hemomancy.alchemist.craft.temper.catalysts.line2": {
-    "about": "the Alchemist listing the old reagents by school and pointing to the phials on the bandolier that show what is held",
+    "about": "the Alchemist listing the old reagents by school and pointing to the wells on the Crasis Gauge that show what is held",
     "tone": "exact"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.constitution": {
+    "about": "asking the Alchemist what their Temperament makes of their body",
+    "tone": "curious"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.constitution.balance": {
+    "about": "asking the Alchemist what a balanced constitution does",
+    "tone": "practical"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.constitution.crisis": {
+    "about": "asking the Alchemist what a crisis constitution does",
+    "tone": "wary"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.constitution.saints": {
+    "about": "asking the Alchemist where the Saints sit on the compass",
+    "tone": "curious"
+  },
+  "hemomancy.alchemist.craft.constitution.line1": {
+    "about": "the Alchemist laying out the humoral compass: the four qualities and which Temper is which humor",
+    "tone": "exact, clinical"
+  },
+  "hemomancy.alchemist.craft.constitution.line2": {
+    "about": "the Alchemist explaining that Temperament lands as a point, opposites cancel, the body acts on it from the third Degree, and the podium shows it",
+    "tone": "procedural"
+  },
+  "hemomancy.alchemist.craft.constitution.balance.line1": {
+    "about": "the Alchemist explaining coction: grown schools refill themselves slowly to a quarter of their cap, never above",
+    "tone": "flat, exact"
+  },
+  "hemomancy.alchemist.craft.constitution.balance.line2": {
+    "about": "the Alchemist explaining that a balanced body's dry casting is eased, and calling it the steady way",
+    "tone": "reassuring"
+  },
+  "hemomancy.alchemist.craft.constitution.crisis.line1": {
+    "about": "the Alchemist explaining crisis: the three nearest schools fill half again as fast and burn a quarter faster, with no penalty",
+    "tone": "exact"
+  },
+  "hemomancy.alchemist.craft.constitution.crisis.line2": {
+    "about": "the Alchemist describing the paroxysm: eight seconds free and harder, then the three pools vent, thirty seconds between starts",
+    "tone": "measured, wary"
+  },
+  "hemomancy.alchemist.craft.constitution.saints.line1": {
+    "about": "the Alchemist placing three Saints by their Canon Memories: Hemorath sanguine, Seraphae choleric, Putriciel melancholic",
+    "tone": "dry"
+  },
+  "hemomancy.alchemist.craft.constitution.saints.line2": {
+    "about": "the Alchemist noting Velorum alone sits in crisis, phlegmatic and running cold, having leaned into what he was",
+    "tone": "dry, a little uneasy"
   },
   "hemomancy.alchemist.craft.temper.dry.line1": {
     "about": "the Alchemist saying a dry casting still goes but costs more blood and lands softer",
@@ -1427,19 +1475,19 @@
     "about": "asking the Alchemist whether a crop can be grown by hand",
     "tone": "curious"
   },
-  "hemomancy.dialogue.alchemist.option.craft.humours": {
+  "hemomancy.dialogue.alchemist.option.craft.humors": {
     "about": "asking the Alchemist how to read a creature's blood",
     "tone": "attentive"
   },
-  "hemomancy.dialogue.alchemist.option.craft.humours.dose": {
+  "hemomancy.dialogue.alchemist.option.craft.humors.dose": {
     "about": "asking the Alchemist what Projection does to an animal",
     "tone": "curious"
   },
-  "hemomancy.dialogue.alchemist.option.craft.humours.sample": {
+  "hemomancy.dialogue.alchemist.option.craft.humors.sample": {
     "about": "asking the Alchemist how to take a blood sample",
     "tone": "practical"
   },
-  "hemomancy.dialogue.alchemist.option.craft.humours.study": {
+  "hemomancy.dialogue.alchemist.option.craft.humors.study": {
     "about": "asking the Alchemist what further study of a kind gives",
     "tone": "curious"
   },
@@ -1715,8 +1763,8 @@
     "about": "narration of the Alchemist comparing the player's Bestiary notes with the Artificer's work and giving another matching reagent",
     "tone": "neutral narration"
   },
-  "hemomancy.dialogue.event.alchemist_bandolier_given": {
-    "about": "narration of the Alchemist handing over a Titration Bandolier, saying where to fit it and how to make another if it is lost",
+  "hemomancy.dialogue.event.alchemist_gauge_given": {
+    "about": "the Alchemist strapping the Crasis Gauge to the player's off-hand wrist: a lancet samples the blood, the needle leans with the blood, the wells hold each school; hold V to look, any action drops it; fitted at the Vanity; how to make another; the podium for exact numbers",
     "tone": "exact, procedural"
   },
   "hemomancy.dialogue.event.alchemist_bestiary_known": {

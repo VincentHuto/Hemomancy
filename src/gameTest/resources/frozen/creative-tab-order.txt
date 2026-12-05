@@ -30,7 +30,8 @@ hemomancy:vitality_chalice
 hemomancy:vascular_status_gauge
 hemomancy:sanguine_conduit
 hemomancy:charm_of_vascularium
-hemomancy:titration_bandolier
+hemomancy:crasis_lens
+hemomancy:crasis_gauge
 hemomancy:unsigned_ancestral_ledger
 hemomancy:terrestrial_speculum
 hemomancy:mind_spike

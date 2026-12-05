@@ -20,7 +20,7 @@ public final class WeaponArtMotions {
 	 * How a weapon rests when both hands hold it: the arms in third person (raw model angles, right-handed), and the
 	 * first-person hand's offset (blocks) and turn (radians: yaw, pitch, roll), mirrored for the left hand.
 	 */
-	public record Carry(UnstainedWeaponPlayerPose.ArmPose arms, float x, float y, float z, float yaw, float pitch,
+	public record Carry(ArmPose arms, float x, float y, float z, float yaw, float pitch,
 			float roll) { }
 
 	private WeaponArtMotions() {

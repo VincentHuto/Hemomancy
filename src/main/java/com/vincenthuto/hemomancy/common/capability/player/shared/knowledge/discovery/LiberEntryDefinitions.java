@@ -127,11 +127,13 @@ public final class LiberEntryDefinitions {
 	/** Core-loop round two P5: the second wave of strands, the stain run, the strand skill line and the twin. */
 	public static final ResourceLocation SECOND_STRANDS = entry("manipulations/pages/second_strands");
 	public static final ResourceLocation TEMPER = entry("temperament/pages/temper");
+	/** The humoral constitution (2026-12-01): the compass, coction and crisis, the paroxysm. Opens at the third Degree. */
+	public static final ResourceLocation HUMORAL_CONSTITUTION = entry("temperament/pages/humoral_constitution");
 	public static final ResourceLocation LIVING_BLOOD = entry("the_hematic_order/pages/living_blood");
 	public static final ResourceLocation FED_GROUND = entry("the_hematic_order/pages/fed_ground");
 	public static final ResourceLocation CHUM = entry("the_hematic_order/pages/chum");
 	public static final ResourceLocation MENAGERIE = entry("the_hematic_order/pages/menagerie");
-	public static final ResourceLocation UNREAD_HUMOURS = entry("the_hematic_order/pages/unread_humours");
+	public static final ResourceLocation UNREAD_HUMORS = entry("the_hematic_order/pages/unread_humors");
 	/** Core-loop round two P6: the vessel's screen, the syringe and the vial, the wider Bestiary and the brood. */
 	public static final ResourceLocation THE_BROOD = entry("the_hematic_order/pages/the_brood");
 	public static final ResourceLocation STRAIN_BEDS = entry("the_hematic_order/pages/strain_beds");
@@ -139,10 +141,11 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation THE_WORLD_ANSWERS = entry("the_hematic_order/pages/the_world_answers");
 	/** Every page the core loop wrote, in the order a Harbinger meets them. */
 	public static final java.util.List<ResourceLocation> CORE_LOOP_PAGES = java.util.List.of(THE_TWO_VERBS, LIVING_BLOOD,
-			THE_BODY_AND_THE_DAY, THE_DRAW_AND_THE_MARK, THE_GROUND_NETWORK, FED_GROUND, CHUM, TEMPER, UNREAD_HUMOURS,
+			THE_BODY_AND_THE_DAY, THE_DRAW_AND_THE_MARK, THE_GROUND_NETWORK, FED_GROUND, CHUM, TEMPER, UNREAD_HUMORS,
 			THE_WORLD_ANSWERS, LIGNUM_MORTIS, PYRETIC_FORGE, TENDON_LINE, BLOOD_BINDING, GROUND_SCULPTINGS, STRANDS, STRAND_FORMS,
 			MINING_SCULPTINGS, THE_STAFF_GROWS, BRAZIER_TRANSMUTATION, MENAGERIE, LIVING_VEINS_AND_BASINS, LIVING_LAND,
-			VENOUS_CLING, SECOND_SCULPTINGS, SECOND_SCULPTINGS_WALLS, SECOND_STRANDS, THE_BROOD, STRAIN_BEDS);
+			VENOUS_CLING, SECOND_SCULPTINGS, SECOND_SCULPTINGS_WALLS, SECOND_STRANDS, THE_BROOD, STRAIN_BEDS,
+			HUMORAL_CONSTITUTION);
 
 	// ── Older pages (CQ-1, core-loop round two P9): written before the core loop and never registered, so hidden. Each
 	// has a Degree floor in LiberKnowledgeHelper (a purity or clarity stage for Liber Immaculatus) and earlier openers ──

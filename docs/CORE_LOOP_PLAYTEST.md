@@ -59,8 +59,8 @@ Then learn what the sitting needs with `/hemo manipulations add <id>` (the ids a
 skill points in the skills tab of the Field Notes (`B`). `/hemo manipulations level <0-4>` sets mastery; `/hemo temper
 <temper> <value>` sets Temperament alignment (the permanent profile), which is not the Temper pool. Give yourself items
 from the creative inventory before switching to Survival, or with `/give @s hemomancy:<id>`. The Temper vials show on
-the HUD only while a `hemomancy:titration_bandolier` is worn in its Scarlet Vanity slot (ruled 2026-11-13; the item is
-creative-only until CQ-63 is answered), so give yourself one.
+the Crasis Gauge (`hemomancy:crasis_gauge`, since 2026-12-03) worn in its Scarlet Vanity slot: hold V to raise it, or set
+`crasisGaugeDisplay` to `HUD` for a dial beside the blood bar; give yourself one.
 
 For a pass that feels the early game, skip the shortcut: `/hemo degree set 1` and play up.
 
@@ -240,8 +240,8 @@ Scrying Temper tab.
   Forge pulses. Keep or tune? (`data/hemomancy/temper_catalyst/flammeus.json`)
 - Catalysts are picked by best fit since 2026-11-14 (CB-19): the smallest that covers the shortfall, the off hand
   winning a tie. (`TemperCatalysts`)
-- Are the phials legible at a glance, and is the dry notice too frequent? (`TemperMarksOverlay`; the notice at most every
-  2 s)
+- Is the Crasis Gauge's needle readable as a rough trend at the wrist and in the HUD dial? (CG rows in
+  `docs/OPEN_QUESTIONS.md`)
 
 ### Known limits
 
@@ -548,7 +548,7 @@ Living Bestiary's Met Creatures; a Living Syringe drawing a vat.
 - When is a kind "met"? (CQ-30; `BloodResearch.recordMet`)
 - Quirks as notes, not mechanics. (CQ-31; `KeptQuirks`)
 - Syringe 3 Vigor and vial 5. (CQ-32; `VatVigorRules.SYRINGE_SAMPLE_COST`, `SAMPLE_COST`)
-- Hollow phials show the humour count before it is read. (CQ-33; `TemperPhials`)
+- Hollow phials show the humor count before it is read. (CQ-33; `TemperPhials`)
 - Ruled 2026-11-13 (CQ-4): only the owner and bloodline may empty, pick up or fill a vessel. Not built yet.
   (`SpecimenVessels`)
 - The dose and how fast taint turns a farm feral. (`AnimalTaint`)

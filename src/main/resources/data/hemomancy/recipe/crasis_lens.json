@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hemomancy:incandescent_enzyme"
+    },
+    "F": {
+      "item": "hemomancy:ferric_enzyme"
+    },
+    "R": {
+      "item": "hemomancy:ruinous_enzyme"
+    },
+    "E": {
+      "item": "hemomancy:fervent_enzyme"
+    },
+    "V": {
+      "item": "hemomancy:vivianite_glass"
+    },
+    "C": {
+      "item": "hemomancy:frigid_enzyme"
+    },
+    "A": {
+      "item": "hemomancy:vivacious_enzyme"
+    },
+    "N": {
+      "item": "hemomancy:neurotic_enzyme"
+    },
+    "U": {
+      "item": "hemomancy:umbral_enzyme"
+    }
+  },
+  "pattern": [
+    "IFR",
+    "EVC",
+    "ANU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hemomancy:crasis_lens"
+  }
+}

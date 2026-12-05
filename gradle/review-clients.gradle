@@ -56,7 +56,8 @@ def reviewClients = [
     // and the player two-handed, mid-swing with its trail and in first person (WeaponArtClientReview); drop
     // {"op":"create","name":"WeaponArtReview","seed":"1"} after startup
     weaponArtReviewClient: [dir: 'build/weapon-art-review', user: 'WeaponArtReview', size: review,
-                            props: ['hemomancy.weaponArtReview': 'true']],
+                            props: ['hemomancy.weaponArtReview': 'true',
+                                    'hemomancy.weaponArtReviewOnly': gradleOr('weaponArtReviewOnly', '')]],
     // The Alembic drip, Suture Node seep, Engram bite and Armature wind-up and upgrade bursts (HarbingerStationClientReview)
     // Every station of the 2026-11-28 art pass, each stage and brazier mount/phase, item frames, hotbar, and the
     // Hematic Microscope's right- and left-handed viewing pose (StationArtClientReview)

@@ -98,8 +98,8 @@ public class LayerEvents {
 		event.registerLayerDefinition(RecallBarbRenderer.LAYER, RecallBarbRenderer::layer);
 		event.registerLayerDefinition(WillModel.LAYER_LOCATION, WillModel::createBodyLayer);
 		event.registerLayerDefinition(BloodGourdModel.blood_gourd, BloodGourdModel::createBodyLayer);
-		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.armor.TitrationBandolierModel.LAYER,
-				com.vincenthuto.hemomancy.client.model.armor.TitrationBandolierModel::createBodyLayer);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.armor.CrasisGaugeModel.LAYER,
+				com.vincenthuto.hemomancy.client.model.armor.CrasisGaugeModel::createBodyLayer);
 		event.registerLayerDefinition(CurvedHornModel.curved_horn, CurvedHornModel::createBodyLayer);
 		event.registerLayerDefinition(HemorathRibModel.hemorath_rib, HemorathRibModel::createBodyLayer);
 		event.registerLayerDefinition(OpenBloodGourdModel.open_blood_gourd, OpenBloodGourdModel::createBodyLayer);
@@ -385,7 +385,7 @@ public class LayerEvents {
 		EntityRenderer<? extends Player> render = event.getSkin(skinModel);
 		if (render instanceof LivingEntityRenderer livingRenderer) {
 			livingRenderer.addLayer(new BloodGourdLayer<>(livingRenderer));
-			livingRenderer.addLayer(new com.vincenthuto.hemomancy.client.render.layer.player.TitrationBandolierLayer<>(livingRenderer));
+			livingRenderer.addLayer(new com.vincenthuto.hemomancy.client.render.layer.player.CrasisGaugeLayer<>(livingRenderer));
 			livingRenderer.addLayer(new BloodAvatarLayer(livingRenderer));
 			livingRenderer.addLayer(new CellHandLayer(livingRenderer));
 			livingRenderer.addLayer(new ThelemicMemoryLayer(livingRenderer));

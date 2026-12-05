@@ -1,5 +1,8 @@
 package com.vincenthuto.hemomancy.common.item.unstained.tool;
 
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtItem;
+import com.vincenthuto.hemomancy.common.item.weaponart.WeaponMoveset;
+import net.minecraft.server.level.ServerPlayer;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.unstained.EnumPurityStage;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
@@ -28,7 +31,7 @@ import java.util.stream.Collectors;
  * At CLEANSING+ purity: every 10th hit strips one random beneficial effect from
  * the target (a small cleanse).
  */
-public class AbsolutionDaggerItem extends SwordItem {
+public class AbsolutionDaggerItem extends SwordItem implements WeaponArtItem {
 
 	private static final String TAG_HIT_COUNT = "absolution_hit_count";
 
@@ -37,7 +40,6 @@ public class AbsolutionDaggerItem extends SwordItem {
 
 	/** How many hits before the CLEANSING+ cleanse triggers. */
 	private static final int CLEANSE_HIT_THRESHOLD = 10;
-	private static final float MAX_EXECUTION_BONUS_DAMAGE = 5.0F;
 
 	public AbsolutionDaggerItem(Tier tier, int attackDamageIn, float attackSpeedIn, Properties properties) {
 		super(tier, properties.attributes(SwordItem.createAttributes(tier, attackDamageIn, attackSpeedIn)));
@@ -56,6 +58,18 @@ public class AbsolutionDaggerItem extends SwordItem {
 				.withStyle(ChatFormatting.AQUA));
 	}
 
+	/** Its swing is a weapon-art move (stage 3, 2026-12-04): the old thrust, one light move. */
+	@Override
+	public WeaponMoveset moveset(ItemStack stack) {
+		return AbsolutionDaggerArtRules.MOVESET;
+	}
+
+	/** The execution bonus lands inside the hit, so no second hurt is swallowed by the first's invulnerability. */
+	@Override
+	public float strikeBonus(ServerPlayer player, ItemStack stack, LivingEntity target) {
+		return AbsolutionDaggerArtRules.executionBonus(target.getHealth(), target.getMaxHealth());
+	}
+
 	@Override
 	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 		boolean hit = super.hurtEnemy(stack, target, attacker);
@@ -69,14 +83,7 @@ public class AbsolutionDaggerItem extends SwordItem {
 
 			// Every initiated Unstained dagger carries its special hemolytic edge inherently.
 			target.addEffect(new MobEffectInstance(EffectInit.hemolysis, 120, 0, false, true, true));
-			float maxHealth = target.getMaxHealth();
-			if (maxHealth > 0.0F) {
-				float missingHealthRatio = 1.0F - (target.getHealth() / maxHealth);
-				float executeBonusDamage = Math.max(0.0F, missingHealthRatio) * MAX_EXECUTION_BONUS_DAMAGE;
-				if (executeBonusDamage > 0.0F) {
-					target.hurt(attacker.damageSources().playerAttack(player), executeBonusDamage);
-				}
-			}
+			// The execution bonus is the weapon art's strikeBonus, inside the hit.
 
 			// At CLEANSING+ purity: every 10th hit strips a random positive effect
 			var progress = HemoCapabilityAccess.getUnstainedProgress(player);

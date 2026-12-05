@@ -1,6 +1,6 @@
-"""Author the Humoral Barometer: a wall-hung banjo barometer that reads weather as the four humours.
+"""Author the Humoral Barometer: a wall-hung banjo barometer that reads weather as the four humors.
 
-A blood-wood banjo board inlaid with a bone ring carries an iron bezel and a quartered humour dial
+A blood-wood banjo board inlaid with a bone ring carries an iron bezel and a quartered humor dial
 (sanguine, choleric, melancholic, phlegmatic) under a hematic iron needle. Up the neck a glass
 column draws blood down from the Bleeding Bulb crowning the board, between two bone scales.
 No brass: the bezel, collar and needle are hematic iron (copper is an antiseptic Unstained metal).
@@ -62,7 +62,7 @@ def barometer():
     e.append(mirror_x(e[-1]))
     e.append(box('drop_finial', (7.25, 0, 15), (8.75, .5, 15.75), 'bone'))
 
-    # Dial stack: bone inlay ring, iron bezel, quartered humour face, needle on a ferric boss.
+    # Dial stack: bone inlay ring, iron bezel, quartered humor face, needle on a ferric boss.
     e.append(box('inlay', (cx - 4.5, cy - 4.5, 14.5), (cx + 4.5, cy + 4.5, 14.75), 'bone', north='inlay', skip=FLAT,
                  density=2))
     e.append(box('bezel', (cx - 4, cy - 4, 14.25), (cx + 4, cy + 4, 14.5), 'iron', north='bezel', skip=FLAT,
@@ -71,7 +71,7 @@ def barometer():
                  skip=FLAT, density=2))
     e.append(box('needle_boss', (cx - .5, cy - .5, 13.625), (cx + .5, cy + .5, 14), 'ferric', skip=('south',)))
 
-    # Neck: a glass humour column fed from the Bleeding Bulb, between two bone scales.
+    # Neck: a glass humor column fed from the Bleeding Bulb, between two bone scales.
     e.append(box('column_foot', (7.25, 9.5, 13.875), (8.75, 10, 14.5), 'ferric', skip=('south',)))
     e.append(box('column_glass', (7.5, 10, 14), (8.5, 13.5, 14.5), 'tube', skip=('south', 'up', 'down'), density=4))
     e.append(box('scale', (6.25, 10.25, 14.5), (7.25, 13.25, 14.75), 'bone', north='scale', skip=('south',),
@@ -104,7 +104,7 @@ def humour_dial(face, lx, ly, w, h, key):
     if r > w / 2:
         return (0, 0, 0, 0)
     if r > w / 2 - 1.3:
-        quarter = min(abs(dx), abs(dy)) < .6   # iron ticks at the four cardinal humours only
+        quarter = min(abs(dx), abs(dy)) < .6   # iron ticks at the four cardinal humors only
         return (PALETTE['iron'] if quarter else clamp(PALETTE['bone'], -6 + int(n * 8))) + (255,)
     if r < 1.2:
         return PALETTE['ferric'] + (255,)

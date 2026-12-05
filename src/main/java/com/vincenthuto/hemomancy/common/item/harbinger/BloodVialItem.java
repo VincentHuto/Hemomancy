@@ -86,7 +86,7 @@ public class BloodVialItem extends Item {
             tooltip.add(Component.translatable("item.hemomancy.bloody_vial.unreadable").withStyle(ChatFormatting.GRAY));
             return;
         }
-        // Knowledge is the reader's, not the vial's (core-loop Track 5): an unexamined kind reads as an unread humour.
+        // Knowledge is the reader's, not the vial's (core-loop Track 5): an unexamined kind reads as an unread humor.
         if (!com.vincenthuto.hemomancy.common.mission.alchemist.BloodResearch.knows(
                 com.vincenthuto.hemomancy.common.util.ClientBridge.get().localPlayer(), type)) {
             tooltip.add(Component.translatable("item.hemomancy.bloody_vial.unknown").withStyle(ChatFormatting.GRAY));

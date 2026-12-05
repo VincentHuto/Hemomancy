@@ -9,7 +9,9 @@ import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.Reserve;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudAssembly;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.HudMasks;
 import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.LivingHudRenderer;
-import com.vincenthuto.hemomancy.client.screen.overlay.bloodhud.TemperReading;
+import com.vincenthuto.hemomancy.client.render.gauge.CrasisDial;
+import com.vincenthuto.hemomancy.client.render.gauge.CrasisReadout;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGauges;
 import com.vincenthuto.hemomancy.client.sound.HudHeartbeatSound;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -19,7 +21,6 @@ import com.vincenthuto.hemomancy.common.capability.player.unstained.UnstainedAcc
 import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.bloodline.VasculariumCharmItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.TitrationBandolierItem;
 import com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.BloodVolumeClientPacket;
@@ -46,7 +47,7 @@ import java.util.Random;
 
 /**
  * The living hematic HUD: the body vessel, an equipped reserve grafted on its inward flank, the Morphling jar and
- * the Temper vials, all wrapped in one binding grown around whatever is showing. The degree frames, liquid fills,
+ * the Crasis Gauge's dial when the client asks for it there, all wrapped in one binding grown around whatever is showing. The degree frames, liquid fills,
  * reserve art and Apotheos helix are drawn unchanged and never flipped.
  */
 public class BloodVolumeOverlay {
@@ -89,6 +90,8 @@ public class BloodVolumeOverlay {
     private static final ResourceLocation[] APOTHEOS_FILL_TEXTURES = textureRange("fill_apotheos_", APOTHEOS_FILL_FRAMES);
     private static final ResourceLocation JAR_BACK_TEXTURE = Hemomancy.rloc("textures/gui/blood_hud/morphling_jar_back.png");
     private static final ResourceLocation JAR_FRONT_TEXTURE = Hemomancy.rloc("textures/gui/blood_hud/morphling_jar_front.png");
+    private static final ResourceLocation DIAL_BACK_TEXTURE = Hemomancy.rloc("textures/gui/blood_hud/crasis_dial_back.png");
+    private static final ResourceLocation DIAL_FRONT_TEXTURE = Hemomancy.rloc("textures/gui/blood_hud/crasis_dial_front.png");
 
     public static BloodVolumeOverlay instance;
 
@@ -156,14 +159,14 @@ public class BloodVolumeOverlay {
 
     /**
      * Whether any of the HUD can show for {@code player}: active blood, not barred by the Unstained path, and the
-     * Vascularium Charm (vessel, reserve, jar) or the Titration Bandolier (Temper vials) worn.
+     * Vascularium Charm (vessel, reserve, jar) worn, or the Crasis Gauge with its dial shown in the HUD.
      */
     public static boolean isHudAvailable(Player player) {
         if (player == null) return false;
         if (UnstainedAccessRules.blocksKnownBloodPowerUse(HemoCapabilityAccess.getUnstainedProgress(player))) return false;
         var bloodCap = HemoCapabilityAccess.getBloodVolume(player);
         if (bloodCap == null || !bloodCap.isActive()) return false;
-        return HudVisibilityRules.showsAnything(wearsCharm(player), wearsBandolier(player));
+        return HudVisibilityRules.showsAnything(wearsCharm(player), showsDial(player));
     }
 
     private static boolean wearsCharm(Player player) {
@@ -171,15 +174,13 @@ public class BloodVolumeOverlay {
                 .getItem() instanceof VasculariumCharmItem;
     }
 
-    private static boolean wearsBandolier(Player player) {
-        return HemoCapabilityAccess.getEquipment(player).getStackInSlot(HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX)
-                .getItem() instanceof TitrationBandolierItem;
+    private static boolean showsDial(Player player) {
+        return HudVisibilityRules.showsDial(CrasisGauges.worn(player), HemoClientConfig.CRASIS_GAUGE_DISPLAY.get());
     }
 
     public static BloodHudLayout layout(Player player) {
         if (!isHudAvailable(player)) return new BloodHudLayout(false, Reserve.NONE, false, false, false);
-        boolean charm = HudVisibilityRules.showsCharmParts(wearsCharm(player), wearsBandolier(player));
-        boolean vials = HudVisibilityRules.showsVials(wearsCharm(player), wearsBandolier(player));
+        boolean charm = HudVisibilityRules.showsCharmParts(wearsCharm(player));
         ItemStack reserve = HemoCapabilityAccess.getEquipment(player).getStackInSlot(HarbingerEquipmentMenu.GOURD_SLOT_INDEX);
         boolean shown = charm && HemoClientConfig.SHOW_GOURD_HUD.get() && reserve.getItem() instanceof BloodGourdItem
                 && HemoCapabilityAccess.getBloodVolume(reserve).isPresent();
@@ -188,7 +189,7 @@ public class BloodVolumeOverlay {
         boolean jar = charm && EquippedMorphlingOverlay.shown(HemoCapabilityAccess.getEquippedMorphling(player).getEquippedMorphling());
         int corner = HemoClientConfig.HUD_LOCATION.get();
         return new BloodHudLayout(charm && HemoClientConfig.SHOW_BLOOD_VOLUME_HUD.get(), shape,
-                vials && HemoClientConfig.SHOW_TEMPER_HUD.get() && TemperMarksOverlay.hasSeen(player), jar,
+                showsDial(player), jar,
                 corner == 1 || corner == 3);
     }
 
@@ -255,14 +256,7 @@ public class BloodVolumeOverlay {
         if (layout.blood()) renderVessel(gfx, layout.vessel(), layout, ratio, bloodCap.getBloodVolume(), actualDegree,
                 archonPath, degreeNumber, pomeProgress, time);
         if (layout.jar()) renderJar(gfx, layout, morphling, time);
-        if (layout.temper()) {
-            TemperReading[] readings = TemperMarksOverlay.readings(player);
-            // Streams and vials are a thousand-odd pixel fills: batch them into one draw instead of one each.
-            gfx.drawManaged(() -> {
-                if (layout.blood()) living.drawStreams(gfx, assembly, readings, ratio, time);
-                living.drawVials(gfx, assembly, readings);
-            });
-        }
+        if (layout.dial()) renderDial(gfx, layout.dialRect(), CrasisReadout.dialFor(player));
         RenderSystem.disableBlend();
         gfx.pose().popPose();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -274,6 +268,15 @@ public class BloodVolumeOverlay {
                     Math.round(right ? anchor.screenX(layout.width()) : anchor.x()), Math.max(2, Math.round(anchor.y()) - 10),
                     right);
         }
+    }
+
+    /** The Crasis Gauge's dial: its back, the live needle and wells, then its bezel over them (2026-12-03). */
+    private void renderDial(GuiGraphics gfx, Rect dial, CrasisDial reading) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        gfx.blit(DIAL_BACK_TEXTURE, dial.x(), dial.y(), 0, 0, dial.w(), dial.h(), dial.w(), dial.h());
+        gfx.drawManaged(() -> living.drawDial(gfx, dial, reading));
+        gfx.blit(DIAL_FRONT_TEXTURE, dial.x(), dial.y(), 0, 0, dial.w(), dial.h(), dial.w(), dial.h());
     }
 
     private void renderJar(GuiGraphics gfx, BloodHudLayout layout, ItemStack morphling, float time) {

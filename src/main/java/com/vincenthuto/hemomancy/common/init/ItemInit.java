@@ -935,9 +935,11 @@ public class ItemInit {
             () -> new ItemSanguineConduit(BlockInit.sanguine_conduit.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> charm_of_vascularium = BASEITEMS.register("charm_of_vascularium",
             () -> new VasculariumCharmItem(new Item.Properties(), EnumBloodTemper.ANIMUS, 0));
-    // Creative-only for now; the Mnemonist is expected to give it.
-    public static final DeferredHolder<Item, Item> titration_bandolier = BASEITEMS.register("titration_bandolier",
-            () -> new TitrationBandolierItem(new Item.Properties()));
+    // The Alchemist gives the first Gauge at D2 (CrasisGaugeGift); a lost one is built round a Crasis Lens.
+    public static final DeferredHolder<Item, Item> crasis_lens = BASEITEMS.register("crasis_lens",
+            () -> new CrasisLensItem(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> crasis_gauge = BASEITEMS.register("crasis_gauge",
+            () -> new CrasisGaugeItem(new Item.Properties()));
     public static final DeferredHolder<Item, Item> mycophant_tendril = BASEITEMS.register("mycophant_tendril",
             () -> new MycophantTendrilItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     // Qliphoth Reagent

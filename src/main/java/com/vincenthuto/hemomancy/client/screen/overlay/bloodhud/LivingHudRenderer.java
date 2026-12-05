@@ -1,19 +1,20 @@
 package com.vincenthuto.hemomancy.client.screen.overlay.bloodhud;
 
+import com.vincenthuto.hemomancy.client.render.gauge.CrasisDial;
+import com.vincenthuto.hemomancy.client.render.gauge.CrasisFaceRenderer;
+import com.vincenthuto.hemomancy.client.screen.overlay.GuiCanvas;
+
 import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout;
 import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.Rect;
-import com.vincenthuto.hemomancy.client.screen.overlay.BloodHudLayout.VialSeat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 
 /**
- * Draws the living binding with its heartbeat, the vessel frame's beat, the Temper vials and their trickles. The
- * binding and every beat band are textures built once per (layout, degree); vials and streams are pixel fills the
- * caller batches into one draw.
+ * Draws the living binding with its heartbeat, the vessel frame's beat and the Crasis Gauge's dial reading. The
+ * binding and every beat band are textures built once per (layout, degree).
  */
 public final class LivingHudRenderer {
     private static final int BANDS = BindingTextures.BANDS;
@@ -70,123 +71,22 @@ public final class LivingHudRenderer {
         BindingTextures.drawBands(gfx, vesselIds, 0, x, y, BloodHudLayout.VESSEL_W, BloodHudLayout.VESSEL_H, apotheos, seconds, bloodRatio);
     }
 
-    public void drawStreams(GuiGraphics gfx, HudAssembly assembly, TemperReading[] readings, double bloodRatio, float seconds) {
-        Rect vessel = assembly.layout().vessel();
-        if (vessel == null) return;
-        int surface = assembly.vesselSurfaceY(bloodRatio);
-        HudMask window = masks().vesselWindow();
-        for (VialSeat seat : assembly.vials()) {
-            TemperReading reading = readings[seat.school()];
-            if (seat.entryX() < 0 || reading == null
-                    || !TemperStream.flows(true, reading.held(), reading.cap(), reading.dry())) continue;
-            int colour = reading.colour() & 0xFFFFFF;
-            int[][] path = assembly.streamPath(seat, surface);
-            for (int[] p : path) pixel(gfx, p[0], p[1], 0x8C000000 | colour);
-            for (int bead = 0; bead < 3; bead++) {
-                int i = Math.floorMod((int) (seconds * 22 + seat.school() * 13 + bead * path.length / 3f), path.length);
-                pixel(gfx, path[i][0], path[i][1], 0xFF000000 | lighten(colour, 0.5f));
-            }
-            int top = Math.max(seat.entryY(), surface) + 1;
-            for (int k = 0; k < 7; k++) {
-                int px = seat.entryX() + Math.round(Mth.sin(seconds * 1.8f + k * 0.7f + seat.school()) * (k / 4f));
-                int py = top + k;
-                if (!window.at(px - vessel.x(), py - vessel.y())) continue;
-                pixel(gfx, px, py, ((int) (128 * (1 - k / 7f)) << 24) | colour);
-            }
-        }
-    }
-
-    public void drawVials(GuiGraphics gfx, HudAssembly assembly, TemperReading[] readings) {
-        if (assembly.bakedVials() != null) {
-            drawBakedVials(gfx, assembly, readings);
-            return;
-        }
-        for (VialSeat seat : assembly.vials()) {
-            TemperReading reading = readings[seat.school()];
-            if (reading == null) {
-                TemperVialArt.VialSprite socket = assembly.vialArt().socket(seat.pointsRight());
-                for (int i = 0; i < socket.dx().length; i++) {
-                    pixel(gfx, seat.mouthX() + socket.dx()[i], seat.mouthY() + socket.dy()[i], socket.argb()[i]);
-                }
-                continue;
-            }
-            TemperVialArt.VialSprite sprite = assembly.vialArt().sprite(seat.pointsRight());
-            for (int i = 0; i < sprite.dx().length; i++) {
-                int argb = sprite.argb()[i];
-                pixel(gfx, seat.mouthX() + sprite.dx()[i], seat.mouthY() + sprite.dy()[i], argb);
-            }
-            int count = TemperVialArt.fillCount(sprite, reading.fraction());
-            int liquid = reading.colour() & 0xFFFFFF;
-            if (reading.dry()) liquid = mix(liquid, 0x5A5058, 0.5f);
-            int surface = count > 0 ? sprite.liquidDy()[count - 1] : 0;
-            for (int i = 0; i < count; i++) {
-                int dy = sprite.liquidDy()[i];
-                int colour = dy == surface ? lighten(liquid, 0.35f)
-                        : scale(liquid, 0.85f - 0.25f * Math.min(1f, (dy - surface) / 6f));
-                pixel(gfx, seat.mouthX() + sprite.liquidDx()[i], seat.mouthY() + dy, 0xEE000000 | colour);
-            }
-            // The front of the glass goes over the liquid; a full vial's glass catches the light twice as hard.
-            TemperVialArt.VialSprite glass = assembly.vialArt().glass(seat.pointsRight());
-            for (int pass = reading.full() ? 2 : 1; pass > 0; pass--) {
-                for (int i = 0; i < glass.dx().length; i++) {
-                    pixel(gfx, seat.mouthX() + glass.dx()[i], seat.mouthY() + glass.dy()[i], glass.argb()[i]);
-                }
-            }
-        }
-    }
-
-    private void drawBakedVials(GuiGraphics gfx, HudAssembly assembly, TemperReading[] readings) {
-        BakedVials baked = assembly.bakedVials();
-        for (VialSeat seat : assembly.vials()) {
-            int school = seat.school();
-            TemperReading reading = readings[school];
-            if (reading == null) {
-                TemperVialArt.VialSprite socket = assembly.vialArt().socket(seat.pointsRight());
-                for (int i = 0; i < socket.dx().length; i++) {
-                    pixel(gfx, seat.mouthX() + socket.dx()[i], seat.mouthY() + socket.dy()[i], socket.argb()[i]);
-                }
-                continue;
-            }
-            baked.forEachArt(school, (x, y, argb) -> pixel(gfx, x, y, argb));
-            int[] cells = baked.liquid(school);
-            int count = Math.round(cells.length * Math.max(0f, Math.min(1f, reading.fraction())));
-            int liquid = reading.colour() & 0xFFFFFF;
-            if (reading.dry()) liquid = mix(liquid, 0x5A5058, 0.5f);
-            int w = baked.width(), surface = count > 0 ? cells[count - 1] / w : 0;
-            for (int i = 0; i < count; i++) {
-                int row = cells[i] / w;
-                int colour = row == surface ? lighten(liquid, 0.35f) : scale(liquid, 0.85f - 0.25f * Math.min(1f, (row - surface) / 6f));
-                pixel(gfx, cells[i] % w, row, 0xEE000000 | colour);
-            }
-            for (int pass = reading.full() ? 2 : 1; pass > 0; pass--) {
-                baked.forEachGlass(school, (x, y, argb) -> pixel(gfx, x, y, argb));
-            }
-        }
+    /** Draws the same radar profile as the wrist over the HUD glass and under the bezel. */
+    public void drawDial(GuiGraphics gfx, Rect dial, CrasisDial reading) {
+        if (dial == null || !reading.lit()) return;
+        float cx = dial.x() + dial.w() * 0.5F;
+        float cy = dial.y() + dial.h() * 0.5F;
+        float radius = 10.5F;
+        var canvas = GuiCanvas.of(gfx);
+        CrasisFaceRenderer.drawGraph(reading, (a, b, c, d, depth, color) -> canvas.quad(
+                cx + a.x() * radius, cy - a.y() * radius, color,
+                cx + b.x() * radius, cy - b.y() * radius, color,
+                cx + c.x() * radius, cy - c.y() * radius, color,
+                cx + d.x() * radius, cy - d.y() * radius, color));
     }
 
     private static boolean isRed(int argb) {
         int a = argb >>> 24, r = (argb >> 16) & 0xFF, g = (argb >> 8) & 0xFF, b = argb & 0xFF;
         return a > 150 && r > 80 && r > g * 1.5f && r > b * 1.4f;
-    }
-
-    private static void pixel(GuiGraphics gfx, int x, int y, int argb) {
-        gfx.fill(x, y, x + 1, y + 1, argb);
-    }
-
-    private static int lighten(int rgb, float toward) {
-        return mix(rgb, 0xFFFFFF, toward);
-    }
-
-    private static int scale(int rgb, float factor) {
-        return mix(0, rgb, factor);
-    }
-
-    private static int mix(int from, int to, float t) {
-        int out = 0;
-        for (int shift = 0; shift < 24; shift += 8) {
-            int a = (from >> shift) & 0xFF, b = (to >> shift) & 0xFF;
-            out |= Mth.clamp(Math.round(a + (b - a) * t), 0, 255) << shift;
-        }
-        return out;
     }
 }

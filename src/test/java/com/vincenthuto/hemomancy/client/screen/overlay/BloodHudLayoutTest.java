@@ -21,18 +21,15 @@ class BloodHudLayoutTest {
     @Test
     void mirroringMovesTheGeometryButKeepsTheSize() {
         for (BloodHudLayout layout : every(false)) {
-            BloodHudLayout mirror = new BloodHudLayout(layout.blood(), layout.reserve(), layout.temper(), layout.jar(), true);
+            BloodHudLayout mirror = new BloodHudLayout(layout.blood(), layout.reserve(), layout.dial(), layout.jar(), true);
             assertEquals(layout.width(), mirror.width(), layout.key());
             assertEquals(layout.height(), mirror.height(), layout.key());
             if (layout.blood()) assertEquals(layout.width() - layout.vessel().x() - 64, mirror.vessel().x());
             if (layout.jar()) assertEquals(layout.width() - layout.jarRect().x() - layout.jarRect().w(), mirror.jarRect().x());
-            for (int i = 0; i < layout.vials().size(); i++) {
-                var a = layout.vials().get(i);
-                var b = mirror.vials().get(i);
-                assertEquals(a.school(), b.school());
-                assertNotEquals(a.pointsRight(), b.pointsRight());
-                assertEquals(layout.width() - 1 - a.mouthX(), b.mouthX());
-                assertEquals(a.mouthY(), b.mouthY());
+            if (layout.dial()) {
+                assertEquals(layout.width() - layout.dialRect().x() - layout.dialRect().w(), mirror.dialRect().x(),
+                        "mirroring swaps the dial's side");
+                assertEquals(layout.dialRect().y(), mirror.dialRect().y());
             }
             assertNotEquals(layout.key(), mirror.key());
         }
@@ -46,52 +43,36 @@ class BloodHudLayoutTest {
             assertTrue(layout.jarRect().x() > layout.vessel().x() + 32);
             assertTrue(layout.jarRect().y() + layout.jarRect().h() + 12 <= layout.reserveRect().y(),
                     "the jar sits above the reserve with room for a dip");
-            assertEquals(3, layout.graftPolygons().size(), "reserve graft, jar graft and the bridge between them");
+            assertEquals(4, layout.graftPolygons().size(), "reserve graft, jar graft, the bridge between them and the dial's graft");
             var mirrored = new BloodHudLayout(true, reserve, true, true, true);
             assertTrue(mirrored.reserveRect().x() + mirrored.reserveRect().w() < mirrored.vessel().x() + 32);
         }
     }
 
     @Test
-    void vialsNeverCoverTheBloodWindow() {
+    void aDialStateIsNamedForIt() {
+        assertEquals("vessel_gourd_dial_jar_right", new BloodHudLayout(true, Reserve.GOURD, true, true, true).fileName());
+        assertEquals("dial", new BloodHudLayout(false, Reserve.NONE, true, false, false).fileName());
+    }
+
+    @Test
+    void theDialSitsOppositeTheJarAndOverlapsNothing() {
         for (boolean mirrored : new boolean[]{false, true}) for (BloodHudLayout layout : every(mirrored)) {
-            if (!layout.blood() || !layout.temper()) continue;
-            int left = layout.vessel().x() + 22, right = layout.vessel().x() + 41;
-            for (var vial : layout.vials()) {
-                assertTrue(vial.mouthX() + 14 < left || vial.mouthX() - 14 > right, layout.key() + " school " + vial.school());
+            if (!layout.dial()) {
+                assertNull(layout.dialRect(), layout.key());
+                continue;
             }
-        }
-    }
-
-    @Test
-    void schoolsRunDownTheOpposingFlanks() {
-        var layout = new BloodHudLayout(true, Reserve.NONE, true, false, false);
-        assertEquals(8, layout.vials().size());
-        for (int row = 0; row < 4; row++) {
-            var outward = layout.vials().stream().filter(v -> v.school() == 0).findFirst().orElseThrow();
-            assertTrue(outward.pointsRight(), "unmirrored outward vials tip in toward the vessel");
-            var a = vial(layout, row);
-            var b = vial(layout, 7 - row);
-            assertEquals(a.mouthY(), b.mouthY(), "schools " + row + " and " + (7 - row) + " share a row");
-            assertTrue(a.mouthX() < layout.vessel().x() + 32 && b.mouthX() > layout.vessel().x() + 32);
-        }
-    }
-
-    @Test
-    void streamsOnlyWithTheVessel() {
-        for (BloodHudLayout layout : every(false)) for (var vial : layout.vials()) {
-            assertEquals(layout.blood(), vial.entryX() >= 0, layout.key());
+            var dial = layout.dialRect();
+            assertEquals(BloodHudLayout.DIAL, dial.w());
+            assertEquals(BloodHudLayout.DIAL, dial.h());
+            for (var other : java.util.Arrays.asList(layout.vessel(), layout.reserveRect(), layout.jarRect())) {
+                if (other == null) continue;
+                assertFalse(overlap(dial, other), layout.key() + ": the dial overlaps another part");
+            }
             if (layout.blood()) {
-                assertTrue(vial.entryX() >= layout.vessel().x() + 22 && vial.entryX() <= layout.vessel().x() + 41,
-                        "the trickle lands inside the glass");
+                boolean outward = mirrored ? dial.x() >= layout.vessel().x() + 64 : dial.x() + dial.w() <= layout.vessel().x();
+                assertTrue(outward, layout.key() + ": the dial sits on the outward flank, away from the jar");
             }
-        }
-    }
-
-    @Test
-    void vialsFitTheBindingOnlyAroundALoneReserve() {
-        for (BloodHudLayout layout : every(false)) for (var vial : layout.vials()) {
-            assertEquals(!layout.blood() && layout.reserve() != Reserve.NONE, vial.fitRow() >= 0, layout.key());
         }
     }
 
@@ -160,17 +141,14 @@ class BloodHudLayoutTest {
     @Test
     void everythingStaysOnTheCanvas() {
         for (boolean mirrored : new boolean[]{false, true}) for (BloodHudLayout layout : every(mirrored)) {
-            for (var r : java.util.Arrays.asList(layout.vessel(), layout.reserveRect(), layout.jarRect(), layout.spine())) {
+            for (var r : java.util.Arrays.asList(layout.vessel(), layout.reserveRect(), layout.jarRect(), layout.dialRect())) {
                 if (r == null) continue;
                 assertTrue(r.x() >= 0 && r.y() >= 0 && r.x() + r.w() <= layout.width() && r.y() + r.h() <= layout.height(), layout.key());
-            }
-            for (var vial : layout.vials()) {
-                assertTrue(vial.mouthX() >= 14 && vial.mouthX() + 14 <= layout.width(), layout.key());
             }
         }
     }
 
-    private static BloodHudLayout.VialSeat vial(BloodHudLayout layout, int school) {
-        return layout.vials().stream().filter(v -> v.school() == school).findFirst().orElseThrow();
+    private static boolean overlap(BloodHudLayout.Rect a, BloodHudLayout.Rect b) {
+        return a.x() < b.x() + b.w() && b.x() < a.x() + a.w() && a.y() < b.y() + b.h() && b.y() < a.y() + a.h();
     }
 }

@@ -52,7 +52,7 @@ public final class LivingAxeMotions {
 	}
 
 	/** A hew from high overhead; two-handed, the free hand rides the haft up and down with the weapon hand. */
-	private static WeaponMotion hew(WeaponMove move, float lift, boolean twoHanded) {
+	static WeaponMotion hew(WeaponMove move, float lift, boolean twoHanded) {
 		float c = contact(move), e = strikeEnd(move), top = c * .75F;
 		WeaponMotion.Builder builder = WeaponMotion.builder()
 				.armX(SwingCurve.from(twoHanded ? -.85F : HELD_X).to(top, -lift, SMOOTH).to(c, -lift - .06F, LINEAR)
@@ -76,7 +76,7 @@ public final class LivingAxeMotions {
 	}
 
 	/** Unleashed sweep: both hands on the haft, a flat cut across the front at full speed; {@code side} picks the way. */
-	private static WeaponMotion sweep(WeaponMove move, float side) {
+	static WeaponMotion sweep(WeaponMove move, float side) {
 		float c = contact(move), e = strikeEnd(move), coil = c * .8F;
 		return WeaponMotion.builder()
 				.armX(SwingCurve.from(-.85F).to(coil, -1.25F, SMOOTH).to(e, -1.30F, SHARP).to(1, -.85F, SMOOTH).build())

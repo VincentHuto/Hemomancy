@@ -145,4 +145,28 @@ class TemperRulesTest {
 		assertEquals(20.0F, TemperRules.afterDeath(40.0F), EPSILON);
 		assertEquals(0.0F, TemperRules.afterDeath(-1.0F), EPSILON);
 	}
+
+	@Test
+	void dryEasingLerpsWithCoction() {
+		TemperRules.Kind cast = TemperRules.Kind.CAST;
+		assertEquals(1.25D, cast.dryCostMultiplier(0.0F), EPSILON);
+		assertEquals(0.90F, cast.dryStrength(0.0F), EPSILON);
+		assertEquals(1.10D, cast.dryCostMultiplier(1.0F), EPSILON);
+		assertEquals(0.95F, cast.dryStrength(1.0F), EPSILON);
+		assertEquals(1.175D, cast.dryCostMultiplier(0.5F), EPSILON);
+		assertEquals(0.925F, cast.dryStrength(0.5F), EPSILON);
+		assertEquals(1.25D, TemperRules.Kind.SCULPTING.dryCostMultiplier(1.0F), EPSILON);
+		assertEquals(0.85F, TemperRules.Kind.SCULPTING.dryStrength(1.0F), EPSILON);
+		TemperRules.Plan dry = TemperRules.plan(0.0F, 2.0F, 0.0F, 20.0F);
+		assertEquals(1.10D, TemperRules.costMultiplier(cast, dry, 1.0F), EPSILON);
+		assertEquals(0.95F, TemperRules.strength(cast, dry, 1.0F), EPSILON);
+		assertEquals(1.25D, TemperRules.costMultiplier(cast, dry), EPSILON, "no coction, the plain dry rule");
+	}
+
+	@Test
+	void refillTowardFloorOverload() {
+		assertEquals(1.5F, TemperRules.refillTowardFloor(0.0F, 20.0F, 0.15F, 10.0F), EPSILON);
+		assertEquals(20.0F, TemperRules.refillTowardFloor(19.9F, 20.0F, 0.15F, 10.0F), EPSILON);
+		assertEquals(25.0F, TemperRules.refillTowardFloor(25.0F, 20.0F, 0.15F, 10.0F), EPSILON, "never above");
+	}
 }

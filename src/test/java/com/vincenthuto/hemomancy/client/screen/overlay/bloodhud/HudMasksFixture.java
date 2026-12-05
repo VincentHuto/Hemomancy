@@ -32,6 +32,10 @@ final class HudMasksFixture {
         return HudMask.union(mask("blood_hud/morphling_jar_back"), mask("blood_hud/morphling_jar_front"));
     }
 
+    static HudMask dial() {
+        return HudMask.union(mask("blood_hud/crasis_dial_back"), mask("blood_hud/crasis_dial_front"));
+    }
+
     static HudMask vesselWindow() {
         int[] back = argb("blood_overlay/vessel_back"), frame = argb("blood_overlay/base_degree_7");
         boolean[] solid = new boolean[back.length];
@@ -40,7 +44,7 @@ final class HudMasksFixture {
     }
 
     static HudMasks masks() {
-        return new HudMasks(vessel(), gourd(), horn(), rib(), jar(), vesselWindow(), bindingArt(), vialArt(), name -> null, name -> null);
+        return new HudMasks(vessel(), gourd(), horn(), rib(), jar(), dial(), vesselWindow(), bindingArt(), name -> null);
     }
 
     static BindingArt bindingArt() {
@@ -51,14 +55,6 @@ final class HudMasksFixture {
         BufferedImage art = image("blood_hud/" + name);
         return new BindingTile(art.getWidth(), art.getHeight(), argb("blood_hud/" + name),
                 argb("blood_hud/" + name + "_dormant"), argb("blood_hud/" + name + "_apotheos"));
-    }
-
-    static TemperVialArt vialArt() {
-        return TemperVialArt.of(image("blood_hud/temper_vial_right").getWidth(), argb("blood_hud/temper_vial_right"),
-                argb("blood_hud/temper_vial_right_liquid"), argb("blood_hud/temper_vial_left"),
-                argb("blood_hud/temper_vial_left_liquid"), argb("blood_hud/temper_socket_right"),
-                argb("blood_hud/temper_socket_left"), argb("blood_hud/temper_vial_right_glass"),
-                argb("blood_hud/temper_vial_left_glass"));
     }
 
     static int[] argb(String name) {

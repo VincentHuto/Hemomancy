@@ -7,12 +7,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HarbingerEquipmentTypeTest {
     @Test
-    void theBandolierHasASlotOfItsOwn() {
-        assertEquals(9, HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX);
-        assertTrue(HarbingerEquipmentType.BANDOLIER.hasSlot(HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX));
+    void theGaugeHasASlotOfItsOwn() {
+        assertEquals(9, HarbingerEquipmentMenu.GAUGE_SLOT_INDEX);
+        assertTrue(HarbingerEquipmentType.GAUGE.hasSlot(HarbingerEquipmentMenu.GAUGE_SLOT_INDEX));
         for (HarbingerEquipmentType type : HarbingerEquipmentType.values()) {
-            if (type != HarbingerEquipmentType.BANDOLIER) {
-                assertFalse(type.hasSlot(HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX), type + " cannot take the bandolier's slot");
+            if (type != HarbingerEquipmentType.GAUGE) {
+                assertFalse(type.hasSlot(HarbingerEquipmentMenu.GAUGE_SLOT_INDEX), type + " cannot take the gauge's slot");
             }
         }
     }

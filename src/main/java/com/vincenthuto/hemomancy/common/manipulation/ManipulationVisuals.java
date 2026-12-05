@@ -111,7 +111,10 @@ public final class ManipulationVisuals {
         VEIL_SLIP, SHADE_STEP,
         // Crimson Flame Conjuration's held paint, keyed to the caster (radius 1, count 1): a ball of flame at the Staff's
         // head while the channel is open, refreshed each pulse; a zero life retires it (2026-11-29).
-        FLAME_PAINT_HELD
+        FLAME_PAINT_HELD,
+        // The humoral constitution's paroxysm, keyed to the caster (radius 1, count the dominant schools as a mask of
+        // EnumBloodTemper ordinals): the veins surging in those schools' colours; a zero life retires it (2026-12-01).
+        PAROXYSM_SURGE
     }
 
     public static void burst(ServerLevel level, Form form, Vec3 from, Vec3 to, double radius, int ticks) {

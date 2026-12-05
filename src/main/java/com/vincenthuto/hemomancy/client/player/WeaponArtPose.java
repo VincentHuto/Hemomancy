@@ -29,13 +29,19 @@ import static com.vincenthuto.hemomancy.client.player.SwingCurve.Ease.SMOOTH;
  * weapon's resting grip with the free hand on the haft.
  */
 public final class WeaponArtPose {
-	private static final SwingCurve WEIGHT = SwingCurve.from(0).to(.08F, 1, OUT).to(.88F, 1, LINEAR).to(1, 0, SMOOTH)
+	/** How a cued move's pose blends in over the model's own: in fast, held, out at the end. */
+	static final SwingCurve WEIGHT = SwingCurve.from(0).to(.08F, 1, OUT).to(.88F, 1, LINEAR).to(1, 0, SMOOTH)
 			.build();
+
+	/** The blend a cued move plays with: its motion's own, or the shared one. */
+	static SwingCurve weightFor(WeaponMotion motion) {
+		return motion.blend() != null ? motion.blend() : WEIGHT;
+	}
 	private static final SwingCurve HOLD = SwingCurve.from(1).build();
 	/** A heavy let go from a hold is already in full weight: it only eases out after the strike. */
 	private static final SwingCurve HELD_WEIGHT = SwingCurve.from(1).to(.88F, 1, LINEAR).to(1, 0, SMOOTH).build();
 	/** Both hands on the grip: the weapon arm a little forward, the free arm across to the haft below it. */
-	private static final UnstainedWeaponPlayerPose.ArmPose TWO_HANDED_REST = new UnstainedWeaponPlayerPose.ArmPose(
+	private static final ArmPose TWO_HANDED_REST = new ArmPose(
 			-.85F, -.12F, 0, 0, 1, -1.0F, .55F, 0);
 
 	private WeaponArtPose() {
@@ -65,11 +71,11 @@ public final class WeaponArtPose {
 		boolean offhandFree = twoHanded || player.getOffhandItem().isEmpty();
 		if (twoHanded && !pair) {
 			WeaponArtMotions.Carry carry = WeaponArtMotions.carry(stack.getItem());
-			UnstainedWeaponPlayerPose.applyThirdPerson(model, mirrored(carry == null ? TWO_HANDED_REST : carry.arms(), right),
+			ArmPose.apply(model, mirrored(carry == null ? TWO_HANDED_REST : carry.arms(), right),
 					right, true);
 		}
 		if (frame != null) {
-			UnstainedWeaponPlayerPose.applyThirdPerson(model,
+			ArmPose.apply(model,
 					frame.motion().thirdPerson(frame.progress(), right, frame.weight()), right, offhandFree);
 		}
 		if (model instanceof PlayerModel<?> playerModel) {
@@ -140,7 +146,7 @@ public final class WeaponArtPose {
 					progress = fromHold(progress, move, heavy, cue.charge());
 					if (progress >= 0 && progress < 1) return new Frame(motion, progress, HELD_WEIGHT);
 				} else if (progress >= 0 && progress < 1) {
-					return new Frame(motion, progress, WEIGHT, WeaponArtMotions.offHand(move.id()));
+					return new Frame(motion, progress, weightFor(motion), WeaponArtMotions.offHand(move.id()));
 				}
 			}
 		}
@@ -187,9 +193,9 @@ public final class WeaponArtPose {
 		poses.mulPose(Axis.ZP.rotation(side * carry.roll() * share));
 	}
 
-	private static UnstainedWeaponPlayerPose.ArmPose mirrored(UnstainedWeaponPlayerPose.ArmPose pose, boolean right) {
+	private static ArmPose mirrored(ArmPose pose, boolean right) {
 		float side = right ? 1 : -1;
-		return new UnstainedWeaponPlayerPose.ArmPose(pose.armXRot(), side * pose.armYRot(), side * pose.armZRot(),
+		return new ArmPose(pose.armXRot(), side * pose.armYRot(), side * pose.armZRot(),
 				side * pose.bodyYRot(), pose.weight(), pose.offXRot(), side * pose.offYRot(), side * pose.offZRot());
 	}
 }

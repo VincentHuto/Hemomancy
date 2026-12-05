@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.client.screen.overlay;
 
+import com.vincenthuto.hemomancy.config.HemoClientConfig.CrasisGaugeDisplay;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -22,12 +23,26 @@ class HudVisibilityRulesTest {
 	}
 
 	@Test
-	void theCharmShowsTheBloodAndTheBandolierShowsTheVials() {
-		assertTrue(HudVisibilityRules.showsCharmParts(true, false), "the charm alone shows the vessel, reserve and jar");
-		assertFalse(HudVisibilityRules.showsCharmParts(false, true));
-		assertTrue(HudVisibilityRules.showsVials(false, true), "the bandolier shows the vials without the charm");
-		assertFalse(HudVisibilityRules.showsVials(true, false), "the charm alone no longer shows them");
+	void theCharmShowsTheBloodWhateverTheGauge() {
+		assertTrue(HudVisibilityRules.showsCharmParts(true), "the charm shows the vessel, reserve and jar");
+		assertFalse(HudVisibilityRules.showsCharmParts(false));
+	}
+
+	@Test
+	void wristModeShowsNoDial() {
+		assertFalse(HudVisibilityRules.showsDial(true, CrasisGaugeDisplay.WRIST), "the reading is on the wrist only");
+	}
+
+	@Test
+	void hudAndBothShowTheDial() {
+		assertTrue(HudVisibilityRules.showsDial(true, CrasisGaugeDisplay.HUD));
+		assertTrue(HudVisibilityRules.showsDial(true, CrasisGaugeDisplay.BOTH));
+	}
+
+	@Test
+	void noGaugeNoDial() {
+		for (CrasisGaugeDisplay mode : CrasisGaugeDisplay.values()) assertFalse(HudVisibilityRules.showsDial(false, mode));
 		assertFalse(HudVisibilityRules.showsAnything(false, false));
-		assertTrue(HudVisibilityRules.showsAnything(false, true));
+		assertTrue(HudVisibilityRules.showsAnything(false, true), "a dial alone still shows");
 	}
 }

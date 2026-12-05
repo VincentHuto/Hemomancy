@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Humoral Barometer: weather as the four humours, and (core-loop Track 10) the blood spilled in its region. Its
+ * The Humoral Barometer: weather as the four humors, and (core-loop Track 10) the blood spilled in its region. Its
  * needle and column stand at the region's band ({@link #PRESSURE}, still to seething), refreshed every few seconds
  * on its own scheduled tick; using it reads the weather, the band and the Blood Moon.
  */

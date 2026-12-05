@@ -64,7 +64,7 @@ public final class HematicCommandGameTests {
 					"The replacement impressed body was not tracked");
 			helper.succeed();
 		} finally {
-			HematicCommandManager.clearSessionState();
+			// Discarding the bodies releases their commands (HematicCommandManager.unloaded); no server-wide wipe.
 			first.discard();
 			second.discard();
 			caster.discard();

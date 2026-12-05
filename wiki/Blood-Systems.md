@@ -8,7 +8,7 @@ Use a [Hematic Microscope](Hematic-Microscope.md) in your main hand with a fille
 
 Everything the 2026-11 core loop added is taught in the Liber Sanguinium: The Two Verbs, Living Blood, The Body and
 the Day, The Draw and the Mark, The Ground Network, Fed Ground and Chum open at the first Degree; Temper, Unread
-Humours and The World Answers at the second; The Menagerie, The Brood, Strain Beds and Living Veins and Basins at the third. A memory's page
+Humors and The World Answers at the second; The Menagerie, The Brood, Strain Beds and Living Veins and Basins at the third. A memory's page
 opens when you pick the memory up, and the Staff, vat, instruments, feeder, gourd seeds and cleats open theirs the
 same way, and so does learning the memory. Twenty-seven advancements mark the firsts (Sculpted, Set Through, Meat Is
 Blood, Carried, Kept, Of Your Own Keeping, A Bed of Strains, Cut and Lit, Whipcrack, Clinging, The First Ring, The First
@@ -184,7 +184,7 @@ vessel, or let a parent die, and what was paid is lost. The parents lose 20 Vigo
 The dead do not breed, nor does the Morphling Polyp. Nothing is ever dropped or set loose.
 
 The **Living Bestiary** keeps a page for every kind you have sampled, kept, jarred, bred or seen through a vessel's
-screen, under Met Creatures: its humours are unread marks until you examine a sample, and its yield and habits stay
+screen, under Met Creatures: its humors are unread marks until you examine a sample, and its yield and habits stay
 hidden until you have studied it. Until then a draw from that kind gives you half its Temper.
 
 Plain Projection into a passive animal doses it: it goes into season at once, but it is tainted. Its meat comes off
@@ -386,7 +386,7 @@ and make it fade faster, up to three in one place. Server owners can turn the sc
 
 **Blood Volume** is the resource every blood-magic action spends.
 
-The HUD vessel shows current blood relative to maximum, inside the frame for your degree. Its liquid and effects follow the vessel artwork's interior; degree and Pome progress retain their existing colour changes, and Apotheos retains its animated helix. A thin living binding of iron lattice and red tendril grows around whatever the HUD is showing, and its red fills in with your degree just as the frame's does. That red beats slowly, darkening on each beat, a little faster and fainter as your blood runs low. The equipped gourd, horn or rib is grafted onto the vessel's inner side, and an equipped Morphling rests in a jar above it; while the jar shows, the Morphling's effect icon leaves the top-right effect row, though your inventory still lists it. In the client config, `powergen.showBloodVolumeHud`, `showGourdHud` and `showTemperHud` independently control the three displays; each defaults to on. Hiding a display does not change its mechanics or unlock requirements. The entire HUD stays in your selected corner, mirrors itself in the right-hand corners and fits smaller viewports as one piece.
+The HUD vessel shows current blood relative to maximum, inside the frame for your degree. Its liquid and effects follow the vessel artwork's interior; degree and Pome progress retain their existing colour changes, and Apotheos retains its animated helix. A thin living binding of iron lattice and red tendril grows around whatever the HUD is showing, and its red fills in with your degree just as the frame's does. That red beats slowly, darkening on each beat, a little faster and fainter as your blood runs low. The equipped gourd, horn or rib is grafted onto the vessel's inner side, and an equipped Morphling rests in a jar above it; while the jar shows, the Morphling's effect icon leaves the top-right effect row, though your inventory still lists it. In the client config, `powergen.showBloodVolumeHud` and `showGourdHud` independently control the vessel and the reserve (each defaults to on), and `crasisGaugeDisplay` chooses where the Crasis Gauge is read: at the wrist (the default), as a small dial in the HUD, or both. Hiding a display does not change its mechanics or unlock requirements. The entire HUD stays in your selected corner, mirrors itself in the right-hand corners and fits smaller viewports as one piece.
 
 ### Key Stats
 - **Starting Volume:** 0 mL. Waking the blood at the Mortal Display makes it active but fills nothing; the Vicar's initiation hands over four Bloody Flasks
@@ -809,13 +809,12 @@ cast and Sculpting burns a little of its own school: Humilis 1, Mediocritas 2, t
   Sculpting costs half again and works at three quarters. The action bar says so.
 - **Scars** of a school slow its burn (a quarter per tier) and slowly refill a little (to 5 per tier).
 - **Death** takes half. The Rite of Sanguine Attunement resets alignment, so every cap falls to 20.
-- Temper shows on the HUD while you wear a Titration Bandolier in its Scarlet Vanity slot. The Alchemist gives you one,
-  once, when you first ask about Temper at the Second Degree; a lost one is crafted from two leather, a Sinew Cord
-  and three glass bottles. It shows as eight small medical vials tipped toward the blood vessel, four down each side. Each vial holding
-  usable Temper pours a thin, constant trickle into the vessel; an empty vial, or one holding too little for a
-  Humilis cast, stops pouring. Without the vessel the vials sit around your gourd or on a small spine instead, and
-  do not pour. A school you have never touched shows a closed socket. Hover a vial with chat open, or outside your
-  inventory panel, to read the school, held amount, cap and full/dry state.
+- Temper reads on the **Crasis Gauge**, a bracer you wear on your off-hand wrist from its Scarlet Vanity slot. The
+  Alchemist straps one on, once, when you first ask about Temper at the Second Degree; a lost one is crafted from
+  hematic iron scrap, bone, a Sinew Cord and vivianite glass. Hold V to raise your wrist and read it: the shape swells toward
+  the schools you have grown, and each corner's coloured dot grows brighter and larger as its pool fills. Anything you do with your
+  hands lowers it. If you would rather not raise it, set the client option Crasis Gauge display to HUD and a small dial
+  sits beside your blood bar instead. The scrying podium's Constitution and Temper tabs have the exact numbers.
 
 ### Alignment Levels
 

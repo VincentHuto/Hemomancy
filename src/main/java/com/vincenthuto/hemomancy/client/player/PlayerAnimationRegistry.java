@@ -2,9 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.vincenthuto.hemomancy.client.data.CardinalRiteStaffPlantingClientState;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingTorchBreathRules;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.AbsolutionDaggerItem;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.SilthmereGlaiveItem;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.UnstainedWarhammerItem;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PlayerAnimationKind;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -47,7 +44,6 @@ public final class PlayerAnimationRegistry {
 			claims("living_syringe_draw", PlayerAnimationRegistry::syringeDraw),
 			claims("living_torch_breath", PlayerAnimationRegistry::torchBreath),
 			claims("weapon_art", WeaponArtPose::thirdPerson),
-			claims("unstained_weapon_swing", PlayerAnimationRegistry::unstainedSwing),
 			claims("living_weapon_stroke", PlayerAnimationRegistry::livingStroke),
 			claims("animus_moveset", (entity, model, partialTick) ->
 					entity instanceof Player player && AnimusMovesetPlayerPose.apply(player, model, partialTick)),
@@ -79,6 +75,12 @@ public final class PlayerAnimationRegistry {
 					entity instanceof Player player && StaffGripPose.apply(player, model, partialTick)),
 			claims("scar_carve_kneel", (entity, model, partialTick) ->
 					entity instanceof Player player && ScarCarveKneelPose.apply(player, model, partialTick)),
+			// The Crasis Gauge's glance: on top of whatever pose claimed the frame, only the off arm and the head, so a
+			// two-handed grip keeps its main arm.
+			always("crasis_glance", (entity, model, partialTick) -> {
+				if (entity instanceof net.minecraft.world.entity.player.Player player) CrasisGlancePose.apply(player, model, partialTick);
+				return false;
+			}),
 			always("somnolent_seat", (entity, model, partialTick) -> {
 				WarpChairPlayerPose.applyModelPose(entity, model);
 				return false;
@@ -167,37 +169,16 @@ public final class PlayerAnimationRegistry {
 		return true;
 	}
 
-	/** Claims the frame whenever an Unstained weapon is in the swinging hand, even between swings. */
-	private static boolean unstainedSwing(LivingEntity entity, HumanoidModel<?> model, float partialTick) {
-		if (!(entity instanceof Player player)) return false;
-		InteractionHand swingingHand = swingingHand(player);
-		var swingingItem = player.getItemInHand(swingingHand).getItem();
-		if (!(swingingItem instanceof AbsolutionDaggerItem || swingingItem instanceof SilthmereGlaiveItem
-				|| swingingItem instanceof UnstainedWarhammerItem)
-				|| CardinalRiteStaffPlantingClientState.isAnimating(player)) return false;
-		float swing = player.getAttackAnim(partialTick);
-		if (swing <= 0.0F) return true;
-		boolean right = armFor(player, swingingHand) == HumanoidArm.RIGHT;
-		var pose = swingingItem instanceof AbsolutionDaggerItem
-				? UnstainedWeaponPlayerPose.dagger(swing, right)
-				: swingingItem instanceof SilthmereGlaiveItem
-						? UnstainedWeaponPlayerPose.glaive(swing, right)
-						: UnstainedWeaponPlayerPose.hammer(swing, right);
-		UnstainedWeaponPlayerPose.applyThirdPerson(model, pose, right, player.getItemInHand(otherHand(swingingHand)).isEmpty());
-		copySleeves(model);
-		return true;
-	}
-
 	private static boolean livingStroke(LivingEntity entity, HumanoidModel<?> model, float partialTick) {
 		if (!(entity instanceof Player player) || CardinalRiteStaffPlantingClientState.isAnimating(player)) return false;
 		InteractionHand swingingHand = swingingHand(player);
 		var swingingItem = player.getItemInHand(swingingHand).getItem();
 		float swing = player.getAttackAnim(partialTick);
 		HumanoidArm swingingArm = armFor(player, swingingHand);
-		var stroke = LivingWeaponPlayerPose.stroke(swingingItem, SwingComboTracker.strike(player, swingingArm, swing));
+		var stroke = LivingWeaponPlayerPose.stroke(swingingItem);
 		if (stroke == null || swing <= 0.0F) return false;
 		boolean right = swingingArm == HumanoidArm.RIGHT;
-		UnstainedWeaponPlayerPose.applyThirdPerson(model, LivingWeaponPlayerPose.thirdPerson(stroke, swing, right),
+		ArmPose.apply(model, LivingWeaponPlayerPose.thirdPerson(stroke, swing, right),
 				right, player.getItemInHand(otherHand(swingingHand)).isEmpty());
 		copySleeves(model);
 		return true;

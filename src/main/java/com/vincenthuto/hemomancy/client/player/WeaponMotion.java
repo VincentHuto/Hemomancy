@@ -13,10 +13,19 @@ import net.minecraft.util.Mth;
  * shoulder drawn back. {@code offX}/{@code offY}/{@code offZ} pose the free arm, its roll mirrored as the weapon arm's. First person follows vanilla's hand transform: {@code plane} yaws the frame in which pitch swings
  * the weapon (0 chops straight down, about 45 degrees cuts diagonally, near 90 degrees sweeps across the screen);
  * negative pitch drives the weapon forward and down. {@code jolt} is the progress at which it bites (-1 for none).
+ * {@code blend}, when set, is how the move's pose blends in over the model's own in place of the shared curve (a
+ * glaive's quarter-turn roll easing in rather than snapping). {@code custom}, when set, draws the whole first-person frame itself (a turn the channels above cannot express, such
+ * as a dagger twisting about its own blade); it is never blended into a two-handed carry.
  */
 public record WeaponMotion(SwingCurve armX, SwingCurve armY, SwingCurve armZ, SwingCurve twist, SwingCurve offX,
 		SwingCurve offY, SwingCurve offZ, float plane, SwingCurve x, SwingCurve y, SwingCurve z, SwingCurve roll, SwingCurve pitch,
-		float jolt) {
+		float jolt, FirstPerson custom, SwingCurve blend) {
+	/** A first-person frame drawn whole: the hand at {@code progress} of the move, {@code equip} lowered. */
+	@FunctionalInterface
+	public interface FirstPerson {
+		void apply(PoseStack poses, float progress, float equip, boolean rightHanded);
+	}
+
 	/** Vanilla's resting held-item arm pitch, so curves begin and end where the arm already is. */
 	public static final float HELD_X = -Mth.PI / 10.0F;
 	private static final SwingCurve REST = SwingCurve.from(0).build();
@@ -26,19 +35,26 @@ public record WeaponMotion(SwingCurve armX, SwingCurve armY, SwingCurve armZ, Sw
 		return new Builder();
 	}
 
-	public UnstainedWeaponPlayerPose.ArmPose thirdPerson(float progress, boolean rightHanded, SwingCurve weight) {
+	public ArmPose thirdPerson(float progress, boolean rightHanded, SwingCurve weight) {
 		float p = Mth.clamp(progress, 0, 1);
 		float side = rightHanded ? 1 : -1;
-		return new UnstainedWeaponPlayerPose.ArmPose(armX.at(p), -side * armY.at(p), side * armZ.at(p),
+		return new ArmPose(armX.at(p), -side * armY.at(p), side * armZ.at(p),
 				side * twist.at(p), weight.at(p), offX.at(p), side * offY.at(p), -side * offZ.at(p));
 	}
 
 	public void firstPerson(PoseStack poses, float progress, float equip, boolean rightHanded, SwingCurve weight) {
+		if (custom != null) {
+			custom.apply(poses, progress, equip, rightHanded);
+			return;
+		}
 		float p = Mth.clamp(progress, 0, 1);
-		float side = rightHanded ? 1 : -1;
-		float w = weight.at(p);
-		poses.translate(side * .56F, -.52F - equip * (1 - w) * .6F, -.72F);
+		rest(poses, equip * (1 - weight.at(p)), rightHanded);
 		firstPersonOffsets(poses, p, rightHanded, 1);
+	}
+
+	/** Vanilla's resting first-person hand, {@code lowered} of the way down as an item is drawn. */
+	public static void rest(PoseStack poses, float lowered, boolean rightHanded) {
+		poses.translate(rightHanded ? .56F : -.56F, -.52F - lowered * .6F, -.72F);
 	}
 
 	/** The motion's own offsets and turns at {@code progress}, scaled by {@code share}, about the resting hand. */
@@ -66,6 +82,8 @@ public record WeaponMotion(SwingCurve armX, SwingCurve armY, SwingCurve armZ, Sw
 		private SwingCurve x = REST, y = REST, z = REST, roll = REST, pitch = REST;
 		private float plane;
 		private float jolt = -1;
+		private FirstPerson custom;
+		private SwingCurve blend;
 
 		private Builder() {
 		}
@@ -84,9 +102,11 @@ public record WeaponMotion(SwingCurve armX, SwingCurve armY, SwingCurve armZ, Sw
 		public Builder roll(SwingCurve c) { roll = c; return this; }
 		public Builder pitch(SwingCurve c) { pitch = c; return this; }
 		public Builder jolt(float contact) { jolt = contact; return this; }
+		public Builder firstPerson(FirstPerson frame) { custom = frame; return this; }
+		public Builder blend(SwingCurve c) { blend = c; return this; }
 
 		public WeaponMotion build() {
-			return new WeaponMotion(armX, armY, armZ, twist, offX, offY, offZ, plane, x, y, z, roll, pitch, jolt);
+			return new WeaponMotion(armX, armY, armZ, twist, offX, offY, offZ, plane, x, y, z, roll, pitch, jolt, custom, blend);
 		}
 	}
 }

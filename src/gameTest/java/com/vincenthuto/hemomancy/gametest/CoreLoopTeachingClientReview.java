@@ -57,7 +57,7 @@ public final class CoreLoopTeachingClientReview {
 			"manipulations/pages/mining_sculptings", "manipulations/pages/living_land", "manipulations/pages/venous_cling",
 			"manipulations/pages/second_sculptings", "manipulations/pages/second_sculptings_walls",
 			"temperament/pages/temper", "the_hematic_order/pages/living_blood", "the_hematic_order/pages/fed_ground",
-			"the_hematic_order/pages/chum", "the_hematic_order/pages/menagerie", "the_hematic_order/pages/unread_humours",
+			"the_hematic_order/pages/chum", "the_hematic_order/pages/menagerie", "the_hematic_order/pages/unread_humors",
 			"the_hematic_order/pages/the_body_and_the_day", "the_hematic_order/pages/the_world_answers",
 			"the_hematic_order/pages/the_brood", "the_hematic_order/pages/strain_beds");
 	private static final List<ResourceLocation> FIRSTS = List.of(HarbingerAdvancementGranter.ADV_SCULPTED,

@@ -247,6 +247,8 @@ public class EffectInit {
     /** A full night's sleep (core-loop Track 10): faster blood regeneration while it lasts. */
     public static final DeferredHolder<MobEffect, MobEffect> well_rested = EFFECTS.register("well_rested",
             () -> new WellRestedEffect(MobEffectCategory.BENEFICIAL, 0xB0303C));
+    public static final DeferredHolder<MobEffect, MobEffect> paroxysm = EFFECTS.register("paroxysm",
+            () -> new com.vincenthuto.hemomancy.common.effect.ParoxysmEffect(MobEffectCategory.BENEFICIAL, 0xC8401E));
 
     /** The Morphic Tonic's mending: health and blood regrow together. */
     public static final DeferredHolder<MobEffect, MobEffect> morphic_mending = EFFECTS.register("morphic_mending",

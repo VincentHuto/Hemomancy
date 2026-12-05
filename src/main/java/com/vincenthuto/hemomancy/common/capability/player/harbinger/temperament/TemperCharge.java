@@ -33,9 +33,12 @@ public final class TemperCharge {
 	private TemperCharge() {
 	}
 
-	/** A charge worked out and not yet settled. */
+	/**
+	 * A charge worked out and not yet settled. {@code coction} eases its dry rule; {@code surge} is a paroxysm's
+	 * strength on top (1 outside one).
+	 */
 	public record Charge(EnumBloodTemper school, TemperRules.Kind kind, TemperRules.Plan plan,
-			@Nullable TemperCatalysts.Carried catalyst, float cap) {
+			@Nullable TemperCatalysts.Carried catalyst, float cap, float coction, float surge) {
 		public boolean dry() {
 			return plan.dry();
 		}
@@ -46,12 +49,20 @@ public final class TemperCharge {
 
 		/** The blood multiplier this charge puts on the effect. */
 		public double costMultiplier() {
-			return TemperRules.costMultiplier(kind, plan);
+			return TemperRules.costMultiplier(kind, plan, coction);
 		}
 
-		/** The strength the effect works at. */
+		/** The strength the effect's school hits land at: the dry rule softens it, a paroxysm's surge lifts it. */
 		public float strength() {
-			return TemperRules.strength(kind, plan);
+			return TemperRules.strength(kind, plan, coction) * surge;
+		}
+
+		/**
+		 * The share of its work a Sculpting pulse does: softened when dry, never lifted by a surge, since the work does
+		 * not know its target and a surge must never reach a player. The surge acts through {@link #strength()}.
+		 */
+		public float work() {
+			return Math.min(1.0F, strength());
 		}
 	}
 
@@ -82,13 +93,21 @@ public final class TemperCharge {
 	/** Works out a charge of {@code baseCost} in {@code school} for {@code player}, scars and catalysts included. */
 	public static Charge plan(Player player, EnumBloodTemper school, TemperRules.Kind kind, float baseCost) {
 		BloodTemper temper = HemoCapabilityAccess.getBloodTemper(player);
+		HumoralReading reading = HumoralConstitution.of(player);
+		boolean driven = reading.dominates(school);
+		// A paroxysm opens the schools it took at its start: they burn nothing and work at its surge.
+		boolean surging = HumoralParoxysm.active(player, school);
 		float cap = cap(player, school);
-		float cost = TemperRules.scarred(baseCost, activeScarTier(player, school));
+		float cost = surging ? 0.0F : TemperRules.scarred(baseCost, activeScarTier(player, school))
+				* (driven ? HumoralRules.burnScale(reading.crisis()) : 1.0F);
 		float held = temper.get(school);
 		TemperCatalysts.Carried carried = held >= cost || cost <= 0.0F ? null
 				: TemperCatalysts.find(player, school, held, cost, cap);
-		TemperRules.Plan plan = TemperRules.plan(held, cost, carried == null ? 0.0F : carried.catalyst().worth(), cap);
-		return new Charge(school, kind, plan, plan.outcome() == TemperRules.Outcome.CATALYST ? carried : null, cap);
+		float catalystWorth = carried == null ? 0.0F
+				: carried.catalyst().worth() * (driven ? HumoralRules.fillScale(reading.crisis()) : 1.0F);
+		TemperRules.Plan plan = TemperRules.plan(held, cost, catalystWorth, cap);
+		return new Charge(school, kind, plan, plan.outcome() == TemperRules.Outcome.CATALYST ? carried : null, cap,
+				reading.coction(), surging ? HumoralParoxysm.surge(player, school) : 1.0F);
 	}
 
 	/**
@@ -113,6 +132,7 @@ public final class TemperCharge {
 		float before = temper.get(charge.school());
 		temper.set(charge.school(), TemperRules.settle(before, plan, charge.cap()), Math.max(charge.cap(), before));
 		if (plan.dry()) temper.markSeen(charge.school());
+		HumoralParoxysm.tryStart(player, charge.school(), plan.outcome(), before, charge.cap(), player.level().getGameTime());
 		if (plan.outcome() == TemperRules.Outcome.TEMPERED) return;
 		if (!temper.takeNotice(player.level().getGameTime(), NOTICE_GAP_TICKS)) return;
 		Component school = BloodManipulation.temperName(charge.school());
@@ -148,13 +168,13 @@ public final class TemperCharge {
 		BloodTemper temper = HemoCapabilityAccess.getBloodTemper(player);
 		float added = 0.0F;
 		if (share > 0.0F) {
-			for (EnumBloodTemper school : schools) added += temper.add(school, share, cap(player, school));
+			for (EnumBloodTemper school : schools) added += fill(player, temper, school, share);
 		}
 		// A tainted parent's offspring carries a weak second school (core-loop Track 5): half a share of it.
 		EnumBloodTemper inherited = com.vincenthuto.hemomancy.common.entity.menagerie.AnimalTaint.inheritedSchool(creature);
 		if (inherited != null && !schools.contains(inherited)) {
 			float weak = TemperRules.fromCreature(ml, Math.max(1, schools.size())) * 0.5F;
-			if (weak > 0.0F) added += temper.add(inherited, weak, cap(player, inherited));
+			if (weak > 0.0F) added += fill(player, temper, inherited, weak);
 		}
 		return added;
 	}
@@ -165,7 +185,7 @@ public final class TemperCharge {
 	 */
 	public static float fillFromFood(ServerPlayer player, @Nullable EnumBloodTemper school, float amount) {
 		if (school == null || !(amount > 0.0F)) return 0.0F;
-		return HemoCapabilityAccess.getBloodTemper(player).add(school, amount, cap(player, school));
+		return fill(player, HemoCapabilityAccess.getBloodTemper(player), school, amount);
 	}
 
 	/**
@@ -174,7 +194,7 @@ public final class TemperCharge {
 	 */
 	public static float fillFromSwitch(ServerPlayer player, @Nullable EnumBloodTemper school, float amount) {
 		if (school == null || !(amount > 0.0F)) return 0.0F;
-		return HemoCapabilityAccess.getBloodTemper(player).add(school, amount, cap(player, school));
+		return fill(player, HemoCapabilityAccess.getBloodTemper(player), school, amount);
 	}
 
 	/**
@@ -183,7 +203,7 @@ public final class TemperCharge {
 	 */
 	public static float fillFromCarrion(ServerPlayer player, float amount) {
 		if (!(amount > 0.0F)) return 0.0F;
-		return HemoCapabilityAccess.getBloodTemper(player).add(EnumBloodTemper.MORTEM, amount, cap(player, EnumBloodTemper.MORTEM));
+		return fill(player, HemoCapabilityAccess.getBloodTemper(player), EnumBloodTemper.MORTEM, amount);
 	}
 
 	/**
@@ -193,7 +213,7 @@ public final class TemperCharge {
 	public static float fillFromWill(ServerPlayer player, EnumBloodTemper school, int tier) {
 		float amount = TemperRules.fromWill(tier);
 		if (school == null || !(amount > 0.0F)) return 0.0F;
-		return HemoCapabilityAccess.getBloodTemper(player).add(school, amount, cap(player, school));
+		return fill(player, HemoCapabilityAccess.getBloodTemper(player), school, amount);
 	}
 
 	/**
@@ -205,7 +225,12 @@ public final class TemperCharge {
 		float share = (float) (total / schools.size());
 		BloodTemper temper = HemoCapabilityAccess.getBloodTemper(player);
 		float added = 0.0F;
-		for (EnumBloodTemper school : schools) added += temper.add(school, share, cap(player, school));
+		for (EnumBloodTemper school : schools) added += fill(player, temper, school, share);
 		return added;
+	}
+
+	/** Adds {@code amount} of {@code school}, half again more when a crisis drives it, held to the player's cap. */
+	private static float fill(ServerPlayer player, BloodTemper temper, EnumBloodTemper school, float amount) {
+		return temper.add(school, amount * HumoralConstitution.fillScale(player, school), cap(player, school));
 	}
 }

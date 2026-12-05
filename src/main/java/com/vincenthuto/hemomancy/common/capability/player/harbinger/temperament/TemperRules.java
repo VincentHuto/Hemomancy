@@ -40,17 +40,24 @@ public final class TemperRules {
 	private TemperRules() {
 	}
 
-	/** What the effect is: a Sculpting pulse or a combat cast. They run dry differently (CL-10). */
+	/**
+	 * What the effect is: a Sculpting pulse or a combat cast. They run dry differently (CL-10). A balanced body's
+	 * coction eases the dry rule toward the second pair of numbers ({@link HumoralRules}).
+	 */
 	public enum Kind {
-		SCULPTING(1.5D, 0.75F),
-		CAST(1.25D, 0.9F);
+		SCULPTING(1.5D, 0.75F, 1.25D, 0.85F),
+		CAST(1.25D, 0.9F, 1.10D, 0.95F);
 
 		private final double dryCostMultiplier;
 		private final float dryStrength;
+		private final double easedCostMultiplier;
+		private final float easedStrength;
 
-		Kind(double dryCostMultiplier, float dryStrength) {
+		Kind(double dryCostMultiplier, float dryStrength, double easedCostMultiplier, float easedStrength) {
 			this.dryCostMultiplier = dryCostMultiplier;
 			this.dryStrength = dryStrength;
+			this.easedCostMultiplier = easedCostMultiplier;
+			this.easedStrength = easedStrength;
 		}
 
 		/** The blood multiplier a dry effect pays. */
@@ -61,6 +68,20 @@ public final class TemperRules {
 		/** The strength a dry effect works at. */
 		public float dryStrength() {
 			return dryStrength;
+		}
+
+		/** The blood multiplier a dry effect pays at {@code coction} (0 to 1). */
+		public double dryCostMultiplier(float coction) {
+			return dryCostMultiplier + (easedCostMultiplier - dryCostMultiplier) * eased(coction);
+		}
+
+		/** The strength a dry effect works at, at {@code coction} (0 to 1). */
+		public float dryStrength(float coction) {
+			return dryStrength + (easedStrength - dryStrength) * eased(coction);
+		}
+
+		private static float eased(float coction) {
+			return Float.isFinite(coction) ? Math.clamp(coction, 0.0F, 1.0F) : 0.0F;
 		}
 	}
 
@@ -131,9 +152,13 @@ public final class TemperRules {
 
 	/** The pool after {@code seconds} of an active scar of {@code tier} refilling it toward its floor. */
 	public static float refillTowardFloor(float pool, int scarTier, float seconds) {
-		float floor = scarFloor(scarTier);
-		if (pool >= floor || seconds <= 0.0F) return pool;
-		return Math.min(floor, pool + FLOOR_REFILL_PER_SECOND_PER_TIER * scarTier * seconds);
+		return refillTowardFloor(pool, scarFloor(scarTier), FLOOR_REFILL_PER_SECOND_PER_TIER * scarTier, seconds);
+	}
+
+	/** The pool after {@code seconds} of refilling at {@code ratePerSecond} toward {@code floor}, never above it. */
+	public static float refillTowardFloor(float pool, float floor, float ratePerSecond, float seconds) {
+		if (pool >= floor || seconds <= 0.0F || !(ratePerSecond > 0.0F)) return pool;
+		return Math.min(floor, pool + ratePerSecond * seconds);
 	}
 
 	/** Temper per school from {@code ml} drawn from a creature with {@code schools} schools. */
@@ -179,11 +204,21 @@ public final class TemperRules {
 
 	/** The blood multiplier for an effect of {@code kind} met as {@code plan}. */
 	public static double costMultiplier(Kind kind, Plan plan) {
-		return plan.dry() ? kind.dryCostMultiplier() : 1.0D;
+		return costMultiplier(kind, plan, 0.0F);
+	}
+
+	/** The blood multiplier for an effect of {@code kind} met as {@code plan}, its dry rule eased by {@code coction}. */
+	public static double costMultiplier(Kind kind, Plan plan, float coction) {
+		return plan.dry() ? kind.dryCostMultiplier(coction) : 1.0D;
 	}
 
 	/** The strength an effect of {@code kind} met as {@code plan} works at. */
 	public static float strength(Kind kind, Plan plan) {
-		return plan.dry() ? kind.dryStrength() : 1.0F;
+		return strength(kind, plan, 0.0F);
+	}
+
+	/** The strength an effect of {@code kind} met as {@code plan} works at, its dry rule eased by {@code coction}. */
+	public static float strength(Kind kind, Plan plan, float coction) {
+		return plan.dry() ? kind.dryStrength(coction) : 1.0F;
 	}
 }

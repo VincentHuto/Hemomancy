@@ -226,6 +226,14 @@ and ticked by it, as a real player is; the harness otherwise keeps players out o
 - **Global state gets its own batch.** A test that changes server-wide state across ticks (PvP, difficulty, day time,
   game rules, a session map another test reads) runs in its own `batch`. A change made and restored inside one
   synchronous block is safe.
+- **Reset your own player, never the whole map.** A wipe of a session map is not "made and restored": it destroys
+  every other running test's entries. `BloodManipulation.clearSessionState()` empties every player's cooldowns, so
+  `ManipulationCastFixGameTests`, calling it in the shared default batch, zeroed the Hematic Slab's cooldown in
+  whichever chunk of fifty the two shared (`slabFallsOnReleaseAndLaysPressure`, "the fall started no cooldown", four
+  failures, fixed 2026-12-04). Test players carry fresh UUIDs and need nothing cleared; a test that casts twice resets
+  its own player with `capCooldown(player, 0)` and `ManipulationChannelManager.stop(player)`
+  (`GameTestSessionWipeGuardrailTest`). The same holds for every map with a `clearSessionState()`: use its
+  `logout(uuid)`, or give the test a batch of its own (the Lidless server-stop test runs in `lidless_server_stop`).
 - **Never read light in the tick you placed blocks.** The light engine runs off the server thread. Wait for the light
   with `startSequence().thenWaitUntil(...)` and a generous `timeoutTicks` (see `FarmingGameTests.whenLit`).
 - **Seed or remove rolls.** A test that depends on `level.random` or an entity's random either seeds it

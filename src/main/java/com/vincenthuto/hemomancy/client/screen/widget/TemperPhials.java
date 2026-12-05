@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 /**
  * The small pixel phial that marks a Temper (core loop Track 4), shared by the HUD's Temper marks, a Specimen vessel's
  * screen and the Living Bestiary (P6). A phial fills from the bottom in its school's colour; an unread one is hollow and
- * grey, the mark of a humour the player has not examined. Drawn pixel by pixel at {@code scale} GUI pixels per pixel.
+ * grey, the mark of a humor the player has not examined. Drawn pixel by pixel at {@code scale} GUI pixels per pixel.
  */
 public final class TemperPhials {
 	public static final int WIDTH = 5;
@@ -66,7 +66,7 @@ public final class TemperPhials {
 	}
 
 	/**
-	 * An unread humour: a hollow grey phial with a dark seam across its middle, so it reads as a mark left blank rather
+	 * An unread humor: a hollow grey phial with a dark seam across its middle, so it reads as a mark left blank rather
 	 * than an empty pool.
 	 */
 	public static void drawUnread(GuiGraphics graphics, int x, int y, int scale) {

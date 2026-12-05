@@ -14,7 +14,7 @@ public class HemoClientConfig {
 	public static ModConfigSpec.IntValue HUD_LOCATION;
 	public static ModConfigSpec.BooleanValue SHOW_BLOOD_VOLUME_HUD;
 	public static ModConfigSpec.BooleanValue SHOW_GOURD_HUD;
-	public static ModConfigSpec.BooleanValue SHOW_TEMPER_HUD;
+	public static ModConfigSpec.EnumValue<CrasisGaugeDisplay> CRASIS_GAUGE_DISPLAY;
 	public static ModConfigSpec.EnumValue<MorphlingHudMode> MORPHLING_HUD_MODE;
 	public static ModConfigSpec.DoubleValue LASH_CAMERA_DAMPING;
 	public static ModConfigSpec.BooleanValue USE_COOLDOWN_VIGNETTE;
@@ -40,6 +40,13 @@ public class HemoClientConfig {
 		HIGH,
 		LOW,
 		OFF
+	}
+
+	/** Where the Crasis Gauge's reading shows: on the wrist when raised, as a dial in the HUD, or both (2026-12-03). */
+	public enum CrasisGaugeDisplay {
+		WRIST,
+		HUD,
+		BOTH
 	}
 
 	public enum MorphlingHudMode {
@@ -89,8 +96,9 @@ public class HemoClientConfig {
                 .comment("Show the blood vessel in the adaptive hematic HUD.").define("showBloodVolumeHud", true);
         SHOW_GOURD_HUD = CLIENT_BUILDER.translation("hemomancy.configuration.showGourdHud")
                 .comment("Show an equipped gourd, horn or rib inside the hematic HUD.").define("showGourdHud", true);
-        SHOW_TEMPER_HUD = CLIENT_BUILDER.translation("hemomancy.configuration.showTemperHud")
-                .comment("Show discovered Temper phials around the hematic HUD.").define("showTemperHud", true);
+        CRASIS_GAUGE_DISPLAY = CLIENT_BUILDER.translation("hemomancy.configuration.crasisGaugeDisplay")
+                .comment("Where the Crasis Gauge's reading shows: WRIST (raise it with its key), HUD (a dial in the hematic HUD) or BOTH.")
+                .defineEnum("crasisGaugeDisplay", CrasisGaugeDisplay.WRIST);
 
 	MORPHLING_HUD_MODE = CLIENT_BUILDER
 		.comment("Equipped morphling display: ATTACHED uses a static 32px gripping sprite, LEGACY_ICON uses the item sprite, and OFF hides it.")

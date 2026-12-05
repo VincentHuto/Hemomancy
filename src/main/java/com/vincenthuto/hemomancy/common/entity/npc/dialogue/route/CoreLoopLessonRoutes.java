@@ -15,7 +15,7 @@ import java.util.function.BiConsumer;
  * The core-loop lessons' events (round two P10), shared by the six outpost speakers' routes. A lesson's event opens its
  * Liber pages: no proof, advancement or blood. It is heard from its own speaker, alive and within eight blocks, by a
  * player whose blood is awake, who is not Unstained, at a Degree the lesson is offered at. A speaker's route may hand
- * over something on a telling through {@code heard}; only the Alchemist's Temper lesson does (the Titration Bandolier,
+ * over something on a telling through {@code heard}; only the Alchemist's Temper lesson does (the Crasis Gauge,
  * CQ-63).
  */
 final class CoreLoopLessonRoutes {

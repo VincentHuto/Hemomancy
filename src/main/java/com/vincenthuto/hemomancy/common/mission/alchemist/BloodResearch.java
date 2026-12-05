@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 
 /**
  * What a player knows of a creature's blood (core-loop Track 5, CL-12). Until a player has examined a sample of a kind
- * under the Microscope its blood is an unread humour to them: tooltips, samples and a vessel's readout name nothing,
+ * under the Microscope its blood is an unread humor to them: tooltips, samples and a vessel's readout name nothing,
  * and a draw from it gives them only {@link #UNREAD_SHARE} of its Temper, because body and mind do not yet understand
  * it (NQ-03-1, NQ-03-2). The blood itself comes through in full. Knowledge belongs to the player, not the vial, so a
  * traded sample stays unread to someone who has not done the work. Examining three individuals (or one kept creature

@@ -23,10 +23,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class WeaponArtGuardrailTest {
 	private static final Pattern IMPLEMENTS = Pattern.compile("class (\\w+)[^{]*implements[^{]*\\bWeaponArtItem\\b");
 	private static final List<String> OLD_STROKES = List.of("client/player/LivingWeaponPlayerPose.java",
-			"client/player/UnstainedWeaponPlayerPose.java", "client/player/PlayerAnimationRegistry.java");
+			"client/player/PlayerAnimationRegistry.java");
+	/** Emptied by stage 3 (2026-12-04) and deleted: the Unstained strokes and the client-only combo count. */
+	private static final List<String> RETIRED = List.of("client/player/UnstainedWeaponPlayerPose.java",
+			"client/player/SwingComboTracker.java");
 	/** The weapon-art package may name the strict targeting rule and nothing else of the blood systems. */
 	private static final Pattern BLOOD_SYSTEMS = Pattern.compile(
 			"\\.manipulation\\.(?!ManipulationCombatHelper\\b)|EnumBloodTemper|\\bMoveset\\w*\\b|ManipulationInit");
+
+	@Test
+	void theRetiredStrokeCodeStaysGone() {
+		for (String file : RETIRED) {
+			assertEquals(false, Files.exists(RepoPaths.MAIN_JAVA.resolve(file)), file + " came back; swings are weapon arts");
+		}
+		assertEquals(false, SourceAssertions.readMainJava("client/player/PlayerAnimationRegistry.java")
+				.contains("unstained_weapon_swing"), "the Unstained weapons pose through weapon_art");
+	}
 
 	@Test
 	void theOldStrokeTablesNameNoWeaponArtItem() throws IOException {

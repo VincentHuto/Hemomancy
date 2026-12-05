@@ -262,6 +262,8 @@ public final class HarbingerAdvancementGranter {
 	public static final ResourceLocation ADV_CARRIED_CROSSING = Hemomancy.rloc("hemomancy/carried_crossing");
 	/** A furnace burning on a hot gouge run's heat (round two P8). */
 	public static final ResourceLocation ADV_STOKED = Hemomancy.rloc("hemomancy/stoked");
+	/** A crisis body's full dominant pool taking over: the first paroxysm (the humoral constitution). */
+	public static final ResourceLocation ADV_PAROXYSM = Hemomancy.rloc("hemomancy/paroxysm");
 
 	/** Ordered array of degree advancements, index 0 = degree 1. */
 	private static final ResourceLocation[] DEGREE_ADVANCEMENTS = {

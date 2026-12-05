@@ -108,6 +108,7 @@ public final class MovesetMoveInput {
 	}
 
 	private static void keyDown(LocalPlayer player) {
+		if (MoveService.armed(player)) com.vincenthuto.hemomancy.client.player.CrasisGlance.cancel();
 		heldTicks = 0;
 		latched = false;
 		leapt = false;

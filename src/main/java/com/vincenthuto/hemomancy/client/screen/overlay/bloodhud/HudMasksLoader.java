@@ -25,12 +25,11 @@ public final class HudMasksLoader {
                 pair(resources, "blood_overlay/curved_horn_back", "blood_overlay/curved_horn_frame", 32, 48),
                 pair(resources, "blood_overlay/hemorath_rib_back", "blood_overlay/hemorath_rib_frame", 32, 64),
                 pair(resources, "blood_hud/morphling_jar_back", "blood_hud/morphling_jar_front", 28, 40),
+                pair(resources, "blood_hud/crasis_dial_back", "blood_hud/crasis_dial_front", 28, 28),
                 new HudMask(64, 128, window),
                 new BindingArt(tile(resources, "binding_band"), tile(resources, "binding_lattice"),
                         tile(resources, "binding_collar")),
-                vials(resources),
-                name -> baked(resources, name),
-                name -> bakedVials(resources, name));
+                name -> baked(resources, name));
     }
 
     /** A binding tile's three layers: {@code <name>.png}, {@code <name>_dormant.png} and {@code <name>_apotheos.png}. */
@@ -48,26 +47,6 @@ public final class HudMasksLoader {
         int[] size = new int[2];
         int[] art = argb(resources, path, size);
         return new BindingTile(size[0], size[1], art, argb(resources, path + "_dormant"), argb(resources, path + "_apotheos"));
-    }
-
-    /** A state's hand-placed vials under {@code blood_hud/layouts/}, or null when there are none. */
-    private static BakedVials bakedVials(ResourceManager resources, String name) {
-        String path = "blood_hud/layouts/" + name + "_vials";
-        if (resources.getResource(Hemomancy.rloc("textures/gui/" + path + ".png")).isEmpty()) return null;
-        int[] size = new int[2];
-        int[] art = argb(resources, path, size);
-        int[] glass = resources.getResource(Hemomancy.rloc("textures/gui/" + path + "_glass.png")).isPresent()
-                ? argb(resources, path + "_glass") : null;
-        return BakedVials.of(size[0], size[1], art, argb(resources, path + "_liquid"), argb(resources, path + "_mouth"), glass);
-    }
-
-    private static TemperVialArt vials(ResourceManager resources) {
-        int[] size = new int[2];
-        int[] right = argb(resources, "blood_hud/temper_vial_right", size);
-        return TemperVialArt.of(size[0], right, argb(resources, "blood_hud/temper_vial_right_liquid"),
-                argb(resources, "blood_hud/temper_vial_left"), argb(resources, "blood_hud/temper_vial_left_liquid"),
-                argb(resources, "blood_hud/temper_socket_right"), argb(resources, "blood_hud/temper_socket_left"),
-                argb(resources, "blood_hud/temper_vial_right_glass"), argb(resources, "blood_hud/temper_vial_left_glass"));
     }
 
     /** ARGB pixels of a GUI texture under {@code textures/gui/}. */

@@ -73,12 +73,13 @@ public final class LiberKnowledgeHelper {
 		}
 		if (degree >= 2) {
 			changed |= unlockEntry(player, LiberEntryDefinitions.TEMPER, HemomancyDiscoverySource.DEGREE);
-			changed |= unlockEntry(player, LiberEntryDefinitions.UNREAD_HUMOURS, HemomancyDiscoverySource.DEGREE);
+			changed |= unlockEntry(player, LiberEntryDefinitions.UNREAD_HUMORS, HemomancyDiscoverySource.DEGREE);
 			changed |= unlockEntry(player, LiberEntryDefinitions.THE_WORLD_ANSWERS, HemomancyDiscoverySource.DEGREE);
 		}
 		if (degree >= 3) {
 			changed |= unlockEntry(player, LiberEntryDefinitions.MENAGERIE, HemomancyDiscoverySource.DEGREE);
 			changed |= unlockEntry(player, LiberEntryDefinitions.THE_STAFF_CRADLE, HemomancyDiscoverySource.DEGREE);
+			changed |= unlockEntry(player, LiberEntryDefinitions.HUMORAL_CONSTITUTION, HemomancyDiscoverySource.DEGREE);
 			changed |= unlockEntry(player, LiberEntryDefinitions.THE_BROOD, HemomancyDiscoverySource.DEGREE);
 			changed |= unlockEntry(player, LiberEntryDefinitions.STRAIN_BEDS, HemomancyDiscoverySource.DEGREE);
 			changed |= unlockEntry(player, LiberEntryDefinitions.LIVING_VEINS_AND_BASINS, HemomancyDiscoverySource.DEGREE);

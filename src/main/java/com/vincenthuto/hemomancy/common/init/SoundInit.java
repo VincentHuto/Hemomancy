@@ -35,6 +35,10 @@ public class SoundInit {
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOOD_VIAL_INJECT = registerSoundEvent("item.blood_vial.inject");
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROSCOPE_EXAMINE_LOOP = registerSoundEvent("item.microscope.examine_loop");
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROSCOPE_USE = registerSoundEvent("item.microscope.use");
+    /** The humoral constitution: a crisis body's paroxysm taking hold. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> PAROXYSM = registerSoundEvent("humoral.paroxysm");
+    /** The Crasis Gauge raised to the eye: the lancet's click and the needle settling. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CRASIS_GLANCE = registerSoundEvent("item.crasis_gauge.glance");
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROSCOPE_FOCUS = registerSoundEvent("item.microscope.focus");
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROSCOPE_DISCOVERY = registerSoundEvent("item.microscope.discovery");
 

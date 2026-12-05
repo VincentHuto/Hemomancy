@@ -296,8 +296,9 @@ models. Log through `Hemomancy.LOGGER` or a class logger, never `System.out`.
   chunks forced and entity-ticking before a test starts, and a random origin snapped to a chunk corner
   (`-PgameTestOrigin=x,z`, `-PgameTestMarginChunks=N`). A deterministic test stays inside its template (or the all-air
   `hemomancy:open_room`), never reads light the tick it placed blocks, seeds its rolls, counts only its own entities,
-  waits on conditions rather than fixed delays, and never relies on two `onEachTick` tasks running in a given order
-  (they run in hash order); see `docs/TESTING.md` "Deterministic GameTests" (core-loop round two P1, P8).
+  waits on conditions rather than fixed delays, never relies on two `onEachTick` tasks running in a given order
+  (they run in hash order), and resets only its own player's session state, never a whole map other tests share
+  (`GameTestSessionWipeGuardrailTest`, 2026-12-04); see `docs/TESTING.md` "Deterministic GameTests" (core-loop round two P1, P8).
 - Review, observer and profile clients are rows in `gradle/review-clients.gradle`; multi-client launchers live in
   `tools/review/`. `build.gradle` declares only the base runs. A row marked `bare: true` also gets a
   `write<Run>Classpath` task, so a launcher such as `tools/review/review-onlooker.ps1` can start the client as plain
@@ -383,6 +384,7 @@ test under `src/test/java/.../architecture/` is listed here.
 | Mechanics | `CoreLoopTeachingGuardrailTest` | core-loop Track 11, round two P4 to P9 | Every Sculpting has its memory-tooltip line and is named on a Liber Sanguinium page; every core-loop first is an `impossible`-trigger advancement with its words, granted from the code where the act happens (27 firsts pinned, matched by whole constant name); every core-loop page is registered with a way to open it (29 pages pinned); only the Sanguine Condenser records the first-formation proof |
 | Content | `LiberPageRegistrationGuardrailTest` | round two P9 (CQ-1) | Every `*/pages/*.json` of both Libers is registered in `LiberEntryDefinitions` (literal paths, upgrade lessons, and the three families registered in a loop over their tables), since `MemoBookFilter` hides an unregistered page from everyone; every older page is in an older-page list and has a Degree floor, stage, item or advancement opener in `LiberKnowledgeHelper` or `LiberDiscoveryEvents`; the eight Manipulations school pages name only real memories, with their cast type, and name every registered memory |
 | Mechanics | `TemperGuardrailTest` | core-loop Track 4, round two P11 | Only the temperament package, the sync row, the HUD and Scrying readers and the dev fixture `CoreLoopFixtures` (`/hemo temperpool`) touch the Temper pool; casts and Sculpting pulses plan their charge before the ledger prices them and settle it right after payment; absorbing from a creature fills its schools |
+| Mechanics | `SoundEventDefinitionGuardrailTest` | the humoral constitution (2026-12-01) | Every sound event `SoundInit` registers by name has a root definition in `sounds.json`; one nested inside another event still parses and plays silence |
 | Mechanics | `StationMenuGuardrailTest` | 11 | Menus never spend blood, record practice or enchant |
 | Mechanics | `MenagerieKeepingGuardrailTest` | CR-26 (2026-11-14) | `MenagerieLeash` asks no class name; `hemomancy:menagerie_people` holds exactly the types under `common/entity/npc` (Court members included), `menagerie_wills` exactly those under `common/entity/mob/monster/will`, and `menagerie_unkeepable` includes both and `#hemomancy:bosses` |
 | Mechanics | `HeartNodeFaneSeparationGuardrailTest` | heart-node | A heart-node and a Founding Fane never read each other's saved data |
@@ -411,6 +413,7 @@ test under `src/test/java/.../architecture/` is listed here.
 | Tooling | `RepositoryTextEncodingTest` | 2 | Strict UTF-8 across sources, docs and tracked tools |
 | Tooling | `PrivateTestHelperRatchetTest` | 2, UN-71 (2026-11-16) | Private test helper copies only fall (ceiling 57 after the 2026-11-28 source-pin audit; 101 after UN-71, down from 593) |
 | Tooling | `SourcePinRatchetTest` | source-pin audit (2026-11-28) | Mod source reads outside `architecture/` and `support/` only fall: exact counts per file in `source-pin-allow-list.txt` (20 files, 62 reads, down from 852 tests in 366 files) |
+| Tooling | `GameTestSessionWipeGuardrailTest` | flake fix (2026-12-04) | No GameTest wipes a session map other tests share (any `X.clearSessionState()`, such as every player's manipulation cooldowns) while other tests run; a test resets its own player (`capCooldown(player, 0)`, `ManipulationChannelManager.stop`, a map's `logout(uuid)`). A wipe that must stay is in a batch of its own or outside the test grid, listed as file and class with its reason, and comes off the list when it goes |
 | Tooling | `LegacyMainTestGuardrailTest` | UN-71 (2026-11-16) | No `*Test.java` declares `main()`; the radial vein GPU review is the one listed entry point |
 | Tooling | `SourceTreeHygieneTest` | 3, 5 | No empty sources or subscribers; mixin list matches |
 | Rendering | `HemorathPresentationGuardrailTest` | 10 | Boss and attack goals emit no vanilla particles; Ferric links and blood effects use the shared world passes |

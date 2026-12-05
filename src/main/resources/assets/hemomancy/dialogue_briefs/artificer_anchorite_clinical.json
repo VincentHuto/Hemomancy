@@ -119,6 +119,42 @@
   "about": "the Vein-Mason explaining a dry temper still raises the wall at more blood and a shorter stand, then asking where the player feels it in the body when dry",
   "tone": "examining, austere"
  },
+ "hemomancy.dialogue.anchorite.option.craft.lean": {
+  "about": "asking the Vein-Mason whether scars change the body's constitution",
+  "tone": "curious"
+ },
+ "hemomancy.dialogue.anchorite.option.craft.lean.scar": {
+  "about": "asking the Vein-Mason how far a scar tilts the constitution",
+  "tone": "practical"
+ },
+ "hemomancy.dialogue.anchorite.option.craft.lean.unmade": {
+  "about": "asking the Vein-Mason what clearing a scar does to the constitution",
+  "tone": "wary"
+ },
+ "hemomancy.anchorite.craft.lean.line1": {
+  "about": "the Vein-Mason explaining that a scar's lent alignment counts toward the constitution, heavier than its number",
+  "tone": "austere, exact"
+ },
+ "hemomancy.anchorite.craft.lean.line2": {
+  "about": "the Vein-Mason saying a scar leans the body, leaving the reading to the Alchemist",
+  "tone": "short verdict"
+ },
+ "hemomancy.anchorite.craft.lean.scar.line1": {
+  "about": "the Vein-Mason giving the pull: a twentieth of total grown alignment per tier toward the scar's school",
+  "tone": "exact"
+ },
+ "hemomancy.anchorite.craft.lean.scar.line2": {
+  "about": "the Vein-Mason explaining a scar can tip a balanced body out or bring a leaning one back, and to choose the cut accordingly",
+  "tone": "examining, austere"
+ },
+ "hemomancy.anchorite.craft.lean.unmade.line1": {
+  "about": "the Vein-Mason explaining that clearing a scar ends its pull at once",
+  "tone": "flat"
+ },
+ "hemomancy.anchorite.craft.lean.unmade.line2": {
+  "about": "the Vein-Mason saying grown alignment is untouched and only a molt changes it, which is not their work",
+  "tone": "short verdict"
+ },
  "hemomancy.anchorite.d5.activation": {
   "about": "the Vein-Mason explaining how to run a Thelemic dose: distill and drink it, equip its memory at the Mnemonic Reliquary, select it on the wheel and press R to enable it (spending blood and reserve), and sneak and press R while it is on to arm an overexertion response costing twice the blood and two-and-a-half times the strain",
   "tone": "clipped, instructive"

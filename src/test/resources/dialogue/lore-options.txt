@@ -12,7 +12,7 @@ alchemist hemomancy.dialogue.alchemist.option.ask_about_court
 alchemist hemomancy.dialogue.alchemist.option.ask_about_mnemonist_work
 alchemist hemomancy.dialogue.alchemist.option.craft.beds
 alchemist hemomancy.dialogue.alchemist.option.craft.fed
-alchemist hemomancy.dialogue.alchemist.option.craft.humours
+alchemist hemomancy.dialogue.alchemist.option.craft.humors
 alchemist hemomancy.dialogue.alchemist.option.craft.living_blood
 alchemist hemomancy.dialogue.alchemist.option.craft.temper
 alchemist hemomancy.dialogue.alchemist.option.purifying.i_can_explain

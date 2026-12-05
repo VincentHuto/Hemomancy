@@ -51,6 +51,12 @@ public final class KeyMappings {
      */
     public static final KeyMapping movesetMove = new KeyMapping("key.hemomancy.moveset_move.desc",
             GLFW.GLFW_KEY_LEFT_CONTROL, "key.hemomancy.category");
+    /**
+     * The Crasis Gauge's glance (2026-12-03): held, it raises the off-hand wrist to read the gauge. V by default; any
+     * action lowers it.
+     */
+    public static final KeyMapping crasisGlance = new KeyMapping("key.hemomancy.crasis_glance.desc", GLFW.GLFW_KEY_V,
+            "key.hemomancy.category");
 
     public static boolean isKeyDown(KeyMapping keybind) {
         if (keybind.isUnbound())
@@ -77,6 +83,7 @@ public final class KeyMappings {
         event.register(openMorphlingJarViewer);
         event.register(movesetFlick);
         event.register(movesetMove);
+        event.register(crasisGlance);
 
     }
 }

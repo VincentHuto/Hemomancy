@@ -123,7 +123,7 @@ class CoreLoopTeachingGuardrailTest {
 			}
 			if (grantSites(constant) == 0) problems.add(constant + " is never granted outside the granter");
 		}
-		assertEquals(27, count, "the core-loop firsts changed; update this guardrail and the Track 11 ledger");
+		assertEquals(28, count, "the core-loop firsts changed; update this guardrail and the Track 11 ledger");
 		assertEquals(List.of(), problems);
 	}
 
@@ -188,7 +188,7 @@ class CoreLoopTeachingGuardrailTest {
 			if (!list.contains(constant)) problems.add(constant + " is not in CORE_LOOP_PAGES, so it is never registered");
 			if (!unlocks.contains("LiberEntryDefinitions." + constant)) problems.add(constant + " has no Degree, item or first that opens it");
 		}
-		assertEquals(29, count, "the core loop's Liber pages changed; update this guardrail and the Track 11 ledger");
+		assertEquals(30, count, "the core loop's Liber pages changed; update this guardrail and the Track 11 ledger");
 		assertEquals(List.of(), problems);
 	}
 

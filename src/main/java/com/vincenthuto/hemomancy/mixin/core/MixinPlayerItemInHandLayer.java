@@ -67,7 +67,10 @@ public abstract class MixinPlayerItemInHandLayer {
                 || itemStack.getItem() instanceof SporiticThuribleItem
                 || itemStack.getItem() instanceof LivingFlailItem
                 || arm != livingEntity.getMainArm() && !this.hemomancy$mirroring
-                        && com.vincenthuto.hemomancy.common.item.TwoHandLock.locked(livingEntity)) {
+                        && com.vincenthuto.hemomancy.common.item.TwoHandLock.locked(livingEntity)
+                // The Crasis Gauge's glance: the off arm is up at the face, empty.
+                || arm != livingEntity.getMainArm() && livingEntity instanceof net.minecraft.world.entity.player.Player glancer
+                        && com.vincenthuto.hemomancy.client.player.CrasisGlance.progress(glancer, 1.0F) > 0.001F) {
             ci.cancel();
         }
     }

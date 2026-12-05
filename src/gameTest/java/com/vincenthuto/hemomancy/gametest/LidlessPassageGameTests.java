@@ -414,7 +414,8 @@ public final class LidlessPassageGameTests {
         }
     }
 
-    @GameTest(templateNamespace = NAMESPACE, template = ARENA, batch = "lidless")
+    // Its own batch: the server-stop wipe ends every crossing, not only this test's (docs/TESTING.md).
+    @GameTest(templateNamespace = NAMESPACE, template = ARENA, batch = "lidless_server_stop")
     public static void server_stop_clears_sessions(GameTestHelper h) {
         try (Fixture f = new Fixture(h)) {
             f.enter();

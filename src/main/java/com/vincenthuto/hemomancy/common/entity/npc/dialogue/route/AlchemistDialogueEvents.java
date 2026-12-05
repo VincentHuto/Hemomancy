@@ -13,7 +13,7 @@ import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJ
 import com.vincenthuto.hemomancy.common.mission.alchemist.BodyAnswersAssignment;
 import com.vincenthuto.hemomancy.common.mission.alchemist.FirstSeparationAssignment;
 import com.vincenthuto.hemomancy.common.mission.alchemist.RedTaxonomyRewardRules;
-import com.vincenthuto.hemomancy.common.mission.alchemist.TitrationBandolierGift;
+import com.vincenthuto.hemomancy.common.mission.alchemist.CrasisGaugeGift;
 import com.vincenthuto.hemomancy.common.mission.artificer.ArtificerAssignments;
 import com.vincenthuto.hemomancy.common.mission.shared.MnemonicRecipeKnowledge;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
@@ -36,7 +36,7 @@ final class AlchemistDialogueEvents {
 	public static boolean handle(DialogueEvent event) {
 		if (CoreLoopLessonRoutes.teach(event, CoreLoopLessons.ALCHEMIST, HarbingerAlchemistEntity.class,
 				(player, lesson) -> {
-					if (lesson.id().equals(TitrationBandolierGift.LESSON)) TitrationBandolierGift.give(player);
+					if (lesson.id().equals(CrasisGaugeGift.LESSON)) CrasisGaugeGift.give(player);
 				})) return true;
 		ServerPlayer player = event.getPlayer();
 		HarbingerAlchemistDialogueTrees.RedTaxonomySample redTaxonomySample =

@@ -170,6 +170,7 @@ public final class WeaponArtService {
 		session.start = player.level().getGameTime();
 		session.startYaw = player.getYRot();
 		session.hit.clear();
+		session.landed = false;
 		session.queued = false;
 		setSlow(session, move.slow() > 0 && move.windup() > 0, move.slow());
 		art.moveStarted(player, stack, move);
@@ -223,9 +224,11 @@ public final class WeaponArtService {
 			if (!WeaponArtShapes.contains(move.shape(), middle.x - feet.x, middle.z - feet.z, middle.y - feet.y, yaw,
 					body.getBbWidth() / 2.0, 0)) continue;
 			if (!seen(player, eye, body)) continue;
-			boolean first = session.hit.isEmpty();
+			// A body the hit cannot hurt (a shield, invulnerability) is passed over for the move's once-a-move extras.
 			session.hit.add(body.getId());
-			WeaponArtStrikes.strike(player, body, move, session.charge, art.strikeBonus(player, stack, body), first);
+			if (WeaponArtStrikes.strike(player, body, move, session.charge, art.strikeBonus(player, stack, body), !session.landed)) {
+				session.landed = true;
+			}
 		}
 	}
 

@@ -46,6 +46,7 @@ import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncMycopha
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncQliphothBlooms;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncVesperFightScene;
 import com.vincenthuto.hemomancy.common.network.weaponart.WeaponArtCuePacket;
+import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCrasisGlance;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncStaffGrip;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncVerbPresence;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.VerbRefusalPacket;
@@ -110,6 +111,7 @@ public final class ClientboundStateHandlers {
 		ClientPayloadHandlers.register(StillArtCooldownPacket.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(PacketSyncVerbPresence.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(PacketSyncStaffGrip.TYPE, ClientboundStateHandlers::handle);
+		ClientPayloadHandlers.register(PacketSyncCrasisGlance.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(VerbRefusalPacket.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(WeaponArtCuePacket.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(LashAimSyncPacket.TYPE, ClientboundStateHandlers::handle);
@@ -126,6 +128,11 @@ public final class ClientboundStateHandlers {
 
 	static void handle(WeaponArtCuePacket packet, IPayloadContext ctx) {
 		ctx.enqueueWork(() -> com.vincenthuto.hemomancy.client.player.WeaponArtClientState.accept(packet));
+	}
+
+	static void handle(PacketSyncCrasisGlance packet, IPayloadContext ctx) {
+		ctx.enqueueWork(() -> com.vincenthuto.hemomancy.client.player.CrasisGlance.setOnlooker(packet.entityId(),
+				packet.raised()));
 	}
 
 	static void handle(PacketSyncStaffGrip packet, IPayloadContext ctx) {

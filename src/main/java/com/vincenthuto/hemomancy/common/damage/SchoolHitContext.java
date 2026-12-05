@@ -14,6 +14,9 @@ import java.util.UUID;
 public record SchoolHitContext(ResourceLocation ability, EnumBloodTemper primary,
         @Nullable EnumBloodTemper secondary, @Nullable UUID owner, @Nullable UUID direct,
         UUID rootAttack, Kind kind, Role role, float charge, int duration, int levels, float strength) {
+    /** The most a hit's strength may reach: a paroxysm's surge lifts it above 1 (the humoral constitution). */
+    public static final float MAX_STRENGTH = 1.5F;
+
     public enum Kind { DIRECT, PERIODIC, REACTION }
     public enum Role { APPLY_STATE, EXPLOIT_STATE, DAMAGE_ONLY }
 
@@ -23,13 +26,18 @@ public record SchoolHitContext(ResourceLocation ability, EnumBloodTemper primary
         charge = Math.clamp(charge, 0, 1);
         duration = Math.max(0, duration);
         levels = Math.clamp(levels, 1, SchoolStateRules.MAX_LEVELS);
-        strength = Float.isFinite(strength) ? Math.clamp(strength, 0, 1) : 1;
+        strength = Float.isFinite(strength) ? Math.clamp(strength, 0, MAX_STRENGTH) : 1;
     }
 
     public SchoolHitContext(ResourceLocation ability, EnumBloodTemper primary, @Nullable EnumBloodTemper secondary,
             @Nullable UUID owner, @Nullable UUID direct, UUID rootAttack, Kind kind, Role role, float charge,
             int duration, int levels) {
         this(ability, primary, secondary, owner, direct, rootAttack, kind, role, charge, duration, levels, 1);
+    }
+
+    /** The strength a hit lands with on its target: a surge above 1 never reaches a player. */
+    public static float strengthAgainst(boolean playerTarget, float strength) {
+        return playerTarget ? Math.min(1.0F, strength) : strength;
     }
 
     public static SchoolHitContext direct(ResourceLocation ability, EnumBloodTemper primary,
@@ -88,7 +96,7 @@ public record SchoolHitContext(ResourceLocation ability, EnumBloodTemper primary
         tag.putFloat("charge", charge);
         tag.putInt("duration", duration);
         tag.putInt("levels", levels);
-        if (strength < 1) tag.putFloat("strength", strength);
+        if (strength != 1) tag.putFloat("strength", strength);
         return tag;
     }
 

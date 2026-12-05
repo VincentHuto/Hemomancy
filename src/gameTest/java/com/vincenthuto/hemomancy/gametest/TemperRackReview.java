@@ -53,9 +53,6 @@ public final class TemperRackReview {
             new Scene("bottom_right", ALL, 7, 3, -1, 3, false, 0, false, 4, 0.7F, false),
             new Scene("top_right", ALL, 7, 1, -1, 3, false, 0, false, 4, 0.7F, false),
             new Scene("bottom_left", ALL, 7, 2, -1, 3, false, 0, false, 4, 0.7F, false),
-            new Scene("tooltip_full", ALL, 7, 0, 0, 3, false, 0, false, 4, 0.7F, false),
-            new Scene("tooltip_dry", ALL, 7, 0, 5, 3, false, 0, false, 4, 0.7F, false),
-            new Scene("tooltip_temper_only", ALL, 4, 0, 6, 3, false, 0, false, 4, 0.7F, false),
             new Scene("all_scale2", ALL, 7, 0, -1, 2, false, 0, false, 4, 0.7F, false),
             new Scene("all_scale4", ALL, 7, 0, -1, 4, false, 0, false, 4, 0.7F, false),
             new Scene("bright_terrain", ALL, 7, 0, -1, 3, true, 0, false, 4, 0.7F, false),
@@ -127,7 +124,6 @@ public final class TemperRackReview {
 			});
 		}
 		if (tick < WARM_UP_TICKS || captureNextFrame) return;
-		if (scene >= 0 && SCENES.get(scene).hover() >= 0) hover(mc, SCENES.get(scene).hover());
 		if (scene >= 0 && ++sceneTicks < SETTLE_TICKS) return;
 		if (scene >= 0) {
 			captureNextFrame = true;
@@ -141,7 +137,7 @@ public final class TemperRackReview {
 			HemoClientConfig.HUD_LOCATION.set(0);
             HemoClientConfig.SHOW_BLOOD_VOLUME_HUD.set(true);
             HemoClientConfig.SHOW_GOURD_HUD.set(true);
-            HemoClientConfig.SHOW_TEMPER_HUD.set(true);
+            HemoClientConfig.CRASIS_GAUGE_DISPLAY.set(HemoClientConfig.CrasisGaugeDisplay.WRIST);
             HemoClientConfig.MORPHLING_HUD_MODE.set(HemoClientConfig.MorphlingHudMode.ATTACHED);
 			Hemomancy.LOGGER.info("TEMPER_RACK_REVIEW captured {}", shots);
 			mc.stop();
@@ -157,7 +153,8 @@ public final class TemperRackReview {
 		HemoClientConfig.HUD_LOCATION.set(current.hudLocation());
         HemoClientConfig.SHOW_BLOOD_VOLUME_HUD.set((current.parts() & 1) != 0);
         HemoClientConfig.SHOW_GOURD_HUD.set((current.parts() & 2) != 0);
-        HemoClientConfig.SHOW_TEMPER_HUD.set((current.parts() & 4) != 0);
+        HemoClientConfig.CRASIS_GAUGE_DISPLAY.set((current.parts() & 4) != 0
+                ? HemoClientConfig.CrasisGaugeDisplay.HUD : HemoClientConfig.CrasisGaugeDisplay.WRIST);
         HemoClientConfig.MORPHLING_HUD_MODE.set(current.legacyIcon()
                 ? HemoClientConfig.MorphlingHudMode.LEGACY_ICON : HemoClientConfig.MorphlingHudMode.ATTACHED);
 		mc.setScreen(current.hover() >= 0 ? new ChatScreen("") : null);
@@ -180,7 +177,7 @@ public final class TemperRackReview {
                 : com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.EnumArchonPath.NONE);
 		var equipment = HemoCapabilityAccess.getEquipment(player);
 		equipment.setStackInSlot(5, new ItemStack(ItemInit.charm_of_vascularium.get()));
-		equipment.setStackInSlot(HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX, new ItemStack(ItemInit.titration_bandolier.get()));
+		equipment.setStackInSlot(HarbingerEquipmentMenu.GAUGE_SLOT_INDEX, new ItemStack(ItemInit.crasis_gauge.get()));
         ItemStack reserve = scene.reserve() < 0 ? ItemStack.EMPTY : new ItemStack(switch (scene.reserve()) {
             case 1 -> ItemInit.curved_horn.get();
             case 2 -> ItemInit.hemorath_rib.get();
@@ -207,37 +204,12 @@ public final class TemperRackReview {
 		}
 	}
 
-    /** Uses the shared rendered geometry; the tooltip itself still comes from a real GLFW hover. */
-    private static void hover(Minecraft mc, int school) {
-        var window = mc.getWindow();
-        var anchor = BloodVolumeOverlay.placement(mc.player, window.getGuiScaledWidth(), window.getGuiScaledHeight());
-        var assembly = BloodVolumeOverlay.assembly(mc.player);
-        if (assembly == null) return;
-        var seat = assembly.vials().stream().filter(v -> v.school() == school).findFirst();
-        if (seat.isEmpty()) return;
-        var sprite = assembly.vialArt().sprite(seat.get().pointsRight());
-        int mid = sprite.dx().length / 2;
-        float x = seat.get().mouthX() + sprite.dx()[mid] + 0.5f, y = seat.get().mouthY() + sprite.dy()[mid] + 0.5f;
-        GLFW.glfwFocusWindow(window.getWindow());
-        GLFW.glfwSetCursorPos(window.getWindow(), anchor.screenX(x) * window.getScreenWidth() / window.getGuiScaledWidth(),
-                anchor.screenY(y) * window.getScreenHeight() / window.getGuiScaledHeight());
-    }
-
 	@SubscribeEvent
 	public static void afterFrame(RenderFrameEvent.Post event) {
 		if (!captureNextFrame) return;
 		captureNextFrame = false;
 		var mc = Minecraft.getInstance();
 		Scene current = SCENES.get(scene);
-		if (current.hover() >= 0) {
-			var window = mc.getWindow();
-			var anchor = BloodVolumeOverlay.placement(mc.player, window.getGuiScaledWidth(), window.getGuiScaledHeight());
-			double x = mc.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
-			double y = mc.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
-			int hit = BloodVolumeOverlay.assembly(mc.player).schoolAt(anchor.localX(x), anchor.localY(y));
-			Hemomancy.LOGGER.info("TEMPER_RACK_REVIEW hover {} expected {} actual {} mouse {},{}", current.name(), current.hover(), hit, x, y);
-			if (hit != current.hover()) throw new IllegalStateException("Native cursor missed the review phial");
-		}
 		Screenshot.grab(mc.gameDirectory, "temper-rack-" + current.name() + ".png", mc.getMainRenderTarget(), message -> {});
 		shots++;
 		Hemomancy.LOGGER.info("TEMPER_RACK_REVIEW captured {}", current.name());

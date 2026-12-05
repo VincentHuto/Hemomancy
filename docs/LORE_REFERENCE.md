@@ -216,6 +216,49 @@ as a field of dark where it was taken, and what stands in it is hard to see. A l
 carries the one who planted both, cheaply, because the tissue is already the Harbinger's own. And blood poured into
 water draws more than fish: whatever hunts that water comes to it.
 
+### 4.2 The humoral constitution (2026-12-01)
+
+The Order reads blood the way the old physicians read the body: by its humors. Every school sits on their compass, hot
+against cold and wet against dry, with the four humors between: Flammeus is hot, Congeatio cold, Ductilis wet and
+Ferric dry; Animus is sanguine, Lux choleric, Mortem melancholic and Tenebris phlegmatic. The names of the schools do
+not change; the compass is the Order's account of what they are. Three levels of understanding stand: the common
+physician believes health is the balance of four humors; the Order finds that infected blood answers to those
+qualities; underneath, the mycelium behaves differently under different conditions, and the humors are the human frame
+for it. The Harbingers are right about what they see and wrong about why.
+
+A Harbinger's grown Temperament lands somewhere on that compass. Opposites temper each other, so balance is not a
+little of everything but each quality checked by its opposite. A body near the centre is in **eukrasia**: its humors
+ripen steadily (the physicians' **coction**), and it is hard to run it truly dry. A body far out is in **dyskrasia**,
+a **crisis**: its leading humors run hot and fast, and when one is full the body takes over in a **paroxysm** before it
+empties. Neither is a sickness to be cured; both are mastery. The Unstained are no part of it: their stillness refuses
+the infected blood the compass reads.
+
+The Order's instrument for it is the **Crasis Gauge**, a bracer with a vivianite face and a lancet at the wrist vein
+that keeps sampling the wearer's blood. The blood spreads into a shape that swells toward the deeper schools. The scrying podium gives exact readings.
+
+**Why the blood moves (the Crasis Lens, ruling of 2026-12-04).** The face is a **Crasis Lens**: a pane of fired
+vivianite cut eight ways from the middle, one cut toward each Temper's point on the compass, and each cut seeded at the
+rim with a fleck of the enzyme *across* from it. The cut at the hot point holds Frigid enzyme, the cut at the cold point
+Fervent, the wet cut Ferric, the dry cut Neurotic, and each diagonal the enzyme of its opposite humor (Ruinous at the
+sanguine cut, Vivacious at the melancholic, Umbral at the choleric, Incandescent at the phlegmatic). The physicians'
+rule is that contraries cure contraries, and the Order teaches that blood obeys it: the lancet's bead soaks through the
+pores and **hunts its contrary**, so a hot body's blood runs farthest down the cut that holds the cold, which is the cut
+that sits at the hot point. A cut is named for the blood that runs into it and seeded with what that blood lacks.
+Balanced blood lacks nothing in particular and spreads evenly; blood in crisis hunts hard and runs a long spike; in a
+paroxysm it floods its cut to the rim. Before the third Degree the blood lacks nothing yet and soaks every cut alike,
+and Unstained blood, which will not move at all, leaves the glass dark. The vivianite passes living blood in and draws
+it back out, so each sample recedes and the lancet pricks again: the shape is always being redrawn.
+
+The Scrying podium's dish offers no contraries. It lets the blood lie still until it settles by weight into its
+layers, as the old physicians read a bowl of let blood, and so it can measure what the gauge can only show leaning.
+
+*Underneath:* the blood is not seeking balance. A colony thick with one expression goes after the rival strain the
+enzyme across from it carries, to consume it. The movement on the glass is the same either way; the Order reads a cure
+where there is a hunt.
+
+Read by their Canon Memories, the four Saints fall one to a humor: Hemorath sanguine, Seraphae choleric, Putriciel
+melancholic, and Velorum phlegmatic, the only one of the four in crisis. He leaned further into what he already was.
+
 ---
 
 ## 5. Two Ways to Become Infected

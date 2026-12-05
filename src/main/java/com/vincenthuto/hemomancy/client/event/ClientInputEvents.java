@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.client.event;
 
+import com.vincenthuto.hemomancy.client.player.CrasisGlance;
+
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.data.*;
 import com.vincenthuto.hemomancy.client.registry.KeyMappings;
@@ -85,6 +87,8 @@ public final class ClientInputEvents {
         if (KeyMappings.cycleSelectedManip.consumeClick()) {
             PacketHandler.sendToServer(new ChangeSelectedManipPacket(HLClientUtils.getPartialTicks()));
         }
+        // A cast or a Still Art lowers the Crasis Gauge's glance before it goes: the action always wins.
+        if (KeyMappings.useManip.isDown() || KeyMappings.useStillArt.isDown()) CrasisGlance.cancel();
         ManipulationChargeInput.tick();
         MovesetMoveInput.tick();
         MovesetFlickInput.tick();
@@ -97,6 +101,13 @@ public final class ClientInputEvents {
             }
         }
         handleSilentArchonDoubleTapJump();
+        CrasisGlance.tick();
+    }
+
+    /** Any strike, use or pick lowers the Crasis Gauge's glance first; the action goes ahead (2026-12-03). */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST, receiveCanceled = true)
+    public static void onAnyInteraction(InputEvent.InteractionKeyMappingTriggered event) {
+        CrasisGlance.cancel();
     }
 
     /**

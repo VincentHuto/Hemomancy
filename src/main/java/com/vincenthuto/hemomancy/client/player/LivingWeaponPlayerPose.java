@@ -88,7 +88,7 @@ public final class LivingWeaponPlayerPose {
 
 	/** The stroke for a Living Arsenal weapon, or null for items without one. */
 	@Nullable
-	public static Stroke stroke(Item item, int combo) {
+	public static Stroke stroke(Item item) {
 		if (item instanceof SanguisLanceaItem || item instanceof AnnettasSanguisLanceaItem) return Stroke.LANCEA;
 		return null;
 	}
@@ -96,13 +96,13 @@ public final class LivingWeaponPlayerPose {
 	/** First-person hand transform for a Living Arsenal weapon; false leaves any other item to vanilla. */
 	public static boolean applyFirstPerson(PoseStack poses, LivingEntity holder, HumanoidArm arm, ItemStack stack,
 			float equip, float swing) {
-		Stroke stroke = stroke(stack.getItem(), SwingComboTracker.strike(holder, arm, swing));
+		Stroke stroke = stroke(stack.getItem());
 		if (stroke == null) return false;
 		firstPerson(poses, stroke, swing, equip, arm == HumanoidArm.RIGHT);
 		return true;
 	}
 
-	public static UnstainedWeaponPlayerPose.ArmPose thirdPerson(Stroke stroke, float progress, boolean rightHanded) {
+	public static ArmPose thirdPerson(Stroke stroke, float progress, boolean rightHanded) {
 		return stroke.motion.thirdPerson(progress, rightHanded, WEIGHT);
 	}
 

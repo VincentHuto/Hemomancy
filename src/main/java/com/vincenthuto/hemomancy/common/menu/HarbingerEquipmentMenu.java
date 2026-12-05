@@ -6,7 +6,7 @@ import com.vincenthuto.hemomancy.common.init.ContainerInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.bloodline.VasculariumCharmItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.morphlings.ItemMorphlingJar;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem;
-import com.vincenthuto.hemomancy.common.item.harbinger.tool.TitrationBandolierItem;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGaugeItem;
 import com.vincenthuto.hemomancy.common.menu.slot.EquipmentArmorSlot;
 import com.vincenthuto.hemomancy.common.menu.slot.ScarOffHandSlot;
 import com.vincenthuto.hemomancy.common.menu.slot.SelectiveEquipmentTypeSlot;
@@ -31,7 +31,7 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
     public final static int CHARM_SLOT_INDEX = 5;
     public final static int JAR_SLOT_INDEX = 7;
     // Equipment index 8 held the Staff's fitting until the Staff Cradle took it (LivingStaffFittingHelper.OLD_VANITY_SLOT).
-    public final static int BANDOLIER_SLOT_INDEX = 9;
+    public final static int GAUGE_SLOT_INDEX = 9;
     public final static int JAR_MENU_SLOT = 4;
     public final static int CHARM_MENU_SLOT = 5;
     public final static int GOURD_MENU_SLOT = 6;
@@ -41,7 +41,7 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
     public final static int OFFHAND_MENU_SLOT = INVENTORY_MENU_START + 36;
     public final static int TALISMAN_MENU_SLOT = OFFHAND_MENU_SLOT + 1;
     /** After the inventory, offhand and talisman socket, so their menu indices stay put. */
-    public final static int BANDOLIER_MENU_SLOT = TALISMAN_MENU_SLOT + 1;
+    public final static int GAUGE_MENU_SLOT = TALISMAN_MENU_SLOT + 1;
     private static final EquipmentSlot[] VALID_EQUIPMENT_SLOTS = new EquipmentSlot[]{EquipmentSlot.HEAD,
             EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private final Player player;
@@ -88,8 +88,8 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return openedFromScarletVanity && super.mayPlace(stack); }
             @Override public boolean mayPickup(Player player) { return openedFromScarletVanity; }
         });
-        this.addSlot(new SelectiveEquipmentTypeSlot(player, TitrationBandolierItem.class, equipment,
-                BANDOLIER_SLOT_INDEX, 176, 84));
+        this.addSlot(new SelectiveEquipmentTypeSlot(player, CrasisGaugeItem.class, equipment,
+                GAUGE_SLOT_INDEX, 176, 84));
     }
 
     @Override
@@ -105,12 +105,12 @@ public class HarbingerEquipmentMenu extends HemoContainerMenu {
             if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,INVENTORY_MENU_START,OFFHAND_MENU_SLOT,true)) return ItemStack.EMPTY;
             slot.set(ItemStack.EMPTY); slot.onTake(playerIn,stackInSlot); return originalStack;
         }
-        if(index==BANDOLIER_MENU_SLOT) {
+        if(index==GAUGE_MENU_SLOT) {
             if(!slot.mayPickup(playerIn) || !moveItemStackTo(stackInSlot,INVENTORY_MENU_START,OFFHAND_MENU_SLOT,true)) return ItemStack.EMPTY;
             slot.set(ItemStack.EMPTY); slot.onTake(playerIn,stackInSlot); return originalStack;
         }
-        if(index>=INVENTORY_MENU_START && index<=OFFHAND_MENU_SLOT && stackInSlot.getItem() instanceof TitrationBandolierItem) {
-            if(!moveItemStackTo(stackInSlot,BANDOLIER_MENU_SLOT,BANDOLIER_MENU_SLOT+1,false)) return ItemStack.EMPTY;
+        if(index>=INVENTORY_MENU_START && index<=OFFHAND_MENU_SLOT && stackInSlot.getItem() instanceof CrasisGaugeItem) {
+            if(!moveItemStackTo(stackInSlot,GAUGE_MENU_SLOT,GAUGE_MENU_SLOT+1,false)) return ItemStack.EMPTY;
             if(stackInSlot.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
             return originalStack;
         }

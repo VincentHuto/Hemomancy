@@ -1080,7 +1080,7 @@ public final class HarbingerJourneyFixtureGameTests {
 					"The real Mnemonist counsel must satisfy the checkpoint");
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_FIRST_ROUTE, origin);
-			BloodManipulation.clearSessionState();
+			readyToCast(player);
 			HemoCapabilityAccess.getKnownManipulations(player).getSelectedManip()
 					.performAction(player, helper.getLevel(), ItemStack.EMPTY, player.blockPosition());
 			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_FIRST_ROUTE, origin).passed(),
@@ -1099,7 +1099,7 @@ public final class HarbingerJourneyFixtureGameTests {
 					"The real loadout brazier rite must satisfy the assignment hook");
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.VEIN_MASON_D6_SECOND_ROUTE, origin);
-			BloodManipulation.clearSessionState();
+			readyToCast(player);
 			HemoCapabilityAccess.getKnownManipulations(player).getSelectedManip()
 					.performAction(player, helper.getLevel(), ItemStack.EMPTY, player.blockPosition());
 			helper.assertTrue(HemoJourneyChecks.verify(player, HemoJourneyStage.VEIN_MASON_D6_SECOND_ROUTE, origin).passed(),
@@ -1126,9 +1126,19 @@ public final class HarbingerJourneyFixtureGameTests {
 			throw new AssertionError("Vein-Mason degree-six fixture failed", error);
 		} finally {
 			HemoJourneyFixtures.cleanup(player, origin);
-			BloodManipulation.clearSessionState();
+			readyToCast(player);
 			player.discard();
 		}
+	}
+
+	/**
+	 * This player's selected manipulation off cooldown and no channel left open, for a fresh cast. Only this player's:
+	 * the batch has other tests running (a server-wide wipe zeroed their cooldowns; GameTestSessionWipeGuardrailTest).
+	 */
+	private static void readyToCast(ServerPlayer player) {
+		com.vincenthuto.hemomancy.common.manipulation.ManipulationChannelManager.stop(player);
+		BloodManipulation selected = HemoCapabilityAccess.getKnownManipulations(player).getSelectedManip();
+		if (selected != null) selected.capCooldown(player, 0L);
 	}
 
 	private static void absorbPreparedScar(ServerPlayer player, BlockPos pos) {

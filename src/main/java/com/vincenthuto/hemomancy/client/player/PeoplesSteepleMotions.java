@@ -129,7 +129,7 @@ public final class PeoplesSteepleMotions {
 	}
 
 	/** Sword-spear thrust: from a low two-handed guard the point drives straight out down the look and draws back. */
-	private static WeaponMotion poke(WeaponMove move, float lean) {
+	static WeaponMotion poke(WeaponMove move, float lean) {
 		float c = contact(move), e = strikeEnd(move);
 		return WeaponMotion.builder()
 				// Third person (the owner's note of 2026-11-30: it bashed side to side with the flat): the point is brought
@@ -153,7 +153,7 @@ public final class PeoplesSteepleMotions {
 	}
 
 	/** Sword-spear spin: the haft swings round the body once, flat, the free hand pushing the butt through. */
-	private static WeaponMotion spin(WeaponMove move) {
+	static WeaponMotion spin(WeaponMove move) {
 		float c = contact(move), e = strikeEnd(move);
 		return WeaponMotion.builder()
 				// Third person: the spear held level at the waist, the point wound out to the weapon side with the shoulder
@@ -172,7 +172,7 @@ public final class PeoplesSteepleMotions {
 	}
 
 	/** Sword-spear charge: braced low, the point held level ahead through the whole run, then the last drive. */
-	private static WeaponMotion runThrough(WeaponMove move) {
+	static WeaponMotion runThrough(WeaponMove move) {
 		float c = contact(move), e = strikeEnd(move), drive = c + (e - c) * .8F;
 		return WeaponMotion.builder()
 				// Third person: braced low with the point level on the look for the whole run (a raised arm would stand

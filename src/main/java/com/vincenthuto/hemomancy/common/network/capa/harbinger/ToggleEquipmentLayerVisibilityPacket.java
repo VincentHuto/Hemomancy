@@ -50,7 +50,7 @@ public class ToggleEquipmentLayerVisibilityPacket implements CustomPacketPayload
 				|| slot == HarbingerEquipmentMenu.JAR_SLOT_INDEX
 				|| slot == HarbingerEquipmentMenu.CHARM_SLOT_INDEX
 				|| slot == HarbingerEquipmentMenu.GOURD_SLOT_INDEX
-				|| slot == HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX;
+				|| slot == HarbingerEquipmentMenu.GAUGE_SLOT_INDEX;
 	}
 
 	@Override

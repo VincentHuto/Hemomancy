@@ -47,6 +47,8 @@ public final class TwoHandedHandEvents {
 			return;
 		}
 		if (TwoHandLock.mirrored(player)) return;
+		// The Crasis Gauge's glance has the off arm up at the face; it is drawn there, not on the haft.
+		if (com.vincenthuto.hemomancy.client.player.CrasisGlance.progress(event.getPartialTick()) > 0.001F) return;
 		Vector3f grip = offHandGrip(event, player);
 		if (grip != null) {
 			FirstPersonArm.draw(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), grip,
@@ -92,6 +94,12 @@ public final class TwoHandedHandEvents {
 		held.translate(-.5F, -.5F, -.5F);
 		if (stack.getItem() instanceof PeoplesSteepleItem) return PeoplesSteepleItemRenderer.offHandGrip(stack, context, held);
 		if (stack.getItem() instanceof LivingAxeItem) return LivingAxeItemRenderer.offHandGrip(stack, context, held);
+		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.unstained.tool.SilthmereGlaiveItem) {
+			return com.vincenthuto.hemomancy.client.render.item.unstained.SilthmereGlaiveItemRenderer.offHandGrip(held);
+		}
+		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.unstained.tool.UnstainedWarhammerItem) {
+			return com.vincenthuto.hemomancy.client.render.item.unstained.UnstainedWarhammerItemRenderer.offHandGrip(held);
+		}
 		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearItem) {
 			return com.vincenthuto.hemomancy.client.render.item.harbinger.LivingSpearItemRenderer.offHandGrip(stack, context, held);
 		}

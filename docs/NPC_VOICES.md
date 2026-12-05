@@ -290,7 +290,7 @@ Court house or "Court". "Final synthesis" is the lore's phrase. The said text of
 `alchemist_bestiary_missing_specimen`, `alchemist_red_taxonomy_unready`, `alchemist_red_taxonomy_missing_sample`,
 `deep_dark_commission.bearing_missing`, `phlegethontic_commission.bearing` and `pallid_vessel.recorded.briefed` is in
 `src/gameTest/resources/dialogue/route-fingerprints.txt`. Trade keys: `hemomancy.trade.alchemist.*`; rapport:
-`hemomancy.dialogue.rapport.alchemist.<slug>`. Core-loop lessons (round two P10): `hemomancy.alchemist.craft.*`, five lessons (`living_blood`, `fed`, `temper`, `humours`, `beds`); the `temper.catalysts` branch must agree with `enzyme_uses.temper` (ten, five, three; the smallest that covers the shortfall is spent, the off hand wins a tie) without repeating it. `CoreLoopLessonNumbersTest` ties the numbers in `craft.temper.line2`, `.fill.line2` and `.dry.line2` to `TemperRules`.
+`hemomancy.dialogue.rapport.alchemist.<slug>`. Core-loop lessons (round two P10): `hemomancy.alchemist.craft.*`, five lessons (`living_blood`, `fed`, `temper`, `humors`, `beds`); the `temper.catalysts` branch must agree with `enzyme_uses.temper` (ten, five, three; the smallest that covers the shortfall is spent, the off hand wins a tie) without repeating it. `CoreLoopLessonNumbersTest` ties the numbers in `craft.temper.line2`, `.fill.line2` and `.dry.line2` to `TemperRules`.
 
 **At Silentium (PT-83, built 2026-11-15).** Their own tree (`alchemist.silentium.*`). Their reading of a Silentium comes back as an Archon's: whatever changed is not in the glass. They name Vesper's memory as a memory in the blood and send what it means to the Mnemonist. The stories are stories to them.
 

@@ -26,24 +26,39 @@ public final class TemperEvents {
 	public static void onPlayerClone(PlayerEvent.Clone event) {
 		if (!event.isWasDeath() || event.getEntity().level().isClientSide) return;
 		HemoCapabilityAccess.getBloodTemper(event.getEntity()).afterDeath();
+		HumoralParoxysm.endWithoutVent(event.getEntity());
 	}
 
 	@SubscribeEvent
 	public static void onPlayerTick(PlayerTickEvent.Post event) {
 		if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive()) return;
+		HumoralParoxysm.tick(player, player.level().getGameTime());
 		if ((player.tickCount + player.getId()) % SETTLE_INTERVAL_TICKS != 0) return;
 		settle(player, SETTLE_INTERVAL_TICKS / 20.0F);
 		// A catalyst picked up or used changes the cost preview without touching the pool.
 		ManipulationDiagnosticsSync.refreshTemperPreview(player);
 	}
 
-	/** One settling step of {@code seconds}: caps, then each active scar's floor. */
+	/**
+	 * One settling step of {@code seconds}: caps, then each school's floor. An active scar keeps its floor; a balanced
+	 * body's coction keeps one in every school it has grown, and where both apply the higher floor and the faster rate
+	 * win.
+	 */
 	public static void settle(ServerPlayer player, float seconds) {
 		BloodTemper temper = HemoCapabilityAccess.getBloodTemper(player);
+		IBloodTemperament temperament = HemoCapabilityAccess.getBloodTemperament(player);
+		float coction = HumoralConstitution.of(player).coction();
 		for (EnumBloodTemper school : EnumBloodTemper.values()) {
 			float cap = TemperCharge.cap(player, school);
 			float held = temper.get(school);
-			float next = TemperRules.refillTowardFloor(Math.min(held, cap), TemperCharge.activeScarTier(player, school), seconds);
+			int tier = TemperCharge.activeScarTier(player, school);
+			float floor = TemperRules.scarFloor(tier);
+			float rate = TemperRules.FLOOR_REFILL_PER_SECOND_PER_TIER * tier;
+			if (coction > 0.0F && temperament.getBaseAlignment(school) >= 1.0F) {
+				floor = Math.max(floor, HumoralRules.coctionFloor(cap, coction));
+				rate = Math.max(rate, HumoralRules.COCTION_REFILL_PER_SECOND);
+			}
+			float next = TemperRules.refillTowardFloor(Math.min(held, cap), floor, rate, seconds);
 			if (next != held) temper.set(school, next, cap);
 		}
 	}

@@ -1,6 +1,8 @@
 package com.vincenthuto.hemomancy.gametest;
 
 import com.vincenthuto.hemomancy.Hemomancy;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperCharge;
 import com.vincenthuto.hemomancy.client.render.world.VanityMirrorView;
 import com.vincenthuto.hemomancy.common.block.harbinger.functional.ScarletVanityBlock;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
@@ -12,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -47,9 +50,14 @@ public final class VanityMirrorClientReview {
 			new Shot("6-dark", 0.5, 151.0, 3.2, 180f, 12f, CameraType.FIRST_PERSON, true, SOUTH_VANITY),
 			new Shot("7-behind", 0.5, 151.0, -2.5, 0f, 10f, CameraType.FIRST_PERSON, false, null),
 			new Shot("8-east-facing", -3.0, 151.0, 2.5, 90f, 12f, CameraType.FIRST_PERSON, false, EAST_VANITY),
-			// The worn Titration Bandolier, face on: over the chestplate, then on the bare body.
-			new Shot("9-bandolier-armoured", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
-			new Shot("10-bandolier-bare", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
+			// The worn Crasis Gauge, face on: over the chestplate, then on the bare body.
+			new Shot("9-gauge-armoured", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
+			new Shot("10-gauge-bare", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
+			// The Crasis Gauge's glance (2026-12-03), the key held: in first person, then as a watcher sees it.
+			new Shot("11-glance-first-person", 0.5, 151.0, 3.5, 180f, 10f, CameraType.FIRST_PERSON, false, null),
+			new Shot("12-glance-third-person", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
+			new Shot("13-glance-right-wrist-first-person", 0.5, 151.0, 3.5, 180f, 10f, CameraType.FIRST_PERSON, false, null),
+			new Shot("14-glance-right-wrist-third-person", 0.5, 151.0, 4.5, 0f, 5f, CameraType.THIRD_PERSON_FRONT, false, null),
 	};
 	private static final int DONE = FIRST_SHOT + SHOTS.length * GAP + 20;
 	private static int ticks;
@@ -76,6 +84,13 @@ public final class VanityMirrorClientReview {
 		for (int i = 0; i < SHOTS.length; i++) {
 			Shot shot = SHOTS[i];
 			int at = FIRST_SHOT + i * GAP;
+			boolean glance = shot.name().contains("glance");
+			// Hands are drawn only with the GUI shown, so the first-person glance is taken with it.
+			if (glance && shot.camera() == CameraType.FIRST_PERSON && ticks >= at - 30 && ticks <= at) {
+				mc.options.hideGui = false;
+			}
+			if (glance && ticks >= at - 30 && ticks <= at) com.vincenthuto.hemomancy.client.registry.KeyMappings.crasisGlance.setDown(true);
+			if (glance && ticks == at + 1) com.vincenthuto.hemomancy.client.registry.KeyMappings.crasisGlance.setDown(false);
 			if (ticks == at - 30) {
 				mc.options.setCameraType(shot.camera());
 				server.execute(() -> frame(server.getPlayerList().getPlayer(uuid), shot));
@@ -99,13 +114,30 @@ public final class VanityMirrorClientReview {
 	/** Clear weather at noon, no mobs, the room's chunks force-loaded, and the player dressed to be seen. */
 	private static void stage(ServerPlayer player) {
 		if (player == null) return;
+		player.setMainArm(HumanoidArm.RIGHT);
 		run(player, "gamemode creative", "difficulty peaceful", "gamerule doMobSpawning false",
 				"gamerule doDaylightCycle false", "weather clear", "time set noon", "forceload add -32 -32 32 32",
 				"item replace entity @s armor.chest with minecraft:diamond_chestplate",
-				"item replace entity @s weapon.mainhand with minecraft:iron_sword");
+				"item replace entity @s weapon.mainhand with minecraft:iron_sword",
+				// An off-hand torch, so the glance shots show the off hand is emptied while the wrist is up.
+				"item replace entity @s weapon.offhand with minecraft:torch");
 		com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getEquipment(player).setStackInSlot(
-				com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.BANDOLIER_SLOT_INDEX,
-				new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.titration_bandolier.get()));
+				com.vincenthuto.hemomancy.common.menu.HarbingerEquipmentMenu.GAUGE_SLOT_INDEX,
+				new net.minecraft.world.item.ItemStack(com.vincenthuto.hemomancy.common.init.ItemInit.crasis_gauge.get()));
+		// A lit, settled gauge: active blood at the third Degree, leaning hot and dry.
+		com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodVolume(player).setActive(true);
+		com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(3);
+		var temperament = com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodTemperament(player);
+		temperament.setTemperAlignment(EnumBloodTemper.FLAMMEUS, 90.0F);
+		temperament.setTemperAlignment(EnumBloodTemper.LUX, 55.0F);
+		temperament.setTemperAlignment(EnumBloodTemper.FERRIC, 35.0F);
+		var pools = com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.getBloodTemper(player);
+		float hotCap = TemperCharge.cap(player, EnumBloodTemper.FLAMMEUS);
+		float luxCap = TemperCharge.cap(player, EnumBloodTemper.LUX);
+		pools.set(EnumBloodTemper.FLAMMEUS, hotCap, hotCap);
+		pools.set(EnumBloodTemper.LUX, luxCap / 2, luxCap);
+		com.vincenthuto.hemomancy.common.capability.PlayerStateSync.sendAll(player,
+				com.vincenthuto.hemomancy.common.capability.PlayerStateSync.Lifecycle.LOGIN);
 		player.teleportTo(player.serverLevel(), 0.5, 151.0, 3.5, 180f, 10f);
 		player.getAbilities().flying = true;
 		player.onUpdateAbilities();
@@ -140,6 +172,7 @@ public final class VanityMirrorClientReview {
 
 	private static void frame(ServerPlayer player, Shot shot) {
 		if (player == null) return;
+		if (shot.name().startsWith("13-")) player.setMainArm(HumanoidArm.LEFT);
 		run(player, shot.dark() ? "time set midnight" : "time set noon");
 		if (shot.name().startsWith("10")) run(player, "item replace entity @s armor.chest with minecraft:air");
 		player.teleportTo(player.serverLevel(), shot.x(), shot.y(), shot.z(), shot.yaw(), shot.pitch());

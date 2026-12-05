@@ -115,9 +115,12 @@ public final class CoreLoopLessons {
 			lesson(ALCHEMIST, "alchemist", "temper", 2, ANY, 2,
 					List.of(b("fill", 2), b("dry", 2), b("catalysts", 2)),
 					LiberEntryDefinitions.TEMPER, LiberEntryDefinitions.TEMPERAMENT),
-			lesson(ALCHEMIST, "alchemist", "humours", 2, ANY, 2,
+			lesson(ALCHEMIST, "alchemist", "humors", 2, ANY, 2,
 					List.of(b("sample", 2), b("study", 2), b("dose", 2)),
-					LiberEntryDefinitions.UNREAD_HUMOURS),
+					LiberEntryDefinitions.UNREAD_HUMORS),
+			lesson(ALCHEMIST, "alchemist", "constitution", 3, ANY, 2,
+					List.of(b("balance", 2), b("crisis", 2), b("saints", 2)),
+					LiberEntryDefinitions.HUMORAL_CONSTITUTION),
 			lesson(ALCHEMIST, "alchemist", "beds", 3, ANY, 2,
 					List.of(b("strains", 2), b("timber", 2), b("crops", 2)),
 					LiberEntryDefinitions.STRAIN_BEDS),
@@ -155,7 +158,11 @@ public final class CoreLoopLessons {
 					LiberEntryDefinitions.LIVING_VEINS_AND_BASINS),
 			lesson(VEIN_MASON, "anchorite", "walls", 4, ANY, 2,
 					List.of(b("ice", 2), b("iron", 2), b("scars", 2)),
-					LiberEntryDefinitions.SECOND_SCULPTINGS_WALLS, LiberEntryDefinitions.TEMPER));
+					LiberEntryDefinitions.SECOND_SCULPTINGS_WALLS, LiberEntryDefinitions.TEMPER),
+			// The humoral constitution: a carved scar leans the body toward its school.
+			lesson(VEIN_MASON, "anchorite", "lean", 4, ANY, 2,
+					List.of(b("scar", 2), b("unmade", 2)),
+					LiberEntryDefinitions.HUMORAL_CONSTITUTION));
 
 	private CoreLoopLessons() {
 	}

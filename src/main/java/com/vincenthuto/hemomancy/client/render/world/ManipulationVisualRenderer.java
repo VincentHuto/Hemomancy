@@ -394,6 +394,10 @@ public final class ManipulationVisualRenderer {
                             ?AnimusStaffAnchor.head(player,partial).subtract(from):frame.hand();
                     FlamePaintHeldGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),eye,right,up,time,age,opacity,frame,head);
                 }
+                else if(ParoxysmSurgeGeometry.handles(form))
+                    // The humoral paroxysm: the body's veins surging in its dominant schools' colours.
+                    ParoxysmSurgeGeometry.draw(packet,poses,FLOWS,eye,right,up,time,age,opacity,frame,
+                            source==null?1.8:source.getBbHeight());
                 else if(VeilSlipGeometry.handles(form))
                     // The slip's sheath, shed strips and cut ride the body (blood moveset, stage 3, Tenebris's guard).
                     VeilSlipGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.UMBRA),eye,right,up,time,age,opacity,frame,
@@ -909,6 +913,7 @@ public final class ManipulationVisualRenderer {
         return BloodRushGeometry.handles(form) || SanguineWardGeometry.handles(form) || SanguineMendingGeometry.handles(form)
                 || WeaponConjureGeometry.handles(form) || CellHandGeometry.handles(form) || AvatarManifestGeometry.handles(form)
                 || CauteryGuardGeometry.anchored(form) || UpdraftLaunchGeometry.anchored(form) || FlamePaintHeldGeometry.anchored(form)
+                || ParoxysmSurgeGeometry.handles(form)
                 || GlacialCourseGeometry.handles(form)
                 || NeedleFlickGeometry.handles(form) || IronRetortGuardGeometry.anchored(form)
                 || SynapticCurrentGeometry.handles(form)

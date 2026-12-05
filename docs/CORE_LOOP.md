@@ -55,14 +55,14 @@ The overhaul turns blood from a mana bar into a material that lives, moves and a
    living veins and the Gourdvine Tap never clot. A sutured machine drinks from its owner while they are near.
 3. **Temper is carried.** Beside Temperament (the permanent profile) each player carries **Temper**, a small pool per
    school, burned by casts and Sculptings, filled by drawing from creatures, kept creatures, Wills, meals, dissolved
-   catalysts and, a little, carrying a new school to a new enemy. Running dry is never a refusal: it costs more blood and lands softer. Scars slow the burn.
+   catalysts and, a little, carrying a new school to a new enemy. Running dry is never a refusal: it costs more blood and lands softer. Scars slow the burn. From the third Degree the alignment also reads as a humoral constitution (2026-12-01): a balanced body refills its grown schools to a floor and runs dry more cheaply, an unbalanced one fills and burns its three dominant schools faster and, from a full pool, has a paroxysm that ends in a vent.
 
 Around them: the ground network (stains, gouges, living veins, basins and gutters, catalyst runs), farming and water
 (fed ground, scab drips, planting basins, the cloche, chum), the menagerie (leash, Specimen Vat and joined vats,
-sampling costs, unread humours, animal dose, the vessel's screen, the wider Bestiary and the brood), the growing Living
+sampling costs, unread humors, animal dose, the vessel's screen, the wider Bestiary and the brood), the growing Living
 Staff and its mining, Living Land and Venous Cling, the body and the day (food and sleep feed regeneration, meat is
 blood) and the world's answer (spilled blood counted per region, raising the Blood Moon, Wills and scavengers). The
-living HUD shows it: the vessel, the reserve, the Morphling's jar and, with a Titration Bandolier worn, eight Temper
+living HUD shows it: the vessel, the reserve, the Morphling's jar and, with a Crasis Gauge set to show there, its dial of
 vials. Six outpost speakers teach every one of these systems as a lesson in their Conversation box (round two P10).
 
 ## Where it lives
@@ -77,6 +77,7 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Strands | `common/manipulation/verb/strand/` (`StrandService`, `StrandSkills`, `LashProfile`, `LashStyle`, `LashTuning`, the five rule classes; since 2026-11-12 only the lash kit is on a memory and the jet, spray and plant kits are reached by tests alone); `client/render/world/StrandRenderer`, `StrandSchoolGeometry` | `manipulations/pages/strand_forms`, `second_strands` | `strand_validation`, `strandReviewClient`, `lashTuningClient` |
 | Living blood | `common/tile/` (`BlockBloodVolume`, `ReservoirBlood`, `CoagulationRules`, `HeldFormations`, `BloodDrawRights`) | `hemomancy:bottled_at` | `living_blood_validation`, `livingBloodReviewClient` |
 | Temper | `common/capability/player/harbinger/temperament/` (`BloodTemper`, `TemperRules`, `TemperCharge`, `TemperCatalysts`) | `data/hemomancy/temper_catalyst/` | `TemperGuardrailTest`, `temper_validation`, `temperReviewClient` |
+| Humoral constitution | `common/capability/player/harbinger/temperament/` (`HumoralRules`, `HumoralReading`, `HumoralConstitution`, `HumoralParoxysm`, `HumoralStates`); `client/screen/item/HumoralLabels`, the Scrying Constitution tab; `client/render/world/ParoxysmSurgeGeometry` | `hemomancy:paroxysm` effect, `humoral.paroxysm` sound; Liber `temperament/pages/humoral_constitution` | `HumoralRulesTest`, `HumoralLabelsTest`, `HumoralCueTest`, `SchoolHitStrengthTest`, GameTests `HumoralConstitutionGameTests` |
 | Menagerie | `common/entity/menagerie/`, `common/tile/harbinger/menagerie/` (`KeptSpecimen`, `SpecimenVessels`, `VatVigorRules`, joined vats `VatAssembly`; round two: `VesselView`, `BroodRules`, `SpecimenBrood`, `KeptQuirks`), the vessel screen `common/menu/tile/functional/SpecimenVesselMenu` and `client/screen/tile/functional/SpecimenVesselScreen`, `BloodResearch.met` / `recordMet` | tags `entity_type/menagerie_no_brood`, `menagerie_unkeepable`, `menagerie_people`, `menagerie_wills`; Liber `the_brood` | `menagerie_validation`, `BroodRulesTest`, `KeptQuirksTest`, `MenagerieKeepingGuardrailTest`, `menagerieReviewClient`, `vesselReviewClient` |
 | Ground network | `common/world/ground/` (with `FurnaceHeat`, `DarkFields`, `DarkFieldRules`), `common/block/harbinger/ground/`; `client/event/UmbralFieldFog`; `compat/jei/GougeCatalystRecipeCategory` | `data/hemomancy/gouge_catalyst/` | `ground_network_validation`, `earthen_vein_travel_validation`, `DarkFieldRulesTest`, `groundNetworkReviewClient`, `jeiReviewClient` |
 | Farming and water | `common/world/farm/`, `common/world/chum/`, `BloodFedGrowthEvents`; strain beds in `common/block/harbinger/plant/` (`FungalStrains`, `FungalStrainBlock`, `CatalystCropBlock`), `TaintedHarvestModifier`, hunters in `WorldAnswer.drawHunter` | `loot_modifiers/chum_catch.json`, `tainted_harvest.json`; tags `strain_substrates/*`, `scab_floor`, `chum_hunters`; generator `tools/model_export/fungal_strains.py` | `farming_validation`, `chum_validation`, `daily_loop_validation`, `FungalStrainsTest`, `farmingReviewClient` |
@@ -87,7 +88,7 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Teaching | `LiberEntryDefinitions.CORE_LOOP_PAGES` and `OLDER_PAGES`, the "Core loop firsts" in `HarbingerAdvancementGranter`, `LiberKnowledgeHelper.unlockForMemory` / `unlockForUnstained` | 29 core-loop Liber pages plus the 40 older pages registered in round two P9, 27 advancements | `CoreLoopTeachingGuardrailTest`, `LiberPageRegistrationGuardrailTest`, `core_loop_validation`, `coreLoopTeachingReviewClient`, `liberPagesReviewClient` |
 | NPC lessons | `common/entity/npc/dialogue/CoreLoopLessons` (the table), `CoreLoopLessonDialogue` (the cards), `route/CoreLoopLessonRoutes` (the event's guard) | `hemomancy.<npcKey>.craft.*` lang and briefs; six round-two item inquiries | `CoreLoopLessonsTest`, `CoreLoopLessonGameTests` (`core_loop_validation`), 63 rows in `route-fingerprints.txt`, `lessonReviewClient` |
 | Onlookers | `common/manipulation/verb/VerbPresence` sending `PacketSyncVerbPresence`; `common/manipulation/moveset/StaffGripPresence` sending `PacketSyncStaffGrip` (an idle player's grip, since 2026-11-25); `client/data/OnlookerVerbState`; `ClientBridge.onlookerReach`, `onlookerSelection`, `onlookerVerb`, `onlookerGrip`, `onlookerHeldSlot`; `VerbRefusalPacket` and `client/data/VerbRefusalClientState` for the refused-claim mark | `payload-registry.txt` (protocol 49 when this was built, 51 today) | `OnlookerPayloadsTest`, `onlookerReviewClient` and `onlookerObserverClient` through `tools/review/review-onlooker.ps1` |
-| Living HUD | `client/screen/overlay/bloodhud/`, `client/screen/overlay/BloodVolumeOverlay`, `BloodHudLayout`, `HudVisibilityRules`; `common/item/harbinger/tool/TitrationBandolierItem` | `textures/gui/blood_hud/`; generators `tools/gui/living_hud_art.py` and `tools/gui/vessel_frame_seats.py`; the Gradle task `exportHudLayouts` | `HudAssemblyTest`, `HudBindingTest`, `HudHeartbeatTest`, `BloodHudLayoutTest`, `HudVisibilityRulesTest`, `temperRackReviewClient` |
+| Living HUD | `client/screen/overlay/bloodhud/`, `client/screen/overlay/BloodVolumeOverlay`, `BloodHudLayout`, `HudVisibilityRules`; `common/item/harbinger/tool/CrasisGaugeItem`, `CrasisGauges`; `client/render/gauge/` | `textures/gui/blood_hud/`; generators `tools/gui/living_hud_art.py` and `tools/gui/vessel_frame_seats.py`; the Gradle task `exportHudLayouts` | `HudAssemblyTest`, `HudBindingTest`, `HudHeartbeatTest`, `BloodHudLayoutTest`, `HudVisibilityRulesTest`, `temperRackReviewClient` |
 | Visual fixes | `TendonLineRenderer`, `PyreticForgeSculpting`, `HematicCleatsModel` with `HematicCleatsLayer`, `LivingStaffRingModel.withRings`, `ReservoirReadout.Link` with `BloodVolumeBarWidget`, `VerbChannelOverlay` | stain variants from `tools/model_export/ground_network.py`; cleats texture from `living_land_sprites.py` | `visualFixesReviewClient` |
 | Dev fixtures | `common/command/CoreLoopFixtures` with `TemperPoolSubcommand`, `TankSubcommand`, `VatSubcommand`, `GougeSubcommand` (`/hemo temperpool`, `tank`, `vat`, `gouge`) | `commands.hemomancy.<branch>.*` lang | `HemoCommandTreeTest`, `hemo_command_validation`, `CoreLoopClosingGameTests` |
 | Deterministic GameTests | `src/gameTest/java/.../gametest/GameTestIsolation` and the four `gametest/mixin/GameTest*Mixin`, loaded by `src/gameTest/resources/gametest-isolation.mixins.json` through `gradle/game-tests.gradle` | the all-air template `hemomancy:open_room` | [TESTING.md](TESTING.md) "Deterministic GameTests" |
@@ -508,7 +509,7 @@ no such ending is how the code stands today. The owner's answers for the core lo
   - **CQ-31:** quirks stay notes read from existing rules, as built for now. Real quirks are a later pass.
   - **CQ-32:** a Living Syringe draw from glass costs 3 Vigor, a vial 5, and a vial is refused free on a syringe-only
     kind.
-  - **CQ-33:** hollow phials keep showing how many humours an unread kind has.
+  - **CQ-33:** hollow phials keep showing how many humors an unread kind has.
   - **CL-13:** no vat cap; one led creature at D3, two at D5, three at D7. As built for now, revisited after play.
   - **CN-15:** the blaze stays bloodless to Absorption; the syringe and the vat are its route.
   - **CN-8:** no vessel form on the syringe draw packet, as built.
@@ -534,6 +535,15 @@ no such ending is how the code stands today. The owner's answers for the core lo
 - **CQ-63 A (2026-11-14):** the Alchemist gives the Titration Bandolier once, with her D2 Temper lesson, against no
   further proof, as a one-time owed reward (`TitrationBandolierGift`, `OwedRewards`); a plain recipe replaces a lost
   one (two leather, a Sinew Cord, three glass bottles). Owning it proves nothing. Built 2026-11-15.
+- **The Crasis Gauge (2026-12-03, the owner's design):** the Titration Bandolier is replaced by the Crasis Gauge, a
+  wrist instrument on the off-hand forearm whose face shows the humoral compass roughly (a needle for the lean, wells
+  for the pools) and is looked at by holding a key; any action lowers it. The Scrying podium stays the detailed view.
+  A HUD dial seated like the Morphling jar is the fallback (`crasisGaugeDisplay`). Same slot, same D2 gift, same
+  one-time owed reward; the vials are retired. Design [superpowers/specs/2026-12-03-crasis-gauge-design.md](superpowers/specs/2026-12-03-crasis-gauge-design.md).
+- **The Crasis Lens (2026-12-04, the owner's ruling):** a lost gauge is built round a Crasis Lens instead of plain
+  vivianite glass: the glass in the middle of a shaped grid with the eight enzymes round it, each across from its own
+  Temper, so the recipe teaches the compass. The lore: the lancet's blood hunts its contrary, so it runs into the cut
+  seeded with what it lacks, which sits at the point of its own lean. The gift is unchanged and free.
 - **Project instructions (2026-11-13):** **CQ-13:** the core-loop `AGENTS.md` lines are pasted after the CL rulings.
   Built 2026-11-15, each line checked against the code first: the six Part A replacements, the Part B bullets in
   Sculpting words, a rewritten lash bullet, a new bullet for the 2026-11-12 held-manipulation ruling, the dome on
@@ -555,6 +565,14 @@ no such ending is how the code stands today. The owner's answers for the core lo
 - From `AGENTS.md`, unchanged by the overhaul: Harbinger and Unstained stay exclusive with their reset rules;
   `volume.isActive()` is the opt-in gate; every `PendingDelivery` claim keeps its contract; personal eligibility for
   station upgrades stays mandatory; no proof is granted by ownership, dialogue or a gift.
+
+- **The humoral constitution (2026-12-01, the owner's design):** the eight Tempers keep their names and sit on a
+  humoral compass that keeps their opposite pairs (Animus sanguine, Lux choleric, Mortem melancholic, Tenebris
+  phlegmatic; Flammeus hot, Congeatio cold, Ductilis wet, Ferric dry). Balance is measured on the compass, so opposites
+  cancel. Dyskrasia is a volatile way to play, never a punishment: no vulnerability, no hidden penalty. The paroxysm
+  fires on its own at the first dominant cast from a full pool. Nothing applies before the third Degree. The Saints are
+  read from their Canon Memory at 2:1, one to a humor, as computed. Built 2026-12-01; design
+  [superpowers/specs/2026-12-01-humoral-constitution-design.md](superpowers/specs/2026-12-01-humoral-constitution-design.md), numbers in `HEMOMANCY_REFERENCE.md` "The humoral constitution".
 
 ## Calls made without the user
 
@@ -768,3 +786,6 @@ framework; BM-4 was built to its recommendation in the closing pass, BM-122). Th
 | 2026-11-26 | The blood moveset, stage 3, closing pass (defaults and cleanups): the recommended answers to BM-4, BM-61, BM-89 and BM-90 built as builder's calls (BM-117 to BM-122: the plain tap's Pressure under Animus or nothing, Dead Pledge's owed points on an attachment, a pattern pinning its school memories, the crouched overexertion pin); a form's guard paced and sent to onlookers; guard and crest openings that wait for no other pulse; the teaching sweep | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "closing pass: defaults and cleanups", `.superpowers/sdd/2026-11-26-moveset-stage3/closing/ledger/c2-defaults-cleanups.md` |
 | 2026-11-26 | The blood moveset, stage 3, closing pass (the rest): the Reliquary shows each family as it plays (gesture tables, real variants only), the Loom unlock walked with a real player for every moveset owner, the GameTests held to the designs' numbers (the pillar's pin, a re-aim inside a hold and a dry Gravewalk's length fixed), the playthrough suite moved to the open grip and the Memory of Vesper's lines with it, 106 closing stills and 78 two-client pairs (marker stands untargetable, a watcher no longer ends another player's use); every suite green in the final runs (`test` 6,877, strand 436, grid 2,433) | [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Every Temper's moveset", `.superpowers/sdd/2026-11-26-moveset-stage3/progress.md` |
 | 2026-11-27 | The owner's correction of the Staff Cradle: the Cradle sets the moveset (Temper, heavy family, variants) and it changes only there; the Reliquary fills the radial, one selection, cast with R; the ring, the pins, the tool ring and the G cast removed (protocol 68). CL-1, CL-2 and the stage 1 and 2 selection rules changed; `test` 6,921; `runStrandGameTestServer` 449 of 449 required; `runGameTestServer` 2,446 of 2,446 required; the playthrough suite 439 of 439 required with the same 10 optional failures | [superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md](superpowers/specs/2026-11-27-moveset-at-the-cradle-design.md), `.superpowers/sdd/2026-11-27-moveset-at-the-cradle/ledger/` |
+| 2026-12-01 | The humoral constitution: the compass, coction, crisis and the paroxysm, the Scrying Constitution tab, the Liber page and two lessons, the 28th core-loop first | [superpowers/specs/2026-12-01-humoral-constitution-design.md](superpowers/specs/2026-12-01-humoral-constitution-design.md) |
+| 2026-12-03 | The Crasis Gauge replaces the Titration Bandolier: the bracer, the glance, the HUD dial, the gift and the Liber lines | [superpowers/specs/2026-12-03-crasis-gauge-design.md](superpowers/specs/2026-12-03-crasis-gauge-design.md) |
+| 2026-12-04 | The Crasis Lens: the gauge's recipe seeds its face with the eight enzymes, each across from its school; blood hunts its contrary | `docs/LORE_REFERENCE.md` (the humoral compass) |

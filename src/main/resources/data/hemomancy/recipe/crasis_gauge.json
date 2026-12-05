@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "I": {
+      "item": "hemomancy:hematic_iron_scrap"
+    },
+    "S": {
+      "item": "hemomancy:sinew_cord"
+    },
+    "L": {
+      "item": "hemomancy:crasis_lens"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hemomancy:crasis_gauge"
+  }
+}

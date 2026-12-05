@@ -1543,7 +1543,7 @@ public final class PlaythroughSanctifiedGameTests {
 		known.setEquippedManipNames(List.of(manipulation.getName())); // ARRANGE
 		KnownManipulationEvents.syncPlayerEvent(p.player());
 		PlaythroughStates.blood(p, 5000.0D); // ARRANGE
-		BloodManipulation.clearSessionState(); // ARRANGE: the cooldown has passed
+		manipulation.capCooldown(p.player(), 0L); // ARRANGE: the cooldown has passed (this player's only)
 		PlaythroughRites.emptyHand(p);
 		p.select(manipulation.getName());
 		p.aim(target.getBoundingBox().getCenter());

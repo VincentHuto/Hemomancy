@@ -10,7 +10,7 @@ import com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueTopic;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.DialogueTree;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
-import com.vincenthuto.hemomancy.common.mission.alchemist.TitrationBandolierGift;
+import com.vincenthuto.hemomancy.common.mission.alchemist.CrasisGaugeGift;
 import com.vincenthuto.hemomancy.common.mission.shared.OwedRewards;
 import com.vincenthuto.hemomancy.common.network.dialogue.DialogueOptionPacket;
 import com.vincenthuto.hemomancy.common.network.dialogue.OpenDialoguePacket;
@@ -39,8 +39,8 @@ import java.util.Set;
  * The core-loop lessons (round two P10) in play: each outpost speaker's right click serves its lessons as unread lore
  * cards at their Degrees and none outside them, a lesson's event opens its Liber pages once and changes nothing else,
  * and the event is refused from the wrong speaker, with no speaker, out of reach, from a dead player, below or above
- * its Degrees, with sleeping blood and while purifying. The Alchemist's Temper lesson also gives one Titration
- * Bandolier (CQ-63 A), checked on its own.
+ * its Degrees, with sleeping blood and while purifying. The Alchemist's Temper lesson also gives one Crasis
+ * Gauge (CQ-63 A), checked on its own.
  */
 @GameTestHolder("core_loop_validation")
 @PrefixGameTestTemplate(false)
@@ -166,8 +166,8 @@ public final class CoreLoopLessonGameTests {
 					// The guard reads these; reading creates them, so they are not counted as the lesson's doing.
 					ProgressionGates.isUnstained(player);
 					HemoCapabilityAccess.getLiberKnowledge(player);
-					// The Temper lesson's one Bandolier is checked by its own tests below.
-					if (isBandolierLesson(lesson)) HemoCapabilityAccess.getBloodTemper(player).markBandolierGiven();
+					// The Temper lesson's one Gauge is checked by its own tests below.
+					if (isGaugeLesson(lesson)) HemoCapabilityAccess.getBloodTemper(player).markGaugeGiven();
 					CompoundTag before = PlayerFingerprints.saved(player);
 					Set<String> earnedBefore = PlayerFingerprints.earned(player);
 					DialogueOptionPacket.accept(player, lesson.event(), npc.getId());
@@ -189,47 +189,47 @@ public final class CoreLoopLessonGameTests {
 		h.succeed();
 	}
 
-	// --- The Titration Bandolier (CQ-63 A) ---------------------------------------------------------------------
+	// --- The Crasis Gauge (CQ-63 A) ---------------------------------------------------------------------
 
-	/** The Alchemist's Temper lesson hands over one Bandolier, and only one: a lost one is not given again. */
+	/** The Alchemist's Temper lesson hands over one Gauge, and only one: a lost one is not given again. */
 	@GameTest(template = EMPTY, timeoutTicks = 40, batch = BATCH)
-	public static void theAlchemistsTemperLessonGivesTheBandolierOnce(GameTestHelper h) {
+	public static void theAlchemistsTemperLessonGivesTheGaugeOnce(GameTestHelper h) {
 		Entity npc = spawn(h, CoreLoopLessons.ALCHEMIST);
-		CoreLoopLessons.Lesson lesson = bandolierLesson();
+		CoreLoopLessons.Lesson lesson = gaugeLesson();
 		try (CapturedPlayer captured = player(h, lesson.minDegree(), true)) {
 			ServerPlayer player = captured.player;
-			Item bandolier = ItemInit.titration_bandolier.get();
+			Item gauge = ItemInit.crasis_gauge.get();
 			DialogueOptionPacket.accept(player, lesson.event(), npc.getId());
-			h.assertTrue(player.getInventory().countItem(bandolier) == 1, "the Temper lesson gave "
-					+ player.getInventory().countItem(bandolier) + " Bandoliers, not one");
-			h.assertTrue(HemoCapabilityAccess.getBloodTemper(player).bandolierGiven(), "the gift was not recorded");
+			h.assertTrue(player.getInventory().countItem(gauge) == 1, "the Temper lesson gave "
+					+ player.getInventory().countItem(gauge) + " Gauges, not one");
+			h.assertTrue(HemoCapabilityAccess.getBloodTemper(player).gaugeGiven(), "the gift was not recorded");
 			DialogueOptionPacket.accept(player, lesson.event(), npc.getId());
-			h.assertTrue(player.getInventory().countItem(bandolier) == 1, "a second telling gave another Bandolier");
-			player.getInventory().clearOrCountMatchingItems(stack -> stack.is(bandolier), -1, player.inventoryMenu.getCraftSlots());
+			h.assertTrue(player.getInventory().countItem(gauge) == 1, "a second telling gave another Gauge");
+			player.getInventory().clearOrCountMatchingItems(stack -> stack.is(gauge), -1, player.inventoryMenu.getCraftSlots());
 			DialogueOptionPacket.accept(player, lesson.event(), npc.getId());
-			h.assertTrue(player.getInventory().countItem(bandolier) == 0 && !OwedRewards.carriesOrOwed(player, bandolier),
-					"a lost Bandolier was given again");
+			h.assertTrue(player.getInventory().countItem(gauge) == 0 && !OwedRewards.carriesOrOwed(player, gauge),
+					"a lost Gauge was given again");
 		} finally {
 			npc.discard();
 		}
 		h.succeed();
 	}
 
-	/** Refused tellings give no Bandolier, and a full inventory keeps it owed until there is room. */
+	/** Refused tellings give no Gauge, and a full inventory keeps it owed until there is room. */
 	@GameTest(template = EMPTY, timeoutTicks = 40, batch = BATCH)
-	public static void theBandolierWaitsForRoomAndIsNotGivenOutOfTurn(GameTestHelper h) {
+	public static void theGaugeWaitsForRoomAndIsNotGivenOutOfTurn(GameTestHelper h) {
 		Entity npc = spawn(h, CoreLoopLessons.ALCHEMIST);
-		CoreLoopLessons.Lesson lesson = bandolierLesson();
-		Item bandolier = ItemInit.titration_bandolier.get();
+		CoreLoopLessons.Lesson lesson = gaugeLesson();
+		Item gauge = ItemInit.crasis_gauge.get();
 		try {
 			try (CapturedPlayer early = player(h, lesson.minDegree() - 1, true)) {
 				DialogueOptionPacket.accept(early.player, lesson.event(), npc.getId());
-				h.assertTrue(!OwedRewards.carriesOrOwed(early.player, bandolier)
-						&& !HemoCapabilityAccess.getBloodTemper(early.player).bandolierGiven(), "a Degree 1 player got the Bandolier");
+				h.assertTrue(!OwedRewards.carriesOrOwed(early.player, gauge)
+						&& !HemoCapabilityAccess.getBloodTemper(early.player).gaugeGiven(), "a Degree 1 player got the Gauge");
 			}
 			try (CapturedPlayer asleep = player(h, lesson.minDegree(), false)) {
 				DialogueOptionPacket.accept(asleep.player, lesson.event(), npc.getId());
-				h.assertTrue(!OwedRewards.carriesOrOwed(asleep.player, bandolier), "sleeping blood got the Bandolier");
+				h.assertTrue(!OwedRewards.carriesOrOwed(asleep.player, gauge), "sleeping blood got the Gauge");
 			}
 			try (CapturedPlayer full = player(h, lesson.minDegree(), true)) {
 				ServerPlayer player = full.player;
@@ -237,11 +237,11 @@ public final class CoreLoopLessonGameTests {
 					player.getInventory().items.set(slot, new ItemStack(Items.DIRT, 64));
 				}
 				DialogueOptionPacket.accept(player, lesson.event(), npc.getId());
-				h.assertTrue(player.getInventory().countItem(bandolier) == 0 && OwedRewards.carriesOrOwed(player, bandolier),
-						"a full inventory did not keep the Bandolier owed");
+				h.assertTrue(player.getInventory().countItem(gauge) == 0 && OwedRewards.carriesOrOwed(player, gauge),
+						"a full inventory did not keep the Gauge owed");
 				player.getInventory().items.set(0, ItemStack.EMPTY);
 				PendingDelivery.deliver(player, OwedRewards.CLAIM);
-				h.assertTrue(player.getInventory().countItem(bandolier) == 1, "the owed Bandolier did not land once there was room");
+				h.assertTrue(player.getInventory().countItem(gauge) == 1, "the owed Gauge did not land once there was room");
 			}
 		} finally {
 			npc.discard();
@@ -249,22 +249,26 @@ public final class CoreLoopLessonGameTests {
 		h.succeed();
 	}
 
-	/** A lost Bandolier is replaced by a plain recipe. */
+	/** A lost Gauge is replaced by a recipe, round a Crasis Lens seeded with the eight enzymes. */
 	@GameTest(template = EMPTY, timeoutTicks = 20, batch = BATCH)
-	public static void aLostBandolierCanBeCrafted(GameTestHelper h) {
-		var recipe = h.getLevel().getRecipeManager().byKey(Hemomancy.rloc("titration_bandolier"));
-		h.assertTrue(recipe.isPresent(), "no recipe makes the Titration Bandolier");
-		h.assertTrue(recipe.get().value().getResultItem(h.getLevel().registryAccess()).is(ItemInit.titration_bandolier.get()),
-				"the recipe does not make the Bandolier");
+	public static void aLostGaugeCanBeCrafted(GameTestHelper h) {
+		var recipe = h.getLevel().getRecipeManager().byKey(Hemomancy.rloc("crasis_gauge"));
+		h.assertTrue(recipe.isPresent(), "no recipe makes the Crasis Gauge");
+		h.assertTrue(recipe.get().value().getResultItem(h.getLevel().registryAccess()).is(ItemInit.crasis_gauge.get()),
+				"the recipe does not make the Gauge");
+		var lens = h.getLevel().getRecipeManager().byKey(Hemomancy.rloc("crasis_lens"));
+		h.assertTrue(lens.isPresent(), "no recipe seeds the Crasis Lens the Gauge is built round");
+		h.assertTrue(lens.get().value().getResultItem(h.getLevel().registryAccess()).is(ItemInit.crasis_lens.get()),
+				"the lens recipe does not make the Lens");
 		h.succeed();
 	}
 
-	private static boolean isBandolierLesson(CoreLoopLessons.Lesson lesson) {
-		return lesson.speaker().equals(CoreLoopLessons.ALCHEMIST) && lesson.id().equals(TitrationBandolierGift.LESSON);
+	private static boolean isGaugeLesson(CoreLoopLessons.Lesson lesson) {
+		return lesson.speaker().equals(CoreLoopLessons.ALCHEMIST) && lesson.id().equals(CrasisGaugeGift.LESSON);
 	}
 
-	private static CoreLoopLessons.Lesson bandolierLesson() {
-		return CoreLoopLessons.forSpeaker(CoreLoopLessons.ALCHEMIST).stream().filter(CoreLoopLessonGameTests::isBandolierLesson)
+	private static CoreLoopLessons.Lesson gaugeLesson() {
+		return CoreLoopLessons.forSpeaker(CoreLoopLessons.ALCHEMIST).stream().filter(CoreLoopLessonGameTests::isGaugeLesson)
 				.findFirst().orElseThrow();
 	}
 

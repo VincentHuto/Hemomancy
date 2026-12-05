@@ -6,9 +6,6 @@ import com.vincenthuto.hemomancy.mixin.util.MixinHooks;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.SanguisLanceaItem;
 import com.vincenthuto.hemomancy.common.item.unstained.tool.AnnettasSanguisLanceaItem;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.AbsolutionDaggerItem;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.SilthmereGlaiveItem;
-import com.vincenthuto.hemomancy.common.item.unstained.tool.UnstainedWarhammerItem;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -54,10 +51,7 @@ public abstract class MixinLivingEntity extends Entity {
 	@Unique
 	private static int hemomancy$weaponSwingTicks(ItemStack stack) {
 		Item item = stack.getItem();
-		if (item instanceof UnstainedWarhammerItem) return 22;
-		if (item instanceof SilthmereGlaiveItem) return 16;
 		if (item instanceof SanguisLanceaItem || item instanceof AnnettasSanguisLanceaItem) return 12;
-		if (item instanceof AbsolutionDaggerItem) return 9;
 		return 6;
 	}
 
