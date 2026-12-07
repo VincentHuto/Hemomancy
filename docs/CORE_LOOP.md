@@ -32,6 +32,22 @@ owed in play are in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). The track files stay
 until the `AGENTS.md` lines are pasted (CQ-13, CQ-14); the two build logs there hold what each track and package built,
 deferred and learned. Start a play session from [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md).
 
+On 2026-12-06 the stain block gave way to ground blood, stage 1 ([GROUND_BLOOD.md](GROUND_BLOOD.md)): blood a
+Harbinger's violence spills (hits, kills, hard bleeding, their own wounds and casts) lies as free pools on any surface,
+in a synced chunk attachment, and nothing wakes yet. The plain Projection chain still ends in `GroundNetwork.stain`,
+which now pours into a pool; the jet, spray, plant and brand kits and the stain run are retired. The core-loop rules
+hold: a pool never pays a cost or fills Temper, and its blood is dead (living blood). `PROTOCOL_VERSION` is 79.
+The same day stage 2 was built: spilled blood wakes for the Harbinger who spilled it, by their lean toward its Temper
+(slight, middle, major), twice a second by chance, with no input; Flammeus is the pilot ladder (crimson flame, jets,
+a burst and napalm). Waking is not a cast: woken blood spends and fills no Temper, shifts no Temperament and pays no
+kill bounty, and it never gives blood back to Absorption, so the living-blood rule holds. Along the Red is granted at
+the first wake, and the Liber gains Ground Blood and Woken Flammeus. `PROTOCOL_VERSION` is 80.
+On 2026-12-07 stage 3 gave the other seven Tempers their ladders, so all eight wake (Animus reels and ruptures, Ferric
+snaps and crushes, Mortem rots and reopens, Congeatio slides and sets, Ductilis arcs and breaks attacks, Lux lights and
+answers shots, Tenebris shades and takes the spiller from an enemy's target). The rules still hold: woken blood is no
+cast, spends and fills no Temper, never pays a cost and is never drawn back; a turned Ductilis pool is a conductor and
+a turned Tenebris pool is shade only while turned. `PROTOCOL_VERSION` is 81.
+
 ## What it is
 
 The overhaul turns blood from a mana bar into a material that lives, moves and answers. Three rules carry it:
@@ -57,7 +73,7 @@ The overhaul turns blood from a mana bar into a material that lives, moves and a
    school, burned by casts and Sculptings, filled by drawing from creatures, kept creatures, Wills, meals, dissolved
    catalysts and, a little, carrying a new school to a new enemy. Running dry is never a refusal: it costs more blood and lands softer. Scars slow the burn. From the third Degree the alignment also reads as a humoral constitution (2026-12-01): a balanced body refills its grown schools to a floor and runs dry more cheaply, an unbalanced one fills and burns its three dominant schools faster and, from a full pool, has a paroxysm that ends in a vent.
 
-Around them: the ground network (stains, gouges, living veins, basins and gutters, catalyst runs), farming and water
+Around them: blood on the ground (pools a Harbinger's violence spills, since 2026-12-06), the ground network (gouges, living veins, basins and gutters, catalyst runs), farming and water
 (fed ground, scab drips, planting basins, the cloche, chum), the menagerie (leash, Specimen Vat and joined vats,
 sampling costs, unread humors, animal dose, the vessel's screen, the wider Bestiary and the brood), the growing Living
 Staff and its mining, Living Land and Venous Cling, the body and the day (food and sleep feed regeneration, meat is
@@ -74,7 +90,7 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Blood moveset, stage 2 (2026-11-25; its tool ring removed 2026-11-27) | `common/manipulation/verb/UnaskedSculptings` (the order, registered by `ManipulationInit.registerUnaskedOrders` from `Hemomancy.commonSetup`), `ReceivesBlood` (the one rule for what receives blood), `VerbSculpting.answersUnasked`, `SculptingDispatcher.poursPlainly` / `preview` / `selectedTool` (the one radial selection since 2026-11-27), `UnaskedSculptings.selectedOnly`; client `client/screen/overlay/VerbPreviewOverlay` and `VerbPreviewLayout` (layer `hemomancy:verb_preview`); the floor rule `MoveRules.tendonTakes` | tag `block/effusion_needs_selecting`; `tendonFloorClearance` in `moveset-tuning.json` | `UnaskedSculptingsTest`, `VerbPreviewLayoutTest`, `MoveRulesTest`, `SculptingGuardrailTest`; GameTests `MovesetToolGameTests`, `MovesetUnaskedProjectionGameTests`, `MovesetUnaskedOtherGameTests` (`sculpting_validation`); the tool yard of `movesetTuningClient` (`-PmovesetOnly=yard,radial`) |
 | Blood moveset, stage 3 framework (2026-11-26; `AuxiliaryPins` removed 2026-11-27) | `common/manipulation/moveset/` (`SlotResolution`, `MoveStrike`, `FormGuard`, `KeepsItsSneakUse`, `FamilyEntries`, `MovesetPreview`; `Moveset.registerSchool` through the `school(...)` helper in `ManipulationInit`; `ReliquaryPool.Role.SCHOOL`; `GuardService.standIn`); the family variant on `IKnownManipulations`; payload `ChooseFamilyVariantPacket`; client `MnemonicReliquaryScreen`, `MovesetOverlay`, `RadialChooseManipScreen` | `screen.hemomancy.mnemonic_reliquary.*` and `message.hemomancy.moveset.variant.*` lang | `SlotResolutionTest`, `MovesetLoomCoverageTest`, `MovesetGuardrailTest`; GameTests `MovesetSchoolGameTests`, `MovesetFamilyEntryGameTests` (`strand_validation`); `movesetTuningClient -PmovesetOnly=hud-school,radial-weapon,reliquary` |
 | Blood moveset at the Staff Cradle (2026-11-27, corrected) | `common/manipulation/moveset/CradleMoveset`, `CradleMovesetRules`, `ReliquaryPool`, `EntryEquip`; `common/manipulation/RadialSelection`, `SelectedCasts`; payload `CradleMovesetPacket`; the Cradle's block, menu and screen (`StaffCradleScreen`, `StaffCradleLayout`); the ring, pins and tool ring (`StaffRing`, `AuxiliaryPin(s)`, `ToolRing`) removed to `removed_assets/2026-11-27-moveset-at-the-cradle/` | `screen.hemomancy.staff_cradle.*`, `screen.hemomancy.radial_choose_manip.*`, `screen.hemomancy.mnemonic_reliquary.*` lang; Liber `the_staff_cradle`, `mnemonic_reliquary` | `CradleMovesetStateTest`, `CradleMovesetRulesTest`, `ReliquaryPoolTest`, `StaffCradleLayoutTest`; GameTests `MovesetCradleGameTests`, `MovesetRadialGameTests`, `StaffCradleGameTests` |
-| Strands | `common/manipulation/verb/strand/` (`StrandService`, `StrandSkills`, `LashProfile`, `LashStyle`, `LashTuning`, the five rule classes; since 2026-11-12 only the lash kit is on a memory and the jet, spray and plant kits are reached by tests alone); `client/render/world/StrandRenderer`, `StrandSchoolGeometry` | `manipulations/pages/strand_forms`, `second_strands` | `strand_validation`, `strandReviewClient`, `lashTuningClient` |
+| Strands | `common/manipulation/verb/strand/` (`StrandService`, `StrandSkills`, `LashProfile`, `LashStyle`, `LashTuning`, the lash and brand rule classes; only the lash kit is on a memory, and the jet, spray, plant and brand kits were retired on 2026-12-06); `client/render/world/StrandRenderer`, `StrandSchoolGeometry` | `manipulations/pages/strand_forms`, `second_strands` | `strand_validation`, `strandReviewClient`, `lashTuningClient` |
 | Living blood | `common/tile/` (`BlockBloodVolume`, `ReservoirBlood`, `CoagulationRules`, `HeldFormations`, `BloodDrawRights`) | `hemomancy:bottled_at` | `living_blood_validation`, `livingBloodReviewClient` |
 | Temper | `common/capability/player/harbinger/temperament/` (`BloodTemper`, `TemperRules`, `TemperCharge`, `TemperCatalysts`) | `data/hemomancy/temper_catalyst/` | `TemperGuardrailTest`, `temper_validation`, `temperReviewClient` |
 | Humoral constitution | `common/capability/player/harbinger/temperament/` (`HumoralRules`, `HumoralReading`, `HumoralConstitution`, `HumoralParoxysm`, `HumoralStates`); `client/screen/item/HumoralLabels`, the Scrying Constitution tab; `client/render/world/ParoxysmSurgeGeometry` | `hemomancy:paroxysm` effect, `humoral.paroxysm` sound; Liber `temperament/pages/humoral_constitution` | `HumoralRulesTest`, `HumoralLabelsTest`, `HumoralCueTest`, `SchoolHitStrengthTest`, GameTests `HumoralConstitutionGameTests` |
@@ -85,11 +101,11 @@ vials. Six outpost speakers teach every one of these systems as a lesson in thei
 | Living Land and cling | `common/manipulation/animus/`, `common/world/livingland/`, `capability/player/harbinger/cling/` | | `living_land_validation`, `cling_validation`, `livingLandReviewClient` |
 | Body and the world's answer | `DailyLoopEvents`, `common/world/answer/` | `data/hemomancy/blood_food/` | `daily_loop_validation`, `dailyLoopReviewClient` |
 | Second-wave Sculptings | `common/manipulation/{ferric,flammeus,congeatio,mortem}/*Sculpting`, `verb/SweepTrail`, `world/ground/SwitchableLights`, `mixin/core/FurnaceFuelAccessor` | tags `mendable_constructs`, `carrion_remains`, `carrion_blocks` | `SecondSculptingsGameTests` (`sculpting_validation`), `secondSculptingsReviewClient` |
-| Teaching | `LiberEntryDefinitions.CORE_LOOP_PAGES` and `OLDER_PAGES`, the "Core loop firsts" in `HarbingerAdvancementGranter`, `LiberKnowledgeHelper.unlockForMemory` / `unlockForUnstained` | 29 core-loop Liber pages plus the 40 older pages registered in round two P9, 27 advancements | `CoreLoopTeachingGuardrailTest`, `LiberPageRegistrationGuardrailTest`, `core_loop_validation`, `coreLoopTeachingReviewClient`, `liberPagesReviewClient` |
+| Teaching | `LiberEntryDefinitions.CORE_LOOP_PAGES` and `OLDER_PAGES`, the "Core loop firsts" in `HarbingerAdvancementGranter`, `LiberKnowledgeHelper.unlockForMemory` / `unlockForUnstained` | 29 core-loop Liber pages plus the 40 older pages registered in round two P9, 28 advancements (27 then, the Paroxysm since 2026-12-01) | `CoreLoopTeachingGuardrailTest`, `LiberPageRegistrationGuardrailTest`, `core_loop_validation`, `coreLoopTeachingReviewClient`, `liberPagesReviewClient` |
 | NPC lessons | `common/entity/npc/dialogue/CoreLoopLessons` (the table), `CoreLoopLessonDialogue` (the cards), `route/CoreLoopLessonRoutes` (the event's guard) | `hemomancy.<npcKey>.craft.*` lang and briefs; six round-two item inquiries | `CoreLoopLessonsTest`, `CoreLoopLessonGameTests` (`core_loop_validation`), 63 rows in `route-fingerprints.txt`, `lessonReviewClient` |
 | Onlookers | `common/manipulation/verb/VerbPresence` sending `PacketSyncVerbPresence`; `common/manipulation/moveset/StaffGripPresence` sending `PacketSyncStaffGrip` (an idle player's grip, since 2026-11-25); `client/data/OnlookerVerbState`; `ClientBridge.onlookerReach`, `onlookerSelection`, `onlookerVerb`, `onlookerGrip`, `onlookerHeldSlot`; `VerbRefusalPacket` and `client/data/VerbRefusalClientState` for the refused-claim mark | `payload-registry.txt` (protocol 49 when this was built, 51 today) | `OnlookerPayloadsTest`, `onlookerReviewClient` and `onlookerObserverClient` through `tools/review/review-onlooker.ps1` |
 | Living HUD | `client/screen/overlay/bloodhud/`, `client/screen/overlay/BloodVolumeOverlay`, `BloodHudLayout`, `HudVisibilityRules`; `common/item/harbinger/tool/CrasisGaugeItem`, `CrasisGauges`; `client/render/gauge/` | `textures/gui/blood_hud/`; generators `tools/gui/living_hud_art.py` and `tools/gui/vessel_frame_seats.py`; the Gradle task `exportHudLayouts` | `HudAssemblyTest`, `HudBindingTest`, `HudHeartbeatTest`, `BloodHudLayoutTest`, `HudVisibilityRulesTest`, `temperRackReviewClient` |
-| Visual fixes | `TendonLineRenderer`, `PyreticForgeSculpting`, `HematicCleatsModel` with `HematicCleatsLayer`, `LivingStaffRingModel.withRings`, `ReservoirReadout.Link` with `BloodVolumeBarWidget`, `VerbChannelOverlay` | stain variants from `tools/model_export/ground_network.py`; cleats texture from `living_land_sprites.py` | `visualFixesReviewClient` |
+| Visual fixes | `TendonLineRenderer`, `PyreticForgeSculpting`, `HematicCleatsModel` with `HematicCleatsLayer`, `LivingStaffRingModel.withRings`, `ReservoirReadout.Link` with `BloodVolumeBarWidget`, `VerbChannelOverlay` | cleats texture from `living_land_sprites.py` | `visualFixesReviewClient` |
 | Dev fixtures | `common/command/CoreLoopFixtures` with `TemperPoolSubcommand`, `TankSubcommand`, `VatSubcommand`, `GougeSubcommand` (`/hemo temperpool`, `tank`, `vat`, `gouge`) | `commands.hemomancy.<branch>.*` lang | `HemoCommandTreeTest`, `hemo_command_validation`, `CoreLoopClosingGameTests` |
 | Deterministic GameTests | `src/gameTest/java/.../gametest/GameTestIsolation` and the four `gametest/mixin/GameTest*Mixin`, loaded by `src/gameTest/resources/gametest-isolation.mixins.json` through `gradle/game-tests.gradle` | the all-air template `hemomancy:open_room` | [TESTING.md](TESTING.md) "Deterministic GameTests" |
 
@@ -443,7 +459,7 @@ no such ending is how the code stands today. The owner's answers for the core lo
       default, accepted 2026-11-14).
   - **CB-26 (built 2026-11-15):** kills supply only a capped share of a region's pressure.
     - **NQ-02-7 (answered 2026-11-14, built 2026-11-15):** kills stop counting at 600 mL, the uneasy floor
-      (`WorldAnswerRules.KILL_SHARE_CAP_ML`). Heavy and seething then need spilled blood. Stains and chum are not capped.
+      (`WorldAnswerRules.KILL_SHARE_CAP_ML`). Heavy and seething then need spilled blood. Stains and chum are not capped (pools since 2026-12-06, and the blood a kill lays is not capped either).
   - **CB-3 (built 2026-11-15):** tainted meat gives 10 mL per nutrition and raw fish 4.
     - **NQ-02-8 (answered 2026-11-14, built 2026-11-15):** cooked fish 5, tainted harvest stays 12.
   - **CB-11:** the Blood Moon cast discount goes only to Harbingers in the moon's region. Not built yet.
@@ -519,8 +535,8 @@ no such ending is how the code stands today. The owner's answers for the core lo
   - **RV-62:** the brood thread arcs over the lids and the birth bloom comes from a block event.
   - **CQ-46:** the older Liber pages keep their Degree floors.
   - **CQ-47:** the school pages stay free of mL prices; the tooltip and HUD show the live price.
-  - **CN-6:** Brought On and Carried by the Vein wear the goal frame (built 2026-11-14). Along the Red's frame waits
-    with CQ-45.
+  - **CN-6:** Brought On and Carried by the Vein wear the goal frame (built 2026-11-14). Along the Red keeps the task
+    frame (CQ-45 closed with ground blood's stage 2, 2026-12-06).
   - **RV-73:** What the Dead Give is granted on every draw, even at the cap; Stoked is not gated on the owner's blood.
   - **RV-74:** a learned memory opens its school's pages; Liber Immaculatus floors are purity and clarity stages;
     Annetta's page opens when her route starts.
@@ -557,7 +573,7 @@ no such ending is how the code stands today. The owner's answers for the core lo
 - **The strand skills and the held paces (2026-11-14):** CQ-20 B with RV-57, CQ-22 A, CQ-23 A and RV-58 with CL-25 are
   recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md) "Strands and lashes".
 - **Not recorded here, because the 2026-11-12 work overtook the answer:** CQ-25, CQ-45, VX-18 and LP-10 (with CB-1,
-  base regeneration, which was accepted only if the strand prices stay). CQ-25, CQ-45 and VX-18 are held by the owner.
+  base regeneration, which was accepted only if the strand prices stay). CQ-25 and VX-18 were closed on 2026-12-06 by the ground-blood design ([GROUND_BLOOD.md](GROUND_BLOOD.md)); CQ-45 was closed by its stage 2 the same day.
 - RV-38, CQ-62 (2026-11-14, accepted default): the core-loop fixtures stay the four dev-only `/hemo` branches
   (`temperpool`, `tank`, `vat`, `gouge`). RV-38's "keep them as `/hemo test` scenarios" is overtaken.
 - UN-37 (2026-11-14, accepted default): the Vial Centrifuge sentence in `LORE_REFERENCE.md` stays as corrected. The
@@ -586,11 +602,12 @@ package's "My calls", gathered in one list (with counts per package) in the clos
   manipulations cost 35 to 60 mL/s.
 - **The world's answer.** Blood Moons come about one night in fourteen in a quiet world.
 - **The strand skills.** Ruled 2026-11-14 (CQ-20 B, CQ-22 A); the numbers stay first values to tune in play.
-- **The firsts.** The 27 core-loop firsts and their parents (CQ-45). Along the Red cannot be earned since 2026-11-12:
-  no memory plants a strand.
+- **The firsts.** The 28 core-loop firsts and their parents (CQ-45). Along the Red is granted the first time spilled
+  blood wakes for the player (`SympathyFirsts.woke`, ground blood stage 2, 2026-12-06); its parent is Carried.
 - **The lessons.** Which speaker teaches which system, and that a lesson opens Liber pages and nothing else (CQ-50 to
   CQ-55).
-- **The stain look (CQ-59).** Three splashes per age, one outline kept as it dries, alpha 228, 200 and 160.
+- **The stain look (CQ-59).** Retired with the stain block on 2026-12-06; the pools' look is a builder's call in
+  [GROUND_BLOOD.md](GROUND_BLOOD.md).
 - **The lash rework and the rebuilt held manipulations (2026-11-12, UN-23 to UN-29).** Every `LashTuning`,
   `LashProfile` and `LashStyle` number, the prices and paces of the eight rebuilt held manipulations, and the small
   calls inside them (the javelin breaks on a body, the dome hides everyone inside, the whip returns to the crosshair).
@@ -669,10 +686,10 @@ dark hides (CQ-41).
 ## Open questions
 
 Open questions live in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), section 1. The ids that belong to this doc: living
-blood none; ground, farming and the day CB-11; menagerie and the firsts CQ-45; Staff and mining NQ-04-5, NQ-04-14;
+blood none; ground, farming and the day CB-11; menagerie and the firsts none; Staff and mining NQ-04-5, NQ-04-14;
 the HUD none; the blood moveset BM-1 (BM-3 went with the pins on 2026-11-27; stage 2 raised no question; BM-2 was built with the stage 3
 framework; BM-4 was built to its recommendation in the closing pass, BM-122). The core-loop ids about the lashes and Temper are also in the pointer of
-[MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md): LP-10, NQ-04-8, NQ-04-10, NQ-04-12, CQ-25, VX-18.
+[MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md): LP-10, NQ-04-8, NQ-04-10, NQ-04-12. Blood on the ground (the GB rows) is in [GROUND_BLOOD.md](GROUND_BLOOD.md).
 
 ## Proof owed and known gaps
 
@@ -737,15 +754,16 @@ framework; BM-4 was built to its recommendation in the closing pass, BM-122). Th
   are still unseen.
 - **Unplayed since the overnight build:** the Formation supply at D1 to D3 with no free recipes and the 0.02% mob drop
   (LP-1, LP-8); coal at 1 Temper (LP-15); the jug tincture, now cheaper per dose than a flask (CB-16); the new gourd
-  and Alchemist lines (FX-1); the scale 3 Bestiary shots (FX-20); the stains (CQ-59).
+  and Alchemist lines (FX-1); the scale 3 Bestiary shots (FX-20). Blood pools (2026-12-06, GB rows).
 - **The HUD and 2026-11-13 builds:** the vivianite jar and polished vials (UN-33); vial hover and an F3+T reload in a
   real session (UN-46); the owner's own frame texture edits (UN-45); the Sanguine Vigil in a client (UN-34); joined
   vats in play (UN-35). Since 2026-11-15 `menagerieReviewClient` stages a dormant and a lit Vigil and a joined 2x2 and 2x2x2 vessel.
 - **Known test faults:** none known. The three frozen snapshot GameTests once named here (registry ids, creative tab
   order, one dialogue fingerprint) pass: the combined run and `alphaCheck` were green in closing pass C8
   (2026-11-26).
-- **Text a player reads that is false today:** eight lesson lines are false and the Mnemonist's `strands.stain`
-  branch teaches a cut form (16 T5). The Liber Temper page's phial line is true since the CQ-63 build of 2026-11-15.
+- **Text a player reads that is false today:** eight lesson lines were false on 2026-11-14 (fixed in B32); the
+  Mnemonist's `strands.stain` branch, the last of them, was rewritten as `strands.sympathy` by ground blood's stage 2
+  (2026-12-06), with the lines that still taught stains. The Liber Temper page's phial line is true since the CQ-63 build of 2026-11-15.
 - **Deferred:** the first build log's closing section lists what round one left out, by track; the round-two closing
   section lists everything still deferred after both rounds, by system, with each round-one item marked closed or open.
 - **Project instructions:** `AGENTS.md` was not edited by either round or by the overnight build;
@@ -789,3 +807,6 @@ framework; BM-4 was built to its recommendation in the closing pass, BM-122). Th
 | 2026-12-01 | The humoral constitution: the compass, coction, crisis and the paroxysm, the Scrying Constitution tab, the Liber page and two lessons, the 28th core-loop first | [superpowers/specs/2026-12-01-humoral-constitution-design.md](superpowers/specs/2026-12-01-humoral-constitution-design.md) |
 | 2026-12-03 | The Crasis Gauge replaces the Titration Bandolier: the bracer, the glance, the HUD dial, the gift and the Liber lines | [superpowers/specs/2026-12-03-crasis-gauge-design.md](superpowers/specs/2026-12-03-crasis-gauge-design.md) |
 | 2026-12-04 | The Crasis Lens: the gauge's recipe seeds its face with the eight enzymes, each across from its school; blood hunts its contrary | `docs/LORE_REFERENCE.md` (the humoral compass) |
+| 2026-12-06 | Ground blood, stage 1 (pools): the stain block, the strand kits and the stain run retired; free pools spilled by a Harbinger's violence, read by the old stain readers; six blood profiles changed; the kill shift follows the profiles; protocol 79 | [GROUND_BLOOD.md](GROUND_BLOOD.md), [superpowers/plans/2026-12-06-ground-blood-stage1-pools.md](superpowers/plans/2026-12-06-ground-blood-stage1-pools.md) |
+| 2026-12-06 | Ground blood, stage 2 (sympathy and the Flammeus pilot): the waking engine, the recoil, Flammeus's turn, spurt and burst with napalm, `hemomancy:woken_blood`, Along the Red granted at the first wake, the Liber pages Ground Blood and Woken Flammeus, the Mnemonist's `strands.sympathy` branch and the stain lines rewritten; protocol 80 | [GROUND_BLOOD.md](GROUND_BLOOD.md), [superpowers/plans/2026-12-06-ground-blood-stage2-sympathy.md](superpowers/plans/2026-12-06-ground-blood-stage2-sympathy.md) |
+| 2026-12-07 | Ground blood, stage 3 (the other seven Tempers): Animus, Ferric, Mortem, Congeatio, Ductilis, Lux and Tenebris wake in three steps each over the shared `WokenForce`, `TurnedHost` and `BloodPools.turnedCovers`; a turned Ductilis pool conducts and a turned Tenebris pool is shade; seven Liber pages Woken `<Temper>`; protocol 81 | [GROUND_BLOOD.md](GROUND_BLOOD.md), [superpowers/plans/2026-12-06-ground-blood-stage3-seven-schools.md](superpowers/plans/2026-12-06-ground-blood-stage3-seven-schools.md) |

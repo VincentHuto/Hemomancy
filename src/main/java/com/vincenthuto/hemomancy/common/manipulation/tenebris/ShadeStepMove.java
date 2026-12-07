@@ -15,7 +15,6 @@ import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveStrike;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.PulsePrice;
-import com.vincenthuto.hemomancy.common.util.ClientBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -143,7 +142,7 @@ public final class ShadeStepMove implements MoveStrike {
 		for (int i = 0; i < samples.size(); i++) {
 			BlockPos feet = feetAt(player, line.at(samples.get(i)));
 			lights[i] = TenebrisShade.rawLight(player.level(), feet);
-			synthetic |= ClientBridge.get().syntheticShade(feet);
+			synthetic |= TenebrisShade.synthetic(player.level(), feet);
 		}
 		return !ShadeStepRules.predictsRush(lights, synthetic);
 	}

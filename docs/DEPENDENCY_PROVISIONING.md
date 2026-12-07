@@ -7,7 +7,7 @@ pwsh -NoProfile -File gradle/verify-dependency-bundle.ps1
 ./gradlew.bat alphaCheck build
 ```
 
-`gradle/dependency-bundle.json` records all nine active local JAR inputs, including the previously unchecked Create and Mana and Artifice artifacts. Provision those exact filenames under `libs/` from the project's dependency bundle. A version-looking filename alone is insufficient. Do not use unrelated ignored JARs as substitutes.
+`gradle/dependency-bundle.json` records all eight active local JAR inputs, including the previously unchecked Create artifact (the Mana and Artifice jar left the bundle with its compat, removed on 2026-11-03). Provision those exact filenames under `libs/` from the project's dependency bundle. A version-looking filename alone is insufficient. Do not use unrelated ignored JARs as substitutes.
 
 HutosLib is a sibling composite build at `../HutosLib`. Its pinned input includes both the Git revision and a digest of source/build files, including non-ignored untracked source. This captures the existing modified library source and the intentional build-file packaging exclusions without altering the retained authoring resources. The recorded revision alone does not reproduce those modifications: distribute the matching source snapshot to the runner. This is a snapshot lock, not a claim that upstream HEAD is clean. Intentional dependency changes require reviewing the artifacts/source and regenerating the manifest with `-Update`.
 

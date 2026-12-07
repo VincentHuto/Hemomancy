@@ -1,7 +1,6 @@
 package com.vincenthuto.hemomancy.common.world.answer;
 
 import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.entity.mob.animal.VampireBatEntity;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
@@ -9,7 +8,9 @@ import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hemomancy.config.HemoConfigValues;
 import com.vincenthuto.hemomancy.config.HemoServerConfig;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
@@ -33,8 +34,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -47,9 +46,9 @@ import java.util.List;
 
 /**
  * The world's answer (core-loop Track 10): what reads the blood counted in {@link BloodSpilledLedger}. The Blood Moon
- * roll asks {@link #moonChanceTonight}; the Wills' director {@link #willMultiplier}; wet stains near a player draw a
- * vampire bat at night or underground ({@link #tickScavengers}); a strong chum pool draws a drowned
- * ({@link #drawHunter}); a dry stain fading over grass in a heavy region leaves stained sod ({@link #stainFaded}).
+ * roll asks {@link #moonChanceTonight}; the Wills' director {@link #willMultiplier}; wet blood pooled near a player
+ * draws a vampire bat at night or underground ({@link #tickScavengers}); a strong chum pool draws a drowned
+ * ({@link #drawHunter}); a dry floor pool fading over grass in a heavy region leaves stained sod ({@link #stainFaded}).
  * The numbers are {@link WorldAnswerRules}.
  */
 public final class WorldAnswer {
@@ -58,14 +57,14 @@ public final class WorldAnswer {
 
 	// ── Counting ──
 
-	/** A stain of {@code ml} laid at {@code cell}, by a player or a body. */
-	public static void stainLaid(ServerLevel level, BlockPos cell, double ml) {
-		BloodSpilledLedger.spill(level, cell, ml * WorldAnswerRules.STAIN_WEIGHT);
+	/** Blood of {@code ml} laid into a pool at {@code pos}, by a spill or a Projection. */
+	public static void poolLaid(ServerLevel level, BlockPos pos, double ml) {
+		BloodSpilledLedger.spill(level, pos, ml * WorldAnswerRules.STAIN_WEIGHT);
 	}
 
-	/** A stain face taken back up at {@code cell} by Absorption, or drunk by a scavenger: its blood leaves the count. */
-	public static void stainCleaned(ServerLevel level, BlockPos cell) {
-		BloodSpilledLedger.clean(level, cell, GroundRunRules.STAIN_ML * WorldAnswerRules.STAIN_WEIGHT);
+	/** Blood of {@code ml} taken out of a pool at {@code pos} (absorbed, drunk, washed or woken): it leaves the count. */
+	public static void poolTaken(ServerLevel level, BlockPos pos, double ml) {
+		BloodSpilledLedger.clean(level, pos, ml * WorldAnswerRules.STAIN_WEIGHT);
 	}
 
 	/** Chum poured at {@code pos}. */
@@ -133,17 +132,19 @@ public final class WorldAnswer {
 
 	// ── Scavengers ──
 
-	/** The wet stains within {@code radius} (and half that up and down) of {@code centre}. */
-	public static List<BlockPos> wetStains(Level level, BlockPos centre, int radius) {
-		List<BlockPos> found = new ArrayList<>();
-		int vertical = Math.max(2, radius / 2);
-		for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-radius, -vertical, -radius), centre.offset(radius, vertical, radius))) {
-			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof BloodStainBlock && state.getValue(BloodStainBlock.AGE) == GroundRunRules.WET) {
-				found.add(pos.immutable());
-			}
+	/** The wet pools anchored within {@code range} of {@code centre}. */
+	public static List<BloodPool> wetPools(Level level, Vec3 centre, double range) {
+		List<BloodPool> found = new ArrayList<>();
+		long now = level.getGameTime();
+		for (BloodPool pool : BloodPools.near(level, centre, range)) {
+			if (pool.age(now) == BloodPoolRules.Age.WET) found.add(pool);
 		}
 		return found;
+	}
+
+	/** The open cell in front of {@code pool}'s surface: where a scavenger drinks and what the sky sees. */
+	public static BlockPos poolCell(BloodPool pool) {
+		return BlockPos.containing(pool.anchor().relative(pool.facing(), 0.01D));
 	}
 
 	/** Whether the world sends scavengers and hunters at all: the server config, and never on Peaceful. */
@@ -161,20 +162,23 @@ public final class WorldAnswer {
 	}
 
 	/**
-	 * Wet stains near {@code centre} draw a vampire bat, at night or out of the sky's sight, more likely the heavier the
-	 * region; at most {@link WorldAnswerRules#SCAVENGER_CAP} near. Returns the bat, or null.
+	 * Wet blood pooled near {@code centre} ({@link WorldAnswerRules#SCAVENGER_WET_ML} or more) draws a vampire bat, at
+	 * night or out of the sky's sight, more likely the heavier the region; at most {@link WorldAnswerRules#SCAVENGER_CAP}
+	 * near. Returns the bat, or null.
 	 */
 	@Nullable
 	public static VampireBatEntity drawScavenger(ServerLevel level, BlockPos centre, RandomSource random) {
-		List<BlockPos> stains = wetStains(level, centre, WorldAnswerRules.SCAVENGER_RADIUS);
-		if (stains.size() < WorldAnswerRules.SCAVENGER_STAINS) return null;
-		BlockPos stain = stains.get(random.nextInt(stains.size()));
-		if (!level.isNight() && openToSky(level, stain)) return null;
+		Vec3 middle = Vec3.atCenterOf(centre);
+		float wetMl = BloodPools.wetMlNear(level, middle, WorldAnswerRules.SCAVENGER_RADIUS);
+		if (wetMl < WorldAnswerRules.SCAVENGER_WET_ML) return null;
+		List<BloodPool> pools = wetPools(level, middle, WorldAnswerRules.SCAVENGER_RADIUS);
+		BlockPos spot = poolCell(pools.get(random.nextInt(pools.size())));
+		if (!level.isNight() && openToSky(level, spot)) return null;
 		AABB near = new AABB(centre).inflate(WorldAnswerRules.SCAVENGER_RADIUS * 2.0D);
 		if (level.getEntitiesOfClass(VampireBatEntity.class, near, bat -> bat.isAlive() && !bat.isManifestedAggregate()).size()
 				>= WorldAnswerRules.SCAVENGER_CAP) return null;
-		if (random.nextDouble() >= WorldAnswerRules.scavengerChance(stains.size(), BloodSpilledLedger.band(level, centre))) return null;
-		BlockPos at = openAirNear(level, stain, random);
+		if (random.nextDouble() >= WorldAnswerRules.scavengerChance(wetMl, BloodSpilledLedger.band(level, centre))) return null;
+		BlockPos at = openAirNear(level, spot, random);
 		if (at == null) return null;
 		return EntityInit.vampire_bat.get().spawn(level, at, MobSpawnType.EVENT);
 	}
@@ -182,16 +186,16 @@ public final class WorldAnswer {
 	/**
 	 * Whether nothing solid stands over {@code pos}: the column's motion-blocking height is at or below it. Read from
 	 * the heightmap, which a block change updates at once, not from sky light, which the light engine settles later.
-	 * A ceiling of any kind (a roof, a cave, the Nether's) hides a stain from the sky.
+	 * A ceiling of any kind (a roof, a cave, the Nether's) hides a pool from the sky.
 	 */
 	public static boolean openToSky(Level level, BlockPos pos) {
 		return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY();
 	}
 
 	@Nullable
-	private static BlockPos openAirNear(ServerLevel level, BlockPos stain, RandomSource random) {
+	private static BlockPos openAirNear(ServerLevel level, BlockPos spot, RandomSource random) {
 		for (int attempt = 0; attempt < 12; attempt++) {
-			BlockPos pos = stain.offset(random.nextInt(9) - 4, 2 + random.nextInt(4), random.nextInt(9) - 4);
+			BlockPos pos = spot.offset(random.nextInt(9) - 4, 2 + random.nextInt(4), random.nextInt(9) - 4);
 			if (level.isLoaded(pos) && level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).isAir()
 					&& level.getFluidState(pos).isEmpty()) return pos;
 		}
@@ -290,13 +294,14 @@ public final class WorldAnswer {
 	// ── The ground remembers ──
 
 	/**
-	 * A stain at {@code cell} has worn away. If it lay on the floor over grass in a heavy region, the grass under it
-	 * may turn to stained sod; it turns back when the region quiets ({@code StainedSodBlock}). Returns whether it did.
+	 * {@code pool} has dried and worn away ({@code BloodPools.sweep}). If it lay on the floor over grass in a heavy region
+	 * and held {@link WorldAnswerRules#SOD_MIN_ML} or more, the grass under it may turn to stained sod; it turns back when
+	 * the region quiets ({@code StainedSodBlock}). Returns whether it did.
 	 */
-	public static boolean stainFaded(ServerLevel level, BlockPos cell, BlockState stain, float roll) {
+	public static boolean stainFaded(ServerLevel level, BloodPool pool, float roll) {
 		if (!HemoConfigValues.get(HemoServerConfig.WORLD_ANSWER_GROUND_REMEMBERS, true)) return false;
-		if (!MultifaceBlock.hasFace(stain, Direction.DOWN)) return false;
-		BlockPos ground = cell.below();
+		if (pool.facing() != Direction.UP || pool.amount() < WorldAnswerRules.SOD_MIN_ML) return false;
+		BlockPos ground = BlockPos.containing(pool.anchor().relative(Direction.DOWN, 0.01D));
 		if (!level.getBlockState(ground).is(Blocks.GRASS_BLOCK)) return false;
 		if (BloodSpilledLedger.band(level, ground) < WorldAnswerRules.SOD_BAND || roll >= WorldAnswerRules.SOD_CHANCE) return false;
 		level.setBlockAndUpdate(ground, BlockInit.stained_sod.get().defaultBlockState());

@@ -112,6 +112,10 @@ public class ShaderInit {
 	public static ShaderHolder BLOOD_POOL = new ShaderHolder(Hemomancy.rloc("world/blood_pool"),
 			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "PoolSeed", "Ragged", "Square");
 
+	/** Spilled blood lying on a floor, wall or ceiling: wet, tacky or a dry crust, by the pool's age (ground blood). */
+	public static ShaderHolder GROUND_BLOOD = new ShaderHolder(Hemomancy.rloc("world/ground_blood"),
+			DefaultVertexFormat.NEW_ENTITY, "HemoTime", "ViewUp");
+
 	/** Annetta's spilled infected blood: the blood pool's surface with ichor veins through it and a ragged splash edge. */
 	public static ShaderHolder INFECTED_POOL = new ShaderHolder(Hemomancy.rloc("world/infected_pool"),
 			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "PoolSeed");
@@ -305,6 +309,7 @@ public class ShaderInit {
         registerShader(event, MYCELIAL_CRUCIBLE_BASIN.createInstance(provider));
         registerShader(event, BLOOD_POOL.createInstance(provider));
         registerShader(event, INFECTED_POOL.createInstance(provider));
+        registerShader(event, GROUND_BLOOD.createInstance(provider));
         registerShader(event, LATENT_INFECTION_SKIN.createInstance(provider));
         registerShader(event, CARDINAL_FLOOR_MEMBRANE.createInstance(provider));
         registerShader(event, ENGRAM_SIGIL.createInstance(provider));

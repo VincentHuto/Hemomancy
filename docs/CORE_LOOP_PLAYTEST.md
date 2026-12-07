@@ -383,8 +383,8 @@ Brand at D5; Second Strand at D6).
 
 ### Known limits
 
-- A lash is the only strand a memory holds. The jet, spray and plant kits and the stain run stay in code that only
-  tests reach, while blood on the ground is explored later (CQ-25).
+- A lash is the only strand a memory holds. The jet, spray, plant and brand kits and the stain run were retired on
+  2026-12-06 for ground blood ([GROUND_BLOOD.md](GROUND_BLOOD.md)).
 - In first person an empty off hand draws no arm, so a twin from an empty off hand leaves the lower screen edge.
 - Infusion inputs and Blood Structure frames are still claimed by a lash (CL-4).
 - A watcher's client reads the caster's unsynced skills for reach and claims (CQ-56); see sitting 13.
@@ -396,11 +396,15 @@ Brand at D5; Second Strand at D6).
 
 ### Stills
 
-`groundNetworkReviewClient` (dir `build/ground-network-client-review`, user `GroundReview`, 22 shots): stains at three
-ages, a dormant and a lit route, run functions, Lux traces, a living vein, a pouring basin, the feeder, Blood Eclipse
+`groundNetworkReviewClient` (dir `build/ground-network-client-review`, user `GroundReview`, 22 shots): blood pools at three
+ages (stains until 2026-12-06), a dormant and a lit route, run functions, Lux traces, a living vein, a pouring basin, the feeder, Blood Eclipse
 snuffing, a hot run burning furnaces, the field of dark from outside and inside, two Earthen Veins joined by a living
 vein with "125 mB", and a gouge holding water. `jeiReviewClient -PjeiReviewOnly=gouge_catalyst -PjeiReviewPages=6`
-(dir `build/jei-client-review`, user `JeiReview`) shows the Gouge Catalysts pages.
+(dir `build/jei-client-review`, user `JeiReview`) shows the Gouge Catalysts pages. `groundBloodReviewClient` (dir
+`build/ground-blood-review-client`, user `GroundBlood`, 17 stills) shows pools on floor, wall and ceiling, across an
+edge and a missing block, the three ages, the formerly bloodless kinds' blood and a kill, and since stage 2 woken
+Flammeus blood (flame on a floor, a wall and a ceiling, a spurt, a burst with orbs, a clinging body) and the recoil
+([GROUND_BLOOD.md](GROUND_BLOOD.md)).
 
 ### Fixture
 
@@ -408,7 +412,8 @@ vein with "125 mB", and a gouge holding water. `jeiReviewClient -PjeiReviewOnly=
 
 ### Try, in order
 
-1. Plain Projection at the floor with nothing selected: a wet stain (4 mL). Watch it dry; pour water beside it.
+1. Plain Projection at the floor, then a wall, with nothing selected: it pours 4 mL every 4 ticks into a growing pool.
+   Watch it go tacky and dry; pour water onto it. Hold Absorption on it: it draws the pool back up.
 2. Learn `vascular_dowsing`; sweep Projection along a floor and up a wall: a gouge. Project into it (15 mL): it lights.
 3. Pulse it with a catalyst in the off hand: glowstone (light), coal (hot: a furnace beside it burns while it holds),
    a compass (point), packed ice (cold), an iron ingot (pull), bone meal (feed), an ink sac (dark). Check JEI's Gouge
@@ -425,7 +430,10 @@ vein with "125 mB", and a gouge holding water. `jeiReviewClient -PjeiReviewOnly=
 
 ### Feel and balance questions
 
-- Stains: clutter or answer? (`GroundRunRules` stain numbers; kill stain 35%, `KILL_STAIN_CHANCE`)
+- Pools: clutter or answer? (`BloodPoolRules`, `SpillRules`; GB-1 to GB-4 in `OPEN_QUESTIONS.md`)
+- Waking: lean toward Flammeus and fight on your own blood. Too rare, too common, too strong? Does the drawn flame read
+  as the pool burning? (`SympathyRules`, `FlammeusWakingRules`; GB-6 to GB-8; stills `flame-*`, `spurt`, `burst`,
+  `cling`, `recoil` in `groundBloodReviewClient`)
 - The pulse's price and shimmer; trace density and life. (`GroundRunRules.PULSE_ML` 15; `LuxTraceShaping`)
 - A catalyst feeder keeps a run working with no blood after the first pulse. Ruled 2026-11-13 (CQ-7): it will spend
   blood each time it feeds. Not built yet. (`CatalystFeederBlock`)
@@ -468,7 +476,7 @@ tank or Venous Basin instead.
 
 ### Try, in order
 
-1. Gourd seeds on plain soil: no growth, and bone meal refuses. Put a wet stain beside the stem: it grows slowly.
+1. Gourd seeds on plain soil: no growth, and bone meal refuses. Pour a wet pool beside the stem with plain Projection: it grows slowly.
 2. A `planting_basin` filled by Projection with wheat in it, and one dry beside it: compare.
 3. Scab spikes under a filled basin over farmland: drops feed the soil; over bare stone, floor spikes rise.
 4. A `mycelial_lantern` (the cloche) with seeds in its culture slot.
@@ -647,20 +655,20 @@ Armature (a bowl, the boots worn, 250 mL in the tank).
 ### Stills
 
 `dailyLoopReviewClient` (dir `build/daily-loop-client-review`, user `DailyLoopReview`, 11 shots): the barometer and
-clock quiet, seething and under a Blood Moon; stained sod; a vampire bat drinking stains; a steak's meal line; Well
+clock quiet, seething and under a Blood Moon; stained sod; a vampire bat drinking wet pools; a steak's meal line; Well
 Rested.
 
 ### Fixture
 
 `/hemo bloodmoon summon` and `/hemo bloodmoon cancel`; `/hemo will ambush ...` for a Will. No fixture for regional
-pressure: spill blood (stains, kills) in one place.
+pressure: spill blood (pools, kills) in one place.
 
 ### Try, in order
 
 1. Eat a steak: +48 mL. Starve: no regeneration. Sleep a full night: Well Rested.
-2. Make a mess in one region (many stains and kills) and read a `humoral_barometer` and an `ossuary_clock` there.
+2. Make a mess in one region (many pools and kills) and read a `humoral_barometer` and an `ossuary_clock` there.
 3. Hang `suspended_vivianite` and watch the count fall faster.
-4. Wait for night near wet stains underground: a vampire bat comes to drink.
+4. Wait for night near 12 mL or more of wet pooled blood underground: a vampire bat comes to drink.
 5. `/hemo bloodmoon summon` to see the moon; cancel it.
 
 ### Feel and balance questions
@@ -707,8 +715,9 @@ No fixture. Start a fresh world for this one, so pages and firsts are unread: `/
 1. Open the Liber Sanguinium at each Degree: which pages appear.
 2. Do one act per first (a first Shaping, scraped clot, a meal, a dissolved catalyst, a leash, a lit run, a crack, a
    cling, a ring, a drip, a basin harvest, a chum catch, In Glass, a study, a strike, a full night, Carrion, a twin, a
-   stain run, a binding brand, a field of dark, a carried crossing, a stoked furnace). Watch the toasts and the
-   advancement tab. The stain run (Along the Red) cannot be earned since 2026-11-12: no memory plants a strand.
+   binding brand, a field of dark, a carried crossing, a stoked furnace). Watch the toasts and the
+   advancement tab. Along the Red is earned the first time blood you spilled wakes for you (lean toward Flammeus, the
+   one ladder built; `/hemo temper flammeus <value>` sets the alignment).
 3. Learn a memory with `/hemo manipulations add`: its school's pages open in both chapters.
 4. Visit a Hermit's temple and a Harbinger Outpost: talk to the Hermit, Vicar, Alchemist, Mnemonist and Artificer; ask a
    lesson's question; its Liber pages open. From the fourth Degree visit the Vein-Mason at Mason's Respite.
@@ -718,7 +727,7 @@ No fixture. Start a fresh world for this one, so pages and firsts are unread: `/
 - The pace of the Liber's reveal, and the older pages' Degree floors. (CQ-46, kept 2026-11-13;
   `LiberKnowledgeHelper.unlockOlderForDegree`)
 - 27 firsts in one tab: too many, wrong parents? Brought On and Carried by the Vein wear the goal frame since
-  2026-11-14 (CN-6). Along the Red cannot be earned (CQ-45 is open). (`data/hemomancy/advancement/hemomancy/<id>.json`)
+  2026-11-14 (CN-6). Along the Red keeps the task frame and is earned at the first wake (CQ-45 closed 2026-12-06). (`data/hemomancy/advancement/hemomancy/<id>.json`)
 - The school pages without prices. (CQ-47, kept 2026-11-13;
   `data/hemomancy/books/libersanguinium/manipulations/pages/`)
 - Carried by the Vein granted on payment, not arrival. (CQ-49; `EarthenVeinTravelManager.project`)
@@ -794,8 +803,8 @@ one Gradle process at a time.
 
 ### Stills
 
-`visualFixesReviewClient` (dir `build/visual-fixes-client-review`, user `VisualFixes`, 20 shots): stains as splashes in
-three ages on floor and wall; the cleats beside plain boots and worn; the planted Staff with five rings and none; the
+`visualFixesReviewClient` (dir `build/visual-fixes-client-review`, user `VisualFixes`, 20 shots): blood pools in
+three ages on floor and wall (stains until 2026-12-06); the cleats beside plain boots and worn; the planted Staff with five rings and none; the
 stalled Scriptorium's pip and hover line; the refused and claimed reticle; Pyretic Forge on raw iron and ingots; the
 Tendon Line cord from the side and in first person, slack and hauled.
 
@@ -805,7 +814,7 @@ Tendon Line cord from the side and in first person, slack and hauled.
 
 ### Try, in order
 
-1. Leave stains to dry on floor and wall.
+1. Leave pools to dry on floor and wall.
 2. Wear the cleats; look at yourself in third person.
 3. Plant the Staff in a rite.
 4. Walk away from a sutured machine and hover its bar.
@@ -818,7 +827,7 @@ Tendon Line cord from the side and in first person, slack and hauled.
 - Pyretic Forge without the outpouring, a forge at 0.45 sunk under the items. (CQ-58; `PyreticForgeShaping`)
 - The FORGE cue now shrinks below radius 1 for every sender: a Will's attached forge (0.7) and the brazier bowl's (0.8)
   were never seen in a review client. Do they still read? (P11 verifier; `ThermalGeometry`, `EntityCasts`)
-- The stain splashes and their ages. (CQ-59; `tools/model_export/ground_network.py` `STAIN_ALPHA`)
+- The pools' look and their ages. (GB-3; `BloodPoolRenderer`, `shaders/core/world/ground_blood.fsh`)
 - The worn cleats' look. (CQ-60; `HematicCleatsModel`, `living_land_sprites.py`)
 - The planted Staff's bands and the stall reason. (CQ-61; `LivingStaffRingModel.withRings`, `ReservoirReadout.Link`)
 - The Tendon cord's width and sag. (`TendonLineRenderer`)
@@ -1028,7 +1037,8 @@ five-block drop and a pond.
 
 - The slab and the heave were seen from a second client in closing pass C7 (sitting 13); the tide was not staged there.
 - A slab or tide raised within half a second of another Sculpting's pulse rises late (BM-86).
-- In first person the cloud's thread leaves a little below the Staff's head (BM-88).
+- In first person the cloud's thread, the slab's stream and the heave's cord skip their first four tenths
+  (`AnimusMovesetLookRules.FIRST_PERSON_SKIP`), so they hang clear of the Staff's head and never wall off the view.
 - The condensed cloud, the heave and the slab's fall and burst make no sound of their own.
 
 ---
@@ -1184,7 +1194,7 @@ ceiling and a drop.
 
 ### Known limits
 
-- In first person the flick forges its needle a little below the Staff's head (BM-88).
+- In first person the flick forges its needle inside the crook's ring (measured on 2026-12-05).
 - From the side camera the Retort's collar is seen from behind; the raised Retort and the Recoil were seen from a second client in closing pass C7 (sitting 13).
 
 ---
@@ -1244,8 +1254,7 @@ knot of husks, a walking zombie, a skeleton and a pillar to run past.
 ### Known limits
 
 - The sheath, the signal run and the Current's web were seen from a second client in closing pass C7 (sitting 13); the Command's strings were not staged there.
-- The ordered ground's sprig was not seen in first person, and a stray bolt sometimes leaves the caster in the
-  Command's stills (BM-93).
+- The ordered ground's sprig was not seen in first person.
 - The Living Crossbow with the sheath and the run is staged since closing pass C6 (`-PmovesetOnly=ductilis-form`).
 
 ---

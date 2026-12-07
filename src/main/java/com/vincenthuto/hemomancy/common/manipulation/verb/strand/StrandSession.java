@@ -1,8 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.verb.strand;
 
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +18,7 @@ public final class StrandSession {
 	/** The off hand pours a twin of this strand (Second Strand, CL-27); fixed when the strand opens. */
 	final boolean twin;
 	/** The caster's strand skills when it opened (StrandSkills reads what each level is worth). */
-	final int longStrand, tautLine, whipcrack, deepBrand;
+	final int longStrand, tautLine, whipcrack;
 	/** What the last paid pulse could carry: 1, or less when it ran dry of Temper. */
 	float strength = 1.0F;
 	/** Entity id to the game time of the strand's last hit on it. */
@@ -48,18 +46,11 @@ public final class StrandSession {
 	final java.util.Set<Integer> pierced = new java.util.HashSet<>();
 	/** The twin lash, from the off hand: it trails the lead. */
 	final LashRules.State twinLash = new LashRules.State(false);
-	final JetRules.State jet = new JetRules.State();
-	final BrandRules.State brand = new BrandRules.State();
-	BlockPos plantPos;
-	Vec3 plantPoint;
-	/** The wet stain cell the plant sank into, or null: a plant there runs along the stain instead of ringing. */
-	BlockPos plantStain;
-	int sunkPulses;
 	/** Game times before which the held strand's loop and the lash's swish are not laid again (Sound S3/S4). */
 	long nextLoopSound, nextSwishSound;
 
 	StrandSession(StrandSculpting sculpting, BloodManipulation manipulation, long opened, boolean leftArm, boolean twin,
-			int longStrand, int tautLine, int whipcrack, int deepBrand) {
+			int longStrand, int tautLine, int whipcrack) {
 		this.sculpting = sculpting;
 		this.manipulation = manipulation;
 		this.opened = opened;
@@ -68,7 +59,6 @@ public final class StrandSession {
 		this.longStrand = longStrand;
 		this.tautLine = tautLine;
 		this.whipcrack = whipcrack;
-		this.deepBrand = deepBrand;
 	}
 
 	public boolean twin() {
@@ -77,11 +67,6 @@ public final class StrandSession {
 
 	public LashRules.State twinLash() {
 		return twinLash;
-	}
-
-	/** Ticks a brand takes to set on this strand. */
-	public int brandSetTicks() {
-		return StrandSkills.brandSetTicks(deepBrand);
 	}
 
 	public StrandForm form() {
@@ -94,22 +79,6 @@ public final class StrandSession {
 
 	public float strength() {
 		return strength;
-	}
-
-	public double jetPressure() {
-		return jet.pressure;
-	}
-
-	public double brandProgress() {
-		return BrandRules.progress(brand, brandSetTicks());
-	}
-
-	public int sunkPulses() {
-		return sunkPulses;
-	}
-
-	public Vec3 plantPoint() {
-		return plantPoint;
 	}
 
 	public LashRules.State lash() {

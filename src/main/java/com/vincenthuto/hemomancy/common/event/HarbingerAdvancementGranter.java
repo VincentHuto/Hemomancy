@@ -252,7 +252,7 @@ public final class HarbingerAdvancementGranter {
 	public static final ResourceLocation ADV_CARRION_DRAWN = Hemomancy.rloc("hemomancy/carrion_drawn");
 	/** A paid pulse of a strand poured with its twin from the off hand (round two P5). */
 	public static final ResourceLocation ADV_TWIN_STRAND = Hemomancy.rloc("hemomancy/twin_strand");
-	/** A plant sunk into a wet stain set off so it runs along the stain (round two P5). */
+	/** Along the Red: spilled blood woke for the player for the first time (ground blood, stage 2 grants it). */
 	public static final ResourceLocation ADV_STAIN_RUN = Hemomancy.rloc("hemomancy/stain_run");
 	/** A creature held in Blood Binding taking the binder's brand (round two P5). */
 	public static final ResourceLocation ADV_BOUND_AND_BRANDED = Hemomancy.rloc("hemomancy/bound_and_branded");

@@ -4,11 +4,6 @@ import com.vincenthuto.hemomancy.client.player.LashCamera;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbChannel;
-import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
-import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
-import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargeting;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.JetRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.LashProfile;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.LashRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandCue;
@@ -31,7 +26,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Deque;
-import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -64,8 +58,6 @@ public final class StrandClientState {
 		public StrandCue.Decoded cue;
 		/** The strand's length, as the server worked it out (the verb's reach on the hand or Staff, by the form). */
 		public double length;
-		/** The plant's point, from the cue. */
-		public Vec3 point;
 		public long expires;
 		/** The game time it was let go, or -1 while it is out. */
 		public long released = -1;
@@ -76,9 +68,7 @@ public final class StrandClientState {
 		public float aimYaw, aimPitch;
 		/** Ticks this copy of the lash has been out of the orb. */
 		int outTicks;
-		public final JetRules.State jet = new JetRules.State();
-		public final BrandRules.State brand = new BrandRules.State();
-		/** Where the strand ends this tick and last (a jet's or brand's contact, a spray's reach). */
+		/** Where the strand ends this tick and last: the lash's tip. */
 		public Vec3 end, endPrevious;
 		/** The tip's recent positions, newest first: the lash's swish. */
 		public final Deque<Vec3> trail = new ArrayDeque<>();
@@ -87,7 +77,6 @@ public final class StrandClientState {
 		/** The lash's last turn rate in degrees a tick and its stroke direction, for the first-person arm. */
 		public double turnRate;
 		public boolean reversed;
-		public boolean onCreature;
 
 		Strand(int entityId) {
 			this.entityId = entityId;
@@ -129,7 +118,6 @@ public final class StrandClientState {
 		strand.cue = cue;
 		if (cue.form() == StrandForm.LASH) adoptPhase(level, strand);
 		strand.length = Math.max(1.0D, packet.radius());
-		strand.point = cue.form() == StrandForm.PLANT ? packet.to() : null;
 		strand.expires = now + packet.ticks();
 	}
 
@@ -220,21 +208,7 @@ public final class StrandClientState {
 		Vec3 eye = caster.getEyePosition(), look = caster.getLookAngle();
 		Vec3 hand = StrandCue.hand(eye, look, caster.getYRot(), strand.cue.leftArm());
 		strand.endPrevious = strand.end;
-		switch (strand.form()) {
-			case LASH -> lash(level, caster, strand, eye, look, hand, now);
-			case JET, BRAND -> {
-				VerbTarget target = VerbTargeting.pick(level, caster, strand.length,
-						EnumSet.of(VerbTargetKind.CREATURE, VerbTargetKind.BLOCK, VerbTargetKind.AIR)).orElse(null);
-				int id = target instanceof VerbTarget.Creature creature ? creature.living().getId() : -1;
-				strand.onCreature = id >= 0;
-				strand.end = target == null ? eye.add(look.scale(strand.length)) : target instanceof VerbTarget.Creature creature
-						? creature.living().getBoundingBox().getCenter() : target.point();
-				if (strand.form() == StrandForm.JET) JetRules.tick(strand.jet, id, StrandSkills.quicken(strand.cue.skill()));
-				else BrandRules.tick(strand.brand, id, StrandSkills.brandSetTicks(strand.cue.skill()));
-			}
-			case SPRAY -> strand.end = clip(level, caster, eye, eye.add(look.scale(strand.length)));
-			case PLANT -> strand.end = strand.point;
-		}
+		lash(level, caster, strand, eye, look, hand, now);
 		if (strand.endPrevious == null) strand.endPrevious = strand.end;
 	}
 

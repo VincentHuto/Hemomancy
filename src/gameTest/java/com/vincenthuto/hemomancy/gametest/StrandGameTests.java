@@ -983,8 +983,8 @@ public final class StrandGameTests {
 	}
 
 	/**
-	 * No tap without the Staff in the weapon grip (a bare hand, a cell hand and the open grip are refused), without a
-	 * lash, or while a channel is held; a refused tap is free.
+	 * No tap without the Staff in the weapon grip (a bare hand, a cell hand and the open grip are refused), or while a
+	 * channel is held; a refused tap is free.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 40)
 	public static void aTapNeedsTheToolALashAndAFreeHand(GameTestHelper helper) {
@@ -1004,9 +1004,6 @@ public final class StrandGameTests {
 			player.startUsingItem(InteractionHand.MAIN_HAND);
 			helper.assertTrue(!StrandService.tap(player), "a channelling hand tapped");
 			player.stopUsingItem();
-			prepare(player, jetMemory(), 4_000.0D);
-			holdStaff(player);
-			helper.assertTrue(!StrandService.tap(player), "a jet tapped");
 			helper.assertTrue(blood(player) == 4_000.0D, "a refused tap cost blood");
 			prepare(player, "blood_lash", 5.0D);
 			helper.assertTrue(!StrandService.tap(player), "a tap went out on less blood than it costs");
@@ -1132,31 +1129,14 @@ public final class StrandGameTests {
 		helper.getLevel().setBlock(trail, BlockInit.smouldering_ash_trail.get().defaultBlockState(), 3);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
-			prepare(player, plantMemory(), 2_000.0D);
+			prepare(player, "searing_lash", 2_000.0D);
 			aim(player, feet(helper, 10.5D, 12.5D), Vec3.atBottomCenterOf(trail));
 			helper.assertTrue(SculptingDispatcher.currentClaim(player, Verb.PROJECT).isEmpty(),
-					"the plant claims an unlit ash trail the ground network takes");
+					"the lash claims an unlit ash trail the ground network takes");
 			project(player);
 			helper.assertTrue(!StrandService.isOpen(player), "a strand opened on a ground mark that takes blood");
 			helper.assertTrue(helper.getLevel().getBlockState(trail).is(BlockInit.active_smouldering_ash_trail.get()),
 					"the ash trail did not light under the strand manipulation: " + helper.getLevel().getBlockState(trail));
-		}
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void aJetSnapAtNothingIsRefusedForFree(GameTestHelper helper) {
-		clear(helper);
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			prepare(player, jetMemory(), 2_000.0D);
-			face(player, feet(helper, 10.5D, 12.5D), 180.0F, -30.0F);
-			project(player);
-			helper.assertTrue(StrandService.isOpen(player), "the jet did not open at open air");
-			double before = blood(player);
-			helper.assertTrue(!StrandService.snap(player), "a jet snap at open air did something");
-			helper.assertTrue(blood(player) == before, "a jet snap at nothing cost " + (before - blood(player)) + " mL");
-			SculptingSessions.end(player, true);
 		}
 		helper.succeed();
 	}
@@ -1202,67 +1182,6 @@ public final class StrandGameTests {
 					"the Will was not banished ahead of the strand");
 		} finally {
 			will.discard();
-		}
-		helper.succeed();
-	}
-
-	// ── The other forms ──
-
-	@GameTest(template = EMPTY, timeoutTicks = 100)
-	public static void aHeldJetBuildsPressureAndPierces(GameTestHelper helper) {
-		clear(helper);
-		CapturedPlayer captured = CapturedPlayer.create(helper);
-		ServerPlayer player = captured.player;
-		prepare(player, jetMemory(), 4_000.0D);
-		Vec3 stand = feet(helper, 10.5D, 12.5D);
-		Husk first = dummy(helper, feet(helper, 10.5D, 9.5D), 300.0D);
-		Husk behind = dummy(helper, feet(helper, 10.5D, 6.5D), 300.0D);
-		float[] behindAt20 = {0};
-		int[] tick = {0};
-		helper.onEachTick(() -> {
-			int t = tick[0]++;
-			if (t >= 70) return;
-			aim(player, stand, first.getBoundingBox().getCenter());
-			project(player);
-			if (t == 20) behindAt20[0] = behind.getHealth();
-		});
-		helper.runAtTickTime(75, () -> {
-			try {
-				helper.assertTrue(first.getHealth() < 300.0F, "the jet never hurt the creature it was held on");
-				helper.assertTrue(behindAt20[0] == 300.0F, "the jet pierced before its pressure built");
-				helper.assertTrue(behind.getHealth() < 300.0F, "a full jet never pierced to the creature behind");
-				helper.assertTrue(SchoolStates.has(first, SchoolState.ILLUMINATED), "a full jet laid no Illuminated");
-			} finally {
-				SculptingSessions.end(player, true);
-				first.discard();
-				behind.discard();
-				captured.close();
-			}
-			helper.succeed();
-		});
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void aSprayLaysItsStateOnTheCrowdInItsCone(GameTestHelper helper) {
-		clear(helper);
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			prepare(player, sprayMemory(), 4_000.0D);
-			Vec3 stand = feet(helper, 10.5D, 10.5D);
-			face(player, stand, 180.0F, 15.0F);
-			List<Husk> crowd = List.of(dummy(helper, feet(helper, 10.5D, 8.2D), 300.0D),
-					dummy(helper, feet(helper, 9.4D, 8.4D), 300.0D), dummy(helper, feet(helper, 11.6D, 8.4D), 300.0D));
-			Husk outside = dummy(helper, feet(helper, 10.5D, 13.0D), 300.0D);
-			project(player);
-			helper.assertTrue(StrandService.isOpen(player), "the spray did not open");
-			for (Husk husk : crowd) {
-				helper.assertTrue(SchoolStates.has(husk, SchoolState.DISRUPTED), "a husk in the cone was not Disrupted");
-				helper.assertTrue(husk.getHealth() < 300.0F, "a husk in the cone took no hit");
-			}
-			helper.assertTrue(!SchoolStates.has(outside, SchoolState.DISRUPTED), "the spray reached behind the player");
-			SculptingSessions.end(player, true);
-			crowd.forEach(Husk::discard);
-			outside.discard();
 		}
 		helper.succeed();
 	}
@@ -1391,66 +1310,6 @@ public final class StrandGameTests {
 			helper.assertTrue(com.vincenthuto.hemomancy.common.world.ground.DarkFields.carried(player) == null, "a dome opened on a station");
 		}
 		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 80)
-	public static void aPlantEruptsWhenLetGo(GameTestHelper helper) {
-		clear(helper);
-		CapturedPlayer captured = CapturedPlayer.create(helper).joinLevel();
-		ServerPlayer player = captured.player;
-		prepare(player, plantMemory(), 4_000.0D);
-		Vec3 stand = feet(helper, 10.5D, 12.5D);
-		BlockPos ground = at(helper, 10, 0, 9);
-		Husk husk = dummy(helper, feet(helper, 11.5D, 9.5D), 300.0D);
-		int[] tick = {0};
-		helper.onEachTick(() -> {
-			int t = tick[0]++;
-			if (t < 25) {
-				aim(player, stand, Vec3.atCenterOf(ground).add(0, 0.5D, 0));
-				project(player);
-			} else if (t == 25) {
-				helper.assertTrue(StrandService.isOpen(player), "the plant did not open on the ground");
-				helper.assertTrue(husk.getHealth() == 300.0F, "the plant hurt before it erupted");
-				SculptingSessions.end(player, true);
-			}
-		});
-		helper.runAtTickTime(25 + com.vincenthuto.hemomancy.common.manipulation.verb.strand.PlantRules.ERUPTION_DELAY + 5, () -> {
-			try {
-				helper.assertTrue(husk.getHealth() < 300.0F, "the plant never erupted under the husk");
-				helper.assertTrue(SchoolStates.has(husk, SchoolState.RIME), "Glacial Grasp's eruption laid no Rime");
-			} finally {
-				husk.discard();
-				captured.close();
-			}
-			helper.succeed();
-		});
-	}
-
-	/**
-	 * The memory the brand kit is lent to for these cases. No memory holds a brand strand of its own since the held
-	 * forms that only repeated their R cast were cut (2026-11-12); the kit stays, for a manipulation that earns it. The
-	 * loan is to a Mortem memory with no strand, made once and left for the suite, so cases running together share it.
-	 */
-	private static String brandMemory() {
-		BloodManipulation memory = ManipulationInit.getByName("exsanguinate");
-		if (memory.getSculpting(Verb.PROJECT).isEmpty()) {
-			var brand = com.vincenthuto.hemomancy.common.manipulation.verb.strand.Strands.brand(20.0D, 1.0F);
-			memory.setProjectionSculpting(() -> brand);
-		}
-		return "exsanguinate";
-	}
-
-	/**
-	 * The memory the plant kit's own cases run on: lent to a Congeatio memory with no held form, as {@link #brandMemory}
-	 * is. Glacial Grasp held a plant until it became a hand of ice (2026-11-12).
-	 */
-	private static String plantMemory() {
-		BloodManipulation memory = ManipulationInit.getByName("cryogenic_pulse");
-		if (memory.getSculpting(Verb.PROJECT).isEmpty()) {
-			var plant = com.vincenthuto.hemomancy.common.manipulation.verb.strand.Strands.plant(20.0D, 1.0F);
-			memory.setProjectionSculpting(() -> plant);
-		}
-		return "cryogenic_pulse";
 	}
 
 	// ── Cruor Javelin: drawn, then thrown ──
@@ -1818,30 +1677,6 @@ public final class StrandGameTests {
 		});
 	}
 
-	/**
-	 * The jet kit's own cases run on a Lux memory with no held form of its own, as {@link #plantMemory} does for the plant.
-	 * Lumen Suture since the moveset's stage 3: Radiant Wake is Lux's movement now, and a memory with a kit is held from
-	 * the Staff, never through the Projection chain a lent jet answers.
-	 */
-	private static String jetMemory() {
-		BloodManipulation memory = ManipulationInit.getByName("lumen_suture");
-		if (memory.getSculpting(Verb.PROJECT).isEmpty()) {
-			var jet = com.vincenthuto.hemomancy.common.manipulation.verb.strand.Strands.jet(20.0D, 1.0F);
-			memory.setProjectionSculpting(() -> jet);
-		}
-		return "lumen_suture";
-	}
-
-	/** The spray kit's own cases run on a Ductilis memory with no held form of its own. */
-	private static String sprayMemory() {
-		BloodManipulation memory = ManipulationInit.getByName("activation_potential");
-		if (memory.getSculpting(Verb.PROJECT).isEmpty()) {
-			var spray = com.vincenthuto.hemomancy.common.manipulation.verb.strand.Strands.spray(20.0D, 1.0F);
-			memory.setProjectionSculpting(() -> spray);
-		}
-		return "activation_potential";
-	}
-
 	// ── Hematic Flare: a searchlight ──
 
 	/** The beam Illuminates and outlines what it crosses without wounding it, and turns with the caster. */
@@ -2194,50 +2029,35 @@ public final class StrandGameTests {
 		helper.succeed();
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 60)
-	public static void aBrandMarksACreatureThatAbsorptionDrawsFromAtRange(GameTestHelper helper) {
+	/** A brand (laid as Blood Binding lays it) lets Absorption reach its creature past plain reach, ahead of a nearer one. */
+	@GameTest(template = EMPTY, timeoutTicks = 40)
+	public static void aBrandLetsAbsorptionDrawFromAtRange(GameTestHelper helper) {
 		clear(helper);
-		CapturedPlayer captured = CapturedPlayer.create(helper);
-		ServerPlayer player = captured.player;
-		prepare(player, brandMemory(), 4_000.0D);
-		Vec3 stand = feet(helper, 10.5D, 12.5D);
 		Pig branded = still(helper, EntityType.PIG, feet(helper, 10.5D, 9.5D));
-		int[] tick = {0};
-		helper.onEachTick(() -> {
-			if (tick[0]++ >= BrandRulesHolder.SET + 4) return;
-			aim(player, stand, branded.getBoundingBox().getCenter());
-			project(player);
-		});
-		helper.runAtTickTime(BrandRulesHolder.SET + 8, () -> {
-			Pig near = null;
-			try {
-				StrandBrand brand = StrandService.brandFor(branded, player.getUUID());
-				helper.assertTrue(brand != null && brand.school() == EnumBloodTemper.MORTEM, "the brand did not take");
-				helper.assertTrue(SchoolStates.has(branded, SchoolState.NECROSIS), "the brand laid no Necrosis");
-				SculptingSessions.end(player, true);
-				// Step back past plain reach, with an unmarked pig close by: the brand is still drawn first.
-				Vec3 far = feet(helper, 10.5D, 9.5D + 9.0D);
-				player.setPos(far.x, far.y, far.z);
-				near = still(helper, EntityType.PIG, feet(helper, 10.5D, 9.5D + 7.5D));
-				double reach = com.vincenthuto.hemomancy.common.manipulation.verb.VerbReach.of(player, Verb.ABSORB);
-				helper.assertTrue(player.distanceTo(branded) > reach, "the fixture stands within plain reach");
-				LivingEntity drawn = BloodAbsorptionItem.findBareAbsorptionTarget(player, reach).orElse(null);
-				helper.assertTrue(drawn == branded, "Absorption chose " + drawn + " over the branded pig");
-				float before = branded.getHealth();
-				helper.assertTrue(BloodAbsorptionItem.absorbFromTarget(helper.getLevel(), player, branded, 1.0D) > 0.0D
-						&& branded.getHealth() < before, "the branded pig could not be drawn at range");
-			} finally {
-				branded.discard();
-				if (near != null) near.discard();
-				captured.close();
-			}
-			helper.succeed();
-		});
-	}
-
-	/** The brand's hold time, readable in an annotation-free way. */
-	private static final class BrandRulesHolder {
-		static final int SET = com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules.SET_TICKS;
+		Pig near = null;
+		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
+			ServerPlayer player = captured.player;
+			prepare(player, "searing_lash", 4_000.0D);
+			aim(player, feet(helper, 10.5D, 12.5D), branded.getBoundingBox().getCenter());
+			helper.assertTrue(StrandService.brand(player, EnumBloodTemper.MORTEM, branded), "the brand did not take");
+			StrandBrand brand = StrandService.brandFor(branded, player.getUUID());
+			helper.assertTrue(brand != null && brand.school() == EnumBloodTemper.MORTEM, "the brand names the wrong school: " + brand);
+			// Step back past plain reach, with an unmarked pig close by: the brand is still drawn first.
+			Vec3 far = feet(helper, 10.5D, 9.5D + 9.0D);
+			player.setPos(far.x, far.y, far.z);
+			near = still(helper, EntityType.PIG, feet(helper, 10.5D, 9.5D + 7.5D));
+			double reach = com.vincenthuto.hemomancy.common.manipulation.verb.VerbReach.of(player, Verb.ABSORB);
+			helper.assertTrue(player.distanceTo(branded) > reach, "the fixture stands within plain reach");
+			LivingEntity drawn = BloodAbsorptionItem.findBareAbsorptionTarget(player, reach).orElse(null);
+			helper.assertTrue(drawn == branded, "Absorption chose " + drawn + " over the branded pig");
+			float before = branded.getHealth();
+			helper.assertTrue(BloodAbsorptionItem.absorbFromTarget(helper.getLevel(), player, branded, 1.0D) > 0.0D
+					&& branded.getHealth() < before, "the branded pig could not be drawn at range");
+		} finally {
+			branded.discard();
+			if (near != null) near.discard();
+		}
+		helper.succeed();
 	}
 
 	// ── Absorption's owner and riders (CL-24, CL-26) ──
@@ -2326,9 +2146,7 @@ public final class StrandGameTests {
 		for (var pin : List.of(new Object[] {"searing_lash", 0.8D},
 				new Object[] {"blood_lash", 0.8D},
 				// Round two P5: the second wave.
-				new Object[] {"gloam_laceration", 0.8D},
-				new Object[] {jetMemory(), 0.5D}, new Object[] {sprayMemory(), 1.0D},
-				new Object[] {plantMemory(), 0.6D})) {
+				new Object[] {"gloam_laceration", 0.8D})) {
 			// A player of their own each: the pulse clock is the player's, so a second strand opened in the same tick
 			// would wait out the first one's cadence.
 			try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
@@ -2337,10 +2155,7 @@ public final class StrandGameTests {
 				// A lash is the weapon grip's heavy, held from the Staff; a lent kit still answers a cell hand's Projection.
 				boolean heavy = ManipulationInit.getByName((String) pin[0]).getKit().isPresent();
 				if (!heavy) holdCellHand(player);
-				// A plant opens on a block; every other form opens at open air.
-				var form = ((StrandSculpting) SculptingDispatcher.selected(player, Verb.PROJECT).orElseThrow().sculpting()).form();
-				if (form == StrandForm.PLANT) aim(player, stand, ground);
-				else face(player, stand, 180.0F, -30.0F);
+				face(player, stand, 180.0F, -30.0F);
 				player.startUsingItem(InteractionHand.MAIN_HAND);
 				helper.assertTrue(!VerbChannel.declaresMovement(player), pin[0] + " sets a pace before any strand is out");
 				if (heavy) lash(player);
@@ -2421,9 +2236,7 @@ public final class StrandGameTests {
 		}
 		List<Pin> pins = List.of(new Pin("blood_lash", StrandForm.LASH, 15.0D), new Pin("searing_lash", StrandForm.LASH, 60.0D),
 				// Round two P5: the second wave.
-				new Pin("gloam_laceration", StrandForm.LASH, 40.0D),
-				new Pin(jetMemory(), StrandForm.JET, 40.0D), new Pin(sprayMemory(), StrandForm.SPRAY, 40.0D),
-				new Pin(plantMemory(), StrandForm.PLANT, 40.0D));
+				new Pin("gloam_laceration", StrandForm.LASH, 40.0D));
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			for (Pin pin : pins) {
@@ -2441,9 +2254,8 @@ public final class StrandGameTests {
 	// ── Core-loop round two P5: the second wave of strands ──
 
 	/**
-	 * Holds Projection with {@code manipulation} selected the way its form is worked (a lash swept, a jet or brand held on
-	 * a husk, a spray fanned at one close by, a plant sunk beside one and let go), and checks the strand opened, kept its
-	 * R cast, and that what it did to the husk carries the caster and the manipulation's school.
+	 * Works {@code manipulation}'s lash at a husk, and checks the strand opened, kept its R cast, and that what it did to
+	 * the husk carries the caster and the manipulation's school.
 	 */
 	private static void strandLands(GameTestHelper helper, String manipulation, EnumBloodTemper school) {
 		clear(helper);
@@ -2455,50 +2267,30 @@ public final class StrandGameTests {
 		BloodManipulation registered = ManipulationInit.getByName(manipulation);
 		helper.assertTrue(registered.getTend() == school, manipulation + " is not " + school);
 		Vec3 stand = feet(helper, 10.5D, 12.5D);
-		Husk husk = dummy(helper, switch (form) {
-			case LASH -> feet(helper, 10.5D, 6.5D);
-			case SPRAY -> feet(helper, 10.5D, 10.3D);
-			case PLANT -> feet(helper, 11.5D, 9.5D);
-			default -> feet(helper, 10.5D, 9.5D);
-		}, 300.0D);
-		int hold = switch (form) {
-			case PLANT -> 25;
-			case BRAND -> BrandRulesHolder.SET + 4;
-			case JET -> 30;
-			case SPRAY -> 12;
-			case LASH -> 40;
-		};
+		Husk husk = dummy(helper, feet(helper, 10.5D, 6.5D), 300.0D);
+		int hold = 40;
 		boolean[] opened = {false};
 		int[] tick = {0};
 		helper.onEachTick(() -> {
 			int t = tick[0]++;
 			if (t < hold) {
-				switch (form) {
-					case LASH -> workLash(player, stand, t, 180.0F);
-					case PLANT -> aim(player, stand, Vec3.atCenterOf(at(helper, 10, 0, 9)).add(0.0D, 0.5D, 0.0D));
-					default -> aim(player, stand, husk.getBoundingBox().getCenter());
-				}
 				// A lash is worked whole by its helper, pulse and all.
-				if (form != StrandForm.LASH) project(player);
+				workLash(player, stand, t, 180.0F);
 				if (StrandService.isOpen(player)) opened[0] = true;
 			} else if (t == hold) {
 				SculptingSessions.end(player, true);
 			}
 		});
-		helper.runAtTickTime(hold + com.vincenthuto.hemomancy.common.manipulation.verb.strand.PlantRules.ERUPTION_DELAY + 8, () -> {
+		// The retired plant's ten-tick beat is kept in the wait, so the lash cases run as they always did.
+		helper.runAtTickTime(hold + 10 + 8, () -> {
 			try {
 				helper.assertTrue(opened[0], manipulation + " opened no " + form + " strand");
-				if (form == StrandForm.BRAND) {
-					StrandBrand brand = StrandService.brandFor(husk, player.getUUID());
-					helper.assertTrue(brand != null && brand.school() == school, manipulation + "'s brand did not take: " + brand);
-				} else {
-					helper.assertTrue(husk.getHealth() < 300.0F, manipulation + "'s " + form + " never hurt the husk");
-					helper.assertTrue(husk.getLastHurtByMob() == player, manipulation + "'s hit did not name the caster");
-					DamageSource source = husk.getLastDamageSource();
-					helper.assertTrue(source instanceof SchoolDamageSource hit && hit.context().primary() == school
-									&& hit.context().ability().getPath().equals(manipulation),
-							manipulation + "'s hit did not carry its school: " + source);
-				}
+				helper.assertTrue(husk.getHealth() < 300.0F, manipulation + "'s " + form + " never hurt the husk");
+				helper.assertTrue(husk.getLastHurtByMob() == player, manipulation + "'s hit did not name the caster");
+				DamageSource source = husk.getLastDamageSource();
+				helper.assertTrue(source instanceof SchoolDamageSource hit && hit.context().primary() == school
+								&& hit.context().ability().getPath().equals(manipulation),
+						manipulation + "'s hit did not carry its school: " + source);
 			} finally {
 				husk.discard();
 				captured.close();
@@ -2571,16 +2363,15 @@ public final class StrandGameTests {
 		for (int level = 0; level <= 1; level++) {
 			try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 				ServerPlayer player = captured.player;
-				prepare(player, jetMemory(), 2_000.0D);
+				prepare(player, "searing_lash", 2_000.0D);
 				skill(player, SkillPointInit.skill_long_strand, level * 3);
 				skill(player, SkillPointInit.skill_free_hand, level * 3);
 				face(player, feet(helper, 10.5D, 12.5D), 180.0F, -30.0F);
-				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.blood_projection.get()));
 				player.startUsingItem(InteractionHand.MAIN_HAND);
 				var sculpting = SculptingDispatcher.selected(player, Verb.PROJECT).orElseThrow().sculpting();
 				reaches[level] = SculptingDispatcher.reach(player, Verb.PROJECT, sculpting);
-				project(player);
-				helper.assertTrue(StrandService.isOpen(player), "the jet did not open");
+				lash(player);
+				helper.assertTrue(StrandService.isOpen(player), "the lash did not open");
 				lengths[level] = StrandService.length(player, StrandService.current(player));
 				paces[level] = VerbChannel.movementMultiplier(player);
 				SculptingSessions.end(player, true);
@@ -2588,38 +2379,11 @@ public final class StrandGameTests {
 			}
 		}
 		helper.assertTrue(Math.abs(lengths[1] / lengths[0] - 1.3D) < 1.0E-6D,
-				"Long Strand 3 did not lengthen the jet by 30%: " + lengths[0] + " to " + lengths[1]);
+				"Long Strand 3 did not lengthen the lash by 30%: " + lengths[0] + " to " + lengths[1]);
 		helper.assertTrue(Math.abs(reaches[1] / reaches[0] - 1.3D) < 1.0E-6D,
 				"Long Strand 3 did not reach the pick 30% further: " + reaches[0] + " to " + reaches[1]);
-		helper.assertTrue(paces[0] == 0.5D && Math.abs(paces[1] - 0.8D) < 1.0E-9D,
-				"Free Hand 3 did not raise the jet's pace from 0.5 to 0.8: " + paces[0] + ", " + paces[1]);
-		helper.succeed();
-	}
-
-	/** Taut Line fills a jet's pressure faster; held the same number of ticks, the trained jet is fuller. */
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void tautLineFillsTheJetFaster(GameTestHelper helper) {
-		clear(helper);
-		double[] pressure = new double[2];
-		Husk husk = dummy(helper, feet(helper, 10.5D, 9.5D), 300.0D);
-		try {
-			for (int level = 0; level <= 1; level++) {
-				try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-					ServerPlayer player = captured.player;
-					prepare(player, jetMemory(), 2_000.0D);
-					skill(player, SkillPointInit.skill_taut_line, level * 2);
-					aim(player, feet(helper, 10.5D, 12.5D), husk.getBoundingBox().getCenter());
-					// Each pass of the held chain is one tick of the jet's hold: twenty of them, on one husk.
-					for (int i = 0; i < 20; i++) project(player);
-					pressure[level] = StrandService.current(player).jetPressure();
-					SculptingSessions.end(player, true);
-				}
-			}
-		} finally {
-			husk.discard();
-		}
-		helper.assertTrue(Math.abs(pressure[1] / pressure[0] - 1.5D) < 0.02D,
-				"Taut Line 2 did not fill the jet half again as fast: " + pressure[0] + " against " + pressure[1]);
+		helper.assertTrue(Math.abs(paces[0] - 0.8D) < 1.0E-9D && Math.abs(paces[1] - 1.0D) < 1.0E-9D,
+				"Free Hand 3 did not raise the lash's pace from 0.8 to walking: " + paces[0] + ", " + paces[1]);
 		helper.succeed();
 	}
 
@@ -2737,27 +2501,21 @@ public final class StrandGameTests {
 		helper.succeed();
 	}
 
-	/** Deep Brand: at full Deep Brand a brand takes in ten ticks of aim, and lasts a minute. */
+	/** Deep Brand: Blood Binding's brand lasts thirty seconds untrained and a minute at full Deep Brand. */
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void deepBrandSetsFasterAndLastsLonger(GameTestHelper helper) {
+	public static void deepBrandLastsLonger(GameTestHelper helper) {
 		clear(helper);
 		for (int level = 0; level <= 1; level++) {
 			Pig pig = still(helper, EntityType.PIG, feet(helper, 4.5D + level * 10.0D, 9.5D));
 			try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 				ServerPlayer player = captured.player;
-				prepare(player, brandMemory(), 2_000.0D);
+				prepare(player, "blood_binding", 2_000.0D);
 				skill(player, SkillPointInit.skill_deep_brand, level * 2);
-				aim(player, feet(helper, 4.5D + level * 10.0D, 12.5D), pig.getBoundingBox().getCenter());
-				for (int i = 0; i < 10; i++) project(player);
+				helper.assertTrue(StrandService.brand(player, EnumBloodTemper.ANIMUS, pig), "the brand did not take");
 				StrandBrand brand = StrandService.brandFor(pig, player.getUUID());
-				if (level == 0) {
-					helper.assertTrue(brand == null, "an untrained brand took in ten ticks");
-				} else {
-					helper.assertTrue(brand != null, "Deep Brand 2 did not set the brand in ten ticks");
-					long lasts = brand.until() - helper.getLevel().getGameTime();
-					helper.assertTrue(lasts == 1200L, "Deep Brand 2's brand lasts " + lasts + " ticks, not 1200");
-				}
-				SculptingSessions.end(player, true);
+				long lasts = brand.until() - helper.getLevel().getGameTime();
+				long expected = level == 0 ? 600L : 1200L;
+				helper.assertTrue(lasts == expected, "Deep Brand " + level * 2 + "'s brand lasts " + lasts + " ticks, not " + expected);
 			} finally {
 				pig.discard();
 			}
@@ -2797,117 +2555,6 @@ public final class StrandGameTests {
 		helper.assertTrue(paid[0] > 0.0D && Math.abs(paid[1] / paid[0] - 1.5D) < 1.0E-6D,
 				"the twin's first pulse cost " + paid[1] + " against the lone strand's " + paid[0]);
 		helper.succeed();
-	}
-
-	/** Holds Projection with the main hand and leaves the off hand free, Second Strand learned: the twin pours. */
-	private static void twinHands(ServerPlayer player) {
-		skill(player, SkillPointInit.skill_second_strand, 1);
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.blood_projection.get()));
-		player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-		player.startUsingItem(InteractionHand.MAIN_HAND);
-	}
-
-	/**
-	 * What the twin adds, form by form, through the real chain: a twin brand takes on the nearest other body within four
-	 * blocks as well as the one aimed at, and a twin plant sinks two pulses for one paid.
-	 */
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void secondStrandBrandsASecondBodyAndSinksTwice(GameTestHelper helper) {
-		clear(helper);
-		Pig aimed = still(helper, EntityType.PIG, feet(helper, 10.5D, 9.5D));
-		Pig beside = still(helper, EntityType.PIG, feet(helper, 12.5D, 9.5D));
-		Pig far = still(helper, EntityType.PIG, feet(helper, 18.5D, 9.5D));
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			prepare(player, brandMemory(), 2_000.0D);
-			twinHands(player);
-			aim(player, feet(helper, 10.5D, 12.5D), aimed.getBoundingBox().getCenter());
-			for (int i = 0; i < BrandRulesHolder.SET + 4; i++) project(player);
-			helper.assertTrue(StrandService.isOpen(player) && StrandService.current(player).twin(), "the brand opened without its twin");
-			helper.assertTrue(StrandService.brandFor(aimed, player.getUUID()) != null, "the aimed pig carries no brand");
-			helper.assertTrue(StrandService.brandFor(beside, player.getUUID()) != null,
-					"the twin did not brand the pig two blocks from the first");
-			helper.assertTrue(StrandService.brandFor(far, player.getUUID()) == null, "the twin branded a pig eight blocks away");
-			SculptingSessions.end(player, true);
-			player.stopUsingItem();
-		} finally {
-			aimed.discard();
-			beside.discard();
-			far.discard();
-		}
-		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
-			ServerPlayer player = captured.player;
-			prepare(player, plantMemory(), 2_000.0D);
-			twinHands(player);
-			aim(player, feet(helper, 10.5D, 12.5D), Vec3.atCenterOf(at(helper, 10, 0, 8)).add(0.0D, 0.5D, 0.0D));
-			helper.assertTrue(project(player) > 0.0D, "the twin plant's first pulse was not paid");
-			helper.assertTrue(StrandService.isOpen(player) && StrandService.current(player).twin(), "the plant opened without its twin");
-			int sunk = StrandService.current(player).sunkPulses();
-			helper.assertTrue(sunk == 2, "one paid pulse of a twin plant sank " + sunk + ", not 2");
-			SculptingSessions.end(player, true);
-			player.stopUsingItem();
-		}
-		helper.succeed();
-	}
-
-	// ── A plant runs along a wet stain ──
-
-	/**
-	 * A plant sunk into a wet floor stain runs along it: the husk standing four cells down the stain is struck once, and
-	 * the stain the plant sank into is no longer wet. A plant on bare stone still erupts as a ring
-	 * ({@link #aPlantEruptsWhenLetGo}).
-	 */
-	@GameTest(template = EMPTY, timeoutTicks = 100)
-	public static void aPlantOnAWetStainRunsAlongIt(GameTestHelper helper) {
-		clear(helper);
-		ServerLevel level = helper.getLevel();
-		List<BlockPos> line = new ArrayList<>();
-		for (int z = 9; z >= 2; z--) line.add(at(helper, 10, 1, z));
-		var wet = BlockInit.blood_stain.get().defaultBlockState()
-				.setValue(net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(net.minecraft.core.Direction.DOWN), true);
-		CapturedPlayer captured = CapturedPlayer.create(helper).joinLevel();
-		ServerPlayer player = captured.player;
-		prepare(player, plantMemory(), 4_000.0D);
-		Vec3 stand = feet(helper, 10.5D, 12.5D);
-		Husk husk = dummy(helper, feet(helper, 10.5D, 5.5D), 300.0D);
-		int hold = 25;
-		int[] tick = {0};
-		int[] hurts = {0};
-		float[] last = {300.0F};
-		helper.onEachTick(() -> {
-			int t = tick[0]++;
-			if (t <= hold) {
-				// The fixture keeps the stain wet until the plant goes off: a random tick would otherwise age it.
-				for (BlockPos cell : line) level.setBlock(cell, wet, 2);
-			}
-			if (t < hold) {
-				aim(player, stand, Vec3.atCenterOf(at(helper, 10, 0, 9)).add(0.0D, 0.5D, 0.0D));
-				project(player);
-			} else if (t == hold) {
-				helper.assertTrue(StrandService.isOpen(player), "the plant did not open on the stained floor");
-				SculptingSessions.end(player, true);
-			}
-			if (husk.getHealth() < last[0]) {
-				hurts[0]++;
-				last[0] = husk.getHealth();
-			}
-		});
-		helper.runAtTickTime(hold + com.vincenthuto.hemomancy.common.manipulation.verb.strand.PlantRules.ERUPTION_DELAY + 30, () -> {
-			try {
-				helper.assertTrue(hurts[0] == 1, "the run struck the husk four cells down " + hurts[0] + " times, not once");
-				helper.assertTrue(SchoolStates.has(husk, SchoolState.RIME), "the run laid no Rime");
-				helper.assertTrue(!com.vincenthuto.hemomancy.common.world.ground.GroundNetwork.isWetStain(level, line.getFirst()),
-						"the stain the plant sank into is still wet");
-				helper.assertTrue(!com.vincenthuto.hemomancy.common.world.ground.GroundNetwork.isWetStain(level, line.get(4)),
-						"the stain under the husk is still wet: the run did not spend it");
-				helper.assertTrue(com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.hasAdvancement(player, com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_STAIN_RUN), "a plant run along a stain did not grant Along the Red");
-			} finally {
-				husk.discard();
-				for (BlockPos cell : line) level.setBlock(cell, Blocks.AIR.defaultBlockState(), 2);
-				captured.close();
-			}
-			helper.succeed();
-		});
 	}
 
 	// ── Blood Binding, the Animus brand ──

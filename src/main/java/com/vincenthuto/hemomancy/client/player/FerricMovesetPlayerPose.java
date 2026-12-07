@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.event.LivingStaffMorphClientEvents;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricRecoilRules;
@@ -148,7 +147,7 @@ public final class FerricMovesetPlayerPose {
                     / (NeedleFlickRules.SNAP_END - NeedleFlickRules.FORGE_END));
         else snap = 1.0F - HemoEasing.smoothstep((float) ((age - NeedleFlickRules.SNAP_END) / (NeedleFlickRules.FRAY_END - NeedleFlickRules.SNAP_END)));
         // The snap is the flick's whole motion: vanilla's chop would carry the Staff's head off the forged needle.
-        LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, equipProgress, 0.0F);
+        StaffHoldPose.base(poses, player, arm, stack, partial, equipProgress, 0.0F, Math.abs(snap));
         poses.translate(0.0F, 0.0F, -FIRST_SNAP_REACH * snap);
         poses.mulPose(Axis.XP.rotationDegrees(-FIRST_SNAP_TIP * snap));
         return true;

@@ -121,22 +121,24 @@ public final class SaintEncounterGameTests {
 	}
 
 	/**
-	 * A slain body may leave a blood stain on the floor where it fell (the ground network's kill stain, 35%), and a
-	 * /kill'd Saint falls in its own tomb cell. The stain is a mark, not a building, so the tomb still closes over it
-	 * (the playthrough's saintTombWake failed whenever the roll left one).
+	 * A slain body may leave a pool of blood on the floor where it fell (ground blood, a Harbinger's kill), and a
+	 * /kill'd Saint falls in its own tomb cell. A pool is no block, so the tomb still closes over it (the playthrough's
+	 * saintTombWake once failed whenever a roll left a stain block there).
 	 */
 	@GameTest(templateNamespace = "hemomancy", template = "empty", timeoutTicks = 120)
-	public static void aBloodStainInTheTombCellDoesNotKeepTheSaintOut(GameTestHelper helper) {
+	public static void aPoolOfBloodInTheTombCellDoesNotKeepTheSaintOut(GameTestHelper helper) {
 		ServerPlayer player = player(helper);
 		BlockPos tomb = helper.absolutePos(TOMB);
+		helper.getLevel().setBlock(tomb.below(), Blocks.STONE.defaultBlockState(), 3);
 		BlockState state = placeTomb(helper, tomb);
 		state.useItemOn(new ItemStack(ItemInit.saint_relic_velorum.get()), helper.getLevel(), player,
 				InteractionHand.MAIN_HAND, hit(tomb));
 		VelorumEntity boss = velorumAt(helper, tomb);
 		helper.assertTrue(boss != null, "The relic did not wake Velorum");
 		boss.kill();
-		helper.getLevel().setBlock(tomb, BlockInit.blood_stain.get().defaultBlockState()
-				.setValue(net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(net.minecraft.core.Direction.DOWN), true), 2);
+		helper.assertTrue(com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools.spill(helper.getLevel(),
+				net.minecraft.world.phys.Vec3.atBottomCenterOf(tomb).add(0.0D, 0.001D, 0.0D), Direction.UP, 40.0F, 0,
+				com.vincenthuto.hemomancy.Hemomancy.rloc("test"), null).isPresent(), "no pool lay in the tomb cell");
 		helper.succeedWhen(() -> {
 			helper.assertTrue(boss.isRemoved() && boss.hasTrialEnded(), "/kill did not end the trial");
 			assertDormantTomb(helper, tomb, EnumSaintType.VELORUM);

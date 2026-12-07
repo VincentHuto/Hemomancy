@@ -28,10 +28,18 @@ class EntityBloodProfileTest {
         assertTrue(profile.requiresLivingSyringe());
     }
 
+    @Test void bloodSpillsUnlessTheProfileSaysOtherwise() {
+        assertTrue(parse("{}").spills());
+        assertTrue(EntityBloodProfile.EMPTY.spills());
+        assertTrue(parse("{\"spills\":true}").spills());
+        assertFalse(parse("{\"spills\":false}").spills());
+    }
+
     @Test void rejectsMalformedFieldsInsteadOfCoercingThem() {
         for (String json : List.of("{\"tempers\":null}", "{\"tempers\":[\"ANIMUS\"]}",
                 "{\"tempers\":[\"unknown\"]}", "{\"properties\":[1]}", "{\"properties\":[\"aquatic\"]}",
-                "{\"requires_living_syringe\":\"true\"}", "{\"requires_living_syringe\":null}")) {
+                "{\"requires_living_syringe\":\"true\"}", "{\"requires_living_syringe\":null}",
+                "{\"spills\":\"false\"}", "{\"spills\":null}")) {
             assertThrows(RuntimeException.class, () -> parse(json), json);
         }
     }

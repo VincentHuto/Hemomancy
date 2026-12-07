@@ -147,7 +147,6 @@ class CombatTargetingGuardrailTest {
 				"ManipulationCombatHelper.canHarm(player, target)");
 		String service = SourceAssertions.readMainJava("common/manipulation/verb/strand/StrandService.java");
 		SourceAssertions.assertContains("the lash sweeps through the shared gather", service, "ManipulationCombatHelper.swept(");
-		SourceAssertions.assertContains("the spray fans through the shared gather", service, "ManipulationCombatHelper.cone(");
 	}
 
 	@Test

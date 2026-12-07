@@ -1,18 +1,20 @@
 # Hemomancy testing
 
-## Current state (2026-11-16)
+## Current state (2026-12-07)
 
-The numbers below are the build 2 final check of 2026-11-16 ([build log](owner_answers/BUILD_LOG_2.md), "Report").
-Its outputs are in `build/build2/FINAL-*`. The tree is uncommitted. The older sections of this file are dated records
-and keep the counts of their day.
+The first two rows are the full runs after ground blood's stage 3 ([GROUND_BLOOD.md](GROUND_BLOOD.md)), each run alone;
+the tree is uncommitted. The playthrough row is still build 2's final check of 2026-11-16
+([build log](owner_answers/BUILD_LOG_2.md), "Report"), not re-run since. The older sections of this file are dated
+records and keep the counts of their day.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| JVM unit suite | `./gradlew.bat compileJava compileTestJava compileGameTestJava test --rerun --offline --console=plain` | 6,200 tests, 0 failures, 0 errors, 0 skipped (6,031 in the build 2 baseline) |
-| Combined GameTest run | `./gradlew.bat runGameTestServer --offline --console=plain` | "All 2013 required tests passed :)" in two runs in a row, no optional failure (1,917 in the baseline) |
-| Playthrough suite | `./gradlew.bat runPlaythroughGameTestServer --offline --console=plain` | "All 440 required tests passed :)", 17 optional failures, all in the baseline (`NOT RUN` probes and decisions that wait on open rows; 432 and 59 in the baseline) |
+| JVM unit suite | `./gradlew.bat test --rerun --offline --console=plain` | 6,732 tests in 1,675 classes, 0 failures, 0 errors, 0 skipped (2026-12-07) |
+| Combined GameTest run | `./gradlew.bat runGameTestServer --offline --console=plain` | "All 2692 required tests passed :)", no optional failure (2026-12-07; 2,013 on 2026-11-16) |
+| `alphaCheck` | `./gradlew.bat alphaCheck --offline --console=plain` | Green, its combined run again "All 2692 required tests passed :)" (2026-12-07) |
+| Playthrough suite | `./gradlew.bat runPlaythroughGameTestServer --offline --console=plain` | "All 440 required tests passed :)", 17 optional failures, all in the baseline (`NOT RUN` probes and decisions that wait on open rows; 432 and 59 in the baseline; 2026-11-16) |
 
-Run one Gradle build at a time. `alphaCheck` was not run in build 2. It wraps the unit suite and the combined run.
+Run one Gradle build at a time. `alphaCheck` wraps the unit suite and the combined run.
 
 **Every test is JUnit (UN-71, 2026-11-16).** The 293 legacy `main()` test classes became ordinary `@Test` methods (288 as `allChecksPass`, four as the JUnit wrapper they already had), so `--tests` finds each by name. The reflective `LegacyMainTestAdapterTest`, its contract test and the redundant `LuxUmbraCombatContractTest` went to `removed_assets/src/test/`. `LegacyMainTestGuardrailTest` keeps `main()` out of test classes; the radial vein GPU review is the one listed entry point. The same pass replaced 431 private `read`/`assert*` helper copies with the `support/SourceAssertions` statics (`PrivateTestHelperRatchetTest` ceiling 593 down to 101).
 

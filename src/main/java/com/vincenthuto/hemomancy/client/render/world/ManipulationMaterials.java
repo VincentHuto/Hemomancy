@@ -63,7 +63,8 @@ public enum ManipulationMaterials {
             case BINDING_HEAVE -> ANIMUS;
             // Blood moveset stage 3, Flammeus: Cautery, the vitric seed and the Updraft.
             case CAUTERY_GUARD, CAUTERY_DRINK, CAUTERY_VENT, VITRIC_SEED, VITRIC_SEED_ANNEALED, VITRIC_SEED_BURST,
-                 UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM, FLAME_PAINT_HELD -> FLAMMEUS;
+                 UPDRAFT_LAUNCH, UPDRAFT_HANG, UPDRAFT_SLAM, FLAME_PAINT_HELD,
+                 WOKEN_FLAME, FLAME_SPURT, NAPALM_BURST, NAPALM_ORB, NAPALM_CLING -> FLAMMEUS;
             // Blood moveset stage 3, Congeatio: the rime string's burst, the Glacial Course, Crystalline Bloom's spend.
             case RIME_SPLASH, GLACIAL_COURSE, CRYSTALLINE_BLOOM -> CONGEATIO;
             // Blood moveset stage 3, Ferric: the flick, the Retort, Recoil, spent needles and a run's fork.
@@ -76,6 +77,22 @@ public enum ManipulationMaterials {
             case REAPING_CUT, HUNGER_DRAW, HUNGER_BITE, HUNGER_WRENCH, PLEDGE, PLEDGE_OWED, GRAVEWALK, GRAVE_RISE -> MORTEM;
             // Blood moveset stage 3, Tenebris: the slip and the shade step.
             case VEIL_SLIP, SHADE_STEP -> TENEBRIS;
+            // Ground blood, stage 2: a pool drawing back from its spiller.
+            case BLOOD_RECOIL -> ANIMUS;
+            // Ground blood, stage 3: Animus woken (the beat, the tendons, a crawling heart and its rupture).
+            case WOKEN_PULSE, WOKEN_TENDON, CRAWLING_HEART, HEART_RUPTURE -> ANIMUS;
+            // Ground blood, stage 3: Ferric woken (the filings, the snap and its clash, the plates and their crush).
+            case LODESTONE_BED, FILING_SNAP, FILING_CLASH, CLOSING_PLATES, PLATE_CRUSH -> FERRIC;
+            // Ground blood, stage 3: Mortem woken (the rot, the mould and its reopening, the fruiting body and its seeding).
+            case WOKEN_ROT, MOLD_MANTLE, MOLD_REOPEN, FRUITING_BODY, FRUIT_SEED -> MORTEM;
+            // Ground blood, stage 3: Congeatio woken (the glaze, climbing frost and the frost front).
+            case WOKEN_GLAZE, FROST_CLIMB, FROST_FRONT -> CONGEATIO;
+            // Ground blood, stage 3: Ductilis woken (the live pool and its shocks, the arc, the impulse).
+            case WOKEN_CURRENT, NERVE_ARC, WOKEN_IMPULSE -> DUCTILIS;
+            // Ground blood, stage 3: Lux woken (the lens and its light, the prism sweep, the faceted eye and its answers).
+            case WOKEN_LENS, PRISM_SWEEP, FACETED_EYE, EYE_ANSWER -> LUX;
+            // Ground blood, stage 3: Tenebris woken (the shade, the dark field and the bodies it holds, the shadow on the eyes).
+            case WOKEN_SHADE, SHADE_FIELD, SHADE_BLIND, EYE_SHADOW -> TENEBRIS;
         };
     }
 }

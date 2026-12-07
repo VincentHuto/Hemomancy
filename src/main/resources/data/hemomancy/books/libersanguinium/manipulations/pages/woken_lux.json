@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 41,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Lux",
+  "subtitle": "Blood that shows",
+  "text": "Lux blood you spilled wakes as light, at your step toward Lux (see Ground Blood). Every strike it makes needs a clear line from the pool, or from the eye it raises, and reaches only the enemies in your fight. Slight: the pool turns to a lens of light where it lies, on a floor, a wall or a ceiling, for five seconds, and lays a Lux trace on the place it lies, as Hematic Beacon does, which lights it and dims out by itself over four minutes. Where no trace can lie (ground you may not change, or no room) the pool still turns. Once a second it lights each enemy standing in it, Illuminated for six seconds, spending 2 mL of the pool for each. When its turn ends, or the blood runs out, the pool is gone. Middle: a prism stands up out of the pool and sweeps its light over every enemy in reach, up to four: each is Illuminated for six seconds, takes a heart and a half of harm, and loses any invisibility, as the Reveal strips it (a boss keeps its own). It spends 8 mL. Major: the pool is spent whole on a faceted eye that opens over it for six seconds and Illuminates every enemy it can see in reach. Each hostile shot that comes within four blocks of the eye, loosed by an enemy, is burnt away and answered with a beam at its shooter, if a clear line reaches it within twenty-four blocks: three hearts from a little blood rising to six at 64 mL, and Illuminated for twelve seconds. The eye answers one shot from a small pool, two from 16 mL and four from 64, then closes.",
+  "icon": "hemomancy:incandescent_enzyme"
+}

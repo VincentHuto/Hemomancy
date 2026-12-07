@@ -1,9 +1,9 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.HumoralBarometerBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.OssuaryClockBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.OssuaryClockReadout;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodRegenRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
@@ -25,8 +25,10 @@ import com.vincenthuto.hemomancy.common.world.answer.BloodSpilledLedger;
 import com.vincenthuto.hemomancy.common.world.answer.WorldAnswer;
 import com.vincenthuto.hemomancy.common.world.answer.WorldAnswerRules;
 import com.vincenthuto.hemomancy.common.world.chum.ChumPools;
-import com.vincenthuto.hemomancy.common.world.ground.GroundNetwork;
 import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -45,7 +47,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
@@ -61,9 +62,10 @@ import java.util.List;
 /**
  * Core-loop Track 10, the daily loop and the world's answer, with real players. The body: regeneration follows the
  * food bar and a full night's sleep; meat pays its blood once per item, and Hemomancy's meats carry Temper. The
- * world: blood left on the ground is counted per region and fades; a ward halves it; Absorption takes a stain's count
- * back; the Blood Moon's chance, the barometer's needle and the clock's lunette read it; wet stains draw a scavenging
- * bat out of the sky's sight; a strong pool draws a drowned; old stains in a heavy region leave sod that goes back.
+ * world: blood left on the ground is counted per region and fades; a ward halves it; Absorption takes a pool's count
+ * back; the Blood Moon's chance, the barometer's needle and the clock's lunette read it; wet pools draw a scavenging
+ * bat out of the sky's sight; a strong chum pool draws a drowned; old floor pools in a heavy region leave sod that goes
+ * back.
  *
  * <p>Every ledger check sets its region and reads it inside one tick, so tests sharing a region cannot disturb it.
  * The suite has its own batch.
@@ -125,8 +127,25 @@ public final class DailyLoopGameTests {
 		}
 	}
 
-	private static BlockState floorStain() {
-		return BlockInit.blood_stain.get().defaultBlockState().setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true);
+	/** A pool of {@code ml} on the floor of the cell at {@code cell}, credited to nobody. */
+	private static BloodPool floorPool(ServerLevel level, BlockPos cell, float ml) {
+		return BloodPools.spill(level, Vec3.atBottomCenterOf(cell).add(0.0D, 0.001D, 0.0D), Direction.UP, ml, 0,
+				Hemomancy.rloc("test"), null).orElseThrow(() -> new IllegalStateException("no pool laid at " + cell));
+	}
+
+	/**
+	 * The blood in pools laid since {@code since} within eight blocks across of {@code centre}: what a blow or a kill
+	 * there spilled (ground blood). A test keeps its bodies eight blocks inside a sixteen-block cell, so all of it lies
+	 * in the body's own region of the count.
+	 */
+	private static double pooledSince(ServerLevel level, Vec3 centre, long since) {
+		double ml = 0.0D;
+		for (BloodPool pool : BloodPools.near(level, centre, 48.0D)) {
+			if (pool.wettedAt() >= since && Math.hypot(pool.anchor().x - centre.x, pool.anchor().z - centre.z) <= 8.0D) {
+				ml += pool.amount();
+			}
+		}
+		return ml;
 	}
 
 	// ── The body ──
@@ -243,71 +262,79 @@ public final class DailyLoopGameTests {
 	}
 
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 20)
-	public static void aStainLaidCountsAndAbsorbingItTakesItBack(GameTestHelper helper) {
+	public static void aPoolPouredCountsAndAbsorbingItTakesItBack(GameTestHelper helper) {
 		floor(helper, 0, 6, 1, 3);
 		ServerLevel level = helper.getLevel();
 		BlockPos cell = helper.absolutePos(new BlockPos(4, 1, 2));
+		Vec3 top = Vec3.atBottomCenterOf(cell).add(0.0D, 0.001D, 0.0D);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player);
 			Vec3 feet = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 2)));
 			player.setPos(feet.x, feet.y, feet.z);
-			player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atBottomCenterOf(cell).add(0.0D, 0.001D, 0.0D));
+			player.lookAt(EntityAnchorArgument.Anchor.EYES, top);
 			player.setOldPosAndRot();
 			player.yHeadRotO = player.getYHeadRot();
 			BloodSpilledLedger.set(level, cell, 0.0D);
 			BloodProjectionItem.projectFromEntity(level, player, 5.0D, 100.0D);
-			helper.assertTrue(level.getBlockState(cell).getBlock() instanceof BloodStainBlock, "plain projection laid no stain");
+			helper.assertTrue(BloodPools.at(level, top).isPresent(), "plain projection poured no pool");
 			helper.assertTrue(Math.abs(BloodSpilledLedger.total(level, cell) - GroundRunRules.STAIN_ML) < 1.0E-6D,
-					"a stain counted " + BloodSpilledLedger.total(level, cell));
+					"a pour counted " + BloodSpilledLedger.total(level, cell));
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.blood_absorption.get()));
 			player.startUsingItem(InteractionHand.MAIN_HAND);
 			ItemStack hand = player.getUseItem();
 			hand.getItem().onUseTick(level, player, hand, player.getUseItemRemainingTicks());
-			helper.assertTrue(level.getBlockState(cell).isAir(), "Absorption left the stain");
+			helper.assertTrue(BloodPools.at(level, top).isEmpty(), "Absorption left the pool");
 			helper.assertTrue(BloodSpilledLedger.total(level, cell) == 0.0D,
-					"absorbing the stain left " + BloodSpilledLedger.total(level, cell) + " counted");
+					"absorbing the pool left " + BloodSpilledLedger.total(level, cell) + " counted");
 		}
 		helper.succeed();
 	}
 
+	/**
+	 * A kill by an awake Harbinger counts its share where the body fell. The blow and the death may also spill into pools
+	 * (ground blood, stage 1); what they laid counts too, and nothing else does.
+	 */
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 20)
 	public static void aKillByAnAwakeHarbingerBleedsIntoTheCount(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3));
+		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(8, 2, 8));
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player);
+			Vec3 stand = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(6, 2, 8)));
+			player.setPos(stand.x, stand.y, stand.z);
 			BlockPos at = pig.blockPosition();
+			long since = level.getGameTime();
 			BloodSpilledLedger.set(level, at, 0.0D);
 			pig.hurt(level.damageSources().playerAttack(player), 1_000.0F);
 			helper.assertTrue(pig.isDeadOrDying(), "the pig did not die");
-			double expected = WorldAnswerRules.killSpill(pig.getMaxHealth());
+			double expected = WorldAnswerRules.killSpill(pig.getMaxHealth()) + pooledSince(level, pig.position(), since);
 			double counted = BloodSpilledLedger.total(level, at);
-			// The body may also leave a stain where it fell (Track 6), which counts as well.
-			helper.assertTrue(Math.abs(counted - expected) < 1.0E-6D || Math.abs(counted - expected - GroundRunRules.STAIN_ML) < 1.0E-6D,
-					"a kill counted " + counted + ", not " + expected);
+			helper.assertTrue(Math.abs(counted - expected) < 1.0E-4D, "a kill counted " + counted + ", not " + expected);
 			BloodSpilledLedger.set(level, at, 0.0D);
 		}
 		helper.succeed();
 	}
 
-	/** CB-26, NQ-02-7: a kill in a region already at the uneasy floor adds nothing; only its stain counts. */
+	/** CB-26, NQ-02-7: a kill in a region already at the uneasy floor adds nothing; only the blood it pools counts. */
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 20)
 	public static void killsAloneNeverLiftARegionPastUneasy(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3));
+		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(8, 2, 8));
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player);
+			Vec3 stand = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(6, 2, 8)));
+			player.setPos(stand.x, stand.y, stand.z);
 			BlockPos at = pig.blockPosition();
+			long since = level.getGameTime();
 			BloodSpilledLedger.set(level, at, WorldAnswerRules.KILL_SHARE_CAP_ML);
 			pig.hurt(level.damageSources().playerAttack(player), 1_000.0F);
 			helper.assertTrue(pig.isDeadOrDying(), "the pig did not die");
 			double counted = BloodSpilledLedger.total(level, at);
-			double cap = WorldAnswerRules.KILL_SHARE_CAP_ML;
-			helper.assertTrue(Math.abs(counted - cap) < 1.0E-6D || Math.abs(counted - cap - GroundRunRules.STAIN_ML) < 1.0E-6D,
-					"a kill lifted a region at the cap to " + counted);
+			double cap = WorldAnswerRules.KILL_SHARE_CAP_ML + pooledSince(level, pig.position(), since);
+			helper.assertTrue(Math.abs(counted - cap) < 1.0E-4D, "a kill lifted a region at the cap to " + counted + ", not " + cap);
 			BloodSpilledLedger.set(level, at, 0.0D);
 		}
 		helper.succeed();
@@ -413,33 +440,39 @@ public final class DailyLoopGameTests {
 	}
 
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 200)
-	public static void wetStainsDrawAScavengingBatOutOfTheSkysSight(GameTestHelper helper) {
+	public static void wetPoolsDrawAScavengingBatOutOfTheSkysSight(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper, 1, 9, 1, 9);
 		for (int x = 0; x <= 10; x++) {
 			for (int z = 0; z <= 10; z++) helper.setBlock(new BlockPos(x, 8, z), Blocks.STONE);
 		}
 		BlockPos centre = helper.absolutePos(new BlockPos(5, 1, 5));
-		level.setBlock(centre.west(), floorStain(), 3);
-		helper.assertTrue(WorldAnswer.drawScavenger(level, centre, RandomSource.create(1L)) == null, "one stain drew a scavenger");
-		level.setBlock(centre, floorStain(), 3);
-		level.setBlock(centre.east(), floorStain(), 3);
+		Vec3 middle = Vec3.atCenterOf(centre);
+		float sip = (float) GroundRunRules.STAIN_ML;
+		floorPool(level, centre.west(), sip);
+		helper.assertTrue(WorldAnswer.drawScavenger(level, centre, RandomSource.create(1L)) == null,
+				"a few mL of wet blood drew a scavenger");
+		floorPool(level, centre, sip);
+		floorPool(level, centre.east(), sip);
+		helper.assertTrue(BloodPools.wetMlNear(level, middle, WorldAnswerRules.SCAVENGER_RADIUS) >= WorldAnswerRules.SCAVENGER_WET_ML,
+				"the three pools hold less than a scavenger's threshold");
 		BloodSpilledLedger.set(level, centre, WorldAnswerRules.bandFloor(WorldAnswerRules.SEETHING));
 		VampireBatEntity bat = null;
 		RandomSource random = RandomSource.create(11L);
 		for (int i = 0; i < 32 && bat == null; i++) bat = WorldAnswer.drawScavenger(level, centre, random);
 		BloodSpilledLedger.set(level, centre, 0.0D);
-		helper.assertTrue(bat != null, "three wet stains under a roof in a seething region drew no bat");
+		helper.assertTrue(bat != null, "12 mL of wet blood under a roof in a seething region drew no bat");
 		VampireBatEntity drawn = bat;
 		helper.succeedWhen(() -> {
-			int wet = WorldAnswer.wetStains(level, centre, 2).size();
-			helper.assertTrue(wet < 3, "the bat has not drunk a stain yet (" + wet + " wet, scent " + drawn.scent() + ")");
+			float wet = BloodPools.wetMlNear(level, middle, 2.0D);
+			helper.assertTrue(wet < WorldAnswerRules.SCAVENGER_WET_ML,
+					"the bat has not drunk from a pool yet (" + wet + " mL wet, scent " + drawn.scent() + ")");
 			drawn.discard();
 		});
 	}
 
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 20)
-	public static void inTheOpenByDayStainsDrawNothing(GameTestHelper helper) {
+	public static void inTheOpenByDayPoolsDrawNothing(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper, 1, 9, 1, 9);
 		BlockPos centre = helper.absolutePos(new BlockPos(5, 1, 5));
@@ -449,7 +482,7 @@ public final class DailyLoopGameTests {
 				BlockPos above = new BlockPos(cell.getX(), y, cell.getZ());
 				if (!level.getBlockState(above).isAir()) level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
 			}
-			level.setBlock(cell, floorStain(), 3);
+			floorPool(level, cell, (float) GroundRunRules.STAIN_ML);
 		}
 		helper.assertTrue(WorldAnswer.openToSky(level, centre.west()) && WorldAnswer.openToSky(level, centre.east()),
 				"the open floor is not open to the sky");
@@ -458,7 +491,7 @@ public final class DailyLoopGameTests {
 			RandomSource random = RandomSource.create(13L);
 			for (int i = 0; i < 16; i++) {
 				helper.assertTrue(WorldAnswer.drawScavenger(level, centre, random) == null,
-						"stains in daylight under open sky drew a bat");
+						"pools in daylight under open sky drew a bat");
 			}
 			BloodSpilledLedger.set(level, centre, 0.0D);
 		}
@@ -544,26 +577,30 @@ public final class DailyLoopGameTests {
 	}
 
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 20)
-	public static void oldStainsInAHeavyRegionLeaveSodThatGoesBack(GameTestHelper helper) {
+	public static void oldFloorPoolsInAHeavyRegionLeaveSodThatGoesBack(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos grass = helper.absolutePos(new BlockPos(3, 0, 3));
 		BlockPos cell = grass.above();
 		helper.setBlock(new BlockPos(3, 0, 3), Blocks.GRASS_BLOCK);
 		helper.setBlock(new BlockPos(3, 1, 3), Blocks.AIR);
-		BlockState dry = floorStain().setValue(BloodStainBlock.AGE, GroundRunRules.DRY);
+		BloodPool pool = floorPool(level, cell, (float) GroundRunRules.STAIN_ML);
+		long worn = level.getGameTime() - BloodPoolRules.WET_TICKS - BloodPoolRules.TACKY_TICKS - BloodPoolRules.DRY_TICKS;
 
 		BloodSpilledLedger.set(level, grass, WorldAnswerRules.bandFloor(WorldAnswerRules.STIRRING));
-		helper.assertFalse(WorldAnswer.stainFaded(level, cell, dry, 0.0F), "a quiet region stained the grass");
+		helper.assertFalse(WorldAnswer.stainFaded(level, pool, 0.0F), "a quiet region stained the grass");
 		BloodSpilledLedger.set(level, grass, WorldAnswerRules.bandFloor(WorldAnswerRules.HEAVY));
-		helper.assertFalse(WorldAnswer.stainFaded(level, cell, dry, 0.99F), "the ground remembered on a failed roll");
-		level.setBlock(cell, dry, 3);
-		GroundNetwork.ageStain(level, cell, dry, 0.0F);
-		BlockState wornAway = level.getBlockState(cell);
+		helper.assertFalse(WorldAnswer.stainFaded(level, pool, 0.99F), "the ground remembered on a failed roll");
+		helper.assertFalse(WorldAnswer.stainFaded(level, pool.withAmount((float) WorldAnswerRules.SOD_MIN_ML - 1.0F), 0.0F),
+				"a pool too small to stain the grass stained it");
+		BloodPools.rewet(level, pool, worn);
+		BloodPools.sweep(level);
 		boolean remembered = level.getBlockState(grass).is(BlockInit.stained_sod.get())
-				|| WorldAnswer.stainFaded(level, cell, dry, 0.0F);
-		helper.assertTrue(wornAway.isAir(), "the dry stain did not wear away");
+				|| WorldAnswer.stainFaded(level, pool, 0.0F);
+		var held = HemoCapabilityAccess.findBloodPools(level.getChunkAt(cell));
+		helper.assertTrue(held == null || held.pools().stream().noneMatch(left -> left.id() == pool.id()),
+				"the worn pool was not swept away");
 		helper.assertTrue(remembered && level.getBlockState(grass).is(BlockInit.stained_sod.get()),
-				"a stain wearing away in a heavy region left no stained sod");
+				"a floor pool wearing away in a heavy region left no stained sod");
 
 		BlockState sod = level.getBlockState(grass);
 		// One source for the whole loop: java.util.Random's first float is nearly the same for neighbouring seeds.

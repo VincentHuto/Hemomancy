@@ -9,6 +9,7 @@ import com.vincenthuto.hemomancy.common.manipulation.SchoolHitHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.network.ConductionPathPacket;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -58,14 +59,24 @@ public final class ConductionManager {
         return ownerLedger(owner).claim(victim.getUUID(),now) && discharge.claim(victim.getUUID(),now);
     }
 
+    /**
+     * Water, a block in {@link #CONDUCTORS}, or a cell a turned Ductilis pool covers (ground blood, stage 3: a live pool
+     * counts as a conductor for Ductilis's own moves only while it lies turned). Both sides: pools are synced, so the
+     * client's node filter gives the same answer. The pool is asked last, and it skips chunks holding no pools.
+     */
     public static boolean isConductor(Level level,BlockPos pos) {
         return level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos)
-                && (level.getFluidState(pos).is(FluidTags.WATER) || level.getBlockState(pos).is(CONDUCTORS));
+                && (level.getFluidState(pos).is(FluidTags.WATER) || level.getBlockState(pos).is(CONDUCTORS) || livePool(level,pos));
+    }
+
+    /** Whether a pool turned as Ductilis covers {@code pos} (ground blood, stage 3). */
+    private static boolean livePool(Level level,BlockPos pos) {
+        return BloodPools.turnedCovers(level,pos,EnumBloodTemper.DUCTILIS);
     }
 
     public static List<BlockPos> graph(ServerLevel level,BlockPos seed) {
         return ConductorGraph.collect(seed,p -> level.hasChunkAt(p) && !level.isOutsideBuildHeight(p),
-                p -> level.getFluidState(p).is(FluidTags.WATER) || level.getBlockState(p).is(CONDUCTORS));
+                p -> level.getFluidState(p).is(FluidTags.WATER) || level.getBlockState(p).is(CONDUCTORS) || livePool(level,p));
     }
 
     public static boolean energizeAt(LivingEntity owner,BlockPos seed,Discharge discharge) {
@@ -259,16 +270,20 @@ public final class ConductionManager {
     }
 
     private static boolean touchesConductor(Level level,BlockPos pos,AABB body) {
-        if (!isConductor(level,pos)) return false;
+        if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) return false;
         var fluid=level.getFluidState(pos);
         if (fluid.is(FluidTags.WATER) && body.intersects(new AABB(pos.getX(),pos.getY(),pos.getZ(),
                 pos.getX()+1,pos.getY()+fluid.getHeight(level,pos),pos.getZ()+1))) return true;
         var state=level.getBlockState(pos);
-        if (!state.is(CONDUCTORS)) return false;
-        var shape=state.getCollisionShape(level,pos);
-        // Rails and pressure plates have no collision but still have a thin physical surface.
-        if (shape.isEmpty()) shape=state.getShape(level,pos);
-        return shape.toAabbs().stream().anyMatch(box->body.intersects(box.move(pos)));
+        if (state.is(CONDUCTORS)) {
+            var shape=state.getCollisionShape(level,pos);
+            // Rails and pressure plates have no collision but still have a thin physical surface.
+            if (shape.isEmpty()) shape=state.getShape(level,pos);
+            if (shape.toAabbs().stream().anyMatch(box->body.intersects(box.move(pos)))) return true;
+        }
+        // A live Ductilis pool's cell is touched by a body that stands in the pool itself.
+        return !fluid.is(FluidTags.WATER) && livePool(level,pos)
+                && BloodPools.turnedCovers(level,body,EnumBloodTemper.DUCTILIS);
     }
 
     private static Vec3 surfacePoint(Level level,BlockPos pos,Vec3 target) {

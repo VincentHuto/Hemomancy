@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.mortem;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.damage.SchoolState;
 import com.vincenthuto.hemomancy.common.damage.SchoolStates;
@@ -227,7 +228,8 @@ public final class DeadPledgeTally {
 	 */
 	public static void redeem(LivingDamageEvent.Pre event) {
 		LivingEntity body = event.getEntity();
-		if (!(event.getSource().getEntity() instanceof ServerPlayer pledger) || pledger == body) return;
+		if (!(event.getSource().getEntity() instanceof ServerPlayer pledger) || pledger == body
+				|| !HemoDamageTypes.paysAttacker(event.getSource())) return;
 		Pledge pledge = PLEDGES.get(pledger.getUUID());
 		if (pledge == null || pledge.pledged + pledge.owed <= 0.0F || !MortemAfflictions.afflicted(body)) return;
 		float held = body.getHealth() + body.getAbsorptionAmount();

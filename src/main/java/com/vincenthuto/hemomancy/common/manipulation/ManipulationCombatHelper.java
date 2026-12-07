@@ -121,7 +121,11 @@ public final class ManipulationCombatHelper {
 		return null;
 	}
 
-	private static LivingEntity controller(LivingEntity entity) {
+	/**
+	 * Who acts for {@code entity}: the creator of a Blood Construct, the owner of a tamed, summoned or bound body (when
+	 * that owner is a player in the same level), else the entity itself.
+	 */
+	public static LivingEntity controller(LivingEntity entity) {
 		if (entity instanceof BloodConstructEntity construct && construct.getCreator() != null) return construct.getCreator();
 		java.util.UUID id = entity instanceof OwnableEntity ownable ? ownable.getOwnerUUID()
 				: entity instanceof BoundPuppeteerSummon bound ? bound.hemomancy$getOwnerUUID() : null;

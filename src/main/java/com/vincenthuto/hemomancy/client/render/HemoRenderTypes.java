@@ -74,6 +74,27 @@ public final class HemoRenderTypes {
 					.setCullState(RenderType.NO_CULL).setLightmapState(RenderType.NO_LIGHTMAP)
 					.setLayeringState(RenderType.VIEW_OFFSET_Z_LAYERING).createCompositeState(false));
 
+	/** The clock of {@link #GROUND_BLOOD}, set once a frame by the pool renderer. */
+	public static final SchoolRenderTypes.Clock GROUND_BLOOD_CLOCK = new SchoolRenderTypes.Clock();
+	/** World up in the space the pools are drawn in, set with the clock: the sky a wet pool mirrors. */
+	public static final Vector3f GROUND_BLOOD_UP = new Vector3f(0.0F, 1.0F, 0.0F);
+
+	/**
+	 * Spilled blood lying on any surface (ground blood, stage 1; shaders/core/world/ground_blood). One type for every
+	 * pool: each vertex carries its pool's seed, drawn radius and age, so pools never split a batch. Lit by the world,
+	 * translucent, depth-tested and nudged toward the camera so it sits on the face, never written to depth.
+	 */
+	public static final RenderType GROUND_BLOOD = RenderType.create("ground_blood",
+			DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 16384, false, true,
+			RenderType.CompositeState.builder().setShaderState(ShaderInit.GROUND_BLOOD.getShard())
+					.setTexturingState(SchoolRenderTypes.uniforms(GROUND_BLOOD_CLOCK, "ground_blood", ShaderInit.GROUND_BLOOD,
+							1.0F, () -> setUniform(ShaderInit.GROUND_BLOOD.getInstance().get(), "ViewUp",
+									GROUND_BLOOD_UP.x, GROUND_BLOOD_UP.y, GROUND_BLOOD_UP.z)))
+					.setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
+					.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST).setWriteMaskState(RenderType.COLOR_WRITE)
+					.setCullState(RenderType.NO_CULL).setLightmapState(RenderType.LIGHTMAP)
+					.setLayeringState(RenderType.VIEW_OFFSET_Z_LAYERING).createCompositeState(false));
+
 	public static final RenderType QLIPHOTH_CORE = RenderType.create("qliphoth_core",
 			DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, true,
 			RenderType.CompositeState.builder()

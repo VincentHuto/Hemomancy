@@ -14,7 +14,7 @@ import java.util.function.Predicate;
 
 /**
  * The ground network's numbers and its pure rules (core-loop Track 6): how a run of gouges or veins hangs together,
- * how far a pulse travels and how fast it lights, how a stain ages, how much a vein may grow and carry, and how a
+ * how far a pulse travels and how fast it lights, what a pour into a pool costs, how much a vein may grow and carry, and how a
  * basin's level reads in its gutters. No level access: the callers hand in what they see.
  */
 public final class GroundRunRules {
@@ -48,28 +48,12 @@ public final class GroundRunRules {
 	/** Ticks between two pulses one player sends into the ground. */
 	public static final int PULSE_INTERVAL = 20;
 
-	// ── Stains ──
+	// ── Pouring into pools ──
 
-	public static final int WET = 0;
-	public static final int TACKY = 1;
-	public static final int DRY = 2;
-	/** The blood one new stain costs. */
+	/** The blood one plain Projection pour into a pool costs, and what one Absorption draw takes out of a pool. */
 	public static final double STAIN_ML = 4.0D;
-	/** Wetting a tacky or dry stain again. */
-	public static final double REWET_ML = 2.0D;
-	/** What Absorption takes back up from a wet stain. */
-	public static final double STAIN_REFUND_ML = 2.0D;
-	/** Ticks between two stains one player lays, or two the Absorption takes up. */
+	/** Ticks between two pours one player makes, or two draws Absorption takes. */
 	public static final int STAIN_INTERVAL = 4;
-	/** The chance a random tick ages a wet or tacky stain one step. */
-	public static final float AGE_CHANCE = 0.5F;
-	/** The chance a random tick wears a dry stain away. */
-	public static final float FADE_CHANCE = 0.25F;
-	/** The chance a creature with blood leaves a stain where it died. */
-	public static final float KILL_STAIN_CHANCE = 0.35F;
-	/** The chance, every {@link #BLEED_CHECK_TICKS}, that a heavily bleeding creature leaves a stain. */
-	public static final float BLEED_STAIN_CHANCE = 0.25F;
-	public static final int BLEED_CHECK_TICKS = 40;
 
 	// ── Living veins ──
 
@@ -189,17 +173,6 @@ public final class GroundRunRules {
 	/** How long a run stays lit for a catalyst worth {@code ticks}; a bare pulse is short. */
 	public static int litTicks(int catalystTicks) {
 		return catalystTicks > 0 ? catalystTicks : BARE_LIT_TICKS;
-	}
-
-	/** A stain's age after one random tick: wet to tacky to dry, or -1 when a dry stain wears away. */
-	public static int nextStainAge(int age, float roll) {
-		if (age >= DRY) return roll < FADE_CHANCE ? -1 : DRY;
-		return roll < AGE_CHANCE ? age + 1 : age;
-	}
-
-	/** What Absorption takes back from a stain of {@code age}: part of a wet stain, nothing from an older one. */
-	public static double stainRefund(int age) {
-		return age == WET ? STAIN_REFUND_ML : 0.0D;
 	}
 
 	/** The total vein length a player of Harbinger degree {@code degree} may keep grown. */

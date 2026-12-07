@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 40,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Ductilis",
+  "subtitle": "Blood that carries",
+  "text": "Ductilis blood you spilled wakes as current, at your step toward Ductilis (see Ground Blood). Every strike it makes needs a clear line from the pool, or from the body the current left, and reaches only the enemies in your fight. Slight: the pool goes live where it lies, on a floor, a wall or a ceiling, for five seconds. Once a second it shocks each enemy standing in it with a level of Disrupted, spending 2 mL of the pool for each. While it lies live it counts as a conductor for your Ductilis memories, as water does; when its turn ends, or the blood runs out, the pool is gone and conducts nothing. Middle: an arc leaves the pool for the nearest enemy and jumps on to one more within four blocks of it, a heart and a half of harm and a level of Disrupted on each. A body already carrying Lodestone or charge passes the arc one jump further, up to four bodies. It spends 8 mL. Major: the pool is spent whole on an impulse that leaps from the pool to the nearest enemy and on from body to body, a fifth of a second a jump: one body from a small pool, two from 16 mL and three from 64. Each takes three hearts from a little blood rising to six at 64 mL, and its attack is broken; one already at a full stack of Disrupted is seized for a second. A boss takes the harm and nothing else. No network of conductors is set going.",
+  "icon": "hemomancy:neurotic_enzyme"
+}

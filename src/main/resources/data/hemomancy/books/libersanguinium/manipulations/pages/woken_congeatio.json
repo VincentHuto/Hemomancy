@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 39,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Congeatio",
+  "subtitle": "Blood that sets",
+  "text": "Congeatio blood you spilled wakes as frost, at your step toward Congeatio (see Ground Blood). Every strike it makes needs a clear line from the pool to the body, and reaches only the enemies in your fight. It lays no ice: what freezes is the blood itself. Slight: the pool glazes over where it lies for five seconds. On a floor the glaze is a slick: an enemy that steps onto it keeps going the way it was going, losing only a little of its speed each moment, and cannot stop or turn more than a little until it slides off. A body standing still is not carried, and a boss, a player or anything too heavy keeps its footing. A glazed wall or ceiling only shines. The glaze spends nothing; when it thaws, the pool is gone. Middle: frost climbs the two nearest enemies, laying a level of Rime for six seconds and a heart and a half of harm on each. It spends 8 mL. Major: the pool is spent whole on a frost front that runs out from it to four blocks in a second and a half. Each enemy it passes, one from a small pool, two from 16 mL and four from 64, takes three hearts from a little blood rising to six at 64 mL and a level of Rime. A body the front brings to three levels of Rime is set solid where it stands for three seconds. A boss is never set.",
+  "icon": "hemomancy:frigid_enzyme"
+}

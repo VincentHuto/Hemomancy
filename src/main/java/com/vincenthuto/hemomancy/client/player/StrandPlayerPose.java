@@ -78,9 +78,7 @@ final class StrandPlayerPose {
 			LashRules.State lash = strand.lash;
 			return lash.seeded() ? lash.previous(LEAD_NODE).lerp(lash.node(LEAD_NODE), partial) : null;
 		}
-		if (strand.form() == StrandForm.PLANT) return strand.point;
-		if (strand.form() == StrandForm.SPRAY || strand.end == null)
-			return player.getEyePosition(partial).add(player.getViewVector(partial).scale(3.0D));
+		if (strand.end == null) return player.getEyePosition(partial).add(player.getViewVector(partial).scale(3.0D));
 		return strand.endPrevious.lerp(strand.end, partial);
 	}
 }

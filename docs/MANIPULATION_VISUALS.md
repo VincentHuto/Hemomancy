@@ -63,3 +63,15 @@ Boss telegraphs, hazards and impacts meet the same bar (user, 2026-11-06): a foo
 Visual timing never gates gameplay. The server owns windows, damage and cooldowns, and the presentation timeline is decorative. Pair new geometry with a source-contract test that its renderer hook and draw order are in place, plus JVM tests for the pure rules.
 
 No vanilla `ParticleTypes` in `common/manipulation/`: use a `ManipulationVisuals.Form` or `HemoParticleData`. `ManipulationVanillaParticleSourceTest` fails the build if one comes back. Outside that package the vanilla particle sweep finished on 2026-11-14 (VX-6): `VanillaParticleRatchetTest` allows only the 17 listed files, each for block debris, item crumbs, water or a vanilla fixture's own cue.
+
+## Briefing a look
+
+The standard above says what a good look contains. This is how to get one built, from the ground-blood waking pass of 2026-12-07 (eight schools, built by agents; the owner called it the bar, Lux and Tenebris most of all).
+
+- **Fix the mechanic first, in numbers.** Brief the look of an exact moment ("a shadow leaps to one enemy and clings over its eyes for 120 ticks"), never "an effect for X". Three distinct moments read better than one effect in three sizes.
+- **Give the school one line of identity and what it must not be.** Tenebris is ink and shade, not a void or black smoke. Lux is light, lens and prism, not a glow. Mortem is rot, mold and fruiting fungus. Congeatio is glaze, frost and ice. Ductilis is nerve and live current. Ferric is filings, lodestone and plate. Animus is muscle, vessel and tendon.
+- **Require it to read unlike what is already built, and name those looks.** Build a set in sequence so each builder has finished looks to learn the structure from and to differ from.
+- **One geometry class a look, on the mod's own materials and particles.** No private shader art.
+- **The builder looks at its own stills.** It launches the review client, reads every still and goes round again, two to four times, before it reports. It also lists what still reads weak; those lines go to the owner's play rows.
+- **Stage for the school.** Dark effects are shot in daylight on a pale floor. Bodies face the camera when the look is on the face.
+- **Pass shader lessons forward.** On the Lux material `LUX_SHELL` (shape 9) has no edge mask and draws a hard square: use `POOL` for glow cards. On the Ductilis material thin `LINE` ribbons wash out in daylight: use widths of about 0.2 to 0.3 with a `GLOW` sheath.

@@ -18,13 +18,13 @@ public final class StrandCue {
 	private static final LashRules.Phase[] PHASES = LashRules.Phase.values();
 
 	/** The accents a strand fires at a server point: each is one burst. */
-	public enum Accent { CRACK, PIERCE, DRENCH, ERUPTION, BRAND, TELEGRAPH, TAP, GRASP, JAVELIN, DOME, BEAM, VOLLEY, SEAR }
+	public enum Accent { CRACK, PIERCE, ERUPTION, BRAND, TAP, GRASP, JAVELIN, DOME, BEAM, VOLLEY, SEAR }
 
 	/**
 	 * A strand cue as a client reads it. {@code skill} is the caster's skill level the form's motion depends on (Taut Line
-	 * for a lash or jet, Deep Brand for a brand, 0 otherwise), so every client runs the caster's rules, not its own;
-	 * {@code twin} says the off hand pours a second strand (Second Strand, CL-27). {@code phase} is a lash's phase as
-	 * the server has it (a lash's {@code param} is its charge); other forms carry {@code CHARGING} and never read it.
+	 * for a lash), so every client runs the caster's rules, not its own; {@code twin} says the off hand pours a second
+	 * strand (Second Strand, CL-27). {@code phase} is a lash's phase as the server has it (a lash's {@code param} is its
+	 * charge).
 	 */
 	public record Decoded(StrandForm form, EnumBloodTemper primary, @Nullable EnumBloodTemper secondary, boolean leftArm,
 			double param, int skill, boolean twin, LashRules.Phase phase) {
@@ -50,7 +50,7 @@ public final class StrandCue {
 
 	/**
 	 * Bits 0-2 form, 3-6 primary school, 7-10 secondary + 1 (0 for none), 11 left arm, 12-18 the form's state in
-	 * hundredths (jet pressure, plant fill, brand progress, a lash's charge); bit 19 keeps the count positive and
+	 * hundredths (a lash's charge); bit 19 keeps the count positive and
 	 * non-zero; bits 20-21 the skill level the form's motion reads (0 to 3); bit 22 the twin; bits 23-24 a lash's phase.
 	 */
 	public static int encode(StrandForm form, EnumBloodTemper primary, @Nullable EnumBloodTemper secondary, boolean leftArm,

@@ -52,6 +52,16 @@ public final class HemoAttachmentTypes {
             ATTACHMENT_TYPES.register("fed_ground", () -> AttachmentType
                     .serializable(com.vincenthuto.hemomancy.common.world.farm.FedGroundStamps::new).build());
 
+    /**
+     * The blood pools anchored in a chunk (ground blood, stage 1); a chunk attachment, saved only while it holds a pool,
+     * and synced whole to the clients watching the chunk through NeoForge's own attachment sync.
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk>> BLOOD_POOLS =
+            ATTACHMENT_TYPES.register("blood_pools", () -> AttachmentType
+                    .builder(() -> new com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk())
+                    .serialize(com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk.CODEC, chunk -> !chunk.isEmpty())
+                    .sync(com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk.STREAM_CODEC).build());
+
     /** Who placed each hanging scab spike, by its root (CQ-3); a chunk attachment. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.world.farm.ScabSpikePlacers>> SCAB_SPIKE_PLACERS =
             ATTACHMENT_TYPES.register("scab_spike_placers", () -> AttachmentType

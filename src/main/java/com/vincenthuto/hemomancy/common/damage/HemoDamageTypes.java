@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.damage;
 import com.vincenthuto.hemomancy.Hemomancy;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -24,6 +25,39 @@ public final class HemoDamageTypes {
      */
     public static final ResourceKey<DamageType> BLOOD_ABSORPTION = ResourceKey.create(Registries.DAMAGE_TYPE, Hemomancy.rloc("blood_absorption"));
 
+    /**
+     * Spilled blood woken in sympathy with the Harbinger who spilled it (ground blood, stage 2): it names the spiller, so a
+     * creature turns on them and a kill is theirs, but it is a plain source, never a school hit, it spills nothing, and a
+     * kill by it pays no kill bounty: waking is not a cast and shifts no Temperament ({@link #paysKillBounty}).
+     */
+    public static final ResourceKey<DamageType> WOKEN_BLOOD = ResourceKey.create(Registries.DAMAGE_TYPE, Hemomancy.rloc("woken_blood"));
+
+    /**
+     * Damage that is not a blow (ground blood): what ticks on a body over time and blood drawn out rather than spilled. It
+     * throws no spill and opens no wound woken Mortem's mold waits for. A new damage-over-time type joins the tag
+     * {@code data/hemomancy/tags/damage_type/not_a_blow.json}.
+     */
+    public static final TagKey<DamageType> NOT_A_BLOW = TagKey.create(Registries.DAMAGE_TYPE, Hemomancy.rloc("not_a_blow"));
+
+    /**
+     * Woken blood's damage: it names the spiller as its cause but has no direct entity, so nothing reads it as the
+     * spiller's own blow ({@link DamageSource#isDirect} is false). It carries the spiller's position, so a body is still
+     * knocked back away from them.
+     */
+    public static DamageSource wokenBlood(Level level, Entity spiller) {
+        return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(WOKEN_BLOOD), null, spiller, spiller.position());
+    }
+
+    /**
+     * Whether an attacker's on-hit or on-kill payoff (a lifesteal, a morphling's strike, a scar's answer, a kill
+     * milestone) may fire for {@code source}. Woken blood names its spiller but pays them nothing: blood never comes back
+     * from blood woken on the ground (ground blood).
+     */
+    public static boolean paysAttacker(DamageSource source) {
+        return source == null || !source.is(WOKEN_BLOOD);
+    }
+
     public static DamageSource bloodAbsorption(Level level, Entity drawer) {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(BLOOD_ABSORPTION), drawer, drawer);
@@ -31,10 +65,11 @@ public final class HemoDamageTypes {
 
     /**
      * Whether a kill by {@code source} pays the killer's bounty (kill blood and the Temperament kill shift). A kill by
-     * draw does not: the draw already paid its blood and Temper, so the creature would be counted twice.
+     * draw does not: the draw already paid its blood and Temper, so the creature would be counted twice. Nor does a kill
+     * by woken blood, which is not a cast (ground blood, stage 2).
      */
     public static boolean paysKillBounty(DamageSource source) {
-        return source == null || !source.is(BLOOD_ABSORPTION);
+        return source == null || !source.is(BLOOD_ABSORPTION) && !source.is(WOKEN_BLOOD);
     }
 
     public static DamageSource attributed(DamageSource source, SchoolHitContext context, @Nullable Entity owner) {

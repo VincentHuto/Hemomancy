@@ -52,6 +52,8 @@ public final class DamageStages {
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void attackers(LivingDamageEvent.Pre event) {
+		// Woken blood names its spiller but is no blow of theirs: no attacker's bonus rides on it (ground blood).
+		if (!HemoDamageTypes.paysAttacker(event.getSource())) return;
 		ThelemicMemoryEvents.applySanguineFists(event);
 		UnstainedMilestoneHandler.applyAbsolvedBonus(event);
 		ManipulationReactiveEvents.applyPenumbralAmbush(event);

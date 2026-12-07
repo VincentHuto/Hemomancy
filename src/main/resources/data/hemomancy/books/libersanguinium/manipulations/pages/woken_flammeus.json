@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 35,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Flammeus",
+  "subtitle": "Blood that catches",
+  "text": "Flammeus blood you spilled wakes as fire, at your step toward Flammeus (see Ground Blood). Every flame it makes needs a clear line from the pool to the body, and burns only the enemies in your fight. Slight: the pool catches where it lies, on a floor, a wall or a ceiling, and burns as crimson flame for five seconds. The flame is the blood itself: it sets no fire, nothing catches from it and it cannot spread. About once a second an enemy standing in it takes half a heart and Searing for four seconds, and each burn spends 2 mL of the pool; when the flame ends, or the blood runs out, the pool is gone. Middle: the pool spurts two jets of flame, the first at the nearest enemy and the other at a slant of its own. Each jet reaches four blocks, and an enemy in one is burned once, for a heart and a half and Searing for four seconds. A spurt spends 8 mL, so a large pool spurts again and again. Major: the pool bursts and is spent whole. Enemies within two and a half blocks are burned by the burst, and it throws a seeking orb at each of the nearest enemies, one from a small pool, two from 16 mL and four from 64. An orb seeks its body for up to three seconds; one that reaches it sticks as napalm and burns it once a second for six seconds, and water and rain do not put it out. The burst and the napalm each deal half of what the pool is worth: three hearts in all for a little blood, rising to six at 64 mL. A body immune to Searing stays immune.",
+  "icon": "hemomancy:fervent_enzyme"
+}

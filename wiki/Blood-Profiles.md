@@ -17,8 +17,12 @@ Blood composition and collection requirements are authored per entity at
 custom addon properties. `hemomancy:fungal` retains the infected-fungus centrifuge
 output. Memberships are deduplicated and ordered consistently.
 
-Missing lists default to empty; a missing boolean defaults to false. A missing
-profile has those same defaults. Invalid field types, unknown tempers, and
+Missing lists default to empty; a missing boolean defaults to false, except
+`spills`, which defaults to true. `spills` says whether a Harbinger's violence leaves
+the creature's blood on the ground as a pool, carrying its `tempers` (ground blood,
+2026-12-06); it is the only question about spilling. A kill's Temperament shift
+also follows `tempers`, an even share each. A missing profile has those same
+defaults. Invalid field types, unknown tempers, and
 invalid property IDs reject that file with an error identifying its resource.
 Unknown entity IDs are allowed so addon definitions can remain dormant when the
 addon is absent. An unresolved source in an existing vial remains unreadable.

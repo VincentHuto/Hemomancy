@@ -162,6 +162,39 @@ class ManipulationFamilyRegistryTest {
 		assertEquals(90, known.get(baseline).getXp());
 	}
 
+	@Test
+	void normalizingMergesASavedCopyAndARegisteredCopyOfOneMemory() {
+		BloodManipulation saved = manipulation("sanguine_mending");
+		BloodManipulation registered = manipulation("sanguine_mending");
+		BloodManipulation other = manipulation("blood_rush");
+		var known = new LinkedHashMap<BloodManipulation, ManipLevel>();
+		known.put(saved, new ManipLevel(1, 14));
+		known.put(other, new ManipLevel(0, 0));
+		known.put(registered, new ManipLevel(3, 90));
+
+		assertTrue(ManipulationFamilyRegistry.normalizeKnown(known));
+		assertEquals(java.util.List.of(saved, other), java.util.List.copyOf(known.keySet()));
+		assertEquals(3, known.get(saved).getCurrentLevel());
+		assertEquals(90, known.get(saved).getXp());
+		assertFalse(ManipulationFamilyRegistry.normalizeKnown(known));
+	}
+
+	@Test
+	void normalizingMergesCopiesInsideAFamilyToo() {
+		BloodManipulation baseline = manipulation("blood_shot");
+		BloodManipulation form = manipulation("guided_blood_shot");
+		BloodManipulation formCopy = manipulation("guided_blood_shot");
+		var known = new LinkedHashMap<BloodManipulation, ManipLevel>();
+		known.put(baseline, new ManipLevel(1, 14));
+		known.put(form, new ManipLevel(1, 14));
+		known.put(formCopy, new ManipLevel(4, 185));
+
+		assertTrue(ManipulationFamilyRegistry.normalizeKnown(known));
+		assertEquals(java.util.List.of(baseline, form), java.util.List.copyOf(known.keySet()));
+		assertSame(known.get(baseline), known.get(form));
+		assertEquals(4, known.get(baseline).getCurrentLevel());
+	}
+
 	private static BloodManipulation manipulation(String name) {
 		return new BloodManipulation(name, 10, 0, 0, EnumManipulationType.QUICK,
 				EnumManipulationRank.HUMILIS, EnumBloodTemper.ANIMUS, EnumVeinSections.HEAD);

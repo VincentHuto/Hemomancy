@@ -114,7 +114,82 @@ public final class ManipulationVisuals {
         FLAME_PAINT_HELD,
         // The humoral constitution's paroxysm, keyed to the caster (radius 1, count the dominant schools as a mask of
         // EnumBloodTemper ordinals): the veins surging in those schools' colours; a zero life retires it (2026-12-01).
-        PAROXYSM_SURGE
+        PAROXYSM_SURGE,
+        // Ground blood, stage 2: a pool of the opposite of its spiller's strongest Temper drawing back from them, a burst
+        // from the pool's anchor to the spiller's feet (radius the pool's drawn radius, count the pool's facing as its 3D
+        // data value).
+        BLOOD_RECOIL,
+        // Ground blood, stage 2, Flammeus woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count FlammeusWakingRules.turnCue(facing)), the flare as it catches; a turned
+        // pool's standing flame is drawn from the pool itself. A body burned standing in it: a burst from its feet to its
+        // top (radius its half width, count FlammeusWakingRules.TOUCH_CUE). The spurt: one burst a jet, from its mouth to
+        // its reach (count 1 + a seed). The burst: from the pool's anchor (radius the burst's reach, count the facing as
+        // for the turn). An orb, keyed to the body it seeks (to = where it left the pool, count 1 + a seed); napalm
+        // clinging, keyed to the burning body (radius its half width); a zero life retires either.
+        WOKEN_FLAME, FLAME_SPURT, NAPALM_BURST, NAPALM_ORB, NAPALM_CLING,
+        // Ground blood, stage 3, Animus woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count AnimusWakingRules.facingCue(facing)), the first beat; a turned pool's
+        // beating bed is drawn from the pool itself. A body pressed standing in it: a burst from its feet to its top
+        // (radius its half width, count AnimusWakingRules.TOUCH_CUE). A tendon, keyed to the seized body (to = the pool's
+        // mouth, radius the pool's drawn radius, count the facing cue), following it as it is reeled; a zero life retires
+        // it. A crawling heart, keyed to the body it seeks (to = where it left the pool, count
+        // AnimusWakingRules.heartCue); a zero life retires it. Its rupture: a burst at the body's middle (to = its top,
+        // radius its half width, count 1 + the Pressure levels spent).
+        WOKEN_PULSE, WOKEN_TENDON, CRAWLING_HEART, HEART_RUPTURE,
+        // Ground blood, stage 3, Ferric woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count FerricWakingRules.facingCue(facing)), the filings standing up; a turned
+        // pool's bed of filings is drawn from the pool itself. A burr lodging in a body standing in it: a burst from its
+        // feet to its top (radius its half width, count FerricWakingRules.TOUCH_CUE). A snap, keyed to each snapped body
+        // (to = what draws it: the other body where it stood, or its point in the pool; radius its half width; count
+        // FerricWakingRules.TOWARD_BODY or TOWARD_POOL); a zero life retires it. The clash: a burst where they met (radius
+        // its size, count 2 for two bodies, 1 for one met by the pool). Plates folding, keyed to their body (radius its
+        // half width, count 1 + a seed); a zero life retires them. The crush: a burst at the body's middle (to = its top,
+        // radius its half width).
+        LODESTONE_BED, FILING_SNAP, FILING_CLASH, CLOSING_PLATES, PLATE_CRUSH,
+        // Ground blood, stage 3, Mortem woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count MortemWakingRules.facingCue(facing)), the rot spreading; a turned pool's
+        // bed of mould is drawn from the pool itself. Necrosis laid on a body standing in it: a burst from its feet to its
+        // top (radius its half width, count MortemWakingRules.TOUCH_CUE). The mould, keyed to the body it takes (to = the
+        // pool's mouth, radius its half width, count 1 + a seed); a zero life retires it. The reopening: a burst at the
+        // body's middle (to = its top, radius its half width). A fruiting body, keyed to its host (to = the pool's mouth,
+        // radius its half width, count 1 + a seed); a zero life retires it. Its seeding: a burst from the host's middle to
+        // a seeded body's middle (radius the host's half width, count MortemWakingRules.SEEDING), or at the host as it
+        // falls (to = its top, count MortemWakingRules.FALLING).
+        WOKEN_ROT, MOLD_MANTLE, MOLD_REOPEN, FRUITING_BODY, FRUIT_SEED,
+        // Ground blood, stage 3, Congeatio woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count CongeatioWakingRules.facingCue(facing)), the glaze skinning over; a turned
+        // pool's glaze is drawn from the pool itself. Frost climbing a body, keyed to it (to = the pool's mouth, radius its
+        // half width, count 1 + a seed); a zero life retires it. The frost front: a burst from the pool's anchor to a block
+        // out along its facing (radius its reach, count the facing cue as for the turn). A body set solid is HOUR_PRESERVE.
+        WOKEN_GLAZE, FROST_CLIMB, FROST_FRONT,
+        // Ground blood, stage 3, Ductilis woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count DuctilisWakingRules.facingCue(facing)), the pool going live; a turned
+        // pool's live net is drawn from the pool itself. A shock climbing a body standing in it: a burst from its feet to
+        // its top (radius its half width, count DuctilisWakingRules.TOUCH_CUE). One leg of the arc: a burst from where the
+        // leg leaves (the pool's mouth, or the last body's middle) to the struck body's middle (radius the pool's drawn
+        // radius on the first leg, else its half width; count DuctilisWakingRules.legCue(leg)). The impulse: a burst from
+        // where it leaves to the body it crosses to (count DuctilisWakingRules.impulseCue(hop, false, false)), and its
+        // arrival, a burst at the body's middle to its top (radius its half width, count impulseCue(hop, true, seized)).
+        WOKEN_CURRENT, NERVE_ARC, WOKEN_IMPULSE,
+        // Ground blood, stage 3, Lux woken. The turn: a burst from a pool's anchor to a block out along its facing (radius
+        // the pool's drawn radius, count LuxWakingRules.facingCue(facing)), the pool turning to a lens of light; a turned
+        // pool's light is drawn from the pool itself. A body lit standing in it: a burst from its feet to its top (radius
+        // its half width, count LuxWakingRules.TOUCH_CUE). The prism sweep: a burst from the pool's anchor to a block out
+        // along its facing (radius its reach, count the facing cue), and a ray from the prism to each lit body's middle
+        // (radius its half width, count LuxWakingRules.rayCue(index)). The faceted eye: a burst at the eye to the pool's
+        // anchor (radius the pool's drawn radius, count the facing cue), keyed by where it stands so a zero life closes it.
+        // An answer: a burst from the eye to the shooter's middle (count LuxWakingRules.ANSWERED), or to where a shot was
+        // burnt away (count LuxWakingRules.BURNT).
+        WOKEN_LENS, PRISM_SWEEP, FACETED_EYE, EYE_ANSWER,
+        // Ground blood, stage 3, Tenebris woken. The turn: a burst from a pool's anchor to a block out along its facing
+        // (radius the pool's drawn radius, count TenebrisWakingRules.facingCue(facing)), the pool going to shade; a turned
+        // pool's shade is drawn from the pool itself. A body Obscured standing in it: a burst from its feet to its top
+        // (radius its half width, count TenebrisWakingRules.TOUCH_CUE). The dark field: a burst at the pool's anchor to a
+        // block out along its facing (radius its reach, count the facing cue), keyed by where it stands so a zero life
+        // sinks it. A body the field holds blind, keyed to it (to = the field's anchor, radius its half width, count 1 + a
+        // seed); a zero life retires it. A shadow clinging to a body's eyes, keyed to it (to = the pool's mouth, radius its
+        // half width, count 1 + a seed); a zero life retires it.
+        WOKEN_SHADE, SHADE_FIELD, SHADE_BLIND, EYE_SHADOW
     }
 
     public static void burst(ServerLevel level, Form form, Vec3 from, Vec3 to, double radius, int ticks) {

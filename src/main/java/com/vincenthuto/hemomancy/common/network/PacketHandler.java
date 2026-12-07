@@ -72,7 +72,10 @@ public class PacketHandler {
     // 65: blood moveset stage 3, batch A appended ManipulationVisuals forms and the SEAR strand accent (sent by ordinal).
     // 66: blood moveset stage 3, batch B added DeadPledgeSyncPacket and GravewalkPacket and appended ManipulationVisuals
     // forms (Ductilis, Lux, Mortem, Tenebris).
-    public static final String PROTOCOL_VERSION = "78";
+    // 79: ground blood stage 1 retired the jet, spray, plant and brand strands and the DRENCH and TELEGRAPH accents
+    // (StrandForm and StrandCue.Accent are sent by ordinal).
+    // 81: ground blood stage 3 appends the seven schools' woken ManipulationVisuals forms (sent by ordinal).
+    public static final String PROTOCOL_VERSION = "81";
 
     // ─────────────────────────────────────────────────────────────────────────
     // ─────────────────────────────────────────────────────────────────────────

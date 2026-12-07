@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 37,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Ferric",
+  "subtitle": "Blood that draws",
+  "text": "Ferric blood you spilled wakes as iron, at your step toward Ferric (see Ground Blood). Every strike it makes needs a clear line from the pool to the body, and reaches only the enemies in your fight. It builds nothing: no spike, pillar or block is left behind. Slight: the pool stands up where it lies, on a floor, a wall or a ceiling, as a bed of iron filings around a lodestone at its heart, for five seconds. About once a second it lodges a burr in each enemy standing in it, which lays Lodestone for eight seconds and adds a needle, up to three; each burr spends 2 mL of the pool. When the filings fall, or the blood runs out, the pool is gone. Middle: the filings snap the two nearest enemies carrying Lodestone into each other, drawing them harder the nearer they come. If they meet within half a second, each takes a heart and a half. With fewer than two marked, the nearest enemy takes a burr and is snapped into the pool instead, and takes a heart and a half when it reaches it. A body too great to move (a boss, a player, anything taller than two and a half blocks or heavier than fifty hearts) stays where it stands, and the other is drawn to it. A snap spends 8 mL. Major: the pool is spent whole and iron plates rise out of the blood around the nearest marked enemy, an unmarked one taking a burr first; one from a small pool, two from 16 mL and four from 64. The plates fold shut over two seconds, slowly and then all at once, and crush it, for three hearts from a little blood rising to six at 64 mL, spending its Lodestone and every needle in it.",
+  "icon": "hemomancy:ferric_enzyme"
+}

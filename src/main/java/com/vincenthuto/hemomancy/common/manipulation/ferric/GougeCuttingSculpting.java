@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.util.PlayerBlockEdits;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -66,8 +67,7 @@ public final class GougeCuttingSculpting implements VerbSculpting {
 		BlockPos cell = host.relative(side);
 		Direction face = side.getOpposite();
 		BlockState there = level.getBlockState(cell);
-		boolean room = there.isAir() || there.getBlock() instanceof BloodGougeBlock && !MultifaceBlock.hasFace(there, face)
-				|| there.is(BlockInit.blood_stain.get());
+		boolean room = there.isAir() || there.getBlock() instanceof BloodGougeBlock && !MultifaceBlock.hasFace(there, face);
 		return room && MultifaceBlock.canAttachTo(level, face, host, level.getBlockState(host));
 	}
 
@@ -103,7 +103,10 @@ public final class GougeCuttingSculpting implements VerbSculpting {
 		BlockState there = level.getBlockState(cell);
 		BlockState gouge = (there.getBlock() instanceof BloodGougeBlock ? there : BlockInit.blood_gouge.get().defaultBlockState())
 				.setValue(MultifaceBlock.getFaceProperty(face), true);
-		return there.isAir() ? PlayerBlockEdits.place(player, cell, gouge) : PlayerBlockEdits.replace(player, cell, gouge);
+		boolean placed = there.isAir() ? PlayerBlockEdits.place(player, cell, gouge) : PlayerBlockEdits.replace(player, cell, gouge);
+		// Blood lying on the face is cut away with it.
+		if (placed) BloodPools.cutAway(level, cell, face.getOpposite());
+		return placed;
 	}
 
 	@Override

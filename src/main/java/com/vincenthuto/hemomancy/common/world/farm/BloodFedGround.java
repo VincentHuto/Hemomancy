@@ -2,12 +2,11 @@ package com.vincenthuto.hemomancy.common.world.farm;
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.plant.PlantingBasinBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.tile.harbinger.plant.PlantingBasinBlockEntity;
 import com.vincenthuto.hemomancy.common.world.ground.GroundFunction;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -15,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -60,7 +58,7 @@ public final class BloodFedGround {
 		}
 		if (basin != null) return new Feeding(BloodFedGrowthRules.BASIN, basin);
 		boolean feedRun = feedingRunBeside(level, crop);
-		int fed = BloodFedGrowthRules.level(false, feedRun, stamped(level, soil), wetStainBeside(level, crop, soil));
+		int fed = BloodFedGrowthRules.level(false, feedRun, stamped(level, soil), wetPoolBeside(level, crop));
 		return fed == BloodFedGrowthRules.UNFED ? Feeding.UNFED : new Feeding(fed, null);
 	}
 
@@ -83,7 +81,8 @@ public final class BloodFedGround {
 
 	/**
 	 * Whether the crop at {@code crop} is fed by something both sides can see in block states: a planting basin showing
-	 * {@link PlantingBasinBlock#FED} under or beside its soil, a lit feeding run beside it, or a wet stain beside it.
+	 * {@link PlantingBasinBlock#FED} under or beside its soil, a lit feeding run beside it, or a wet floor pool within a
+	 * block of it (pools reach clients with their chunk).
 	 * Safe on the client, which uses it to predict bone meal. Soil fed only by a stamp (a drip, a gutter, Vital
 	 * Effusion's soak) reads unfed here, since the chunk's stamps are server data: the client then under-predicts and the
 	 * server's answer corrects it.
@@ -94,7 +93,7 @@ public final class BloodFedGround {
 		for (Direction side : Direction.Plane.HORIZONTAL) {
 			if (showsFedBasin(level, soil.relative(side))) return true;
 		}
-		return feedingRunBeside(level, crop) || wetStainBeside(level, crop, soil);
+		return feedingRunBeside(level, crop) || wetPoolBeside(level, crop);
 	}
 
 	private static boolean showsFedBasin(Level level, BlockPos pos) {
@@ -118,22 +117,9 @@ public final class BloodFedGround {
 		return false;
 	}
 
-	/**
-	 * A wet stain lying beside the crop: on the soil next to it (a stain in a cell beside the crop, lying on its floor)
-	 * or on the side of the crop's own soil.
-	 */
-	private static boolean wetStainBeside(Level level, BlockPos crop, BlockPos soil) {
-		for (Direction side : Direction.Plane.HORIZONTAL) {
-			BlockState besideCrop = level.getBlockState(crop.relative(side));
-			if (wet(besideCrop) && MultifaceBlock.hasFace(besideCrop, Direction.DOWN)) return true;
-			BlockState besideSoil = level.getBlockState(soil.relative(side));
-			if (wet(besideSoil) && MultifaceBlock.hasFace(besideSoil, side.getOpposite())) return true;
-		}
-		return false;
-	}
-
-	private static boolean wet(BlockState state) {
-		return state.getBlock() instanceof BloodStainBlock && state.getValue(BloodStainBlock.AGE) == GroundRunRules.WET;
+	/** A wet floor pool lying within one block of the crop. */
+	private static boolean wetPoolBeside(Level level, BlockPos crop) {
+		return BloodPools.wetFloorPoolWithin(level, crop, 1);
 	}
 
 	/** Whether a drip or a gutter stamped {@code soil} and the stamp still feeds. */

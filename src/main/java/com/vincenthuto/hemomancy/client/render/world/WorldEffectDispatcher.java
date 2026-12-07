@@ -75,6 +75,8 @@ public final class WorldEffectDispatcher {
             // renderer pushes the camera onto the model-view stack, so the camera's matrix is applied here.
             com.mojang.blaze3d.vertex.PoseStack groundPose = new com.mojang.blaze3d.vertex.PoseStack();
             groundPose.mulPose(event.getModelViewMatrix());
+            // Spilled blood lies under the runs: a lit run crossing a pool still shows.
+            BloodPoolRenderer.render(groundPose, event.getPartialTick().getGameTimeDeltaPartialTick(true));
             GroundRunRenderer.render(groundPose, event.getPartialTick().getGameTimeDeltaPartialTick(true));
         }
 

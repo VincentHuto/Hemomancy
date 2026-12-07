@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 42,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Tenebris",
+  "subtitle": "Blood that hides",
+  "text": "Tenebris blood you spilled wakes as shade, at your step toward Tenebris (see Ground Blood). Every strike it makes needs a clear line from the pool and reaches only the enemies in your fight. Slight: the pool turns to shade where it lies, on a floor, a wall or a ceiling, for eight seconds. While it lies turned it is dark for your own Tenebris moves, as a Black Veil is: the Veil Slip and the Shade Step take it for shade in full daylight, and a pool another Harbinger turned is shade for you too. Standing in it Veils you, laid again twice a second, and the Veil lifts about a second after you step out, or the moment you strike. Once a second it Obscures each enemy standing in it for six seconds, spending 2 mL of the pool for each. When its turn ends, or the blood runs out, the pool is gone. Middle: a low dark field rises over the pool for three seconds. Every enemy in reach, and any that comes into reach while it stands, up to four in all, loses you as its target and cannot take you again until the field sinks, wherever it runs. It may still fight anyone else. It spends 8 mL. Major: the pool is spent whole on shadows that tear loose for the nearest enemies, one from a small pool, two from 16 mL and four from 64, and cling to their eyes for six seconds. Each wounds its body in six pulses, three hearts in all from a little blood rising to six at 64 mL, keeps it Obscured, and keeps you from it the whole time. Neither the field nor a shadow blinds a boss: a shadow on one only wounds it.",
+  "icon": "hemomancy:umbral_enzyme"
+}

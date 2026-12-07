@@ -648,8 +648,8 @@ public static double[] tombCentre(Direction facing, double y) {
 
 /**
  * The first cell of {@code tomb}'s footprint at {@code pos} that keeps it from closing again, or null when it has
- * room. Every cell must be replaceable: air, water, or a mark such as the blood stain a slain body leaves (a /kill'd
- * Saint can leave one in its own tomb cell), never a player's building.
+ * room. Every cell must be replaceable: air, water, or a ground mark, never a player's building. (A slain body's
+ * blood lies in a pool, which is no block, so it never keeps a tomb out.)
  */
 public static @Nullable BlockPos blockingCell(Level level, BlockPos pos, BlockState tomb) {
 	if (!level.getBlockState(pos).canBeReplaced()) return pos;
@@ -663,7 +663,7 @@ public static @Nullable BlockPos blockingCell(Level level, BlockPos pos, BlockSt
 /**
  * Closes a Saint back into its tomb when its trial ends: {@code tomb} (the sarcophagus's state before the
  * encounter cleared it) returns at {@code pos}, holding {@code saint}, dormant, lid closed, unconsecrated, with no
- * offerings and no cooldown (a sample once drawn stays drawn). Only into replaceable cells (air, water, a blood stain), with room for
+ * offerings and no cooldown (a sample once drawn stays drawn). Only into replaceable cells (air, water, a ground mark), with room for
  * the whole tomb, so a player's building is never overwritten. False when the tomb could not return.
  */
 public static boolean restoreDormant(Level level, BlockPos pos, BlockState tomb, EnumSaintType saint) {

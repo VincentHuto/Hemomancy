@@ -38,6 +38,12 @@ public class BloodTemperamentEvents {
 			this(Map.of(primary, amount, secondary, secondaryAmount));
 		}
 
+		float total() {
+			float total = 0.0F;
+			for (float amount : amounts.values()) total += amount;
+			return total;
+		}
+
 		/** A profiled mob's blood teaches each of its tempers an even share of the base shift. */
 		static @Nullable TemperShift fromProfile(List<EnumBloodTemper> tempers, float base) {
 			if (tempers.isEmpty()) return null;
@@ -72,13 +78,20 @@ public class BloodTemperamentEvents {
 	}
 
 	/**
-	 * Maps a killed entity to a TemperShift (temper + amount). Returns null for
-	 * entities that yield no temper shift: the bloodless (e.g. Snow Golems) and
-	 * any mob with no blood profile, which no longer defaults to Animus.
-	 *
-	 * Check order: specific bosses → general predicates → the entity's blood profile.
+	 * Maps a killed entity to a TemperShift (temper + amount). The entity's blood profile names the Tempers, an even
+	 * share each (the owner's ruling of 2026-12-06: the kill shift follows the profiles); its class still sets how much
+	 * the kill teaches (a boss, an infernal or ender body). A creature whose profile lists no Temper keeps its class's
+	 * Temper, and one with neither teaches the blood nothing (there is no Animus default).
 	 */
 	private static TemperShift determineTemperFromKill(LivingEntity entity, float base, float bossMult) {
+		TemperShift byClass = classShift(entity, base, bossMult);
+		List<EnumBloodTemper> tempers = BloodProfileData.profile(entity.getType(), false).tempers();
+		if (tempers.isEmpty()) return byClass;
+		return TemperShift.fromProfile(tempers, byClass == null ? base : byClass.total());
+	}
+
+	/** The shift a creature's class alone would give: its amount always stands, its Temper only with no profiled one. */
+	private static TemperShift classShift(LivingEntity entity, float base, float bossMult) {
 		// ── Specific bosses (surge amounts, most specific first) ──────────────────
 		if (entity instanceof EnderDragon)   return new TemperShift(EnumBloodTemper.TENEBRIS, base * bossMult);
 		// Wither is both death and fire — split the shift evenly
@@ -109,9 +122,7 @@ public class BloodTemperamentEvents {
 		if (HemoEntityPredicates.WARMBLOODED.test(entity))   return new TemperShift(EnumBloodTemper.ANIMUS, base);
 		// Slimes/plant-like mobs
 		if (HemoEntityPredicates.PLANTBLOOD.test(entity))    return new TemperShift(EnumBloodTemper.DUCTILIS, base);
-		// Anything else shifts only by its data-driven blood profile; bloodless and unprofiled kills
-		// teach the blood nothing (there is no Animus default).
-		return TemperShift.fromProfile(BloodProfileData.profile(entity.getType(), false).tempers(), base);
+		return null;
 	}
 
 	/**

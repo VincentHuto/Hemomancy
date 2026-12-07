@@ -1,6 +1,7 @@
 {
   "tempers": [
-    "mortem"
+    "mortem",
+    "tenebris"
   ],
   "properties": [
     "hemomancy:blood_properties/nether_native",

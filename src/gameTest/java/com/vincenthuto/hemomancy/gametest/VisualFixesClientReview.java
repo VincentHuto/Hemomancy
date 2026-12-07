@@ -1,8 +1,9 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.data.ActiveRiteClientData;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.routing.BloodRoutingSavedData;
@@ -21,7 +22,6 @@ import com.vincenthuto.hemomancy.common.rite.CardinalRiteCancellationRules;
 import com.vincenthuto.hemomancy.common.tile.BlockBloodVolume;
 import com.vincenthuto.hemomancy.common.tile.ReservoirBlood;
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.EnzymaticScriptoriumBlockEntity;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -47,8 +47,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -261,27 +259,32 @@ public final class VisualFixesClientReview {
 		player.fallDistance = 0.0F;
 	}
 
-	/** Wet, tacky and dry stains, three of each, on a pale floor and on a wall behind them. */
+	/** Wet, tacky and dry pools, three of each, on a pale floor and on a wall behind them. */
 	private static void stains(ServerLevel level, ServerPlayer player) {
 		BlockPos center = BlockPos.containing(at(STAINS)).atY(row.getY());
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-3, -1, -3), center.offset(3, -1, 1)))
 			level.setBlock(pos, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-3, 0, 2), center.offset(3, 3, 2)))
 			level.setBlock(pos, Blocks.STONE_BRICKS.defaultBlockState(), 2);
-		int[] ages = {GroundRunRules.WET, GroundRunRules.TACKY, GroundRunRules.DRY};
+		long[] ages = {0L, BloodPoolRules.WET_TICKS, BloodPoolRules.WET_TICKS + BloodPoolRules.TACKY_TICKS};
 		for (int a = 0; a < 3; a++) {
 			for (int i = 0; i < 3; i++) {
 				BlockPos floor = center.offset(-2 + a * 2 - (i == 1 ? 1 : 0), 0, -2 + i);
-				level.setBlock(floor, stain(Direction.DOWN, ages[a]), 3);
+				pool(level, floor, Direction.UP, 12.0F, ages[a]);
 				BlockPos wall = center.offset(-3 + a * 2 + (i == 2 ? 1 : 0), 1 + (i % 2), 1);
-				level.setBlock(wall, stain(Direction.SOUTH, ages[a]), 3);
+				pool(level, wall, Direction.NORTH, 8.0F, ages[a]);
 			}
 		}
 	}
 
-	private static BlockState stain(Direction face, int age) {
-		return BlockInit.blood_stain.get().defaultBlockState().setValue(MultifaceBlock.getFaceProperty(face), true)
-				.setValue(BloodStainBlock.AGE, age);
+	/**
+	 * A pool of {@code ml} on {@code face} of the block behind the cell at {@code cell} (ground blood), aged
+	 * {@code ageTicks} on the level clock, credited to nobody.
+	 */
+	private static void pool(ServerLevel level, BlockPos cell, Direction face, float ml, long ageTicks) {
+		Vec3 point = Vec3.atCenterOf(cell).relative(face, -0.499D);
+		BloodPools.spill(level, point, face, ml, 0, Hemomancy.rloc("review"), null)
+				.ifPresent(laid -> BloodPools.rewet(level, laid, level.getGameTime() - ageTicks));
 	}
 
 	/** Two armour stands side by side: hematic iron boots with cleats fitted on the left, plain ones on the right. */

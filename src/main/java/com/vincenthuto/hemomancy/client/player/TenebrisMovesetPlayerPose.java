@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.event.LivingStaffMorphClientEvents;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.client.render.world.ManipulationVisualRenderer;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
@@ -152,7 +151,7 @@ public final class TenebrisMovesetPlayerPose {
 		float dip = stepWeight(stepped) * (float) (1.0D - ShadeStepRules.rise(stepped));
 		if (tuck <= 0.001F && dip <= 0.001F) return false;
 		float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
-		LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, equipProgress, swingProgress);
+		StaffHoldPose.base(poses, player, arm, stack, partial, equipProgress, swingProgress, Math.max(tuck, dip));
 		poses.translate(side * FIRST_TUCK * tuck, -FIRST_DIP * dip - 0.05F * tuck, 0.0F);
 		poses.mulPose(Axis.ZP.rotationDegrees(-side * FIRST_TUCK_DEGREES * tuck));
 		return true;

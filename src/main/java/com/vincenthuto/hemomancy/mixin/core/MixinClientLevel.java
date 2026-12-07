@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.mixin.core;
 
+import com.vincenthuto.hemomancy.client.render.world.BloodPoolRenderer;
 import com.vincenthuto.hemomancy.client.render.world.FaneGroundRenderer;
 import com.vincenthuto.hemomancy.client.render.world.GroundRunRenderer;
 import com.vincenthuto.hemomancy.client.render.world.HeartNodeSpreadRenderer;
@@ -12,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Tells the heart-node spread, the fane ground and the ground network's runs a block changed where the client can see it, so the faces of that section are found
+ * Tells the heart-node spread, the fane ground, the ground network's runs and spilled blood's footprints a block changed where the client can see it, so the faces of that section are found
  * again. NeoForge fires no client-side event for a block change the server sends.
  */
 @Mixin(ClientLevel.class)
@@ -24,6 +25,7 @@ public abstract class MixinClientLevel {
 			HeartNodeSpreadRenderer.invalidate(pos);
 			FaneGroundRenderer.invalidate(pos);
 			GroundRunRenderer.invalidate(pos);
+			BloodPoolRenderer.invalidate(pos);
 			com.vincenthuto.hemomancy.client.render.world.circus.FinaleVeilRenderer.invalidate(pos);
 		}
 	}

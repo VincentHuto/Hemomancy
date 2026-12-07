@@ -81,7 +81,7 @@ public final class LuxTraceSculpting implements VerbSculpting {
 	}
 
 	/** A cell where a trace may lie on {@code face}: open air or a trace already, on a solid face. */
-	static boolean lightable(Level level, BlockPos cell, Direction face) {
+	public static boolean lightable(Level level, BlockPos cell, Direction face) {
 		BlockState there = level.getBlockState(cell);
 		if (!there.isAir() && !(there.getBlock() instanceof LuxTraceBlock)) return false;
 		BlockPos host = cell.relative(face);
@@ -148,8 +148,11 @@ public final class LuxTraceSculpting implements VerbSculpting {
 		return lightable(level, cell, face) && !(level.getBlockState(cell).getBlock() instanceof LuxTraceBlock);
 	}
 
-	/** Lays one trace face, as the player's edit. */
-	private static boolean light(ServerLevel level, ServerPlayer player, BlockPos cell, Direction face) {
+	/**
+	 * Lays one trace face, as the player's edit: also how a woken Lux pool lights its anchor cell for its spiller (ground
+	 * blood, stage 3). The trace fades by itself.
+	 */
+	public static boolean light(ServerLevel level, ServerPlayer player, BlockPos cell, Direction face) {
 		if (!ManipulationCombatHelper.mayAlter(player, cell.relative(face))) return false;
 		BlockState there = level.getBlockState(cell);
 		if (there.getBlock() instanceof LuxTraceBlock && MultifaceBlock.hasFace(there, face)) return false;

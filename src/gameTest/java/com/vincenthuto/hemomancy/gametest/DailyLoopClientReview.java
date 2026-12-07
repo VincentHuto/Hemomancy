@@ -1,9 +1,10 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.HumoralBarometerBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.OssuaryClockBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
 import com.vincenthuto.hemomancy.common.event.DailyLoopEvents;
@@ -14,7 +15,6 @@ import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncBloodMo
 import com.vincenthuto.hemomancy.common.world.answer.BloodSpilledLedger;
 import com.vincenthuto.hemomancy.common.world.answer.WorldAnswer;
 import com.vincenthuto.hemomancy.common.world.answer.WorldAnswerRules;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -35,7 +35,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
@@ -246,12 +245,17 @@ public final class DailyLoopClientReview {
 				level.getBlockState(clock.above()).getValue(OssuaryClockBlock.OMEN), OssuaryClockBlock.chanceTonight(level, clock));
 	}
 
-	private static BlockState stain(int age) {
-		return BlockInit.blood_stain.get().defaultBlockState().setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true)
-				.setValue(BloodStainBlock.AGE, age);
+	/**
+	 * A pool of {@code ml} on {@code face} of the block behind the cell at {@code cell} (ground blood), aged
+	 * {@code ageTicks} on the level clock, credited to nobody.
+	 */
+	private static void pool(ServerLevel level, BlockPos cell, Direction face, float ml, long ageTicks) {
+		Vec3 point = Vec3.atCenterOf(cell).relative(face, -0.499D);
+		BloodPools.spill(level, point, face, ml, 0, Hemomancy.rloc("review"), null)
+				.ifPresent(laid -> BloodPools.rewet(level, laid, level.getGameTime() - ageTicks));
 	}
 
-	/** A lawn sunk into the floor: grass, a few patches of stained sod where stains wore away, and two stains left. */
+	/** A lawn sunk into the floor: grass, a few patches of stained sod where pools wore away, and two pools left. */
 	private static void sod(ServerLevel level, ServerPlayer player) {
 		clearRoom(level);
 		level.setDayTime(6_000L);
@@ -260,17 +264,17 @@ public final class DailyLoopClientReview {
 		}
 		int[][] sod = {{-1, 4}, {0, 4}, {0, 5}, {1, 5}, {2, 6}, {-2, 6}, {3, 3}, {1, 7}};
 		for (int[] at : sod) level.setBlock(cell(at[0], -1, at[1]), BlockInit.stained_sod.get().defaultBlockState(), 2);
-		level.setBlock(cell(1, 0, 4), stain(GroundRunRules.DRY), 2);
-		level.setBlock(cell(-1, 0, 5), stain(GroundRunRules.TACKY), 2);
+		pool(level, cell(1, 0, 4), Direction.UP, 8.0F, BloodPoolRules.WET_TICKS + BloodPoolRules.TACKY_TICKS);
+		pool(level, cell(-1, 0, 5), Direction.UP, 8.0F, BloodPoolRules.WET_TICKS);
 		for (int x = -3; x <= 4; x += 3) level.setBlock(cell(x, 3, 5), Blocks.LIGHT.defaultBlockState(), 2);
 	}
 
-	/** Wet stains on the floor of the roofed room, and the bat their scent draws down over seething ground. */
+	/** Wet pools on the floor of the roofed room, and the bat their scent draws down over seething ground. */
 	private static void scavenger(ServerLevel level, ServerPlayer player) {
 		clearRoom(level);
 		level.setDayTime(18_000L);
 		int[][] stains = {{-1, 4}, {0, 5}, {1, 4}, {2, 6}, {-2, 6}};
-		for (int[] at : stains) level.setBlock(cell(at[0], 0, at[1]), stain(GroundRunRules.WET), 2);
+		for (int[] at : stains) pool(level, cell(at[0], 0, at[1]), Direction.UP, 8.0F, 0L);
 		BlockPos centre = cell(0, 0, 5);
 		BloodSpilledLedger.set(level, centre, WorldAnswerRules.bandFloor(WorldAnswerRules.SEETHING));
 		RandomSource random = RandomSource.create(5L);

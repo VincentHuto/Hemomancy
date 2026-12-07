@@ -253,7 +253,7 @@ public final class RegistrationGameTests {
                 "witness_devotee", "warden_bloom", "blood_wood_wall_sign", "blood_wood_wall_hanging_sign",
                 "heartwood_wall_sign", "heartwood_wall_hanging_sign",
                 // The ground network's marks (core-loop Track 6): laid by the verbs, never placed from a stack.
-                "blood_stain", "blood_gouge", "living_vein", "lux_trace", "stained_sod"));
+                "blood_gouge", "living_vein", "lux_trace", "stained_sod"));
         helper.assertTrue(custom.equals(expectedCustom) && manual.equals(expectedManual) && itemless.equals(expectedItemless),
                 "Block item exceptions changed without an explicit decision: custom=" + custom + " manual=" + manual
                         + " itemless=" + itemless);

@@ -183,6 +183,12 @@ def reviewClients = [
     // field of dark from outside and inside, Earthen Veins joined by a living vein, and a gouge holding water.
     groundNetworkReviewClient: [dir: 'build/ground-network-client-review', user: 'GroundReview', size: review,
                                 props: ['hemomancy.groundNetworkReview': 'true']],
+    // Ground blood (stage 1): pools on floors, walls and ceilings, clipped at edges, wet, tacky and dry, by kind.
+    // Stage 2 adds Flammeus blood woken (flame on a floor, a wall and a ceiling, a spurt, a burst, napalm) and the
+    // recoil. -PgroundBloodOnly=flame,burst keeps only the shots whose names start with one of those words.
+    groundBloodReviewClient: [dir: 'build/ground-blood-review-client', user: 'GroundBlood', size: review,
+                              props: ['hemomancy.groundBloodReview': 'true',
+                                      'hemomancy.groundBloodReview.only': gradleOr('groundBloodOnly', '')]],
     // Farming and water (core-loop Track 7): a drip ceiling over a field, planting basins dry and fed, the cloche
     // growing wheat, Vital Effusion's Sculpting on a gourd, and chum blooming in a pond.
     farmingReviewClient: [dir: 'build/farming-client-review', user: 'FarmReview', size: review,

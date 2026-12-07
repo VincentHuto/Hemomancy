@@ -1,14 +1,17 @@
 package com.vincenthuto.hemomancy.common.manipulation.tenebris;
 
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.util.ClientBridge;
 import com.vincenthuto.hemomancy.common.world.ground.DarkFields;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 /**
  * Where Tenebris decides shade (blood moveset, stage 3): the raw light at a place, then what darkens it synthetically.
- * The server reads its own records (Black Veils and Eclipse Wells through {@link BlackVeilCovenantManager}, hung fields
- * and carried domes through {@link DarkFields#shades}); a client reads its mirror of the cues it has received
+ * A pool of blood turned to shade counts on both sides, read from the synced pools. Beyond it the server reads its own
+ * records (Black Veils and Eclipse Wells through {@link BlackVeilCovenantManager}, hung fields and carried domes through
+ * {@link DarkFields#shades}); a client reads its mirror of the cues it has received
  * ({@link ClientBridge#syntheticShade}), which only predicts: where the two disagree the server's answer stands. The
  * rule itself is {@link ShadeRules}. Safe on both sides.
  */
@@ -38,8 +41,13 @@ public final class TenebrisShade {
 				level.getTimeOfDay(1.0F)));
 	}
 
-	/** Whether something synthetic darkens {@code pos}: a veil, a well, a hung field or a carried dome. */
+	/**
+	 * Whether something synthetic darkens {@code pos}: a pool of blood turned to shade, a veil, a well, a hung field or a
+	 * carried dome. Turned pools are synced on their chunks, so both sides read them alike; any turned Tenebris pool is
+	 * shade for anyone, as a Black Veil is (ground blood, stage 3).
+	 */
 	public static boolean synthetic(Level level, BlockPos pos) {
+		if (BloodPools.turnedCovers(level, pos, EnumBloodTemper.TENEBRIS)) return true;
 		if (level.isClientSide) return ClientBridge.get().syntheticShade(pos);
 		return BlackVeilCovenantManager.isSyntheticDarkness(level, pos) || DarkFields.shades(level, pos);
 	}

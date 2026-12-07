@@ -225,7 +225,7 @@ public class BloodProjectionItem extends Item implements IDispellable, ICellHand
 				if (taken > 0.0D && tankTransfer != null && holdsProjectedBlood(sink)) tankTransfer.accept(taken);
 				return taken;
 			}
-			// The last link: blood that nothing else took lands on the struck face as a stain.
+			// The last link: blood that nothing else took is poured into a pool on the struck face (ground blood).
 			if (!riteGround && player instanceof ServerPlayer stainer) {
 				return GroundNetwork.stain(stainer, trace);
 			}

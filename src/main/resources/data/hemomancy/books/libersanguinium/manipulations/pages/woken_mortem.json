@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 38,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Mortem",
+  "subtitle": "Blood that rots",
+  "text": "Mortem blood you spilled wakes as rot, at your step toward Mortem (see Ground Blood). Every strike it makes needs a clear line from the pool to the body, and reaches only the enemies in your fight. Slight: the pool rots where it lies, on a floor, a wall or a ceiling, into a bed of mold and small pale caps, for five seconds. About once a second it lays Necrosis for eight seconds on each enemy standing in it; each touch spends 2 mL of the pool. When the rot is done, or the blood runs out, the pool is gone. Middle: mold leaves the pool and takes the nearest enemy for five seconds. The next blow that body takes, from you or anything else, tears the wound open again a moment later, for a heart and a half more and Necrosis for eight seconds; the mold is then spent. Damage over time does not open it. Mold spends 8 mL. Major: the pool is spent whole on a fruiting body that climbs the nearest enemy and rides it for six seconds, wounding it once a second, for three hearts in all from a little blood rising to six at 64 mL. If its host dies while it rides, its spores burst over the enemies within four blocks: one from a small pool, two from 16 mL and four from 64 take Necrosis for eight seconds and a heart and a half. A body seeded this way never seeds in turn. Woken blood on a body carrying Necrosis feeds its debt like any blow.",
+  "icon": "hemomancy:ruinous_enzyme"
+}

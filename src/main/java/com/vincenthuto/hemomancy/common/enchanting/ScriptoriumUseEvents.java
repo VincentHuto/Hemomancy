@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.enchanting;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.common.capability.player.shared.cooldown.PlayerCooldowns;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
@@ -55,7 +56,8 @@ public final class ScriptoriumUseEvents {
     }
 
     @SubscribeEvent public static void lootingDrops(LivingDropsEvent event) {
-        if (event.getDrops().isEmpty() || !(event.getSource().getEntity() instanceof ServerPlayer attacker)) return;
+        if (event.getDrops().isEmpty() || !(event.getSource().getEntity() instanceof ServerPlayer attacker)
+                || !HemoDamageTypes.paysAttacker(event.getSource())) return;
         ItemStack weapon = attacker.getMainHandItem();
         if (hasOvercap(weapon, "looting")) charge(attacker, weapon, "", true);
     }

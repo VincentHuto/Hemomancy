@@ -460,12 +460,15 @@ public final class FirstConversionsGameTests {
 			try {
 				helper.assertTrue(helper.getLevel().getBlockState(sand).is(Blocks.SAND),
 						"plain Projection ran Pyretic Forge's sand recipe as an infusion");
-				// Core-loop Track 6: blood nothing else takes lands as a stain, once, for a few mL.
-				helper.assertTrue(helper.getLevel().getBlockState(sand.west()).is(BlockInit.blood_stain.get()),
-						"plain Projection on the sand's face laid no stain");
-				helper.assertTrue(Math.abs(2000.0D - blood(player)
-								- com.vincenthuto.hemomancy.common.world.ground.GroundRunRules.STAIN_ML) < 1.0E-6D,
-						"plain Projection on sand spent more than one stain: " + blood(player));
+				// Ground blood: blood nothing else takes is poured into a pool on the struck face, and all of it lies there.
+				var pool = com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools.near(helper.getLevel(),
+								Vec3.atCenterOf(sand), 1.5D).stream()
+						.filter(laid -> laid.facing() == net.minecraft.core.Direction.WEST && player.getUUID().equals(laid.spiller()))
+						.findFirst();
+				helper.assertTrue(pool.isPresent(), "plain Projection on the sand's face poured no pool");
+				helper.assertTrue(Math.abs(2000.0D - blood(player) - pool.get().amount()) < 1.0E-3D,
+						"plain Projection on sand spent blood that is not in the pool: paid " + (2000.0D - blood(player))
+								+ ", pooled " + pool.get().amount());
 			} finally {
 				captured.close();
 			}
@@ -1057,19 +1060,6 @@ public final class FirstConversionsGameTests {
 	@GameTest(template = EMPTY, timeoutTicks = 40)
 	public static void anAwakenedSigilStillTakesALash(GameTestHelper helper) {
 		assertTheSigilWins(helper, "searing_lash",
-				floor -> helper.getLevel().setBlock(floor, Blocks.STONE.defaultBlockState(), 3),
-				player -> !com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandService.isOpen(player));
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void anAwakenedSigilStillTakesAPlant(GameTestHelper helper) {
-		// No memory holds a plant strand of its own now; the kit is lent to one for this case.
-		var memory = ManipulationInit.getByName("cryogenic_pulse");
-		var before = memory.getSculpting(Verb.PROJECT);
-		var plant = com.vincenthuto.hemomancy.common.manipulation.verb.strand.Strands.plant(20.0D, 1.0F);
-		if (before.isEmpty()) memory.setProjectionSculpting(() -> plant);
-		assertTheSigilWins(helper, "cryogenic_pulse",
 				floor -> helper.getLevel().setBlock(floor, Blocks.STONE.defaultBlockState(), 3),
 				player -> !com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandService.isOpen(player));
 		helper.succeed();

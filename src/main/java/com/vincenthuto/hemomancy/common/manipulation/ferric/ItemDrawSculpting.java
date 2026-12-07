@@ -1,7 +1,6 @@
 package com.vincenthuto.hemomancy.common.manipulation.ferric;
 
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -10,7 +9,9 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.world.ground.GroundFunction;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,7 +20,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -29,7 +29,7 @@ import java.util.Set;
 /**
  * Sanguine Magnetism as a Sculpting of Absorption (core-loop Track 6), the item draw: held toward items lying on the
  * ground, every dropped item within reach slides toward the player and is picked up on arrival. Items slide faster
- * over a wet stain or a lit iron-fed (pulling) gouge. It works on a full body, since Absorption Sculptings run before the
+ * over a wet floor pool or a lit iron-fed (pulling) gouge. It works on a full body, since Absorption Sculptings run before the
  * full-body stop.
  */
 public final class ItemDrawSculpting implements VerbSculpting {
@@ -39,6 +39,8 @@ public final class ItemDrawSculpting implements VerbSculpting {
 	/** Blocks a tick an item slides by hand; doubled over blood. */
 	public static final double SLIDE = 0.3D;
 	private static final double ARRIVED = 1.4D;
+	/** How far above a floor pool an item's feet may ride and still slide on it. */
+	private static final double FEET_ABOVE_POOL = 0.25D;
 	private static final ParticleColor IRON = new ParticleColor(150, 40, 44);
 
 	@Override
@@ -71,7 +73,7 @@ public final class ItemDrawSculpting implements VerbSculpting {
 				item.playerTouch(player);
 				continue;
 			}
-			double speed = SLIDE * Math.max(0.0D, pulse.workScale()) * (overBlood(level, item.blockPosition()) ? 2.0D : 1.0D);
+			double speed = SLIDE * Math.max(0.0D, pulse.workScale()) * (overBlood(level, item.position()) ? 2.0D : 1.0D);
 			Vec3 slide = toward.scale(Math.min(speed, distance) / distance);
 			item.setDeltaMovement(slide.x, Math.max(slide.y, item.getDeltaMovement().y), slide.z);
 			item.hurtMarked = true;
@@ -81,12 +83,18 @@ public final class ItemDrawSculpting implements VerbSculpting {
 		}
 	}
 
-	/** A wet stain or a lit pulling gouge under the item: blood it slides along faster. */
-	public static boolean overBlood(Level level, BlockPos cell) {
-		BlockState state = level.getBlockState(cell);
-		if (state.getBlock() instanceof BloodStainBlock) {
-			return MultifaceBlock.hasFace(state, Direction.DOWN) && state.getValue(BloodStainBlock.AGE) == GroundRunRules.WET;
+	/** A wet floor pool under the item's feet, or a lit pulling gouge in its cell: blood it slides along faster. */
+	public static boolean overBlood(Level level, Vec3 feet) {
+		long now = level.getGameTime();
+		for (BloodPool pool : BloodPools.near(level, feet, BloodPoolRules.radius(BloodPoolRules.MAX_ML) + 1.0D)) {
+			if (pool.facing() != Direction.UP || pool.age(now) != BloodPoolRules.Age.WET) continue;
+			double below = feet.y - pool.anchor().y;
+			if (below >= -0.01D && below <= FEET_ABOVE_POOL
+					&& BloodPoolRules.planarDistance(pool, feet) <= BloodPoolRules.drawnRadius(pool.amount(), BloodPoolRules.Age.WET)) {
+				return true;
+			}
 		}
+		BlockState state = level.getBlockState(BlockPos.containing(feet));
 		return state.getBlock() instanceof BloodGougeBlock && state.getValue(BloodGougeBlock.LIT)
 				&& state.getValue(BloodGougeBlock.FUNCTION) == GroundFunction.PULL;
 	}

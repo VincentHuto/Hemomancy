@@ -4,7 +4,6 @@ import com.vincenthuto.hemomancy.common.manipulation.verb.Sculptings;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** A lash carries its tap and charge numbers on its registration, and each of the three leans its own way. */
@@ -14,10 +13,9 @@ class LashProfileTest {
 	}
 
 	@Test
-	void aLashNeedsItsProfileAndNoOtherFormCarriesOne() {
+	void aLashNeedsItsProfile() {
 		assertThrows(IllegalArgumentException.class,
 				() -> new StrandSpec(StrandForm.LASH, 30.0D, 1.0F, StrandSpec.LONG_STATE, 25.0D, null));
-		assertNull(((StrandSculpting) Strands.jet(20.0D, 1.0F)).spec().lash());
 	}
 
 	@Test

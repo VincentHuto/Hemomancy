@@ -17,7 +17,7 @@ class BloodFedGrowthRulesTest {
 	void theBestSourceSetsTheLevel() {
 		assertEquals(BloodFedGrowthRules.UNFED, BloodFedGrowthRules.level(false, false, false, false));
 		assertEquals(BloodFedGrowthRules.DRIP, BloodFedGrowthRules.level(false, false, true, false), "a drip");
-		assertEquals(BloodFedGrowthRules.DRIP, BloodFedGrowthRules.level(false, false, false, true), "a wet stain");
+		assertEquals(BloodFedGrowthRules.DRIP, BloodFedGrowthRules.level(false, false, false, true), "a wet floor pool");
 		assertEquals(BloodFedGrowthRules.BASIN, BloodFedGrowthRules.level(false, true, true, true), "sources do not add");
 		assertEquals(BloodFedGrowthRules.CLOCHE, BloodFedGrowthRules.level(true, true, true, true));
 	}

@@ -70,6 +70,19 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation KINDLED_CHAMPION = entry("brined_court/pages/kindled_champion");
 	/** The Staff Cradle (2026-11-27): the Staff's moveset (Temper, heavy, variants) and its fitting. The craft has its own page. */
 	public static final ResourceLocation THE_STAFF_CRADLE = entry("manipulations/pages/the_staff_cradle");
+	/**
+	 * A school's woken ladder (ground blood, stage 2): what its blood does at each step when it wakes for its spiller.
+	 * Opened the first time that school's blood wakes for the player ({@link #wakingPage}); a school whose ladder is not
+	 * built has none.
+	 */
+	public static final ResourceLocation WOKEN_FLAMMEUS = entry("manipulations/pages/woken_flammeus");
+	public static final ResourceLocation WOKEN_ANIMUS = entry("manipulations/pages/woken_animus");
+	public static final ResourceLocation WOKEN_FERRIC = entry("manipulations/pages/woken_ferric");
+	public static final ResourceLocation WOKEN_MORTEM = entry("manipulations/pages/woken_mortem");
+	public static final ResourceLocation WOKEN_CONGEATIO = entry("manipulations/pages/woken_congeatio");
+	public static final ResourceLocation WOKEN_DUCTILIS = entry("manipulations/pages/woken_ductilis");
+	public static final ResourceLocation WOKEN_LUX = entry("manipulations/pages/woken_lux");
+	public static final ResourceLocation WOKEN_TENEBRIS = entry("manipulations/pages/woken_tenebris");
 	/** Carving a scar in the Chamber (2026-11-29, replacing the Scarring Station's page): opens at Degree 4. */
 	public static final ResourceLocation SCAR_CARVING = entry("the_hematic_order/pages/scar_carving");
 
@@ -139,13 +152,18 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation STRAIN_BEDS = entry("the_hematic_order/pages/strain_beds");
 	public static final ResourceLocation THE_BODY_AND_THE_DAY = entry("the_hematic_order/pages/the_body_and_the_day");
 	public static final ResourceLocation THE_WORLD_ANSWERS = entry("the_hematic_order/pages/the_world_answers");
+	/**
+	 * Ground blood (2026-12-06, stage 2): what spills, that it lies dead, and how it wakes for its spiller by their lean.
+	 * Opened by the first blood the player spills ({@code LiberKnowledgeHelper.unlockForSpill}) and by Along the Red.
+	 */
+	public static final ResourceLocation GROUND_BLOOD = entry("manipulations/pages/ground_blood");
 	/** Every page the core loop wrote, in the order a Harbinger meets them. */
 	public static final java.util.List<ResourceLocation> CORE_LOOP_PAGES = java.util.List.of(THE_TWO_VERBS, LIVING_BLOOD,
 			THE_BODY_AND_THE_DAY, THE_DRAW_AND_THE_MARK, THE_GROUND_NETWORK, FED_GROUND, CHUM, TEMPER, UNREAD_HUMORS,
 			THE_WORLD_ANSWERS, LIGNUM_MORTIS, PYRETIC_FORGE, TENDON_LINE, BLOOD_BINDING, GROUND_SCULPTINGS, STRANDS, STRAND_FORMS,
 			MINING_SCULPTINGS, THE_STAFF_GROWS, BRAZIER_TRANSMUTATION, MENAGERIE, LIVING_VEINS_AND_BASINS, LIVING_LAND,
 			VENOUS_CLING, SECOND_SCULPTINGS, SECOND_SCULPTINGS_WALLS, SECOND_STRANDS, THE_BROOD, STRAIN_BEDS,
-			HUMORAL_CONSTITUTION);
+			HUMORAL_CONSTITUTION, GROUND_BLOOD);
 
 	// ── Older pages (CQ-1, core-loop round two P9): written before the core loop and never registered, so hidden. Each
 	// has a Degree floor in LiberKnowledgeHelper (a purity or clarity stage for Liber Immaculatus) and earlier openers ──
@@ -218,6 +236,21 @@ public final class LiberEntryDefinitions {
 	}
 
 	/** The Temperament chapter's page for {@code school}. */
+	/** The page of {@code school}'s woken ladder, or null while its ladder is not built (ground blood, stage 3). */
+	@javax.annotation.Nullable
+	public static ResourceLocation wakingPage(EnumBloodTemper school) {
+		return switch (school) {
+			case FLAMMEUS -> WOKEN_FLAMMEUS;
+			case ANIMUS -> WOKEN_ANIMUS;
+			case FERRIC -> WOKEN_FERRIC;
+			case MORTEM -> WOKEN_MORTEM;
+			case CONGEATIO -> WOKEN_CONGEATIO;
+			case DUCTILIS -> WOKEN_DUCTILIS;
+			case LUX -> WOKEN_LUX;
+			case TENEBRIS -> WOKEN_TENEBRIS;
+		};
+	}
+
 	public static ResourceLocation temperamentPage(EnumBloodTemper school) {
 		return switch (school) {
 			case ANIMUS -> ANIMUS_TEMPERAMENT;
@@ -289,6 +322,14 @@ public final class LiberEntryDefinitions {
 		register(THE_STAFF_CRADLE, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP,
 				HemomancyDiscoverySource.RITE, HemomancyDiscoverySource.PRACTICE);
 		registerRite("cardinal_rite/working/staff_cradle", THE_STAFF_CRADLE);
+		register(WOKEN_FLAMMEUS, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_ANIMUS, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_FERRIC, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_MORTEM, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_CONGEATIO, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_DUCTILIS, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_LUX, HemomancyDiscoverySource.PRACTICE);
+		register(WOKEN_TENEBRIS, HemomancyDiscoverySource.PRACTICE);
 		register(SCAR_CARVING, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ADVANCEMENT);
 		register(VESPER, HemomancyDiscoverySource.ENCOUNTER);
 		register(MYCOPHANT, HemomancyDiscoverySource.ENCOUNTER);
@@ -330,6 +371,9 @@ public final class LiberEntryDefinitions {
 			register(page, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP, CommonDiscoverySource.ADVANCEMENT,
 					HemomancyDiscoverySource.DIALOGUE);
 		}
+		// Ground blood opens at the first blood the player spills, as well as by the Mnemonist and Along the Red.
+		register(GROUND_BLOOD, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP, CommonDiscoverySource.ADVANCEMENT,
+				HemomancyDiscoverySource.DIALOGUE, HemomancyDiscoverySource.PRACTICE);
 		// The older pages (CQ-1): a Degree floor, the items that teach them, the advancements that mark them, and a
 		// memory learned (its school's pages) or an encounter begun (Annetta).
 		for (ResourceLocation page : OLDER_PAGES) {

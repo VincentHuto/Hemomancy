@@ -34,6 +34,7 @@ import com.vincenthuto.hemomancy.common.manipulation.saint.EndlessHourRules;
 import com.vincenthuto.hemomancy.common.manipulation.saint.UnclosingEyeManip;
 import com.vincenthuto.hemomancy.common.manipulation.saint.UnclosingEyeRules;
 import com.vincenthuto.hemomancy.common.manipulation.tenebris.*;
+import com.vincenthuto.hemomancy.common.world.ground.sympathy.SympathyReactions;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -754,6 +755,67 @@ public class ManipulationInit {
 	// Cautery meets a blow in the reduce band, after the plain block (blood moveset, stage 3).
 	static {
 		DamageStages.guard(DamageStages.GuardBand.REDUCE, CauteryGuard::block);
+	}
+
+	// Flammeus blood wakes for its spiller as crimson flame, a spurt of jets or a burst of napalm (ground blood, stage 2).
+	static {
+		SympathyReactions.register(EnumBloodTemper.FLAMMEUS, FlammeusWaking.TURN, FlammeusWaking.SPURT, FlammeusWaking.BURST,
+				FlammeusWaking::touch, FlammeusWakingRules.FLAME_BURN_GAP);
+	}
+
+	// Animus blood wakes for its spiller as a beating bed, tendons that reel two enemies together, or crawling hearts
+	// that rupture (ground blood, stage 3).
+	static {
+		SympathyReactions.register(EnumBloodTemper.ANIMUS, AnimusWaking.TURN, AnimusWaking.SEIZE, AnimusWaking.HEART,
+				AnimusWaking::touch, AnimusWakingRules.BEAT_GAP);
+	}
+
+	// Ferric blood wakes for its spiller as standing filings, a snap that clashes two marked enemies together, or plates
+	// that fold shut and crush (ground blood, stage 3).
+	static {
+		SympathyReactions.register(EnumBloodTemper.FERRIC, FerricWaking.TURN, FerricWaking.SNAP, FerricWaking.PLATES,
+				FerricWaking::touch, FerricWakingRules.BURR_GAP);
+	}
+
+	// Mortem blood wakes for its spiller as a bed of rot, mold that reopens its body's next wound, or a fruiting body that
+	// rides its host and seeds the enemies round it if the host dies (ground blood, stage 3). The mold reads what lands.
+	static {
+		SympathyReactions.register(EnumBloodTemper.MORTEM, MortemWaking.TURN, MortemWaking.MOLD, MortemWaking.FRUIT,
+				MortemWaking::touch, MortemWakingRules.ROT_GAP);
+		DamageStages.reader(MortemWakingSession::reopen);
+	}
+
+	// Congeatio blood wakes for its spiller as a slick glaze, frost climbing the two nearest enemies, or a frost front that
+	// rimes what it passes and sets solid a body it brings to three levels (ground blood, stage 3). The slick is its own
+	// per-tick session, so the turned pool registers no touch.
+	static {
+		SympathyReactions.register(EnumBloodTemper.CONGEATIO, CongeatioWaking.TURN, CongeatioWaking.CLIMB, CongeatioWaking.FRONT);
+	}
+
+	// Ductilis blood wakes for its spiller as a live pool that charges what stands in it (and conducts for Ductilis's own
+	// moves while it lies live), an arc that jumps from the pool body to body, or an impulse that leaps enemy to enemy
+	// breaking each one's attack (ground blood, stage 3). It starts no conduction network.
+	static {
+		SympathyReactions.register(EnumBloodTemper.DUCTILIS, DuctilisWaking.TURN, DuctilisWaking.ARC, DuctilisWaking.IMPULSE,
+				DuctilisWaking::touch, DuctilisWakingRules.SHOCK_GAP);
+	}
+
+	// Lux blood wakes for its spiller as light (a real trace on its cell, and what stands in it lit), a prism sweep that
+	// lights, wounds and unveils every enemy in reach, or a faceted eye that lights them all and turns hostile shots back
+	// on their shooters as beams (ground blood, stage 3).
+	static {
+		SympathyReactions.register(EnumBloodTemper.LUX, LuxWaking.TURN, LuxWaking.SWEEP, LuxWaking.EYE,
+				LuxWaking::touch, LuxWakingRules.LIGHT_GAP);
+	}
+
+	// Tenebris blood wakes for its spiller as shade (synthetic dark for Tenebris's own moves while it lies turned, a Veil
+	// on its spiller standing in it, Obscured on the enemies in it), a low dark field that takes the spiller from every
+	// enemy it reaches until it sinks, or shadows that cling to the nearest enemies' eyes, wounding them in pulses and
+	// keeping the spiller from them (ground blood, stage 3).
+	static {
+		SympathyReactions.register(EnumBloodTemper.TENEBRIS, TenebrisWaking.TURN, TenebrisWaking.FIELD, TenebrisWaking.SHADOW,
+				TenebrisWaking::touch, TenebrisWakingRules.SHADE_GAP);
+		SympathyReactions.host(EnumBloodTemper.TENEBRIS, TenebrisWaking::host);
 	}
 
 	public static final DeferredHolder<BloodManipulation, BloodManipulation> scalding_updraft = MANIPS.register("scalding_updraft",

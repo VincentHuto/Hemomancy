@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.capability.player.harbinger.morphling;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.court.CourtLife;
 import com.vincenthuto.hemomancy.common.event.ApotheosBodyEvents;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.spore.ApotheosBodyRules;
@@ -155,7 +156,7 @@ public class EquippedMorphlingEvents {
 	public static void onPlayerAttack(LivingDamageEvent.Post event) {
 		LivingEntity target = event.getEntity();
         if (!SchoolDamage.hasHealthOrAbsorptionDamage(event)) return;
-		if (target.level().isClientSide) return;
+		if (target.level().isClientSide || !HemoDamageTypes.paysAttacker(event.getSource())) return;
 		if (!(event.getSource().getEntity() instanceof Player player)) return;
 
 		var morphCap = HemoCapabilityAccess.getEquippedMorphling(player);
@@ -192,7 +193,7 @@ public class EquippedMorphlingEvents {
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void onPlayerKill(LivingDeathEvent event) {
 		LivingEntity victim = event.getEntity();
-		if (victim.level().isClientSide) return;
+		if (victim.level().isClientSide || !HemoDamageTypes.paysAttacker(event.getSource())) return;
 		if (!(event.getSource().getEntity() instanceof Player player)) return;
 
 		var morphCap = HemoCapabilityAccess.getEquippedMorphling(player);

@@ -60,7 +60,8 @@ public final class ManipulationVisualRenderer {
         com.vincenthuto.hemomancy.client.data.SpecularPaneClientState.accept(packet,current);
         boolean keyed = packet.entityId() >= 0 || packet.form() == ManipulationVisuals.Form.WELL
                 || packet.form() == ManipulationVisuals.Form.BEACON || packet.form() == ManipulationVisuals.Form.ORE
-                || packet.form() == ManipulationVisuals.Form.CRUOR_SURFACE || packet.form() == ManipulationVisuals.Form.UMBRAL_FIELD;
+                || packet.form() == ManipulationVisuals.Form.CRUOR_SURFACE || packet.form() == ManipulationVisuals.Form.UMBRAL_FIELD
+                || packet.form() == ManipulationVisuals.Form.FACETED_EYE || packet.form() == ManipulationVisuals.Form.SHADE_FIELD;
         if (keyed) {
             for (Cue cue : CUES) {
                 if (!cue.life.retiring() && sameSource(cue.packet, packet)) {
@@ -204,6 +205,10 @@ public final class ManipulationVisualRenderer {
         if (!solids) PutricielOfferingGeometry.collect(world, poses, FLOWS, camera, right, up, partial);
         PutricielTelegraphPass.collect(world, poses, FLOWS, camera, right, up, time, partial, solids);
         if (!solids) SeraphaeRadianceGeometry.collect(world, poses, FLOWS, camera, right, up, time, partial);
+        // A turned pool's school look over its footprint, such as Flammeus's standing flame (ground blood, stage 2).
+        if (!solids) BloodPoolRenderer.collectTurned(world, poses, FLOWS, camera, right, up, time);
+        // A turned pool's iron, such as Ferric's standing filings (ground blood, stage 3).
+        if (solids) BloodPoolRenderer.collectTurnedIron(world, poses, buffers.getBuffer(FerricDuctilisRenderTypes.IRON), camera, time);
         SeraphaeTelegraphPass.collect(world, poses, FLOWS, camera, right, up, time, partial, solids);
         // The plain blood guard's shield, drawn from each bearer's hold rather than a cue (blood moveset, stage 1).
         if (!solids) BloodGuardGeometry.collect(world, poses, FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS), camera, right, up,
@@ -235,6 +240,8 @@ public final class ManipulationVisualRenderer {
                     && !NeedleFlickGeometry.handles(packet.form()) && !IronRetortGuardGeometry.handles(packet.form())
                     && !FerricRecoilGeometry.handles(packet.form()) && !IronForkGeometry.handles(packet.form())
                     && !LodgedNeedleMarks.handles(packet.form())
+                    && !LodestoneBedGeometry.handles(packet.form()) && !FilingSnapGeometry.handles(packet.form())
+                    && !ClosingPlatesGeometry.handles(packet.form())
                     && !CastImpactGeometry.handles(packet.form()))continue;
             Vec3 from = cue.lastFrom;
             if (!cue.life.retiring() && packet.entityId() >= 0) {
@@ -563,6 +570,151 @@ public final class ManipulationVisualRenderer {
                 UmbralRendGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.UMBRA),camera.subtract(from),right,up,time,age,opacity);
                 poses.popPose();continue;
             }
+            if(BloodRecoilGeometry.handles(packet.form())) {
+                // A pool drawing back from its spiller lies flat on its own surface (ground blood, stage 2).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                BloodRecoilGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),age,opacity);
+                poses.popPose();continue;
+            }
+            if(WokenFlameGeometry.handles(packet.form())) {
+                // A Flammeus pool catching, or a body burning where it stands in one (ground blood, stage 2).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                WokenFlameGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(FlameSpurtGeometry.handles(packet.form())) {
+                // One jet of a Flammeus pool's spurt authors its own shot, hold and fray.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                FlameSpurtGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.FLAME),FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),
+                        camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(NapalmGeometry.handles(packet.form())) {
+                // A Flammeus pool's burst, its orbs in flight and the napalm they leave; orbs and napalm ride their bodies.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body!=null && (body.isInvisible() || body==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson())) {poses.popPose();continue;}
+                NapalmGeometry.draw(packet,poses,FLOWS,camera.subtract(from),right,up,from,time,age,opacity,body);
+                poses.popPose();continue;
+            }
+            if(WokenPulseGeometry.handles(packet.form())) {
+                // An Animus pool's first beat, or a body pressed where it stands in one (ground blood, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                WokenPulseGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(LodestoneBedGeometry.handles(packet.form()) || FilingSnapGeometry.handles(packet.form())
+                    || ClosingPlatesGeometry.handles(packet.form())) {
+                // A Ferric pool's filings, snap, clash, plates and crush (ground blood, stage 3). Iron in the solid pass,
+                // blood and light in the flow pass; the snap and the plates ride their bodies.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer ferricIron=solids?buffers.getBuffer(FerricDuctilisRenderTypes.IRON):FerricDuctilisGeometry.DISCARD;
+                VertexConsumer ferricFlow=solids?FerricDuctilisGeometry.DISCARD:FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS);
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body!=null && body.isInvisible()) {poses.popPose();continue;}
+                Vec3 eye=camera.subtract(from);
+                if(LodestoneBedGeometry.handles(packet.form()))
+                    LodestoneBedGeometry.draw(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity);
+                else if(FilingSnapGeometry.handles(packet.form()))
+                    FilingSnapGeometry.draw(packet,poses,ferricIron,ferricFlow,eye,right,up,from,time,age,opacity,body);
+                else
+                    ClosingPlatesGeometry.draw(packet,poses,ferricIron,ferricFlow,eye,right,up,time,age,opacity,body);
+                poses.popPose();continue;
+            }
+            if(RotBedGeometry.handles(packet.form())) {
+                // A Mortem pool going to rot, or a body touched where it stands in one (ground blood, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                RotBedGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(GlazeGeometry.handles(packet.form()) || FrostFrontGeometry.handles(packet.form())) {
+                // A Congeatio pool skinning over, or its frost front running out over the surface (ground blood, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer cruor=FLOWS.vertices(LuxUmbraBatch.Material.CRUOR), rimeFlow=FLOWS.vertices(LuxUmbraBatch.Material.RIME);
+                if(GlazeGeometry.handles(packet.form()))
+                    GlazeGeometry.draw(packet,poses,cruor,rimeFlow,camera.subtract(from),right,up,time,age,opacity);
+                else
+                    FrostFrontGeometry.draw(packet,poses,cruor,rimeFlow,camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(LiveNetGeometry.handles(packet.form()) || NerveArcGeometry.handles(packet.form()) || WokenImpulseGeometry.handles(packet.form())) {
+                // A Ductilis pool going live and its shocks, the arc's nerve and the impulse leaping body to body (ground
+                // blood, stage 3); the bolts over them are DuctilisLightningEffects' own.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer nerve=FLOWS.vertices(LuxUmbraBatch.Material.DUCTILIS);
+                if(LiveNetGeometry.handles(packet.form()))
+                    LiveNetGeometry.draw(packet,poses,nerve,camera.subtract(from),right,up,time,age,opacity);
+                else if(NerveArcGeometry.handles(packet.form()))
+                    NerveArcGeometry.draw(packet,poses,nerve,camera.subtract(from),right,up,time,age,opacity);
+                else
+                    WokenImpulseGeometry.draw(packet,poses,nerve,camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(LensPoolGeometry.handles(packet.form()) || PrismSweepGeometry.handles(packet.form()) || FacetedEyeGeometry.handles(packet.form())) {
+                // A Lux pool turning to light and the bodies it lights, the prism sweep and its rays, the faceted eye and its
+                // answers (ground blood, stage 3). The eye is keyed by where it stands, so a zero life closes it.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer light=FLOWS.vertices(LuxUmbraBatch.Material.LUX);
+                if(LensPoolGeometry.handles(packet.form()))
+                    LensPoolGeometry.draw(packet,poses,light,camera.subtract(from),right,up,time,age,opacity);
+                else if(PrismSweepGeometry.handles(packet.form()))
+                    PrismSweepGeometry.draw(packet,poses,light,camera.subtract(from),right,up,time,age,opacity);
+                else
+                    FacetedEyeGeometry.draw(packet,poses,light,camera.subtract(from),right,up,time,age,opacity);
+                poses.popPose();continue;
+            }
+            if(ShadePoolGeometry.handles(packet.form()) || ShadeFieldGeometry.handles(packet.form()) || EyeShadowGeometry.handles(packet.form())) {
+                // A Tenebris pool going to shade and the bodies it Obscures, the dark field and the bodies it holds blind, and a
+                // shadow on a body's eyes (ground blood, stage 3). The field is keyed by where it stands, so a zero life sinks
+                // it; the blindfold and the shadow ride their bodies.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                VertexConsumer ink=FLOWS.vertices(LuxUmbraBatch.Material.UMBRA);
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body!=null && (body.isInvisible() || body==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson())) {poses.popPose();continue;}
+                if(ShadePoolGeometry.handles(packet.form()))
+                    ShadePoolGeometry.draw(packet,poses,ink,camera.subtract(from),right,up,time,age,opacity);
+                else if(ShadeFieldGeometry.handles(packet.form()))
+                    ShadeFieldGeometry.draw(packet,poses,ink,camera.subtract(from),right,up,from,time,age,opacity,body);
+                else
+                    EyeShadowGeometry.draw(packet,poses,ink,camera.subtract(from),right,up,from,time,age,opacity,body);
+                poses.popPose();continue;
+            }
+            if(FrostClimbGeometry.handles(packet.form())) {
+                // Frost climbing a body from a Congeatio pool rides the body (ground blood, stage 3).
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body==null || body.isInvisible() || body==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) {poses.popPose();continue;}
+                FrostClimbGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.CRUOR),FLOWS.vertices(LuxUmbraBatch.Material.RIME),
+                        camera.subtract(from),right,up,from,time,age,opacity,body);
+                poses.popPose();continue;
+            }
+            if(MoldMantleGeometry.handles(packet.form()) || FruitingBodyGeometry.handles(packet.form())) {
+                // A Mortem pool's mold and fruiting bodies ride their bodies; a reopening, a seeding and a fall are bursts.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body!=null && (body.isInvisible() || body==mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson())) {poses.popPose();continue;}
+                if(MoldMantleGeometry.handles(packet.form()))
+                    MoldMantleGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),camera.subtract(from),right,up,from,
+                            time,age,opacity,body);
+                else
+                    FruitingBodyGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.MORTEM),camera.subtract(from),right,up,from,
+                            time,age,opacity,body);
+                poses.popPose();continue;
+            }
+            if(WokenTendonGeometry.handles(packet.form()) || CrawlingHeartGeometry.handles(packet.form())) {
+                // An Animus pool's tendons and hearts ride the bodies they seize and seek; a rupture is a burst at its body.
+                float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
+                var body=packet.entityId()>=0?world.getEntity(packet.entityId()):null;
+                if(body!=null && body.isInvisible()) {poses.popPose();continue;}
+                if(WokenTendonGeometry.handles(packet.form())) {
+                    if(body!=null) WokenTendonGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),camera.subtract(from),
+                            right,up,from,time,age,opacity,body);
+                } else {
+                    CrawlingHeartGeometry.draw(packet,poses,FLOWS.vertices(LuxUmbraBatch.Material.ANIMUS),camera.subtract(from),right,up,from,
+                            time,age,opacity,body);
+                }
+                poses.popPose();continue;
+            }
             if(CastImpactGeometry.handles(packet.form())) {
                 // Impacts author their own flash, burst and fray; iron splinters go to the solid pass, the rest to the flow pass.
                 float opacity=cue.life.retiring()?cue.life.retiredOpacity()*cue.life.residue(time):1;
@@ -823,7 +975,6 @@ public final class ManipulationVisualRenderer {
         if(solids) {
             FerricDuctilisEffects.render(poses,FLOWS,buffers.getBuffer(FerricDuctilisRenderTypes.IRON),camera,right,up,time,partial,true);
             BloodProjectileEffects.renderIron(poses,buffers.getBuffer(FerricDuctilisRenderTypes.IRON),camera,time,partial);
-            StrandRenderer.collectIron(poses,buffers.getBuffer(FerricDuctilisRenderTypes.IRON),camera,time,partial);
             buffers.endBatch(FerricDuctilisRenderTypes.IRON);return;
         }
         BloodProjectileEffects.render(poses,FLOWS,camera,right,up,time,partial);

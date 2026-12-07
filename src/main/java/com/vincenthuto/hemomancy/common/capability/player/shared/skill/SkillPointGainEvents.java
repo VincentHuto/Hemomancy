@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.capability.player.shared.skill;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipSlotHelper;
@@ -53,7 +54,7 @@ public class SkillPointGainEvents {
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event) {
 		LivingEntity victim = event.getEntity();
-		if (victim.level().isClientSide) return;
+		if (victim.level().isClientSide || !HemoDamageTypes.paysAttacker(event.getSource())) return;
 		if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
 		if (victim.getType().getCategory() != MobCategory.MONSTER) return;
 

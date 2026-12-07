@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.capability.player.harbinger.scar;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
@@ -103,7 +104,8 @@ public class ScarsEntityEventHandler {
 		LivingEntity harmed = event.getEntity();
 		Entity sourceEntity = event.getContainer().getSource().getEntity();
 
-		if (sourceEntity instanceof Player player && !player.level().isClientSide) {
+		if (sourceEntity instanceof Player player && !player.level().isClientSide
+				&& HemoDamageTypes.paysAttacker(event.getContainer().getSource())) {
 			HemoCapabilityAccess.getScarState(player).forEachActiveCerebralScar(scar -> scar.onPlayerAttack(player, harmed));
 		}
 
@@ -114,7 +116,8 @@ public class ScarsEntityEventHandler {
 
 	@SubscribeEvent
 	public static void onEntityKilledByPlayer(LivingDeathEvent event) {
-		if (event.getSource().getEntity() instanceof Player player && !player.level().isClientSide) {
+		if (event.getSource().getEntity() instanceof Player player && !player.level().isClientSide
+				&& HemoDamageTypes.paysAttacker(event.getSource())) {
 			LivingEntity killed = event.getEntity();
 			HemoCapabilityAccess.getScarState(player).forEachActiveCerebralScar(scar -> scar.onPlayerKill(player, killed));
 		}

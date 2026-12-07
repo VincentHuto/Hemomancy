@@ -205,7 +205,7 @@ public class LivingStaffItem extends LivingItem implements IDispellable {
 					BloodAbsorptionItem.updateChannelStrain(player, false);
 					return;
 				}
-				// A stain, gouge, vein or Lux trace on the aimed face is taken back up (core-loop Track 6).
+				// Pooled blood, a gouge, vein or Lux trace on the aimed face is taken back up (core-loop Track 6, ground blood).
 				if (com.vincenthuto.hemomancy.common.world.ground.GroundNetwork.tryAbsorb(serverPlayer, reach)) {
 					BloodAbsorptionItem.updateChannelStrain(player, false);
 					return;

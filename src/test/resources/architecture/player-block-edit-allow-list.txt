@@ -72,7 +72,6 @@
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/boss/saint/SaintArena.java	a Saint's fight changing its own chamber, every change recorded and restored; no player is the actor
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/animal/ChoirKeeperEntity.java	a mob planting a chorus flower on its own; no player is the actor
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/animal/LeechEntity.java	a mob eating the block over its head on its own; no player is the actor
-1	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/animal/VampireBatEntity.java	a bat drinking the stain it scented; no player is the actor
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/arthropod/BoreFiberGoal.java	an arthropod boring through fibre on its own; no player is the actor
 2	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/arthropod/ChewWoodGoal.java	an arthropod chewing wood on its own; no player is the actor
 1	src/main/java/com/vincenthuto/hemomancy/common/entity/mob/arthropod/FiberRepair.java	an arthropod mending nerve fibre on its own; no player is the actor
@@ -114,8 +113,8 @@
 1	src/main/java/com/vincenthuto/hemomancy/common/tile/harbinger/rite/IronBrazierBlockEntity.java	changes only its own state or its own parts (fillers, halves, storeys), as a door or lever does
 1	src/main/java/com/vincenthuto/hemomancy/common/tile/unstained/crafting/PallidRetortBlockEntity.java	changes only its own state or its own parts (fillers, halves, storeys), as a door or lever does
 1	src/main/java/com/vincenthuto/hemomancy/common/world/HeartNodeService.java	a player who is no longer an Apotheos loses their sanctum: their own heart-node withers (a rule, not a player edit)
-1	src/main/java/com/vincenthuto/hemomancy/common/world/answer/WorldAnswer.java	the world answering spilled blood: grass under a worn stain turns to stained sod; no player is the actor
+1	src/main/java/com/vincenthuto/hemomancy/common/world/answer/WorldAnswer.java	the world answering spilled blood: grass under a worn floor pool turns to stained sod; no player is the actor
 2	src/main/java/com/vincenthuto/hemomancy/common/world/farm/ScabDrip.java	a fed scab spike growing a block longer, or a drip raising a spike from the floor below, on the spike's own tick; no player is the actor
-9	src/main/java/com/vincenthuto/hemomancy/common/world/ground/GroundNetwork.java	the marks' own natural changes: a run lighting and going dark on its clock, a feeding run growing crops, a stain ageing or a kill's blood left on the ground, an untended vein withering; every player edit here (stains, cuts, veins, and a hot or cold run's lighting and freezing for its owner) goes through PlayerBlockEdits
+4	src/main/java/com/vincenthuto/hemomancy/common/world/ground/GroundNetwork.java	the marks' own natural changes: a run lighting and going dark on its clock, a feeding run growing crops, an untended vein withering; every player edit here (cuts, veins, and a hot or cold run's lighting and freezing for its owner) goes through PlayerBlockEdits
 2	src/main/java/com/vincenthuto/hemomancy/common/world/livingland/LivingLandLedger.java	Living Land settling moved ground back where it came from, the owner's moves checked when they were made; with the owner here the return goes through PlayerBlockEdits.settle first
 1	src/main/java/com/vincenthuto/hemomancy/common/world/vein/EarthenVeinTravelManager.java	removes the traveller's own temporary Earthen Vein origin in another dimension (it checks the owner first)

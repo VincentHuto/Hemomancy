@@ -1,7 +1,6 @@
 {
   "tempers": [
-    "flammeus",
-    "lux"
+    "flammeus"
   ],
   "properties": [
     "hemomancy:blood_properties/flying",

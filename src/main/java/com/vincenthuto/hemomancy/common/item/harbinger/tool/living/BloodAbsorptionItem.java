@@ -150,7 +150,7 @@ public class BloodAbsorptionItem extends Item implements IDispellable, ICellHand
 			updateChannelStrain(player, false);
 			return;
 		}
-		// A stain, gouge, vein or Lux trace on the aimed face is taken back up (core-loop Track 6).
+		// Pooled blood, a gouge, vein or Lux trace on the aimed face is taken back up (core-loop Track 6, ground blood).
 		if (player instanceof ServerPlayer groundPlayer && GroundNetwork.tryAbsorb(groundPlayer, reach)) {
 			updateChannelStrain(player, false);
 			return;

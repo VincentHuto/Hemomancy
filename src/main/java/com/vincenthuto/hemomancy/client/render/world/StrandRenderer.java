@@ -8,12 +8,8 @@ import com.mojang.math.Axis;
 import com.vincenthuto.hemomancy.client.data.StrandClientState;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.JetRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.LashRules;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.PlantRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.SearRules;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.SprayRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandCue;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandForm;
 import com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandSkills;
@@ -33,16 +29,13 @@ import java.util.List;
  * Draws every strand (core-loop Track 12) from {@link StrandClientState}, and the accents the server fires. A strand
  * is a focal effect, drawn bold from the mod's own materials: the school's flow material for the body, a hot core down
  * its middle, and for Flammeus the Searing Lash's flame sheath and molten core. The lash leaves a short swish behind
- * its tip; the jet thickens with its pressure; the spray fans; the plant runs into the ground and rings its telegraph;
- * the brand pulls taut and cinches a knot. Accents (crack, pierce, drench, eruption, brand, tap) are server bursts.
+ * its tip. Accents (crack, pierce, eruption, brand, tap) are server bursts.
  * A lash held but not yet thrown is an orb of blood turning in the hand, tighter and quicker as it charges; the throw
  * unspools it into the strand, and a lash left still thins and beads back down its length into the hand.
  *
  * <p>The second wave (core-loop round two P5) adds each school's own shape where the shared one would not read: a dark
- * Tenebris lash edged in pale light, a Congeatio jet carrying cruor shards, Ferric jets and sprays of blood-iron
- * flechettes and an eruption of iron spikes (drawn in the solid pass, {@link #collectIron}), Ductilis sprays and
- * brands of jagged arcs, and a Lux spray split into prism rays ({@link StrandSchoolGeometry}). A strand with a twin
- * (Second Strand) is drawn again from the off hand.
+ * Tenebris lash edged in pale light and a Ferric eruption of iron spikes ({@link StrandSchoolGeometry}). A strand with
+ * a twin (Second Strand) is drawn again from the off hand.
  */
 public final class StrandRenderer {
 	private static final int TINT = 0xFFFFFF, CORE = 0xFFD2C4, CLOT = 0x7A1020;
@@ -119,10 +112,6 @@ public final class StrandRenderer {
 				lash(poses, flows, strand, state, twin ? strand.twinTrail : strand.trail,
 						twin != strand.cue.leftArm(), palm, eye, right, up, school, seed, time, partial, shown, style.tails());
 			}
-			case JET -> jet(poses, flows, strand, palm, eye, right, up, school, seed, time, partial, alpha);
-			case SPRAY -> spray(poses, flows, strand, caster, palm, eye, right, up, school, seed, time, partial, alpha);
-			case PLANT -> plant(poses, flows, strand, palm, eye, right, up, school, seed, time, alpha);
-			case BRAND -> brand(poses, flows, strand, palm, eye, right, up, school, seed, time, partial, alpha);
 		}
 	}
 
@@ -359,221 +348,6 @@ public final class StrandRenderer {
 		return coil;
 	}
 
-	private static void jet(PoseStack p, LuxUmbraBatch flows, StrandClientState.Strand strand, Vec3 palm, Vec3 eye,
-			Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time, float partial, float alpha) {
-		VertexConsumer cards = flows.vertices(cardMaterial(school));
-		if (strand.end == null) return;
-		Vec3 end = strand.endPrevious.lerp(strand.end, partial).subtract(palm);
-		double length = end.length();
-		if (length < 0.2D) return;
-		double pressure = strand.jet.pressure();
-		boolean lux = school == EnumBloodTemper.LUX;
-		VertexConsumer v = flows.vertices(material(school));
-		int shape = lux ? WHITE_BEAM : RIBBON;
-		double width = 0.045D + 0.11D * pressure;
-		double throb = 1.0D + 0.12D * Math.sin(time * 1.6D + seed);
-		// Body, then three offset sheets so the jet reads as a column from any side, then a white-hot core.
-		ribbon(p, v, Vec3.ZERO, end, eye, width * throb, shape, seed, TINT, alpha, 0, 1);
-		Vec3 axis = end.scale(1.0D / length);
-		Vec3 across = VisceralGeometry.side(axis), lift = axis.cross(across).normalize();
-		for (int i = 0; i < 3; i++) {
-			double angle = i * Math.PI * 2 / 3 + time * 0.25D;
-			Vec3 offset = across.scale(Math.cos(angle) * width * 0.35D).add(lift.scale(Math.sin(angle) * width * 0.35D));
-			ribbon(p, v, offset, end.add(offset), eye, width * 0.35D, shape, seed + 1 + i, TINT, alpha * 0.5F, 0, 1);
-		}
-		ribbon(p, flows.vertices(lux ? LuxUmbraBatch.Material.LUX : material(school)), Vec3.ZERO, end, eye,
-				width * 0.3D, shape, seed + 5, lux ? WHITE : CORE, alpha * (0.5F + 0.5F * (float) pressure), 0, 1);
-		if (school == EnumBloodTemper.CONGEATIO) {
-			// Cruor clots into shards that ride the jet and set as a spearhead in what it strikes.
-			StrandSchoolGeometry.cruorShards(p, flows.vertices(LuxUmbraBatch.Material.GLASS), end, pressure, seed + 30, time, alpha);
-		} else if (school == EnumBloodTemper.FERRIC) {
-			// The iron flechettes ride the solid pass; here, the blood line that carries them.
-			ribbon(p, flows.vertices(LuxUmbraBatch.Material.ANIMUS), Vec3.ZERO, end, eye, width * 0.55D, RIBBON, seed + 31,
-					TINT, alpha * 0.8F, 0, 1);
-		}
-		// The contact boils with the pressure; at full it opens to pierce.
-		double splash = 0.15D + 0.35D * pressure;
-		card(p, cards, end, right, up, splash * throb, splash * throb, FOCUS, seed + 6, TINT, alpha);
-		card(p, cards, end, right, up, splash * 0.4D, splash * 0.4D, FOCUS, seed + 7, lux ? WHITE : CORE, alpha * (float) pressure);
-		if (strand.onCreature && pressure > 0.05D) {
-			for (int i = 0; i < 5; i++) {
-				Vec3 spray = cone(axis.scale(-1), across, lift, i, seed, 1.0D).scale(splash * (1.2D + 0.6D * Math.sin(time + i)));
-				stream(p, v, end, end.add(spray), eye, 0.02D + 0.03D * pressure, 0.1D, time * 0.3D + i, SLASH, seed + 10 + i,
-						TINT, alpha * (float) (0.4D + 0.6D * pressure));
-			}
-		}
-	}
-
-	private static void spray(PoseStack p, LuxUmbraBatch flows, StrandClientState.Strand strand, LivingEntity caster,
-			Vec3 palm, Vec3 eye, Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time, float partial, float alpha) {
-		VertexConsumer cards = flows.vertices(cardMaterial(school));
-		Vec3 look = caster.getViewVector(partial);
-		Vec3 across = VisceralGeometry.side(look), lift = look.cross(across).normalize();
-		VertexConsumer v = flows.vertices(material(school));
-		double spread = Math.tan(Math.acos(strand.cue.twin() ? SprayRules.TWIN_MIN_DOT : SprayRules.MIN_DOT));
-		if (school == EnumBloodTemper.DUCTILIS) {
-			StrandSchoolGeometry.arcSpray(p, v, look, across, lift, spread, strand.length, eye, right, up, seed, time, alpha);
-			return;
-		}
-		if (school == EnumBloodTemper.LUX) {
-			StrandSchoolGeometry.prismSpray(p, v, look, across, lift, spread, strand.length, eye, right, up, seed, time, alpha);
-			return;
-		}
-		// Ferric's flechettes fly in the solid pass; its plumes thin to a fine blood mist behind them.
-		float plumes = school == EnumBloodTemper.FERRIC ? 0.45F : 1.0F;
-		// A fan of plumes thrown from the palm: each a stream that swells into billows as it leaves the hand, the billows
-		// running outward with time so the spray reads as poured, not drawn.
-		for (int i = 0; i < 9; i++) {
-			double angle = i * GOLDEN + Math.sin(time * 0.07D + i) * 0.3D;
-			double r = spread * Math.sqrt((i + 0.5D) / 9.0D);
-			Vec3 dir = look.add(across.scale(Math.cos(angle) * r)).add(lift.scale(Math.sin(angle) * r)).normalize();
-			double reach = strand.length * (0.75D + 0.25D * (0.5D + 0.5D * Math.sin(time * 0.8D + i * 1.9D)));
-			// A soft swelling plume, not a line: a billowed core that widens as it leaves the hand.
-			List<Vec3> plume = new ArrayList<>(9);
-			double[] widths = new double[9];
-			for (int k = 0; k <= 8; k++) {
-				double u = k / 8.0D;
-				double sway = Math.sin(time * 0.35D + i * 1.3D + u * 4.0D) * 0.12D * u;
-				plume.add(dir.scale(reach * 0.9D * u).add(across.scale(sway)).add(lift.scale(sway * 0.6D)));
-				widths[k] = 0.05D + 0.3D * u;
-			}
-			ribbonPath(p, v, plume, eye, widths, WISP, seed + i, TINT, alpha * 0.7F * plumes);
-			for (int k = 0; k < 4; k++) {
-				double run = (time * 0.12D + k * 0.25D + i * 0.11D) % 1.0D;
-				Vec3 at = dir.scale(reach * (0.2D + 0.85D * run));
-				double size = 0.2D + 0.6D * run;
-				card(p, cards, at, right, up, size, size, WISP, seed + 20 + i * 4 + k, TINT,
-						alpha * plumes * (float) (0.8D * (1.0D - run * 0.75D)));
-			}
-		}
-		card(p, cards, look.scale(0.3D), right, up, 0.22D, 0.22D, FOCUS, seed + 60, CORE, alpha * 0.8F);
-	}
-
-	private static void plant(PoseStack p, LuxUmbraBatch flows, StrandClientState.Strand strand, Vec3 palm, Vec3 eye,
-			Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time, float alpha) {
-		VertexConsumer cards = flows.vertices(cardMaterial(school));
-		if (strand.point == null) return;
-		Vec3 ground = strand.point.subtract(palm);
-		// Ferric's pour is the blood the iron is drawn from; the pale Ductilis flow would read as a nerve.
-		VertexConsumer v = flows.vertices(school == EnumBloodTemper.FERRIC ? LuxUmbraBatch.Material.ANIMUS : material(school));
-		double fill = strand.cue.param();
-		// The strand runs from the hand down into the ground, throbbing as blood sinks.
-		List<Vec3> pour = new ArrayList<>(13);
-		Vec3 control = ground.scale(0.5D).add(0, 0.6D, 0);
-		double[] widths = new double[13];
-		for (int i = 0; i <= 12; i++) {
-			double t = i / 12.0D;
-			Vec3 a = Vec3.ZERO.lerp(control, t), b = control.lerp(ground, t);
-			pour.add(a.lerp(b, t));
-			widths[i] = (0.1D - 0.04D * t) * (1.0D + 0.25D * Math.sin(time * 1.2D - t * 8.0D));
-		}
-		ribbonPath(p, v, pour, eye, widths, RIBBON, seed, TINT, alpha);
-		double[] seam = new double[widths.length];
-		for (int i = 0; i < seam.length; i++) seam[i] = widths[i] * 0.3D;
-		ribbonPath(p, v, pour, eye, seam, RIBBON, seed + 7, CORE, alpha * 0.8F);
-		card(p, cards, ground, right, up, 0.18D + 0.15D * fill, 0.18D + 0.15D * fill, FOCUS, seed + 1, CORE, alpha * 0.8F);
-		telegraph(p, v, flows.vertices(LuxUmbraBatch.Material.ANIMUS), ground, PlantRules.MIN_RADIUS + (PlantRules.MAX_RADIUS - PlantRules.MIN_RADIUS) * fill, eye, seed, time,
-				alpha * (0.45F + 0.35F * (float) fill), fill);
-	}
-
-	/** The plant's telegraph on the ground: a thin ring at the eruption's radius and short spokes, partly clear. */
-	private static void telegraph(PoseStack p, VertexConsumer v, VertexConsumer pool, Vec3 centre, double radius, Vec3 eye,
-			int seed, double time, float alpha, double fill) {
-		List<Vec3> ring = new ArrayList<>(33);
-		for (int i = 0; i <= 32; i++) {
-			double a = i * Math.PI / 16;
-			ring.add(centre.add(Math.cos(a) * radius, 0.06D, Math.sin(a) * radius));
-		}
-		ribbonPath(p, v, ring, eye, 0.04D, RIBBON, seed + 2, TINT, alpha);
-		for (int i = 0; i < 8; i++) {
-			double a = i * Math.PI / 4 + time * 0.02D;
-			Vec3 outer = centre.add(Math.cos(a) * radius, 0.06D, Math.sin(a) * radius);
-			Vec3 inner = centre.add(Math.cos(a) * radius * (1 - 0.35D * fill), 0.06D, Math.sin(a) * radius * (1 - 0.35D * fill));
-			ribbon(p, v, inner, outer, eye, 0.025D, SLASH, seed + 3 + i, TINT, alpha * 0.8F, 0, 1);
-		}
-		// The pool shape lives in the Animus material; other schools' materials would draw the bare card.
-		ground(p, pool, centre.add(0, 0.05D, 0), radius, POOL, seed + 12, TINT, alpha * 0.18F * (float) fill);
-	}
-
-	private static void brand(PoseStack p, LuxUmbraBatch flows, StrandClientState.Strand strand, Vec3 palm, Vec3 eye,
-			Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time, float partial, float alpha) {
-		VertexConsumer cards = flows.vertices(cardMaterial(school));
-		if (strand.end == null) return;
-		Vec3 end = strand.endPrevious.lerp(strand.end, partial).subtract(palm);
-		double progress = BrandRules.progress(strand.brand, StrandSkills.brandSetTicks(strand.cue.skill()));
-		VertexConsumer v = flows.vertices(material(school));
-		if (school == EnumBloodTemper.DUCTILIS) {
-			// A conductive mark is an arc held on the body, re-jagging as it takes, thickening as the brand sets.
-			StrandSchoolGeometry.arc(p, v, Vec3.ZERO, end, eye, 0.03D + 0.03D * progress, seed + 5, time, alpha);
-			StrandSchoolGeometry.arc(p, v, Vec3.ZERO, end, eye, 0.018D, seed + 6, time + 1.0D, alpha * 0.6F);
-		}
-		// A reaching tether that pulls taut as the brand takes.
-		double sag = 0.35D * (1.0D - progress) * (strand.onCreature ? 1.0D : 1.4D);
-		List<Vec3> tether = new ArrayList<>(13);
-		for (int i = 0; i <= 12; i++) {
-			double t = i / 12.0D;
-			tether.add(end.scale(t).add(0, -Math.sin(t * Math.PI) * sag, 0)
-					.add(0, Math.sin(t * 7.0D + time * 1.1D) * 0.03D * (1 - progress), 0));
-		}
-		float tetherAlpha = school == EnumBloodTemper.DUCTILIS ? 0.35F : 1.0F;
-		ribbonPath(p, v, tether, eye, 0.09D + 0.04D * progress, 0.06D + 0.06D * progress, WISP, seed + 5, TINT, alpha * 0.5F * tetherAlpha);
-		ribbonPath(p, v, tether, eye, 0.06D + 0.03D * progress, 0.04D + 0.05D * progress, RIBBON, seed, TINT, alpha * tetherAlpha);
-		ribbonPath(p, v, tether, eye, 0.02D, 0.025D, RIBBON, seed + 1, CORE, alpha * (0.5F + 0.5F * (float) progress));
-		if (!strand.onCreature) return;
-		// The knot cinches and a ring tightens round the body as the brand takes.
-		double knot = 0.14D + 0.22D * progress;
-		card(p, cards, end, right, up, knot, knot, FOCUS, seed + 2, CLOT, alpha);
-		card(p, cards, end, right, up, knot * 0.5D, knot * 0.5D, FOCUS, seed + 3, CORE, alpha * (float) progress);
-		double radius = 0.9D - 0.45D * progress;
-		List<Vec3> ring = new ArrayList<>(25);
-		for (int i = 0; i <= 24; i++) {
-			double a = i * Math.PI / 12 + time * 0.08D;
-			ring.add(end.add(right.scale(Math.cos(a) * radius)).add(up.scale(Math.sin(a) * radius)));
-		}
-		ribbonPath(p, v, ring, eye, 0.035D + 0.04D * progress, RIBBON, seed + 4, TINT, alpha * (float) (0.4D + 0.6D * progress));
-	}
-
-	/**
-	 * The solid pass: the blood-iron of Ferric strands, flechettes streaming down a jet or thrown across a spray, from
-	 * the palm (and the off hand's, with a twin). The blood that carries them is drawn in the flow pass.
-	 */
-	static void collectIron(PoseStack poses, VertexConsumer iron, Vec3 camera, double time, float partial) {
-		var level = Minecraft.getInstance().level;
-		if (level == null) return;
-		for (StrandClientState.Strand strand : StrandClientState.all()) {
-			if (strand.cue == null || strand.cue.primary() != EnumBloodTemper.FERRIC) continue;
-			if (strand.form() != StrandForm.JET && strand.form() != StrandForm.SPRAY) continue;
-			if (!(level.getEntity(strand.entityId) instanceof LivingEntity caster) || caster.isInvisible()) continue;
-			float alpha = strand.presence(time);
-			if (alpha <= 0.003F) continue;
-			int seed = Math.floorMod(strand.entityId * 31, 113);
-			Vec3 palm = palm(caster, strand, partial);
-			if (palm.distanceToSqr(camera) > 96 * 96) continue;
-			ironBody(poses, iron, strand, caster, palm, camera, seed, time, partial, alpha);
-			if (strand.cue.twin())
-				ironBody(poses, iron, strand, caster, twinPalm(caster, strand, partial), camera, seed + 17, time, partial, alpha * 0.85F);
-		}
-	}
-
-	private static void ironBody(PoseStack poses, VertexConsumer iron, StrandClientState.Strand strand, LivingEntity caster,
-			Vec3 palm, Vec3 camera, int seed, double time, float partial, float alpha) {
-		poses.pushPose();
-		poses.translate(palm.x - camera.x, palm.y - camera.y, palm.z - camera.z);
-		if (strand.form() == StrandForm.JET) {
-			if (strand.end != null) {
-				Vec3 end = strand.endPrevious.lerp(strand.end, partial).subtract(palm);
-				// The lance's barbs: a Ferric jet whose manipulation is the lance; both needle jets share this shape.
-				StrandSchoolGeometry.ironJet(poses, iron, end, strand.jet.pressure(), true, seed, time, alpha);
-			}
-		} else {
-			Vec3 look = caster.getViewVector(partial);
-			Vec3 across = VisceralGeometry.side(look), lift = look.cross(across).normalize();
-			double spread = Math.tan(Math.acos(strand.cue.twin() ? SprayRules.TWIN_MIN_DOT : SprayRules.MIN_DOT));
-			StrandSchoolGeometry.ironFan(poses, iron, look, across, lift, spread, strand.length, seed, time, alpha);
-		}
-		poses.popPose();
-	}
-
 	// ── Accents ──
 
 	/**
@@ -629,14 +403,12 @@ public final class StrandRenderer {
 		switch (cue.accent()) {
 			case CRACK -> crack(p, flows, v, cards, school, dir, basis, eye, right, up, seed, time, age, grow, fade);
 			case PIERCE -> pierce(p, v, cards, school, dir, basis, eye, right, up, seed, time, grow, fade, packet.radius());
-			case DRENCH -> drench(p, v, cards, packet, eye, right, up, seed, time, grow, fade);
 			case ERUPTION -> eruption(p, flows, v, cards, school, packet.radius(), eye, right, up, seed, time, age, grow, fade);
 			case BRAND -> brandSet(p, v, cards, packet.radius(), eye, right, up, seed, time, grow, fade);
 			case GRASP, JAVELIN, DOME, BEAM, VOLLEY -> {
 			}
 			case TAP -> tap(p, flows, v, cards, school, packet, eye, right, up, seed, time, age, life, alpha);
 			case SEAR -> sear(p, flows, v, cards, school, packet, eye, right, up, seed, time, age, alpha);
-			case TELEGRAPH -> telegraph(p, v, flows.vertices(LuxUmbraBatch.Material.ANIMUS), Vec3.ZERO, packet.radius() * (0.4D + 0.6D * grow), eye, seed, time, fade, 0.2D);
 		}
 	}
 
@@ -1155,24 +927,6 @@ public final class StrandRenderer {
 		card(p, cards, Vec3.ZERO, right, up, 0.35D * (1.0D - grow) + 0.1D, 0.35D * (1.0D - grow) + 0.1D, FOCUS, seed + 20, CORE, fade);
 	}
 
-	/** The drench: the spray thrown out at once, twice as thick and half again as far. */
-	private static void drench(PoseStack p, VertexConsumer v, VertexConsumer cards, ManipulationVisualPacket packet, Vec3 eye, Vec3 right, Vec3 up,
-			int seed, double time, float grow, float fade) {
-		Vec3 axis = packet.to().subtract(packet.from());
-		if (axis.lengthSqr() < 1e-6) return;
-		Vec3 look = axis.normalize();
-		Vec3 across = VisceralGeometry.side(look), lift = look.cross(across).normalize();
-		double spread = Math.tan(Math.acos(SprayRules.MIN_DOT));
-		for (int i = 0; i < 14; i++) {
-			double angle = i * GOLDEN + seed;
-			double r = spread * Math.sqrt((i + 0.5D) / 14.0D);
-			Vec3 dir = look.add(across.scale(Math.cos(angle) * r)).add(lift.scale(Math.sin(angle) * r)).normalize();
-			Vec3 end = dir.scale(packet.radius() * (0.3D + 0.7D * grow));
-			stream(p, v, Vec3.ZERO, end, eye, 0.06D, 0.4D, time * 0.4D + i, WISP, seed + i, TINT, fade * 0.9F);
-			card(p, cards, end, right, up, 0.2D, 0.2D, WISP, seed + 20 + i, TINT, fade * 0.7F);
-		}
-	}
-
 	/** The eruption: a ring thrown out over the ground and the school's shape bursting up around it. */
 	private static void eruption(PoseStack p, LuxUmbraBatch flows, VertexConsumer v, VertexConsumer cards, EnumBloodTemper school, double radius,
 			Vec3 eye, Vec3 right, Vec3 up, int seed, double time, float age, float grow, float fade) {
@@ -1184,7 +938,7 @@ public final class StrandRenderer {
 		}
 		ribbonPath(p, v, ring, eye, 0.12D * (1.0D - grow) + 0.03D, RIBBON, seed, TINT, fade);
 		ground(p, flows.vertices(LuxUmbraBatch.Material.ANIMUS), new Vec3(0, 0.06D, 0), r * grow, POOL, seed + 1, TINT, fade * 0.35F);
-		// A stain run's small cells throw a few spikes each, a full ring twelve: a twenty-cell run is not 240 spikes.
+		// A small burst throws a few spikes, a full ring twelve.
 		int spikes = StrandSchoolGeometry.spikeCount(radius);
 		if (school == EnumBloodTemper.FLAMMEUS) {
 			// The fire column: a tall tongue out of the middle, as wide as the ring is.

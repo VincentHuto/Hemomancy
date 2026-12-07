@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.event.LivingStaffMorphClientEvents;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.client.render.world.ManipulationVisualRenderer;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
@@ -114,7 +113,7 @@ public final class MortemMovesetPlayerPose {
         float weight = 1.0F - HemoEasing.smoothstep((float) ReapingCutRules.fray(age));
         float across = side * (1.0F - 2.0F * sweep) * weight;
         // The cut is the swing's whole motion: vanilla's chop would carry the Staff's head off the crescent.
-        LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, equipProgress, 0.0F);
+        StaffHoldPose.base(poses, player, arm, stack, partial, equipProgress, 0.0F, weight);
         poses.translate(FIRST_SWEEP * across, 0.06F * weight, -0.08F * weight);
         poses.mulPose(Axis.ZP.rotationDegrees(-FIRST_ROLL * across));
         poses.mulPose(Axis.XP.rotationDegrees(-12.0F * weight));

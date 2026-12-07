@@ -22,7 +22,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.Map;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.BloodGutterBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.VenousBasinBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.plant.PlantingBasinBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -45,6 +44,7 @@ import com.vincenthuto.hemomancy.common.world.farm.BloodFedGround;
 import com.vincenthuto.hemomancy.common.world.farm.BloodFedGrowthRules;
 import com.vincenthuto.hemomancy.common.world.farm.ScabDrip;
 import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,7 +59,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
-import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -106,6 +105,12 @@ public final class FarmingGameTests {
 
 	private static void set(GameTestHelper helper, BlockPos pos, BlockState state) {
 		helper.getLevel().setBlock(pos, state, 3);
+	}
+
+	/** A wet pool of a few mL on the floor of the cell at {@code cell}, credited to nobody. */
+	private static void wetPool(GameTestHelper helper, BlockPos cell) {
+		helper.assertTrue(BloodPools.spill(helper.getLevel(), Vec3.atBottomCenterOf(cell).add(0.0D, 0.001D, 0.0D), Direction.UP,
+				(float) GroundRunRules.STAIN_ML, 0, Hemomancy.rloc("test"), null).isPresent(), "no pool laid at " + cell);
 	}
 
 	/** Moist farmland at (x, 1, z) with a fresh crop on it; returns the crop's position. */
@@ -359,11 +364,10 @@ public final class FarmingGameTests {
 		plantingBasin(helper, soil, 400.0D);
 		BlockPos fed = at(helper, 10, 2, 4);
 		set(helper, fed, stem);
-		// A wet stain beside the stem's soil feeds it too, slowly.
+		// A wet floor pool beside the stem feeds it too, slowly.
 		BlockPos stained = crop(helper, 16, 4, stem);
-		set(helper, at(helper, 17, 2, 4), BlockInit.blood_stain.get().defaultBlockState()
-				.setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true).setValue(BloodStainBlock.AGE, GroundRunRules.WET));
 		set(helper, at(helper, 17, 1, 4), Blocks.DIRT.defaultBlockState());
+		wetPool(helper, at(helper, 17, 2, 4));
 		whenLit(helper, () -> {
 			helper.assertTrue(growths(helper, dry, stem, 200) == 0, "an unfed gourd stem grew");
 			helper.getLevel().setBlock(dry, stem, 2);
@@ -372,8 +376,8 @@ public final class FarmingGameTests {
 			int fedGrowth = growths(helper, fed, stem, 200);
 			helper.assertTrue(fedGrowth > 10, "a gourd stem in a fed basin grew only " + fedGrowth + " times in 200 checks");
 			helper.assertTrue(BloodFedGround.level(helper.getLevel(), stained) == BloodFedGrowthRules.DRIP,
-					"a wet stain beside it did not feed it");
-			helper.assertTrue(growths(helper, stained, stem, 300) > 0, "a stain-fed gourd stem never grew");
+					"a wet pool beside it did not feed it");
+			helper.assertTrue(growths(helper, stained, stem, 300) > 0, "a pool-fed gourd stem never grew");
 		}, dry, fed, stained);
 	}
 
@@ -381,7 +385,7 @@ public final class FarmingGameTests {
 
 	/**
 	 * The client predicts bone meal on a crop that needs blood from what block states show ({@code visiblyFed}): unfed
-	 * soil reads unfed, a wet stain and a basin showing fed read fed, and soil fed only by a stamp reads unfed there
+	 * soil reads unfed, a wet floor pool (synced with its chunk) and a basin showing fed read fed, and soil fed only by a stamp reads unfed there
 	 * though the server feeds it (an under-prediction the server corrects, never a ghost growth).
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 80)
@@ -393,14 +397,13 @@ public final class FarmingGameTests {
 		BlockPos stamped = crop(helper, 6, 4, stem);
 		BloodFedGround.stamp(level, BloodFedGround.soilOf(stamped), 1_200);
 		BlockPos stained = crop(helper, 16, 4, stem);
-		set(helper, at(helper, 17, 2, 4), BlockInit.blood_stain.get().defaultBlockState()
-				.setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true).setValue(BloodStainBlock.AGE, GroundRunRules.WET));
 		set(helper, at(helper, 17, 1, 4), Blocks.DIRT.defaultBlockState());
+		wetPool(helper, at(helper, 17, 2, 4));
 		plantingBasin(helper, at(helper, 10, 1, 4), 400.0D);
 		BlockPos inBasin = at(helper, 10, 2, 4);
 		set(helper, inBasin, stem);
 		helper.assertTrue(!BloodFedGround.visiblyFed(level, dry), "unfed soil read fed to the client");
-		helper.assertTrue(BloodFedGround.visiblyFed(level, stained), "a wet stain beside the stem read unfed to the client");
+		helper.assertTrue(BloodFedGround.visiblyFed(level, stained), "a wet pool beside the stem read unfed to the client");
 		helper.assertTrue(BloodFedGround.level(level, stamped) == BloodFedGrowthRules.DRIP, "the stamp did not feed the stem on the server");
 		helper.assertTrue(!BloodFedGround.visiblyFed(level, stamped), "a stamp, which the client cannot see, read fed to it");
 		helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getBlockState(at(helper, 10, 1, 4)).getValue(PlantingBasinBlock.FED),

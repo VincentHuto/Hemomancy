@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.disc
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hutoslib.common.book.knowledge.BookEntryRegistry;
 import com.vincenthuto.hemomancy.common.capability.player.unstained.EnumClarityStage;
 import com.vincenthuto.hemomancy.common.capability.player.unstained.EnumPurityStage;
@@ -43,6 +44,22 @@ public final class LiberKnowledgeHelper {
 		if (changed) {
 			LiberKnowledgeEvents.sync(player, markUnreadEntries);
 		}
+		return changed;
+	}
+
+	/** Ground blood (2026-12-06): the first blood a player's violence spills opens the page on what spills and wakes. */
+	public static boolean unlockForSpill(ServerPlayer player) {
+		return unlockEntry(player, LiberEntryDefinitions.GROUND_BLOOD, HemomancyDiscoverySource.PRACTICE);
+	}
+
+	/**
+	 * The first time {@code school}'s spilled blood wakes for a player, its woken ladder's page opens (ground blood, stage
+	 * 2); the ground-blood page opens with it. A school whose ladder is not built opens only the ground-blood page.
+	 */
+	public static boolean unlockForWake(ServerPlayer player, EnumBloodTemper school) {
+		boolean changed = unlockForSpill(player);
+		ResourceLocation ladder = LiberEntryDefinitions.wakingPage(school);
+		if (ladder != null) changed |= unlockEntry(player, ladder, HemomancyDiscoverySource.PRACTICE);
 		return changed;
 	}
 

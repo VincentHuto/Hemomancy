@@ -130,9 +130,11 @@ public final class CoreLoopLessons {
 					LiberEntryDefinitions.LIGNUM_MORTIS, LiberEntryDefinitions.PYRETIC_FORGE,
 					LiberEntryDefinitions.BRAZIER_TRANSMUTATION, LiberEntryDefinitions.SECOND_SCULPTINGS),
 			lesson(MNEMONIST, "mnemonist", "strands", 2, ANY, 2,
-					List.of(b("forms", 2), b("stain", 2), b("brand", 2)),
+					// The sympathy branch (ground blood, stage 2): spilled blood wakes for its spiller by their lean.
+					List.of(b("forms", 2), b("sympathy", 2), b("brand", 2)),
 					LiberEntryDefinitions.STRANDS, LiberEntryDefinitions.STRAND_FORMS,
-					LiberEntryDefinitions.SECOND_STRANDS, LiberEntryDefinitions.BLOOD_BINDING),
+					LiberEntryDefinitions.SECOND_STRANDS, LiberEntryDefinitions.BLOOD_BINDING,
+					LiberEntryDefinitions.GROUND_BLOOD),
 			lesson(MNEMONIST, "mnemonist", "land", 3, ANY, 2,
 					List.of(b("strike", 2), b("dark", 2), b("light", 2)),
 					LiberEntryDefinitions.LIVING_LAND, LiberEntryDefinitions.GROUND_SCULPTINGS),

@@ -49,12 +49,8 @@ class StrandCueTest {
 	}
 
 	@Test
-	void eachFormSetsItsPace() {
+	void theLashSetsItsPace() {
 		assertEquals(0.8D, StrandForm.LASH.movement, 1.0E-9D);
-		assertEquals(0.5D, StrandForm.JET.movement, 1.0E-9D);
-		assertEquals(1.0D, StrandForm.SPRAY.movement, 1.0E-9D);
-		assertEquals(0.6D, StrandForm.PLANT.movement, 1.0E-9D);
-		assertEquals(0.6D, StrandForm.BRAND.movement, 1.0E-9D);
 	}
 
 	/** Round two P5: the caster's skill and the twin ride the cue; a cue with neither reads as it always did. */
@@ -79,7 +75,7 @@ class StrandCueTest {
 				"skill 0 and no twin changed the count");
 		assertEquals(0, StrandCue.decode(old).skill());
 		assertFalse(StrandCue.decode(old).twin());
-		assertEquals(3, StrandCue.decode(StrandCue.encode(StrandForm.BRAND, EnumBloodTemper.LUX, null, false, 0.0D, 9, false)).skill(),
+		assertEquals(3, StrandCue.decode(StrandCue.encode(StrandForm.LASH, EnumBloodTemper.LUX, null, false, 0.0D, 9, false)).skill(),
 				"a skill past three is clamped, not spilled into the twin bit");
 	}
 	/** A lash's phase rides on bits of its own: every phase survives the trip beside a full skill and a twin. */
@@ -96,16 +92,21 @@ class StrandCueTest {
 			assertTrue(decoded.twin());
 		}
 		assertEquals(LashRules.Phase.CHARGING, StrandCue.decode(
-				StrandCue.encode(StrandForm.JET, EnumBloodTemper.LUX, null, false, 0.5D)).phase(), "a form with no phase reads as the first");
+				StrandCue.encode(StrandForm.LASH, EnumBloodTemper.LUX, null, false, 0.5D)).phase(), "a cue with no phase reads as the first");
 	}
-	/** There are more than eight accents now: the ninth and later ride a fourth bit, and the first eight encode as they did. */
+	/**
+	 * There are more than eight accents: the ninth and later ride a fourth bit, and the first eight encode in three. The
+	 * retired kits' DRENCH and TELEGRAPH left the list on 2026-12-06 (protocol 79), so the ordinals after them moved.
+	 */
 	@Test
-	void accentsPastTheEighthRoundTripAndTheFirstEightAreUnchanged() {
+	void accentsPastTheEighthRoundTripAndTheFirstEightFitThreeBits() {
 		assertTrue(StrandCue.Accent.values().length > 8);
 		assertEquals(StrandCue.Accent.JAVELIN, StrandCue.decodeAccent(
 				StrandCue.encodeAccent(StrandCue.Accent.JAVELIN, EnumBloodTemper.CONGEATIO, EnumBloodTemper.FERRIC)).accent());
 		int crack = StrandCue.encodeAccent(StrandCue.Accent.CRACK, EnumBloodTemper.FLAMMEUS, null);
 		assertEquals(1 << 12 | EnumBloodTemper.FLAMMEUS.ordinal() << 3 | StrandCue.Accent.CRACK.ordinal(), crack);
 		assertTrue(StrandCue.encodeAccent(StrandCue.Accent.JAVELIN, EnumBloodTemper.CONGEATIO, null) > 0);
+		assertEquals(StrandCue.Accent.SEAR, StrandCue.decodeAccent(
+				StrandCue.encodeAccent(StrandCue.Accent.SEAR, EnumBloodTemper.FLAMMEUS, null)).accent(), "the last accent");
 	}
 }

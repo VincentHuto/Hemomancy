@@ -131,15 +131,12 @@ public class CellHandItemRenderer extends BlockEntityWithoutLevelRenderer {
 	/**
 	 * The first-person arm while a strand is out (core-loop round two P5), in place of the idle wave. A lash's arm leads
 	 * the stroke: it turns toward the chain's second node, which lags the look, so the arm swings ahead and follows
-	 * through after a reversal. A jet's arm is straight and braced and trembles as the pressure builds. A spray's palm
-	 * opens and rolls side to side. A plant's palm pitches down toward the point. A brand's arm draws slowly back as it
-	 * takes. Applied in view space before the arm's own first-person transform, so the drawn palm (the strand's root)
+	 * through after a reversal. Applied in view space before the arm's own first-person transform, so the drawn palm (the strand's root)
 	 * moves with it.
 	 */
 	private static void applyStrandArmTransform(PoseStack pose, LocalPlayer player, StrandClientState.Strand strand,
 			HumanoidArm side, boolean twin) {
 		float partial = AnimationTime.partialTick();
-		double time = AnimationTime.gameTime(player.level(), (double) partial);
 		float sideSign = side == HumanoidArm.RIGHT ? 1.0F : -1.0F;
 		switch (strand.form()) {
 			case LASH -> {
@@ -158,42 +155,6 @@ public class CellHandItemRenderer extends BlockEntityWithoutLevelRenderer {
 				pose.mulPose(Vector3.YP.rotationDegrees(-(yaw + through)).toMoj());
 				pose.mulPose(Vector3.XP.rotationDegrees(pitch - 6.0F).toMoj());
 				pose.mulPose(Vector3.ZP.rotationDegrees(-sideSign * yaw * 0.5F).toMoj());
-			}
-			case JET -> {
-				double pressure = strand.jet.pressure();
-				float tremor = (float) (pressure * pressure);
-				float shakeX = (float) (Math.sin(time * 2.9D) * 0.5D + Math.sin(time * 5.3D + 1.1D) * 0.5D) * 0.012F * tremor;
-				float shakeY = (float) (Math.sin(time * 3.7D + 0.4D) * 0.5D + Math.sin(time * 6.1D) * 0.5D) * 0.010F * tremor;
-				// Straight out and braced: the arm thrust forward, level with the look.
-				pose.translate(-sideSign * 0.06F + shakeX, 0.06F + shakeY, -0.16F - 0.04F * (float) pressure);
-				pose.mulPose(Vector3.XP.rotationDegrees(-14.0F - 4.0F * (float) pressure).toMoj());
-				pose.mulPose(Vector3.YP.rotationDegrees(sideSign * 4.0F).toMoj());
-			}
-			case SPRAY -> {
-				float roll = (float) Math.sin(time * 0.32D) * 16.0F;
-				float sway = (float) Math.sin(time * 0.32D + 0.6D) * 5.0F;
-				pose.translate(0.0F, 0.03F, -0.1F);
-				pose.mulPose(Vector3.YP.rotationDegrees(sideSign * (4.0F + sway)).toMoj());
-				pose.mulPose(Vector3.XP.rotationDegrees(-10.0F).toMoj());
-				pose.mulPose(Vector3.ZP.rotationDegrees(roll).toMoj());
-			}
-			case PLANT -> {
-				float fill = (float) strand.cue.param();
-				float throb = (float) Math.sin(time * 0.9D) * 1.5F;
-				// The palm pitches down toward the ground it sinks into, pressing lower as the plant fills.
-				pose.translate(0.0F, -0.06F - 0.05F * fill, -0.06F);
-				pose.mulPose(Vector3.XP.rotationDegrees(22.0F + 10.0F * fill + throb).toMoj());
-				pose.mulPose(Vector3.YP.rotationDegrees(sideSign * 3.0F).toMoj());
-			}
-			case BRAND -> {
-				double progress = com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules.progress(strand.brand,
-						com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandSkills.brandSetTicks(strand.cue.skill()));
-				float pull = (float) progress;
-				float strain = pull > 0.7F ? (float) Math.sin(time * 4.3D) * 0.006F * (pull - 0.7F) / 0.3F : 0.0F;
-				// A slow pull back toward the body as the brand takes, the wrist cocking up with it.
-				pose.translate(strain, 0.02F * pull, 0.14F * pull - 0.04F);
-				pose.mulPose(Vector3.XP.rotationDegrees(-6.0F - 10.0F * pull).toMoj());
-				pose.mulPose(Vector3.YP.rotationDegrees(sideSign * (2.0F + 4.0F * pull)).toMoj());
 			}
 		}
 	}

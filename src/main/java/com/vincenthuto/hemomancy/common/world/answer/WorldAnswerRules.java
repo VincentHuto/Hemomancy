@@ -1,15 +1,15 @@
 package com.vincenthuto.hemomancy.common.world.answer;
 
 /**
- * The world's answer (core-loop Track 10), the pure numbers. Blood left in the world (a stain, chum, the blood of a
+ * The world's answer (core-loop Track 10), the pure numbers. Blood left in the world (a pool, chum, the blood of a
  * creature a Harbinger killed) is counted per region of {@link #REGION_BLOCKS} blocks square and fades by half every
- * {@link #HALF_LIFE_TICKS}. The count rises from waste, never from blood put to work: a stain or a pool counts, a
- * machine fed, a rite paid or a Condenser filled does not. Absorbing a stain takes its count back. A Suspended
+ * {@link #HALF_LIFE_TICKS}. The count rises from waste, never from blood put to work: blood pooled or chum counts, a
+ * machine fed, a rite paid or a Condenser filled does not. Absorbing a pool takes its count back. A Suspended
  * Vivianite ward in the region halves what is counted there and halves the half-life, up to {@link #MAX_WARDS}.
  *
  * <p>What reads the count: the Blood Moon's nightly chance (by moon phase, raised by the count where players stand),
- * the Wills' ambush chance, the scavengers wet stains and strong chum draw, and the ground under old stains in a heavy
- * region. The Humoral Barometer shows a region's band; the Ossuary Clock the phase and tonight's chance.
+ * the Wills' ambush chance, the scavengers wet pools and strong chum draw, and the ground under old floor pools in a
+ * heavy region. The Humoral Barometer shows a region's band; the Ossuary Clock the phase and tonight's chance.
  */
 public final class WorldAnswerRules {
 	/** A region is 4 x 4 chunks. */
@@ -33,7 +33,7 @@ public final class WorldAnswerRules {
 	public static final double FULL_PRESSURE_ML = 3_000.0D;
 
 	// ── What counts ──
-	/** A stain counts its blood; a body's stain the same as a paid one. */
+	/** Blood lying in a pool counts in full, a body's the same as a paid one. */
 	public static final double STAIN_WEIGHT = 1.0D;
 	/** Chum thins in the water: half its blood counts. */
 	public static final double CHUM_WEIGHT = 0.5D;
@@ -56,12 +56,14 @@ public final class WorldAnswerRules {
 	public static final double WILL_PRESSURE_GAIN = 2.0D;
 
 	// ── Scavengers ──
-	/** Wet stains near a player that draw a scavenger. */
-	public static final int SCAVENGER_STAINS = 3;
+	/** Wet blood near a player, in mL, that draws a scavenger. */
+	public static final double SCAVENGER_WET_ML = 12.0D;
 	public static final int SCAVENGER_RADIUS = 12;
 	public static final int SCAVENGER_CHECK_TICKS = 200;
 	public static final double SCAVENGER_BASE_CHANCE = 0.2D;
 	public static final double SCAVENGER_CHANCE_PER_BAND = 0.15D;
+	/** What a scavenging bat drinks from a wet pool in one sip, in mL. */
+	public static final float SCAVENGER_SIP_ML = 4.0F;
 	/** Scavenging bats near one player, at most. */
 	public static final int SCAVENGER_CAP = 3;
 	/** A chum pool at least this strong draws one of the sea's hunters, at night or in an uneasy region. */
@@ -80,8 +82,10 @@ public final class WorldAnswerRules {
 	}
 
 	// ── The ground remembers ──
-	/** A dry stain wearing away over grass in a region this heavy may leave stained sod. */
+	/** A dry floor pool wearing away over grass in a region this heavy may leave stained sod. */
 	public static final int SOD_BAND = HEAVY;
+	/** The least blood a pool fading over grass needs to stain it. */
+	public static final double SOD_MIN_ML = 4.0D;
 	public static final double SOD_CHANCE = 0.5D;
 	/** Stained sod in a region at or below this band slowly turns back to grass. */
 	public static final int SOD_RECOVERY_BAND = STIRRING;
@@ -185,9 +189,9 @@ public final class WorldAnswerRules {
 		return KILL_SPILL * Math.max(1.0D, maxHealth / 20.0D);
 	}
 
-	/** The chance a check near {@code wetStains} wet stains draws a scavenger, by the region's band; zero below the threshold. */
-	public static double scavengerChance(int wetStains, int band) {
-		if (wetStains < SCAVENGER_STAINS) return 0.0D;
+	/** The chance a check near {@code wetMl} mL of wet blood draws a scavenger, by the region's band; zero below the threshold. */
+	public static double scavengerChance(double wetMl, int band) {
+		if (wetMl < SCAVENGER_WET_ML) return 0.0D;
 		return Math.min(1.0D, SCAVENGER_BASE_CHANCE + SCAVENGER_CHANCE_PER_BAND * Math.max(0, band));
 	}
 

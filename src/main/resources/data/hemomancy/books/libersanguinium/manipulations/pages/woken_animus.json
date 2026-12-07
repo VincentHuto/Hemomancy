@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 36,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "Woken Animus",
+  "subtitle": "Blood that beats",
+  "text": "Animus blood you spilled wakes as living flesh, at your step toward Animus (see Ground Blood). Every strike it makes needs a clear line from the pool to the body, and reaches only the enemies in your fight. Slight: the pool starts to beat where it lies, on a floor, a wall or a ceiling, for five seconds. About once a second it beats, and an enemy standing in it takes a level of Pressure for five seconds; each beat spends 2 mL of the pool. When the beat ends, or the blood runs out, the pool is gone. A bloodless body takes no Pressure. Middle: tendons tear out of the pool and seize the two nearest enemies, wounding each for a heart and a half, and reel them into one another; an enemy alone is reeled onto the pool. A body too great to move (a boss, a player, anything taller than two and a half blocks or heavier than fifty hearts) is wounded where it stands, and the other is reeled to it. The tendons spend 8 mL, so a large pool seizes again and again. Major: the pool tears itself loose as crawling hearts and is spent whole: one heart from a small pool, two from 16 mL and four from 64, each crawling for up to three seconds toward an enemy, those under Pressure first. A heart that reaches its body ruptures in it, for three hearts from a little blood rising to six at 64 mL, and a heart more for each level of Pressure it carries, and the Pressure is spent.",
+  "icon": "hemomancy:vivacious_enzyme"
+}

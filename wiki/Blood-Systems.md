@@ -93,11 +93,53 @@ suture.
 
 ## The ground network
 
-Blood marks the world in three tiers.
+Blood marks the world.
 
-- **Stains.** Blood you project that nothing takes lands on the face you aimed at as a stain (4 mL). Stains dry from wet
-  to tacky to a brown crust and wear away; rain or water washes them. Absorption takes part of a wet stain back and
-  cleans an old one. Creatures with blood sometimes leave one where they die or bleed hard.
+- **Pools.** Blood you spill lies where it falls as a pool, on a floor, a wall or a ceiling, across block edges. Only
+  your violence spills it, once your blood is awake: the creatures you hit, kill or leave bleeding hard, your own
+  wounds, and now and then your casts. A pool carries the schools of the creature it came from. It grows when more of
+  your blood lands in it, then dries from wet to tacky to a cracked crust over about eight minutes and is gone; rain
+  hurries it and water washes it away. Blood you project that nothing takes pours into a pool where you aim, a little
+  at a time. Held Absorption draws a pool back up, returning half of what it takes while the pool is wet. A pool is
+  dead blood: it never pays for anything and never fills your Temper.
+- **Waking (sympathy).** A pool you spilled can wake for you when your Temperament leans toward one of its schools.
+  Your lean is that Temper's share of your Temperament times how grown your Temperament is (total alignment over 100):
+  from 0.25 it is the slight step, from 0.45 the middle and from 0.70 the major. Twice a second each of your pools within
+  16 blocks rolls (slight 0.08, middle 0.12, major 0.06), only at your step, never a lower one; a tacky pool wakes one
+  step lower and a dry one never. Middle and major wait until an enemy stands within 4 blocks: something you may harm
+  that is in your fight (a hostile monster, something targeting you, or something you traded blows with in the last 10
+  seconds), never livestock or villagers. A turned pool takes no fresh blood, gives nothing to Absorption and is gone
+  when its turn ends. Woken damage names you but is not a cast: no Temper, no Temperament shift, no kill blood, and it
+  spills nothing. A pool holding only the school opposite your strongest draws back from you within 3 blocks. Every
+  school wakes in its own way. A slight wake turns the pool for 5 seconds (Tenebris 8) and it touches each enemy
+  standing in it once a second, 2 mL a body; a middle wake spends 8 mL and strikes for 3; a major wake spends the whole
+  pool on 1, 2 (from 16 mL) or 4 (from 64 mL) enemies for 6 to 12 damage each by its size. Every strike needs a clear
+  line from the pool, and woken blood never moves a boss, a player or anything too heavy.
+  - **Flammeus:** crimson flame over the pool (drawn, never a fire block; 1 damage and Searing a second); two jets of
+    flame reaching 4 blocks; a burst (half the major damage within 2.5 blocks) that throws seeking orbs which stick as
+    napalm and burn the other half over 6 seconds, through water and rain.
+  - **Animus:** a beating bed that lays Pressure; tendons that seize the two nearest enemies and reel them into each
+    other (one alone to the pool); crawling hearts that reach their enemies and rupture, spending the Pressure.
+  - **Ferric:** standing filings that lodge a burr and lay Lodestone; filings that snap two marked enemies together (3
+    each if they meet within half a second); plates that fold over a marked enemy for 2 seconds and crush it.
+  - **Mortem:** rot that lays Necrosis; mold on the nearest enemy whose next wound, from anyone, reopens for 3 and more
+    Necrosis; a fruiting body that rides an enemy for 6 seconds and, if the host dies under it, seeds the enemies within
+    4 blocks once.
+  - **Congeatio:** a glazed floor slick that keeps enemies sliding the way they were going; frost that climbs the two
+    nearest, a level of Rime each; a frost front that runs out 4 blocks, rimes what it passes and sets solid for 3
+    seconds a body at three levels (never a boss). It lays no ice.
+  - **Ductilis:** a live pool that Disrupts what stands in it and counts as a conductor for Ductilis moves; an arc to the
+    nearest enemy and on to one more (further through a body already carrying Lodestone or charge); an impulse that
+    jumps up to three enemies, breaking each one's attack.
+  - **Lux:** light, with a real Lux trace on the pool's cell, that Illuminates; a prism sweep that Illuminates every
+    enemy near, strips invisibility and wounds; a faceted eye for 6 seconds that Illuminates everyone in reach and burns
+    hostile shots that pass near it, answering each shooter with a beam.
+  - **Tenebris:** shade that counts as dark for Tenebris moves, Veils you while you stand in it and Obscures enemies in
+    it; a low dark field for 3 seconds in which enemies lose you as their target and cannot take you again (no damage);
+    shadows that cling to enemies' eyes for 6 seconds, wounding them and keeping them blind to you.
+
+  The first wake earns **Along the Red** and opens the Liber page Ground Blood; each school's first wake opens its own
+  page, Woken Flammeus, Woken Animus and so on.
 - **Gouges.** With Vascular Dowsing selected, sweep Projection along a surface to cut a gouge into each face. It stays
   until Absorption fills it in, or until water runs into its cell or is poured onto it and washes it out. Rain does not. Project into any part of the run (15 mL) and a pulse lights every connected cell, up to
   64. Hold a catalyst in your off hand as you pulse to give the run a use: glowstone or Lux catalysts light it for real,
@@ -128,7 +170,7 @@ Blood grows things, and baits water.
 - **Fed ground.** A crop on ground blood reaches grows faster. A scab spike hanging under a ceiling drips when fresh
   blood stands just above it (a basin, a machine's tank or a wet gutter on the block it hangs from) and its placer may
   draw that blood; a spike nobody placed drips only from tanks nobody owns; each drop feeds the
-  soil below and round it for about five minutes. A wet stain beside a crop's soil feeds it too, briefly.
+  soil below and round it for about five minutes. A wet pool of blood beside a crop feeds it too, briefly.
 - **Gourds need blood.** The gourd vine grows only on fed ground, and bone meal will not wake it on dry soil.
 - **Planting Basin.** A bed of soil over a small tank. Fill it by hand or run a worked gutter past it; while the blood
   is fresh the plant in it grows much faster. It clots like any tank; scrape the clot with Absorption.
@@ -333,8 +375,8 @@ Obscured loses its quarry and veils you. Your own brand is drawn first, from twi
 **No held form.** Blood Needle Fan, Prismatic Reproof, Hemorrhage, Conductive Mark, Insatiable Hunger and Grave Debt
 sculpt no held Projection since 2026-11-12. They cast on R only. A Blood Binding that holds a creature still brands it.
 
-**What waits.** Since 2026-11-12 only the three lashes are strands. No memory puts out a jet, a spray, a plant or a
-brand. Those kits and the wet-stain run stay in the code for later, while blood on the ground is explored.
+**What is gone.** Since 2026-11-12 only the three lashes are strands. The jet, spray, plant and brand forms and the
+run along a wet stain were removed on 2026-12-06, when blood on the ground became pools.
 
 **Training the strands.** The Living Staff branch has a strand line. Long Strand lengthens a lash and reaches every
 held memory further. Taut Line tightens a lash's tip. Free Hand gives back your pace while a lash or a held memory is
@@ -371,13 +413,13 @@ raw, 48 for a steak. The Order's own meats give more and carry a little temper (
 Ductilis); tainted meat gives the most of any meat for each point (10 mL a point, 30 an item). A full night's sleep leaves you **Well Rested** for five minutes, and your blood
 comes back by the base rate again on top of what food gives. Casting never makes you hungry.
 
-**The world keeps count.** Blood you leave on the ground, stains, chum and what pours out of the things you kill, is
+**The world keeps count.** Blood you leave on the ground, pools, chum and what pours out of the things you kill, is
 counted for the land around it (about four chunks square) and fades by half every two days. Blood put to work does not
-count. Kills alone lift the count only to uneasy (600 mL); past that, only spilled blood raises it. Take a stain back up with Absorption and it comes off the count. The count brings the **Blood Moon** more often
+count. Kills alone lift the count only to uneasy (600 mL); past that, only spilled blood raises it. Draw a pool back up with Absorption, or let a bat drink it, and that blood comes off the count. The count brings the **Blood Moon** more often
 (it keeps to the full moon and never comes at the new moon), draws **Wills** to where the work was messy, sends
-**vampire bats** down to drink wet stains at night or underground, and draws a **hunter** to a strong pool of chum (a
+**vampire bats** down to drink wet pools at night or underground, and draws a **hunter** to a strong pool of chum (a
 Brined Votary in the Court's waters, a Bog Revenant in a swamp, the drowned elsewhere).
-Where it stays heavy, grass under old stains turns to **Stained Sod** until the land quiets. Read it on a **Humoral
+Where it stays heavy, grass under old pools turns to **Stained Sod** until the land quiets. Read it on a **Humoral
 Barometer** (its needle runs from still to seething) and an **Ossuary Clock** (its lunette goes half red when tonight's
 moon may turn, and it counts the nights to the full moon). Hang **Suspended Vivianite** to halve what is counted near it
 and make it fade faster, up to three in one place. Server owners can turn the scavengers and the stained sod off.
@@ -799,7 +841,7 @@ cast and Sculpting burns a little of its own school: Humilis 1, Mediocritas 2, t
 
 - **Fill it** by drawing blood from a living creature: its schools come with the blood (a creeper gives Ductilis and
   Flammeus, a parrot Animus and Lux, a cow Animus). Bloodless things (blazes, endermen, skeletons, golems) give none
-  to the hand. A faltering Will you take whole by Absorption leaves 10 Temper per tier in its school.
+  to the hand, though they still spill blood on the ground when you hit or kill them. A faltering Will you take whole by Absorption leaves 10 Temper per tier in its school.
 - **Catalysts** cover a short pool: the off hand first, then your pack. An enzyme is worth 10, its spores 5, the
   school's old reagent 3 (blaze powder for Flammeus; rotten flesh, spider eye, glowstone dust, bone, packed ice,
   hematic iron scrap, ink sac for the others), coal or charcoal 1. A reagent thrown in a rendering pool gives

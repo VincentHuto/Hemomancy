@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * scheduled tick that does its work and puts it out on time.
  *
  * <p>Water breaks a gouge (CQ-44, NQ-02-5): water that flows into its cell, or a bucket poured onto it, takes the cell
- * and the gouge is gone with its clock. Rain and water standing beside it do not wash it out as they wash a stain. A
+ * and the gouge is gone with its clock. Rain and water standing beside it do not wash it out. A
  * living vein is the tier water does not break ({@link LivingVeinBlock}).
  */
 public class BloodGougeBlock extends GroundMarkBlock {

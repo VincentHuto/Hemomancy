@@ -49,8 +49,8 @@ public final class StrandSculpting implements VerbSculpting {
 	@Override
 	public boolean claims(Player player, VerbTarget target) {
 		return switch (target) {
-			case VerbTarget.Air air -> spec.form() != StrandForm.PLANT;
-			case VerbTarget.Creature creature -> spec.form() != StrandForm.PLANT;
+			case VerbTarget.Air air -> true;
+			case VerbTarget.Creature creature -> true;
 			case VerbTarget.Block block -> !takesBlood(player.level(), block);
 			default -> false;
 		};

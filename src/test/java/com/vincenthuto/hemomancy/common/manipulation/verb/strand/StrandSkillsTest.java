@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.manipulation.verb.strand;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Round two P5: what each level of the strand skill line is worth, and where each one stops. */
 class StrandSkillsTest {
@@ -17,13 +16,10 @@ class StrandSkillsTest {
 	}
 
 	@Test
-	void tautLineTightensTheLashAndQuickensTheJetToTwo() {
+	void tautLineTightensTheLashToTwo() {
 		assertEquals(1.0D, StrandSkills.taut(0), 1.0E-9D);
 		assertEquals(1.4D, StrandSkills.taut(2), 1.0E-9D);
 		assertEquals(1.4D, StrandSkills.taut(3), 1.0E-9D);
-		assertEquals(1.5D, StrandSkills.quicken(2), 1.0E-9D);
-		assertEquals(JetRules.FILL_TICKS, JetRules.fillTicks(StrandSkills.quicken(0)));
-		assertTrue(JetRules.fillTicks(StrandSkills.quicken(2)) < JetRules.FILL_TICKS, "Taut Line does not fill the jet faster");
 	}
 
 	@Test
@@ -39,17 +35,15 @@ class StrandSkillsTest {
 		assertEquals(0.5D, StrandSkills.pace(0.5D, 0), 1.0E-9D);
 		assertEquals(0.8D, StrandSkills.pace(0.5D, 3), 1.0E-9D);
 		assertEquals(1.0D, StrandSkills.pace(0.8D, 3), 1.0E-9D, "a lash at full Free Hand is past walking");
-		assertEquals(1.0D, StrandSkills.pace(1.0D, 2), 1.0E-9D, "the spray already walks");
+		assertEquals(1.0D, StrandSkills.pace(1.0D, 2), 1.0E-9D, "a form that already walks stays at walking");
 	}
 
 	@Test
-	void deepBrandSetsFasterAndLastsLongerToTwo() {
-		assertEquals(BrandRules.SET_TICKS, StrandSkills.brandSetTicks(0));
-		assertEquals(15, StrandSkills.brandSetTicks(1));
-		assertEquals(10, StrandSkills.brandSetTicks(2));
-		assertEquals(10, StrandSkills.brandSetTicks(5));
+	void deepBrandLastsLongerToTwo() {
 		assertEquals(BrandRules.BRAND_TICKS, StrandSkills.brandTicks(0));
+		assertEquals(900, StrandSkills.brandTicks(1));
 		assertEquals(1200, StrandSkills.brandTicks(2));
+		assertEquals(1200, StrandSkills.brandTicks(5), "past its cap");
 	}
 
 	@Test

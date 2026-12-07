@@ -1,9 +1,7 @@
 package com.vincenthuto.hemomancy.client.screen.overlay;
 
-import com.vincenthuto.hemomancy.client.data.StrandClientState;
 import com.vincenthuto.hemomancy.client.data.VerbRefusalClientState;
 import com.vincenthuto.hemomancy.client.screen.manips.ManipulationIconResolver;
-import com.vincenthuto.hemomancy.common.manipulation.verb.strand.BrandRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -36,9 +34,6 @@ public final class VerbChannelOverlay {
 	private static final int SCULPTING_TEXT = 0xFFE2D2D2;
 	private static final int SCULPTING_IDLE_TEXT = 0xFF8E8486;
 	private static final float TEXT_SCALE = 0.75F;
-	private static final int ARC_FULL = 0xFFFFD2C4;
-	private static final int ARC_TRACK = 0x405A4448;
-	private static final int ARC_RADIUS = 11;
 
 	private VerbChannelOverlay() {
 	}
@@ -67,7 +62,6 @@ public final class VerbChannelOverlay {
 			if (refused) drawRefusedReticle(graphics, cx, cy);
 			else drawReticle(graphics, cx, cy, claimed ? CLAIMED : UNCLAIMED);
 		}
-		drawStrandArc(graphics, player, cx, cy);
 
 		Font font = minecraft.font;
 		int x = cx + 10;
@@ -96,31 +90,6 @@ public final class VerbChannelOverlay {
 			graphics.drawString(font, line, 0, font.lineHeight + 1, claimed ? SCULPTING_TEXT : SCULPTING_IDLE_TEXT, true);
 		});
 		graphics.pose().popPose();
-	}
-
-	/**
-	 * A strand's build (core-loop Track 12) as one thin arc round the crosshair: a jet's pressure, a plant's sunk
-	 * blood, a brand's hold. It brightens when full. Nothing for a lash or a spray, which have nothing to build.
-	 */
-	private static void drawStrandArc(GuiGraphics graphics, Player player, int cx, int cy) {
-		StrandClientState.Strand strand = StrandClientState.of(player.getId());
-		if (strand == null || strand.cue == null || strand.released >= 0) return;
-		double fill = switch (strand.form()) {
-			case JET -> strand.jet.pressure();
-			case PLANT -> strand.cue.param();
-			case BRAND -> BrandRules.progress(strand.brand);
-			default -> -1.0D;
-		};
-		if (fill < 0.0D) return;
-		int segments = 40;
-		int lit = (int) Math.round(Math.max(0.0D, Math.min(1.0D, fill)) * segments);
-		int colour = fill >= 0.999D ? ARC_FULL : CLAIMED;
-		for (int i = 0; i < segments; i++) {
-			double a = -Math.PI / 2 + i * Math.PI * 2 / segments;
-			int x = cx + (int) Math.round(Math.cos(a) * ARC_RADIUS);
-			int y = cy + (int) Math.round(Math.sin(a) * ARC_RADIUS);
-			graphics.fill(x, y, x + 1, y + 1, i < lit ? colour : ARC_TRACK);
-		}
 	}
 
 	/**

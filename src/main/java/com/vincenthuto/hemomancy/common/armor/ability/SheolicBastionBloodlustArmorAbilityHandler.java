@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.armor.ability;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.util.FlightArbiter;
 import com.vincenthuto.hemomancy.common.armor.ArmorSetHelper;
@@ -101,7 +102,8 @@ public final class SheolicBastionBloodlustArmorAbilityHandler {
 	/** An enemy the wearer kills gives up its school charges, read before {@code SchoolCombatEvents} clears them. */
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void onEnemyDeath(LivingDeathEvent event) {
-		if (event.getEntity().getKillCredit() instanceof ServerPlayer player && player != event.getEntity()) {
+		if (event.getEntity().getKillCredit() instanceof ServerPlayer player && player != event.getEntity()
+				&& HemoDamageTypes.paysAttacker(event.getSource())) {
 			SheolicCharges.onKill(player, event.getEntity());
 		}
 	}

@@ -455,10 +455,7 @@ public class SoundInit {
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_SANGUINE_WARD_RAISE = registerSoundEvent("manipulation.sanguine_ward.raise");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_SEARING_LASH_HIT = registerSoundEvent("manipulation.searing_lash.hit");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_SEARING_LASH_SWING = registerSoundEvent("manipulation.searing_lash.swing");
-	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_STRAND_JET = registerSoundEvent("manipulation.strand.jet");
-	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_STRAND_PLANT_ERUPT = registerSoundEvent("manipulation.strand.plant_erupt");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_STRAND_SNAP = registerSoundEvent("manipulation.strand.snap");
-	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_STRAND_SPRAY = registerSoundEvent("manipulation.strand.spray");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_SUMMON_AVATAR_MANIFEST = registerSoundEvent("manipulation.summon_avatar.manifest");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_BLOOD_PROJECTION_STREAM = registerSoundEvent("manipulation.blood_projection.stream");
 	public static final DeferredHolder<SoundEvent, SoundEvent> MANIPULATION_BLOOD_ECLIPSE_ERUPT = registerSoundEvent("manipulation.blood_eclipse.erupt");
@@ -531,6 +528,40 @@ public class SoundInit {
 	public static final DeferredHolder<SoundEvent, SoundEvent> CHAMBER_VISIT_ENTER = registerSoundEvent("chamber.visit.enter");
 	public static final DeferredHolder<SoundEvent, SoundEvent> CHAMBER_VISIT_EXIT = registerSoundEvent("chamber.visit.exit");
 	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_PULSE = registerSoundEvent("ground.pulse");
+	/** Spilled blood drawing back from the Harbinger whose strongest Temper is its opposite (ground blood, stage 2). */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_BLOOD_RECOIL = registerSoundEvent("ground.blood.recoil");
+	/** Flammeus blood woken (ground blood, stage 2): the pool turning to flame, a spurt, the burst, napalm sticking. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FLAMMEUS_TURN = registerSoundEvent("ground.woken.flammeus.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FLAMMEUS_SPURT = registerSoundEvent("ground.woken.flammeus.spurt");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FLAMMEUS_BURST = registerSoundEvent("ground.woken.flammeus.burst");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FLAMMEUS_CLING = registerSoundEvent("ground.woken.flammeus.cling");
+	/** Animus blood woken (ground blood, stage 3): the pool beating, tendons seizing, a heart rupturing. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_ANIMUS_TURN = registerSoundEvent("ground.woken.animus.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_ANIMUS_STRIKE = registerSoundEvent("ground.woken.animus.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_ANIMUS_MAJOR = registerSoundEvent("ground.woken.animus.major");
+	/** Ferric blood woken (ground blood, stage 3): the filings rising, two marked bodies clashing, the plates crushing. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FERRIC_TURN = registerSoundEvent("ground.woken.ferric.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FERRIC_STRIKE = registerSoundEvent("ground.woken.ferric.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_FERRIC_MAJOR = registerSoundEvent("ground.woken.ferric.major");
+	/** Mortem blood woken (ground blood, stage 3): the pool rotting, a moulded wound reopening, a fruiting body taking and seeding. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_MORTEM_TURN = registerSoundEvent("ground.woken.mortem.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_MORTEM_STRIKE = registerSoundEvent("ground.woken.mortem.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_MORTEM_MAJOR = registerSoundEvent("ground.woken.mortem.major");
+	/** Congeatio blood woken (ground blood, stage 3): the pool glazing, frost climbing two bodies, the frost front. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_CONGEATIO_TURN = registerSoundEvent("ground.woken.congeatio.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_CONGEATIO_STRIKE = registerSoundEvent("ground.woken.congeatio.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_CONGEATIO_MAJOR = registerSoundEvent("ground.woken.congeatio.major");
+	/** Ductilis blood woken (ground blood, stage 3): the pool going live, the arc, the impulse jumping body to body. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_DUCTILIS_TURN = registerSoundEvent("ground.woken.ductilis.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_DUCTILIS_STRIKE = registerSoundEvent("ground.woken.ductilis.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_DUCTILIS_MAJOR = registerSoundEvent("ground.woken.ductilis.major");
+	/** Lux blood woken (ground blood, stage 3): the pool turning to a lens, the prism sweep, the faceted eye and its beams. */
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_LUX_TURN = registerSoundEvent("ground.woken.lux.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_LUX_STRIKE = registerSoundEvent("ground.woken.lux.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_LUX_MAJOR = registerSoundEvent("ground.woken.lux.major");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_TENEBRIS_TURN = registerSoundEvent("ground.woken.tenebris.turn");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_TENEBRIS_STRIKE = registerSoundEvent("ground.woken.tenebris.strike");
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_WOKEN_TENEBRIS_MAJOR = registerSoundEvent("ground.woken.tenebris.major");
 	public static final DeferredHolder<SoundEvent, SoundEvent> PLAYER_CLING_ATTACH = registerSoundEvent("player.cling.attach");
 	public static final DeferredHolder<SoundEvent, SoundEvent> PLAYER_CLING_RELEASE = registerSoundEvent("player.cling.release");
 	public static final DeferredHolder<SoundEvent, SoundEvent> POSSESSION_ENTER = registerSoundEvent("possession.enter");

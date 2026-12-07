@@ -216,6 +216,15 @@ as a field of dark where it was taken, and what stands in it is hard to see. A l
 carries the one who planted both, cheaply, because the tissue is already the Harbinger's own. And blood poured into
 water draws more than fish: whatever hunts that water comes to it.
 
+**Spilled blood and sympathy (ground blood, 2026-12-06).** Blood that a Harbinger's violence throws on the ground is
+dead the moment it leaves the body: clot does not answer the will, and nothing can be spent from it. But the
+instruction that slept in the creature it came from sleeps on in it, and that instruction answers its own kind. When
+the Harbinger who spilled it carries the same school deeply enough, the blood stirs in sympathy and acts by itself:
+Flammeus blood catches, spurts or bursts as fire around a Harbinger who leans toward Flammeus. It is not a cast and not
+a gift of the will. It wakes only for the one who spilled it, only against what is fighting them, and blood of the
+school that one opposes draws back from them. The Order's teachers record it as the ground taking sides; the infection
+would call it the instruction recognising a carrier.
+
 ### 4.2 The humoral constitution (2026-12-01)
 
 The Order reads blood the way the old physicians read the body: by its humors. Every school sits on their compass, hot

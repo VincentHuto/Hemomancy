@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.event.LivingStaffMorphClientEvents;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.MarionetteTetherRules;
@@ -122,7 +121,8 @@ public final class DuctilisMovesetPlayerPose {
         double current = DuctilisMovesetPoseState.sinceCurrent(player.getId(), now);
         double command = DuctilisMovesetPoseState.sinceCommand(player.getId(), now);
         if (run <= 0.001F && current < 0 && command < 0) return false;
-        LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, equipProgress, 0.0F);
+        float held = run > 0.001F ? run : HemoEasing.smoothstep((float) ((current >= 0 ? current : command) / HELD_IN));
+        StaffHoldPose.base(poses, player, arm, stack, partial, equipProgress, 0.0F, held);
         if (run > 0.001F) {
             poses.translate(0.0F, -FIRST_RUN_DROP * run, FIRST_RUN_BACK * run);
             poses.mulPose(Axis.XP.rotationDegrees(-FIRST_RUN_TIP * run));

@@ -1163,7 +1163,7 @@ tuned in `movesetTuningClient` (`moveset-tuning.json`).
   accent), `GUARD` (sneak and hold use) and `MOVE` (the movement key, Left Control, shared with vanilla sprint, `key.hemomancy.moveset_move.desc`).
   Each slot asks the selected ring entry's `MovesetKit` (attached with `setKit` in `ManipulationInit`), then plain
   blood's base kit, through `Moveset.held` / `Moveset.light`, and only `MovesetDispatcher` runs it. The weapon grip
-  runs no rite, Saint, Will, machine, ground or stain step and pours nothing into the world; a click on a block still
+  runs no rite, Saint, Will, machine or ground step and pours nothing into the world; a click on a block still
   mines. A memory a slot needs that is not known yet says `message.hemomancy.moveset.slot_unknown` once a session.
 - **The base kit** takes no loadout slot and wakes as its memories are learned: `LIGHT` and `HEAVY` Blood Lash (the
   tap and the charged whip), `GUARD` the plain block (needs nothing) with Hematic Riposte's parry, `MOVE` Blood Rush
@@ -1266,7 +1266,7 @@ tuned in `movesetTuningClient` (`moveset-tuning.json`).
   8 a source, 9 falling) and takes any water as a `LiquidBlockContainer`, so a stream flows onto and over it and on
   past it. `MixinLivingVeinWater` (on `FlowingFluid.tick`) keeps the vein when the water over it changes or drains
   off, where vanilla would set the cell to a water block or air. A bucket takes a source back up. Filling in its last
-  face, or the vein withering back to gouge, leaves the water. Stains and Lux traces still wash.
+  face, or the vein withering back to gouge, leaves the water. Lux traces still wash, and so does a blood pool with water in its space ("Ground blood").
 - **JEI.** A Gouge Catalysts category (`GougeCatalystRecipeCategory`) lists each function's catalysts and lit times
   from `GougeCatalysts.listed()`; catalysts are the Projection hand and the Catalyst Feeder.
 - **Teaching.** The Vicar's `rooted_vein.recovery` line and Earthen Vein inquiry, `material.hemomancy.earthen_vein.desc`,
@@ -1356,7 +1356,7 @@ and P7, sixteen from round two P9), each `minecraft:impossible` and granted wher
 | `moon_brought_on` | Brought On | A Blood Moon only the pressure raised (`WorldAnswerRules.broughtOn`, `WorldAnswer.creditMoonBroughtOn`): every awake player on counted ground | Degree 2 |
 | `carrion_drawn` | What the Dead Give | A remain drawn by Carrion Communion's Sculpting (`CarrionDrawSculpting`) | Sculpted |
 | `twin_strand` | Both Hands | A paid strand pulse with its twin out (`StrandService.pulse`) | Whipcrack |
-| `stain_run` | Along the Red | A plant set off along a wet stain (`StrandService.trigger`) | Whipcrack |
+| `stain_run` | Along the Red | Since 2026-12-06: the first time blood the player spilled wakes for them (`SympathyFirsts.woke`, from the waking engine, ground blood stage 2); a task frame; opens the Liber page Ground Blood | Carried |
 | `bound_and_branded` | Bound and Branded | A fresh brand laid by Blood Binding (`StrandService.brand`) | Kept |
 | `field_of_dark` | Snuffed | A field of dark hung by Blood Eclipse's snuff (`EclipseSnuffSculpting`) | Sculpted |
 | `carried_crossing` | Carried by the Vein | An opening fed in full for a crossing a living vein carries (`EarthenVeinTravelManager.project`) | Cut and Lit |
@@ -1424,10 +1424,10 @@ fish 5; tainted harvest stays 12). Temper from food goes through
 
 **Blood spilled is counted.** `BloodSpilledLedger` (level saved data `hemomancy_blood_spilled`) keeps a total per
 region of 4 x 4 chunks (64 blocks), settled lazily against the level clock and halving every 48,000 ticks (two days);
-the pure numbers are `WorldAnswerRules`. It counts waste, never work: a stain laid by Projection or by a body (its mL),
+the pure numbers are `WorldAnswerRules`. It counts waste, never work: blood laid in a pool by Projection or by a spill (its mL, `WorldAnswer.poolLaid`),
 chum poured (half its mL), and a creature an awake Harbinger kills (6 mL per 20 maximum health, at least 6; not a kill
 by draw). Kills count only up to 600 mL in a region, the uneasy floor (CB-26, NQ-02-7, built 2026-11-15;
-`WorldAnswerRules.KILL_SHARE_CAP_ML`, `BloodSpilledLedger.spillKill`); stains and chum are not capped. Taking a stain back up with Absorption, or a bat drinking it, removes 4 mL. Machines fed, rites paid and
+`WorldAnswerRules.KILL_SHARE_CAP_ML`, `BloodSpilledLedger.spillKill`); pools and chum are not capped. Blood taken out of a pool (absorbed, drunk, washed, or from stage 2 woken; `WorldAnswer.poolTaken`) comes off the count; blood that faded or lost its surface stays. Machines fed, rites paid and
 Condensers filled never count. Bands: still (under 200), stirring (200), uneasy (600), heavy (1,500), seething
 (3,000); pressure is the count over 3,000, at most 1. **Suspended Vivianite** is now a ward (`SuspendedVivianiteBlock`,
 recipe `suspended_vivianite`: a chain over four vivianite clusters; it drops itself): each one hanging in a region halves
@@ -1439,13 +1439,13 @@ what is counted there and halves the half-life, up to three. Using it reads the 
   Overworld player (`WorldAnswer.moonChanceTonight`). A quiet world sees one about every 14 nights; the Sanguine
   Eclipse rite still forces one.
 - **Wills**: the ambush chance is multiplied by 1 + 2 x the pressure where the player stands (`WillAmbushDirector`).
-- **Scavengers**: every 10 seconds per player, three or more wet stains within 12 blocks, at night or out of the sky's
-  sight, draw a vampire bat (20% plus 15% per band, at most three near). Any vampire bat with no bleeding prey near
-  scents a wet stain within 10 blocks, flies to it and drinks it. A chum pool of strength 0.75 or more draws a hunter
+- **Scavengers**: every 10 seconds per player, 12 mL or more of wet pooled blood anchored within 12 blocks, at night or
+  out of the sky's sight, draws a vampire bat (20% plus 15% per band, at most three near). Any vampire bat with no
+  bleeding prey near scents the nearest wet pool within 10 blocks, flies to it and drinks 4 mL a sip. A chum pool of strength 0.75 or more draws a hunter
   at night or in an uneasy region, one at a time: a Brined Votary in the Court's home waters, a Bog Revenant in a swamp,
   a drowned elsewhere (round two P7, see "Farming and water"). Server config `world_answer.scavengers` (default true) turns both
   draws off; they never come on Peaceful. The GameTest server turns them off (`GameTestWorldAnswer`).
-- **The ground remembers**: a dry floor stain wearing away over a grass block in a heavy region turns the grass to
+- **The ground remembers**: a dry floor pool of 4 mL or more wearing away over a grass block in a heavy region turns the grass to
   **Stained Sod** (`stained_sod`, item-less, drops dirt) half the time. Sod spreads nowhere; on its random tick it turns
   back to grass in a region at stirring or below (a quarter of the time), and to dirt when covered. Server config
   `world_answer.ground_remembers` (default true) stops it and lets existing sod go back.
@@ -1558,7 +1558,7 @@ source `talaromyces_vein`), and the vein stops at the first ore the player canno
 Held Projection is a weapon the player swings. A **strand** is a held Projection Sculpting with a combat form (section
 8.0.2). Since 2026-11-12 three memories hold one, and all three are lashes: the new **Blood Lash** (Animus Humilis,
 nothing to cast on R), **Searing Lash** and **Gloam Laceration** (Tenebris). The jet, spray, plant and brand forms
-are on no memory now (see below). A strand opens on open air, a creature or a plain block, never on a block that takes
+were on no memory after 2026-11-12 and were retired on 2026-12-06 (see below). A strand opens on open air, a creature or a plain block, never on a block that takes
 blood, and once begun it keeps the channel until the use stops or a pulse goes unpaid. It costs blood twice a second
 (15, 60 and 40 mL/s for the three lashes), slows the player to 0.8 of walking pace instead of vanilla's use-item crawl
 while it is out (Projection into a station with a strand memory selected moves by the
@@ -1591,13 +1591,12 @@ standing blades on the attack button. Numbers are in the two tables of 8.0.2.
 **Prismatic Reproof**, **Conductive Mark**, **Insatiable Hunger** and **Grave Debt**. No memory holds a brand strand.
 **Blood Binding** still lays the Animus brand: a creature the binding holds carries the binder's brand.
 
-**Built on 2026-11-11 (core-loop round two P5) and still in the code:** a plant sunk into a **wet stain** runs along it
-instead of ringing, and the Living Staff branch has the **strand skill line**: Long Strand, Taut Line, Free Hand,
-Whipcrack, Deep Brand and the late **Second Strand** (CL-27), which pours a twin strand from a free off hand for half
-again the blood. With only lashes on memories, the stain run has no memory to use it, Second Strand adds only the twin
-lash, and Taut Line and Deep Brand act only through their lash and binding halves. The strand skills, Second Strand,
-the stain run and the unused jet, spray, plant and brand kits wait on answers in `docs/OPEN_QUESTIONS.md`. Details in
-8.0.2.
+**Built on 2026-11-11 (core-loop round two P5):** the Living Staff branch has the **strand skill line**: Long Strand,
+Taut Line, Free Hand, Whipcrack, Deep Brand and the late **Second Strand** (CL-27), which pours a twin strand from a
+free off hand for half again the blood. Second Strand adds only the twin lash, and Taut Line and Deep Brand act only
+through their lash and binding halves. The stain run (a plant sunk into a wet stain ran along it) and the jet, spray,
+plant and brand kits were retired on 2026-12-06 with the stain block (section "Ground blood"); `BrandRules.holds`,
+`BRAND_TICKS`, `ABSORPTION_REACH` and the live `StrandService.brand` stay for Blood Binding. Details in 8.0.2.
 
 ## The menagerie and research (core-loop Track 5, 2026-11-10)
 
@@ -1771,8 +1770,8 @@ ground is fed, 0 to 3, and what a growth check becomes; `BloodFedGround` works t
 crop subscriber, `common/event/BloodFedGrowthEvents`, reads it on `CropGrowEvent.Pre` and `BonemealEvent` (the lit cold
 run's hold on crops moved there from `GroundNetworkEvents`). Nothing names a crop class, so other mods' crops behave.
 
-- **Levels.** 0 unfed; 1 a drip's stamp on the soil, a worked gutter's wet farmland, or a wet stain beside the crop
-  (in the cell beside it, on the floor, or on the side of its soil); 2 a planting basin with fresh blood under the crop
+- **Levels.** 0 unfed; 1 a drip's stamp on the soil, a worked gutter's wet farmland, or a wet floor pool within one block
+  of the crop (since 2026-12-06, `BloodPools.wetFloorPoolWithin`; a wet stain beside it before); 2 a planting basin with fresh blood under the crop
   or beside its soil, or a lit feeding gouge touching the crop; 3 the cloche. The best source wins. On a growth check a
   crop keeps its own roll and gains an extra chance: 25%, 50% and (cloche) 100% by level. A basin's extra growth costs
   5 mL from its tank. A crop that needs blood (`hemomancy:needs_blood_to_grow`: the gourd stem) never grows unfed,
@@ -1813,7 +1812,7 @@ run's hold on crops moved there from `GroundNetworkEvents`). Nothing names a cro
   pulse stamps the plant's soil fed (1,200 ticks) and applies bone meal's effect through `BoneMealItem.applyBonemeal`,
   so `BonemealEvent` and other mods' crops behave; refused where the player may not use an item. Its R cast is
   unchanged.
-- **Gourds need blood.** The gourd stem grows only on fed ground. A wet stain beside the stem is the first way a new
+- **Gourds need blood.** The gourd stem grows only on fed ground. A wet pool of spilled blood beside the stem is the first way a new
   Harbinger feeds it; a planting basin grows it properly. The seed tooltip, the Alchemist's gourd seed inquiry and the
   Liber's "Fed Ground" page say so.
 
@@ -1845,7 +1844,7 @@ Strain beds (core-loop round two, P7, 2026-11-11):
   food at 12 mL a nutrition point; a feed-gouge catalyst at 1,200 ticks). The global loot modifier
   `hemomancy:tainted_harvest` (`TaintedHarvestModifier`, `loot_modifiers/tainted_harvest.json`: tag, item, chance 0.08)
   adds one to the drops of a ripe `#minecraft:crops` block that does not need blood when its ground is fed at level 2 (a
-  fresh planting basin or a feeding run). A drip, a stain or unfed ground never taints, and the cloche's own harvest is
+  fresh planting basin or a feeding run). A drip, a pool or unfed ground never taints, and the cloche's own harvest is
   never asked (`BloodFedGrowthRules.taints`).
 - **Floor spikes.** A drop that lands on bare `#hemomancy:scab_floor` (blood-scorched scab, the base stones of the
   Overworld and the Nether, venous stone) with a sturdy top raises a scab spike pointing up 10% of the time, and a drop
@@ -1880,20 +1879,135 @@ Chum (`common/world/chum`):
   surface only (`ThermalSurface` keeps only water patches for it), out to the pool's radius, resent every 40 ticks so
   the blooms overlap, with a few blood cells breaking the surface. Sent only while a player is within 48 blocks.
 
+## Ground blood (2026-12-06)
+
+All three stages are built: pools, then sympathy with the Flammeus pilot (2026-12-06), then the other seven Tempers'
+ladders (2026-12-07). Blood a Harbinger's violence spills lies on the world as free pools on any surface, and it wakes
+for its spiller by their lean, each Temper in its own three steps. The topic doc is
+[GROUND_BLOOD.md](GROUND_BLOOD.md); the design is `docs/superpowers/specs/2026-12-06-ground-blood-design.md`. It
+replaced the `blood_stain` block, the stain run and the jet, spray, plant and brand strand kits (protocol 79).
+
+- **Who spills.** Only a Harbinger (a living, non-spectating player whose blood is active) is ever credited with blood
+  on the ground (`common/world/ground/pool/BloodSpills`, from `BloodSpillEvents` and the cast payment; numbers in
+  `SpillRules`). A creature killed with the kill credited to a Harbinger spills 0.35 of the time, half its max health
+  in mL (at most 40) under the body. A body hit for 1 or more by a Harbinger (melee, weapon arts, projectiles,
+  manipulations, their summons and Drudges), or a Harbinger hurt by anything, spills 0.17 of the time, 2 mL plus half
+  the damage (at most 12), thrown as 1 to 3 drops away from the blow in a 25-degree half cone, traced as an arc under
+  gravity for at most 6 blocks of ground and 40 ticks, onto the first floor, wall or ceiling it meets; one body rolls
+  at most once every 10 ticks, damage over time and drawn blood are not hits, and a drop toward an unloaded chunk is
+  lost. A body at Blood Loss II or worse drips 4 mL 0.25 of the time every 40 ticks, credited to itself when it is a
+  Harbinger, else to the last Harbinger who hurt it within 600 ticks. A Harbinger's paid cast (an R cast, or a paid
+  opening pulse) spills a tenth of what it paid (at most 10 mL) 0.10 of the time, at most one roll every 20 ticks,
+  taking no extra blood.
+- **What the blood carries.** A creature's blood carries its blood profile's tempers; whether it spills is the
+  profile's `spills` (default true), never `NOBLOOD`. A Harbinger's own blood carries every temper they lean into at
+  the slight step (lean 0.25: the temper's share of the Temperament times total alignment over 100, at most 1;
+  `SympathyRules`). Another player's blood carries none. Six profiles changed (the owner's ruling): skeleton Mortem
+  and Animus; wither skeleton Mortem and Tenebris; blaze Flammeus only; enderman Tenebris; shulker Tenebris and
+  Ferric; Wither Mortem and Tenebris. The iron golem stays Ferric and the snow golem Congeatio. The formerly bloodless
+  kinds cannot carry Blood Loss (`BloodLossEffect` asks `NOBLOOD`), so they spill on hits and deaths and never drip.
+- **A pool** (`BloodPool`, numbers in `BloodPoolRules`) is a point on a surface and its facing, its mL, its wet clock,
+  its tempers, its source kind, its spiller and a seed. Radius 0.125 times the root of the mL (4 mL a quarter block,
+  64 mL one block); at most 400 mL. It lies in one plane across block edges, clipped where the surface ends or a block
+  stands in front, and never on rite ground. A drop of the same spiller on the same plane within 0.5 block of a pool's
+  drawn edge joins it (the mL add, the tempers unite, the wet clock restarts); different spillers never merge. Age is
+  read from the level clock: wet 2,400 ticks, tacky 2,400, dry 4,800, then gone, drawn at full, three quarters and
+  half its radius. A sweep every 100 ticks ages a pool in rain four times as fast, removes a gone, washed or smothered
+  pool, and removes one whose surface is no longer sturdy; a wet one then falls straight down as one drop. A gouge cut
+  removes the pools on its face. Each Harbinger has 48 remembered pools; past that the least recently wetted loses its
+  spiller and can never wake.
+- **Storage and sync.** `BloodPools` is the one owner of the chunk attachment `hemomancy:blood_pools`
+  (`BloodPoolChunk`), saved with its chunk and sent to watching clients by NeoForge's built-in attachment sync, no
+  payload of our own (clients get no spiller). Reads (`near`, `at`, `wetMlNear`, `wetFloorPoolWithin`) work on both
+  sides and never load a chunk.
+- **What reads pools.** A wet floor pool within one block of a crop feeds it at level 1 (`BloodFedGround`). Scavengers
+  and the vampire bat read wet pools ("What reads it" under the world's answer). Sanguine Magnetism slides an item
+  twice as fast over a wet floor pool (`ItemDrawSculpting.overBlood`). Plain Projection that nothing claims pays and
+  pours 4 mL every 4 ticks into a pool where it is aimed, on any surface, as the player's own blood
+  (`GroundNetwork.stain`, source `ground_stain`). Absorption on the ground takes 4 mL every 4 ticks from the aimed
+  pool; wet blood returns half (income `stain_reabsorb`), older blood nothing, and it never fills Temper. A pool never
+  pays a cost.
+- **The look.** `BloodPoolRenderer` (from `WorldEffectDispatcher`) draws every pool within 48 blocks of the camera with
+  one static render type, `HemoRenderTypes.GROUND_BLOOD` (shader `world/ground_blood`); the seed, drawn radius and age
+  ride the vertices. The footprint is the pure `BloodPoolFootprint`, with UVs from world position. Wet has a sheen,
+  tacky is darker and matte, dry a cracked crust; the source's blood properties tint it (cosmetic). Review client
+  `groundBloodReviewClient`.
+- **Sympathy (stage 2).** A spiller's lean toward a Temper is its share of their effective Temperament times maturity
+  (total alignment over 100, at most 1), read at each roll (`Sympathy`); steps slight from 0.25, middle from 0.45, major
+  from 0.70 (`SympathyRules`). Every 10 ticks (`SympathyEvents`, staggered by entity id) each living, active
+  Harbinger's pools in their level within 16 blocks roll: the pool's Temper they lean toward most reacts at their step
+  for it, lowered one step for a tacky pool and to none for a dry one; chance slight 0.08, middle 0.12, major 0.06. A
+  pool rolls only for the spiller's step. Middle and major wait for an enemy within 4 blocks (at most four): a body the
+  spiller may harm (`canHarm`) that is a hostile monster, targets them, or traded damage with them in the last 200
+  ticks (`SympathyService.traded` from `LivingDamageEvent.Post`). A school registers its three `WokenReaction`s (and
+  optionally a `TurnedTouch`) with `SympathyReactions.register` from `ManipulationInit`; the engine package names no
+  Temper (`SympathyGuardrailTest`). A turned pool (`turned`, `turnedUntil` on the record, saved and synced) rolls no
+  more, takes no fresh blood, gives nothing to Absorption, touches the enemies standing in it once a gap for 2 mL a
+  body, and is taken whole as woken blood when its turn (at most 200 ticks) ends. Woken damage is
+  `hemomancy:woken_blood`, a plain source naming the spiller with no school scope (no opposite-school reaction, no
+  arc); a kill by it pays no bounty (`HemoDamageTypes.paysKillBounty`) and it spills nothing (`BloodSpills.woken`).
+  Waking is not a cast: no Temper, mastery or Temperament shift. A wet or tacky pool holding only the opposite of the
+  spiller's strongest Temper (at the slight step or above) recoils within 3 blocks, once every 100 ticks
+  (`BLOOD_RECOIL`, sound `ground.blood.recoil`).
+- **The Flammeus ladder (stage 2,** `FlammeusWaking`, numbers in `FlammeusWakingRules`). Slight: the pool turns for 100
+  ticks and burns as crimson flame drawn over its footprint on any surface, placing no block (the builder's call from
+  the Flame Paint ruling; the owner's ladder said a flame block); an enemy standing in it takes 1 woken damage and
+  Searing for 80 ticks every 20 ticks, 2 mL a burn. Middle: two jets (the first at the nearest enemy, the second at a
+  seeded slant) of 4 blocks and a 25-degree half cone, 3 damage and Searing for 80 ticks each, 8 mL a spurt. Major: the
+  whole pool bursts, half of `SympathyRules.majorDamage` (6 at nothing to 12 at 64 mL) to enemies within 2.5 blocks,
+  and throws an orb at each of the 1, 2 (from 16 mL) or 4 (from 64 mL) nearest enemies, homing at 0.45 a tick for 60
+  ticks; one that arrives sticks as `Napalm`, the other half over six pulses in 120 ticks, through water and rain.
+  Every flame needs a clear line. Looks `WokenFlameGeometry`, `FlameSpurtGeometry`, `NapalmGeometry`; sounds
+  `ground.woken.flammeus.turn`, `.spurt`, `.burst`, `.cling`. `PacketHandler.PROTOCOL_VERSION` 80.
+- **Teaching (stage 2).** Along the Red stays one of the 28 core-loop firsts and is granted at the first wake
+  (`SympathyFirsts.woke`). The Liber page Ground Blood (`manipulations/pages/ground_blood`, the 31st core-loop page) opens
+  at the first blood the player spills (`LiberKnowledgeHelper.unlockForSpill` from `BloodSpills.land`), with Along the
+  Red, and through the Mnemonist's `strands` lesson, whose `sympathy` branch teaches it; Woken Flammeus
+  (`manipulations/pages/woken_flammeus`) opens at the first Flammeus wake (`unlockForWake`,
+  `LiberEntryDefinitions.wakingPage`).
+- **The other seven ladders (stage 3, 2026-12-07).** Each school has a pure `<Temper>WakingRules`, a `<Temper>Waking`
+  and a `<Temper>WakingSession` (server session state, no entity, cleared through `TransientServerStateEvents`, a
+  spiller's at logout, ended when its spiller or body dies or leaves the level; at most 8 live effects of each kind a
+  spiller), registered in `ManipulationInit`. A middle spends 8 mL and deals 3 a strike; a major spends the pool, reaches
+  1, 2 or 4 bodies and deals `majorDamage` (6 to 12) to each; every strike needs a clear line from the pool. Bodies move
+  only through `WokenForce` (never a boss, a player or a body over Animus's mass; speed less knockback resistance). Each
+  slight turn lasts 100 ticks (Tenebris 160) and touches once every 20 ticks for 2 mL a body. Animus: Pressure (100
+  ticks); tendons reel the two nearest together for 3 each (0.4 blocks a tick after a 5-tick grip), one alone to the
+  pool; crawling hearts (0.28 a tick, 60 ticks) rupture for `majorDamage` plus 2 a Pressure level and clear it. Ferric: a
+  burr and Lodestone; the two nearest marked snap together (1.6 over the distance, 0.45 to 1.0 blocks a tick), 3 each if
+  they meet within 10 ticks, else the nearest is burred and snapped into the pool; six plates fold for 40 ticks and crush
+  for `majorDamage`, spending the Lodestone. Mortem: Necrosis (160 ticks); mold for 100 ticks whose next blow from anyone
+  (not damage over time) reopens the tick after for 3 and Necrosis, once (a `DamageStages.reader`); a fruiting body rides
+  the nearest for 120 ticks, `majorDamage` over six pulses, and a host dying under it seeds 1, 2 or 4 enemies within 4
+  blocks with Necrosis and 3, once (a seeded body never seeds). Congeatio: a floor pool is a slick (an enemy keeps 0.96 of
+  its way, turns at most 8 degrees a tick, at most 0.6 blocks a tick; no touch, no price, no ice); frost climbs the two
+  nearest, a Rime level (120 ticks) and 3 each; a frost front runs 4 blocks in 30 ticks, `majorDamage` and a Rime level
+  each, and sets a body at three levels solid for 60 ticks (never a boss). Ductilis: a Disrupted level; the turned pool is
+  a conductor for Ductilis's moves (`ConductionManager` asks `BloodPools.turnedCovers`); an arc to the nearest and one
+  more within 4 blocks, 3 and a Disrupted level each, a jump further for each body already carrying Lodestone or charge,
+  at most four; an impulse hops up to 3 bodies (never past `majorTargets`), a hop every 4 ticks, `majorDamage` and an
+  interrupt each, paralysing 20 ticks a body at a full stack (a boss takes damage only); no conduction network. Lux: a
+  real Lux trace on the pool's cell (`LuxTraceSculpting.light` through `PlayerBlockEdits`) and Illuminated (120 ticks); a
+  prism sweeps every enemy in reach, Illuminated, invisibility stripped, 3 each; a faceted eye 1.6 blocks out for 120
+  ticks Illuminates every enemy in reach and burns up to `majorTargets` hostile shots passing within 4 blocks, answering
+  each shooter within 24 blocks with a beam for `majorDamage`. Tenebris: synthetic dark for Tenebris's moves
+  (`TenebrisShade.synthetic`, both sides, for anyone), its host (`TurnedHost`) Veils the spiller in it 25 ticks a visit,
+  Obscured (120 ticks); a dark field for 60 ticks takes up to four enemies, each losing the spiller as its target and
+  refused them again (`LivingChangeTargetEvent`) until it sinks, no damage, never a boss; shadows cling to 1, 2 or 4
+  enemies' eyes for 120 ticks, `majorDamage` over six pulses, Obscured and blind to the spiller. Sounds
+  `ground.woken.<temper>.turn`, `.strike`, `.major` on existing files; Liber pages `manipulations/pages/woken_<temper>`
+  opened at each school's first wake. `PacketHandler.PROTOCOL_VERSION` 81. The builder's calls are in
+  [GROUND_BLOOD.md](GROUND_BLOOD.md) (GB-10 to GB-17).
+
 ## The ground network (core-loop Track 6, 2026-11-10)
 
-Blood leaves marks on the world in three tiers that share one look and one rule set (`common/world/ground/GroundNetwork`,
+Blood leaves marks on the world in tiers that share one look and one rule set (`common/world/ground/GroundNetwork`,
 pure numbers in `GroundRunRules`). Each mark is a multiface block in an air cell (`common/block/harbinger/ground/`,
 after glow lichen) with no shape of its own, so the verbs aim through it at the face it lies on.
 
-- **Stains (`hemomancy:blood_stain`, `BloodStainBlock`, age wet/tacky/dry).** The projection chain's new last link:
-  blood that nothing else claims (no rite, Sculpting, block endpoint, structure, Condenser, infusion recipe or reservoir)
-  lands on the struck face for 4 mL (source `ground_stain`); a wet stain already there takes nothing and an older one is
-  wetted again for 2 mL. Each age has three irregular splashes (pool, arms, drops; round two P11, chosen by position,
-  one outline per variant kept as it dries): glossy red, a tacky maroon skin with a raised rim, then a cracked brown
-  crust round a clear middle. Random ticks age it wet, tacky, dry, gone; rain on it or water beside it washes it at once. A
-  creature with blood that dies leaves one 35% of the time; one bleeding hard (`blood_loss` II or more) now and then.
-  Absorption takes it back up: 2 mL from a wet stain (ledgered income `stain_reabsorb`), nothing from an older one.
+- **Stains** were the first tier until 2026-12-06: a 4 mL `blood_stain` block on the struck face. They are retired;
+  blood on the ground is now a pool (section "Ground blood (2026-12-06)"), and the projection chain's last link,
+  `GroundNetwork.stain`, pours into a pool.
 - **Gouges (`hemomancy:blood_gouge`, `BloodGougeBlock`, `FUNCTION` and `LIT`).** Cut with Vascular
   Dowsing's Sculpting; permanent until Absorption fills it in, or until water flows into its cell or is poured onto it
   (CQ-44, NQ-02-5). Rain and water standing beside it do not wash it. Dormant until blood is projected into any cell of its run: a pulse (15 mL,
@@ -1973,7 +2087,8 @@ The numbers are `TemperRules`; the one charge is `TemperCharge`.
   (`BloodGourdItem.fillWornGourd`, NQ-04-10). Carrion Communion's
   Absorption Sculpting draws Mortem Temper from remains, never blood (`TemperCharge.fillFromCarrion`, round two P4). A bloodless creature
   (`HemoEntityPredicates.NOBLOOD`: blaze, enderman, shulker, skeletons, golems, wither) cannot be drawn by Absorption,
-  so it gives none; its schools come only through the Living Syringe. Profiles changed: the creeper is Ductilis and
+  so it gives none; its schools come only through the Living Syringe. It still spills blood on the ground since
+  2026-12-06 (`spills`, section "Ground blood") and cannot carry Blood Loss, so it never drips. Profiles changed: the creeper is Ductilis and
   Flammeus, the armadillo Ferric, the bogged Mortem.
 - **Charge:** every R cast pays its primary school by rank (Humilis 2, Mediocritas 3.5, Summa 5, Magister 6.5,
   Perfectus 8; a CHARGED cast scaled by its charge). A held form burns by the band of its base price a second
@@ -2469,8 +2584,8 @@ Hemomancy registers active server, client, and common config specs through `Hemo
 
 | Key | Type | Default | Range | Description |
 |-----|------|---------|-------|-------------|
-| `ground_remembers` | Boolean | `true` | — | Whether grass under a stain that wears away in a heavy region turns to Stained Sod (it turns back as the region quiets). False leaves terrain alone and lets existing sod go back |
-| `scavengers` | Boolean | `true` | — | Whether wet stains draw vampire bats at night or underground and strong chum pools draw hunters (Brined Votary, Bog Revenant or drowned, by the water) |
+| `ground_remembers` | Boolean | `true` | — | Whether grass under a blood pool that wears away in a heavy region turns to Stained Sod (it turns back as the region quiets). False leaves terrain alone and lets existing sod go back |
+| `scavengers` | Boolean | `true` | — | Whether wet blood pools draw vampire bats at night or underground and strong chum pools draw hunters (Brined Votary, Bog Revenant or drowned, by the water) |
 
 **Blood Volume** (`blood_volume`):
 
@@ -3950,7 +4065,7 @@ says so on its tooltip (`tooltip.hemomancy.blood_memory.sculpting`, one line per
 | Vascular Dowsing (Track 6) | Projection, a solid face with room before it | 4 | 15 | Cuts a gouge on the struck face, joining the last cut across up to three cells of a sweep |
 | Hematic Beacon (Track 6) | Projection, a solid face with room before it | 10 | 12 | Spreads Lux traces across that surface, three cells a pulse by hand (times work scale), up to 48; a line that turns into a wall or back onto itself goes straight on instead of ending; reach 1.5 times the verb's |
 | Blood Eclipse (Track 6) | Absorption, a block with a switchable light within 2 | 10 | 10 | Puts out two candles, campfires, Lux traces or lit gouge cells a pulse, nearest first; reach 1.5 times. The light taken hangs as the player's field of dark at the aimed block (round two P8): 20 ticks per light level times the pulse's work, at most 2,400, radius 3 to 8; Obscures creatures inside and veils whoever stands in it |
-| Sanguine Magnetism (Track 6) | Absorption, items on the ground | 5 | 8 | Every dropped item within reach (2 times the verb's) slides 0.3 blocks a tick toward the player, double over a wet stain or a lit pulling gouge; picked up on arrival |
+| Sanguine Magnetism (Track 6) | Absorption, items on the ground | 5 | 8 | Every dropped item within reach (2 times the verb's) slides 0.3 blocks a tick toward the player, double over a wet floor pool (a wet stain until 2026-12-06) or a lit pulling gouge; picked up on arrival |
 | Vital Effusion (Track 7) | Projection, a block bone meal could grow | 20 | 15 | Stamps the plant's soil fed for 1,200 ticks, then bone meal's effect once a pulse by hand (times the Staff's work scale), through `BonemealEvent` |
 | Lode Draw (Track 8) | Projection, an ore the Staff's ring tier can harvest | 10 | 24 | Crawls the lode (every connected block sharing a `c:ores/<kind>` tag with the struck ore, within 8 blocks, at most 64) one block a pulse, slowed by a dry pulse and never sped by the Staff; breaks what it reached on release, or at once when it has reached everything |
 | Hematic Hewing (Track 8) | Projection, a breakable block with no block entity that the ring tier can harvest | 20 | 36 at least; 2 a hardness point for each block cut | Cuts a tunnel one wide and two tall toward the body, a three-by-three face while sneaking, or a three-tall column when aimed 35 degrees or more into a wall (`StaffMiningRules`) |
@@ -4065,8 +4180,8 @@ A strand is a `StrandSculpting` (package `common/manipulation/verb/strand/`) bui
 `Strands.lash(...)` with a `StrandSpec` (form, blood per pulse, damage scale, the accent's long state duration, the
 snap's price) and a `LashProfile`, and `ManipulationInit` attaches it with `setProjectionSculpting`. Since 2026-11-12
 only `Strands.lash` is on a memory: Blood Lash, Searing Lash and Gloam Laceration. `Strands.jet`, `spray`, `plant` and
-`brand` stay in the code and no memory uses them; they and the stain run stay for tests while blood on the ground
-waits (CQ-25). Long Strand, Whipcrack and Free Hand also train the eight held manipulations (CQ-20 B), and Second
+`brand`, their rule classes and the stain run were retired on 2026-12-06 (ground blood, stage 1, CQ-25 answered);
+`StrandForm` holds only `LASH`. Long Strand, Whipcrack and Free Hand also train the eight held manipulations (CQ-20 B), and Second
 Strand is the lash twin only (CQ-22 A); both are below.
 Nothing in the strand package names a manipulation (`SculptingGuardrailTest`); a strand's school is its manipulation's.
 `StrandService` runs every open strand: `begin` on the first paid pulse, `hold` every tick, `pulse` on the cadence (10
@@ -4122,8 +4237,8 @@ Step 4 (2026-11-12) gave each lash a rope and a signature of its own, as a `Lash
 
 A charge under 25% buys no hold or fire. Ambush and tails apply to cracks and taps, not to sweeps.
 
-After this no registered memory uses the jet, spray, plant or brand kits; only the three lashes are strands. The kits stay
-in the code, exercised by their tests on lent memories. Second Strand adds only the twin lash (CQ-22 A), and Taut Line's
+After this no registered memory used the jet, spray, plant or brand kits; only the three lashes are strands. The kits
+were retired on 2026-12-06. Second Strand adds only the twin lash (CQ-22 A), and Taut Line's
 jet half and Deep Brand's set-speed half are dropped from the skills (CQ-20 B).
 
 **The skills on the eight held manipulations (CQ-20 B, built 2026-11-15).** `HeldSkills` gives the eight above the
@@ -4186,32 +4301,25 @@ has been silent for half a tick.
 guarded and paced to one per 5 ticks) forces the accent for the spec's snap blood (20 to 40 mL, through the cost
 ledger, source `strand_snap`): a live or fading lash cracks at the first body down the crosshair, else at its tip, and
 its whip aim comes back to the look (10-tick cooldown; on the orb the click instead lets the charge go the same way for
-no snap blood), the jet spends its pressure
-in one hit (3 to 9), the spray drenches (twice the damage, half again the reach), the plant erupts at once, the brand
-sets at once. A snap with no strand out, or whose accent cannot act, pays nothing.
+no snap blood). (Until 2026-12-06 the snap also spent a jet's pressure, drenched a spray, erupted a plant and set a
+brand; those kits are retired.) A snap with no strand out, or whose accent cannot act, pays nothing.
 
 **Hits.** `StrandHits.strike` asks `canHarm`, opens the manipulation's cast scope at the last pulse's strength (a dry
 strand hits at 0.75 and its accents' states run 0.75 as long), makes a new root attack, and lands it as damage only, or
 for an accent with the school's state at its long duration. Its cast impact is the new **sweep** delivery (a bowed cut
-along the stroke) for a lash, a shot for a jet, an area for a spray or plant. A creature the caster may not harm is
+along the stroke) for a lash. A creature the caster may not harm is
 never gathered, so it neither takes a hit nor shields the one behind it. Any strand hit ends the caster's own Marionette
 channel, as any cast does. Temper is burned per pulse by the Track 4 rule (0.5 a pulse); accents take no Temper of
 their own.
 
 **The brand** is the creature attachment `hemomancy:strand_brand` (`StrandBrand`: caster, school, lapse time; saved with
-the creature, taken off once it lapses). **The plant's eruption** waits in `StrandService` (session state); a plant whose
-caster has gone fizzles. **Blood Binding is the Animus brand** (round two P5): `BloodBindingSculpting` calls
+the creature, taken off once it lapses). **Blood Binding is the Animus brand** (round two P5): `BloodBindingSculpting` calls
 `StrandService.brand` on every creature its pulse holds, so the bound creature carries the binder's Animus brand for as
 long as the binder's Deep Brand allows, refreshed each pulse; the set flourish shows only when no brand of theirs was
 already on it.
 
-**A plant runs along a wet stain** (round two P5). When the block a plant sinks into carries a wet stain on the struck
-face (`GroundNetwork.wetStainAt`), the eruption does not ring: `PlantRules.stainRun` floods the wet stain cells joined to
-it through their six neighbours, no further than 8 blocks from the start in any axis, nearest first, up to
-`PlantRules.stainCells` (4 plus 2 a sunk pulse, at most 20). Each cell erupts 2 ticks after the last, 0.75 wide, for the
-plant's damage by blood sunk, and all the cells share one struck set, so a creature over several cells is hit once.
-Each erupting cell spends the stain's wet blood: it goes tacky through `PlayerBlockEdits` (`GroundNetwork.spendStain`).
-The run is fixed when the plant goes off. A plant on bare ground rings as before.
+**The stain run** (round two P5: a plant sunk into a wet stain ran along it, erupting cell by cell) was retired on
+2026-12-06 with the plant kit and the stain block. Blood on the ground is now a pool ("Ground blood (2026-12-06)").
 
 **The strand skill line** (Living Staff branch, round two P5; numbers in `StrandSkills`, read through
 `SkillPointHelper`; the server reads them when a strand opens and the cue carries the one each client needs to run the
@@ -4220,7 +4328,7 @@ caster's motion):
 | Skill | What a level does |
 | --- | --- |
 | Long Strand (3) | A lash's length and the pick's reach x1.1 / 1.2 / 1.3 (`StrandSculpting.reachScale(Player)`, `StrandService.length`), and the eight held manipulations' reach by the same (`HeldSkills.reach`) |
-| Taut Line (2) | The lash's tip is drawn to the whip aim 20% harder a level (`LashRules.pull`'s `taut`). Its jet half (25% faster a level) is dropped from the skill and acts only on the test kit |
+| Taut Line (2) | The lash's tip is drawn to the whip aim 20% harder a level (`LashRules.pull`'s `taut`). Its jet half was dropped from the skill and retired with the jet kit (2026-12-06) |
 | Free Hand (3) | +0.1 pace a level with a lash or a held manipulation out, never past walking |
 | Whipcrack (3) | A lash's crack and a held manipulation's attack-button hit land 15% harder and lay their state 20% longer a level |
 | Deep Brand (2) | A Blood Binding's brand lasts 900 then 1200 ticks (45, 60 seconds; 30 untrained). Its set-speed half is dropped from the skill |
@@ -4230,9 +4338,8 @@ caster's motion):
 not a second channel. It pours when Second Strand is unlocked and the hand opposite the channelling hand is empty or
 holds a cell hand, decided when the strand opens. Every pulse costs half again (`VerbSculpting.bloodPerPulse(Player)`,
 read by the price, the HUD and the tests). A twin lash is a second chain from the off hand, a little slacker (0.85 of the
-lead's tautness), whose sweeps hit for half with their own lockouts and never crack. A twin jet hits 1.4 times as hard. A
-twin spray's cone opens from 35 to 50 degrees. A twin plant sinks two pulses for one paid. A twin brand, when it sets,
-also brands the nearest other harmable creature within 4 blocks. Clients draw the twin from the off hand, and its arm
+lead's tautness), whose sweeps hit for half with their own lockouts and never crack. (The twin's jet, spray, plant and brand effects
+were retired with their kits on 2026-12-06.) Clients draw the twin from the off hand, and its arm
 points along it in third person and works it in first person when the off hand holds a cell hand.
 
 **Absorption's half (CL-24, CL-26).** The draw's damage is `hemomancy:blood_absorption` (tags `bypasses_armor` and
@@ -4256,18 +4363,14 @@ The bare hand and the Staff take the drawer's branded creatures first (`BloodAbs
 twice the reach. **Client.** Each client runs the same rule class from the caster's look (`StrandClientState`, the
 caster's own exact look, another player's synced look) and draws its own copy (`StrandRenderer`, from the school's flow
 materials, Searing Lash with the flame sheath and molten core); the server sends one keyed `STRAND` cue when a strand
-opens and refreshes it each pulse, and `STRAND_ACCENT` bursts for cracks, pierces, drenches, eruptions, brands and the
-plant's telegraph. The holding arm points along the strand in third person (`PlayerAnimationRegistry` entry
-`strand_stroke`), the hand pours no ordinary stream while a strand is out, and the verb HUD shows a jet's pressure, a
-plant's sunk blood or a brand's hold as a thin arc round the crosshair. **First person** (round two P5,
+opens and refreshes it each pulse, and `STRAND_ACCENT` bursts for cracks and the accents of the held manipulations (the
+drench and the plant's telegraph were retired on 2026-12-06). The holding arm points along the strand in third person (`PlayerAnimationRegistry` entry
+`strand_stroke`), the hand pours no ordinary stream while a strand is out, and the verb HUD's strand arc (a jet's pressure, a plant's sunk blood, a brand's hold) was retired
+with the kits on 2026-12-06. **First person** (round two P5,
 `CellHandItemRenderer.applyStrandArmTransform`): instead of the idle wave, a lash's arm leads the stroke toward the
-chain's second node with a throw through after a reversal, a jet's arm is thrust out and braced with a tremor that grows
-with pressure, a spray's open palm rolls side to side, a plant's palm pitches down as it fills, and a brand's arm draws
-slowly back as it takes. The second wave draws in its school (`StrandSchoolGeometry`): a dark lash edged in pale light
-for Tenebris, cruor shards riding a Congeatio jet into a spearhead, blood-iron flechettes streaming down a Ferric jet and
-across a Ferric spray and iron spikes driven up by a Ferric eruption (all in the solid pass), jagged re-forking arcs for
-a Ductilis spray or brand, prism rays for a Lux spray, and a fire column at a Flammeus eruption. An eruption throws about
-three spikes per small stain cell and up to twelve for a full ring.
+chain's second node with a throw through after a reversal. Gloam Laceration draws in its school
+(`StrandSchoolGeometry`): a dark lash edged in pale light. The jet, spray, plant and brand arms and their school looks
+were retired with the kits on 2026-12-06.
 
 ### 8.1 Manipulation Properties
 
@@ -4624,7 +4727,7 @@ The player has alignment scores across **8 blood tempers**. These represent the 
 | **Ferric** | Iron, barbs and needles, solidity, magnetism | Gray (53,53,53) | ![](../src/main/resources/assets/hemomancy/textures/item/ferric_enzyme.png) Ferric Enzyme |
 | **Tenebris** | Darkness, Stealth, The End | Purple (70,0,110) | ![](../src/main/resources/assets/hemomancy/textures/item/umbral_enzyme.png) Umbral Enzyme |
 
-**Gaining alignment.** Casting a manipulation shifts alignment toward its primary temper by `temperShiftOnManipUse` and toward its secondary by half that; a charged cast scales the gain by its released charge. `temperShiftOnCastEnabled` gates casting gains and `temperShiftOnKillEnabled` gates kill gains only. A kill shifts alignment by `temperShiftAmount` according to `BloodTemperamentEvents`' class rules. A blood-bearing mob that no rule claims splits that shift evenly across the tempers in its [blood profile](../wiki/Blood-Profiles.md) (a Ravager now feeds Ferric, for example); a mob with neither a rule nor a profile gives nothing. There is no Animus default.
+**Gaining alignment.** Casting a manipulation shifts alignment toward its primary temper by `temperShiftOnManipUse` and toward its secondary by half that; a charged cast scales the gain by its released charge. `temperShiftOnCastEnabled` gates casting gains and `temperShiftOnKillEnabled` gates kill gains only. A kill shifts alignment by `temperShiftAmount`. Since 2026-12-06 the shift follows the [blood profile](../wiki/Blood-Profiles.md) (the owner's ruling; `BloodTemperamentEvents.determineTemperFromKill`): the creature's profile names the tempers, an even share each, and its class still sets the amount (the Ender Dragon, Wither, Elder Guardian and Warden by the boss multiplier, an Allay three times, an infernal body twice, an ender body three times, a cold or ironclad body twice, the rest once). A creature whose profile lists no temper keeps its class's temper; one with neither a profile temper nor a class rule gives nothing. There is no Animus default.
 
 Enzymes are obtained by sampling living creatures with loose **Blood Vials** or the rack-fed **Living Syringe**, then processing balanced pairs in a **Vial Centrifuge**. A spin makes no blood (core-loop Track 3); the Centrifuge's 600 mL tank only holds what is poured or projected in.
 
@@ -4711,7 +4814,7 @@ Skill definitions are Java-owned. `SkillPointInit` keeps the public static field
 | Iron Will | 10 | 3 | 3 | 3 | 10% damage reduction per level when blood < 15% | Last Wind |
 | Crimson Projection | 23 | 3 | 3 | 3 | Living Staff structure feed and blood vessel feed rates increase per level | Living Conduit |
 | Long Strand | 74 | 3 | 2 | 2 | A held strand and its pick reach 10% further per level | Living Conduit |
-| Taut Line | 75 | 2 | 2 | 3 | A lash's tip lags less (+20% follow) and a jet's pressure fills 25% faster per level | Long Strand |
+| Taut Line | 75 | 2 | 2 | 3 | A lash's tip lags less (+20% follow) per level | Long Strand |
 | Free Hand | 76 | 3 | 2 | 3 | +0.1 pace per level while a strand is out, never past walking | Long Strand |
 | Whipcrack | 77 | 3 | 3 | 5 | Strand accents hit 15% harder and lay their state 20% longer per level | Taut Line + Deep Base |
 | Deep Brand | 78 | 2 | 2 | 5 | A brand sets in 15 then 10 ticks and lasts 900 then 1200 ticks | Long Strand + Deep Base |
@@ -4799,7 +4902,7 @@ Capacity is now resolved by `MaxBloodLedger` through `BloodVolumeEvents`: each l
 | Hungry Pulse | ✅ Yes | `BloodAbsorptionChannelRules.cadenceDrainMultiplier` / Blood Absorption item paths — raises the living-target drain per pulse |
 | Crimson Projection | ✅ Yes | `LivingStaffFocusProfile` / `LivingStaffFocusRules` — increases Living Staff projection/feed rates |
 | Long Strand | ✅ Yes | `StrandSkills.lengthScale` via `StrandSculpting.reachScale(Player)` and `StrandService.length` |
-| Taut Line | ✅ Yes | `StrandSkills.taut` / `quicken` via `LashRules.step` and `JetRules.tick`; carried on the strand cue for other clients |
+| Taut Line | ✅ Yes | `StrandSkills.taut` via `LashRules.step` (`quicken` and `JetRules` retired 2026-12-06); carried on the strand cue for other clients |
 | Free Hand | ✅ Yes | `StrandSkills.pace` via `StrandSculpting.movement` |
 | Whipcrack | ✅ Yes | `StrandSkills.accentDamage` / `accentState` via `StrandHits.strike` and `stateTicks` |
 | Deep Brand | ✅ Yes | `StrandSkills.brandSetTicks` / `brandTicks` via `BrandRules.tick` and `StrandService`; carried on the strand cue |
@@ -7933,7 +8036,7 @@ here. The old per-system list this table replaced (and its two dated scar notes)
 
 | System | State | Detail |
 | --- | --- | --- |
-| The core loop (two verbs, Sculptings, strands, living blood, Temper, menagerie, ground network, farming, the growing Staff, Living Land and cling, the daily loop) | `Implemented`; first numbers, not yet played by the owner. The jet, spray and plant strand kits and the stain run stay in the code until blood on the ground is explored (CQ-25) | [CORE_LOOP.md](CORE_LOOP.md), §8.0 |
+| The core loop (two verbs, Sculptings, strands, living blood, Temper, menagerie, ground network, farming, the growing Staff, Living Land and cling, the daily loop) | `Implemented`; first numbers, not yet played by the owner. The jet, spray, plant and brand strand kits, the stain run and the stain block were retired on 2026-12-06 for ground blood, stage 1 (pools; stages 2 and 3 not built) | [CORE_LOOP.md](CORE_LOOP.md), §8.0 |
 | Harbinger path, Degree 0 to 7 | `Implemented` | §5, [wiki/Harbinger-Path.md](../wiki/Harbinger-Path.md) |
 | Degree 8: Apotheos and Silentium, the Fungal Gardens, the heart-node, possession, adipocere, Visitation | `Implemented` | [ENDGAME_PATHS.md](ENDGAME_PATHS.md), §5.6 |
 | Saint mausoleums and the four Saint fights | `Implemented`; each fight's balance and look wait on a played session (only Hemorath's has been played) | [SAINT_MAUSOLEUMS.md](SAINT_MAUSOLEUMS.md), §5.6g, §5.8 |

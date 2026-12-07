@@ -780,7 +780,7 @@
     "tone": "wary"
   },
   "hemomancy.dialogue.hermit.option.craft.answer.drinkers": {
-    "about": "asking the Hermit whether anything comes to the stains",
+    "about": "asking the Hermit whether anything comes to the blood left lying",
     "tone": "wary"
   },
   "hemomancy.dialogue.hermit.option.craft.back": {
@@ -808,27 +808,27 @@
     "tone": "plain, warning"
   },
   "hemomancy.hermit.craft.verbs.in.line2": {
-    "about": "the Hermit explaining that Absorption on a wet stain takes some back, while on an old dry stain it only cleans the stone",
+    "about": "the Hermit explaining that Absorption on a wet pool of blood brings half of what it lifts back, while on an old one it only cleans the ground",
     "tone": "plain"
   },
   "hemomancy.hermit.craft.verbs.spilled.line1": {
-    "about": "the Hermit describing how a stain dries from wet to tacky to brown crust and wears away, and how rain or standing water washes it at once",
+    "about": "the Hermit describing how spilled blood lies where it fell, on a floor, a wall or a roof, dries from wet to tacky to brown crust and wears away, rain hurrying it and standing water washing it at once",
     "tone": "plain, observant"
   },
   "hemomancy.hermit.craft.verbs.spilled.line2": {
-    "about": "the Hermit saying stains left lying draw things down in the dark, so he takes his back up before night",
+    "about": "the Hermit saying blood left lying draws things down in the dark, so he takes his back up before night",
     "tone": "quiet"
   },
   "hemomancy.hermit.craft.answer.line1": {
-    "about": "the Hermit explaining that the land keeps count of stains, kills that bled out and pools in water, and that the count halves every two days",
+    "about": "the Hermit explaining that the land keeps count of blood on the ground, kills that bled out and pools in water, and that the count halves every two days",
     "tone": "grave, plain"
   },
   "hemomancy.hermit.craft.answer.line2": {
-    "about": "the Hermit adding that blood put to work in a machine or a rite is not counted, and a stain taken back up comes off the count",
+    "about": "the Hermit adding that blood put to work in a machine or a rite is not counted, and blood taken back up comes off the count",
     "tone": "plain"
   },
   "hemomancy.hermit.craft.answer.ground.line1": {
-    "about": "the Hermit saying that where the count is heavy, grass under long-lying stains becomes stained sod until the land quiets",
+    "about": "the Hermit saying that where the count is heavy, grass under blood that dries out becomes stained sod until the land quiets",
     "tone": "plain, observant"
   },
   "hemomancy.hermit.craft.answer.night.line1": {
@@ -840,11 +840,11 @@
     "tone": "dry, practical"
   },
   "hemomancy.hermit.craft.answer.drinkers.line1": {
-    "about": "the Hermit saying wet stains in the dark, at night or under a roof, draw vampire bats down to drink",
+    "about": "the Hermit saying wet blood lying in the dark, at night or under a roof, draws vampire bats down to drink",
     "tone": "plain"
   },
   "hemomancy.hermit.craft.answer.drinkers.line2": {
-    "about": "the Hermit advising to take stains back up before dark or work in the open by day so the bats have nothing to come for",
+    "about": "the Hermit advising to take the blood back up before dark or work in the open by day so the bats have nothing to come for",
     "tone": "practical"
   },
   "hemomancy.lady.absolved.v0.follow": {

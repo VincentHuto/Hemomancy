@@ -1,9 +1,9 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.BloodGutterBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.VenousBasinBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LivingVeinBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LuxTraceBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
@@ -33,6 +33,9 @@ import com.vincenthuto.hemomancy.common.world.ground.GroundNetwork;
 import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
 import com.vincenthuto.hemomancy.common.world.ground.GroundRunSavedData;
 import com.vincenthuto.hemomancy.common.world.ground.VeinLedger;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -73,7 +76,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Core-loop Track 6, the ground network: plain Projection stains what nothing else claims; stains age and wash; a pulse
+ * Core-loop Track 6, the ground network: plain Projection pours a pool where nothing else claims the blood; a pulse
  * runs a gouge run, bounded and staggered; each catalyst gives the lit run its function; a feeder keeps a lit run lit
  * but never lights a dark one; Absorption takes every tier back; a vein grows from its node within its owner's
  * allowance, moves blood only while its owner is near and withers untended; a worked basin feeds its gutters for the
@@ -181,69 +184,56 @@ public final class GroundNetworkGameTests {
 				&& state.getValue(BloodGougeBlock.FUNCTION) == function;
 	}
 
-	// ── Stains ──
+	// ── Pools (ground blood, stage 1) ──
+
+	/** A pool of {@code ml} laid on the floor's top at {@code (x, z)}, credited to nobody. */
+	private static BloodPool floorPool(GameTestHelper helper, int x, int z, float ml) {
+		return BloodPools.spill(helper.getLevel(), floorTop(helper, x, z), Direction.UP, ml, 0, Hemomancy.rloc("test"), null)
+				.orElseThrow(() -> new IllegalStateException("no pool laid at " + x + ", " + z));
+	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void plainProjectionStainsWhatNothingElseClaims(GameTestHelper helper) {
+	public static void plainProjectionPoursWhatNothingElseClaims(GameTestHelper helper) {
 		floor(helper, 0, 6, 1, 3);
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			prepare(player, null, 1_000.0D);
 			aim(player, feet(helper, 1, 2), floorTop(helper, 4, 2));
 			for (int i = 0; i < 6; i++) project(player);
-			BlockState stain = helper.getLevel().getBlockState(helper.absolutePos(new BlockPos(4, 1, 2)));
-			helper.assertTrue(stain.is(BlockInit.blood_stain.get()) && MultifaceBlock.hasFace(stain, Direction.DOWN)
-					&& stain.getValue(BloodStainBlock.AGE) == GroundRunRules.WET, "no wet stain on the struck floor: " + stain);
+			Optional<BloodPool> pool = BloodPools.at(helper.getLevel(), floorTop(helper, 4, 2));
+			helper.assertTrue(pool.isPresent() && pool.get().facing() == Direction.UP
+					&& pool.get().age(helper.getLevel().getGameTime()) == BloodPoolRules.Age.WET
+					&& player.getUUID().equals(pool.get().spiller()), "no wet pool of the player's on the struck floor: " + pool);
+			helper.assertTrue(Math.abs(pool.get().amount() - GroundRunRules.STAIN_ML) < 1.0E-6D,
+					"the pour did not lay its blood in the pool: " + pool.get().amount());
 			helper.assertTrue(Math.abs(1_000.0D - blood(player) - GroundRunRules.STAIN_ML) < 1.0E-6D,
-					"a wet stain already there took more blood: paid " + (1_000.0D - blood(player)));
+					"pours inside the pacing took more blood: paid " + (1_000.0D - blood(player)));
 		}
 		helper.succeed();
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void aStainAgesThenWearsAwayAndWaterWashesIt(GameTestHelper helper) {
+	public static void absorptionTakesBackHalfOfAWetPoolAndNothingFromADryOne(GameTestHelper helper) {
 		floor(helper, 0, 6, 1, 3);
 		ServerLevel level = helper.getLevel();
-		BlockPos cell = helper.absolutePos(new BlockPos(2, 1, 2));
-		level.setBlock(cell, face(BlockInit.blood_stain.get(), Direction.DOWN), 3);
-		for (int expected : new int[] {GroundRunRules.TACKY, GroundRunRules.DRY}) {
-			GroundNetwork.ageStain(level, cell, level.getBlockState(cell), 0.1F);
-			helper.assertTrue(level.getBlockState(cell).getValue(BloodStainBlock.AGE) == expected, "the stain did not age to " + expected);
-		}
-		GroundNetwork.ageStain(level, cell, level.getBlockState(cell), 0.1F);
-		helper.assertTrue(level.getBlockState(cell).isAir(), "a dry stain did not wear away");
-		BlockPos wet = helper.absolutePos(new BlockPos(4, 1, 2));
-		level.setBlock(wet, face(BlockInit.blood_stain.get(), Direction.DOWN), 3);
-		level.setBlock(wet.east(), Blocks.WATER.defaultBlockState(), 3);
-		GroundNetwork.ageStain(level, wet, level.getBlockState(wet), 0.99F);
-		helper.assertTrue(level.getBlockState(wet).isAir(), "water beside a stain did not wash it");
-		level.setBlock(wet.east(), Blocks.AIR.defaultBlockState(), 3);
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void absorptionTakesBackAWetStainAndCleansADryOne(GameTestHelper helper) {
-		floor(helper, 0, 6, 1, 3);
-		ServerLevel level = helper.getLevel();
-		BlockPos wet = helper.absolutePos(new BlockPos(4, 1, 2));
-		BlockPos dry = helper.absolutePos(new BlockPos(4, 1, 3));
-		level.setBlock(wet, face(BlockInit.blood_stain.get(), Direction.DOWN), 3);
-		level.setBlock(dry, face(BlockInit.blood_stain.get(), Direction.DOWN).setValue(BloodStainBlock.AGE, GroundRunRules.DRY), 3);
+		floorPool(helper, 4, 2, (float) GroundRunRules.STAIN_ML);
+		BloodPool dry = floorPool(helper, 4, 3, (float) GroundRunRules.STAIN_ML);
+		BloodPools.rewet(level, dry, level.getGameTime() - BloodPoolRules.WET_TICKS - BloodPoolRules.TACKY_TICKS);
 		CapturedPlayer captured = CapturedPlayer.create(helper);
 		ServerPlayer player = captured.player;
 		prepare(player, null, 1_000.0D);
 		aim(player, feet(helper, 1, 2), floorTop(helper, 4, 2));
 		absorbTick(player);
-		helper.assertTrue(level.getBlockState(wet).isAir(), "Absorption left the wet stain");
-		helper.assertTrue(Math.abs(blood(player) - 1_000.0D - GroundRunRules.STAIN_REFUND_ML) < 1.0E-6D,
-				"a wet stain did not give back part of its blood: " + blood(player));
+		helper.assertTrue(BloodPools.at(level, floorTop(helper, 4, 2)).isEmpty(), "Absorption left the wet pool");
+		helper.assertTrue(Math.abs(blood(player) - 1_000.0D - GroundRunRules.STAIN_ML * BloodPoolRules.REABSORB_SHARE) < 1.0E-6D,
+				"a wet pool did not give back half of what was drawn: " + blood(player));
 		helper.runAtTickTime(10, () -> {
 			try {
 				aim(player, feet(helper, 1, 3), floorTop(helper, 4, 3));
 				double before = blood(player);
 				absorbTick(player);
-				helper.assertTrue(level.getBlockState(dry).isAir(), "Absorption did not clean the dry stain");
-				helper.assertTrue(blood(player) == before, "a dry stain gave blood back");
+				helper.assertTrue(BloodPools.at(level, floorTop(helper, 4, 3)).isEmpty(), "Absorption did not take up the dry pool");
+				helper.assertTrue(blood(player) == before, "a dry pool gave blood back");
 			} finally {
 				captured.close();
 			}
@@ -252,11 +242,11 @@ public final class GroundNetworkGameTests {
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 60)
-	public static void aCreatureStandingOnAStainIsDrawnBeforeTheStain(GameTestHelper helper) {
+	public static void aCreatureStandingInAPoolIsDrawnBeforeThePool(GameTestHelper helper) {
 		floor(helper, 0, 6, 1, 3);
 		ServerLevel level = helper.getLevel();
+		BloodPool pool = floorPool(helper, 4, 2, (float) GroundRunRules.STAIN_ML);
 		BlockPos cell = helper.absolutePos(new BlockPos(4, 1, 2));
-		level.setBlock(cell, face(BlockInit.blood_stain.get(), Direction.DOWN), 3);
 		Pig pig = EntityType.PIG.create(level);
 		pig.moveTo(cell.getX() + 0.5D, cell.getY(), cell.getZ() + 0.5D);
 		pig.setNoAi(true);
@@ -271,8 +261,10 @@ public final class GroundNetworkGameTests {
 		});
 		helper.runAtTickTime(35, () -> {
 			try {
-				helper.assertTrue(level.getBlockState(cell).is(BlockInit.blood_stain.get()), "Absorption took the stain under the pig");
-				helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "Absorption did not draw from the pig on the stain");
+				Optional<BloodPool> still = BloodPools.at(level, floorTop(helper, 4, 2));
+				helper.assertTrue(still.isPresent() && still.get().id() == pool.id()
+						&& still.get().amount() == pool.amount(), "Absorption took blood from the pool under the pig");
+				helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "Absorption did not draw from the pig in the pool");
 			} finally {
 				pig.discard();
 				captured.close();
@@ -1747,7 +1739,7 @@ public final class GroundNetworkGameTests {
 				}).thenSucceed();
 	}
 
-	// -- Water (CQ-44): stains wash, gouges break, living veins hold --
+	// -- Water (CQ-44): gouges break, living veins hold --
 
 	/** A source at (4, 1, 2) walled in on three sides, so the cell east of it is the only way its water can go. */
 	private static void walledSource(GameTestHelper helper) {

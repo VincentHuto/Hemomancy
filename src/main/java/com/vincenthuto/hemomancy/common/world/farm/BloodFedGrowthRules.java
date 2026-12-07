@@ -2,7 +2,7 @@ package com.vincenthuto.hemomancy.common.world.farm;
 
 /**
  * Fed ground (core-loop Track 7), the pure numbers. One question for a crop: how well is the ground under it fed, from
- * 0 to 3? Level 1 is a drip from a scab spike above (or a wet stain beside the soil), cheap and wide; level 2 is a
+ * 0 to 3? Level 1 is a drip from a scab spike above (or a wet floor pool beside the crop), cheap and wide; level 2 is a
  * planting basin holding fresh blood (or a lit feeding gouge beside the crop), direct and small; level 3 is the
  * cloche, one plant at the highest cost. A level buys extra growth chances on the crop's own growth checks; a crop that
  * needs blood (the gourd) does not advance at all on unfed ground and only slowly at level 1.
@@ -92,12 +92,12 @@ public final class BloodFedGrowthRules {
 
 	/**
 	 * The level the ground holds, from what feeds it: a cloche, a fresh planting basin or feeding gouge, a drip's stamp
-	 * or a wet stain. The best source wins; sources do not add.
+	 * or a wet floor pool. The best source wins; sources do not add.
 	 */
-	public static int level(boolean cloche, boolean basinOrFeedRun, boolean dripStamp, boolean wetStain) {
+	public static int level(boolean cloche, boolean basinOrFeedRun, boolean dripStamp, boolean wetPool) {
 		if (cloche) return CLOCHE;
 		if (basinOrFeedRun) return BASIN;
-		if (dripStamp || wetStain) return DRIP;
+		if (dripStamp || wetPool) return DRIP;
 		return UNFED;
 	}
 
@@ -111,7 +111,7 @@ public final class BloodFedGrowthRules {
 
 	/**
 	 * Whether a crop's harvest is tainted: only a ripe crop, only on over-fed ground (a fresh planting basin or a feeding
-	 * run, level 2; a drip or a stain never taints, and the cloche's sealed bed is not asked), on a roll under
+	 * run, level 2; a drip or a pool never taints, and the cloche's sealed bed is not asked), on a roll under
 	 * {@code chance}. {@code roll} is uniform in [0, 1).
 	 */
 	public static boolean taints(int level, boolean ripe, float roll, float chance) {

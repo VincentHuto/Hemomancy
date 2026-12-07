@@ -1,9 +1,10 @@
 package com.vincenthuto.hemomancy.gametest;
 
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.BloodGutterBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.decoration.VenousBasinBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LuxTraceBlock;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
@@ -22,7 +23,6 @@ import com.vincenthuto.hemomancy.common.tile.harbinger.ground.VeinNodeBlockEntit
 import com.vincenthuto.hemomancy.common.world.ground.DarkFields;
 import com.vincenthuto.hemomancy.common.world.ground.GroundFunction;
 import com.vincenthuto.hemomancy.common.world.ground.GroundNetwork;
-import com.vincenthuto.hemomancy.common.world.ground.GroundRunRules;
 import com.vincenthuto.hemomancy.common.world.ground.VeinLedger;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
@@ -99,8 +99,8 @@ public final class GroundNetworkClientReview {
 	private static final Vec3 STAND = new Vec3(0.5, 0, 1.5);
 
 	private static final List<Shot> SHOTS = List.of(
-			new Shot("stains", null, Verb.PROJECT, ItemInit.blood_projection::get, () -> ItemStack.EMPTY,
-					STAND, new Vec3(0.5, 0, 5.5), true, 50, true, new int[]{40}, GroundNetworkClientReview::stains),
+			new Shot("pools", null, Verb.PROJECT, ItemInit.blood_projection::get, () -> ItemStack.EMPTY,
+					STAND, new Vec3(0.5, 0, 5.5), true, 50, true, new int[]{40}, GroundNetworkClientReview::pools),
 			new Shot("gouge-dormant", null, Verb.PROJECT, () -> Items.AIR, () -> ItemStack.EMPTY,
 					STAND, new Vec3(0.5, 0.5, 7.5), false, 0, true, new int[]{20}, GroundNetworkClientReview::route),
 			new Shot("gouge-cut", "vascular_dowsing", Verb.PROJECT, ItemInit.blood_projection::get, () -> ItemStack.EMPTY,
@@ -183,8 +183,7 @@ public final class GroundNetworkClientReview {
 			}
 			captured++;
 			Hemomancy.LOGGER.info("GROUND_NETWORK_REVIEW shot {} {} at {} using={}", shot, current.name(), at,
-					mc.player.isUsingItem());
-		}
+					mc.player.isUsingItem());		}
 		if (local == SHOT_TICKS - 1) {
 			KeyMapping.set(mc.options.keyUse.getKey(), false);
 			shot++;
@@ -295,19 +294,26 @@ public final class GroundNetworkClientReview {
 		return row.offset(x, y, z);
 	}
 
-	private static void stains(ServerLevel level, ServerPlayer player) {
+	private static void pools(ServerLevel level, ServerPlayer player) {
 		clearRoom(level, player);
 		int[][] floor = {{-2, 3}, {-1, 3}, {-1, 4}, {1, 3}, {2, 3}, {2, 4}, {3, 3}};
-		int[] ages = {GroundRunRules.WET, GroundRunRules.WET, GroundRunRules.WET, GroundRunRules.TACKY, GroundRunRules.TACKY,
-				GroundRunRules.DRY, GroundRunRules.DRY};
-		for (int i = 0; i < floor.length; i++) {
-			level.setBlock(cell(floor[i][0], 0, floor[i][1]), mark(BlockInit.blood_stain.get(), Direction.DOWN)
-					.setValue(BloodStainBlock.AGE, ages[i]), 2);
-		}
+		long[] ages = {0L, 0L, 0L, BloodPoolRules.WET_TICKS, BloodPoolRules.WET_TICKS,
+				BloodPoolRules.WET_TICKS + BloodPoolRules.TACKY_TICKS, BloodPoolRules.WET_TICKS + BloodPoolRules.TACKY_TICKS};
+		for (int i = 0; i < floor.length; i++) pool(level, cell(floor[i][0], 0, floor[i][1]), Direction.UP, 12.0F, ages[i]);
 		// A wall behind, splashed.
 		for (int x = -3; x <= 3; x++) for (int y = 0; y <= 2; y++) level.setBlock(cell(x, y, 8), Blocks.STONE_BRICKS.defaultBlockState(), 2);
-		level.setBlock(cell(-1, 1, 7), mark(BlockInit.blood_stain.get(), Direction.SOUTH), 2);
-		level.setBlock(cell(1, 0, 7), mark(BlockInit.blood_stain.get(), Direction.SOUTH).setValue(BloodStainBlock.AGE, GroundRunRules.TACKY), 2);
+		pool(level, cell(-1, 1, 7), Direction.NORTH, 8.0F, 0L);
+		pool(level, cell(1, 0, 7), Direction.NORTH, 8.0F, BloodPoolRules.WET_TICKS);
+	}
+
+	/**
+	 * A pool of {@code ml} on {@code face} of the block behind the cell at {@code cell} (ground blood), aged
+	 * {@code ageTicks} on the level clock, credited to nobody.
+	 */
+	private static void pool(ServerLevel level, BlockPos cell, Direction face, float ml, long ageTicks) {
+		Vec3 point = Vec3.atCenterOf(cell).relative(face, -0.499D);
+		BloodPools.spill(level, point, face, ml, 0, Hemomancy.rloc("review"), null)
+				.ifPresent(laid -> BloodPools.rewet(level, laid, level.getGameTime() - ageTicks));
 	}
 
 	/** A gouge route across the floor and up a wall at its end. */
@@ -401,11 +407,11 @@ public final class GroundNetworkClientReview {
 		}
 	}
 
-	/** Items scattered over wet stains and bare floor. */
+	/** Items scattered over wet pools and bare floor. */
 	private static void items(ServerLevel level, ServerPlayer player) {
 		DarkFields.logout(player);
 		clearRoom(level, player);
-		for (int z = 4; z <= 8; z++) level.setBlock(cell(-1, 0, z), mark(BlockInit.blood_stain.get(), Direction.DOWN), 2);
+		for (int z = 4; z <= 8; z++) pool(level, cell(-1, 0, z), Direction.UP, 16.0F, 0L);
 		Item[] loot = {Items.COBBLESTONE, Items.RAW_IRON, Items.BONE, Items.STRING, Items.COAL, Items.FLINT};
 		for (int i = 0; i < loot.length; i++) {
 			int x = i % 2 == 0 ? -1 : 2;

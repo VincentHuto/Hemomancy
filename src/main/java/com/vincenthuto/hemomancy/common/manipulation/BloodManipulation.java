@@ -681,6 +681,7 @@ public class BloodManipulation implements EntityCastableManipulation {
 						if (type != EnumManipulationType.PASSIVE) {
                             com.vincenthuto.hemomancy.common.manipulation.animation.CastingAnimationManager.release((ServerPlayer) player, this);
                             com.vincenthuto.hemomancy.common.manipulation.outpouring.OutpouringWorldEffects.release((ServerPlayer) player, this);
+                            com.vincenthuto.hemomancy.common.world.ground.pool.BloodSpills.cast((ServerPlayer) player, effectiveCost);
                         }
 						ManipulationCastSounds.play(world, player, this);
 						ManipulationParticles.activate(player, this);
@@ -831,6 +832,8 @@ public class BloodManipulation implements EntityCastableManipulation {
 			}
 			paid = payment.paid();
 			HemorathEntity.onPlayerBloodSpend(player, paid);
+			// A moveset move's opening may spill part of what it paid (ground blood); held pulses do not roll again.
+			if (pulse.index() == 0) com.vincenthuto.hemomancy.common.world.ground.pool.BloodSpills.cast(player, paid);
 		}
 		TemperCharge.commit(player, temperCharge);
 		// The work softens when dry and is never lifted; a paroxysm's surge reaches only the pulse's school hits, which

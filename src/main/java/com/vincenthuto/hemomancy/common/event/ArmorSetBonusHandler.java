@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.event;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.shared.cooldown.PlayerCooldowns;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
@@ -161,7 +162,7 @@ public class ArmorSetBonusHandler {
 	public static void onLivingDamage(LivingDamageEvent.Post event) {
 		if (!(event.getSource().getEntity() instanceof Player player)) return;
 		if (player.level().isClientSide()) return;
-		if (!event.getSource().isDirect()) return;
+		if (!event.getSource().isDirect() || !HemoDamageTypes.paysAttacker(event.getSource())) return;
 
 		if (ArmorSets.isFullSet(player, EnumModArmorTiers.BLOODLUST.holder())) {
 			float healAmount = event.getNewDamage() * BLOOD_LUST_LIFESTEAL_FRACTION;

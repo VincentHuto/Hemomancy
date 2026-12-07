@@ -14,8 +14,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A mark blood leaves on the faces of the blocks around an air cell, after the glow lichen and sculk vein pattern:
- * any face, any surface, no block entity. The ground network's three tiers (stains, gouges, living veins) and the Lux
- * trace share it. A mark has no shape of its own, so the verbs and the hands aim through it at the block it lies on
+ * any face, any surface, no block entity. The ground network's marks (gouges and living veins) and the Lux trace
+ * share it. A mark has no shape of its own, so the verbs and the hands aim through it at the block it lies on
  * and find it again from the face they hit ({@code GroundNetwork.markAt}); a block placed into its cell replaces it.
  */
 public abstract class GroundMarkBlock extends MultifaceBlock {

@@ -3,6 +3,8 @@ package com.vincenthuto.hemomancy.common.manipulation.family;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,7 +69,7 @@ public final class ManipulationFamilyRegistry {
 
 	public static boolean normalizeKnown(LinkedHashMap<BloodManipulation, ManipLevel> known) {
 		if (known == null || known.isEmpty()) return false;
-		boolean changed = false;
+		boolean changed = mergeByName(known);
 		for (ManipulationFamilyDefinition family : FAMILIES) {
 			ManipLevel shared = null;
 			int highestLevel = 0;
@@ -99,6 +101,33 @@ public final class ManipulationFamilyRegistry {
 			}
 		}
 		return changed;
+	}
+
+	/**
+	 * The map is keyed by instance, and a saved memory is read back as a copy, so a saved copy and a registered copy of
+	 * one memory can both be keys. They are one memory: the first stays, with the higher mastery of the two.
+	 */
+	private static boolean mergeByName(LinkedHashMap<BloodManipulation, ManipLevel> known) {
+		if (known.size() < 2) return false;
+		Map<String, Map.Entry<BloodManipulation, ManipLevel>> first = new HashMap<>();
+		List<BloodManipulation> copies = null;
+		for (Map.Entry<BloodManipulation, ManipLevel> entry : known.entrySet()) {
+			BloodManipulation manipulation = entry.getKey();
+			if (manipulation == null || manipulation.getName() == null) continue;
+			Map.Entry<BloodManipulation, ManipLevel> kept = first.putIfAbsent(manipulation.getName(), entry);
+			if (kept == null) continue;
+			ManipLevel candidate = entry.getValue();
+			ManipLevel held = kept.getValue();
+			if (candidate != null && (held == null || candidate.getCurrentLevel() > held.getCurrentLevel()
+					|| candidate.getCurrentLevel() == held.getCurrentLevel() && candidate.getXp() > held.getXp())) {
+				kept.setValue(candidate);
+			}
+			if (copies == null) copies = new ArrayList<>();
+			copies.add(manipulation);
+		}
+		if (copies == null) return false;
+		copies.forEach(known::remove);
+		return true;
 	}
 
 	private static ManipulationFamilyDefinition family(String baselineId, ManipulationFormDefinition... forms) {

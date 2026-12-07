@@ -555,8 +555,8 @@
   "about": "asking the Mnemonist what forms a strand can take",
   "tone": "curious"
  },
- "hemomancy.dialogue.mnemonist.option.craft.strands.stain": {
-  "about": "asking the Mnemonist what a planted strand does in a stain",
+ "hemomancy.dialogue.mnemonist.option.craft.strands.sympathy": {
+  "about": "asking the Mnemonist why blood they spilled moves on its own",
   "tone": "curious"
  },
  "hemomancy.dialogue.mnemonist.option.guided_chamber": {
@@ -824,15 +824,15 @@
   "tone": "formal"
  },
  "hemomancy.mnemonist.craft.strands.line2": {
-  "about": "the Mnemonist stating that a click with nothing held taps, a click on a gathered or swinging lash cracks it at the first body in sight, and the weapon grip pours nothing: no machine, rite or Will takes from it and it leaves no stain",
+  "about": "the Mnemonist stating that a click with nothing held taps, a click on a gathered or swinging lash cracks it at the first body in sight, and the weapon grip pours nothing: no machine, rite or Will takes from it, though what it cuts still bleeds on the ground",
   "tone": "procedural"
  },
- "hemomancy.mnemonist.craft.strands.stain.line1": {
-  "about": "the Mnemonist explaining a plant sunk in a wet stain runs along it in small eruptions instead of ringing, drying the blood it passes",
+ "hemomancy.mnemonist.craft.strands.sympathy.line1": {
+  "about": "the Mnemonist stating that blood out of a body is dead but still carries the Tempers of what it came from, and the instruction sleeping in it answers a Temperament that leans the same way",
   "tone": "exact"
  },
- "hemomancy.mnemonist.craft.strands.stain.line2": {
-  "about": "the Mnemonist explaining more sunk pulses make the run longer and a creature is struck once per run",
+ "hemomancy.mnemonist.craft.strands.sympathy.line2": {
+  "about": "the Mnemonist stating the steps: from a quarter of a grown Temperament a pool stirs, leaning further it strikes what fights the player within four blocks, it wakes only for its spiller, and blood of only the opposite Temper draws back",
   "tone": "clipped"
  },
  "hemomancy.mnemonist.crude_memories.line1": {

@@ -1,10 +1,8 @@
 package com.vincenthuto.hemomancy.common.world.ground;
 
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock;
-import com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
-import com.vincenthuto.hemomancy.common.world.answer.WorldAnswer;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.GroundMarkBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LivingVeinBlock;
 import com.vincenthuto.hemomancy.common.block.harbinger.ground.LuxTraceBlock;
@@ -31,12 +29,17 @@ import com.vincenthuto.hemomancy.common.tile.harbinger.ground.CatalystFeederBloc
 import com.vincenthuto.hemomancy.common.tile.harbinger.ground.VeinNodeBlockEntity;
 import com.vincenthuto.hemomancy.common.util.PlayerBlockEdits;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodSpills;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -78,16 +81,16 @@ import java.util.OptionalDouble;
 import java.util.UUID;
 
 /**
- * The ground network (core-loop Track 6): stains, gouges and living veins share one look and one set of rules, kept
- * here. Plain Projection lays a stain where nothing else in the chain claimed the blood ({@link #stain}, the chain's
- * last link); Projection into a gouge or vein sends a pulse along its run, lit for a time and given a function by the
- * catalyst in the off hand; Projection into a vein node grows tissue along its gouges; Absorption takes any tier back up
- * ({@link #tryAbsorb}). Lit cells keep their clock in {@link GroundRunSavedData} and do their work on their scheduled
+ * The ground network (core-loop Track 6): gouges and living veins share one look and one set of rules, kept here.
+ * Plain Projection pours a pool where nothing else in the chain claimed the blood ({@link #stain}, the chain's last
+ * link); Projection into a gouge or vein sends a pulse along its run, lit for a time and given a function by the
+ * catalyst in the off hand; Projection into a vein node grows tissue along its gouges; Absorption takes pooled blood and
+ * any mark back up ({@link #tryAbsorb}). Lit cells keep their clock in {@link GroundRunSavedData} and do their work on their scheduled
  * ticks ({@link #tickCell}). Every edit a player causes goes through {@link PlayerBlockEdits}, including a hot run
  * lighting a campfire or candle or burning a furnace beside it ({@link FurnaceHeat#stoke}) and a cold run freezing
  * water, which are edits for the run's owner and happen only while
- * that owner is online, alive and in the run's level; the rest are the marks' own natural changes (ageing, a run going
- * dark, a vein withering).
+ * that owner is online, alive and in the run's level; the rest are the marks' own natural changes (a run going dark, a
+ * vein withering).
  *
  * <p>Per-player pacing is three session maps keyed by UUID, cleared through {@code TransientServerStateEvents}.
  */
@@ -503,124 +506,50 @@ public final class GroundNetwork {
 		}
 	}
 
-	// ── Stains ──
+	// ── Pouring ──
 
 	/**
-	 * The projection chain's last link: blood that nothing else took lands on the struck face as a stain, a few mL a
-	 * face. A wet stain already there takes nothing; a tacky or dry one is wetted again for less.
+	 * The projection chain's last link: blood that nothing else took is poured where it is aimed, a few mL a pour, into
+	 * a pool on whatever surface it struck, as the player's own blood (ground blood, stage 1). It joins a pool of theirs
+	 * already there; a pool at its ceiling takes no more and the blood poured is lost.
 	 */
 	public static double stain(ServerPlayer player, HitResult trace) {
 		if (!(trace instanceof BlockHitResult hit) || trace.getType() != HitResult.Type.BLOCK
 				|| !(player.level() instanceof ServerLevel level)) return 0.0D;
-		Direction side = hit.getDirection();
-		BlockPos cell = hit.getBlockPos().relative(side);
-		Direction face = side.getOpposite();
-		BlockState there = level.getBlockState(cell);
-		BlockState stain;
-		double price;
-		if (there.getBlock() instanceof BloodStainBlock) {
-			if (MultifaceBlock.hasFace(there, face) && there.getValue(BloodStainBlock.AGE) == GroundRunRules.WET) return 0.0D;
-			price = MultifaceBlock.hasFace(there, face) ? GroundRunRules.REWET_ML : GroundRunRules.STAIN_ML;
-			stain = there.setValue(MultifaceBlock.getFaceProperty(face), true).setValue(BloodStainBlock.AGE, GroundRunRules.WET);
-		} else if (there.isAir() && MultifaceBlock.canAttachTo(level, face, hit.getBlockPos(), level.getBlockState(hit.getBlockPos()))) {
-			price = GroundRunRules.STAIN_ML;
-			stain = BlockInit.blood_stain.get().defaultBlockState().setValue(MultifaceBlock.getFaceProperty(face), true);
-		} else {
-			return 0.0D;
-		}
 		if (!due(LAST_STAIN, player, level.getGameTime(), GroundRunRules.STAIN_INTERVAL)
-				|| !BloodAccounting.canPayInFull(player, price, STAIN)) return 0.0D;
-		boolean placed = there.isAir() ? PlayerBlockEdits.place(player, cell, stain) : PlayerBlockEdits.replace(player, cell, stain);
-		if (!placed) return 0.0D;
-		BloodAccounting.pay(player, price, STAIN);
-		WorldAnswer.stainLaid(level, cell, price);
+				|| !BloodAccounting.canPayInFull(player, GroundRunRules.STAIN_ML, STAIN)) return 0.0D;
+		Optional<BloodPool> poured = BloodPools.spill(level, hit.getLocation(), hit.getDirection(), (float) GroundRunRules.STAIN_ML,
+				BloodSpills.tempersOf(player), BuiltInRegistries.ENTITY_TYPE.getKey(player.getType()), player);
+		if (poured.isEmpty()) return 0.0D;
+		BloodAccounting.pay(player, GroundRunRules.STAIN_ML, STAIN);
 		Vec3 at = hit.getLocation();
 		level.sendParticles(HemoParticleData.bloodCell(BLOOD), at.x, at.y, at.z, 3, 0.12D, 0.04D, 0.12D, 0.01D);
-		return price;
-	}
-
-	/**
-	 * The wet stain lying on the face {@code hit} struck, as its cell, or null. A plant strand sunk there runs along the
-	 * stain (core-loop round two P5).
-	 */
-	@Nullable
-	public static BlockPos wetStainAt(Level level, BlockHitResult hit) {
-		Mark mark = markAt(level, hit);
-		return mark != null && isWetStain(level, mark.cell()) ? mark.cell() : null;
-	}
-
-	/** Whether the cell at {@code pos} holds a wet stain. */
-	public static boolean isWetStain(Level level, BlockPos pos) {
-		if (!level.isLoaded(pos)) return false;
-		BlockState state = level.getBlockState(pos);
-		return state.getBlock() instanceof BloodStainBlock && state.getValue(BloodStainBlock.AGE) == GroundRunRules.WET;
-	}
-
-	/**
-	 * A strand's eruption running along a stain spends the stain's wet blood: the cell goes tacky, as {@code player}'s
-	 * edit. Returns whether it did.
-	 */
-	public static boolean spendStain(ServerPlayer player, BlockPos pos) {
-		Level level = player.level();
-		if (!isWetStain(level, pos)) return false;
-		return PlayerBlockEdits.replace(player, pos, level.getBlockState(pos).setValue(BloodStainBlock.AGE, GroundRunRules.TACKY));
-	}
-
-	/** A random tick of a stain: rain or water beside it washes it; otherwise it ages a step, or a dry one wears away. */
-	public static void ageStain(ServerLevel level, BlockPos pos, BlockState state, float roll) {
-		if (washes(level, pos)) {
-			level.removeBlock(pos, false);
-			return;
-		}
-		int next = GroundRunRules.nextStainAge(state.getValue(BloodStainBlock.AGE), roll);
-		if (next < 0) {
-			level.removeBlock(pos, false);
-			// The world's answer (Track 10): in a heavy region the grass under a stain that wore away may stay stained.
-			WorldAnswer.stainFaded(level, pos, state, level.random.nextFloat());
-		}
-		else if (next != state.getValue(BloodStainBlock.AGE)) level.setBlock(pos, state.setValue(BloodStainBlock.AGE, next), Block.UPDATE_CLIENTS);
-	}
-
-	/** Whether rain falls on the cell or water stands beside it. */
-	public static boolean washes(Level level, BlockPos pos) {
-		if (level.isRainingAt(pos)) return true;
-		for (Direction side : Direction.values()) {
-			if (level.getFluidState(pos.relative(side)).is(net.minecraft.tags.FluidTags.WATER)) return true;
-		}
-		return false;
-	}
-
-	/** A stain on the floor under a creature that died or is bleeding hard: not a player's edit, the body's. */
-	public static void leaveStain(ServerLevel level, BlockPos at) {
-		BlockPos floor = at.below();
-		BlockState there = level.getBlockState(at);
-		if (!MultifaceBlock.canAttachTo(level, Direction.DOWN, floor, level.getBlockState(floor)) || washes(level, at)) return;
-		if (there.isAir()) {
-			level.setBlockAndUpdate(at, BlockInit.blood_stain.get().defaultBlockState().setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true));
-		} else if (there.getBlock() instanceof BloodStainBlock) {
-			level.setBlockAndUpdate(at, there.setValue(MultifaceBlock.getFaceProperty(Direction.DOWN), true).setValue(BloodStainBlock.AGE, GroundRunRules.WET));
-		} else {
-			return;
-		}
-		WorldAnswer.stainLaid(level, at, GroundRunRules.STAIN_ML);
+		return GroundRunRules.STAIN_ML;
 	}
 
 	// ── Absorption ──
 
 	/**
-	 * Absorption on a mark takes it back up, one face every few ticks: part of a wet stain returns to the player and an
-	 * older one is cleaned; a gouge or vein is filled in; a Lux trace is put out. False when no mark lies on the face.
+	 * Absorption on the ground takes it back up, a little every few ticks: blood pooled where it is aimed is drawn out of
+	 * the pool, and wet blood returns half of what is drawn to the player (older blood nothing; it never fills Temper); a
+	 * pool woken and turned in place is no longer blood to take, and gives nothing;
+	 * a gouge or vein is filled in; a Lux trace is put out. False when no pool or mark lies on the aimed face.
 	 */
 	public static boolean tryAbsorb(ServerPlayer player, double reach) {
 		if (!(player.level() instanceof ServerLevel level)) return false;
-		// A creature in front of the mark is what the player is drawing from: the living-target pulse takes it.
+		// A creature in front of the ground is what the player is drawing from: the living-target pulse takes it.
 		Optional<VerbTarget> aimed = VerbTargeting.pick(level, player, reach, EnumSet.of(VerbTargetKind.BLOCK, VerbTargetKind.CREATURE));
 		if (aimed.isEmpty() || !(aimed.get() instanceof VerbTarget.Block block)) return false;
 		HitResult trace = block.hit();
+		Optional<BloodPool> pool = BloodPools.at(level, trace.getLocation());
+		if (pool.isPresent()) {
+			if (BloodPools.turned(pool.get(), level.getGameTime())) return true;
+			if (due(LAST_TAKE, player, level.getGameTime(), GroundRunRules.STAIN_INTERVAL)) drawFromPool(player, level, pool.get(), trace);
+			return true;
+		}
 		Mark mark = markAt(level, block.hit());
 		if (mark == null) return false;
 		if (!due(LAST_TAKE, player, level.getGameTime(), GroundRunRules.STAIN_INTERVAL)) return true;
-		double refund = mark.block() instanceof BloodStainBlock ? GroundRunRules.stainRefund(mark.state().getValue(BloodStainBlock.AGE)) : 0.0D;
 		BlockState less = GroundMarkBlock.without(mark.state(), mark.face());
 		boolean taken = less.isAir() ? PlayerBlockEdits.lift(player, mark.cell()) != null
 				: PlayerBlockEdits.replace(player, mark.cell(), less);
@@ -628,17 +557,25 @@ public final class GroundNetwork {
 			refused(player, "message.hemomancy.player_block_edits.refused");
 			return true;
 		}
-		if (mark.block() instanceof BloodStainBlock) WorldAnswer.stainCleaned(level, mark.cell());
+		Vec3 at = trace.getLocation();
+		ParticleColor color = mark.block() instanceof LuxTraceBlock ? new ParticleColor(255, 230, 168)
+				: mark.block() instanceof LivingVeinBlock ? TISSUE : BLOOD;
+		level.sendParticles(HemoParticleData.absorbedBloodCell(color), at.x, at.y, at.z, 4, 0.12D, 0.04D, 0.12D, 0.02D);
+		return true;
+	}
+
+	/** One draw out of a pool: {@link GroundRunRules#STAIN_ML} taken off it, half of it back to the player while wet. */
+	private static void drawFromPool(ServerPlayer player, ServerLevel level, BloodPool pool, HitResult trace) {
+		BloodPoolRules.Age age = pool.age(level.getGameTime());
+		float taken = BloodPools.take(level, pool, (float) GroundRunRules.STAIN_ML, BloodPools.Removal.ABSORBED);
+		double refund = BloodPoolRules.reabsorbed(taken, age);
 		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
 		if (refund > 0.0D && volume.isActive()) {
 			BloodFlowLedger.applyDirectIncome(player, volume, "stain_reabsorb", "blood_source.hemomancy.stain_reabsorb",
 					Category.WORLD, refund, 1);
 		}
 		Vec3 at = trace.getLocation();
-		ParticleColor color = mark.block() instanceof LuxTraceBlock ? new ParticleColor(255, 230, 168)
-				: mark.block() instanceof LivingVeinBlock ? TISSUE : BLOOD;
-		level.sendParticles(HemoParticleData.absorbedBloodCell(color), at.x, at.y, at.z, 4, 0.12D, 0.04D, 0.12D, 0.02D);
-		return true;
+		level.sendParticles(HemoParticleData.absorbedBloodCell(BLOOD), at.x, at.y, at.z, 4, 0.12D, 0.04D, 0.12D, 0.02D);
 	}
 
 	// ── Living veins ──

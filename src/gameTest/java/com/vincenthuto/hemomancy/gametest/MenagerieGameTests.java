@@ -550,28 +550,29 @@ public final class MenagerieGameTests {
 		CapturedPlayer captured = keeper(helper, 3, 1_000.0D);
 		ServerPlayer player = captured.player;
 		clearTemper(player);
-		// A read kind, so the pull gives its whole Temper (an unread kind gives half, CL-12).
-		HemoCapabilityAccess.clinicalBlood(player).recordExamination("minecraft:blaze");
+		// A creeper's blood holds two schools (Ductilis and Flammeus). A read kind, so the pull gives its whole Temper
+		// (an unread kind gives half, CL-12).
+		HemoCapabilityAccess.clinicalBlood(player).recordExamination("minecraft:creeper");
 		SpecimenVatBlockEntity vat = vat(helper, 6, 6, player);
-		keep(helper, vat, EntityType.BLAZE, 100.0D);
+		keep(helper, vat, EntityType.CREEPER, 100.0D);
 		aim(player, feet(helper, 3, 6), Vec3.atCenterOf(vat.getBlockPos()));
 		helper.assertTrue(BlockBloodInteractions.tryAbsorbFromLookedAtBlock(helper.getLevel(), player, 5.5D, 1.0D) > 0.0D,
 				"Absorption on the vat was not taken by it");
 		float flammeus = temper(player, EnumBloodTemper.FLAMMEUS);
-		float lux = temper(player, EnumBloodTemper.LUX);
-		helper.assertTrue(Math.abs(flammeus - 3.0F) < 1.0E-4F && Math.abs(lux - 3.0F) < 1.0E-4F,
-				"one pull at full Vigor gave Flammeus " + flammeus + " and Lux " + lux);
+		float ductilis = temper(player, EnumBloodTemper.DUCTILIS);
+		helper.assertTrue(Math.abs(flammeus - 3.0F) < 1.0E-4F && Math.abs(ductilis - 3.0F) < 1.0E-4F,
+				"one pull at full Vigor gave Flammeus " + flammeus + " and Ductilis " + ductilis);
 		helper.assertTrue(Math.abs(blood(player) - 1_002.0D) < 1.0E-6D, "one pull gave " + (blood(player) - 1_000.0D) + " mL");
 		helper.assertTrue(Math.abs(vat.kept().vigor() - 98.0D) < 1.0E-6D, "one pull cost " + (100.0D - vat.kept().vigor()) + " Vigor");
 		helper.runAtTickTime(12, () -> {
-			// Fully acclimated to blazes: the next pull gives nothing, as a wild blaze would.
-			HemoCapabilityAccess.getPowerGuardrails(player).recordHematicExposure("minecraft:blaze", 1_500.0D,
+			// Fully acclimated to creepers: the next pull gives nothing, as a wild creeper would.
+			HemoCapabilityAccess.getPowerGuardrails(player).recordHematicExposure("minecraft:creeper", 1_500.0D,
 					helper.getLevel().getGameTime());
 			float before = temper(player, EnumBloodTemper.FLAMMEUS);
 			BlockBloodInteractions.tryAbsorbFromLookedAtBlock(helper.getLevel(), player, 5.5D, 1.0D);
 			try {
 				helper.assertTrue(Math.abs(temper(player, EnumBloodTemper.FLAMMEUS) - before) < 1.0E-4F,
-						"an acclimated keeper still drew Temper from a blaze");
+						"an acclimated keeper still drew Temper from a creeper");
 			} finally {
 				captured.close();
 			}
@@ -977,11 +978,11 @@ public final class MenagerieGameTests {
 
 	/**
 	 * A weakened blaze is caught on the Tendon Line, led into a vat, fed by Projection, and drawn
-	 * for Flammeus and Lux twice over a refeed, the keeper paying blood each time; its blood was unread to the keeper
+	 * for Flammeus, its one school, twice over a refeed, the keeper paying blood each time; its blood was unread to the keeper
 	 * until examined; left unfed, it dies.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 200)
-	public static void aBlazeLedHomeFeedsFlammeusAndLuxUntilNeglectKillsIt(GameTestHelper helper) {
+	public static void aBlazeLedHomeFeedsFlammeusUntilNeglectKillsIt(GameTestHelper helper) {
 		clear(helper);
 		Blaze blaze = helper.spawn(EntityType.BLAZE, new BlockPos(6, 1, 4));
 		blaze.setNoAi(true);
@@ -1013,15 +1014,15 @@ public final class MenagerieGameTests {
 			draw(helper, vat, player);
 			first[0] = temper(player, EnumBloodTemper.FLAMMEUS);
 			first[1] = temper(player, EnumBloodTemper.LUX);
-			helper.assertTrue(first[0] > 0.0F && first[1] > 0.0F, "three pulls gave Flammeus " + first[0] + " and Lux " + first[1]);
-			helper.assertTrue(temper(player, EnumBloodTemper.ANIMUS) == 0.0F, "the blaze gave a school it does not have");
+			helper.assertTrue(first[0] > 0.0F, "three pulls gave Flammeus " + first[0]);
+			helper.assertTrue(first[1] == 0.0F && temper(player, EnumBloodTemper.ANIMUS) == 0.0F,
+					"the blaze gave a school it does not have (Lux " + first[1] + ")");
 			feed(helper, vat, player);
 		});
 		helper.runAtTickTime(110, () -> draw(helper, vat, player));
 		helper.runAtTickTime(120, () -> {
 			draw(helper, vat, player);
-			helper.assertTrue(temper(player, EnumBloodTemper.FLAMMEUS) > first[0]
-					&& temper(player, EnumBloodTemper.LUX) > first[1], "the refed blaze gave nothing more");
+			helper.assertTrue(temper(player, EnumBloodTemper.FLAMMEUS) > first[0], "the refed blaze gave nothing more");
 			// Neglect: an hour and a half untended and unfed.
 			vat.buffer().setBloodVolume(0.0D);
 			vat.kept().setVigor(vat.kept().vigor(), helper.getLevel().getGameTime() - 130_000L);

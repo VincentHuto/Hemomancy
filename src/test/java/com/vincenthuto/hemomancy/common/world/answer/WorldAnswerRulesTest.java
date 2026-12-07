@@ -109,8 +109,9 @@ class WorldAnswerRulesTest {
 	void willsAndScavengersReadThePressure() {
 		assertEquals(1.0D, WorldAnswerRules.willMultiplier(0.0D));
 		assertEquals(3.0D, WorldAnswerRules.willMultiplier(1.0D));
-		assertEquals(0.0D, WorldAnswerRules.scavengerChance(2, WorldAnswerRules.SEETHING), "a stain or two draws nothing");
-		assertTrue(WorldAnswerRules.scavengerChance(3, WorldAnswerRules.HEAVY) > WorldAnswerRules.scavengerChance(3, WorldAnswerRules.STILL));
+		assertEquals(0.0D, WorldAnswerRules.scavengerChance(11.9D, WorldAnswerRules.SEETHING), "under 12 mL of wet blood draws nothing");
+		assertTrue(WorldAnswerRules.scavengerChance(12.0D, WorldAnswerRules.STILL) > 0.0D, "12 mL of wet blood draws a scavenger");
+		assertTrue(WorldAnswerRules.scavengerChance(12.0D, WorldAnswerRules.HEAVY) > WorldAnswerRules.scavengerChance(12.0D, WorldAnswerRules.STILL));
 		assertFalse(WorldAnswerRules.poolDrawsHunter(0.5D, true, WorldAnswerRules.SEETHING), "a weak pool draws no hunter");
 		assertFalse(WorldAnswerRules.poolDrawsHunter(1.0D, false, WorldAnswerRules.STIRRING), "by day in a quiet region");
 		assertTrue(WorldAnswerRules.poolDrawsHunter(1.0D, true, WorldAnswerRules.STILL));

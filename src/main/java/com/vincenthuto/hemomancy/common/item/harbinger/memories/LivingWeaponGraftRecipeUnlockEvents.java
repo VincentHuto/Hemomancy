@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.memories;
 
+import com.vincenthuto.hemomancy.common.damage.HemoDamageTypes;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.IBloodVolume;
@@ -20,7 +21,8 @@ public final class LivingWeaponGraftRecipeUnlockEvents {
 
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event) {
-		if (!(event.getSource().getEntity() instanceof ServerPlayer player) || !isLivingArsenalKill(player)) {
+		if (!(event.getSource().getEntity() instanceof ServerPlayer player) || !HemoDamageTypes.paysAttacker(event.getSource())
+				|| !isLivingArsenalKill(player)) {
 			return;
 		}
 		LivingEntity victim = event.getEntity();

@@ -10,7 +10,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -95,29 +94,12 @@ public final class HeldWeaponPose {
         if (!openGrip) {
             if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == event.getHand()
                     && event.getItemStack().getUseAnimation() == UseAnim.BOW)
-                applyBowDrawTransform(poses, player, arm, event.getItemStack(), event.getEquipProgress(), event.getPartialTick());
+                com.vincenthuto.hemomancy.client.player.StaffHoldPose.bowDraw(poses, player, arm, event.getItemStack(), event.getEquipProgress(), event.getPartialTick());
             else
                 LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, event.getEquipProgress(), event.getSwingProgress());
         }
         POSES.put(new Key(player.getUUID(), arm), new Posed(new Matrix4f(poses.last().pose()), true, System.nanoTime()));
         poses.popPose();
-    }
-
-    /** Vanilla's first-person bow draw (ItemInHandRenderer), which a drawn staff channelling its utility is held with. */
-    private static void applyBowDrawTransform(PoseStack poses, Player player, HumanoidArm arm, ItemStack stack,
-            float equipProgress, float partial) {
-        float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
-        poses.translate(side * 0.56F, -0.52F + equipProgress * -0.6F, -0.72F);
-        poses.translate(side * -0.2785682F, 0.18344387F, 0.15731531F);
-        poses.mulPose(Axis.XP.rotationDegrees(-13.935F));
-        poses.mulPose(Axis.YP.rotationDegrees(side * 35.3F));
-        poses.mulPose(Axis.ZP.rotationDegrees(side * -9.785F));
-        float held = stack.getUseDuration(player) - (player.getUseItemRemainingTicks() - partial + 1.0F);
-        float draw = Math.min(1.0F, (held / 20.0F * (held / 20.0F) + held / 20.0F * 2.0F) / 3.0F);
-        if (draw > 0.1F) poses.translate(0.0F, Mth.sin((held - 0.1F) * 1.3F) * (draw - 0.1F) * 0.004F, 0.0F);
-        poses.translate(0.0F, 0.0F, draw * 0.04F);
-        poses.scale(1.0F, 1.0F, 1.0F + draw * 0.2F);
-        poses.mulPose(Axis.YN.rotationDegrees(side * 45.0F));
     }
 
     /**

@@ -213,7 +213,7 @@ public final class LiberDiscoveryEvents {
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_MOON_BROUGHT_ON, LiberEntryDefinitions.BLOOD_MOONS);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_CARRION_DRAWN, LiberEntryDefinitions.SECOND_SCULPTINGS);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_TWIN_STRAND, LiberEntryDefinitions.SECOND_STRANDS);
-		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_STAIN_RUN, LiberEntryDefinitions.SECOND_STRANDS);
+		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_STAIN_RUN, LiberEntryDefinitions.GROUND_BLOOD);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_BOUND_AND_BRANDED, LiberEntryDefinitions.BLOOD_BINDING);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_FIELD_OF_DARK, LiberEntryDefinitions.GROUND_SCULPTINGS);
 		BookEntryRegistry.registerAdvancementUnlock(HarbingerAdvancementGranter.ADV_CARRIED_CROSSING, LiberEntryDefinitions.LIVING_VEINS_AND_BASINS);

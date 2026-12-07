@@ -285,8 +285,7 @@
   },
   "minecraft:blaze": {
     "tempers": [
-      "flammeus",
-      "lux"
+      "flammeus"
     ],
     "properties": [
       "hemomancy:blood_properties/flying",
@@ -622,7 +621,7 @@
   "minecraft:shulker": {
     "tempers": [
       "ferric",
-      "lux"
+      "tenebris"
     ],
     "properties": [
       "hemomancy:blood_properties/ender"
@@ -639,6 +638,7 @@
   },
   "minecraft:skeleton": {
     "tempers": [
+      "animus",
       "mortem"
     ],
     "properties": [
@@ -758,7 +758,6 @@
   },
   "minecraft:wither": {
     "tempers": [
-      "flammeus",
       "mortem",
       "tenebris"
     ],
@@ -768,7 +767,8 @@
   },
   "minecraft:wither_skeleton": {
     "tempers": [
-      "mortem"
+      "mortem",
+      "tenebris"
     ],
     "properties": [
       "hemomancy:blood_properties/nether_native",

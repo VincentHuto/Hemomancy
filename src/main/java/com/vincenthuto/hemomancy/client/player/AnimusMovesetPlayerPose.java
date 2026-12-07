@@ -2,7 +2,6 @@ package com.vincenthuto.hemomancy.client.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.event.LivingStaffMorphClientEvents;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.common.entity.manipulation.HematicSlabEntity;
 import com.vincenthuto.hemomancy.common.entity.manipulation.HematicTideEntity;
@@ -131,7 +130,7 @@ public final class AnimusMovesetPlayerPose {
 		Claim claim = found.get();
 		float w = (float) claim.weight();
 		float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
-		LivingStaffMorphClientEvents.applyHeldItemTransform(poses, arm, equipProgress, swingProgress);
+		StaffHoldPose.base(poses, player, arm, stack, partial, equipProgress, swingProgress, w);
 		switch (claim.move()) {
 			case TIDE_GATHER -> {
 				poses.translate(side * -0.08F * w, -0.18F * w, -0.05F * w);

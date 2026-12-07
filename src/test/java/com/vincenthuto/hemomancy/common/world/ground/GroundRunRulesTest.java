@@ -84,18 +84,6 @@ class GroundRunRulesTest {
 	}
 
 	@Test
-	void aStainAgesWetTackyDryThenGoes() {
-		assertEquals(GroundRunRules.TACKY, GroundRunRules.nextStainAge(GroundRunRules.WET, 0.1F));
-		assertEquals(GroundRunRules.WET, GroundRunRules.nextStainAge(GroundRunRules.WET, 0.9F));
-		assertEquals(GroundRunRules.DRY, GroundRunRules.nextStainAge(GroundRunRules.TACKY, 0.1F));
-		assertEquals(-1, GroundRunRules.nextStainAge(GroundRunRules.DRY, 0.1F), "a dry stain wears away");
-		assertEquals(GroundRunRules.DRY, GroundRunRules.nextStainAge(GroundRunRules.DRY, 0.9F));
-		assertEquals(GroundRunRules.STAIN_REFUND_ML, GroundRunRules.stainRefund(GroundRunRules.WET));
-		assertEquals(0.0D, GroundRunRules.stainRefund(GroundRunRules.TACKY), "a tacky stain gives nothing back");
-		assertTrue(GroundRunRules.STAIN_REFUND_ML < GroundRunRules.STAIN_ML, "taking a stain up never pays more than it cost");
-	}
-
-	@Test
 	void veinLengthGrowsWithDegree() {
 		assertEquals(0, GroundRunRules.veinAllowance(2), "no veins before the Third Degree");
 		int last = 0;

@@ -137,6 +137,23 @@ public static com.vincenthuto.hemomancy.common.world.farm.FedGroundStamps getFed
     return chunk.getData(HemoAttachmentTypes.FED_GROUND);
 }
 
+/** A chunk's blood pools (ground blood), or null when none was ever laid in it: reading adds nothing. Both sides. */
+@javax.annotation.Nullable
+public static com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk findBloodPools(net.minecraft.world.level.chunk.LevelChunk chunk) {
+    return chunk.hasData(HemoAttachmentTypes.BLOOD_POOLS) ? chunk.getData(HemoAttachmentTypes.BLOOD_POOLS) : null;
+}
+
+/** A chunk's blood pools, made on first write; the caller marks the chunk unsaved and syncs it. */
+public static com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolChunk getBloodPools(net.minecraft.world.level.chunk.LevelChunk chunk) {
+    return chunk.getData(HemoAttachmentTypes.BLOOD_POOLS);
+}
+
+/** Saves and sends a chunk's blood pools after a change: marked unsaved, then synced to the clients watching it. */
+public static void markBloodPoolsChanged(net.minecraft.world.level.chunk.LevelChunk chunk) {
+    chunk.setUnsaved(true);
+    chunk.syncData(HemoAttachmentTypes.BLOOD_POOLS);
+}
+
 /** A chunk's scab spike placers (CQ-3), or null when nobody placed one in it: reading adds nothing. */
 @javax.annotation.Nullable
 public static com.vincenthuto.hemomancy.common.world.farm.ScabSpikePlacers findScabSpikePlacers(net.minecraft.world.level.chunk.LevelChunk chunk) {

@@ -45,6 +45,24 @@ final class ManipulationMotes {
         if(FlareGlintGeometry.handles(form) || SpecularPaneGeometry.handles(form))return;
         // Impacts author their own fray; expiry must not rain the default blood motes for every school.
         if(CastImpactGeometry.handles(form))return;
+        // A pool's recoil is a quiet look on its surface and sheds nothing (ground blood, stage 2).
+        if(BloodRecoilGeometry.handles(form))return;
+        // Flammeus's woken flame, spurts and napalm author their own embers and smoke (ground blood, stage 2).
+        if(WokenFlameGeometry.handles(form) || FlameSpurtGeometry.handles(form) || NapalmGeometry.handles(form))return;
+        // Animus's woken beat, tendons, hearts and ruptures author their own drops and haze (ground blood, stage 3).
+        if(WokenPulseGeometry.handles(form) || WokenTendonGeometry.handles(form) || CrawlingHeartGeometry.handles(form))return;
+        // Ferric's woken filings, snaps, clashes, plates and crushes throw their own iron and blood (ground blood, stage 3).
+        if(LodestoneBedGeometry.handles(form) || FilingSnapGeometry.handles(form) || ClosingPlatesGeometry.handles(form))return;
+        // Mortem's woken rot, mold, reopenings, fruiting bodies and seedings shed their own spores (ground blood, stage 3).
+        if(RotBedGeometry.handles(form) || MoldMantleGeometry.handles(form) || FruitingBodyGeometry.handles(form))return;
+        // Congeatio's woken glaze, climbing frost and frost front shed their own flakes and cold (ground blood, stage 3).
+        if(GlazeGeometry.handles(form) || FrostClimbGeometry.handles(form) || FrostFrontGeometry.handles(form))return;
+        // Ductilis's woken net, shocks, arcs and impulses throw their own sparks (ground blood, stage 3).
+        if(LiveNetGeometry.handles(form) || NerveArcGeometry.handles(form) || WokenImpulseGeometry.handles(form))return;
+        // Lux's woken lens, prism sweep, eye and answers throw their own light (ground blood, stage 3).
+        if(LensPoolGeometry.handles(form) || PrismSweepGeometry.handles(form) || FacetedEyeGeometry.handles(form))return;
+        // Tenebris's woken shade, field and shadows shed their own ink and shade (ground blood, stage 3).
+        if(ShadePoolGeometry.handles(form) || ShadeFieldGeometry.handles(form) || EyeShadowGeometry.handles(form))return;
         if(UmbralTearGeometry.handles(form))return;
         // The shade step authors its own fray (blood moveset, stage 3); the slip is body-anchored, caught below.
         if(ShadeStepGeometry.handles(form))return;

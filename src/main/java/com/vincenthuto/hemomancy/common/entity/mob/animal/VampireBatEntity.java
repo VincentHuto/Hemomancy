@@ -2,6 +2,11 @@ package com.vincenthuto.hemomancy.common.entity.mob.animal;
 
 import net.minecraft.sounds.SoundEvents;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
+import com.vincenthuto.hemomancy.common.world.answer.WorldAnswer;
+import com.vincenthuto.hemomancy.common.world.answer.WorldAnswerRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
+import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPools;
 import com.vincenthuto.hutoslib.client.particle.util.ParticleColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +28,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.UUID;
 
@@ -41,9 +47,9 @@ public final class VampireBatEntity extends Bat {
 	private static final ParticleColor BITE_BLOOD = new ParticleColor(170, 14, 24);
 	/** Client only: ticks left of the jaw snapping shut on a bite. */
 	private int biteTicks;
-	/** Server only: the wet stain this bat has scented and is flying to drink (core-loop Track 10), or null. */
-	private BlockPos scent;
-	/** How far a bat scents a wet stain, and how often it looks. */
+	/** Server only: the wet pool this bat has scented and is flying to drink from (core-loop Track 10), or null. */
+	private BloodPool scent;
+	/** How far a bat scents a wet pool, and how often it looks. */
 	private static final int SCENT_RADIUS = 10;
 	private static final int SCENT_CHECK_TICKS = 20;
 	/**
@@ -206,29 +212,23 @@ public final class VampireBatEntity extends Bat {
 	}
 
 	/**
-	 * With no bleeding prey near, a bat follows the scent of a wet blood stain and drinks it up, the world cleaning
-	 * what a Harbinger left (core-loop Track 10). Returns whether it is scavenging this tick.
+	 * With no bleeding prey near, a bat follows the scent of the nearest wet pool and drinks from it a sip at a time, the
+	 * world cleaning what a Harbinger left (core-loop Track 10). Returns whether it is scavenging this tick.
 	 */
 	private boolean scavenge() {
 		if (!(level() instanceof ServerLevel server)) return false;
-		if (scent != null && !isWetStain(server, scent)) scent = null;
+		if (scent != null) scent = stillWet(server, scent);
 		if (scent == null && (tickCount + getId()) % SCENT_CHECK_TICKS == 0) {
-			scent = com.vincenthuto.hemomancy.common.world.answer.WorldAnswer.wetStains(server, blockPosition(), SCENT_RADIUS)
-					.stream().min(Comparator.comparingDouble(pos -> pos.distToCenterSqr(position()))).orElse(null);
+			scent = WorldAnswer.wetPools(server, position(), SCENT_RADIUS).stream()
+					.min(Comparator.comparingDouble(pool -> pool.anchor().distanceToSqr(position()))).orElse(null);
 		}
 		if (scent == null) return false;
 		setResting(false);
-		Vec3 target = Vec3.atCenterOf(scent);
+		Vec3 target = scent.anchor().relative(scent.facing(), 0.3D);
 		Vec3 delta = target.subtract(position());
 		if (delta.lengthSqr() < 1.2D) {
-			// The bat drinks the whole cell: every face of it comes off the count.
-			var drunk = server.getBlockState(scent);
-			server.removeBlock(scent, false);
-			for (net.minecraft.core.Direction face : net.minecraft.core.Direction.values()) {
-				if (net.minecraft.world.level.block.MultifaceBlock.hasFace(drunk, face)) {
-					com.vincenthuto.hemomancy.common.world.answer.WorldAnswer.stainCleaned(server, scent);
-				}
-			}
+			// A sip: the blood drunk comes off the spilled count.
+			BloodPools.take(server, scent, WorldAnswerRules.SCAVENGER_SIP_ML, BloodPools.Removal.DRUNK);
 			server.broadcastEntityEvent(this, BITE_EVENT);
 			playSound(SoundEvents.BAT_AMBIENT, 0.35F, 1.4F);
 			scent = null;
@@ -242,11 +242,14 @@ public final class VampireBatEntity extends Bat {
 		return true;
 	}
 
-	private static boolean isWetStain(ServerLevel level, BlockPos pos) {
-		var state = level.getBlockState(pos);
-		return state.getBlock() instanceof com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock
-				&& state.getValue(com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock.AGE)
-				== com.vincenthuto.hemomancy.common.world.ground.GroundRunRules.WET;
+	/** {@code pool} as it lies now, or null once it is gone or no longer wet. */
+	@Nullable
+	private static BloodPool stillWet(ServerLevel level, BloodPool pool) {
+		long now = level.getGameTime();
+		for (BloodPool found : BloodPools.near(level, pool.anchor(), 0.01D)) {
+			if (found.id() == pool.id()) return found.age(now) == BloodPoolRules.Age.WET ? found : null;
+		}
+		return null;
 	}
 
 	/** While a scent leads it, the bat neither wanders to the vanilla bat's random points nor roosts. */
@@ -256,9 +259,10 @@ public final class VampireBatEntity extends Bat {
 		super.customServerAiStep();
 	}
 
-	/** The stain this bat is flying to drink, or null (tests). */
+	/** The open cell over the pool this bat is flying to drink from, or null (tests). */
+	@Nullable
 	public BlockPos scent() {
-		return scent;
+		return scent == null ? null : WorldAnswer.poolCell(scent);
 	}
 
 	private LivingEntity aggregateOwner() {

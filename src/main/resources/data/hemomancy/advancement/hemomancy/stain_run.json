@@ -2,7 +2,7 @@
   "display": {
     "icon": {
       "count": 1,
-      "id": "hemomancy:memory_ferric_spikes"
+      "id": "hemomancy:sanguine_blob"
     },
     "title": {
       "translate": "advancements.hemomancy.stain_run.title"
@@ -14,7 +14,7 @@
     "show_toast": true,
     "announce_to_chat": false
   },
-  "parent": "hemomancy:hemomancy/first_crack",
+  "parent": "hemomancy:hemomancy/carried",
   "criteria": {
     "grant": {
       "trigger": "minecraft:impossible"

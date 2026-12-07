@@ -970,11 +970,6 @@ public class BlockInit {
 					.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(2.0f, 6.0f).noOcclusion()
 					.sound(SoundType.STONE)));
 	// ── The ground network (core-loop Track 6) ──
-	/** Tier 1: blood lying on a face, wet to tacky to dry to gone. No item; plain Projection lays it. */
-	public static final DeferredHolder<Block, Block> blood_stain = MODELEDBLOCKS.register("blood_stain",
-			() -> new com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodStainBlock(BlockBehaviour.Properties.of()
-					.mapColor(MapColor.COLOR_RED).noCollission().instabreak().noLootTable().noOcclusion().randomTicks()
-					.sound(SoundType.SLIME_BLOCK).replaceable().pushReaction(PushReaction.DESTROY)));
 	/** Tier 2: a trench cut into a face, dormant until blood pulses along its run. No item; a Sculpting cuts it. */
 	public static final DeferredHolder<Block, Block> blood_gouge = MODELEDBLOCKS.register("blood_gouge",
 			() -> new com.vincenthuto.hemomancy.common.block.harbinger.ground.BloodGougeBlock(BlockBehaviour.Properties.of()
@@ -1551,7 +1546,7 @@ public class BlockInit {
 			"somnolent_seat_filler", "abocipher_emitter", "qliphoth_bloom",
 			"escharian_overgrowth", "escharian_overgrowth_rim", "brood_tumor", "dormant_ganglion", "cap_bridge", "fruiting_body_cache", "ward_anchor", "ring_door", "recollection_cyst",
 			"witness_devotee", "warden_bloom",
-			"blood_stain", "blood_gouge", "living_vein", "lux_trace", "stained_sod");
+			"blood_gouge", "living_vein", "lux_trace", "stained_sod");
 	/** The legacy Dictation Table keeps its item and recipe but leaves the tab (F-22). */
 	private static final Set<String> HIDDEN_BLOCK_ITEMS = Set.of("active_befouling_ash_trail",
 			"active_smouldering_ash_trail", "engram_block", "dictation_table");
