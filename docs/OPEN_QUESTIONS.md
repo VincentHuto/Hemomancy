@@ -1,6 +1,6 @@
 # Open questions and remaining work
 
-Date: 2026-12-07. This is the one list. Every other list of open questions has been folded into it and archived
+Date: 2026-12-10. This is the one list. Every other list of open questions has been folded into it and archived
 (see [Where the old lists went](#6-where-the-old-lists-went)). Topic docs carry rulings and point here.
 
 It was rebuilt on 2026-11-14 from your 520 sheet answers and the overnight build, then cut down on 2026-11-16 after
@@ -54,6 +54,9 @@ in [GROUND_BLOOD.md](GROUND_BLOOD.md)) and GB-17 (the whole system's balance); G
 builders called weak. Every section count was recounted from the rows.
 On 2026-12-07 you said you had played every weapon art and every Temper's moveset and accepted them as built, numbers
 included: the 122 moveset play rows, WA-7, WA-8 and the questions BM-1, BM-124, WA-10 and WA-11 are closed and recorded.
+On 2026-12-10 the temperament infusion design was written from your idea (the infusion chair, cannulas, Crimson Doe
+vellum and ticks as blood carriers, the vat line): [superpowers/specs/2026-12-10-temperament-infusion-design.md](superpowers/specs/2026-12-10-temperament-infusion-design.md).
+It is not built. Its four questions are TI-1 to TI-4 in section 1.2 and its build is TI-5.
 
 
 ## Start here
@@ -72,9 +75,9 @@ unplayed is ground blood: free pools and blood that wakes for the Harbinger who 
 
 | Section | Rows | What you do |
 | --- | --- | --- |
-| [1. Needs your answer](#1-needs-your-answer) | 5 | Write in "Your answer". "ok" accepts the recommendation. |
+| [1. Needs your answer](#1-needs-your-answer) | 9 | Write in "Your answer". "ok" accepts the recommendation. |
 | [2. Will be done unless you object](#2-will-be-done-unless-you-object) | 6 | Nothing, unless you disagree with a row. |
-| [3. Remaining work](#3-remaining-work) | 40 (13 ready now) | Pick what to build next. |
+| [3. Remaining work](#3-remaining-work) | 41 (13 ready now) | Pick what to build next. |
 | [4. Play and tune](#4-play-and-tune) | 239 | Play, watch, read, tune. |
 | [5. Parked](#5-parked) | 38 | Nothing. |
 
@@ -163,7 +166,7 @@ and the Mana and Artifice jar pin closed; BM-155 built).
 
 ## 1. Needs your answer
 
-5 rows. You answered all 102 rows on 2026-11-14. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
+9 rows. You answered all 102 rows on 2026-11-14. TI-1 to TI-4 come from the temperament infusion design of 2026-12-10. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
 one line under "Rulings that bind" in its topic doc. What is left: one new question the build raised, one from the school-state design of
 2026-11-22 one the blood moveset's build raised (BM-1; BM-2 was built as recommended, and BM-3, Quick Caster's question, went with the pins on 2026-11-27) and one note from its closing review (BM-124, three forms that are number tiers). BM-4, BM-61, BM-89 and BM-90 were built to their
 recommendations by the closing pass on 2026-11-26 and wait in section 4 as builder's calls (BM-117 to BM-122). NQ-10-5 (the PT-85 investigation: only successors are summoned) and NQ-10-1 (no blood font, the D1 proof
@@ -184,6 +187,10 @@ None left: CQ-45 (Along the Red) was closed when ground blood's stage 2 was buil
 | SS-14 | The three Blood Lust set passives of the school-state design (all three are built under the names in option A) need player-facing names. "The Phantasmal reaction" already means Distorted Presence, so Phantasmal's needs its own. | A: Gorge (Edacious), Antithesis (Phantasmal), Ashen Wards (Sheolic). B: your names. | A. They are working names in lang keys and cost one line each to change. | Nothing waits on it; the build uses A until you say otherwise. | |
 | WA-1 | The People's Steeple is creative-only (2026-11-30). How is it won, and who may wield it at full strength? Anyone can now, as with the other Unstained weapons, and a Harbinger may still cast while holding it. | A: a Clarity-path reward (late purity stage), Unstained only. B: a world find anyone can wield, purity scaling its damage. C: as A, and a Harbinger may hold it but not wreathe it. | A, decided with the story you are drafting | the acquisition build | |
 | WA-2 | The Steeple's flame costs nothing yet. Should wreathing it spend something? | A: nothing (the 40-tick channel is the cost). B: a measure of White Humor from the reservoir. C: a Pale Humor Flask's coating. | B, if the White Humor reservoir is meant to fuel Unstained acts | the flame's price | |
+| TI-1 | Temperament infusion ([spec](superpowers/specs/2026-12-10-temperament-infusion-design.md)): may an infusion take its points from a Temper the player chooses (the Exchange Cannula), or only from every non-donor Temper in proportion? Choosing lets a player shed a Temper they do not want, which is Molting's job. | A: proportional only, no Exchange Cannula. B: the Exchange Cannula at D5, 50% lost instead of 30%. C: the Exchange Cannula at D3 with the others. | B. Late and expensive keeps Molting the reshape and still lets a D5 player fix a stray Temper. | the Exchange Cannula | |
+| TI-2 | How many points of grown alignment may infusions take a day (24,000 ticks)? A cast gives 0.5 and a kill 1 times its class amount, and Molting reshapes the whole total. | A: 3 a day. B: 5 a day. C: a tenth of the player's grown total a day. | B. A full day's budget is a 50-second drip, enough to correct a lean in a week, never to rebuild one. | the budget in `InfusionRules` | |
+| TI-3 | What share of the points an infusion takes is lost? Molting loses 10%. | A: 20%. B: 30%. C: 50%. | B. It keeps small corrections worth doing and big reshapes cheaper by Molting. | the loss in `InfusionRules` | |
+| TI-4 | Does sleep play any part in an infusion? | A: none: a waking drip, then 5 minutes Assimilating (no natural blood regeneration, no coction). B: as A, and sleeping through the night while Assimilating gives back half the lost share. C: the drip runs only while asleep in the chair. | A. Sleep skips the night, is shared in multiplayer, and a chair you sleep in is the Somnolent Seat's. | the settling rule | |
 
 ---
 
@@ -223,7 +230,7 @@ task is built. If you disagree with one, write what you want in its last column 
 
 ## 3. Remaining work
 
-40 rows: 13 can be built today, 27 wait on an answer, another task, a play or listening session, or a hold you
+41 rows: 13 can be built today, 28 wait on an answer, another task, a play or listening session, or a hold you
 placed, or are only a watch. Build 2 (2026-11-14 to 2026-11-16, 37 packages, [owner_answers/BUILD_LOG_2.md](owner_answers/BUILD_LOG_2.md))
 built the rest. "Ready" means nothing open touches the row.
 
@@ -251,6 +258,7 @@ built the rest. "Ready" means nothing open touches the row.
 | Architecture, tests and housekeeping | 2 | 0 | 2 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
 | Weapon arts | 1 | 0 | 1 | WA-5 waits on your designs for each weapon's guard and movement |
 | Humoral doctrine | 3 | 0 | 3 | the spec `superpowers/specs/2026-12-01-humoral-constitution-design.md` (project 1 of 4, built 2026-12-01) |
+| Temperament infusion | 1 | 0 | 1 | the spec `superpowers/specs/2026-12-10-temperament-infusion-design.md` (not built) |
 | School states and the Blood Lust sets | 0 | 0 | 0 | all built 2026-11-24, recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md); the discussion is [archived](archive/plans/Hemomancy-which-reading-states-on-targets-player-s-own-discussion-2026-11-22-172321.md) |
 
 ### Verbs, strand skills and cleats
@@ -355,6 +363,12 @@ built the rest. "Ready" means nothing open touches the row.
 | HD-2 | The doctrine text beyond the first lesson: the eight school pages of the Liber and `LORE_REFERENCE` written to their humor, and the other speakers' lines. | M | waits on your read of the built page and lessons |
 | HD-3 | School reframes: each school's look and descriptions pulled toward its humor (Lux as luminous secretion, Tenebris as ink rather than void, Ferric beyond iron, Ductilis as nerve). | L | waits on your design pass |
 | HD-4 | New content: Osseous Bloom to Ferric (check its school states and progression first), and the eight adjacent-school reactions (Hyperaemia, Perfusion, Insulation, Torpor, Adipocere, Mummification, Calcination, Effervescence) through `SchoolReactionRules`. Lux's missing Magister stays D-26. | L | waits on your designs |
+
+### Temperament infusion
+
+| Task | What is left | Size | State |
+| --- | --- | --- | --- |
+| TI-5 | Build temperament infusion as the spec describes: the infusion chair and drip stand (a D3 Working craft), the Titration and Anastomotic Cannulas (and the Exchange Cannula if TI-1 allows it), the Vellum Infusion Sac, the vat-bred Engorged Tick, the vat line, Crimson Doe hide and Crimson Vellum, `InfusionRules` and `InfusionService`, the Liber page, the Alchemist's lesson, the core-loop first and the `infusion_validation` GameTests. | L | waits on your approval of the spec and on TI-1 to TI-4 |
 
 ### Architecture, tests and housekeeping
 
