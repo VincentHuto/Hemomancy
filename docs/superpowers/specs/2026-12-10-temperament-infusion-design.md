@@ -1,8 +1,8 @@
 # Temperament infusion: the infusion chair, cannulas and the vat line (design)
 
-2026-12-10. Status: proposed, not approved, not built. Four questions wait on the owner in
-[OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md) (TI-1 to TI-4); the build is the remaining-work row TI-5. Every number
-below is a starting value for the builder, not a ruling.
+2026-12-10. Status: not built. The owner answered its four questions on 2026-12-11 (see "Rulings that bind" below);
+the build is the remaining-work row TI-5 in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md). The ruled numbers are the
+budget, the loss and the Exchange Cannula's degree and loss; every other number is a starting value for the builder.
 
 ## Why
 
@@ -59,7 +59,7 @@ An infusion moves points of grown alignment from the player's other Tempers to t
   share each, exactly as a kill reads it. A kind with no profiled Tempers cannot be infused from.
 - **The source.** The points come out of every grown Temper not in the donor's profile, in proportion to how much each
   holds (negative alignment counts as 0). If nothing outside the donor's Tempers is grown, nothing moves and the chair
-  says so. Choosing the source Temper is the Exchange Cannula's work, if TI-1 allows it.
+  says so. Choosing the source Temper is the Exchange Cannula's work (D5, TI-1).
 - **The loss.** Of the points taken, 70% land on the donor's Tempers; 30% are lost (TI-3). Molting loses 10%, so a
   large reshape is always cheaper by Molting, and an infusion is for small corrections.
 - **The budget.** At most 5 points can be taken a day (24,000 ticks of game time), refilling continuously up to 5
@@ -80,7 +80,7 @@ ticks (5 minutes), a mob effect: their blood does not regenerate naturally and t
 refill to the Eukrasia floor). They can do anything else. Another infusion can start only once Assimilating ends.
 Death ends it. This is the time cost; the drip itself stays short.
 
-Whether sleep plays any part is TI-4. The recommendation is no.
+Sleep plays no part (TI-4).
 
 ### The infusion chair and stand
 
@@ -101,7 +101,7 @@ Three, each a different job, fitted to the stand:
 | --- | --- | --- |
 | **Titration Cannula** | D3 | The ordinary infusion described above. Needed for any infusion. |
 | **Anastomotic Cannula** | D4 | Runs a line from the stand to a Specimen Vat (below). |
-| **Exchange Cannula** | D5, only if TI-1 allows | The player chooses the one Temper the points come out of; 50% lost instead of 30%. |
+| **Exchange Cannula** | D5 (TI-1) | The player chooses the one Temper the points come out of; 50% lost instead of 30%. |
 
 The name "Titration" was last used by the retired Titration Bandolier; nothing current uses it.
 
@@ -160,6 +160,17 @@ The name "Titration" was last used by the retired Titration Bandolier; nothing c
 - Tests: `InfusionRulesTest` (the shift, the loss, the budget, the source, scars untouched), and an
   `infusion_validation` GameTest suite with a real player in the chair.
 
+## Rulings that bind
+
+Answered by the owner on 2026-12-11; each took the recommended option.
+
+- **TI-1 (B):** an infusion may take its points from one Temper the player chooses, through the Exchange Cannula, from
+  Degree 5, losing 50% of them instead of 30%. Without it the points come from every non-donor Temper in proportion.
+- **TI-2 (B):** infusions take at most 5 points of grown alignment a day (24,000 ticks).
+- **TI-3 (B):** 30% of the points an infusion takes are lost; 70% land on the donor's Tempers.
+- **TI-4 (A):** sleep plays no part. The drip runs awake, then the player is Assimilating for 5 minutes (no natural
+  blood regeneration, no coction).
+
 ## Open questions
 
-TI-1 to TI-4 in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md), section 1.2.
+None open. Remaining work is TI-5 in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md), section 3.
