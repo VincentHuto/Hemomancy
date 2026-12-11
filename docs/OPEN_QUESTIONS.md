@@ -1,6 +1,6 @@
 # Open questions and remaining work
 
-Date: 2026-12-11. This is the one list. Every other list of open questions has been folded into it and archived
+Date: 2026-12-07. This is the one list. Every other list of open questions has been folded into it and archived
 (see [Where the old lists went](#6-where-the-old-lists-went)). Topic docs carry rulings and point here.
 
 It was rebuilt on 2026-11-14 from your 520 sheet answers and the overnight build, then cut down on 2026-11-16 after
@@ -54,10 +54,6 @@ in [GROUND_BLOOD.md](GROUND_BLOOD.md)) and GB-17 (the whole system's balance); G
 builders called weak. Every section count was recounted from the rows.
 On 2026-12-07 you said you had played every weapon art and every Temper's moveset and accepted them as built, numbers
 included: the 122 moveset play rows, WA-7, WA-8 and the questions BM-1, BM-124, WA-10 and WA-11 are closed and recorded.
-On 2026-12-10 the temperament infusion design was written from your idea (the infusion chair, cannulas, Crimson Doe
-vellum and ticks as blood carriers, the vat line): [superpowers/specs/2026-12-10-temperament-infusion-design.md](superpowers/specs/2026-12-10-temperament-infusion-design.md).
-It is not built. On 2026-12-11 you answered its four questions (TI-1 to TI-4, each the recommended option), recorded
-under "Rulings that bind" in the spec; its build is TI-5.
 
 
 ## Start here
@@ -78,7 +74,7 @@ unplayed is ground blood: free pools and blood that wakes for the Harbinger who 
 | --- | --- | --- |
 | [1. Needs your answer](#1-needs-your-answer) | 5 | Write in "Your answer". "ok" accepts the recommendation. |
 | [2. Will be done unless you object](#2-will-be-done-unless-you-object) | 6 | Nothing, unless you disagree with a row. |
-| [3. Remaining work](#3-remaining-work) | 41 (14 ready now) | Pick what to build next. |
+| [3. Remaining work](#3-remaining-work) | 40 (13 ready now) | Pick what to build next. |
 | [4. Play and tune](#4-play-and-tune) | 239 | Play, watch, read, tune. |
 | [5. Parked](#5-parked) | 38 | Nothing. |
 
@@ -227,7 +223,7 @@ task is built. If you disagree with one, write what you want in its last column 
 
 ## 3. Remaining work
 
-41 rows: 14 can be built today, 27 wait on an answer, another task, a play or listening session, or a hold you
+40 rows: 13 can be built today, 27 wait on an answer, another task, a play or listening session, or a hold you
 placed, or are only a watch. Build 2 (2026-11-14 to 2026-11-16, 37 packages, [owner_answers/BUILD_LOG_2.md](owner_answers/BUILD_LOG_2.md))
 built the rest. "Ready" means nothing open touches the row.
 
@@ -255,7 +251,6 @@ built the rest. "Ready" means nothing open touches the row.
 | Architecture, tests and housekeeping | 2 | 0 | 2 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
 | Weapon arts | 1 | 0 | 1 | WA-5 waits on your designs for each weapon's guard and movement |
 | Humoral doctrine | 3 | 0 | 3 | the spec `superpowers/specs/2026-12-01-humoral-constitution-design.md` (project 1 of 4, built 2026-12-01) |
-| Temperament infusion | 1 | 1 | 0 | the spec `superpowers/specs/2026-12-10-temperament-infusion-design.md` (not built; its questions answered 2026-12-11) |
 | School states and the Blood Lust sets | 0 | 0 | 0 | all built 2026-11-24, recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md); the discussion is [archived](archive/plans/Hemomancy-which-reading-states-on-targets-player-s-own-discussion-2026-11-22-172321.md) |
 
 ### Verbs, strand skills and cleats
@@ -360,12 +355,6 @@ built the rest. "Ready" means nothing open touches the row.
 | HD-2 | The doctrine text beyond the first lesson: the eight school pages of the Liber and `LORE_REFERENCE` written to their humor, and the other speakers' lines. | M | waits on your read of the built page and lessons |
 | HD-3 | School reframes: each school's look and descriptions pulled toward its humor (Lux as luminous secretion, Tenebris as ink rather than void, Ferric beyond iron, Ductilis as nerve). | L | waits on your design pass |
 | HD-4 | New content: Osseous Bloom to Ferric (check its school states and progression first), and the eight adjacent-school reactions (Hyperaemia, Perfusion, Insulation, Torpor, Adipocere, Mummification, Calcination, Effervescence) through `SchoolReactionRules`. Lux's missing Magister stays D-26. | L | waits on your designs |
-
-### Temperament infusion
-
-| Task | What is left | Size | State |
-| --- | --- | --- | --- |
-| TI-5 | Build temperament infusion as the spec describes: the infusion chair and drip stand (a D3 Working craft), the Titration and Anastomotic Cannulas (and, from D5, the Exchange Cannula), the Vellum Infusion Sac, the vat-bred Engorged Tick, the vat line, Crimson Doe hide and Crimson Vellum, `InfusionRules` and `InfusionService`, the Liber page, the Alchemist's lesson, the core-loop first and the `infusion_validation` GameTests. | L | ready: TI-1 to TI-4 answered 2026-12-11 |
 
 ### Architecture, tests and housekeeping
 
