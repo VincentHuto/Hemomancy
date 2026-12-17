@@ -15,10 +15,10 @@ import static com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperWeaponA
 public final class VesperEveningStarPose {
 	// Leg chain from VesperTheEveningStarModel, in model units (y down, -z forward). The knee pivot sits at
 	// KNEE below the hip, and the sole of the boot at SOLE below the knee.
-	static final float KNEE_Y = 10.7083F;
-	static final float KNEE_Z = -1.5F;
-	static final float SOLE_Y = 12.6F;
-	static final float SOLE_Z = 2.9F;
+	static final float KNEE_Y = 13.0F;
+	static final float KNEE_Z = 0.0F;
+	static final float SOLE_Y = 12.0F;
+	static final float SOLE_Z = -1.25F;
 	/** Root-space height of the floor the unscaled model stands on. */
 	static final float FLOOR_Y = 24.0F;
 	/** Thigh swing (radians) that covers half a stride at full speed; set so planted boots do not slide. */

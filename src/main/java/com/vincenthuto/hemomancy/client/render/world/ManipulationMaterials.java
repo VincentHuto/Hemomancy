@@ -10,7 +10,8 @@ import net.minecraft.client.renderer.RenderType;
 
 /** Textured, depth-tested surfaces; school identity is independent of particle settings. */
 public enum ManipulationMaterials {
-    ANIMUS, MORTEM, DUCTILIS, FERRIC, FLAMMEUS, CONGEATIO, LUX, TENEBRIS;
+    /** {@code PLAIN} is plain blood (the manipulation looks pass, 2026-12-07): today's Animus surface, copied. */
+    ANIMUS, MORTEM, DUCTILIS, FERRIC, FLAMMEUS, CONGEATIO, LUX, TENEBRIS, PLAIN;
 
     private RenderType renderType;
 
@@ -93,6 +94,24 @@ public enum ManipulationMaterials {
             case WOKEN_LENS, PRISM_SWEEP, FACETED_EYE, EYE_ANSWER -> LUX;
             // Ground blood, stage 3: Tenebris woken (the shade, the dark field and the bodies it holds, the shadow on the eyes).
             case WOKEN_SHADE, SHADE_FIELD, SHADE_BLIND, EYE_SHADOW -> TENEBRIS;
+            // The manipulation looks pass (2026-12-07): each school's reserved forms, on its own material.
+            case ANIMUS_LOOK_1, ANIMUS_LOOK_2, ANIMUS_LOOK_3, ANIMUS_LOOK_4, ANIMUS_LOOK_5, ANIMUS_LOOK_6, ANIMUS_LOOK_7,
+                 ANIMUS_LOOK_8 -> ANIMUS;
+            case FLAMMEUS_LOOK_1, FLAMMEUS_LOOK_2, FLAMMEUS_LOOK_3, FLAMMEUS_LOOK_4, FLAMMEUS_LOOK_5, FLAMMEUS_LOOK_6,
+                 FLAMMEUS_LOOK_7, FLAMMEUS_LOOK_8 -> FLAMMEUS;
+            case DUCTILIS_LOOK_1, DUCTILIS_LOOK_2, DUCTILIS_LOOK_3, DUCTILIS_LOOK_4, DUCTILIS_LOOK_5, DUCTILIS_LOOK_6,
+                 DUCTILIS_LOOK_7, DUCTILIS_LOOK_8 -> DUCTILIS;
+            case LUX_LOOK_1, LUX_LOOK_2, LUX_LOOK_3, LUX_LOOK_4, LUX_LOOK_5, LUX_LOOK_6, LUX_LOOK_7, LUX_LOOK_8 -> LUX;
+            case MORTEM_LOOK_1, MORTEM_LOOK_2, MORTEM_LOOK_3, MORTEM_LOOK_4, MORTEM_LOOK_5, MORTEM_LOOK_6, MORTEM_LOOK_7,
+                 MORTEM_LOOK_8 -> MORTEM;
+            case CONGEATIO_LOOK_1, CONGEATIO_LOOK_2, CONGEATIO_LOOK_3, CONGEATIO_LOOK_4, CONGEATIO_LOOK_5, CONGEATIO_LOOK_6,
+                 CONGEATIO_LOOK_7, CONGEATIO_LOOK_8 -> CONGEATIO;
+            case FERRIC_LOOK_1, FERRIC_LOOK_2, FERRIC_LOOK_3, FERRIC_LOOK_4, FERRIC_LOOK_5, FERRIC_LOOK_6, FERRIC_LOOK_7,
+                 FERRIC_LOOK_8 -> FERRIC;
+            case TENEBRIS_LOOK_1, TENEBRIS_LOOK_2, TENEBRIS_LOOK_3, TENEBRIS_LOOK_4, TENEBRIS_LOOK_5, TENEBRIS_LOOK_6,
+                 TENEBRIS_LOOK_7, TENEBRIS_LOOK_8 -> TENEBRIS;
+            case PLAIN_LOOK_1, PLAIN_LOOK_2, PLAIN_LOOK_3, PLAIN_LOOK_4, PLAIN_LOOK_5, PLAIN_LOOK_6, PLAIN_LOOK_7,
+                 PLAIN_LOOK_8 -> PLAIN;
         };
     }
 }

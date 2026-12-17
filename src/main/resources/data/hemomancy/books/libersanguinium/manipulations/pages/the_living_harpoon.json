@@ -1,0 +1,9 @@
+{
+  "type": "hutoslib:page",
+  "ordinality": 43,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "The Living Harpoon",
+  "subtitle": "The Whalesong Scrimshaw",
+  "text": "A Voyager carves the Whalesong Scrimshaw from a whale's song you recorded yourself: a small Mnemonic Whale of pale ambergris, its runes still red. Seat it on your Living Staff at the Staff Cradle. The Staff works as it always has; only its head changes, and G no longer flicks your Temper's weapon form. It flicks the Living Harpoon, whatever Temper the Cradle is set to, and even before that Temper's own form is learned. The harpoon swings like a spear, two-handed, and keeps your Temper's guard and movement, but it is a plain weapon: its hits carry no Temper and leave no school's mark, and the flick burns no Temper. Draw it with the use button and let go to throw the head; the shaft stays in your hands, and the Staff draws your blood up through it and pays the chain out of its socket behind the head. A head that strikes a creature lodges in it, and the use button again drags the creature to you; one too heavy for the chain, a boss or another player, pulls you to it instead. A head that strikes a solid block drags you to the block at once. The attack button reels the head home for nothing. The chain is hematic iron made from your blood, and every block of it paid out costs 5 mL; when you cannot pay, it stops and the head comes back. On land the throw reaches a third as far as in water, and both drags are a third as fast. The Voyagers hold one creed above the rest: never strike a whale with it. They say the price of that is paid in blood.",
+  "icon": "hemomancy:whalesong_scrimshaw"
+}

@@ -10,7 +10,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownM
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.thelemicmemory.ThelemicMemory;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
-import com.vincenthuto.hemomancy.common.entity.mob.animal.CrimsonDoeEntity;
+import com.vincenthuto.hemomancy.common.entity.mob.animal.HollowhindEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.HarbingerAlchemistDialogueTrees;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.VeinMasonScarLesson;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.*;
@@ -1168,13 +1168,13 @@ public final class HemoJourneyFixtures {
 
 	private static void prepareLivingBestiaryRecord(ServerPlayer player, ServerLevel level, BlockPos origin) {
 		spawnAlchemist(level, origin);
-		CrimsonDoeEntity doe = EntityInit.crimson_doe.get().create(level);
-		if (doe == null) throw new IllegalStateException("Crimson Doe entity creation returned null");
-		doe.setPos(origin.getX() + 1.5D, origin.getY() + 1.0D, origin.getZ() + 0.5D);
-		doe.setNoAi(true);
-		doe.setInvulnerable(true);
-		doe.addTag(entityMarker(origin));
-		if (!level.addFreshEntity(doe)) throw new IllegalStateException("Crimson Doe could not be spawned");
+		HollowhindEntity deer = EntityInit.hollowhind.get().create(level);
+		if (deer == null) throw new IllegalStateException("Hollowhind entity creation returned null");
+		deer.setPos(origin.getX() + 1.5D, origin.getY() + 1.0D, origin.getZ() + 0.5D);
+		deer.setNoAi(true);
+		deer.setInvulnerable(true);
+		deer.addTag(entityMarker(origin));
+		if (!level.addFreshEntity(deer)) throw new IllegalStateException("Hollowhind could not be spawned");
 		player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(BlockInit.specimen_jar.get()));
 	}
 

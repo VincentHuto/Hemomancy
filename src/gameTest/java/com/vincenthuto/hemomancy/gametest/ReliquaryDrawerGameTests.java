@@ -82,8 +82,9 @@ public final class ReliquaryDrawerGameTests {
 			int forms = 0;
 			for (BloodManipulation registered : ManipulationInit.MANIPS_TYPE_REGISTRY) {
 				if (registered.getKeyPress() != KeyPress.WEAPON_FORM) continue;
-				forms++;
 				String id = registered.getName();
+				// The Whalesong Scrimshaw's harpoon (2026-12-10) is a form too and is checked here, but it is no Temper's.
+				if (!com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isFittingForm(id)) forms++;
 				MovesetFixtures.learn(player, id);
 				known.setEquippedManipNames(new ArrayList<>());
 				EntryEquip.request(player, id, true);
@@ -95,7 +96,7 @@ public final class ReliquaryDrawerGameTests {
 				helper.assertTrue(!known.getEquippedManipNames().contains(id), "an old save's equipped " + id + " was not put down");
 				helper.assertTrue(known.getKnownManips().containsKey(registered), "putting " + id + " down forgot it");
 			}
-			helper.assertTrue(forms == 8, "fixture: " + forms + " weapon forms registered, not the eight Tempers' forms");
+			helper.assertTrue(forms == 8, "fixture: " + forms + " Temper weapon forms registered, not the eight Tempers' forms");
 		}
 		helper.succeed();
 	}

@@ -208,19 +208,19 @@ public final class GroundworkGameTests {
 	public static void specimenJarLiftsARiderOffInsteadOfDeletingIt(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		Minecart cart = helper.spawn(EntityType.MINECART, open(helper, new BlockPos(1, 1, 1)));
-		Mob doe = helper.spawn(EntityInit.crimson_doe.get(), open(helper, new BlockPos(1, 1, 1)));
-		doe.startRiding(cart, true);
-		helper.assertTrue(doe.isPassenger(), "the doe did not mount the cart");
+		Mob deer = helper.spawn(EntityInit.hollowhind.get(), open(helper, new BlockPos(1, 1, 1)));
+		deer.startRiding(cart, true);
+		helper.assertTrue(deer.isPassenger(), "the hollowhind did not mount the cart");
 		try (CapturedPlayer captured = CapturedPlayer.create(helper)) {
 			ServerPlayer player = captured.player;
 			ItemStack jar = new ItemStack(BlockInit.specimen_jar.get());
 			player.setItemInHand(InteractionHand.MAIN_HAND, jar);
-			jar.getItem().interactLivingEntity(jar, player, doe, InteractionHand.MAIN_HAND);
+			jar.getItem().interactLivingEntity(jar, player, deer, InteractionHand.MAIN_HAND);
 			ItemStack held = player.getMainHandItem();
-			helper.assertTrue(SpecimenJarData.hasSpecimen(held), "the jar did not take the riding doe");
+			helper.assertTrue(SpecimenJarData.hasSpecimen(held), "the jar did not take the riding hollowhind");
 			helper.assertTrue(SpecimenJarData.getSpecimenEntityId(held)
-					.filter(id -> id.equals(Hemomancy.rloc("crimson_doe"))).isPresent(), "the jar holds something else");
-			helper.assertTrue(doe.isRemoved() && !cart.isRemoved(), "the capture removed the wrong entity");
+					.filter(id -> id.equals(Hemomancy.rloc("hollowhind"))).isPresent(), "the jar holds something else");
+			helper.assertTrue(deer.isRemoved() && !cart.isRemoved(), "the capture removed the wrong entity");
 		} finally {
 			cart.discard();
 		}

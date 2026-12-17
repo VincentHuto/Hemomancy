@@ -16,6 +16,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.IKnown
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlickRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffFittingHelper;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormHelper;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationRankGates;
@@ -859,9 +860,17 @@ public class StaffCradleScreen extends AbstractContainerScreen<StaffCradleMenu> 
 	/**
 	 * {@code temper}'s weapon form, the one G flicks out of the Staff while that Temper is set here: named with G's key
 	 * once learned, named with how to get it while it is still to be grafted, none for plain blood. Mortem's form stays
-	 * unnamed until it is the player's (the owner's answer, 2026-11-28: it stays endgame and a mystery).
+	 * unnamed until it is the player's (the owner's answer, 2026-11-28: it stays endgame and a mystery). A seated Staff
+	 * whose fitting overrides the form (the Whalesong Scrimshaw's Living Harpoon) names that form for every Temper.
 	 */
-	private static Component formLine(LocalPlayer player, @Nullable EnumBloodTemper temper) {
+	private Component formLine(LocalPlayer player, @Nullable EnumBloodTemper temper) {
+		StaffCradleBlockEntity cradle = menu.cradle();
+		String override = cradle == null ? null : LivingStaffFittingHelper.formOverride(cradle.seatedStaff());
+		if (override != null) {
+			return Component.translatable("screen.hemomancy.staff_cradle.form.fitting",
+					new ItemStack(LivingStaffWeaponFormHelper.itemForForm(override)).getHoverName(),
+					KeyMappings.movesetFlick.getTranslatedKeyMessage());
+		}
 		Optional<FormFlickRules.Form> row = FormFlickRules.formFor(temper);
 		if (row.isEmpty()) return Component.translatable("screen.hemomancy.staff_cradle.form.none");
 		BloodManipulation form = ManipulationInit.getByName(row.get().manipulation());

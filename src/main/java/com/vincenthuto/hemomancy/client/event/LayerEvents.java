@@ -13,8 +13,6 @@ import com.vincenthuto.hemomancy.client.model.armor.BloodLustArmorModel.EnumBloo
 import com.vincenthuto.hemomancy.client.model.entity.boss.annetta.AnnettaKnowlesModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.annetta.LatentAnnettaInfectionModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.annetta.StainedPriestessModel;
-import com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperTheCrownedRefusalModel;
-import com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperTheEveningStarModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.putriciel.PutricielModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.seraphae.SeraphaeModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.velorum.VelorumModel;
@@ -68,6 +66,8 @@ public class LayerEvents {
 		event.registerLayerDefinition(AbhorrentThoughtModel.abhorrent_thought, AbhorrentThoughtModel::createBodyLayer);
 		event.registerLayerDefinition(LivingAxeModel.living_axe, LivingAxeModel::createLayers);
 		event.registerLayerDefinition(LivingSpearModel.living_spear, LivingSpearModel::createLayers);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.item.LivingHarpoonModel.LAYER,
+				com.vincenthuto.hemomancy.client.model.item.LivingHarpoonModel::createLayers);
 		event.registerLayerDefinition(LivingTorchModel.LAYER_LOCATION, LivingTorchModel::createBodyLayer);
 		event.registerLayerDefinition(LivingFlailModel.LAYER_LOCATION, LivingFlailModel::createBodyLayer);
 		event.registerLayerDefinition(MarionetteCrossbarModel.LAYER_LOCATION, MarionetteCrossbarModel::createBodyLayer);
@@ -117,6 +117,10 @@ public class LayerEvents {
 				com.vincenthuto.hemomancy.client.model.entity.mob.monster.RougeDrudgeModel::createBodyLayer);
 		event.registerLayerDefinition(ModelBogRevenant.LAYER_LOCATION, ModelBogRevenant::createBodyLayer);
 		event.registerLayerDefinition(FunglingModel.LAYER_LOCATION, FunglingModel::createBodyLayer);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.entity.mob.animal.SamplingMountModel.FLEA,
+				com.vincenthuto.hemomancy.client.model.entity.mob.animal.SamplingMountModel::flea);
+		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.entity.mob.animal.SamplingMountModel.LEECH,
+				com.vincenthuto.hemomancy.client.model.entity.mob.animal.SamplingMountModel::leech);
 		event.registerLayerDefinition(LeechModel.LAYER_LOCATION, LeechModel::createBodyLayer);
 		event.registerLayerDefinition(ToothPecksModel.LAYER_LOCATION, ToothPecksModel::createBodyLayer);
 		event.registerLayerDefinition(LumpOfThoughtModel.LAYER_LOCATION, LumpOfThoughtModel::createBodyLayer);
@@ -224,9 +228,7 @@ public class LayerEvents {
 		event.registerLayerDefinition(PutricielModel.LAYER_LOCATION, PutricielModel::createBodyLayer);
 		event.registerLayerDefinition(VelorumModel.LAYER_LOCATION, VelorumModel::createBodyLayer);
 		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.entity.boss.velorum.VelorumDevoteeModel.LAYER_LOCATION, com.vincenthuto.hemomancy.client.model.entity.boss.velorum.VelorumDevoteeModel::createBodyLayer);
-		event.registerLayerDefinition(VesperTheCrownedRefusalModel.LAYER_LOCATION, VesperTheCrownedRefusalModel::createBodyLayer);
 		event.registerLayerDefinition(com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperMountModel.LAYER_LOCATION, com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperMountModel::createBodyLayer);
-		event.registerLayerDefinition(VesperTheEveningStarModel.LAYER_LOCATION, VesperTheEveningStarModel::createBodyLayer);
 		event.registerLayerDefinition(SeraphaeModel.LAYER_LOCATION, SeraphaeModel::createBodyLayer);
 		event.registerLayerDefinition(DesiccantModel.LAYER_LOCATION, DesiccantModel::createBodyLayer);
 		event.registerLayerDefinition(VerdigrisMothModel.LAYER_LOCATION, VerdigrisMothModel::createBodyLayer);

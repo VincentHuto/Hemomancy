@@ -61,7 +61,7 @@ record CanonGiftDraw(PoseStack poses, LuxUmbraBatch flows, MultiBufferSource buf
 	}
 
 	VertexConsumer blood() {
-		return flows.vertices(LuxUmbraBatch.Material.ANIMUS);
+		return flows.vertices(LuxUmbraBatch.Material.PLAIN);
 	}
 
 	VertexConsumer clot() {

@@ -85,6 +85,7 @@ public final class LivingStaffWeaponFormEvents {
 	@SubscribeEvent
 	public static void onPlayerTick(PlayerTickEvent.Post event) {
 		Player player = event.getEntity();
+		if (player instanceof ServerPlayer owner) HarpoonHeads.ownerTick(owner);
 		if (player.level().isClientSide || player.tickCount % 10 != 0) {
 			return;
 		}

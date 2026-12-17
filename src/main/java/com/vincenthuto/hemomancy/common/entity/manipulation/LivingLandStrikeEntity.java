@@ -4,6 +4,7 @@ import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.animus.LivingLandTerrainRules;
 import com.vincenthuto.hemomancy.common.world.livingland.LivingLandLedger;
 import net.minecraft.core.BlockPos;
@@ -211,7 +212,9 @@ public final class LivingLandStrikeEntity extends Entity {
 			HarbingerAdvancementGranter.grantIfNotDone(caster, HarbingerAdvancementGranter.ADV_LAND_STRIKE);
 		}
 		Vec3 at = position();
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, at, at.add(getDeltaMovement()), 0.9D, 12);
+		// Its caster's case (plain blood or Animus); a strike whose caster has gone draws plain blood.
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, at, at.add(getDeltaMovement()), 0.9D, 12,
+				PlainBlood.mark(1, caster == null || PlainBlood.drawsPlain(caster)));
 		BlockState head = carried.isEmpty() ? Blocks.STONE.defaultBlockState() : carried.getFirst();
 		level.playSound(null, at.x, at.y, at.z, head.getSoundType().getBreakSound(), SoundSource.PLAYERS, 1.1F, 0.6F);
 	}

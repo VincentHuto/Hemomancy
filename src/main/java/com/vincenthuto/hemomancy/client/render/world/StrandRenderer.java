@@ -55,9 +55,20 @@ public final class StrandRenderer {
 		return form == Form.STRAND_ACCENT;
 	}
 
-	/** The body's flow material for a school. */
+	/**
+	 * Whether the strand or accent being drawn is the plain kit's in plain blood (its cue's school code; the manipulation
+	 * looks pass, 2026-12-07). Set only around one strand's or accent's drawing on the render thread, then cleared.
+	 */
+	private static boolean plainBlood;
+
+	/** The body's flow material for a school: Animus's blood is plain blood while a plain-kit strand is drawn. */
 	static LuxUmbraBatch.Material material(EnumBloodTemper school) {
-		return CastImpactGeometry.material(school);
+		return plainBlood && school == EnumBloodTemper.ANIMUS ? LuxUmbraBatch.Material.PLAIN : CastImpactGeometry.material(school);
+	}
+
+	/** Blood under another school's strand (a pool, a wake) is plain blood; an Animus strand's is its own. */
+	private static LuxUmbraBatch.Material blood(EnumBloodTemper school) {
+		return school == EnumBloodTemper.ANIMUS ? material(school) : LuxUmbraBatch.Material.PLAIN;
 	}
 
 	/**
@@ -100,6 +111,17 @@ public final class StrandRenderer {
 	}
 
 	private static void body(PoseStack poses, LuxUmbraBatch flows, StrandClientState.Strand strand, LivingEntity caster,
+			boolean twin, Vec3 palm, Vec3 eye, Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time,
+			float partial, float alpha) {
+		plainBlood = strand.cue.plain();
+		try {
+			draw(poses, flows, strand, caster, twin, palm, eye, right, up, school, seed, time, partial, alpha);
+		} finally {
+			plainBlood = false;
+		}
+	}
+
+	private static void draw(PoseStack poses, LuxUmbraBatch flows, StrandClientState.Strand strand, LivingEntity caster,
 			boolean twin, Vec3 palm, Vec3 eye, Vec3 right, Vec3 up, EnumBloodTemper school, int seed, double time,
 			float partial, float alpha) {
 		switch (strand.form()) {
@@ -358,6 +380,16 @@ public final class StrandRenderer {
 			Vec3 eye, Vec3 right, Vec3 up, double time, float age, float alpha) {
 		if (alpha <= 0.0F) return;
 		StrandCue.DecodedAccent cue = StrandCue.decodeAccent(packet.count());
+		plainBlood = cue.plain();
+		try {
+			drawAccent(cue, packet, p, flows, iron, solids, eye, right, up, time, age, alpha);
+		} finally {
+			plainBlood = false;
+		}
+	}
+
+	private static void drawAccent(StrandCue.DecodedAccent cue, ManipulationVisualPacket packet, PoseStack p, LuxUmbraBatch flows,
+			VertexConsumer iron, boolean solids, Vec3 eye, Vec3 right, Vec3 up, double time, float age, float alpha) {
 		if (cue.accent() == StrandCue.Accent.BEAM) {
 			if (!solids) beam(p, flows, packet, eye, right, up, time, age, alpha);
 			return;
@@ -467,7 +499,7 @@ public final class StrandRenderer {
 		Vec3 over = side.cross(look).normalize();
 		int seed = Math.floorMod(packet.entityId() * 31, 113);
 		VertexConsumer iron = flows.vertices(material(EnumBloodTemper.FERRIC));
-		VertexConsumer blood = flows.vertices(LuxUmbraBatch.Material.ANIMUS);
+		VertexConsumer blood = flows.vertices(LuxUmbraBatch.Material.PLAIN);
 		int most = com.vincenthuto.hemomancy.common.manipulation.ferric.NeedleVolleySculpting.MAX_NEEDLES;
 		for (int i = 0; i < Math.min(count, most); i++) {
 			double angle = (i + 0.5D) * Math.PI * 2.0D / most;
@@ -937,7 +969,7 @@ public final class StrandRenderer {
 			ring.add(new Vec3(Math.cos(a) * r * grow, 0.08D, Math.sin(a) * r * grow));
 		}
 		ribbonPath(p, v, ring, eye, 0.12D * (1.0D - grow) + 0.03D, RIBBON, seed, TINT, fade);
-		ground(p, flows.vertices(LuxUmbraBatch.Material.ANIMUS), new Vec3(0, 0.06D, 0), r * grow, POOL, seed + 1, TINT, fade * 0.35F);
+		ground(p, flows.vertices(blood(school)), new Vec3(0, 0.06D, 0), r * grow, POOL, seed + 1, TINT, fade * 0.35F);
 		// A small burst throws a few spikes, a full ring twelve.
 		int spikes = StrandSchoolGeometry.spikeCount(radius);
 		if (school == EnumBloodTemper.FLAMMEUS) {

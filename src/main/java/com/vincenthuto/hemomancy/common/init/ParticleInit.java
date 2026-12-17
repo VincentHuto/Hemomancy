@@ -50,6 +50,8 @@ public class ParticleInit {
 			.register("absorbed_blood_cell",
 			() -> new HemoParticleType<>(ColorParticleOptions::codec, ColorParticleOptions::streamCodec));
 
+	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> roost_mosquito =
+			PARTICLE_TYPES.register("roost_mosquito", () -> new SimpleParticleType(false));
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> abocipher = PARTICLE_TYPES.register("abocipher",
 			() -> new SimpleParticleType(false));
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> lethean_drip = PARTICLE_TYPES.register(

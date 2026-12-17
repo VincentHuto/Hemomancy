@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPool;
 import com.vincenthuto.hemomancy.common.world.ground.pool.BloodPoolRules;
@@ -280,8 +281,11 @@ public final class WorldAnswer {
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.CHUM_BLOOM, surface, surface, 3.5D, 80, 100);
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.CHUM_BLOOM, surface, surface, 1.6D, 60, 100);
 		// The water breaks over it: a splash of blood thrown up where it rises, and the toolkit's impact on the surface.
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.BLOOD_SPLASH, surface, surface.add(0.0D, 1.2D, 0.0D), 2.5D, 22);
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, surface, surface.add(0.0D, 0.6D, 0.0D), 1.6D, 16);
+		// Chum is plain blood, never Animus (the manipulation looks pass).
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.BLOOD_SPLASH, surface, surface.add(0.0D, 1.2D, 0.0D), 2.5D, 22,
+				PlainBlood.mark(1, true));
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, surface, surface.add(0.0D, 0.6D, 0.0D), 1.6D, 16,
+				PlainBlood.mark(1, true));
 		ParticleColor deep = new ParticleColor(96, 6, 16);
 		ParticleColor bright = new ParticleColor(214, 22, 34);
 		double rising = Math.max(1.0D, surfaceY - rise.y);

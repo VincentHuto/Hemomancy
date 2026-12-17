@@ -40,6 +40,8 @@ public final class TemperWeaponHelper {
 	}
 
 	public static Optional<EnumBloodTemper> getWeaponTemper(ItemStack stack) {
+		// The Living Harpoon is a plain weapon: no Temper, whatever the Cradle holds (the owner, 2026-12-11).
+		if (stack.getItem() instanceof LivingHarpoonItem) return Optional.empty();
 		if (stack.getItem() instanceof ITemperAlignedWeapon alignedWeapon) {
 			return Optional.ofNullable(alignedWeapon.hemomancy$getWeaponTemper());
 		}
@@ -47,6 +49,7 @@ public final class TemperWeaponHelper {
 	}
 
 	public static Optional<EnumBloodTemper> getWeaponSecondaryTemper(ItemStack stack) {
+		if (stack.getItem() instanceof LivingHarpoonItem) return Optional.empty();
 		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
 		if (data == null) {
 			return Optional.empty();

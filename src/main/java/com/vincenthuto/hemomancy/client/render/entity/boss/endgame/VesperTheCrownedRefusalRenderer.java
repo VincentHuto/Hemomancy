@@ -28,7 +28,7 @@ public class VesperTheCrownedRefusalRenderer
 
     public VesperTheCrownedRefusalRenderer(Context context) {
         super(context, new VesperMountModel(context.bakeLayer(VesperMountModel.LAYER_LOCATION)), 4.5F);
-        VesperRiderLayer rider = new VesperRiderLayer(this, context.getModelSet());
+        VesperRiderLayer rider = new VesperRiderLayer(this);
         addLayer(new VesperMountWingMembraneLayer(this));
         addLayer(rider);
         addLayer(new VesperCrownedWeaponLayer(this, rider));

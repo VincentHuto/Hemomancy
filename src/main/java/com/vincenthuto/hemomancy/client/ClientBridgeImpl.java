@@ -100,6 +100,17 @@ public final class ClientBridgeImpl implements ClientBridge {
 	}
 
 	@Override
+	public void harpoonHeadSeen(com.vincenthuto.hemomancy.common.entity.projectile.HarpoonHeadEntity head, boolean live) {
+		if (live) com.vincenthuto.hemomancy.client.data.HarpoonHeadClientState.add(head);
+		else com.vincenthuto.hemomancy.client.data.HarpoonHeadClientState.remove(head);
+	}
+
+	@Override
+	public com.vincenthuto.hemomancy.common.entity.projectile.HarpoonHeadEntity harpoonHeadOf(Player owner) {
+		return com.vincenthuto.hemomancy.client.data.HarpoonHeadClientState.of(owner);
+	}
+
+	@Override
 	public boolean isCrossingLidlessDoor(Player player) {
 		return com.vincenthuto.hemomancy.client.data.LidlessPassageClientState.isCrossing(player);
 	}

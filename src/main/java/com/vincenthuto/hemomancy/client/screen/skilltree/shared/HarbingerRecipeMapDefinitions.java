@@ -19,7 +19,7 @@ public final class HarbingerRecipeMapDefinitions {
 			"resonant_forge", "scarlet_vanity", "somatic_loom", "mycelial_lantern", "fungal_implantation_pylon",
 			"sporitic_thurible", "enzymatic_scriptorium", "mnemonic_reliquary", "staff_cradle", "somnolent_seat",
 			"mason_effigy", "dendritic_distributor", "morphling_incubator",
-			"morphling_cradle", "vacant_effigy", "sanguine_monolith", "covenant_throne", "vascular_effigy");
+			"morphling_cradle", "vacant_effigy", "sanguine_monolith", "covenant_throne", "vascular_effigy", "transfusion_chair");
 
 	private static String craftingPath(String path) {
 		String name = path.startsWith(STRUCTURE_PREFIX) ? path.substring(STRUCTURE_PREFIX.length()) : path;
@@ -81,7 +81,7 @@ public final class HarbingerRecipeMapDefinitions {
 		registerCrafting("Floorless Crafts", "dried_gourd", "hematic_iron_block", "iron_brazier", "liber_sanguinum",
 				"living_staff", "vial_centrifuge", "ghastly_alembic", "hematic_stake", "mycelial_synapse");
 		registerCrafting("Apparatus", "mnemonic_reliquary", "staff_cradle", "somatic_loom", "sporitic_thurible", "morphling_incubator",
-				"morphling_cradle", "mycelial_lantern");
+				"morphling_cradle", "mycelial_lantern", "transfusion_chair");
 		registerCrafting("Ritual Infrastructure", "dendritic_distributor",
 				"sanguine_monolith", "covenant_throne");
 		registerCrafting("Constructs/Effigies", "mason_effigy", "vacant_effigy",

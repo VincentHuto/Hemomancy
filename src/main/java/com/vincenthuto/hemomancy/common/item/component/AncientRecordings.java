@@ -9,7 +9,7 @@ import java.util.List;
 public final class AncientRecordings {
     public record Caption(int start, int end, String key) {}
     public record Program(String id, int duration, List<Caption> captions) {
-        public String sound() { return "hemomancy:antecedent." + id; }
+        public String sound() { return id.equals("whale_song") ? "hemomancy:voyager.whale_song" : "hemomancy:antecedent." + id; }
         public String caption(int tick) { return captions.stream().filter(c->tick>=c.start && tick<c.end).map(Caption::key).findFirst().orElse(""); }
         public boolean unresolved(int tick) { return id.equals("severed_record") && tick>=1100 && tick<1360; }
     }
@@ -23,8 +23,10 @@ public final class AncientRecordings {
     public static final Program SURVEY = new Program("lower_district_survey",600,List.of(cue(0,5,"crackle"),cue(5,14,"survey.1"),cue(14,23,"survey.2"),cue(23,30,"crackle")));
     public static final Program QUIETING = new Program("the_quieting",600,List.of(cue(0,5,"crackle"),cue(5,14,"quieting.1"),cue(14,23,"quieting.2"),cue(23,30,"crackle")));
     public static final List<Program> ALL = List.of(SEVERED,SURVEY,QUIETING);
+    /** A Mnemonic Whale's song, carved by swimming beside one with a blank cylinder (the Long Dive, 2026-12-10). Never loot, so not in ALL. */
+    public static final Program WHALE_SONG = new Program("whale_song",600,List.of());
     private AncientRecordings() {}
-    public static Program byId(String id) { return ALL.stream().filter(p->p.id.equals(id)).findFirst().orElse(null); }
+    public static Program byId(String id) { return WHALE_SONG.id.equals(id) ? WHALE_SONG : ALL.stream().filter(p->p.id.equals(id)).findFirst().orElse(null); }
     public static Program get(ItemStack cylinder) { return cylinder.is(ItemInit.ambergris_cylinder.get()) ? byId(cylinder.getOrDefault(DataComponentInit.ANCIENT_RECORDING.get(),"")) : null; }
     public static ItemStack cylinder(Program program) { var stack=new ItemStack(ItemInit.ambergris_cylinder.get()); stack.set(DataComponentInit.ANCIENT_RECORDING.get(),program.id); return stack; }
 }

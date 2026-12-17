@@ -5,7 +5,7 @@ import com.vincenthuto.hemomancy.common.rite.harbinger.ActiveRiteData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.client.data.ActiveRiteClientData;
-import com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes;
 import com.vincenthuto.hemomancy.client.render.world.rite.RiteSurface;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteMath;
 import net.minecraft.client.Minecraft;
@@ -40,13 +40,13 @@ public final class RiteSocketMarkerRenderer {
 				Vec3 at = Vec3.atBottomCenterOf(marker.pos());
 				if (camera.distanceToSqr(at) > MAX_DISTANCE_SQR) continue;
 				if (blood == null) {
-					AnimusMortemRenderTypes.begin(time);
-					blood = buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS);
+					PlainBloodRenderTypes.begin(time);
+					blood = buffers.getBuffer(PlainBloodRenderTypes.PLAIN);
 				}
 				drawThread(poseStack, blood, mc, camera, at, time, marker.sigil().hashCode());
 			}
 		}
-		if (blood != null) buffers.endBatch(AnimusMortemRenderTypes.ANIMUS);
+		if (blood != null) buffers.endBatch(PlainBloodRenderTypes.PLAIN);
 	}
 
 	private static void drawThread(PoseStack poseStack, VertexConsumer consumer, Minecraft mc, Vec3 camera, Vec3 at,

@@ -14,6 +14,10 @@ import com.vincenthuto.hemomancy.common.entity.menagerie.AnimalTaint;
 import com.vincenthuto.hemomancy.common.entity.menagerie.AnimalTaintState;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieRules;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteRules;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState;
+import com.vincenthuto.hemomancy.common.event.WildParasiteEvents;
 import com.vincenthuto.hemomancy.common.entity.npc.court.CourtRole;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EffectInit;
@@ -516,32 +520,39 @@ public final class MenagerieGameTests {
 	// ── Vats ──
 
 	@GameTest(template = EMPTY, timeoutTicks = 40)
-	public static void aLedCreatureGoesIntoAVatAndLivesOnItsBuffer(GameTestHelper helper) {
+	public static void aReadFieldSampleGrowsInTheVat(GameTestHelper helper) {
 		clear(helper);
-		Husk husk = helper.spawn(EntityType.HUSK, new BlockPos(6, 1, 6));
-		husk.setNoAi(true);
-		husk.setHealth(5.0F);
 		try (CapturedPlayer captured = keeper(helper, 3, 2_000.0D)) {
 			ServerPlayer player = captured.player;
+			player.getAbilities().instabuild = false;
 			player.setPos(feet(helper, 4, 6));
 			SpecimenVatBlockEntity vat = vat(helper, 5, 8, player);
-			MenagerieLeash.leash(player, husk);
-			helper.assertTrue(!com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.hasAdvancement(player, com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_IN_GLASS), "the keeper was In Glass before leading anything in");
-			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), vat.getBlockPos(), vat, player, vat::fits),
-					"the led husk did not go into the vat");
-			helper.assertTrue(com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.hasAdvancement(player, com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_IN_GLASS), "leading a creature into a vat did not grant In Glass");
-			helper.assertTrue(vat.kept().living() && !husk.isAlive(), "the husk is not kept, or still walks");
-			helper.assertTrue(Math.abs(vat.kept().vigor() - 25.0D) < 1.0E-6D, "a husk at a quarter health started at " + vat.kept().vigor());
-			double paid = SpecimenVessels.project(vat, player, vat.getBlockPos(), 100.0D);
-			helper.assertTrue(paid > 0.0D && vat.buffer().getBloodVolume() >= paid - 1.0E-6D, "Projection did not feed the buffer");
-			double buffer = vat.buffer().getBloodVolume();
-			seconds(helper, vat, 3);
-			helper.assertTrue(Math.abs(vat.kept().vigor() - 28.0D) < 1.0E-6D, "three seconds fed " + vat.kept().vigor());
-			helper.assertTrue(Math.abs(buffer - vat.buffer().getBloodVolume() - 30.0D) < 1.0E-6D,
-					"three points of a 20-health husk cost " + (buffer - vat.buffer().getBloodVolume()) + " mL");
-			helper.assertTrue(vat.isLivingVessel(), "the vat's buffer clots");
+			ItemStack sample = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+			player.setItemInHand(InteractionHand.MAIN_HAND, sample);
+			useOn(helper, player, vat.getBlockPos());
+			helper.assertFalse(vat.growing(), "an unread sample started growth");
+			helper.assertTrue(BloodSampleData.isFilled(player.getMainHandItem()), "the refused sample was consumed");
+			ClinicalBloodKnowledge.examined(player, sample);
+			useOn(helper, player, vat.getBlockPos());
+			helper.assertTrue(vat.growing(), "the read sample did not start growth");
+			helper.assertFalse(BloodSampleData.isFilled(player.getMainHandItem()), "the seed was not consumed");
+			tickGrowth(helper, vat, 1);
+			helper.assertTrue(vat.growthProgress() == 0, "an unfed vat advanced");
+			vat.buffer().setBloodVolume(300);
+			tickGrowth(helper, vat, 119);
+			CompoundTag saved = vat.saveWithoutMetadata(helper.getLevel().registryAccess());
+			vat.loadWithComponents(saved, helper.getLevel().registryAccess());
+			helper.assertTrue(vat.growing() && vat.growthProgress() == 991 && !vat.kept().occupied(),
+					"the specimen completed early or lost progress on reload");
+			tickGrowth(helper, vat, 1);
+			helper.assertTrue(vat.kept().type() == EntityType.COW && vat.kept().vigor() == 20, "no cow grew at 20 Vigor");
+			helper.assertTrue(Math.abs(vat.buffer().getBloodVolume()) < 0.0001, "growth cost did not equal 300 mL");
 		}
 		helper.succeed();
+	}
+
+	private static void tickGrowth(GameTestHelper helper, SpecimenVatBlockEntity vat, int seconds) {
+		for (int i = 0; i < seconds; i++) vat.growthSecond(helper.getLevel());
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 60)
@@ -982,7 +993,7 @@ public final class MenagerieGameTests {
 	 * until examined; left unfed, it dies.
 	 */
 	@GameTest(template = EMPTY, timeoutTicks = 200)
-	public static void aBlazeLedHomeFeedsFlammeusUntilNeglectKillsIt(GameTestHelper helper) {
+	public static void anExistingKeptBlazeFeedsFlammeusUntilNeglectKillsIt(GameTestHelper helper) {
 		clear(helper);
 		Blaze blaze = helper.spawn(EntityType.BLAZE, new BlockPos(6, 1, 4));
 		blaze.setNoAi(true);
@@ -1000,8 +1011,9 @@ public final class MenagerieGameTests {
 			throwing[0] = false;
 			helper.assertTrue(MenagerieLeash.leads(player, blaze), "the weakened blaze was not leashed");
 			helper.assertTrue(despawnDenied(blaze), "the led blaze may despawn");
-			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), vat.getBlockPos(), vat, player, vat::fits),
-					"the led blaze did not go into the vat");
+			blaze.discard();
+			keep(helper, vat, EntityType.BLAZE, 25);
+			BloodResearch.recordMet(player, EntityType.BLAZE);
 			helper.assertTrue(keys(SpecimenVessels.readout(player, vat)).contains("message.hemomancy.menagerie.readout.unread"),
 					"the keeper knew a blaze's blood before examining one");
 			clearTemper(player);
@@ -1286,16 +1298,15 @@ public final class MenagerieGameTests {
 					InteractionHand.MAIN_HAND).isEmpty(), "no sample came from the cow's vat");
 			helper.assertTrue(BloodResearch.met(player, cow), "sampling a kept cow did not meet it");
 			helper.assertFalse(BloodResearch.knows(player, cow), "meeting a cow read its blood");
-			// Leading a pig into glass meets the pig.
-			Pig led = helper.spawn(EntityType.PIG, new BlockPos(6, 1, 9));
-			led.setNoAi(true);
+			// Opening the screen of a kept pig meets that kind.
 			player.setPos(feet(helper, 4, 9));
-			SpecimenVatBlockEntity empty = vat(helper, 8, 9, player);
-			MenagerieLeash.leash(player, led);
+			SpecimenVatBlockEntity barn = vat(helper, 8, 9, player);
+			keep(helper, barn, EntityType.PIG, 60);
 			player.getInventory().clearContent();
-			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), empty.getBlockPos(), empty, player, empty::fits),
-					"the led pig did not go in");
-			helper.assertTrue(BloodResearch.met(player, pig), "keeping a pig did not meet it");
+			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), barn.getBlockPos(), barn, player, barn::fits),
+					"the kept pig's screen did not open");
+			player.closeContainer();
+			helper.assertTrue(BloodResearch.met(player, pig), "opening the pig's vessel did not meet it");
 			CompoundTag saved = HemoCapabilityAccess.clinicalBlood(player).serializeNBT(player.registryAccess());
 			helper.assertTrue(saved.getList("Met", 8).size() == 2, "the met kinds were not saved: " + saved);
 			// A player who has met nothing writes no Met key at all.
@@ -1308,6 +1319,311 @@ public final class MenagerieGameTests {
 	}
 
 	// ── The brood (round two P6) ──
+
+	@GameTest(template = EMPTY)
+	public static void anExpeditionRestoresItsEscrowAndReturnsAResearchVial(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = keeper(helper, 3, 1_000)) {
+			var level = helper.getLevel();
+			var player = captured.player;
+			BlockPos pos = at(helper, 5, 1, 5);
+			level.setBlockAndUpdate(pos, BlockInit.mosquito_roost.get().defaultBlockState());
+			var roost = (com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.MosquitoRoostBlockEntity) level.getBlockEntity(pos);
+			ItemStack scent = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+			ClinicalBloodKnowledge.examined(player, scent);
+			roost.inventory().setItem(0, new ItemStack(ItemInit.mosquito_brood.get()));
+			roost.inventory().setItem(1, scent);
+			roost.inventory().setItem(2, new ItemStack(ItemInit.bloody_vial.get(), 2));
+			roost.takeProjectedBlood(player, pos, 100, false);
+			roost.dispatch(player, false);
+			helper.assertTrue(roost.status(2) == 1, "the cow expedition did not leave");
+			helper.assertTrue(roost.inventory().getItem(2).getCount() == 1, "one vial was not reserved");
+			CompoundTag saved = roost.saveWithoutMetadata(level.registryAccess());
+			saved.putLong("ReturnAt", Math.max(1, level.getGameTime() - 100));
+			roost.loadWithComponents(saved, level.registryAccess());
+			helper.assertTrue(BloodSampleData.entityType(roost.inventory().getItem(1)) == EntityType.COW,
+					"reload changed the scent slot");
+
+			helper.runAfterDelay(21, () -> {
+				ItemStack returned = roost.inventory().getItem(3);
+				helper.assertTrue(BloodSampleData.entityType(returned) == EntityType.COW, "no cow sample in the tray");
+				helper.assertTrue(BloodSampleData.cultivationSource(returned), "the returned vial cannot seed");
+				helper.assertTrue(BloodSampleData.donor(returned).equals("expedition:minecraft:cow"), "no stable research record");
+				helper.succeed();
+			});
+		}
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aTickKeepsTypedBloodUntilItIsHarvested(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = keeper(helper, 3, 1_000)) {
+			ServerPlayer player = captured.player;
+			var tick = helper.spawn(EntityInit.lantern_tick.get(), new BlockPos(5, 1, 5));
+			HemoCapabilityAccess.markVatBorn(tick);
+			tick.livingTank().setOwner(player.getUUID());
+			long now = helper.getLevel().getGameTime();
+			var donor = com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem.filled(
+					ResourceLocation.parse("minecraft:cow"), 500, now);
+			player.setItemInHand(InteractionHand.MAIN_HAND, donor);
+			tick.livingTank().use(player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(tick.livingTank().mature(), "500 mL did not grow the tank");
+			helper.assertTrue(((com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionDonor) donor.getItem())
+					.freshMl(donor, now) == 0, "filling the tick duplicated its load");
+			tick.livingTank().use(player, InteractionHand.MAIN_HAND);
+			ItemStack harvested = player.getMainHandItem();
+			var bag = (com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionDonor) harvested.getItem();
+			helper.assertTrue(ResourceLocation.parse("minecraft:cow").equals(bag.kind(harvested))
+					&& bag.freshMl(harvested, now) == 500, "the harvested sac lost blood or type");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aSaddledFleaChargesALeapAndKeepsItsSampleAcrossSave(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer captured = keeper(helper, 3, 1_000)) {
+			ServerPlayer player = captured.player;
+			player.getAbilities().instabuild = false;
+			var flea = helper.spawn(EntityInit.riding_flea.get(), new BlockPos(6, 1, 6));
+			flea.claim(player.getUUID());
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.sampling_saddle.get()));
+			flea.interact(player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(flea.saddled(), "the saddle was not equipped");
+			ItemStack sample = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+			player.setItemInHand(InteractionHand.MAIN_HAND, sample);
+			flea.interact(player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(player.getMainHandItem().isEmpty(), "the sample was not stored");
+			CompoundTag saved = new CompoundTag();
+			flea.addAdditionalSaveData(saved);
+			flea.readAdditionalSaveData(saved);
+			helper.assertTrue(flea.project(player, 100) == 100, "the flea did not take four leap charges");
+			helper.assertTrue(player.startRiding(flea, true), "the keeper could not mount");
+			flea.setOnGround(true);
+			flea.steer(player, com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.JUMP);
+			for (int i = 0; i < 8; i++) {
+				flea.setOnGround(true);
+				flea.travel(Vec3.ZERO);
+			}
+			flea.setOnGround(true);
+			flea.steer(player, 0);
+			flea.travel(Vec3.ZERO);
+			CompoundTag afterLeap = new CompoundTag();
+			flea.addAdditionalSaveData(afterLeap);
+			helper.assertTrue(afterLeap.getDouble("LeapBlood") == 75 && flea.getDeltaMovement().y > 0.5,
+					"no charged leap was applied. Reserve: " + afterLeap.getDouble("LeapBlood")
+							+ ", velocity: " + flea.getDeltaMovement());
+			player.stopRiding();
+			player.setShiftKeyDown(true);
+			flea.interact(player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(player.getInventory().items.stream().anyMatch(
+					stack -> BloodSampleData.entityType(stack) == EntityType.COW), "the stored vial did not survive reload");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aSaddledLeechCanDiveAndLatchUnderwater(GameTestHelper helper) {
+		clear(helper);
+		CapturedPlayer captured = keeper(helper, 3, 1_000);
+		ServerPlayer player = captured.player;
+		ServerLevel level = helper.getLevel();
+		BlockPos centre = at(helper, 8, 2, 6);
+		for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-2, -1, -2), centre.offset(2, 2, 2))) {
+			level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState());
+		}
+		for (int dy = -1; dy <= 2; dy++) level.setBlockAndUpdate(centre.offset(0, dy, 2), Blocks.STONE.defaultBlockState());
+		var leech = helper.spawn(EntityInit.riding_leech.get(), new BlockPos(8, 2, 6));
+		leech.setNoAi(true);
+		leech.claim(player.getUUID());
+		player.setYRot(0);
+		player.setXRot(0);
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.sampling_saddle.get()));
+		leech.interact(player, InteractionHand.MAIN_HAND);
+		player.startRiding(leech, true);
+		helper.runAfterDelay(3, () -> {
+			try (captured) {
+				helper.assertTrue(leech.isInWater() && leech.getControllingPassenger() == player, "fixture is not diving");
+				double startY = leech.getY();
+				leech.steer(player, com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.DIVE);
+				leech.travel(Vec3.ZERO);
+				helper.assertTrue(leech.getY() < startY, "the leech did not descend in water");
+				leech.steer(player, com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.LATCH);
+				leech.travel(Vec3.ZERO);
+				helper.assertTrue(leech.anchored() && leech.getDeltaMovement().equals(Vec3.ZERO), "the leech did not settle onto the wall");
+				leech.steer(player, 0);
+				leech.travel(Vec3.ZERO);
+				leech.steer(player, com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.LATCH);
+				leech.travel(Vec3.ZERO);
+				helper.assertFalse(leech.anchored(), "the leech did not let go");
+				player.stopRiding();
+			}
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aJarTakesTheTickAndLeavesItsHollowhart(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer caught = keeper(helper, 3, 1_000); CapturedPlayer other = keeper(helper, 3, 1_000)) {
+			ServerPlayer player = caught.player;
+			player.getAbilities().instabuild = false;
+			var host = helper.spawn(EntityInit.hollowhind.get(), new BlockPos(6, 1, 6));
+			host.setHart(true);
+			HemoCapabilityAccess.setWildParasites(host, new WildParasiteState(WildParasite.TICK, 1, false));
+			CompoundTag saved = new CompoundTag();
+			host.saveWithoutId(saved);
+			host.load(saved);
+			helper.assertTrue(HemoCapabilityAccess.wildParasites(host).parasite() == WildParasite.TICK,
+					"the tick did not survive the host save");
+			float health = host.getHealth();
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BlockInit.specimen_jar.get()));
+			other.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BlockInit.specimen_jar.get()));
+			var click = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(
+					player, InteractionHand.MAIN_HAND, host);
+			NeoForge.EVENT_BUS.post(click);
+			helper.assertTrue(click.isCanceled() && SpecimenJarData.parasite(player.getMainHandItem()) == WildParasite.TICK,
+					"the host interaction did not collect the tick");
+			var secondClick = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(
+					other.player, InteractionHand.MAIN_HAND, host);
+			NeoForge.EVENT_BUS.post(secondClick);
+			helper.assertTrue(secondClick.isCanceled() && !SpecimenJarData.hasContents(other.player.getMainHandItem()),
+					"two simultaneous clicks both collected something");
+			var state = HemoCapabilityAccess.wildParasites(host);
+			helper.assertTrue(host.isAlive() && host.isHart() && host.getHealth() == health
+					&& state.parasite() == null && state.nextRoll() == WildParasiteRules.nextRoll(helper.getLevel().getGameTime(), true),
+					"capture changed the host or missed its cooldown");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aFullBagDropsOneCatchAndThePlacedJarKeepsIt(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer caught = keeper(helper, 3, 1_000)) {
+			ServerPlayer player = caught.player;
+			player.getAbilities().instabuild = false;
+			player.setPos(feet(helper, 6, 6));
+			var wolf = helper.spawn(EntityType.WOLF, new BlockPos(6, 1, 7));
+			HemoCapabilityAccess.setWildParasites(wolf, new WildParasiteState(WildParasite.FLEA, 1, false));
+			for (int i = 0; i < player.getInventory().items.size(); i++) {
+				player.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 64));
+			}
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BlockInit.specimen_jar.get(), 2));
+			helper.assertTrue(WildParasiteEvents.capture(player, wolf, InteractionHand.MAIN_HAND), "capture failed");
+			helper.assertTrue(player.getMainHandItem().getCount() == 1, "capture did not spend one jar");
+			var level = helper.getLevel();
+			var drops = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(5),
+					item -> SpecimenJarData.parasite(item.getItem()) == WildParasite.FLEA);
+			helper.assertTrue(drops.size() == 1, "full inventory did not drop the filled jar exactly once");
+			var held = drops.getFirst().getItem().copy();
+			drops.getFirst().discard();
+			BlockPos pos = at(helper, 7, 1, 6);
+			var block = BlockInit.specimen_jar.get();
+			level.setBlockAndUpdate(pos, block.defaultBlockState());
+			block.setPlacedBy(level, pos, level.getBlockState(pos), player, held);
+			level.destroyBlock(pos, true, player);
+			var recovered = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3),
+					item -> item.getItem().is(block.asItem()));
+			helper.assertTrue(recovered.size() == 1 && SpecimenJarData.parasite(recovered.getFirst().getItem()) == WildParasite.FLEA,
+					"breaking the display jar did not return its contents exactly once");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void anInfestedPetAllowsItsKeeperToCollect(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer owner = keeper(helper, 3, 1_000); CapturedPlayer stranger = keeper(helper, 3, 1_000)) {
+			Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(6, 1, 6));
+			wolf.tame(owner.player);
+			HemoCapabilityAccess.setWildParasites(wolf, new WildParasiteState(WildParasite.FLEA, 1, false));
+			stranger.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BlockInit.specimen_jar.get()));
+			helper.assertFalse(WildParasiteEvents.capture(stranger.player, wolf, InteractionHand.MAIN_HAND),
+					"a stranger could take fleas from an owned wolf");
+			ItemStack filled = new ItemStack(BlockInit.specimen_jar.get());
+			SpecimenJarData.setParasite(filled, WildParasite.LEECH);
+			owner.player.setItemInHand(InteractionHand.MAIN_HAND, filled);
+			helper.assertFalse(WildParasiteEvents.capture(owner.player, wolf, InteractionHand.MAIN_HAND),
+					"a filled jar took another parasite");
+			owner.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BlockInit.specimen_jar.get()));
+			helper.assertTrue(WildParasiteEvents.capture(owner.player, wolf, InteractionHand.MAIN_HAND),
+					"the wolf's keeper could not remove the fleas");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void caughtParasitesStartVatGrowthAndReturnTheirJars(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer caught = keeper(helper, 3, 1_000)) {
+			ServerPlayer player = caught.player;
+			for (WildParasite kind : List.of(WildParasite.TICK, WildParasite.FLEA, WildParasite.LEECH)) {
+				int x = 3 + kind.ordinal() * 5;
+				SpecimenVatBlockEntity growth = kind == WildParasite.TICK
+						? vat(helper, x, 6, player) : setDown(helper, x, 1, 6);
+				if (kind != WildParasite.TICK) {
+					setDown(helper, x, 1, 7);
+					setDown(helper, x + 1, 1, 6);
+					setDown(helper, x + 1, 1, 7);
+				}
+				var jar = new ItemStack(BlockInit.specimen_jar.get());
+				SpecimenJarData.setParasite(jar, kind);
+				player.setItemInHand(InteractionHand.MAIN_HAND, jar);
+				player.setPos(feet(helper, x, 4));
+				if (kind != WildParasite.TICK) {
+					SpecimenVatBlockEntity small = vat(helper, x, 10, player);
+					useOn(helper, player, small.getBlockPos());
+					helper.assertTrue(!small.growing() && SpecimenJarData.parasite(jar) == kind,
+							"the starter was used on a vat that cannot fit an adult");
+				}
+				useOn(helper, player, growth.getBlockPos());
+				helper.assertTrue(growth.growing() && SpecimenJarData.parasite(jar) == null, "no growth for " + kind);
+				growth.buffer().setBloodVolume(800);
+				tickGrowth(helper, growth, 120);
+				helper.assertTrue(growth.kept().type() == kind.grownType(), "wrong adult for " + kind);
+				if (kind == WildParasite.TICK) {
+					helper.assertTrue(SpecimenVessels.release(helper.getLevel(), growth, player), "the tick did not release");
+					var tick = helper.getLevel().getEntitiesOfClass(
+							com.vincenthuto.hemomancy.common.entity.mob.arthropod.LanternTickEntity.class,
+							new AABB(growth.getBlockPos()).inflate(3)).stream().filter(e -> e.ordinaryTick()).findFirst().orElseThrow();
+					player.setItemInHand(InteractionHand.MAIN_HAND,
+							com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem.filled(
+									ResourceLocation.parse("minecraft:cow"), 500, helper.getLevel().getGameTime()));
+					tick.livingTank().use(player, InteractionHand.MAIN_HAND);
+					helper.assertTrue(tick.livingTank().mature(), "the ordinary tick did not become a tank");
+				}
+			}
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY)
+	public static void aWildSwarmEstablishesARoostAndReturnsTheJar(GameTestHelper helper) {
+		clear(helper);
+		try (CapturedPlayer caught = keeper(helper, 3, 1_000)) {
+			var player = caught.player;
+			var level = helper.getLevel();
+			BlockPos pos = at(helper, 5, 1, 5);
+			level.setBlockAndUpdate(pos, BlockInit.mosquito_roost.get().defaultBlockState());
+			var roost = (com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.MosquitoRoostBlockEntity) level.getBlockEntity(pos);
+			ItemStack jar = new ItemStack(BlockInit.specimen_jar.get());
+			SpecimenJarData.setParasite(jar, WildParasite.MOSQUITO);
+			roost.inventory().setItem(0, jar);
+			ItemStack scent = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+			ClinicalBloodKnowledge.examined(player, scent);
+			roost.inventory().setItem(1, scent);
+			roost.inventory().setItem(2, new ItemStack(ItemInit.bloody_vial.get()));
+			roost.takeProjectedBlood(player, pos, 100, false);
+			roost.dispatch(player, false);
+			helper.assertTrue(roost.status(5) == 1 && roost.inventory().getItem(0).isEmpty(),
+					"the captured swarm did not establish");
+			helper.assertTrue(player.getInventory().items.stream().anyMatch(
+					stack -> stack.is(BlockInit.specimen_jar.get().asItem()) && !SpecimenJarData.hasContents(stack)),
+					"the roost did not return the emptied jar");
+		}
+		helper.succeed();
+	}
 
 	/** A kept cow-like creature at full Vigor in a fresh vat at (x, z), its buffer at {@code buffer} mL. */
 	private static SpecimenVatBlockEntity parent(GameTestHelper helper, int x, int z, ServerPlayer owner, EntityType<? extends Mob> type,
@@ -1330,55 +1646,29 @@ public final class MenagerieGameTests {
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 60)
-	public static void twoFedCowsInAdjacentVatsBearACalfIntoAnEmptyVat(GameTestHelper helper) {
+	public static void theNurseryReservesABroodBeforeGrowth(GameTestHelper helper) {
 		clear(helper);
 		try (CapturedPlayer captured = keeper(helper, 3, 1_000.0D)) {
 			ServerPlayer player = captured.player;
 			player.setPos(feet(helper, 6, 3));
-			SpecimenVatBlockEntity bearer = parent(helper, 6, 6, player, EntityType.COW, 100.0D, 200.0D);
-			SpecimenVatBlockEntity mate = parent(helper, 7, 6, player, EntityType.COW, 100.0D, 200.0D);
-			SpecimenVatBlockEntity cradle = vat(helper, 8, 6, null);
-			// The keeper pairs them from the bearer's screen: the menu's button dispatches to the vessel.
+			SpecimenVatBlockEntity bearer = parent(helper, 6, 6, player, EntityType.COW, 100, 200);
+			SpecimenVatBlockEntity mate = parent(helper, 8, 6, player, EntityType.COW, 100, 200);
+			SpecimenVatBlockEntity cradle = vat(helper, 7, 6, null);
 			player.getInventory().clearContent();
-			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), bearer.getBlockPos(), bearer, player, bearer::fits),
-					"the bearer's screen did not open");
+			helper.assertTrue(SpecimenVessels.useEmptyHand(helper.getLevel(), cradle.getBlockPos(), cradle, player, cradle::fits),
+					"the empty nursery did not open");
 			SpecimenVesselMenu menu = openMenu(player);
-			helper.assertTrue(menu != null && menu.data(VesselView.BROOD_REFUSAL) == BroodRules.Refusal.NONE.ordinal(),
-					"the screen did not offer the brood: " + (menu == null ? "no menu" : menu.data(VesselView.BROOD_REFUSAL)));
-			helper.assertTrue(menu.clickMenuButton(player, SpecimenVesselMenu.BROOD_BUTTON), "the brood button was not taken");
+			helper.assertTrue(menu != null && menu.data(VesselView.PAIR_COUNT) == 1, "adjacent parents did not qualify");
+			helper.assertTrue(menu.clickMenuButton(player, SpecimenVesselMenu.FIRST_NURSERY_BUTTON), "the nursery button was not taken");
 			player.closeContainer();
-			helper.assertTrue(bearer.kept().broodBearer() && mate.kept().paired() && !mate.kept().broodBearer()
-					&& mate.getBlockPos().equals(bearer.kept().broodMate()), "the button did not pair them reciprocally: " + captured.said());
-			double before = buffers(bearer, mate);
-			double cost = BroodRules.broodCost(bearer.kept().maxHealth());
-			broodSeconds(helper, bearer, BroodRules.BROOD_SECONDS - 1);
-			helper.assertFalse(cradle.kept().occupied(), "the calf came a second early");
-			helper.assertTrue(SpecimenBrood.state(helper.getLevel(), bearer) == BroodRules.State.GESTATING,
-					"the brood is not quickening: " + SpecimenBrood.state(helper.getLevel(), bearer));
-			broodSeconds(helper, bearer, 1);
-			helper.assertTrue(Math.abs(before - buffers(bearer, mate) - cost) < 1.0E-6D,
-					"the brood took " + (before - buffers(bearer, mate)) + " mL, not " + cost);
-			helper.assertTrue(cradle.kept().living() && cradle.kept().type() == EntityType.COW, "no calf in the empty vat");
-			helper.assertTrue(cradle.kept().specimen().getInt("Age") < 0, "the calf is not a baby: " + cradle.kept().specimen().getInt("Age"));
-			helper.assertTrue(Math.abs(cradle.kept().vigor() - BroodRules.YOUNG_VIGOR) < 1.0E-6D, "the calf's Vigor is " + cradle.kept().vigor());
-			helper.assertTrue(player.getUUID().equals(cradle.buffer().owner()), "the cradle is not the keeper's");
-			double expected = 100.0D - BroodRules.BROOD_SECONDS / BroodRules.VIGOR_DRAIN_EVERY * BroodRules.VIGOR_DRAIN - BroodRules.BIRTH_VIGOR;
-			helper.assertTrue(Math.abs(bearer.kept().vigor() - expected) < 1.0E-6D && Math.abs(mate.kept().vigor() - expected) < 1.0E-6D,
-					"the parents are at " + bearer.kept().vigor() + " and " + mate.kept().vigor() + ", not " + expected);
-			long now = helper.getLevel().getGameTime();
-			helper.assertTrue(!bearer.kept().paired() && !mate.kept().paired(), "the pair stood after the birth");
-			helper.assertTrue(bearer.kept().resting(now) && mate.kept().resting(now)
-					&& bearer.kept().restUntil() == now + BroodRules.REST_TICKS, "the parents do not rest");
-			helper.assertTrue(BloodResearch.met(player, ResourceLocation.parse("minecraft:cow")), "the keeper did not meet the calf's kind");
-			helper.assertTrue(com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.hasAdvancement(player,
-					com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter.ADV_FIRST_BROOD), "no first-brood advancement");
-			AABB room = AABB.encapsulatingFullBlocks(at(helper, 0, 0, 0), at(helper, 20, 8, 12));
-			helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, room).isEmpty()
-					&& helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, room).isEmpty()
-					&& helper.getLevel().getEntitiesOfClass(Cow.class, room).isEmpty(), "the birth dropped something or set a cow loose");
-			// Resting, they will not pair again.
-			helper.assertTrue(SpecimenBrood.press(helper.getLevel(), bearer, player) == BroodRules.Refusal.RESTING,
-					"a resting cow paired again");
+			helper.assertTrue(cradle.growing() && cradle.buffer().owner().equals(player.getUUID()), "the nursery was not reserved");
+			helper.assertTrue(bearer.kept().vigor() == 80 && mate.kept().vigor() == 80, "parents did not pay once");
+			helper.assertTrue(bearer.kept().resting(helper.getLevel().getGameTime())
+					&& mate.kept().resting(helper.getLevel().getGameTime()), "parents did not begin resting");
+			cradle.buffer().setBloodVolume(225);
+			tickGrowth(helper, cradle, 90);
+			helper.assertTrue(cradle.kept().type() == EntityType.COW && cradle.kept().vatBorn(), "the brood did not mature");
+			helper.assertTrue(Math.abs(cradle.buffer().getBloodVolume()) < 0.0001, "brood feed cost was not 225 mL");
 		}
 		helper.succeed();
 	}

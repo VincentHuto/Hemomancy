@@ -11,6 +11,7 @@ import com.vincenthuto.hemomancy.common.mission.alchemist.OverworldFungalSurveyP
 import com.vincenthuto.hemomancy.common.mission.shared.VagrantMindInquiryProgress;
 import com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftLedgerProgress;
 import com.vincenthuto.hemomancy.common.mission.vicar.VoyagerIntroductionProgress;
+import com.vincenthuto.hemomancy.common.mission.voyager.LongDiveProgress;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -27,6 +28,7 @@ public record OpenHarbingerAssignmentLedgerPacket(
 		int firstDrawsSpecies,
 		OverworldFungalSurveyProgress fungalSurvey,
 		VoyagerIntroductionProgress voyagerIntroduction,
+		LongDiveProgress longDive,
 		boolean circusDiscovered,
 		FirstSeparationLedgerProgress firstSeparation,
 		boolean bodyAnswersBriefed,
@@ -99,6 +101,11 @@ public record OpenHarbingerAssignmentLedgerPacket(
 		buf.writeBoolean(msg.fungalSurvey.reported());
 		buf.writeBoolean(msg.voyagerIntroduction.observed());
 		buf.writeBoolean(msg.voyagerIntroduction.reported());
+		buf.writeBoolean(msg.longDive.offered());
+		buf.writeBoolean(msg.longDive.accepted());
+		buf.writeBoolean(msg.longDive.recorded());
+		buf.writeBoolean(msg.longDive.heard());
+		buf.writeBoolean(msg.longDive.complete());
 		buf.writeBoolean(msg.circusDiscovered);
 		writeFirstSeparation(buf, msg.firstSeparation);
 		buf.writeBoolean(msg.bodyAnswersBriefed);
@@ -178,6 +185,7 @@ public record OpenHarbingerAssignmentLedgerPacket(
 				buf.readVarInt(),
 				new OverworldFungalSurveyProgress(buf.readBoolean(), buf.readVarInt(), buf.readBoolean()),
 				new VoyagerIntroductionProgress(buf.readBoolean(), buf.readBoolean()),
+				new LongDiveProgress(buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean()),
 				buf.readBoolean(),
 				readFirstSeparation(buf),
 				buf.readBoolean(),

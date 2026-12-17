@@ -175,6 +175,11 @@ public final class SchoolCombatEvents {
             if (!fixedPayoff && owner instanceof Player player) {
                 damage *= TemperAffinityRules.damageMultiplier(player, target, hit.primary(), hit.secondary());
             }
+            // Mnemonic Drowning (the whale sin): the whales drown out a marked player's craft, every school hit of theirs.
+            if (owner instanceof Player marked) {
+                damage *= (float) com.vincenthuto.hemomancy.common.mission.voyager.MnemonicDrowningRules.damage(
+                        com.vincenthuto.hemomancy.common.mission.voyager.WhaleSin.drowning(marked));
+            }
             // Gorge (SS-4): a direct hit from a full Edacious set bites harder the deeper the body's deepest state is,
             // read here, before the hit lays or spends anything. It spends nothing and is no payoff on the root.
             if (hit.kind() == SchoolHitContext.Kind.DIRECT && owner != target && SchoolStates.gorges(owner)) {

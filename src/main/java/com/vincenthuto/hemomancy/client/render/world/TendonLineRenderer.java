@@ -78,7 +78,8 @@ public final class TendonLineRenderer {
 			double pulse = Math.sin(time * pulseSpeed + t * 8.0D) * PULSE_SWELL * Math.sin(t * Math.PI);
 			path.add(start.lerp(end, t).add(0.0D, sag + pulse, 0.0D).subtract(cam));
 		}
-		var flow = OutpouringBrushes.flow(OutpouringBrushes.Mat.ANIMUS);
+		// The plain kit's case, as the anchor's sync carried it: plain blood, or Animus with Animus set (2026-12-07).
+		var flow = OutpouringBrushes.flow(anchor.plain() ? OutpouringBrushes.Mat.PLAIN : OutpouringBrushes.Mat.ANIMUS);
 		OutpouringBrushes.ribbonPath(poseStack, flow, path, HAND_WIDTH * 1.9D, ROOT_WIDTH * 1.9D, OutpouringBrushes.WISP,
 				seed + 1, TINT, 0.45F);
 		OutpouringBrushes.ribbonPath(poseStack, flow, path, HAND_WIDTH, ROOT_WIDTH, OutpouringBrushes.RIBBON, seed, TINT,

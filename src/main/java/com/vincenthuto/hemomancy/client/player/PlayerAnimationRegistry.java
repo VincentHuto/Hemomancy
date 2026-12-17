@@ -15,8 +15,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * Every third-person player pose, in priority order. The staff planting pose, the offset reset, the casting pose and
- * the warp chair always apply; of the poses that claim the frame, the first to pose the model wins and the rest are
+ * Every third-person player pose, in priority order. The staff planting pose, the offset reset, the casting pose, the
+ * warp chair and the Transfusion Chair always apply; of the poses that claim the frame, the first to pose the model wins and the rest are
  * skipped. Each animation keeps its own packet, client state, tick, session reset and first-person hand renderer.
  */
 public final class PlayerAnimationRegistry {
@@ -43,6 +43,8 @@ public final class PlayerAnimationRegistry {
 			claims("blood_vial_injection", PlayerAnimationRegistry::injection),
 			claims("living_syringe_draw", PlayerAnimationRegistry::syringeDraw),
 			claims("living_torch_breath", PlayerAnimationRegistry::torchBreath),
+			// The Living Harpoon's draw, throw and haul, ahead of its weapon-art strokes and carry.
+			claims("living_harpoon", LivingHarpoonPose::thirdPerson),
 			claims("weapon_art", WeaponArtPose::thirdPerson),
 			claims("living_weapon_stroke", PlayerAnimationRegistry::livingStroke),
 			claims("animus_moveset", (entity, model, partialTick) ->
@@ -83,6 +85,11 @@ public final class PlayerAnimationRegistry {
 			}),
 			always("somnolent_seat", (entity, model, partialTick) -> {
 				WarpChairPlayerPose.applyModelPose(entity, model);
+				return false;
+			}),
+			// The Transfusion Chair's recline, over whatever came before, as the warp chair's is.
+			always("transfusion_chair", (entity, model, partialTick) -> {
+				TransfusionChairPose.applyModelPose(entity, model);
 				return false;
 			}));
 

@@ -55,6 +55,13 @@ builders called weak. Every section count was recounted from the rows.
 On 2026-12-07 you said you had played every weapon art and every Temper's moveset and accepted them as built, numbers
 included: the 122 moveset play rows, WA-7, WA-8 and the questions BM-1, BM-124, WA-10 and WA-11 are closed and recorded.
 
+On 2026-12-08 the Cortical Storm (the Drift's thunderstorm) was built, first as a cloud shell and then, at your word, as separate cloud banks; its play rows are CS-1 to CS-9, CS-9 under Sound.
+
+On 2026-12-10 the whale song and the Living Harpoon were built (The Long Dive, the Whalesong Scrimshaw, the Living Harpoon, the whale sin): its play rows are WH-1 to WH-22, its remaining work WH-23 to WH-25, and WH-26 and WH-27 record test failures that were already there. The section counts were recounted from the rows.
+
+Later on 2026-12-10 the Temperament transfusion design (the transfusion chair, cannulas and the vat line; first written as "Temperament infusion") was brought into the tree and read against the code. You answered the three questions that reading raised the same day (TI-6: the budget grows with the body; TI-7: the name is transfusion; TI-8: a school may fall below a memory's gate and the chair lists what would be lost); they are recorded with TI-1 to TI-4 under "Rulings that bind" in [the design](superpowers/specs/2026-12-10-temperament-transfusion-design.md). You also ruled the animal's names that day (TI-9): the Crimson Doe becomes the Hollowhind and the Hollowhart, two models and a more gaunt look, and its vellum is Insatiate Vellum; that is recorded there too and built by the plan's Task 0. Its build is TI-5 in section 3.
+
+On 2026-12-10 and 12-11 Temperament transfusion's stage 1 (Degree 3) was built ([TRANSFUSION.md](TRANSFUSION.md)): TI-5 now holds only the later stages (the vat line, the Exchange Cannula, three lines), and its play rows are TI-10 to TI-18. The closing review's notes added one question (TI-19, section 1.2) and three play rows (TI-20 to TI-22), and widened TI-14. The section counts were recounted from the rows.
 
 ## Start here
 
@@ -72,10 +79,10 @@ unplayed is ground blood: free pools and blood that wakes for the Harbinger who 
 
 | Section | Rows | What you do |
 | --- | --- | --- |
-| [1. Needs your answer](#1-needs-your-answer) | 5 | Write in "Your answer". "ok" accepts the recommendation. |
+| [1. Needs your answer](#1-needs-your-answer) | 6 | Write in "Your answer". "ok" accepts the recommendation. |
 | [2. Will be done unless you object](#2-will-be-done-unless-you-object) | 6 | Nothing, unless you disagree with a row. |
-| [3. Remaining work](#3-remaining-work) | 40 (13 ready now) | Pick what to build next. |
-| [4. Play and tune](#4-play-and-tune) | 239 | Play, watch, read, tune. |
+| [3. Remaining work](#3-remaining-work) | 46 (15 ready now) | Pick what to build next. |
+| [4. Play and tune](#4-play-and-tune) | 283 | Play, watch, read, tune. |
 | [5. Parked](#5-parked) | 38 | Nothing. |
 
 The plans behind the task numbers (for example "04 T5") are the chunk files in `docs/owner_answers/`. What the
@@ -163,7 +170,7 @@ and the Mana and Artifice jar pin closed; BM-155 built).
 
 ## 1. Needs your answer
 
-5 rows. You answered all 102 rows on 2026-11-14. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
+6 rows. You answered all 102 rows on 2026-11-14. TI-19 (which budget the transfusion chair's gate list reads) came from the closing review of Temperament transfusion's stage 1 on 2026-12-11. SC-1 (the D6 kit hands out a Saint relic) came from the scar carving build of 2026-11-29. Every answer whose work is built, or that needed no work, is now
 one line under "Rulings that bind" in its topic doc. What is left: one new question the build raised, one from the school-state design of
 2026-11-22 one the blood moveset's build raised (BM-1; BM-2 was built as recommended, and BM-3, Quick Caster's question, went with the pins on 2026-11-27) and one note from its closing review (BM-124, three forms that are number tiers). BM-4, BM-61, BM-89 and BM-90 were built to their
 recommendations by the closing pass on 2026-11-26 and wait in section 4 as builder's calls (BM-117 to BM-122). NQ-10-5 (the PT-85 investigation: only successors are summoned) and NQ-10-1 (no blood font, the D1 proof
@@ -183,6 +190,7 @@ None left: CQ-45 (Along the Red) was closed when ground blood's stage 2 was buil
 | SC-1 | The Vein-Mason's D6 kit now reads its catalyst from the tier-3 scar's recipe (the spec's fix for tier-3 lessons handing out the tier-1 item). For Transcendence (Lux) that catalyst is the first item of `#hemomancy:progression/saint_relics`, so he gives a Lux student a Saint relic for free; Oblivion and Crucible get the first of `resonant_crystals` and `ancient_alloys`. | A: keep it (the kit gives every layer's catalyst). B: when a scar's catalyst is a tag, the kit gives no catalyst and the player finds their own. C: the kit gives the authored layer-3 item instead of the catalyst for those three. | B. The anti-goal was a carve eating a rare offering; a free relic is the mirror of it, and the other five tier-3 catalysts are plain items. | Nothing waits on it; the build gives A. | |
 | SS-14 | The three Blood Lust set passives of the school-state design (all three are built under the names in option A) need player-facing names. "The Phantasmal reaction" already means Distorted Presence, so Phantasmal's needs its own. | A: Gorge (Edacious), Antithesis (Phantasmal), Ashen Wards (Sheolic). B: your names. | A. They are working names in lang keys and cost one line each to change. | Nothing waits on it; the build uses A until you say otherwise. | |
 | WA-1 | The People's Steeple is creative-only (2026-11-30). How is it won, and who may wield it at full strength? Anyone can now, as with the other Unstained weapons, and a Harbinger may still cast while holding it. | A: a Clarity-path reward (late purity stage), Unstained only. B: a world find anyone can wield, purity scaling its damage. C: as A, and a Harbinger may hold it but not wreathe it. | A, decided with the story you are drafting | the acquisition build | |
+| TI-19 | The transfusion chair's list of memories that would fall out of reach (TI-8) is worked out from this sitting's preview, which the fresh blood on the stand caps (`TransfusionService.losingReach` on `TransfusionRules.preview(grown, donor, budget, freshMl)` in `TransfusionChairScreen`), and is headed "Out of reach after this sitting:". Your ruling and the spec say the full remaining budget. The two differ only when the bag holds less fresh blood than the budget left. | A: keep this sitting's preview (the list matches what the drip will really do). B: list what the full remaining budget would put out of reach, whatever the bag holds, and change the heading. | A. A short bag cannot take a school further than its own blood, so the sitting's list is the true one; the next sitting shows its own list again before its line opens. | Nothing waits on it; the build gives A. | |
 | WA-2 | The Steeple's flame costs nothing yet. Should wreathing it spend something? | A: nothing (the 40-tick channel is the cost). B: a measure of White Humor from the reservoir. C: a Pale Humor Flask's coating. | B, if the White Humor reservoir is meant to fuel Unstained acts | the flame's price | |
 
 ---
@@ -223,7 +231,7 @@ task is built. If you disagree with one, write what you want in its last column 
 
 ## 3. Remaining work
 
-40 rows: 13 can be built today, 27 wait on an answer, another task, a play or listening session, or a hold you
+46 rows: 15 can be built today, 31 wait on an answer, another task, a play or listening session, or a hold you
 placed, or are only a watch. Build 2 (2026-11-14 to 2026-11-16, 37 packages, [owner_answers/BUILD_LOG_2.md](owner_answers/BUILD_LOG_2.md))
 built the rest. "Ready" means nothing open touches the row.
 
@@ -248,9 +256,11 @@ built the rest. "Ready" means nothing open touches the row.
 | Crimson Troupe | 3 | 1 | 2 | [15-circus.md](owner_answers/15-circus.md) |
 | Dialogue, lessons and Liber | 1 | 1 | 0 | [16-npc-dialogue-canon-and-liber.md](owner_answers/16-npc-dialogue-canon-and-liber.md) |
 | Sound | 3 | 0 | 3 | the sound audit `docs/audits/2026-11-13-sound/README.md` |
-| Architecture, tests and housekeeping | 2 | 0 | 2 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
+| Architecture, tests and housekeeping | 4 | 1 | 3 | [17-architecture-combat-rules-and-housekeeping.md](owner_answers/17-architecture-combat-rules-and-housekeeping.md) |
 | Weapon arts | 1 | 0 | 1 | WA-5 waits on your designs for each weapon's guard and movement |
+| The Long Dive and the Living Harpoon | 3 | 0 | 3 | [the spec](superpowers/specs/2026-12-10-whale-song-and-living-harpoon-design.md) (built 2026-12-10) and the ledger `.superpowers/sdd/2026-12-10-whale-song-and-living-harpoon/progress.md` |
 | Humoral doctrine | 3 | 0 | 3 | the spec `superpowers/specs/2026-12-01-humoral-constitution-design.md` (project 1 of 4, built 2026-12-01) |
+| Temperament transfusion | 1 | 1 | 0 | the spec `superpowers/specs/2026-12-10-temperament-transfusion-design.md`; stage 1 built from `superpowers/plans/2026-12-10-temperament-transfusion-stage1.md` ([TRANSFUSION.md](TRANSFUSION.md)); the later stages need a plan |
 | School states and the Blood Lust sets | 0 | 0 | 0 | all built 2026-11-24, recorded in [MANIPULATIONS_AND_CASTING.md](MANIPULATIONS_AND_CASTING.md); the discussion is [archived](archive/plans/Hemomancy-which-reading-states-on-targets-player-s-own-discussion-2026-11-22-172321.md) |
 
 ### Verbs, strand skills and cleats
@@ -348,6 +358,14 @@ built the rest. "Ready" means nothing open touches the row.
 | --- | --- | --- | --- |
 | WA-5 | Weapon guards and weapon movements for each weapon (the slots exist and are empty; a weapon guard takes sneak-use only when defined). | M per weapon | waits on your designs |
 
+### The Long Dive and the Living Harpoon
+
+| Task | What is left | Size | State |
+| --- | --- | --- | --- |
+| WH-23 | An item inquiry on a carried whale-song cylinder for the Voyager and the Wayfarer. Inquiry files key on the item id, and a recording is an `ambergris_cylinder` with a component, so a file would also answer for blank cylinders; it needs an inquiry that can read the component. Until then they speak of it only in the Long Dive topic. | S | waits on your call |
+| WH-24 | The standing whale-study system (your option B, later): repeatable songs, engram reading, other lost abilities. The Long Dive would be its first entry. | L | waits on your design |
+| WH-25 | Bonuses for the seven other Living Staff fittings. The hook is there (`FittingBonus`, one bonus a fitting; only `FormOverride` exists). | M | waits on your designs |
+
 ### Humoral doctrine
 
 | Task | What is left | Size | State |
@@ -356,11 +374,19 @@ built the rest. "Ready" means nothing open touches the row.
 | HD-3 | School reframes: each school's look and descriptions pulled toward its humor (Lux as luminous secretion, Tenebris as ink rather than void, Ferric beyond iron, Ductilis as nerve). | L | waits on your design pass |
 | HD-4 | New content: Osseous Bloom to Ferric (check its school states and progression first), and the eight adjacent-school reactions (Hyperaemia, Perfusion, Insulation, Torpor, Adipocere, Mummification, Calcination, Effervescence) through `SchoolReactionRules`. Lux's missing Magister stays D-26. | L | waits on your designs |
 
+### Temperament transfusion
+
+| Task | What is left | Size | State |
+| --- | --- | --- | --- |
+| TI-5 | The later stages of Temperament transfusion ([its design](superpowers/specs/2026-12-10-temperament-transfusion-design.md)): the Anastomotic Cannula and the vat line from the Drip Stand to one Specimen Vat (D4, a new link record beside the sutures in `BloodRoutingSavedData`, the drip drawing on the kept creature's Vigor), the Exchange Cannula (D5, TI-1: the player chooses the one source Temper, 50% lost), and up to three vat lines on one stand. Stage 1 (Degree 3: the chair and stand, the Titration Cannula, the sac and the tick, the Hollowhind and the Hollowhart, the shift, Assimilating and the teaching) was built on 2026-12-10 and 12-11 ([TRANSFUSION.md](TRANSFUSION.md)); the later stages have no plan yet. | L | ready |
+
 ### Architecture, tests and housekeeping
 
 | Task | What is left | Size | State |
 | --- | --- | --- | --- |
 | 17 flakes | Watch `afalteringwillstilltakestheprojection` (`SculptingValidationGameTests`). Its one failure was at x 14,556,977, past the test origin now folded into 1,000,000 blocks. If it fails again inside that range, find the real cause. It did not fail in the final check. | S | watch |
+| WH-26 | Two opt-in clinical GameTests fail on the tree from before the whale-song work (seen in its Task 6 run, 2026-12-10): `allVesselsFillCorkTransferEquipAndSerialize` (the Vanity gourd shift-click) and `journeyAcceptsSilentChoiceAfterRealProjection` (expects a weapon form among the equipped manipulations, stale since forms stopped being equipped on 2026-11-28). Rewrite both to the current rules. | S | ready |
+| WH-27 | `PrivateTestHelperRatchetTest` fails 58 > 57: your untracked `AnnettaBossModelTest.java` (2026-12-08) adds a private read helper. Use the shared `support/` helpers in it, or raise the count when you commit it. | S | waits on your Annetta work |
 | SC-3 (scar carving) | Watch the `scar_carving_validation` suite's shutdown. Once in 13 runs (2026-11-29) the server hung in "Saving worlds": vanilla `ChunkMap.processUnloads` rescheduling a chunk not ready for saving, no Hemomancy frame on any thread (`.superpowers/sdd/2026-11-29-scar-carving/integrate1-scarcarving-hang-dump.txt`). Twelve later runs and every later wave exited cleanly. If it repeats, drain chunk work before stop in the isolation harness. | S | watch |
 
 ### Line work by speaker
@@ -375,7 +401,7 @@ are written one speaker at a time. These rows are not extra work.
 
 ## 4. Play and tune
 
-363 rows. Built things only you can judge by playing, watching, reading or hearing. This is the tweaking and
+283 rows. Built things only you can judge by playing, watching, reading or hearing. This is the tweaking and
 balancing list.
 
 ### Living blood and containers
@@ -588,6 +614,20 @@ as built, numbers included. The rows that stood here (PR-31 to PR-45 and the BM 
 | VX-10, VX-12 (B20) | Judge the batch T1 and T3 looks. One sheet per row: `build/build2/B20-review/texel-sheet-1-items.png` (held weapons, instruments, sarcophagus and pylon items), `texel-sheet-2-staffs.png` (staff heads and the seven fittings), `texel-sheet-3-blocks.png` (podiums, crystals, scyphus, effigies, centrifuge); full size in `build/texel-review/screenshots/`. Measurements before and after: `build/build2/B20-density-before.txt`, `B20-density-after.txt`. Old fitting textures are in `removed_assets/2026-11-15-texel-t3-old-textures/`. | now (B20) |
 | FX-6, V-3b | A glance each: the three resized sprites (before in `build/overnight/P16/png-before/`; the Incandescent Enzyme's tips were repainted) and Ferric rust on 127 tiles (`build/visceral-review-client/screenshots/ferric-p16v1-*.png`). | nothing |
 
+### The Cortical Storm
+
+| Id | What to play, watch, read or tune | After |
+| --- | --- | --- |
+| CS-1 | Fly a Drift archipelago and judge where the cloud banks hang (`CorticalCloudBanks`, all builder's numbers): 80 to 130 banks in clumped masses of 12 to 90 blocks; a collar of 4 to 6 clumps round the brain, 112 to 200 blocks from its centre; under or beside the rims of about half the islands; wisps along about a third of the cables; free banks orbiting 130 to 340 blocks out once every 7,200 to 16,800 ticks, mostly above and below the rings. Too empty, too busy, or clustered wrong? | Now |
+| CS-2 | Judge the strike rate: one strike in five scans with a node within 72 blocks (about one every 50 ticks), sheet flashes every 12 to 40 ticks, a bank-to-bank bolt about every 160. Too busy, or too quiet? | Now |
+| CS-3 | Judge the banks' look (`build/cortical-storm-review/rounds/b5-final/`): torn lobes with level bases and lit shoulders, lit from the brain's side. They still read a little as soft puffs at a distance, and a static fine dither (the march offset) shows on lit cloud at 1280x720. | Now |
+| CS-4 | Inside a bank (`storm-05-bank_inside.png`) is an even violet murk with little form, and the fog closes by how deep you are. Keep it, or give the inside pockets and light? | Now |
+| CS-5 | The fog takes part of the storm's violet haze within its reach, so far islands fade toward violet, not black. Far translucent Mind membrane and far terrain can read as faint violet veils round the brain (`storm-10-bounce_return.png`, `storm-11-wide_outer_ring.png`). Judge the haze's strength. | Now |
+| CS-6 | A strike's leader goes from the node to the nearest bank, which is often beside the island rather than above it, so many strikes run sideways. Judge whether strikes should prefer banks above. | Now |
+| CS-7 | The Mind's height comes from its structure start once its chunk is loaded, else Y 118; the storm replans in place when the real height arrives (a bank jump, once, near the Mind). Judge whether it shows. | Now |
+| CS-8 | Frame time on this machine at 1280x720 with the storm on and off: 0.98 and 0.87 ms at detail 5, 0.96 and 0.92 ms at detail 8 (the final run; earlier runs put the storm's cost at 0.07 to 0.35 ms). Check it on a slower GPU, and from a view with many near banks. | Now |
+| CS-10 | Walk a Phlegethontic Basin and judge the ichor smog (2026-12-09, builder's numbers in `IchorSmogPatches` and `ichor_smog.fsh`): patch size (the pool haze's height is the owner's: at most 1.5 blocks over the blood, 2026-12-09), how thick it is, how hard and how often it lunges at you, how red it glows, and grain when you stand inside it. Only seen in a staged basin, not a generated one. | Now |
+
 ### D0 to D6 journey and bloodlines
 
 | Id | What to play, watch, read or tune | After |
@@ -717,6 +757,7 @@ as built, numbers included. The rows that stood here (PR-31 to PR-45 and the BM 
 | B35 (casts) | Hear a few casts and a Will's or Vesper's casts. Each cast now plays its own `manipulation.<id>.cast` event, which stands in with the same vanilla cue, so a player cast should sound as before. An entity's Blood Shot, Blood Needle and Deadly Gaze now make the player's cast sound (they were silent), an entity's Activation Potential uses the player's quieter cue, and an entity's Blood Cloud is heard over 16 blocks instead of 160. Umbral Rend plays one sweep, not two, and Crimson Flame priming TNT has no flint-and-steel scrape. | now |
 | B35 (thinning) | Hear a termite chew (one quiet wood knock a second instead of a door bang every 8 ticks), a Stained Priestess plunge (only the first and last thorn of the line sound; the ring round the spear is silent), and the Mycophant's yield (the death sound now ends with the 6 s scene). | now |
 | SC-15 (scar carving) | Hear the carve: the Spike's impact and the room's rumble, the sky tearing, the cut opening, the blade dragging, a stray, a layer closing and the scar complete. No bell, brass or copper. Until they are wired the Spike plays vanilla placeholders and the carve is silent. | now |
+| CS-9 | Hear the Cortical Storm's thunder: vanilla `entity.lightning_bolt.thunder` at pitch 0.5 to 0.65, late by distance (17 blocks a tick) and silent past 260 blocks. The mod has no thunder of its own; an authored muffled thunder belongs to a later sound pass. | Now |
 | UN-70 | Fill in [SOUND_CREDITS.md](SOUND_CREDITS.md): 110 of its 121 rows read "source not recorded", including eight `.mp3` files under `sounds/entity/samples/` that no event plays (delete them if they are leftovers). | now |
 
 ### Weapon arts
@@ -724,6 +765,54 @@ as built, numbers included. The rows that stood here (PR-31 to PR-45 and the BM 
 | Id | What to play, watch, read or tune | After |
 | --- | --- | --- |
 | WA-9 | Listen to `item.peoples_steeple.*` and `item.living_axe.haft_*`, edited from Game Audio Pro without your pick (UN-44). | now |
+
+### The Long Dive and the Living Harpoon
+
+Built 2026-12-10 ([the spec](superpowers/specs/2026-12-10-whale-song-and-living-harpoon-design.md); the builders' rulings are in the ledger `.superpowers/sdd/2026-12-10-whale-song-and-living-harpoon/progress.md`). Every number is a first guess in a rules class unless it says it is yours.
+
+| Id | What to play, watch, read or tune | After |
+| --- | --- | --- |
+| WH-1 | Recording reach: within 12 blocks of a living Mnemonic Whale (`WhaleSongRules.RECORD_RANGE`). | Now |
+| WH-2 | Recording time: 60 seconds in total, 1,200 ticks counted a second at a time and kept between dives (`RECORD_TICKS`). | Now |
+| WH-3 | Playback credit: listeners within 8 blocks (`HEAR_RADIUS`) once the song has played 10 seconds (`WhaleSongPlayback.CREDIT_TICKS` 200). | Now |
+| WH-4 | Throw range: 48 blocks if you threw from water, 16 from land (`HarpoonRules`). | Now |
+| WH-5 | Drag speed: 0.9 blocks a tick when the dragged body is in water, 0.3 out of it. | Now |
+| WH-6 | Chain price: 5 mL a block measured from the eyes, so a full water throw costs 240 mL. | Now |
+| WH-7 | The mark: manipulations deal a fifth less and cost a tenth more (your numbers). Feel whether the weight is right for how long atoning takes. | Now |
+| WH-8 | The Mnemonist's tithe: 1,500 mL (not reserve-protected) and one Mnemonic Ambergris. | Now |
+| WH-9 | The thrown head's hit: 8 damage (a trident's), plain: no Temper or school (the owner, 2026-12-11). | Now |
+| WH-10 | The draw: release throws only after 10 ticks held (`MIN_DRAW_TICKS`, a trident's); the head leaves at 2.5 blocks a tick. | Now |
+| WH-11 | Drag and reel limits: a drag, a reel or a head waiting in a body gives up after 160 ticks (`GIVE_UP_TICKS`), arrives within 1.5 blocks, and the head reels home at 2 blocks a tick; a lodged body that moves over 8 blocks in a tick (`TELEPORT_JUMP`) or a chain longer than the range plus 4 (`LEASH_MARGIN`) lets go, charging nothing past it. | Now |
+| WH-12 | The song bed while recording: the 30-second clean song plays for the recorder at the first counted second and every 600 counted ticks after, at volume 0.35; a recorder who leaves the water hears the rest of it. | Now |
+| WH-13 | Look at the harpoon (`harpoonReviewClient`, stills in `build/harpoon-client/screenshots/`; generator `tools/model_export/living_harpoon.py`): rusted hematic iron, a one-sided bearded head after the owner's picture (2026-12-11: straight back, belly, long beard, lug, pierced hole; edge down when held), living socket, the charm's runes on the shaft. Builder's look of the owner's design. Follow-up of 2026-12-10: the honed line is one continuous pale run round the open edge over a mid tone, the beard leaves the belly three pixels thick, the hole sits one pixel off the back, and a lodged head is sunk to the beard's heel in a body (run through a thin one) and to the belly in a wall; a slot draws the 3D model as the other Living forms do, larger, the head filling the upper corner and the shaft cut off cleanly at the slot's lower edges (the owner's call; it replaced a hand-pixelled icon). Judge the slot icon (the pale honed edge is faint on the light inventory grey) and the run-through look on small mobs. | Now |
+| WH-14 | Judge the harpoon's motions and carry (`LivingHarpoonMotions`, `LivingHarpoonPose`) and its four strokes' weights and reach (`LivingHarpoonArtRules`). Builder's notes: the gaff hook and the butt sweep read alike. Since the owner's correction of 2026-12-11 the first-person carry is the two-handed spear family's (the Living Spear's and the People's Steeple's): weapon hand low at the right, the shaft across the view up to the left, the bearded head left of the crosshair a little above it, beard hanging below the shaft; stood slightly more upright and nearer the eye than the Spear's so the longer head reads about a fifth larger. The draw (pulled back and low, point still left), the haul (braced in, socket left of centre), the gaff hook's drag and the butt sweep (which now crosses the lower view instead of passing under it) were re-fitted to it. Judge the head's size at this hold (it is small, as the Spear's is). | Now |
+| WH-15 | Look at the chain (`HarpoonChainRenderer`): since the owner's change of 2026-12-11 it pays out of the held harpoon's empty socket (`HarpoonSocket`), with a thin lit vein pulsing up the shaft from the weapon hand while the head is out; in first person the links nearest the eye are drawn at 0.4 size, growing to full over 3 blocks, so at the socket a link is a little wider than the shaft. The wet links still read flat. | Now |
+| WH-16 | Look at the Staff's whale head and the Scrimshaw's sprite (`tools/model_export/whalesong_scrimshaw.py`): the tail reads thin from the side, the runes are chunky at this texel size, and the head is larger than the other fittings' on purpose. | Now |
+| WH-17 | The Mnemonic Drowning icon (`tools/model_export/harpoon_icons.py`) still uses the old whale shape. Keep or repaint. | Now |
+| WH-18 | Look at the whale's engram glow by night (`mnemonic_whale_glow.py`): the body reads dark at night apart from the engrams. A look only. | Now |
+| WH-19 | The whale-song cylinder has no texture of its own; it keeps the recorded ambergris cylinder's look. Give it one or keep it. | Now |
+| WH-20 | Read the new lines against the sheets in `docs/NPC_VOICES.md`: the Voyager (50 keys: the whale topic, the Long Dive, atonement, replacement, the Scrimshaw inquiry), the Votary Wayfarer (5) and the Mnemonist (7, the tithe). | Now |
+| WH-21 | Listen to the 13 new sound files (throw 3, lodge 3, chain 3, reel 2, the whale song and its clean bed), edited from Game Audio Pro without your pick and checked by spectrum only; the library has no whale or chain, so both are layered and pitched (UN-44). | Now |
+| WH-22 | Confirm in play the behaviours accepted as built: an accidental harpoon hit on a whale counts as the sin; the dissolve refunds nothing; a boss, a player or a body too heavy pulls you to it; every drag of you ends stopped dead; accepting and handing in need a Voyager within 8 blocks. | Now |
+
+### Temperament transfusion
+
+Stage 1 built 2026-12-10 to 12-11 ([TRANSFUSION.md](TRANSFUSION.md); the builders' rulings are in the ledger `.superpowers/sdd/2026-12-10-temperament-transfusion/progress.md`). Every number is a first guess in `TransfusionRules` or `DonorBloodRules` unless the row says it is yours.
+
+| Id | What to play, watch, read or tune | After |
+| --- | --- | --- |
+| TI-10 | The starting numbers that are not yours (the ruled ones are the allowance, the loss, the 50-second drip, the 500 mL and the five minutes): a hit of 4 or more ends the line (`TransfusionRules.INTERRUPT_DAMAGE`), a pulse every 20 ticks (`PULSE_TICKS`); a sac fill or a tick's draw at a vessel costs the kept creature 5 Vigor per 100 mL, none at or under the draw floor (`DonorBloodRules.VIGOR_PER_100_ML`); a tick holds 250 mL, eats 25 mL a day and starves a day after it runs dry; its bite costs a creature 4 health (`TICK_HEALTH_COST`). Feel whether a sitting and its five quiet minutes cost enough. | Now |
+| TI-11 | Taking a tick: a Lantern Tick bred in a vat is knotted out of its jar or vat with a Sinew Cord (`SpecimenVessels.tetherTick`), never a wild one. Say whether the cord is the right way, and whether a tick should starve while it sits in a chest (today it starves only once carried or hung on the stand). | Now |
+| TI-12 | Look at the chair, the Drip Stand and the hung bags (`transfusionReviewClient`, stills in `build/transfusion-client/screenshots/`; generator `tools/model_export/transfusion_chair.py`) and the six icons (`tools/model_export/transfusion_items.py`). All are the builder's scripted look and owed painted art. Builder's notes: the clotted sac keeps a faint pink cast and the full sac's shell is fairly opaque, so its blood reads as dark mottling rather than a clear level; the slack tick is a small dark lump that reads as slack but not much as a tick; the stand's model rises above its one-block outline, so a block set right over it cuts through the hook. | Now |
+| TI-13 | Look at the Hollowhind and the Hollowhart side by side (`hollowhindReviewClient`, generator `tools/model_export/hollow_deer.py`): one animal, plainly female and male, gaunt and not skeletal, the hide drained and ashen. The hart's antler rack and throat ruff and the new spawn-egg colours are the builder's. | Now |
+| TI-14 | Judge the seated pose and the line (`TransfusionChairPose`, `TransfusionLineRenderer`): the recline reads mild (the sitter looks sat up; `RECLINE` 0.36 rad); from the far side the body hides the line; in first person the arm is the vanilla one, so the line ends in the air above the arm board, and the cannula looms large. A first-person arm pose was left out of this stage (the plan's call), though the spec puts the pose in both the third-person and the first-person registries; say whether the first-person arm should be built. | Now |
+| TI-15 | Read the chair's screen (300 by 232): the compass's now and after points sit on top of each other for a small shift, so only one shape shows; an unread donor shows a hollow phial and no preview. | Now |
+| TI-16 | Read the text against the sheets: the Liber pages Transfusion and Transfusion Chair, the Alchemist's `transfusion` lesson (`donors`, `price`), the Bestiary line for a studied kind, the tooltips of the hide, vellum, sac, tick and cannula, the advancement "Another's Lean", Assimilating's description and the eleven refusal lines. None may call a leaning body sick or the chair a cure, and none says "pale". | Now |
+| TI-17 | Listen to the three chair sounds (`block.transfusion_chair.line_open`, `.drip`, `.line_close`), edited from Game Audio Pro without your pick and checked by spectrogram only: a dulled valve hiss with a leather creak, a low single drop in two takes, a leather squeeze and snip. | Now |
+| TI-18 | Confirm in play the behaviours built as calls: either sex at even odds, and a vat brood of two deer breeds; milk and a totem do not end Assimilating; an Unstained player is refused as below the Degree; a sitter who stands up keeps what moved and is Assimilating; using the chair while seated reopens the screen; a player relogging after a crash sits in a rebuilt seat until they use the chair or stand. | Now |
+| TI-20 | At the very end of a nearly emptied body a pulse can move fewer points than its share (the schools outside the donor's hold less than the allowance's share), yet `TransfusionService.pulse` still spends a full pulse's share of the day's budget and returns a full pulse of blood (`FULL_ML` times the share), which the chair drains from the bag. It errs toward the sitter losing budget and blood, never toward minting points. Play a sitting with almost nothing left outside the donor's schools and say whether the last pulse should charge only for what it moved. | Now |
+| TI-21 | Housekeeping (closing review): the GameTest `assimilatingStopsBaseRegenAndTheCoctionFloor` checks that blood regenerates without Assimilating only while `BLOOD_REGEN_ENABLED` is on in the server config; with regeneration off, its "no regeneration while Assimilating" check passes whatever the hook does. It holds under the default config; forcing the config on inside the test would make it hold always. | Now |
+| TI-22 | Housekeeping (closing review): the old name is left in two places. The GameTest is still `theDoeDropsHideAndHideSmokesToVellum` (the plan's own name), and `tools/model_export/hollow_deer.py`'s docstring calls its input "the old doe rig", which is true of the source rig. Say whether to rename the test (to `theHollowhindDropsHideAndHideSmokesToVellum`) and leave the docstring. | Now |
 
 ### Architecture, tests and housekeeping
 

@@ -210,7 +210,7 @@ public final class TelegraphCanvas {
 
 	static LuxUmbraBatch.Material batchMaterial(TelegraphFamily family) {
 		return switch (family) {
-			case ANIMUS, IRON -> LuxUmbraBatch.Material.ANIMUS;
+			case ANIMUS, IRON -> LuxUmbraBatch.Material.PLAIN;
 			case CRUOR -> LuxUmbraBatch.Material.CRUOR;
 			case LUX -> LuxUmbraBatch.Material.LUX;
 			case DUCTILIS -> LuxUmbraBatch.Material.DUCTILIS;

@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
+import com.vincenthuto.hemomancy.common.init.EffectInit;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -47,7 +48,8 @@ public final class TemperEvents {
 	public static void settle(ServerPlayer player, float seconds) {
 		BloodTemper temper = HemoCapabilityAccess.getBloodTemper(player);
 		IBloodTemperament temperament = HemoCapabilityAccess.getBloodTemperament(player);
-		float coction = HumoralConstitution.of(player).coction();
+		// Assimilating a transfusion (TI-4): no coction floor while the donor's blood settles.
+		float coction = player.hasEffect(EffectInit.assimilating) ? 0.0F : HumoralConstitution.of(player).coction();
 		for (EnumBloodTemper school : EnumBloodTemper.values()) {
 			float cap = TemperCharge.cap(player, school);
 			float held = temper.get(school);

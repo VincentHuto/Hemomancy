@@ -1,0 +1,17 @@
+{
+  "cuboids": 155,
+  "faces": 930,
+  "texel_density": "exactly 1 pixel per grid unit on all six faces of every cuboid",
+  "atlas": [
+    256,
+    256
+  ],
+  "unique_opaque_face_texels": 13814,
+  "uv_overlap": false,
+  "embedded_texture_matches_png": true,
+  "hierarchy_complete": true,
+  "insectoid_eyes": 4,
+  "shadow_arms": 2,
+  "quarter_unit_geometry": true,
+  "runtime_changes": false
+}

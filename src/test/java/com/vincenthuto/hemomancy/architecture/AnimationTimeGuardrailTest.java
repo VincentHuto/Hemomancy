@@ -48,6 +48,7 @@ class AnimationTimeGuardrailTest {
 			"client/screen/overlay/LidlessPassageView.java",
 			// Cache stamps: they time how stale a recorded pose is, not an animation.
 			"client/render/item/harbinger/FirstPersonPalm.java",
+			"client/render/item/harbinger/HarpoonSocket.java",
 			"client/render/item/harbinger/HeldWeaponPose.java",
 			// HUD smoothing: eases the rite progress bar by frame time.
 			"client/screen/overlay/CardinalRiteOverlay.java",

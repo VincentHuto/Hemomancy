@@ -155,9 +155,11 @@ votary_wayfarer hemomancy.dialogue.rapport.votary_wayfarer.afraid
 votary_wayfarer hemomancy.dialogue.rapport.votary_wayfarer.why_aboard
 votary_wayfarer hemomancy.dialogue.votary_wayfarer.option.ask_about_fear
 votary_wayfarer hemomancy.dialogue.votary_wayfarer.option.ask_about_voyage
+votary_wayfarer hemomancy.dialogue.votary_wayfarer.option.ask_about_whales
 voyager hemomancy.dialogue.rapport.voyager.the_cog
 voyager hemomancy.dialogue.rapport.voyager.the_whales
 voyager hemomancy.dialogue.voyager.option.ask_about_court
+voyager hemomancy.dialogue.voyager.option.ask_about_whales
 voyager hemomancy.dialogue.voyager.option.ask_about_work
 voyager hemomancy.dialogue.voyager.option.ask_about_wrecks
 zealot hemomancy.dialogue.rapport.zealot.the_one_lost

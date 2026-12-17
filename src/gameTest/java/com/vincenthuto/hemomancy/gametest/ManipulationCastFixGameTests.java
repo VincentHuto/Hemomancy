@@ -90,9 +90,10 @@ public final class ManipulationCastFixGameTests {
 		// Blood moveset stage 3, batch B, added Saltatory Conduction, the Specular Pane, Dead Pledge and Gravewalk (all
 		// QUICK): 123 and 81.
 		// Weapon forms in the moveset retired Conjure Pickaxe (QUICK): 122 and 80.
-		helper.assertTrue(manipulations.size() == 122, "Expected 122 registered manipulations, got " + manipulations.size());
+		// The Whale Song added the Living Harpoon, the Whalesong Scrimshaw's form (QUICK, flicked, never cast): 123 and 81.
+		helper.assertTrue(manipulations.size() == 123, "Expected 123 registered manipulations, got " + manipulations.size());
 		long quick = manipulations.stream().filter(m -> m.getType() == EnumManipulationType.QUICK).count();
-		helper.assertTrue(quick == 80, "Quick manipulation count changed: " + quick);
+		helper.assertTrue(quick == 81, "Quick manipulation count changed: " + quick);
 		helper.assertTrue(names(manipulations, EnumManipulationType.CHARGED).equals(Set.of(
 				"blood_needle", "activation_potential", "blood_aneurysm", "ironhearted", "vitric_combustion",
 				"deadly_gaze", "crimson_coronation", "synaptic_storm", "white_verdict", "rimebound_sentence",

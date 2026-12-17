@@ -15,7 +15,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownM
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.thelemicmemory.ThelemicMemory;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.thelemicmemory.ThelemicMemoryActivationService;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.vascular.EnumVeinSections;
-import com.vincenthuto.hemomancy.common.entity.mob.animal.CrimsonDoeEntity;
+import com.vincenthuto.hemomancy.common.entity.mob.animal.HollowhindEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.*;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.*;
 import com.vincenthuto.hemomancy.common.event.*;
@@ -513,7 +513,7 @@ public final class HarbingerJourneyFixtureGameTests {
 		ServerPlayer player = connectedTestPlayer(helper);
 		BlockPos origin = helper.absolutePos(new BlockPos(14, 3, 14));
 		var originalId = Hemomancy.rloc("barbed_urchin");
-		var journeyId = Hemomancy.rloc("crimson_doe");
+		var journeyId = Hemomancy.rloc("hollowhind");
 		try {
 			HemoCapabilityAccess.getSpecimenBestiary(player).recordSpecimen(originalId);
 			HemoJourneyResult captured = HemoJourneySnapshot.capture(player);
@@ -525,14 +525,14 @@ public final class HarbingerJourneyFixtureGameTests {
 			HemoCapabilityAccess.getInitiatoryDegree(player).setDegreeNumber(2);
 
 			HemoJourneyFixtures.prepare(player, HemoJourneyStage.LIVING_BESTIARY_RECORD, origin);
-			CrimsonDoeEntity doe = helper.getLevel().getEntitiesOfClass(CrimsonDoeEntity.class,
+			HollowhindEntity deer = helper.getLevel().getEntitiesOfClass(HollowhindEntity.class,
 					HemoJourneyFixtures.bounds(origin)).getFirst();
 			ItemStack jar = player.getMainHandItem();
-			InteractionResult result = jar.getItem().interactLivingEntity(jar, player, doe,
+			InteractionResult result = jar.getItem().interactLivingEntity(jar, player, deer,
 					InteractionHand.MAIN_HAND);
-			helper.assertTrue(result.consumesAction() && doe.isRemoved()
+			helper.assertTrue(result.consumesAction() && deer.isRemoved()
 					&& SpecimenJarData.getSpecimenEntityId(player.getMainHandItem()).orElseThrow().equals(journeyId),
-					"The supplied empty jar must capture the real Crimson Doe");
+					"The supplied empty jar must capture the real Hollowhind");
 			HarbingerAlchemistEntity alchemist = helper.getLevel().getEntitiesOfClass(
 					HarbingerAlchemistEntity.class, HemoJourneyFixtures.bounds(origin)).getFirst();
 			NeoForge.EVENT_BUS.post(new DialogueEvent(player,

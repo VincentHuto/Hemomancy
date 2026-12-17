@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VSV",
+    " L "
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:glass_bottle"
+    },
+    "S": {
+      "item": "minecraft:saddle"
+    },
+    "L": {
+      "item": "hemomancy:sinew_cord"
+    }
+  },
+  "result": {
+    "id": "hemomancy:sampling_saddle",
+    "count": 1
+  }
+}

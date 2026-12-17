@@ -387,6 +387,42 @@
     "about": "the Alchemist noting Velorum alone sits in crisis, phlegmatic and running cold, having leaned into what he was",
     "tone": "dry, a little uneasy"
   },
+  "hemomancy.dialogue.alchemist.option.craft.transfusion": {
+    "about": "asking the Alchemist whether the lean of their Temperament can be changed",
+    "tone": "curious"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.transfusion.donors": {
+    "about": "asking the Alchemist what blood can hang on the Transfusion Chair's stand",
+    "tone": "practical"
+  },
+  "hemomancy.dialogue.alchemist.option.craft.transfusion.price": {
+    "about": "asking the Alchemist what a transfusion costs the body",
+    "tone": "wary"
+  },
+  "hemomancy.alchemist.craft.transfusion.line1": {
+    "about": "the Alchemist explaining that a transfusion leans the Temperament toward the donor's Tempers by moving grown points out of the other schools, never adding any",
+    "tone": "exact, clinical"
+  },
+  "hemomancy.alchemist.craft.transfusion.line2": {
+    "about": "the Alchemist saying a transfusion steers either way, deeper into a lean or back toward the middle, and giving the procedure: cannula on the arm board, donor on the stand, sit",
+    "tone": "procedural, neutral about which way"
+  },
+  "hemomancy.alchemist.craft.transfusion.donors.line1": {
+    "about": "the Alchemist describing the vellum sac, why Hollowhind vellum takes blood (the deer was drained before it rose and the hide wants its blood back), and that the dead sac clots",
+    "tone": "exact, a little grim"
+  },
+  "hemomancy.alchemist.craft.transfusion.donors.line2": {
+    "about": "the Alchemist describing the vat-bred tick that drinks until its skin is clear like a blood bag and never clots, and requiring the kind be examined first",
+    "tone": "procedural, unsqueamish"
+  },
+  "hemomancy.alchemist.craft.transfusion.price.line1": {
+    "about": "the Alchemist giving the loss (three in ten points lost) and warning that a school can fall below a memory's need, which the chair lists first",
+    "tone": "exact"
+  },
+  "hemomancy.alchemist.craft.transfusion.price.line2": {
+    "about": "the Alchemist giving the day's allowance, the fifty-second drip and the five minutes of assimilating afterwards",
+    "tone": "exact, procedural"
+  },
   "hemomancy.alchemist.craft.temper.dry.line1": {
     "about": "the Alchemist saying a dry casting still goes but costs more blood and lands softer",
     "tone": "flat, reassuring"

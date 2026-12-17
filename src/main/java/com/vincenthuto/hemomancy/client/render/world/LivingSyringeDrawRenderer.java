@@ -33,7 +33,7 @@ public final class LivingSyringeDrawRenderer {
         var mc = Minecraft.getInstance();
         Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
         var buffers = mc.renderBuffers().bufferSource();
-        AnimusMortemRenderTypes.begin(AnimationTime.gameTime(mc.level, partialTick));
+        PlainBloodRenderTypes.begin(AnimationTime.gameTime(mc.level, partialTick));
         poses.pushPose();
         poses.translate(-camera.x, -camera.y, -camera.z);
         for (var animation : active) {
@@ -49,7 +49,7 @@ public final class LivingSyringeDrawRenderer {
                 draw(poses, buffers, camera, wound, vial, tick, animation.packet.entityId());
         }
         poses.popPose();
-        buffers.endBatch(AnimusMortemRenderTypes.ANIMUS_DEPTH);
+        buffers.endBatch(PlainBloodRenderTypes.PLAIN_DEPTH);
     }
 
     private static void draw(PoseStack poses, MultiBufferSource buffers, Vec3 camera, Vec3 wound, Vec3 vial, float tick, int seed) {

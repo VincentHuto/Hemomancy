@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#hemomancy:parasite_hosts/tick",
+    "#hemomancy:parasite_hosts/flea",
+    "#hemomancy:parasite_hosts/leech"
+  ]
+}

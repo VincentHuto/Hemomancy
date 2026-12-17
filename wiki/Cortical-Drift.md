@@ -41,6 +41,14 @@ Every island in a given stretch of the Drift is connected to at least one other 
 
 One honest limitation: the network doesn't stretch forever. Each orbital system is planned from one Vagrant Mind placement, so its islands are wired locally rather than being connected to the next Mind's orbit across the void.
 
+## The storm
+
+Storm cloud hangs among the islands: separate, torn banks of every size, with the open End sky between them. They gather thickest round the brain, in a ragged collar at different heights, cling under and beside the rims of some islands, trail thin along some of the nerve cables, and drift slowly round the brain above and below the rings. The brain's own soft violet light catches the sides of the banks that face it.
+
+Lightning bounces between the nerves and the cloud. A bolt leaps from a synaptic node into the nearest bank, the light flickers inside it and jumps to a bank or two beside it, and a return stroke comes down to another node, followed by a nerve arc between the two. Sheet lightning glows in the banks between strikes. Fly into a bank and the world closes to a few dozen blocks of violet murk, opening again as you leave it.
+
+The storm is ambience: it does no damage and changes nothing about the fight inside the Mind. Two client settings control it: **Render Cortical Storm** turns it off, and **Cortical Storm Detail** (3 to 8, default 5) trades how finely the cloud is drawn against frame time.
+
 ## Ductilis synergy
 
 This is the payoff for Ferric Ductilis players: synaptic nodes are registered as conductors, so conduction-based manipulations — Storm and its kin — chain along the bridge network exactly like they would through wired-up iron construction blocks. Standing on one island and triggering a conduction cast can carry current down a bridge, into a hub, and out along every bundle it connects to, node by node, with no special setup required. Between that and the Vagrant Mind's own internal web, the Cortical Drift is built to be fought and cast in, not just looked at.

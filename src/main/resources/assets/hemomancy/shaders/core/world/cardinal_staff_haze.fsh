@@ -10,6 +10,9 @@ uniform vec4 HazeState;  // emergence, strength
 uniform vec3 HazeCamera; // camera relative to the box's centre, in blocks
 uniform vec4 HazeShape;  // unused, unused, box half-width, box half-height
 uniform vec4 ColorModulator;
+uniform sampler2D Sampler0;
+uniform mat4 ProjMat;
+uniform vec2 ScreenSize;
 
 in vec3 localPos;
 
@@ -24,6 +27,16 @@ const float EXTINCTION = 9.0;
 const float CROOK_DROP = 0.25;
 
 #moj_import <hemomancy:noise/haze_noise.glsl>
+
+// How far (blocks) the scene stands along this pixel's ray, from the copy of the scene's depth: the march stops there,
+// so a block standing in the box hides the smoke behind it even where the box is drawn without a depth test.
+float sceneDistance() {
+    vec2 uv = gl_FragCoord.xy / ScreenSize;
+    float depth = texture(Sampler0, uv).r;
+    if (depth >= 1.0) return 1.0e6;
+    vec4 view = inverse(ProjMat) * vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    return length(view.xyz / view.w);
+}
 
 // Haze density at a point relative to the crook's centre (blocks), how near the crook it is, and its height.
 float hazeAt(vec3 p, out float nearCrook, out float smoke) {
@@ -61,6 +74,8 @@ void main() {
     // Outside the box only the near faces start rays; inside it, the far faces do.
     if (inside == gl_FrontFacing) discard;
     tNear = max(tNear, 0.0);
+    float sceneT = sceneDistance();
+    tFar = min(tFar, sceneT);
     if (tFar <= tNear) discard;
 
     float jitter = hash13(vec3(gl_FragCoord.xy, fract(HemoTime * 0.13) * 97.0));

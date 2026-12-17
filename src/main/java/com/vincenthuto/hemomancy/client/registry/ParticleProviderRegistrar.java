@@ -18,6 +18,8 @@ public final class ParticleProviderRegistrar {
 
 	@SubscribeEvent
 	public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+		event.registerSpriteSet(ParticleInit.roost_mosquito.get(),
+				com.vincenthuto.hemomancy.client.particle.RoostMosquitoParticle.Provider::new);
 		event.registerSpriteSet(ParticleInit.abocipher.get(), AbocipherParticleFactory::new);
 		event.registerSpriteSet(ParticleInit.lethean_drip.get(), LetheanDripParticle.Provider::new);
 		event.registerSpriteSet(ParticleInit.steeple_ash.get(),

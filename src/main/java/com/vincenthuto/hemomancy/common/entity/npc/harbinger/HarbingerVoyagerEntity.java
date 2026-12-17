@@ -79,6 +79,7 @@ public class HarbingerVoyagerEntity extends PathfinderMob implements Progression
 		DialogueTree tree = com.vincenthuto.hemomancy.common.entity.npc.dialogue.VoyagerIntroductionDialogue.withFieldObservation(
 				HarbingerVoyagerDialogueTrees.forDegree(HemoCapabilityAccess.getPlayerDegreeNumber(player), this.getId()),
 				com.vincenthuto.hemomancy.common.mission.vicar.VoyagerIntroduction.canObserve(player, this));
+		tree = WhaleSongDialogue.withLongDive(WhaleSongDialogue.withWhales(tree), WhaleSongDialogue.View.of(player));
 		return com.vincenthuto.hemomancy.common.entity.npc.dialogue.CourtDiscoveryDialogue.withVoyager(tree,
 				com.vincenthuto.hemomancy.common.entity.npc.dialogue.CourtDiscoveryDialogue.View.of(player));
 	}

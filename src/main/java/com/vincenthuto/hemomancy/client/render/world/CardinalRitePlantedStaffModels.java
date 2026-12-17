@@ -20,7 +20,8 @@ public final class CardinalRitePlantedStaffModels {
 			"living_staff_prismatic_fitting_planted",
 			"living_staff_crimson_vestment_planted",
 			"living_staff_monolithic_frame_planted",
-			"living_staff_assumed_limb_planted"
+			"living_staff_assumed_limb_planted",
+			"living_staff_whalesong_scrimshaw_planted"
 	};
 	private static final List<String> UNIQUE_MODELS = List.of(
 			"living_staff_planted",
@@ -35,7 +36,8 @@ public final class CardinalRitePlantedStaffModels {
 			"living_staff_prismatic_fitting_planted",
 			"living_staff_crimson_vestment_planted",
 			"living_staff_monolithic_frame_planted",
-			"living_staff_assumed_limb_planted");
+			"living_staff_assumed_limb_planted",
+			"living_staff_whalesong_scrimshaw_planted");
 
 	private CardinalRitePlantedStaffModels() {
 	}

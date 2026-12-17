@@ -32,6 +32,10 @@ public class HemoClientConfig {
 	public static ModConfigSpec.BooleanValue RENDER_HEART_NODE_SPREAD;
 	public static ModConfigSpec.DoubleValue CARDINAL_RITE_FOG_VERTICAL_OFFSET;
 	public static ModConfigSpec.BooleanValue RENDER_OCULIFLORA_REVEAL;
+	public static ModConfigSpec.BooleanValue RENDER_CORTICAL_STORM;
+	public static ModConfigSpec.BooleanValue RENDER_ICHOR_SMOG;
+	public static ModConfigSpec.BooleanValue STYLIZED_STORM_AND_SMOG;
+	public static ModConfigSpec.IntValue CORTICAL_STORM_DETAIL;
 	public static ModConfigSpec.EnumValue<LowtideRuinStructureQuality> LOWTIDE_RUIN_STRUCTURE_QUALITY;
 	public static ModConfigSpec.BooleanValue USE_LOW_POLY_VESPER_FIGHT_OUTER_RING;
 	public static ModConfigSpec.EnumValue<CardinalRiteHudMode> CARDINAL_RITE_HUD;
@@ -184,6 +188,22 @@ public class HemoClientConfig {
 				.comment("Render Oculiflora Reticularis local network-sight markers.")
 				.define("renderOculifloraReveal", true);
 
+		RENDER_CORTICAL_STORM = CLIENT_BUILDER
+				.comment("Render the thunderstorm that encloses each Vagrant Mind's archipelago in the Cortical Drift.")
+				.define("renderCorticalStorm", true);
+
+		CORTICAL_STORM_DETAIL = CLIENT_BUILDER
+				.comment("How finely the Cortical Storm's cloud is drawn: its shader takes twice this many samples per pixel. Lower is faster.")
+				.defineInRange("corticalStormDetail", 5, 3, 8);
+
+		RENDER_ICHOR_SMOG = CLIENT_BUILDER
+				.comment("Render the smog boiling off Phlegethontic ichor in its pools and falls.")
+				.define("renderIchorSmog", true);
+
+		STYLIZED_STORM_AND_SMOG = CLIENT_BUILDER
+				.comment("Draw the Cortical Storm's clouds and the ichor smog stylized, as chunky pixels in flat bands of light. Off draws them smooth and fully detailed.")
+				.define("stylizedStormAndSmog", true);
+
 		LOWTIDE_RUIN_STRUCTURE_QUALITY = CLIENT_BUILDER
 				.comment("Controls Mnemonic Lowtide Chamber ruin structure density. HIGH uses the full distant OBJ ruin field, LOW uses fewer OBJ ruin clusters, and OFF disables the ruin structures while keeping the Lowtide sky, lake, and fog.")
 				.defineEnum("lowtideRuinStructureQuality", LowtideRuinStructureQuality.HIGH);
@@ -204,6 +224,22 @@ public class HemoClientConfig {
 	public static boolean useLowPolyVesperFightOuterRing() {
 		return USE_LOW_POLY_VESPER_FIGHT_OUTER_RING == null
 				|| USE_LOW_POLY_VESPER_FIGHT_OUTER_RING.get();
+	}
+
+	public static boolean renderCorticalStorm() {
+		return RENDER_CORTICAL_STORM == null || RENDER_CORTICAL_STORM.get();
+	}
+
+	public static boolean renderIchorSmog() {
+		return RENDER_ICHOR_SMOG == null || RENDER_ICHOR_SMOG.get();
+	}
+
+	public static boolean stylizedStormAndSmog() {
+		return STYLIZED_STORM_AND_SMOG == null || STYLIZED_STORM_AND_SMOG.get();
+	}
+
+	public static int corticalStormDetail() {
+		return CORTICAL_STORM_DETAIL == null ? 5 : CORTICAL_STORM_DETAIL.get();
 	}
 
 	public static boolean bossBarFrames() {

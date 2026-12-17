@@ -7,7 +7,10 @@ import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.lang.reflect.Method;
+import com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperEveningStarPresentationRules;
+import net.minecraft.client.animation.KeyframeAnimations;
+import org.joml.Vector3f;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,7 +21,7 @@ final class VesperModelAssetContractTest {
 
 	@Test
 	void crownedRefusalSplitsTheBlockbenchRiderFromTheGeneratedSixLeggedMount() {
-		ModelPart whole = VesperTheCrownedRefusalModel.createBodyLayer().bakeRoot().getChild("whole");
+		ModelPart whole = VesperRiderMesh.createRoot().getChild("whole");
 		ModelPart rider = whole.getChild("vesper");
 		assertThrows(java.util.NoSuchElementException.class, () -> whole.getChild("lowerBody"),
 				"the rider model must no longer carry the old mount");
@@ -54,67 +57,58 @@ final class VesperModelAssetContractTest {
 
 	@Test
 	void eveningStarUsesTheAuthoredClothAndWeaponAttachmentHierarchy() {
-		ModelPart whole = VesperTheEveningStarModel.createBodyLayer().bakeRoot().getChild("whole");
+		ModelPart whole = VesperEveningStarMesh.createRoot().getChild("whole");
 
 		// The head and arms ride the torso, so a lean or a twist carries the shoulders and neck with it.
 		ModelPart body = whole.getChild("body");
 		assertNotNull(body.getChild("head").getChild("crown"));
 		assertNotNull(body.getChild("head").getChild("hood"));
-		assertNotNull(body.getChild("head").getChild("hair"));
+		assertNotNull(body.getChild("head").getChild("face"));
 		assertNotNull(body.getChild("ClothBack").getChild("ClothBack1").getChild("ClothBack2"));
 		assertNotNull(body.getChild("leftArm").getChild("rShoulder2").getChild("rElbow2"));
 		// A real elbow: the sleeve splits into an upper arm and a forearm that carries the hand.
-		assertNotNull(body.getChild("rightArm").getChild("rShoulder").getChild("rElbow").getChild("rForearm"));
-		assertNotNull(body.getChild("leftArm").getChild("rShoulder2").getChild("rElbow2").getChild("lForearm"));
+		assertNotNull(body.getChild("rightArm").getChild("rShoulder").getChild("rElbow").getChild("rightGrip"));
+		assertNotNull(body.getChild("leftArm").getChild("rShoulder2").getChild("rElbow2").getChild("leftGrip"));
 		// Boots hinge at the ankle; the shin plates belong to the shin.
 		assertNotNull(whole.getChild("leftLeg").getChild("leftLeg2").getChild("leftBoot"));
-		assertNotNull(whole.getChild("leftLeg").getChild("leftLeg2").getChild("lShin"));
 		assertNotNull(whole.getChild("rightLeg").getChild("rightLeg2").getChild("rightBoot"));
-		assertNotNull(whole.getChild("rightLeg").getChild("rightLeg2").getChild("rshin2"));
 	}
 
 	@Test
-	void vesperHeadsRotateAroundTheAuthoredNeckPivots() {
-		ModelPart crownedWhole = VesperTheCrownedRefusalModel.createBodyLayer().bakeRoot().getChild("whole");
+	void vesperHeadsRotateAtTheCollar() {
+		ModelPart crownedWhole = VesperRiderMesh.createRoot().getChild("whole");
 		ModelPart crownedHead = crownedWhole.getChild("vesper").getChild("head2");
-		assertPartPosition(crownedHead, -2.0143F, -11.4387F, 0.2109F);
-		assertPartPosition(crownedHead.getChild("hood1"), 22.0F, 3.075F, -0.375F);
+		assertPartPosition(crownedHead, 0.0F, -11.8297F, -0.2018F);
+		assertPartPosition(crownedHead.getChild("hood"), 0.0F, 0.0F, 0.0F);
 
-		ModelPart eveningWhole = VesperTheEveningStarModel.createBodyLayer().bakeRoot().getChild("whole");
+		ModelPart eveningWhole = VesperEveningStarMesh.createRoot().getChild("whole");
 		ModelPart eveningHead = eveningWhole.getChild("body").getChild("head");
-		assertPartPosition(eveningHead, -0.3813F, -19.942F, 1.3466F);
-		assertPartPosition(eveningHead.getChild("hood"), 20.125F, 3.075F, -0.375F);
+		assertPartPosition(eveningHead, 0.0F, -15.5F, 0.0F);
+		assertPartPosition(eveningHead.getChild("hood"), 0.0F, 0.0F, 0.0F);
 	}
 
 	@Test
 	void eveningStarBodyRotatesAroundTheWaist() {
-		ModelPart whole = VesperTheEveningStarModel.createBodyLayer().bakeRoot().getChild("whole");
+		ModelPart whole = VesperEveningStarMesh.createRoot().getChild("whole");
 		ModelPart body = whole.getChild("body");
 
-		// The torso hinges just above the hips, so a lean folds at the waist instead of swinging the hips off the
-		// legs; every child moved with the pivot and still sits where it was authored.
-		assertPartPosition(body, 0.3594F, 10.0F, -0.3722F);
-		assertPartPosition(body.getChild("ClothBack"), 19.4937F, 1.583F, 7.5716F);
-		assertPartPosition(body.getChild("SideclothL"), 5.4438F, 1.508F, 0.9716F);
-		assertPartPosition(body.getChild("SideclothL4"), -6.9562F, 1.508F, 0.9716F);
-		assertPartPosition(body.getChild("cloak"), -1.5063F, -16.3656F, 6.8371F);
-		assertPartPosition(body.getChild("belt"), -0.5062F, 20.3163F, 1.2216F);
-		assertPartPosition(body.getChild("rightArm"), -7.2563F, -13.867F, 0.9716F);
-		assertPartPosition(body.getChild("leftArm"), 6.2437F, -13.867F, 0.9716F);
+		assertPartPosition(body, 0.0F, -26.0F, 0.0F);
+		assertPartPosition(body.getChild("ClothBack"), 0.0F, -17.0F, 4.0F);
+		assertPartPosition(body.getChild("SideclothL1"), -4.0F, 1.0F, -1.25F);
+		assertPartPosition(body.getChild("SideclothL5"), 4.0F, 1.0F, -1.25F);
+		assertPartPosition(body.getChild("belt"), 0.0F, 0.0F, 0.0F);
+		assertPartPosition(body.getChild("rightArm"), -7.0F, -14.75F, 0.0F);
+		assertPartPosition(body.getChild("leftArm"), 7.0F, -14.75F, 0.0F);
 	}
 
 	@Test
-	void crownedRiderWeaponAttachmentFollowsTheRightHandHierarchy() throws Exception {
-		ModelPart root = VesperTheCrownedRefusalModel.createBodyLayer().bakeRoot();
-		VesperTheCrownedRefusalModel model = new VesperTheCrownedRefusalModel(root);
-		Method attachment = assertDoesNotThrow(() -> VesperTheCrownedRefusalModel.class
-				.getMethod("translateToRiderWeapon", PoseStack.class));
-
+	void crownedRiderWeaponAttachmentFollowsTheRightHandHierarchy() {
+		var model = new VesperTheCrownedRefusalModel();
 		PoseStack actual = new PoseStack();
-		attachment.invoke(model, actual);
+		model.translateToRiderWeapon(actual);
 
 		PoseStack expected = new PoseStack();
-		ModelPart whole = root.getChild("whole");
+		ModelPart whole = model.root().getChild("whole");
 		ModelPart rider = whole.getChild("vesper");
 		ModelPart rightArm = rider.getChild("rightArm");
 		ModelPart shoulder = rightArm.getChild("rShoulder");
@@ -124,20 +118,30 @@ final class VesperModelAssetContractTest {
 		rightArm.translateAndRotate(expected);
 		shoulder.translateAndRotate(expected);
 		elbow.translateAndRotate(expected);
-		expected.translate(0.0D, 0.78D, -0.4D);
+		elbow.getChild("rightGrip").translateAndRotate(expected);
 
 		assertMatrixEquals(expected.last().pose(), actual.last().pose());
 	}
 
 	@Test
 	void runtimeTexturesMatchTheNewUvCanvases() throws Exception {
-		assertTextureSize("vesper_crowned_refusal.png", 1024, 1024);
-		assertTextureSize("vesper_evening_star.png", 256, 256);
+		var art = Path.of("docs/art/vesper_npc");
+		assertArrayEquals(Files.readAllBytes(art.resolve("vesper_npc.png")),
+				Files.readAllBytes(TEXTURE_ROOT.resolve("vesper_rider.png")));
+		var phaseTwo = assertTextureSize("vesper_evening_star_redesign.png", 512, 256);
+		var unhooded = ImageIO.read(art.resolve("vesper_evening_star_unhooded.png").toFile());
+		var hooded = ImageIO.read(art.resolve("vesper_npc.png").toFile());
+		for (int y = 0; y < 256; y++) {
+			for (int x = 0; x < 256; x++) {
+				assertEquals(unhooded.getRGB(x, y), phaseTwo.getRGB(x, y));
+				assertEquals(hooded.getRGB(x, y), phaseTwo.getRGB(x + 256, y));
+			}
+		}
 	}
 
 	@Test
 	void eveningStarLowHealthMaskOnlyContainsTheNewRedAccents() throws Exception {
-		BufferedImage lines = assertTextureSize("vesper_evening_star_lines.png", 256, 256);
+		BufferedImage lines = assertTextureSize("vesper_evening_star_redesign_lines.png", 512, 256);
 		long visiblePixels = 0L;
 		for (int y = 0; y < lines.getHeight(); y++) {
 			for (int x = 0; x < lines.getWidth(); x++) {
@@ -151,8 +155,27 @@ final class VesperModelAssetContractTest {
 						"Emissive mask contains a non-red texel at " + x + "," + y);
 			}
 		}
-		assertTrue(visiblePixels >= 1_000 && visiblePixels <= 4_096,
+		assertTrue(visiblePixels >= 500 && visiblePixels <= 4_096,
 				"Emissive mask should isolate the authored red accents, not the entire skin");
+	}
+
+	@Test
+	void crownAnimationBindsToTheRevealedMeshAndWaitsForTheHood() {
+		var model = new VesperTheEveningStarModel();
+		var animation = VesperBurningCrownAnimation.LOOP;
+		assertTrue(animation.looping());
+		assertEquals(2.5F, animation.lengthInSeconds());
+		animation.boneAnimations().keySet().forEach(name ->
+				assertTrue(model.getAnyDescendantWithName(name).isPresent(), name));
+		var crown = model.getAnyDescendantWithName("burning_crown").orElseThrow();
+		assertFalse(crown.visible, "the body pass must omit the translucent effects");
+		var flame = model.getAnyDescendantWithName("left_brow_flame").orElseThrow();
+		KeyframeAnimations.animate(model, animation, 625, 1.0F, new Vector3f());
+		assertNotEquals(1.0F, flame.yScale);
+		assertFalse(VesperEveningStarPresentationRules.shouldRenderBurningCrown(false, -1, false));
+		assertFalse(VesperEveningStarPresentationRules.shouldRenderBurningCrown(true, 29, false));
+		assertTrue(VesperEveningStarPresentationRules.shouldRenderBurningCrown(true, 30, false));
+		assertFalse(VesperEveningStarPresentationRules.shouldRenderBurningCrown(true, 30, true));
 	}
 
 	private static BufferedImage assertTextureSize(String name, int width, int height) throws Exception {

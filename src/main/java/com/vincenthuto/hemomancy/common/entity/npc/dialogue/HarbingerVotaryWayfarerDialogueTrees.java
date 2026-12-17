@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class HarbingerVotaryWayfarerDialogueTrees {
@@ -18,40 +19,42 @@ public final class HarbingerVotaryWayfarerDialogueTrees {
 
 	public static DialogueTree forDegree(int degree, int entityId) {
 		if (degree <= 0) {
-			return basic(entityId, "uninitiated",
+			return basic(entityId, false, "uninitiated",
 					"hemomancy.votary_wayfarer.uninitiated.line1",
 					"hemomancy.votary_wayfarer.uninitiated.line2");
 		}
 		if (degree < 5) {
-			return basic(entityId, "peer",
+			return basic(entityId, true, "peer",
 					"hemomancy.votary_wayfarer.peer.line1",
 					"hemomancy.votary_wayfarer.peer.line2");
 		}
-		return basic(entityId, "senior",
+		return basic(entityId, true, "senior",
 				"hemomancy.votary_wayfarer.senior.line1",
 				"hemomancy.votary_wayfarer.senior.line2");
 	}
 
 	public static DialogueTree purifying(int entityId) {
-		return basic(entityId, "purifying",
+		return basic(entityId, false, "purifying",
 				"hemomancy.votary_wayfarer.purifying.line1",
 				"hemomancy.votary_wayfarer.purifying.line2");
 	}
 
 	public static DialogueTree clarity(int entityId) {
-		return basic(entityId, "clarity",
+		return basic(entityId, false, "clarity",
 				"hemomancy.votary_wayfarer.clarity.line1",
 				"hemomancy.votary_wayfarer.clarity.line2");
 	}
 
-	private static DialogueTree basic(int entityId, String rootId, String... lines) {
-		return DialogueTree.builder(SPEAKER, VOTARY_ICON, entityId)
-				.addNode(new DialogueNode(rootId, List.of(lines), List.of(
-						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_voyage", "voyage", null).withLore(),
-						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_fear", "fear", null).withLore(),
-						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_item", "item_hint", null),
-						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.leave", null, null)
-				)))
+	/** {@code whales}: a Harbinger's tree, where the Wayfarer also repeats what the captain says about the whales. */
+	private static DialogueTree basic(int entityId, boolean whales, String rootId, String... lines) {
+		List<DialogueOption> root = new ArrayList<>(List.of(
+				new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_voyage", "voyage", null).withLore(),
+				new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_fear", "fear", null).withLore()));
+		if (whales) root.add(new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_whales", "whales", null).withLore());
+		root.add(new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_item", "item_hint", null));
+		root.add(new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.leave", null, null));
+		DialogueTree.Builder tree = DialogueTree.builder(SPEAKER, VOTARY_ICON, entityId)
+				.addNode(new DialogueNode(rootId, List.of(lines), root))
 				.addNode(new DialogueNode("voyage", List.of(
 						"hemomancy.votary_wayfarer.voyage.line1",
 						"hemomancy.votary_wayfarer.voyage.line2"
@@ -66,8 +69,15 @@ public final class HarbingerVotaryWayfarerDialogueTrees {
 						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_voyage", "voyage", null).withLore(),
 						new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.leave", null, null)
 				)))
-				.addNode(itemHintNode())
-				.build();
+				.addNode(itemHintNode());
+		if (whales) tree.addNode(new DialogueNode("whales", List.of(
+				"hemomancy.votary_wayfarer.whales.line1",
+				"hemomancy.votary_wayfarer.whales.line2"
+		), List.of(
+				new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.ask_about_voyage", "voyage", null).withLore(),
+				new DialogueOption("hemomancy.dialogue.votary_wayfarer.option.leave", null, null)
+		)));
+		return tree.build();
 	}
 
 	private static DialogueNode itemHintNode() {

@@ -1,8 +1,7 @@
-"""Painted ground pools and the blood-creep overlay for the Annetta encounter.
+"""Painted ground pools for the Annetta encounter.
 
     pool_humor.png         milky white-blue Unstained humor
     pool_reanimation.png   dark arterial pool with vessels reaching in from the rim
-    annetta_blood_creep.png  whole-atlas wet blood laid over Annetta as the pool climbs her body
 
     python tools/model_export/annetta_pools.py
 """
@@ -13,7 +12,6 @@ from PIL import Image
 from annetta_kit import TEXTURE_DIR, h, mix, smooth
 
 SIZE = 64
-CREEP_SIZE = 128
 
 
 def ragged(px, py, seed):
@@ -55,20 +53,25 @@ def main():
          accent_rule=lambda px, py, d: d > 0.3 and abs(math.sin(math.atan2(py - 32, px - 32) * 7 + d * 3)) < 0.1 * d
          ).save(TEXTURE_DIR / 'pool_reanimation.png')
 
-    # Laid over Annetta's atlas, so it matches its size (128, at block density); patterns keep their old UV scale.
-    creep = Image.new('RGBA', (CREEP_SIZE, CREEP_SIZE))
-    k = 256 / CREEP_SIZE
-    for py in range(CREEP_SIZE):
-        for px in range(CREEP_SIZE):
-            x, y = (px + 0.5) * k, (py + 0.5) * k
+    print('Annetta pools written')
+
+
+def blood_creep(atlas):
+    """Paint the pool's blood over the occupied texels, including the vestments' cutouts."""
+    creep = Image.new('RGBA', atlas.size)
+    for py in range(atlas.height):
+        for px in range(atlas.width):
+            alpha = atlas.getpixel((px, py))[3]
+            if not alpha:
+                continue
+            x, y = (px + 0.5) * 2, (py + 0.5) * 2
             rgb = mix((120, 10, 24), (52, 4, 12), smooth(x, y, 0, 6.0, 5))
             if abs(smooth(x, y, 0, 4.0, 9) - 0.5) < 0.05:
-                rgb = (34, 2, 8)                            # vessels knitting through her
+                rgb = (34, 2, 8)
             elif h(px, py, 1) > 0.97:
-                rgb = (190, 40, 50)                         # wet glint
-            creep.putpixel((px, py), rgb + (255,))
-    creep.save(TEXTURE_DIR / 'annetta_blood_creep.png')
-    print('pools and blood creep written')
+                rgb = (190, 40, 50)
+            creep.putpixel((px, py), rgb + (alpha,))
+    return creep
 
 
 if __name__ == '__main__':

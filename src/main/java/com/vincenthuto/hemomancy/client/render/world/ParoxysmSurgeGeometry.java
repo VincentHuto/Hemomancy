@@ -77,7 +77,7 @@ final class ParoxysmSurgeGeometry {
 
     private static LuxUmbraBatch.Material material(EnumBloodTemper school) {
         return switch (school) {
-            case ANIMUS -> LuxUmbraBatch.Material.ANIMUS;
+            case ANIMUS -> LuxUmbraBatch.Material.PLAIN;
             case FLAMMEUS -> LuxUmbraBatch.Material.FLAME;
             case LUX -> LuxUmbraBatch.Material.LUX;
             case FERRIC -> LuxUmbraBatch.Material.MOLTEN;

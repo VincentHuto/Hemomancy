@@ -189,7 +189,23 @@ public final class ManipulationVisuals {
         // sinks it. A body the field holds blind, keyed to it (to = the field's anchor, radius its half width, count 1 + a
         // seed); a zero life retires it. A shadow clinging to a body's eyes, keyed to it (to = the pool's mouth, radius its
         // half width, count 1 + a seed); a zero life retires it.
-        WOKEN_SHADE, SHADE_FIELD, SHADE_BLIND, EYE_SHADOW
+        WOKEN_SHADE, SHADE_FIELD, SHADE_BLIND, EYE_SHADOW,
+        // The manipulation looks pass (2026-12-07): eight forms held for each school, so its looks can take a cue of
+        // their own without editing this enum. Each is drawn by the look its school registers on it in
+        // client/render/world/looks/<school>/<School>Looks; a reserved form no look claims draws nothing.
+        ANIMUS_LOOK_1, ANIMUS_LOOK_2, ANIMUS_LOOK_3, ANIMUS_LOOK_4, ANIMUS_LOOK_5, ANIMUS_LOOK_6, ANIMUS_LOOK_7, ANIMUS_LOOK_8,
+        FLAMMEUS_LOOK_1, FLAMMEUS_LOOK_2, FLAMMEUS_LOOK_3, FLAMMEUS_LOOK_4, FLAMMEUS_LOOK_5, FLAMMEUS_LOOK_6, FLAMMEUS_LOOK_7,
+        FLAMMEUS_LOOK_8,
+        DUCTILIS_LOOK_1, DUCTILIS_LOOK_2, DUCTILIS_LOOK_3, DUCTILIS_LOOK_4, DUCTILIS_LOOK_5, DUCTILIS_LOOK_6, DUCTILIS_LOOK_7,
+        DUCTILIS_LOOK_8,
+        LUX_LOOK_1, LUX_LOOK_2, LUX_LOOK_3, LUX_LOOK_4, LUX_LOOK_5, LUX_LOOK_6, LUX_LOOK_7, LUX_LOOK_8,
+        MORTEM_LOOK_1, MORTEM_LOOK_2, MORTEM_LOOK_3, MORTEM_LOOK_4, MORTEM_LOOK_5, MORTEM_LOOK_6, MORTEM_LOOK_7, MORTEM_LOOK_8,
+        CONGEATIO_LOOK_1, CONGEATIO_LOOK_2, CONGEATIO_LOOK_3, CONGEATIO_LOOK_4, CONGEATIO_LOOK_5, CONGEATIO_LOOK_6,
+        CONGEATIO_LOOK_7, CONGEATIO_LOOK_8,
+        FERRIC_LOOK_1, FERRIC_LOOK_2, FERRIC_LOOK_3, FERRIC_LOOK_4, FERRIC_LOOK_5, FERRIC_LOOK_6, FERRIC_LOOK_7, FERRIC_LOOK_8,
+        TENEBRIS_LOOK_1, TENEBRIS_LOOK_2, TENEBRIS_LOOK_3, TENEBRIS_LOOK_4, TENEBRIS_LOOK_5, TENEBRIS_LOOK_6, TENEBRIS_LOOK_7,
+        TENEBRIS_LOOK_8,
+        PLAIN_LOOK_1, PLAIN_LOOK_2, PLAIN_LOOK_3, PLAIN_LOOK_4, PLAIN_LOOK_5, PLAIN_LOOK_6, PLAIN_LOOK_7, PLAIN_LOOK_8
     }
 
     public static void burst(ServerLevel level, Form form, Vec3 from, Vec3 to, double radius, int ticks) {

@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.client.render.world.rite;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.client.render.HemoRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.SceneDepthCopy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -78,6 +79,8 @@ public final class DaemonHazeQueue {
 		if (draws.isEmpty() && staffs.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
 		Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
+		// Each ray stops where the world stands (the shaders read this copy of the scene's depth).
+		SceneDepthCopy.take(mc);
 		MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
 		float[] staffBox = boxVertices(DaemonHaze.STAFF_HAZE_HALF_WIDTH, DaemonHaze.STAFF_HAZE_HALF_HEIGHT);
 		for (StaffDraw staff : staffs) {

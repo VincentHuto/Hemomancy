@@ -18,7 +18,7 @@ class SpecimenJarCapturableResourceTest {
 		assertContains("wild morphling polyps are capturable", tag, "\"hemomancy:morphling_polyp\"");
 		assertContains("barbed urchins are capturable", tag, "\"hemomancy:barbed_urchin\"");
 		assertContains("hemojellies are capturable", tag, "\"hemomancy:hemojelly\"");
-		assertContains("crimson does are capturable", tag, "\"hemomancy:crimson_doe\"");
+		assertContains("hollowhinds are capturable", tag, "\"hemomancy:hollowhind\"");
 		assertContains("venous striders are capturable", tag, "\"hemomancy:venous_strider\"");
 		assertContains("scarlet serpents are capturable", tag, "\"hemomancy:scarlet_serpent\"");
 		assertContains("venom rib centipedes are capturable", tag, "\"hemomancy:venom_rib_centipede\"");

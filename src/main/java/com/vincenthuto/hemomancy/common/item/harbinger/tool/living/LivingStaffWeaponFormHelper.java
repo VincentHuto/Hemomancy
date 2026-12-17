@@ -211,6 +211,7 @@ public final class LivingStaffWeaponFormHelper {
 		return switch (formName) {
 			case LivingStaffWeaponFormRules.CONJURE_AXE -> ItemInit.living_axe.get();
 			case LivingStaffWeaponFormRules.CONJURE_SPEAR -> ItemInit.living_spear.get();
+			case LivingStaffWeaponFormRules.CONJURE_HARPOON -> ItemInit.living_harpoon.get();
 			case LivingStaffWeaponFormRules.CONJURE_CLAWS -> ItemInit.living_baghnakh.get();
 			case LivingStaffWeaponFormRules.CONJURE_CROSSBOW -> ItemInit.living_crossbow.get();
 			case LivingStaffWeaponFormRules.CONJURE_TORCH -> ItemInit.living_torch.get();

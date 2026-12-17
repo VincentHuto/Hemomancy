@@ -30,7 +30,7 @@ final class WeaponConjureGeometry {
     /** How a school draws an outline: shader shapes for line, glow and knot, and its body/core/clot colours. */
     private record Look(LuxUmbraBatch.Material material, int line, int glow, int knot, int body, int core, int clot) {}
 
-    private static final Look FRESH = new Look(LuxUmbraBatch.Material.ANIMUS, LuxUmbraGeometry.RIBBON, LuxUmbraGeometry.WISP,
+    private static final Look FRESH = new Look(LuxUmbraBatch.Material.PLAIN, LuxUmbraGeometry.RIBBON, LuxUmbraGeometry.WISP,
             LuxUmbraGeometry.FOCUS, TINT, CORE, CLOT);
 
     private WeaponConjureGeometry() {}

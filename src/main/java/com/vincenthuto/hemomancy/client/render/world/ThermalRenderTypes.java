@@ -29,9 +29,10 @@ public final class ThermalRenderTypes {
             case GLASS -> GLASS;
             case CRUOR -> CRUOR;
             case DUCTILIS -> FerricDuctilisRenderTypes.NERVES;
-            case ANIMUS -> AnimusMortemRenderTypes.ANIMUS;
-            case MORTEM -> AnimusMortemRenderTypes.MORTEM;
-            case PUTRICIEL_ROT -> AnimusMortemRenderTypes.PUTRICIEL_ROT;
+            case PLAIN -> PlainBloodRenderTypes.PLAIN;
+            case ANIMUS -> AnimusRenderTypes.ANIMUS;
+            case MORTEM -> MortemRenderTypes.MORTEM;
+            case PUTRICIEL_ROT -> MortemRenderTypes.PUTRICIEL_ROT;
             case RIME -> RIME;
         };
     }

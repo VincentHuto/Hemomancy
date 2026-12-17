@@ -75,7 +75,7 @@ public final class PuppeteerThreadRenderer {
 		}
 
 		MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
-		RenderType type = ManipulationMaterials.ANIMUS.renderType();
+		RenderType type = ManipulationMaterials.PLAIN.renderType();
 		VertexConsumer consumer = buffer.getBuffer(type);
 		Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
 		Map<CrossbarGroup, List<Integer>> groups = new HashMap<>();

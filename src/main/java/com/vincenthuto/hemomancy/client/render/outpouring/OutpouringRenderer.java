@@ -125,6 +125,11 @@ public final class OutpouringRenderer {
         }
     }
 
+    /** A mote's blood: an Animus cast's is Animus's own, any other school's is plain blood (the manipulation looks pass). */
+    private static Mat blood(EnumBloodTemper school) {
+        return school == EnumBloodTemper.ANIMUS ? Mat.ANIMUS : Mat.PLAIN;
+    }
+
     private static void mote(View view, EnumBloodTemper school, Mote m, Vec3 at, float age, float alpha) {
         var p = view.p;
         switch (m.kind) {
@@ -136,9 +141,9 @@ public final class OutpouringRenderer {
                             OutpouringBrushes.FROST_STRAND, m.seed, 0xFFFFFF, alpha * .8f);
                     OutpouringBrushes.clot(p, OutpouringBrushes.core(view.buffers), at, m.size * .7, m.seed, age * .1, alpha);
                 } else {
-                    if (path.size() > 1) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(Mat.ANIMUS), path, m.size * .55, m.size * .12,
+                    if (path.size() > 1) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(blood(school)), path, m.size * .55, m.size * .12,
                             OutpouringBrushes.RIBBON, m.seed, 0xFFFFFF, alpha);
-                    OutpouringBrushes.card(p, OutpouringBrushes.flow(Mat.ANIMUS), at, view.right, view.up, m.size * .5, m.size * .5,
+                    OutpouringBrushes.card(p, OutpouringBrushes.flow(blood(school)), at, view.right, view.up, m.size * .5, m.size * .5,
                             OutpouringBrushes.FOCUS, m.seed, 0xFFFFFF, alpha);
                 }
             }
@@ -146,10 +151,10 @@ public final class OutpouringRenderer {
                 // The Riposte's wisp mist, wound into a whirlwind of blood.
                 double flicker = .85 + .25 * Math.sin(view.time * .9 + m.seed * 1.7);
                 double width = m.size * flicker;
-                OutpouringBrushes.card(p, OutpouringBrushes.flow(Mat.ANIMUS), at, view.right, view.up, width, width * 1.25,
+                OutpouringBrushes.card(p, OutpouringBrushes.flow(blood(school)), at, view.right, view.up, width, width * 1.25,
                         OutpouringBrushes.WISP, m.seed, 0xFFFFFF, alpha * .32f);
                 List<Vec3> path = trail(view, m, at);
-                if (path.size() > 2) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(Mat.ANIMUS), path, m.size * .18, m.size * .04,
+                if (path.size() > 2) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(blood(school)), path, m.size * .18, m.size * .04,
                         OutpouringBrushes.RIBBON, m.seed + 3, 0xFFFFFF, alpha * .3f);
             }
             case STRAND -> {
@@ -183,14 +188,14 @@ public final class OutpouringRenderer {
                     Vec3 up = view.up.scale(Math.cos(turn)).subtract(view.right.scale(Math.sin(turn)));
                     Vec3 lobe = at.add(offset);
                     // A blood-mist halo just behind each lobe: the fog is still blood, glowing red at its edges.
-                    OutpouringBrushes.card(p, OutpouringBrushes.flow(Mat.ANIMUS), lobe.add(lobe.normalize().scale(.04)), right, up,
+                    OutpouringBrushes.card(p, OutpouringBrushes.flow(blood(school)), lobe.add(lobe.normalize().scale(.04)), right, up,
                             m.size * breathe * 1.2, m.size * breathe, OutpouringBrushes.WISP, m.seed + k * 13 + 5, 0xFFFFFF, alpha * .22f);
                     OutpouringBrushes.card(p, OutpouringBrushes.flow(Mat.UMBRA), lobe, right, up, m.size * breathe,
                             m.size * breathe * .85, OutpouringBrushes.WISP, m.seed + k * 13, 0xFFFFFF, alpha * .42f);
                 }
                 // Heavy as liquid: each puff drags a thin, dark blood smear down behind it.
                 List<Vec3> path = trail(view, m, at);
-                if (path.size() > 2) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(Mat.ANIMUS), path, m.size * .12, m.size * .02,
+                if (path.size() > 2) OutpouringBrushes.ribbonPath(p, OutpouringBrushes.flow(blood(school)), path, m.size * .12, m.size * .02,
                         OutpouringBrushes.RIBBON, m.seed + 7, 0xFFFFFF, alpha * .35f);
             }
             case BLOB -> {

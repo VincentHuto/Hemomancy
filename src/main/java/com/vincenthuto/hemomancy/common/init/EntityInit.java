@@ -87,6 +87,15 @@ public class EntityInit {
                             .updateInterval(20)
                             .build(Hemomancy.rloc("covenant_throne_seat").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.utility.TransfusionSeatEntity>> transfusion_seat =
+            ENTITY_TYPES.register("transfusion_seat",
+                    () -> EntityType.Builder.<com.vincenthuto.hemomancy.common.entity.utility.TransfusionSeatEntity>of(
+                                    com.vincenthuto.hemomancy.common.entity.utility.TransfusionSeatEntity::new, MobCategory.MISC)
+                            .sized(0.01F, 0.01F)
+                            .clientTrackingRange(8)
+                            .updateInterval(20)
+                            .build(Hemomancy.rloc("transfusion_seat").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<ArmatureRestraintEntity>> hematic_armature_restraint =
             ENTITY_TYPES.register("hematic_armature_restraint",
                     () -> EntityType.Builder.<ArmatureRestraintEntity>of(ArmatureRestraintEntity::new, MobCategory.MISC)
@@ -525,6 +534,18 @@ public class EntityInit {
                     .sized(1.0F, 0.5F).clientTrackingRange(10).updateInterval(20)
                     .build(Hemomancy.rloc("mycophant_lance").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity>> flea =
+            ENTITY_TYPES.register("flea", () -> EntityType.Builder.of(
+                    com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity::new, MobCategory.CREATURE)
+                    .sized(0.35F, 0.38F).build("hemomancy:flea"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity>> riding_flea =
+            ENTITY_TYPES.register("riding_flea", () -> EntityType.Builder.of(
+                    com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity::new, MobCategory.CREATURE)
+                    .sized(1.15F, 1.25F).updateInterval(1).build("hemomancy:riding_flea"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity>> riding_leech =
+            ENTITY_TYPES.register("riding_leech", () -> EntityType.Builder.of(
+                    com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity::new, MobCategory.WATER_CREATURE)
+                    .sized(1.35F, 0.8F).updateInterval(1).build("hemomancy:riding_leech"));
     public static final DeferredHolder<EntityType<?>, EntityType<LeechEntity>> leech = ENTITY_TYPES.register("leech",
             () -> EntityType.Builder.of(LeechEntity::new, MobCategory.CREATURE).sized(0.4F, 0.1F)
                     .build(Hemomancy.rloc("leech").toString()));
@@ -834,6 +855,10 @@ public class EntityInit {
             () -> EntityType.Builder.of(HemolymphopodaEntity::new, MobCategory.AMBIENT).sized(0.9F, 0.3F)
                     .build(Hemomancy.rloc("hemolymphopoda").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LanternTickEntity>> ordinary_tick = ENTITY_TYPES.register(
+            "ordinary_tick", () -> EntityType.Builder.of(LanternTickEntity::new, MobCategory.CREATURE)
+                    .sized(0.55F, 0.35F).clientTrackingRange(8).build("hemomancy:ordinary_tick"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<LanternTickEntity>> lantern_tick = ENTITY_TYPES.register(
             "lantern_tick",
             () -> EntityType.Builder.of(LanternTickEntity::new, MobCategory.MONSTER).sized(0.55F, 0.35F)
@@ -875,10 +900,10 @@ public class EntityInit {
             () -> EntityType.Builder.of(ChthonianQueenEntity::new, MobCategory.MONSTER)
                     .sized(1F, 1F).build(Hemomancy.rloc("chthonian_queen").toString()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<CrimsonDoeEntity>> crimson_doe = ENTITY_TYPES.register(
-            "crimson_doe",
-            () -> EntityType.Builder.of(CrimsonDoeEntity::new, MobCategory.CREATURE)
-                    .sized(0.9F, 1.4F).build(Hemomancy.rloc("crimson_doe").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<HollowhindEntity>> hollowhind = ENTITY_TYPES.register(
+            "hollowhind",
+            () -> EntityType.Builder.of(HollowhindEntity::new, MobCategory.CREATURE)
+                    .sized(0.9F, 1.4F).build(Hemomancy.rloc("hollowhind").toString()));
     public static final DeferredHolder<EntityType<?>, EntityType<SanguineRamEntity>> sanguine_ram = ENTITY_TYPES.register(
             "sanguine_ram",
             () -> EntityType.Builder.of(SanguineRamEntity::new, MobCategory.CREATURE)
@@ -1048,6 +1073,12 @@ public class EntityInit {
                     .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20)
                     .build(Hemomancy.rloc("sanguis_lancea").toString()));
 
+    /** The Living Harpoon's chained head (2026-12-10): session state, never saved. */
+    public static final DeferredHolder<EntityType<?>, EntityType<HarpoonHeadEntity>> harpoon_head = ENTITY_TYPES.register(
+            "harpoon_head", () -> EntityType.Builder.<HarpoonHeadEntity>of(HarpoonHeadEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2)
+                    .build(Hemomancy.rloc("harpoon_head").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<HemolyticVialEntity>> hemolytic_vial_projectile = ENTITY_TYPES.register(
             "hemolytic_vial_projectile",
             () -> EntityType.Builder.<HemolyticVialEntity>of(HemolyticVialEntity::new, MobCategory.MISC).sized(0.25F, 0.25F)
@@ -1124,9 +1155,12 @@ public class EntityInit {
         event.register(EntityInit.desiccant.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DesiccantEntity::canSpawnHere,
                 RegisterSpawnPlacementsEvent.Operation.OR);
-        event.register(EntityInit.crimson_doe.get(), SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrimsonDoeEntity::canSpawnHere,
+        event.register(EntityInit.hollowhind.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HollowhindEntity::canSpawnHere,
                 RegisterSpawnPlacementsEvent.Operation.OR);
+        event.register(flea.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)
+                        && level.getRawBrightness(pos, 0) > 8, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(EntityInit.leech.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.OR);
@@ -1240,6 +1274,9 @@ public class EntityInit {
         event.put(EntityInit.iron_pillar.get(), BloodConstructEntity.setAttributes().build());
         event.put(EntityInit.ferric_rampart.get(), BloodConstructEntity.setAttributes().build());
         event.put(EntityInit.iron_spike.get(), BloodConstructEntity.setAttributes().build());
+        event.put(flea.get(), com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.fleaAttributes().build());
+        event.put(riding_flea.get(), com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.mountAttributes().build());
+        event.put(riding_leech.get(), com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity.mountAttributes().build());
         event.put(EntityInit.leech.get(), LeechEntity.setAttributes().build());
         event.put(EntityInit.bloodlicker.get(), BloodlickerEntity.setAttributes().build());
         event.put(EntityInit.bog_revenant.get(), BogRevenantEntity.setAttributes().build());
@@ -1277,6 +1314,7 @@ public class EntityInit {
         event.put(vampire_squid.get(), PelagicAnimal.attributes(8, 0.16).build());
         event.put(EntityInit.hemolymphopoda.get(), HemolymphopodaEntity.setAttributes().build());
         event.put(EntityInit.lantern_tick.get(), LanternTickEntity.setAttributes().build());
+        event.put(EntityInit.ordinary_tick.get(), LanternTickEntity.setAttributes().build());
         event.put(EntityInit.abhorrent_thought.get(), AbhorrentThoughtEntity.setAttributes().build());
         event.put(EntityInit.erythromycelium_eruptus.get(), ErythromyceliumEruptusEntity.setAttributes().build());
         event.put(EntityInit.blood_drunk_puppeteer.get(), BloodDrunkPuppeteerEntity.setAttributes().build());
@@ -1333,7 +1371,7 @@ public class EntityInit {
         event.put(EntityInit.vesper_evening_star.get(), VesperTheEveningStarEntity.setAttributes().build());
         event.put(EntityInit.mycophant.get(), MycophantEntity.setAttributes().build());
         event.put(EntityInit.desiccant.get(), DesiccantEntity.setAttributes().build());
-        event.put(EntityInit.crimson_doe.get(), CrimsonDoeEntity.setAttributes().build());
+        event.put(EntityInit.hollowhind.get(), HollowhindEntity.setAttributes().build());
         event.put(EntityInit.sanguine_ram.get(), SanguineRamEntity.createAttributes().build());
         event.put(EntityInit.verdigris_moth.get(), VerdigrisMothEntity.setAttributes().build());
         event.put(EntityInit.choir_keeper.get(), ChoirKeeperEntity.setAttributes().build());

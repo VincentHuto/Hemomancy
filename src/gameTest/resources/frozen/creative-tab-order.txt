@@ -18,6 +18,9 @@ hemomancy:cleansing_hemolymph
 hemomancy:vial_rack
 hemomancy:bloody_flask
 hemomancy:bloody_jug
+hemomancy:vellum_transfusion_sac
+hemomancy:engorged_tick
+hemomancy:titration_cannula
 hemomancy:blood_gourd_white
 hemomancy:blood_gourd_red
 hemomancy:blood_gourd_black
@@ -70,6 +73,9 @@ hemomancy:morphling_cradle
 hemomancy:sanguine_vigil
 hemomancy:specimen_jar
 hemomancy:specimen_vat
+hemomancy:mosquito_roost
+hemomancy:mosquito_brood
+hemomancy:sampling_saddle
 hemomancy:enzymatic_scriptorium
 hemomancy:rubricators_quill
 hemomancy:palimpsest_burin
@@ -93,6 +99,7 @@ hemomancy:mortal_display
 hemomancy:earthen_vein
 hemomancy:hematic_stake
 hemomancy:somnolent_seat
+hemomancy:transfusion_chair
 hemomancy:harbinger_escritoire
 hemomancy:humoral_barometer
 hemomancy:mnemonic_candle
@@ -280,6 +287,7 @@ hemomancy:prismatic_fitting
 hemomancy:crimson_vestment_fitting
 hemomancy:monolithic_frame_fitting
 hemomancy:assumed_limb_fitting
+hemomancy:whalesong_scrimshaw
 hemomancy:living_weapon_graft *
 hemomancy:living_weapon_graft *
 hemomancy:living_weapon_graft *
@@ -294,6 +302,7 @@ hemomancy:living_baghnakh
 hemomancy:living_crossbow
 hemomancy:living_torch
 hemomancy:living_flail
+hemomancy:living_harpoon
 hemomancy:hematic_iron_knapper
 hemomancy:vivianite_scalpel
 hemomancy:hematic_iron_sword
@@ -361,6 +370,7 @@ hemomancy:venous_pinion
 hemomancy:spore_sac
 hemomancy:queens_physogastrism
 hemomancy:barbed_splinter
+hemomancy:hollow_hide
 hemomancy:sanguine_formation
 hemomancy:sanguine_blob
 hemomancy:blood_crystal_shard
@@ -374,6 +384,7 @@ hemomancy:blood_stained_stone
 hemomancy:bleeding_bulb
 hemomancy:dried_gourd
 hemomancy:scale_grip
+hemomancy:insatiate_vellum
 hemomancy:gourd_seeds
 hemomancy:gourd_slice
 hemomancy:gourd_stew
@@ -473,7 +484,7 @@ hemomancy:spawn_egg_chitinite
 hemomancy:spawn_egg_fervent_chitinite
 hemomancy:spawn_egg_hemolymphopoda
 hemomancy:spawn_egg_hematic_burrower
-hemomancy:spawn_egg_crimson_doe
+hemomancy:spawn_egg_hollowhind
 hemomancy:spawn_egg_sanguine_ram
 hemomancy:spawn_egg_venous_strider
 hemomancy:spawn_egg_peacock_spider

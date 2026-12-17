@@ -14,6 +14,7 @@ import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationCostLedger;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.impact.CastImpactRules.Delivery;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
@@ -760,13 +761,19 @@ public final class StrandService {
 		ManipulationVisuals.attached(player, ManipulationVisuals.Form.STRAND, player.position(), length(player, session),
 				StrandCue.LIFE, StrandCue.encode(session.form(), session.manipulation.getTend(),
 						session.manipulation.getSecondaryTend(), session.leftArm, session.lash.charge(), session.tautLine,
-						session.twin, session.lash.phase()));
+						session.twin, session.lash.phase(), plain(player, session)));
+	}
+
+	/** Whether the strand is the plain kit's and its caster's Cradle Temper draws it in plain blood (2026-12-07). */
+	private static boolean plain(ServerPlayer player, StrandSession session) {
+		return PlainBlood.inKit(session.manipulation) && PlainBlood.drawsPlain(player);
 	}
 
 	private static void accent(ServerLevel level, ServerPlayer player, StrandSession session, StrandCue.Accent accent,
 			Vec3 at, Vec3 toward, double radius) {
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.STRAND_ACCENT, at, toward, radius, accentLife(accent),
-				StrandCue.encodeAccent(accent, session.manipulation.getTend(), session.manipulation.getSecondaryTend()));
+				StrandCue.encodeAccent(accent, session.manipulation.getTend(), session.manipulation.getSecondaryTend(),
+						plain(player, session)));
 	}
 
 	private static int accentLife(StrandCue.Accent accent) {

@@ -164,6 +164,10 @@ public class ShaderInit {
     public static ShaderHolder LIDLESS_PASSAGE_VIEW = new ShaderHolder(Hemomancy.rloc("screen/lidless_passage_view"),
             DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "Progress", "Length", "DoorSeed", "CamRight",
             "CamUp", "CamForward", "FovTan", "Aspect", "EyeHeight", "Mode", "Hole", "ChamberTurn", "Theme", "ColorModulator", "Live", "EyeShape");
+    /** Plain blood (the manipulation looks pass, 2026-12-07): today's Animus shader under its own name. */
+    public static ShaderHolder MANIPULATION_PLAIN = thermal("plain");
+    public static ShaderHolder MANIPULATION_PLAIN_MODEL = new ShaderHolder(Hemomancy.rloc("world/manipulation_plain_model"),
+            DefaultVertexFormat.NEW_ENTITY, "HemoTime", "ColorModulator");
     public static ShaderHolder MANIPULATION_ANIMUS = thermal("animus");
     public static ShaderHolder MANIPULATION_ANIMUS_MODEL = new ShaderHolder(Hemomancy.rloc("world/manipulation_animus_model"),
             DefaultVertexFormat.NEW_ENTITY, "HemoTime", "ColorModulator");
@@ -230,6 +234,11 @@ public class ShaderInit {
 	public static ShaderHolder CARDINAL_RITE_SKY_WOUND = new ShaderHolder(Hemomancy.rloc("world/cardinal_rite_sky_wound"),
 			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "WoundSeed", "WoundShape", "BaseColor", "VeinColor",
 			"GlowColor");
+	public static ShaderHolder CORTICAL_STORM = new ShaderHolder(Hemomancy.rloc("world/cortical_storm"),
+			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "StormPresence", "StormDetail", "Stylized", "BrainCentre", "Flash0",
+			"Flash1", "Flash2", "Flash3", "Flash4", "Flash5", "Flash6", "Flash7");
+	public static ShaderHolder ICHOR_SMOG = new ShaderHolder(Hemomancy.rloc("world/ichor_smog"),
+			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "Stylized");
 	public static ShaderHolder CARDINAL_DAEMON_HAZE = new ShaderHolder(Hemomancy.rloc("world/cardinal_daemon_haze"),
 			DefaultVertexFormat.POSITION_TEX_COLOR, "HemoTime", "HazeSeed", "HazeState", "HazeTint", "HazeLean", "HazeCamera", "HazeShape", "HazeHead", "HazeTilt", "HazeFlow");
 	public static ShaderHolder CARDINAL_STAFF_HAZE = new ShaderHolder(Hemomancy.rloc("world/cardinal_staff_haze"),
@@ -320,9 +329,13 @@ public class ShaderInit {
         registerShader(event, SILENT_ARCHON_FOG.createInstance(provider));
         registerShader(event, CARDINAL_RITE_FOG.createInstance(provider));
         registerShader(event, CARDINAL_RITE_SKY_WOUND.createInstance(provider));
+        registerShader(event, CORTICAL_STORM.createInstance(provider));
+        registerShader(event, ICHOR_SMOG.createInstance(provider));
         registerShader(event, CARDINAL_DAEMON_HAZE.createInstance(provider));
         registerShader(event, CARDINAL_STAFF_HAZE.createInstance(provider));
         registerShader(event, MANIPULATION_LUX.createInstance(provider));
+        registerShader(event, MANIPULATION_PLAIN.createInstance(provider));
+        registerShader(event, MANIPULATION_PLAIN_MODEL.createInstance(provider));
         registerShader(event, MANIPULATION_ANIMUS.createInstance(provider));
         registerShader(event, MANIPULATION_ANIMUS_MODEL.createInstance(provider));
         registerShader(event, MANIPULATION_MORTEM.createInstance(provider));

@@ -61,7 +61,7 @@ final class HemorathReliquaryGeometry {
 			p.translate(0, -SaintRise.depth(rise, boss.getBbHeight()), 0);
 			Frame frame = new Frame(motion.swell(), AnimationTime.age(boss, partial), boss.getId(), boss.isInPhase2(),
 					boss.syncedOpening(), motion.core(), motion.claw(), motion.staff());
-			VertexConsumer blood = flows.vertices(LuxUmbraBatch.Material.ANIMUS);
+			VertexConsumer blood = flows.vertices(LuxUmbraBatch.Material.PLAIN);
 			VertexConsumer clot = flows.vertices(LuxUmbraBatch.Material.CRUOR);
 			if (!solids) body(p, blood, blood, eye, right, up, frame);
 			if (!rising) HemorathMoveGeometry.collect(boss, motion, p, blood, clot, iron, origin, eye, right, up, time, partial,

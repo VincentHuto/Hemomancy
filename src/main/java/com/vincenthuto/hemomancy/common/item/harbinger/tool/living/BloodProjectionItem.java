@@ -156,6 +156,21 @@ public class BloodProjectionItem extends Item implements IDispellable, ICellHand
 			}
 		}
 
+		if (player instanceof ServerPlayer keeper) {
+			var target = com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargeting.pick(worldIn, keeper, reach,
+					java.util.Set.of(com.vincenthuto.hemomancy.common.manipulation.verb.VerbTargetKind.CREATURE));
+			if (target.orElse(null) instanceof com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget.Creature creature) {
+				if (creature.living() instanceof com.vincenthuto.hemomancy.common.entity.mob.arthropod.LanternTickEntity tick
+						&& tick.livingTank().active()) {
+					double moved = tick.livingTank().project(keeper, tileTransferRate);
+					if (moved > 0 && tankTransfer != null) tankTransfer.accept(moved);
+					return moved;
+				}
+				if (creature.living() instanceof com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity mount
+						&& !mount.wildFlea() && !mount.leech()) return mount.project(keeper, tileTransferRate);
+			}
+		}
+
 		// A passive animal in front of the stream takes a dose: fertility, at the cost of taint (core-loop Track 5).
 		if (player instanceof ServerPlayer keeper) {
 			java.util.OptionalDouble dosed = AnimalTaint.tryProject(keeper, reach);

@@ -22,8 +22,6 @@ public class LatentAnnettaInfectionRenderer extends MobRenderer<LatentAnnettaInf
             Hemomancy.rloc("textures/entity/boss/annetta/latent_annetta_infection.png");
     private static final RenderType GLOW =
             RenderType.eyes(Hemomancy.rloc("textures/entity/boss/annetta/latent_annetta_infection_glow.png"));
-    /** The rig is built at half size. */
-    private static final float SCALE = 2.0F;
     /** Blocks: the infected blood that seeps out round it wherever it goes. */
     private static final float STAIN_RADIUS = 2.6F;
 
@@ -69,11 +67,10 @@ public class LatentAnnettaInfectionRenderer extends MobRenderer<LatentAnnettaInf
 
     @Override
     protected void scale(LatentAnnettaInfectionEntity entity, PoseStack poseStack, float partialTick) {
-        poseStack.scale(SCALE, SCALE, SCALE);
         if (entity.isEmerging()) {
             // It rises up out of the floor behind her; below the boards until it tears free.
             float rise = LatentCombatRules.rise(entity.emergeTime(partialTick));
-            poseStack.translate(0.0F, (1.0F - rise) * 2.4F, 0.0F);
+            poseStack.translate(0.0F, (1.0F - rise) * 4.8F, 0.0F);
         }
     }
 }

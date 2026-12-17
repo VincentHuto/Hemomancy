@@ -21,6 +21,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * and its specimen is preserved.
  */
 public class SpecimenJarBlockEntity extends HemoBlockEntity implements SpecimenVessel {
+	private com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite parasite;
+
+	public com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite parasite() {
+		return parasite;
+	}
+
+	public void setParasite(com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite kind) {
+		parasite = kind;
+		BlockEntitySync.markAndSync(this);
+	}
+
 	private final KeptSpecimen kept = new KeptSpecimen();
 	private boolean suppressNextRelease = false;
 
@@ -86,6 +97,7 @@ public class SpecimenJarBlockEntity extends HemoBlockEntity implements SpecimenV
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.loadAdditional(tag, registries);
 		kept.load(tag);
+		parasite = com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite.parse(tag.getString("CapturedParasite"));
 		suppressNextRelease = false;
 	}
 
@@ -93,5 +105,6 @@ public class SpecimenJarBlockEntity extends HemoBlockEntity implements SpecimenV
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.saveAdditional(tag, registries);
 		kept.save(tag);
+		if (parasite != null) tag.putString("CapturedParasite", parasite.id());
 	}
 }

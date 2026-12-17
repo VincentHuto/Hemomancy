@@ -1,0 +1,311 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/blood_wood_planks",
+  "glass": "hemomancy:block/vivianite_glass"
+ },
+ "elements": [
+  {
+   "name": "chamber_glass",
+   "from": [
+    19.5,
+    15.0,
+    7.5858
+   ],
+   "to": [
+    19.75,
+    17.4,
+    8.4142
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    20.0858,
+    15.0,
+    7.0
+   ],
+   "to": [
+    20.9142,
+    17.4,
+    7.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    21.25,
+    15.0,
+    7.5858
+   ],
+   "to": [
+    21.5,
+    17.4,
+    8.4142
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    20.0858,
+    15.0,
+    8.75
+   ],
+   "to": [
+    20.9142,
+    17.4,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    19.5,
+    15.0,
+    7.5858
+   ],
+   "to": [
+    19.75,
+    17.4,
+    8.4142
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     20.5,
+     15.0,
+     8.0
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    20.0858,
+    15.0,
+    7.0
+   ],
+   "to": [
+    20.9142,
+    17.4,
+    7.25
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     20.5,
+     15.0,
+     8.0
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    21.25,
+    15.0,
+    7.5858
+   ],
+   "to": [
+    21.5,
+    17.4,
+    8.4142
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     20.5,
+     15.0,
+     8.0
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      7.586,
+      13.6,
+      8.414,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "name": "chamber_glass",
+   "from": [
+    20.0858,
+    15.0,
+    8.75
+   ],
+   "to": [
+    20.9142,
+    17.4,
+    9.0
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     20.5,
+     15.0,
+     8.0
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      4.086,
+      13.6,
+      4.914,
+      16.0
+     ],
+     "texture": "#glass"
+    }
+   }
+  }
+ ]
+}

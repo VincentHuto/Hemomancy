@@ -244,9 +244,16 @@ public class EffectInit {
                     .addAttributeModifier(Attributes.ATTACK_DAMAGE, Hemomancy.rloc("mind_broken_attack"), -2.0,
                             AttributeModifier.Operation.ADD_VALUE));
 
+    /** The whale sin's mark (2026-12-10): shown while WhaleSin's saved mark lasts; no cure. */
+    public static final DeferredHolder<MobEffect, MobEffect> mnemonic_drowning = EFFECTS.register("mnemonic_drowning",
+            () -> new com.vincenthuto.hemomancy.common.effect.MnemonicDrowningEffect(MobEffectCategory.HARMFUL, 0xC9A86A));
+
     /** A full night's sleep (core-loop Track 10): faster blood regeneration while it lasts. */
     public static final DeferredHolder<MobEffect, MobEffect> well_rested = EFFECTS.register("well_rested",
             () -> new WellRestedEffect(MobEffectCategory.BENEFICIAL, 0xB0303C));
+    /** After a Temperament transfusion (TI-4): no base blood regeneration and no coction while it lasts. */
+    public static final DeferredHolder<MobEffect, MobEffect> assimilating = EFFECTS.register("assimilating",
+            () -> new AssimilatingEffect(MobEffectCategory.NEUTRAL, 0x8E3A4A));
     public static final DeferredHolder<MobEffect, MobEffect> paroxysm = EFFECTS.register("paroxysm",
             () -> new com.vincenthuto.hemomancy.common.effect.ParoxysmEffect(MobEffectCategory.BENEFICIAL, 0xC8401E));
 

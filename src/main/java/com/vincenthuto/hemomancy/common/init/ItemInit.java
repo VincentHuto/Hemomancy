@@ -276,6 +276,10 @@ public class ItemInit {
             () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> dried_leech = BASEITEMS.register("dried_leech",
             () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> mosquito_brood = BASEITEMS.register("mosquito_brood",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> sampling_saddle = BASEITEMS.register("sampling_saddle",
+            () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> chitinous_husk = BASEITEMS.register("chitinous_husk",
             () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> crimson_lacquer = BASEITEMS.register("crimson_lacquer",
@@ -312,6 +316,21 @@ public class ItemInit {
     /** A length of sinew cord: the craft offering that replaced the Tendon Line item. */
     public static final DeferredHolder<Item, Item> sinew_cord = BASEITEMS.register("sinew_cord",
             () -> new Item(new Item.Properties()));
+    /** The Hollowhind's and Hollowhart's hide, drained and bloodless; smoked into Insatiate Vellum (transfusion). */
+    public static final DeferredHolder<Item, Item> hollow_hide = BASEITEMS.register("hollow_hide",
+            () -> new com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionMaterialItem(new Item.Properties()));
+    /** Cured Hollow Hide that still wants the blood it lost: the sac's and the cannulas' stuff, and a leather (c:leathers). */
+    public static final DeferredHolder<Item, Item> insatiate_vellum = BASEITEMS.register("insatiate_vellum",
+            () -> new com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionMaterialItem(new Item.Properties()));
+    /** The needle every transfusion runs through, fitted to a Transfusion Chair's Drip Stand. */
+    public static final DeferredHolder<Item, Item> titration_cannula = BASEITEMS.register("titration_cannula",
+            () -> new com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionMaterialItem(new Item.Properties().stacksTo(1)));
+    /** A vellum bladder that carries 500 mL of one kept creature's blood to the chair, clotting as it goes. */
+    public static final DeferredHolder<Item, Item> vellum_transfusion_sac = SPECIALITEMS.register("vellum_transfusion_sac",
+            () -> new com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem(new Item.Properties()));
+    /** A vat-born Lantern Tick on a cord: it drinks 250 mL of one kind and carries it alive to the chair. */
+    public static final DeferredHolder<Item, Item> engorged_tick = SPECIALITEMS.register("engorged_tick",
+            () -> new com.vincenthuto.hemomancy.common.item.harbinger.transfusion.EngorgedTickItem(new Item.Properties()));
     public static final DeferredHolder<Item, Item> memory_thread = BASEITEMS.register("memory_thread",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> faded_memory = BASEITEMS.register("faded_memory",
@@ -452,6 +471,10 @@ public class ItemInit {
             () -> new LivingStaffFittingItem(new Item.Properties(), LivingStaffFittingHelper.MONOLITHIC_FRAME_VISUAL));
     public static final DeferredHolder<Item, Item> assumed_limb_fitting = BASEITEMS.register("assumed_limb_fitting",
             () -> new LivingStaffFittingItem(new Item.Properties(), LivingStaffFittingHelper.ASSUMED_LIMB_VISUAL));
+    // The Voyagers' keepsake (The Long Dive, 2026-12-10): seated, the Staff's weapon form is always the Living Harpoon.
+    public static final DeferredHolder<Item, Item> whalesong_scrimshaw = BASEITEMS.register("whalesong_scrimshaw",
+            () -> new LivingStaffFittingItem(new Item.Properties().rarity(Rarity.RARE), LivingStaffFittingHelper.WHALESONG_VISUAL,
+                    new FittingBonus.FormOverride(LivingStaffWeaponFormRules.CONJURE_HARPOON)));
     public static final DeferredHolder<Item, Item> memory_summon_avatar = registerBloodMemoryItem("memory_summon_avatar", ManipulationInit.summon_avatar);
     public static final DeferredHolder<Item, Item> memory_crimson_flame_conjuration = registerBloodMemoryItem("memory_crimson_flame_conjuration", ManipulationInit.crimson_flame_conjuration);
     // Crude Memory Shards — pre-Somatic-Loom HUMILIS teaching items
@@ -614,6 +637,9 @@ public class ItemInit {
             () -> new LivingAxeItem(25f, 1, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> living_spear = SPECIALITEMS.register("living_spear",
             () -> new LivingSpearItem(25f, 1, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
+    // The Whalesong Scrimshaw's weapon form (2026-12-10): no Temper of its own, flicked out under the Cradle's.
+    public static final DeferredHolder<Item, Item> living_harpoon = SPECIALITEMS.register("living_harpoon",
+            () -> new LivingHarpoonItem(25f, 2, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> living_baghnakh = SPECIALITEMS.register("living_baghnakh",
             () -> new LivingBaghnakhItem(25f, 1, EnumModToolTiers.LIVING, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> living_crossbow = SPECIALITEMS.register("living_crossbow",
@@ -1175,9 +1201,9 @@ public class ItemInit {
     public static final DeferredHolder<Item, DeferredSpawnEggItem> spawn_egg_desiccant = SPAWNEGGS.register(
             "spawn_egg_desiccant",
             () -> new DeferredSpawnEggItem(EntityInit.desiccant, 0xC2A66E, 0x8B1A1A, new Item.Properties()));
-    public static final DeferredHolder<Item, DeferredSpawnEggItem> spawn_egg_crimson_doe = SPAWNEGGS.register(
-            "spawn_egg_crimson_doe",
-            () -> new DeferredSpawnEggItem(EntityInit.crimson_doe, 0xFAE6E6, 0x8B0000, new Item.Properties()));
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> spawn_egg_hollowhind = SPAWNEGGS.register(
+            "spawn_egg_hollowhind",
+            () -> new DeferredSpawnEggItem(EntityInit.hollowhind, 0xC8BBA9, 0x6E1E2A, new Item.Properties()));
     public static final DeferredHolder<Item, DeferredSpawnEggItem> spawn_egg_sanguine_ram = SPAWNEGGS.register(
             "spawn_egg_sanguine_ram",
             () -> new DeferredSpawnEggItem(EntityInit.sanguine_ram, 0x542634, 0xC79E87, new Item.Properties()));

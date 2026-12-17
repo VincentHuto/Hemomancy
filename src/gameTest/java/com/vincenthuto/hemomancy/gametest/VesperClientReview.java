@@ -48,6 +48,7 @@ public final class VesperClientReview {
 
 	private static final Scene[] SCENES = {
 			new Scene("mount_front", 13.0, 3.0, 0.0), new Scene("mount_side", 14.0, 2.5, 1.57),
+			new Scene("mount_rider", 8.0, 0.5, 0.55, 2.0, new int[] { 40 }, 50),
 			new Scene("mount_three_quarter", 13.0, 5.0, 0.8), new Scene("wings_folded", 13.0, 6.0, 2.4),
 			new Scene("throne_back", 7.0, 7.5, 2.9), new Scene("throne_back_side", 7.5, 6.0, 2.1),
 			new Scene("wings_flared", 16.0, 3.0, 0.6, 3.0, new int[] { 30, 45 }, 50),
@@ -62,6 +63,7 @@ public final class VesperClientReview {
 			new Scene("wound_tail", 8.0, 1.5, 3.0, 0.0, new int[] { 30, 45 }, 50),
 			new Scene("act_locked", 5.0, 0.8, 0.5), new Scene("act_open", 5.0, 0.8, 0.5),
 			new Scene("act_sickles", 5.0, 0.8, 0.5),
+			new Scene("act_hood_reveal", 6.5, 0.6, 0.4, 0.85, new int[] { 5, 17, 38, 51 }, 56),
 			// Side-on stills of the grips and elbows: sickles (rage) and a one-handed school weapon.
 			new Scene("act_side_sickles", 7.0, 0.4, 1.57), new Scene("act_side_locked", 7.0, 0.4, 1.57),
 			new Scene("live_ground", 16.0, 6.0, 0.6, 0.0, new int[] { 40, 80, 120, 160, 200, 240 }, 250),
@@ -189,7 +191,8 @@ public final class VesperClientReview {
 		Mob mob;
 		if (eveningStar) {
 			VesperTheEveningStarEntity vesper = EntityInit.vesper_evening_star.get().create(level);
-			float fraction = name.endsWith("open") ? 0.55F : name.endsWith("sickles") ? 0.25F : 0.95F;
+			float fraction = name.endsWith("open") ? 0.55F : name.endsWith("sickles") ? 0.25F
+					: name.equals("act_hood_reveal") ? 0.49F : 0.95F;
 			vesper.setHealth(vesper.getMaxHealth() * fraction);
 			if (name.equals("live_borrowed")) vesper.setInheritedPuppets(VesperPuppetRoster.SHAPES);
 			mob = vesper;

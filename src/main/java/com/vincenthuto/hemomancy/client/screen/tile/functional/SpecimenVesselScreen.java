@@ -76,7 +76,7 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		super.render(graphics, mouseX, mouseY, partialTick);
-		if (overButton(mouseX, mouseY)) {
+		if (overButton(mouseX, mouseY) && menu.flag(VesselView.PAIRED)) {
 			BroodRules.Refusal refusal = refusal();
 			if (!pressable() && refusal != BroodRules.Refusal.NONE) {
 				graphics.renderTooltip(font, Component.translatable(refusal.key()), mouseX, mouseY);
@@ -101,7 +101,13 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 		ScreenDrawUtils.drawRingBorder(graphics, x, y, imageWidth, imageHeight, RINGS);
 		ScreenDrawUtils.drawCornerAccents(graphics, x, y, imageWidth, imageHeight, 2, CORNER);
 		SpecimenVessel vessel = menu.vessel();
-		if (vessel == null || !vessel.kept().occupied()) return;
+		if (vessel == null) return;
+		if (!vessel.kept().occupied()) {
+			if (vessel instanceof com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVatBlockEntity vat) {
+				drawNursery(graphics, vat, x, y, time, mouseX, mouseY);
+			}
+			return;
+		}
 		KeptSpecimen kept = vessel.kept();
 		Component name = SpecimenJarData.getSpecimenName(kept.specimen());
 		graphics.drawCenteredString(font, title, x + imageWidth / 2, y + 7, FAINT);
@@ -112,13 +118,80 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 		drawBrood(graphics, kept, x + 10, y + BROOD_Y, imageWidth - 20, mouseX, mouseY);
 	}
 
+	private void drawNursery(GuiGraphics graphics,
+			com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVatBlockEntity vat,
+			int x, int y, float time, int mouseX, int mouseY) {
+		graphics.drawCenteredString(font, title, x + imageWidth / 2, y + 7, FAINT);
+		if (vat.growing()) {
+			KeptSpecimen specimen = vat.growthDisplay();
+			drawWell(graphics, vat, specimen, x + WELL_X, y + WELL_Y, time);
+			int sx = x + RIGHT_X, width = imageWidth - RIGHT_X - 14;
+			drawNurseryPanel(graphics, sx, y + 22, width, 63);
+			graphics.drawString(font, SpecimenJarData.getSpecimenName(specimen.specimen()), sx + 8, y + 29, TITLE, false);
+			graphics.drawString(font, Component.translatable("screen.hemomancy.specimen_vessel.growing",
+					vat.growthProgress() / 10), sx + 8, y + 47, TEXT, false);
+			bar(graphics, sx + 8, y + 62, width - 16, 9, vat.growthProgress() / 1000F, 0xFFC34E68);
+			drawNurseryPanel(graphics, sx, y + 92, width, 65);
+			int held = menu.data(VesselView.BUFFER), capacity = menu.data(VesselView.CAPACITY);
+			boolean fed = held + 0.01 >= vat.growthFeed();
+			graphics.drawString(font, Component.translatable("screen.hemomancy.specimen_vessel.nursery_buffer", held, capacity),
+					sx + 8, y + 100, TITLE, false);
+			bar(graphics, sx + 8, y + 115, width - 16, 8, capacity > 0 ? (float) held / capacity : 0F, 0xFF739487);
+			wrap(graphics, Component.translatable(fed ? "screen.hemomancy.specimen_vessel.fed"
+					: "screen.hemomancy.specimen_vessel.unfed"), sx + 8, y + 132, width - 16, DIM);
+			graphics.fill(x + 12, y + BROOD_Y - 6, x + imageWidth - 12, y + BROOD_Y - 5, 0xFF58323E);
+			wrap(graphics, Component.translatable("screen.hemomancy.specimen_vessel.break_growth"),
+					x + 12, y + BROOD_Y + 2, imageWidth - 24, DIM);
+		} else {
+			drawNurseryPanel(graphics, x + 12, y + 22, imageWidth - 24, 43);
+			wrap(graphics, Component.translatable("screen.hemomancy.specimen_vessel.seed_help"),
+					x + 21, y + 30, imageWidth - 42, TEXT);
+			drawNurseryPanel(graphics, x + 12, y + 72, imageWidth - 24, 68);
+			int count = menu.data(VesselView.PAIR_COUNT);
+			if (count > 0) {
+				for (int i = 0; i < 2; i++) {
+					var at = menu.parentPos(i);
+					if (at != null && vat.getLevel() != null && vat.getLevel().isLoaded(at)
+							&& vat.getLevel().getBlockEntity(at) instanceof SpecimenVessel candidate) {
+						var name = SpecimenJarData.getSpecimenName(candidate.vessel().kept().specimen());
+						graphics.drawString(font, Component.translatable("screen.hemomancy.specimen_vessel.parent",
+								name, at.toShortString()), x + 21, y + 81 + i * 16, TEXT, false);
+					}
+				}
+				graphics.drawString(font, Component.translatable("screen.hemomancy.specimen_vessel.pair"),
+						x + 12, buttonY() + 4, TEXT, false);
+				drawAction(graphics, "screen.hemomancy.specimen_vessel.start_nursery", mouseX, mouseY);
+			} else {
+				wrap(graphics, Component.translatable("screen.hemomancy.specimen_vessel.parents_help"),
+						x + 21, y + 81, imageWidth - 42, DIM);
+			}
+		}
+	}
+
+	private static void drawNurseryPanel(GuiGraphics graphics, int x, int y, int width, int height) {
+		graphics.fillGradient(x, y, x + width, y + height, 0xD8321928, 0xDA190E18);
+		ScreenDrawUtils.drawBevelBorder(graphics, x, y, width, height, 0xFF683E50, 0xFF24111B);
+	}
+
+	private void drawAction(GuiGraphics graphics, String key, int mouseX, int mouseY) {
+		int x = buttonX(), y = buttonY();
+		graphics.fill(x, y, x + BUTTON_W, y + BUTTON_H, overButton(mouseX, mouseY) ? 0xEE5A1018 : 0xDD3A0A10);
+		graphics.drawCenteredString(font, Component.translatable(key), x + BUTTON_W / 2, y + 4, TEXT);
+	}
+
 	// ── The glass ──
 
 	private void drawWell(GuiGraphics graphics, SpecimenVessel vessel, KeptSpecimen kept, int x, int y, float time) {
 		graphics.fill(x, y, x + WELL_W, y + WELL_H, 0xAA0A0405);
 		ScreenDrawUtils.drawBevelBorder(graphics, x - 1, y - 1, WELL_W + 2, WELL_H + 2, 0xFF120405, 0xFF5A1C20, 0xFF2A0A0C);
 		// A faint red wash, as the vat's glass reads in the world.
-		graphics.fillGradient(x + 1, y + 1, x + WELL_W - 1, y + WELL_H - 1, 0x10C04050, 0x30801820);
+		graphics.fillGradient(x + 1, y + 1, x + WELL_W - 1, y + WELL_H - 1, 0x55557767, 0x60342938);
+		graphics.fill(x + 5, y + 3, x + 8, y + WELL_H - 4, 0x368FC0A2);
+		graphics.fill(x + WELL_W - 8, y + 3, x + WELL_W - 6, y + WELL_H - 4, 0x288FC0A2);
+		for (int i = 0; i < 4; i++) {
+			int tickY = y + 16 + i * 24;
+			graphics.fill(x + WELL_W - 14, tickY, x + WELL_W - 6, tickY + 1, 0x517EA192);
+		}
 		Entity display = SpecimenJarRenderer.display((BlockEntity) vessel, kept);
 		if (!(display instanceof LivingEntity living)) return;
 		// A long body turns in the glass, head and all, so it is fitted by nearly twice its width (a cow's head overhangs
@@ -127,6 +200,10 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 		float height = Math.max(0.3F, living.getBbHeight());
 		float fit = Math.min((WELL_W - 16) / width, (WELL_H - 22) / height) * (kept.husk() ? 0.7F : 1.0F);
 		float scale = Math.max(6.0F, Math.min(56.0F, fit));
+		if (vessel instanceof com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVatBlockEntity vat
+				&& vat.growing()) {
+			scale *= 0.52F + 0.34F * vat.growthProgress() / 1000F;
+		}
 		float yaw = kept.husk() ? 30.0F : time * 1.2F;
 		float bodyRot = living.yBodyRot, yRot = living.getYRot(), xRot = living.getXRot(), head = living.yHeadRot,
 				headO = living.yHeadRotO;
@@ -269,6 +346,12 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 	// ── The brood ──
 
 	private void drawBrood(GuiGraphics graphics, KeptSpecimen kept, int x, int y, int width, int mouseX, int mouseY) {
+		if (!menu.flag(VesselView.PAIRED)) {
+			if (menu.flag(VesselView.MAY_DRAW) && kept.living()) {
+				drawAction(graphics, "screen.hemomancy.specimen_vessel.release", mouseX, mouseY);
+			}
+			return;
+		}
 		graphics.fill(x, y - 4, x + width, y - 3, 0x663A1014);
 		BroodRules.State state = BroodRules.State.values()[Math.max(0, Math.min(BroodRules.State.values().length - 1,
 				menu.data(VesselView.BROOD_STATE)))];
@@ -325,8 +408,19 @@ public class SpecimenVesselScreen extends AbstractContainerScreen<SpecimenVessel
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		if (button == 0 && overButton(mouseX, mouseY) && pressable() && minecraft != null && minecraft.gameMode != null) {
-			minecraft.gameMode.handleInventoryButtonClick(menu.containerId, SpecimenVesselMenu.BROOD_BUTTON);
+		if (button == 0 && overButton(mouseX, mouseY) && minecraft != null && minecraft.gameMode != null) {
+			var vessel = menu.vessel();
+			int id;
+			if (vessel != null && !vessel.kept().occupied()) {
+				int count = menu.data(VesselView.PAIR_COUNT);
+				if (count <= 0) return false;
+				id = hasShiftDown() ? SpecimenVesselMenu.NEXT_PAIR_BUTTON : SpecimenVesselMenu.FIRST_NURSERY_BUTTON;
+			} else if (menu.flag(VesselView.PAIRED) && pressable()) {
+				id = SpecimenVesselMenu.BROOD_BUTTON;
+			} else if (menu.flag(VesselView.MAY_DRAW) && !menu.flag(VesselView.HUSK)) {
+				id = SpecimenVesselMenu.RELEASE_BUTTON;
+			} else return false;
+			minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
 			return true;
 		}
 		return super.mouseClicked(mouseX, mouseY, button);

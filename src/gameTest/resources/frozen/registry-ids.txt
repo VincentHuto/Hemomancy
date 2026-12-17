@@ -27,6 +27,7 @@ hemomancy:bloodmanipulations hemomancy:conjure_blade
 hemomancy:bloodmanipulations hemomancy:conjure_claws
 hemomancy:bloodmanipulations hemomancy:conjure_crossbow
 hemomancy:bloodmanipulations hemomancy:conjure_flail
+hemomancy:bloodmanipulations hemomancy:conjure_harpoon
 hemomancy:bloodmanipulations hemomancy:conjure_sickle
 hemomancy:bloodmanipulations hemomancy:conjure_spear
 hemomancy:bloodmanipulations hemomancy:conjure_staff
@@ -395,6 +396,7 @@ minecraft:block hemomancy:morphic_nectar_block
 minecraft:block hemomancy:morphling_cradle
 minecraft:block hemomancy:morphling_incubator
 minecraft:block hemomancy:mortal_display
+minecraft:block hemomancy:mosquito_roost
 minecraft:block hemomancy:mourning_mask
 minecraft:block hemomancy:mycelial_crucible
 minecraft:block hemomancy:mycelial_lantern
@@ -504,6 +506,7 @@ minecraft:block hemomancy:suspended_cleansed_blood_crystal
 minecraft:block hemomancy:suspended_vivianite
 minecraft:block hemomancy:synaptic_node
 minecraft:block hemomancy:tidepool_anemone
+minecraft:block hemomancy:transfusion_chair
 minecraft:block hemomancy:troupe_rigging
 minecraft:block hemomancy:umbral_strain
 minecraft:block hemomancy:unstained_podium
@@ -563,6 +566,7 @@ minecraft:block_entity_type hemomancy:mnemonic_reliquary
 minecraft:block_entity_type hemomancy:morphling_cradle
 minecraft:block_entity_type hemomancy:morphling_incubator
 minecraft:block_entity_type hemomancy:mortal_display
+minecraft:block_entity_type hemomancy:mosquito_roost
 minecraft:block_entity_type hemomancy:mycelial_crucible
 minecraft:block_entity_type hemomancy:mycelial_lantern
 minecraft:block_entity_type hemomancy:mycelial_synapse
@@ -596,6 +600,7 @@ minecraft:block_entity_type hemomancy:stillwater_condenser
 minecraft:block_entity_type hemomancy:suspended_blood_crystal
 minecraft:block_entity_type hemomancy:suspended_cleansed_blood_crystal
 minecraft:block_entity_type hemomancy:suspended_vivianite
+minecraft:block_entity_type hemomancy:transfusion_chair
 minecraft:block_entity_type hemomancy:unstained_podium
 minecraft:block_entity_type hemomancy:vein_node
 minecraft:block_entity_type hemomancy:venous_basin
@@ -650,6 +655,7 @@ minecraft:data_component_type hemomancy:steeple_flame_until
 minecraft:data_component_type hemomancy:steeple_form
 minecraft:data_component_type hemomancy:structure_scanner_tooltip
 minecraft:data_component_type hemomancy:tincture_doses
+minecraft:data_component_type hemomancy:transfusion_blood
 minecraft:data_component_type hemomancy:weapon_state_changed
 minecraft:dimension hemomancy:chamber_of_will
 minecraft:dimension_type hemomancy:chamber_of_will_type
@@ -713,7 +719,6 @@ minecraft:entity_type hemomancy:court_sleeper
 minecraft:entity_type hemomancy:court_tidewarden
 minecraft:entity_type hemomancy:court_veiled_resident
 minecraft:entity_type hemomancy:covenant_throne_seat
-minecraft:entity_type hemomancy:crimson_doe
 minecraft:entity_type hemomancy:crimson_fireball
 minecraft:entity_type hemomancy:cruor_javelin
 minecraft:entity_type hemomancy:daemon
@@ -734,6 +739,7 @@ minecraft:entity_type hemomancy:facsimile_wolf
 minecraft:entity_type hemomancy:fargone
 minecraft:entity_type hemomancy:ferric_rampart
 minecraft:entity_type hemomancy:fervent_chitinite
+minecraft:entity_type hemomancy:flea
 minecraft:entity_type hemomancy:flying_charm
 minecraft:entity_type hemomancy:fungling
 minecraft:entity_type hemomancy:gore_wound_harpoon
@@ -747,6 +753,7 @@ minecraft:entity_type hemomancy:harbinger_mnemonist
 minecraft:entity_type hemomancy:harbinger_vicar
 minecraft:entity_type hemomancy:harbinger_votary_wayfarer
 minecraft:entity_type hemomancy:harbinger_voyager
+minecraft:entity_type hemomancy:harpoon_head
 minecraft:entity_type hemomancy:hematic_armature_restraint
 minecraft:entity_type hemomancy:hematic_burrower
 minecraft:entity_type hemomancy:hematic_construct
@@ -756,6 +763,7 @@ minecraft:entity_type hemomancy:hemojelly
 minecraft:entity_type hemomancy:hemolymphopoda
 minecraft:entity_type hemomancy:hemolytic_vial_projectile
 minecraft:entity_type hemomancy:hemorath
+minecraft:entity_type hemomancy:hollowhind
 minecraft:entity_type hemomancy:hunter_fungus
 minecraft:entity_type hemomancy:hydra_rising_head
 minecraft:entity_type hemomancy:ice_fish
@@ -786,6 +794,7 @@ minecraft:entity_type hemomancy:mycophant_hazard
 minecraft:entity_type hemomancy:mycophant_lance
 minecraft:entity_type hemomancy:myelin_borer
 minecraft:entity_type hemomancy:naeglerophaeon
+minecraft:entity_type hemomancy:ordinary_tick
 minecraft:entity_type hemomancy:osteophage
 minecraft:entity_type hemomancy:peacock_spider
 minecraft:entity_type hemomancy:pelagic_herring
@@ -800,6 +809,8 @@ minecraft:entity_type hemomancy:putriciel
 minecraft:entity_type hemomancy:pyrosome
 minecraft:entity_type hemomancy:qliphoth_seed_item
 minecraft:entity_type hemomancy:recall_barb
+minecraft:entity_type hemomancy:riding_flea
+minecraft:entity_type hemomancy:riding_leech
 minecraft:entity_type hemomancy:ringmaster_pattern
 minecraft:entity_type hemomancy:sanguine_hound
 minecraft:entity_type hemomancy:sanguine_ram
@@ -817,6 +828,7 @@ minecraft:entity_type hemomancy:thirster
 minecraft:entity_type hemomancy:thread_bolt
 minecraft:entity_type hemomancy:thread_hazard
 minecraft:entity_type hemomancy:tooth_pecks
+minecraft:entity_type hemomancy:transfusion_seat
 minecraft:entity_type hemomancy:unsettled_ichor
 minecraft:entity_type hemomancy:unstained_acolyte
 minecraft:entity_type hemomancy:unstained_guardian
@@ -1058,6 +1070,7 @@ minecraft:item hemomancy:edacious_blood_lust_chest
 minecraft:item hemomancy:edacious_blood_lust_helm
 minecraft:item hemomancy:edacious_blood_lust_legs
 minecraft:item hemomancy:emberpod
+minecraft:item hemomancy:engorged_tick
 minecraft:item hemomancy:engram_block
 minecraft:item hemomancy:engram_stamp
 minecraft:item hemomancy:enthralling_filament
@@ -1175,6 +1188,7 @@ minecraft:item hemomancy:hemolytic_vial
 minecraft:item hemomancy:hemorath_rib
 minecraft:item hemomancy:hemorrhagic_crust
 minecraft:item hemomancy:holdfast_root_mass
+minecraft:item hemomancy:hollow_hide
 minecraft:item hemomancy:house_marker
 minecraft:item hemomancy:humoral_barometer
 minecraft:item hemomancy:hydra_crown
@@ -1190,6 +1204,7 @@ minecraft:item hemomancy:infected_fungus
 minecraft:item hemomancy:infected_stem
 minecraft:item hemomancy:infested_venous_stone
 minecraft:item hemomancy:infested_wood
+minecraft:item hemomancy:insatiate_vellum
 minecraft:item hemomancy:iron_brazier
 minecraft:item hemomancy:kindled_tissue
 minecraft:item hemomancy:lantern_tick_helmet
@@ -1209,6 +1224,7 @@ minecraft:item hemomancy:living_baghnakh
 minecraft:item hemomancy:living_blade
 minecraft:item hemomancy:living_crossbow
 minecraft:item hemomancy:living_flail
+minecraft:item hemomancy:living_harpoon
 minecraft:item hemomancy:living_sickle
 minecraft:item hemomancy:living_spear
 minecraft:item hemomancy:living_staff
@@ -1365,6 +1381,8 @@ minecraft:item hemomancy:morphling_mermaids_purse
 minecraft:item hemomancy:morphling_polyp
 minecraft:item hemomancy:morphling_sunburst
 minecraft:item hemomancy:mortal_display
+minecraft:item hemomancy:mosquito_brood
+minecraft:item hemomancy:mosquito_roost
 minecraft:item hemomancy:mourning_mask
 minecraft:item hemomancy:mycelial_crucible
 minecraft:item hemomancy:mycelial_lantern
@@ -1467,6 +1485,7 @@ minecraft:item hemomancy:saint_relic_velorum
 minecraft:item hemomancy:saint_sarcophagus
 minecraft:item hemomancy:salt_stained_timber
 minecraft:item hemomancy:salt_stained_voyager_log
+minecraft:item hemomancy:sampling_saddle
 minecraft:item hemomancy:sanguine_athanor_kit
 minecraft:item hemomancy:sanguine_blob
 minecraft:item hemomancy:sanguine_condenser
@@ -1578,7 +1597,6 @@ minecraft:item hemomancy:spawn_egg_court_rooted_elder
 minecraft:item hemomancy:spawn_egg_court_sleeper
 minecraft:item hemomancy:spawn_egg_court_tidewarden
 minecraft:item hemomancy:spawn_egg_court_veiled_resident
-minecraft:item hemomancy:spawn_egg_crimson_doe
 minecraft:item hemomancy:spawn_egg_desiccant
 minecraft:item hemomancy:spawn_egg_enthralled_doll
 minecraft:item hemomancy:spawn_egg_erythromycelium_eruptus
@@ -1607,6 +1625,7 @@ minecraft:item hemomancy:spawn_egg_harbinger_voyager
 minecraft:item hemomancy:spawn_egg_hematic_burrower
 minecraft:item hemomancy:spawn_egg_hemojelly
 minecraft:item hemomancy:spawn_egg_hemolymphopoda
+minecraft:item hemomancy:spawn_egg_hollowhind
 minecraft:item hemomancy:spawn_egg_hunter_fungus
 minecraft:item hemomancy:spawn_egg_ice_fish
 minecraft:item hemomancy:spawn_egg_lantern_tick
@@ -1688,7 +1707,9 @@ minecraft:item hemomancy:tincture_laboring_arms
 minecraft:item hemomancy:tincture_predatory_eyes
 minecraft:item hemomancy:tincture_sanguine_fists
 minecraft:item hemomancy:tincture_second_pulse
+minecraft:item hemomancy:titration_cannula
 minecraft:item hemomancy:toxicognath
+minecraft:item hemomancy:transfusion_chair
 minecraft:item hemomancy:troupe_rigging
 minecraft:item hemomancy:umbral_enzyme
 minecraft:item hemomancy:umbral_spores
@@ -1707,6 +1728,7 @@ minecraft:item hemomancy:vein_node
 minecraft:item hemomancy:vein_spider
 minecraft:item hemomancy:veins_pattern
 minecraft:item hemomancy:veinwing_harness
+minecraft:item hemomancy:vellum_transfusion_sac
 minecraft:item hemomancy:velorum_mask
 minecraft:item hemomancy:venous_basin
 minecraft:item hemomancy:venous_pinion
@@ -1730,6 +1752,7 @@ minecraft:item hemomancy:vivianite_glass
 minecraft:item hemomancy:vivianite_pane
 minecraft:item hemomancy:vivianite_scalpel
 minecraft:item hemomancy:wax_cylinder
+minecraft:item hemomancy:whalesong_scrimshaw
 minecraft:item hemomancy:witness_stone
 minecraft:item hemomancy:worn_vow_fitting
 minecraft:item hemomancy:zombie_husk_effigy
@@ -1744,6 +1767,7 @@ minecraft:menu hemomancy:mnemonic_folio
 minecraft:menu hemomancy:mnemonic_reliquary
 minecraft:menu hemomancy:morphling_incubator
 minecraft:menu hemomancy:morphling_jar
+minecraft:menu hemomancy:mosquito_roost
 minecraft:menu hemomancy:mycelial_crucible
 minecraft:menu hemomancy:mycelial_lantern
 minecraft:menu hemomancy:pallid_retort
@@ -1757,9 +1781,11 @@ minecraft:menu hemomancy:staff_cradle
 minecraft:menu hemomancy:stillwater_condenser
 minecraft:menu hemomancy:structure_spawner
 minecraft:menu hemomancy:temperament_view
+minecraft:menu hemomancy:transfusion_chair
 minecraft:menu hemomancy:vascular_view
 minecraft:menu hemomancy:vial_centrifuge
 minecraft:mob_effect hemomancy:arachnid_anastomosis
+minecraft:mob_effect hemomancy:assimilating
 minecraft:mob_effect hemomancy:blood_binding
 minecraft:mob_effect hemomancy:blood_drunkenness
 minecraft:mob_effect hemomancy:blood_loss
@@ -1784,6 +1810,7 @@ minecraft:mob_effect hemomancy:iron_retort
 minecraft:mob_effect hemomancy:lodestone
 minecraft:mob_effect hemomancy:mind_broken
 minecraft:mob_effect hemomancy:mnemonic_candle_aura
+minecraft:mob_effect hemomancy:mnemonic_drowning
 minecraft:mob_effect hemomancy:mnemonic_screams
 minecraft:mob_effect hemomancy:mnemonic_whispers
 minecraft:mob_effect hemomancy:monolithic_dislocation
@@ -1830,6 +1857,7 @@ minecraft:particle_type hemomancy:daemon_diffuse_glow
 minecraft:particle_type hemomancy:hermit_edge_glow
 minecraft:particle_type hemomancy:hit_glow
 minecraft:particle_type hemomancy:lethean_drip
+minecraft:particle_type hemomancy:roost_mosquito
 minecraft:particle_type hemomancy:serpent
 minecraft:particle_type hemomancy:sporitic_spore
 minecraft:particle_type hemomancy:steeple_ash
@@ -1890,6 +1918,9 @@ minecraft:sound_event hemomancy:block.ring_door.unseal
 minecraft:sound_event hemomancy:block.saint_sarcophagus.awaken
 minecraft:sound_event hemomancy:block.sanguine_monolith.rise
 minecraft:sound_event hemomancy:block.sanguine_monolith.shatter
+minecraft:sound_event hemomancy:block.transfusion_chair.drip
+minecraft:sound_event hemomancy:block.transfusion_chair.line_close
+minecraft:sound_event hemomancy:block.transfusion_chair.line_open
 minecraft:sound_event hemomancy:blood.absorb.draw
 minecraft:sound_event hemomancy:blood.heartbeat.deep
 minecraft:sound_event hemomancy:blood.infusion.complete
@@ -1931,9 +1962,6 @@ minecraft:sound_event hemomancy:entity.circus_ringmaster.finale_collapse
 minecraft:sound_event hemomancy:entity.circus_ringmaster.hurt
 minecraft:sound_event hemomancy:entity.circus_ringmaster.music
 minecraft:sound_event hemomancy:entity.circus_ringmaster.phase_change
-minecraft:sound_event hemomancy:entity.crimson_doe.ambient
-minecraft:sound_event hemomancy:entity.crimson_doe.death
-minecraft:sound_event hemomancy:entity.crimson_doe.hurt
 minecraft:sound_event hemomancy:entity.desiccant.ambient
 minecraft:sound_event hemomancy:entity.desiccant.death
 minecraft:sound_event hemomancy:entity.desiccant.hurt
@@ -1959,6 +1987,9 @@ minecraft:sound_event hemomancy:entity.hemojelly.hurt
 minecraft:sound_event hemomancy:entity.hemolymphopoda.ambient
 minecraft:sound_event hemomancy:entity.hemolymphopoda.death
 minecraft:sound_event hemomancy:entity.hemolymphopoda.hurt
+minecraft:sound_event hemomancy:entity.hollowhind.ambient
+minecraft:sound_event hemomancy:entity.hollowhind.death
+minecraft:sound_event hemomancy:entity.hollowhind.hurt
 minecraft:sound_event hemomancy:entity.hunter_fungus.pounce
 minecraft:sound_event hemomancy:entity.impaled_procession.anchor_break
 minecraft:sound_event hemomancy:entity.impaled_procession.thread_sever
@@ -2069,6 +2100,10 @@ minecraft:sound_event hemomancy:item.living_crossbow.shoot
 minecraft:sound_event hemomancy:item.living_flail.charge_full
 minecraft:sound_event hemomancy:item.living_flail.impact
 minecraft:sound_event hemomancy:item.living_flail.launch
+minecraft:sound_event hemomancy:item.living_harpoon.chain
+minecraft:sound_event hemomancy:item.living_harpoon.lodge
+minecraft:sound_event hemomancy:item.living_harpoon.reel
+minecraft:sound_event hemomancy:item.living_harpoon.throw
 minecraft:sound_event hemomancy:item.living_sickle.hook_throw
 minecraft:sound_event hemomancy:item.living_sickle.sever_bloom
 minecraft:sound_event hemomancy:item.living_sickle.spin
@@ -2286,6 +2321,8 @@ minecraft:sound_event hemomancy:station.vial_centrifuge.spin_up
 minecraft:sound_event hemomancy:ui.hud.heartbeat
 minecraft:sound_event hemomancy:vein.travel.eject
 minecraft:sound_event hemomancy:vein.travel.open
+minecraft:sound_event hemomancy:voyager.whale_song
+minecraft:sound_event hemomancy:voyager.whale_song_bed
 minecraft:worldgen/biome hemomancy:carrion_depths
 minecraft:worldgen/biome hemomancy:cortical_drift
 minecraft:worldgen/biome hemomancy:drifting_mycelium
@@ -2685,9 +2722,14 @@ neoforge:attachment_types hemomancy:strand_brand
 neoforge:attachment_types hemomancy:surrogate_tether
 neoforge:attachment_types hemomancy:tendon_anchor
 neoforge:attachment_types hemomancy:thelemic_memory
+neoforge:attachment_types hemomancy:tick_feeding_damage
 neoforge:attachment_types hemomancy:unstained_progress
 neoforge:attachment_types hemomancy:vascular_system
+neoforge:attachment_types hemomancy:vat_born
+neoforge:attachment_types hemomancy:vat_grown
+neoforge:attachment_types hemomancy:whale_song
 neoforge:attachment_types hemomancy:white_humor_volume
+neoforge:attachment_types hemomancy:wild_parasites
 neoforge:attachment_types hemomancy:will_ambush_state
 neoforge:biome_modifier hemomancy:add_bleeding_hearts
 neoforge:biome_modifier hemomancy:add_blood_drunk_puppeteer
@@ -2697,7 +2739,6 @@ neoforge:biome_modifier hemomancy:add_bog_revenant
 neoforge:biome_modifier hemomancy:add_chitinite_cave
 neoforge:biome_modifier hemomancy:add_choir_keeper
 neoforge:biome_modifier hemomancy:add_cortical_archipelago
-neoforge:biome_modifier hemomancy:add_crimson_doe
 neoforge:biome_modifier hemomancy:add_deep_ocean_vent
 neoforge:biome_modifier hemomancy:add_desiccant
 neoforge:biome_modifier hemomancy:add_devils_tooth
@@ -2708,6 +2749,7 @@ neoforge:biome_modifier hemomancy:add_ghost_pipes
 neoforge:biome_modifier hemomancy:add_hematic_burrower
 neoforge:biome_modifier hemomancy:add_hemojelly
 neoforge:biome_modifier hemomancy:add_hemolymphopoda
+neoforge:biome_modifier hemomancy:add_hollowhind
 neoforge:biome_modifier hemomancy:add_ice_fish
 neoforge:biome_modifier hemomancy:add_lantern_tick
 neoforge:biome_modifier hemomancy:add_leech

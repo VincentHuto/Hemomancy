@@ -24,6 +24,8 @@ final class ManipulationMotes {
 
     static void emit(ManipulationVisualPacket packet, ClientLevel level, boolean expiry) {
         Form form=packet.form();
+        // A school's reserved look forms shed what their own look draws, never the default blood motes (2026-12-07).
+        if(com.vincenthuto.hemomancy.client.render.world.looks.SchoolLooks.reserved(form))return;
         if(SeraphaeRadianceGeometry.handles(form))return;
         if(HemorathReliquaryGeometry.handles(form))return;
         if(PutricielOfferingGeometry.handles(form))return;

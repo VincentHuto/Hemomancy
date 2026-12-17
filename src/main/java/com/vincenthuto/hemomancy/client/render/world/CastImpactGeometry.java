@@ -30,8 +30,9 @@ final class CastImpactGeometry {
     static boolean handles(Form form) { return form == Form.CAST_IMPACT; }
 
     /** Solid iron (Ferric splinters) draws in the solid pass; everything else in the flow pass. */
+    /** {@code plain}: an Animus-school impact the plain kit raised with no Animus set draws plain blood (2026-12-07). */
     static void draw(ManipulationVisualPacket packet, PoseStack p, LuxUmbraBatch flows, VertexConsumer iron,
-            boolean solids, Vec3 camera, Vec3 right, Vec3 up, double time, float age, float alpha) {
+            boolean solids, Vec3 camera, Vec3 right, Vec3 up, double time, float age, float alpha, boolean plain) {
         if (alpha <= 0) return;
         var cue = CastImpactRules.decode(packet.count());
         Vec3 dir = packet.to().subtract(packet.from());
@@ -49,7 +50,8 @@ final class CastImpactGeometry {
             if (cue.primary() == EnumBloodTemper.FERRIC) splinters(at, iron);
             return;
         }
-        VertexConsumer v = flows.vertices(material(cue.primary()));
+        VertexConsumer v = flows.vertices(plain && cue.primary() == EnumBloodTemper.ANIMUS ? LuxUmbraBatch.Material.PLAIN
+                : material(cue.primary()));
         int tint = cue.primary() == EnumBloodTemper.FERRIC ? BLOOD : TINT;
         // Cruor glass has no soft card; Congeatio's flash is the pale cold light of the ice instead.
         flash(at, cue.primary() == EnumBloodTemper.CONGEATIO ? flows.vertices(LuxUmbraBatch.Material.LUX) : v,
@@ -61,7 +63,7 @@ final class CastImpactGeometry {
             case TETHER -> tether(at, v, tint);
             case SWEEP -> sweep(at, v, tint);
         }
-        flourish(at, cue.primary(), flows);
+        flourish(at, cue.primary(), flows, plain);
         if (cue.secondary() != null && cue.secondary() != cue.primary()) {
             VertexConsumer second = flows.vertices(material(cue.secondary()));
             for (int i = 0; i < 2; i++) ray(at, second, sphere(i * 3 + 1, seed, dir.scale(-1), .9), .1, .75, .022, SLASH, TINT, .7f, i);
@@ -208,9 +210,9 @@ final class CastImpactGeometry {
 
     //  The school's flourish
 
-    private static void flourish(Impact at, EnumBloodTemper school, LuxUmbraBatch flows) {
+    private static void flourish(Impact at, EnumBloodTemper school, LuxUmbraBatch flows, boolean plain) {
         switch (school) {
-            case ANIMUS -> clots(at, flows.vertices(LuxUmbraBatch.Material.ANIMUS));
+            case ANIMUS -> clots(at, flows.vertices(plain ? LuxUmbraBatch.Material.PLAIN : LuxUmbraBatch.Material.ANIMUS));
             case FLAMMEUS -> flames(at, flows.vertices(LuxUmbraBatch.Material.FLAME));
             case CONGEATIO -> shards(at, flows.vertices(LuxUmbraBatch.Material.GLASS));
             case DUCTILIS -> bolts(at, flows.vertices(LuxUmbraBatch.Material.DUCTILIS));

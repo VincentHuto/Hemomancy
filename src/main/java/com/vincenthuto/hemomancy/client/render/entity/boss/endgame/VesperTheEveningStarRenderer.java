@@ -19,13 +19,14 @@ import javax.annotation.Nullable;
 
 public class VesperTheEveningStarRenderer
         extends MobRenderer<VesperTheEveningStarEntity, VesperTheEveningStarModel> {
-    private static final ResourceLocation TEXTURE =
-            Hemomancy.rloc("textures/entity/boss/endgame/vesper_evening_star.png");
+    public static final ResourceLocation TEXTURE =
+            Hemomancy.rloc("textures/entity/boss/endgame/vesper_evening_star_redesign.png");
 
     public VesperTheEveningStarRenderer(Context context) {
-        super(context, new VesperTheEveningStarModel(context.bakeLayer(VesperTheEveningStarModel.LAYER_LOCATION)), 1.5F);
+        super(context, new VesperTheEveningStarModel(), 1.5F);
 		this.addLayer(new VesperAwakeningGlowLayer(this));
         this.addLayer(new VesperEveningStarLinesLayer(this));
+        this.addLayer(new VesperBurningCrownLayer(this));
 		this.addLayer(new VesperShamedDissolutionLayer(this));
 		this.addLayer(new VesperTemperSigilLayer(this));
 		this.addLayer(new VesperLivingWeaponLayer(this));

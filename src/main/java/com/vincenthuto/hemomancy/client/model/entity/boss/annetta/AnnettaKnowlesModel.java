@@ -28,33 +28,46 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 	protected final ModelPart root;
 	protected final ModelPart hips;
 	protected final ModelPart body;
-	protected final ModelPart mantle;
-	protected final ModelPart collar;
-	protected final ModelPart neckStump;
-	protected final ModelPart robeSkirt;
-	protected final ModelPart skirtFront;
-	protected final ModelPart skirtBack;
 	protected final ModelPart head;
 	protected final ModelPart longHair;
+	protected final ModelPart napeAndPlait;
 	protected final ModelPart backBraid;
-	protected final ModelPart rightBraid;
-	protected final ModelPart leftBraid;
+	protected final ModelPart lowerPlait;
+	protected final ModelPart gatheredLowerPlait;
+	protected final ModelPart heavyUpperPlait;
+	protected final ModelPart looseTempleLock;
+	protected final ModelPart looseLockOverTheRightShoulder;
+	protected final ModelPart sweptFringe;
+	protected final ModelPart fringeOnTheOtherSideOfThePart;
 	protected final ModelPart shortHair;
+	protected final ModelPart crookedWhiteFringe;
+	protected final ModelPart neckStump;
 	protected final ModelPart neckTick;
 	protected final ModelPart tickAbdomen;
+	protected final ModelPart frontTickLegs;
+	protected final ModelPart backTickLegs;
+	protected final ModelPart mantle;
+	protected final ModelPart collar;
 	protected final ModelPart rightArm;
 	protected final ModelPart rightForearm;
 	protected final ModelPart leftArm;
 	protected final ModelPart leftForearm;
+	protected final ModelPart robeSkirt;
+	protected final ModelPart skirtFront;
+	protected final ModelPart rightSilverThreadTail;
+	protected final ModelPart leftSilverThreadTail;
+	protected final ModelPart skirtBack;
+	protected final ModelPart rightHangingFold;
+	protected final ModelPart leftHangingFold;
+	protected final ModelPart sashAndCenser;
+	protected final ModelPart beltCenser;
 	protected final ModelPart rightLeg;
 	protected final ModelPart rightShin;
 	protected final ModelPart leftLeg;
 	protected final ModelPart leftShin;
 
-	private AnnettaLooks.Look look = AnnettaLooks.Look.COWERING;
 	private float tickSwell = 0.15F;
 	private boolean bladeTrail;
-	/** Where the shield's centre sits on the left forearm: out from the arm's axis, and down it from the elbow. */
 	private static final float SHIELD_OUT = 3.3F;
 	private static final float SHIELD_ALONG = 3.5F;
 	private static final float SHIELD_SCALE = 0.75F;
@@ -63,24 +76,39 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 		this.root = root.getChild("root");
 		this.hips = this.root.getChild("hips");
 		this.body = this.hips.getChild("body");
-		this.mantle = this.body.getChild("mantle");
-		this.collar = this.body.getChild("collar");
-		this.neckStump = this.body.getChild("neck_stump");
-		this.robeSkirt = this.hips.getChild("robe_skirt");
-		this.skirtFront = this.robeSkirt.getChild("skirt_front");
-		this.skirtBack = this.robeSkirt.getChild("skirt_back");
 		this.head = this.body.getChild("head");
 		this.longHair = this.head.getChild("long_hair");
-		this.backBraid = this.longHair.getChild("back_braid");
-		this.rightBraid = this.longHair.getChild("right_braid");
-		this.leftBraid = this.longHair.getChild("left_braid");
+		this.napeAndPlait = this.longHair.getChild("nape_and_plait");
+		this.backBraid = this.napeAndPlait.getChild("back_braid");
+		this.lowerPlait = this.backBraid.getChild("lower_plait");
+		this.gatheredLowerPlait = this.lowerPlait.getChild("gathered_lower_plait");
+		this.heavyUpperPlait = this.backBraid.getChild("heavy_upper_plait");
+		this.looseTempleLock = this.longHair.getChild("loose_temple_lock");
+		this.looseLockOverTheRightShoulder = this.looseTempleLock.getChild("loose_lock_over_the_right_shoulder");
+		this.sweptFringe = this.longHair.getChild("swept_fringe");
+		this.fringeOnTheOtherSideOfThePart = this.longHair.getChild("fringe_on_the_other_side_of_the_part");
 		this.shortHair = this.head.getChild("short_hair");
+		this.crookedWhiteFringe = this.shortHair.getChild("crooked_white_fringe");
+		this.neckStump = this.body.getChild("neck_stump");
 		this.neckTick = this.body.getChild("neck_tick");
 		this.tickAbdomen = this.neckTick.getChild("tick_abdomen");
+		this.frontTickLegs = this.neckTick.getChild("front_tick_legs");
+		this.backTickLegs = this.neckTick.getChild("back_tick_legs");
+		this.mantle = this.body.getChild("mantle");
+		this.collar = this.body.getChild("collar");
 		this.rightArm = this.body.getChild("right_arm");
 		this.rightForearm = this.rightArm.getChild("right_forearm");
 		this.leftArm = this.body.getChild("left_arm");
 		this.leftForearm = this.leftArm.getChild("left_forearm");
+		this.robeSkirt = this.hips.getChild("robe_skirt");
+		this.skirtFront = this.robeSkirt.getChild("skirt_front");
+		this.rightSilverThreadTail = this.skirtFront.getChild("right_silver_thread_tail");
+		this.leftSilverThreadTail = this.skirtFront.getChild("left_silver_thread_tail");
+		this.skirtBack = this.robeSkirt.getChild("skirt_back");
+		this.rightHangingFold = this.robeSkirt.getChild("right_hanging_fold");
+		this.leftHangingFold = this.robeSkirt.getChild("left_hanging_fold");
+		this.sashAndCenser = this.hips.getChild("sash_and_censer");
+		this.beltCenser = this.sashAndCenser.getChild("belt_censer");
 		this.rightLeg = this.hips.getChild("right_leg");
 		this.rightShin = this.rightLeg.getChild("right_shin");
 		this.leftLeg = this.hips.getChild("left_leg");
@@ -94,135 +122,152 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 		PartDefinition root = mesh.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.ZERO);
 
 		PartDefinition hips = root.addOrReplaceChild("hips", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-4.15F, -3.0F, -2.15F, 8.3F, 3.0F, 4.3F, new CubeDeformation(0.0F))
-				.texOffs(27, 0).addBox(-4.35F, -3.7F, -2.35F, 8.7F, 1.1F, 4.7F, new CubeDeformation(0.0F))
-				.texOffs(55, 0).addBox(3.9F, -3.0F, -2.6F, 0.4F, 4.5F, 0.4F, new CubeDeformation(0.0F))
-				.texOffs(58, 0).addBox(3.6F, 1.3F, -2.9F, 1.0F, 1.4F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 12.0F, 0.0F));
+				.texOffs(60, 15).addBox(-3.625F, -1.875F, -2.375F, 7.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 12.0F, 0.0F));
 
 		PartDefinition body = hips.addOrReplaceChild("body", CubeListBuilder.create()
-				.texOffs(63, 0).addBox(-4.0F, -10.0F, -2.0F, 8.0F, 11.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(88, 0).addBox(-1.0F, -9.5F, -2.3F, 2.0F, 7.5F, 0.3F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.0F, 0.0F));
-
-		body.addOrReplaceChild("mantle", CubeListBuilder.create()
-				.texOffs(94, 0).addBox(-4.5F, -0.3F, -2.5F, 9.0F, 3.5F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(123, 0).addBox(-0.75F, 0.6F, -2.85F, 1.5F, 1.5F, 0.4F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
-
-		body.addOrReplaceChild("collar", CubeListBuilder.create()
-				.texOffs(0, 16).addBox(-3.0F, -1.5F, 1.8F, 6.0F, 1.8F, 0.6F, new CubeDeformation(0.0F))
-				.texOffs(15, 16).addBox(-3.6F, -1.5F, -2.2F, 0.6F, 1.8F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(26, 16).addBox(-3.0F, -1.5F, -2.6F, 2.4F, 1.8F, 0.6F, new CubeDeformation(0.0F))
-				.texOffs(33, 16).addBox(3.0F, -0.6F, -2.2F, 0.6F, 0.9F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
-
-		body.addOrReplaceChild("neck_stump", CubeListBuilder.create()
-				.texOffs(44, 16).addBox(-2.6F, -0.9F, -1.9F, 5.2F, 1.0F, 3.8F, new CubeDeformation(0.0F))
-				.texOffs(63, 16).addBox(-1.6F, -1.5F, -1.2F, 3.2F, 0.7F, 2.4F, new CubeDeformation(0.0F))
-				.texOffs(76, 16).addBox(-0.6F, -2.1F, 0.2F, 1.2F, 1.3F, 1.2F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
-
-		PartDefinition robeSkirt = hips.addOrReplaceChild("robe_skirt", CubeListBuilder.create()
-				.texOffs(82, 16).addBox(-4.3F, 0.0F, -2.2F, 0.5F, 9.5F, 4.4F, new CubeDeformation(0.0F))
-				.texOffs(93, 16).addBox(3.8F, 0.0F, -2.2F, 0.5F, 9.5F, 4.4F, new CubeDeformation(0.0F)), PartPose.ZERO);
-
-		robeSkirt.addOrReplaceChild("skirt_front", CubeListBuilder.create()
-				.texOffs(104, 16).addBox(-4.0F, 0.0F, -2.45F, 8.0F, 10.0F, 0.5F, new CubeDeformation(0.0F))
-				.texOffs(0, 31).addBox(-4.0F, 9.4F, -2.6F, 8.0F, 0.6F, 0.3F, new CubeDeformation(0.0F)), PartPose.ZERO);
-
-		robeSkirt.addOrReplaceChild("skirt_back", CubeListBuilder.create()
-				.texOffs(18, 31).addBox(-4.0F, 0.0F, 1.95F, 8.0F, 10.5F, 0.5F, new CubeDeformation(0.0F)), PartPose.ZERO);
+				.texOffs(36, 15).addBox(-3.5F, -8.75F, -2.0F, 7.0F, 10.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(10, 71).addBox(-3.25F, -7.0F, -2.75F, 2.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(94, 79).addBox(1.25F, -7.0F, -2.75F, 2.0F, 7.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.0F, 0.0F));
 
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(36, 31).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
+				.texOffs(2, 2).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -9.0F, 0.0F));
 
 		PartDefinition longHair = head.addOrReplaceChild("long_hair", CubeListBuilder.create()
-				.texOffs(69, 31).addBox(-4.25F, -8.25F, -4.25F, 8.5F, 8.5F, 8.5F, new CubeDeformation(0.0F))
-				.texOffs(0, 49).addBox(-4.6F, -8.9F, -4.4F, 9.2F, 1.4F, 9.0F, new CubeDeformation(0.0F))
-				.texOffs(38, 49).addBox(-4.75F, -7.6F, -3.6F, 0.6F, 6.0F, 7.6F, new CubeDeformation(0.0F))
-				.texOffs(56, 49).addBox(4.15F, -7.6F, -3.6F, 0.6F, 6.0F, 7.6F, new CubeDeformation(0.0F))
-				.texOffs(74, 49).addBox(-4.4F, -7.6F, 3.9F, 8.8F, 7.0F, 0.8F, new CubeDeformation(0.0F)), PartPose.ZERO);
+				.texOffs(36, 2).addBox(-4.5F, -4.5F, -4.25F, 9.0F, 2.0F, 9.0F, new CubeDeformation(0.0F))
+				.texOffs(2, 30).addBox(-3.5F, -5.0F, -3.5F, 7.0F, 1.0F, 7.0F, new CubeDeformation(0.0F))
+				.texOffs(116, 72).addBox(-4.75F, -3.5F, -3.75F, 1.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(18, 67).addBox(3.75F, -3.0F, -3.75F, 1.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -4.0F, 0.0F));
 
-		longHair.addOrReplaceChild("back_braid", CubeListBuilder.create()
-				.texOffs(95, 49).addBox(-1.44F, 0.0F, -1.0F, 2.0F, 1.45F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(104, 49).addBox(-0.5382F, 1.25F, -0.9611F, 1.9222F, 1.45F, 1.9222F, new CubeDeformation(0.0F))
-				.texOffs(113, 49).addBox(-1.328F, 2.5F, -0.9222F, 1.8444F, 1.45F, 1.8444F, new CubeDeformation(0.0F))
-				.texOffs(0, 64).addBox(-0.4947F, 3.75F, -0.8833F, 1.7667F, 1.45F, 1.7667F, new CubeDeformation(0.0F))
-				.texOffs(9, 64).addBox(-1.216F, 5.0F, -0.8444F, 1.6889F, 1.45F, 1.6889F, new CubeDeformation(0.0F))
-				.texOffs(17, 64).addBox(-0.4511F, 6.25F, -0.8056F, 1.6111F, 1.45F, 1.6111F, new CubeDeformation(0.0F))
-				.texOffs(25, 64).addBox(-1.104F, 7.5F, -0.7667F, 1.5333F, 1.45F, 1.5333F, new CubeDeformation(0.0F))
-				.texOffs(33, 64).addBox(-0.4076F, 8.75F, -0.7278F, 1.4556F, 1.45F, 1.4556F, new CubeDeformation(0.0F))
-				.texOffs(40, 64).addBox(-0.992F, 10.0F, -0.6889F, 1.3778F, 1.45F, 1.3778F, new CubeDeformation(0.0F))
-				.texOffs(47, 64).addBox(-0.6F, 11.25F, -0.6F, 1.2F, 0.5F, 1.2F, new CubeDeformation(0.0F))
-				.texOffs(53, 64).addBox(-0.7F, 11.75F, -0.7F, 1.4F, 1.6F, 1.4F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -0.8F, 3.7F, -0.0698F, 0.0F, 0.0F));
+		PartDefinition napeAndPlait = longHair.addOrReplaceChild("nape_and_plait", CubeListBuilder.create()
+				.texOffs(106, 27).addBox(-4.625F, -7.125F, -5.0F, 1.0F, 7.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(52, 36).addBox(3.625F, -7.625F, -5.0F, 1.0F, 7.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(86, 15).addBox(-3.875F, -7.5F, -0.75F, 8.0F, 8.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 4.0F, 4.25F));
 
-		longHair.addOrReplaceChild("right_braid", CubeListBuilder.create()
-				.texOffs(60, 64).addBox(-0.936F, 0.0F, -0.65F, 1.3F, 1.45F, 1.3F, new CubeDeformation(0.0F))
-				.texOffs(67, 64).addBox(-0.3428F, 1.25F, -0.6121F, 1.2242F, 1.45F, 1.2242F, new CubeDeformation(0.0F))
-				.texOffs(73, 64).addBox(-0.8268F, 2.5F, -0.5742F, 1.1483F, 1.45F, 1.1483F, new CubeDeformation(0.0F))
-				.texOffs(79, 64).addBox(-0.3003F, 3.75F, -0.5363F, 1.0725F, 1.45F, 1.0725F, new CubeDeformation(0.0F))
-				.texOffs(85, 64).addBox(-0.7176F, 5.0F, -0.4983F, 0.9967F, 1.45F, 0.9967F, new CubeDeformation(0.0F))
-				.texOffs(90, 64).addBox(-0.2578F, 6.25F, -0.4604F, 0.9208F, 1.45F, 0.9208F, new CubeDeformation(0.0F))
-				.texOffs(95, 64).addBox(-0.39F, 7.5F, -0.39F, 0.78F, 0.5F, 0.78F, new CubeDeformation(0.0F))
-				.texOffs(100, 64).addBox(-0.455F, 8.0F, -0.455F, 0.91F, 1.6F, 0.91F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-3.9F, -2.2F, -2.6F, -0.1396F, 0.0F, 0.1047F));
+		PartDefinition backBraid = napeAndPlait.addOrReplaceChild("back_braid", CubeListBuilder.create(), PartPose.ZERO);
 
-		longHair.addOrReplaceChild("left_braid", CubeListBuilder.create()
-				.texOffs(105, 64).addBox(-0.936F, 0.0F, -0.65F, 1.3F, 1.45F, 1.3F, new CubeDeformation(0.0F))
-				.texOffs(112, 64).addBox(-0.3428F, 1.25F, -0.6121F, 1.2242F, 1.45F, 1.2242F, new CubeDeformation(0.0F))
-				.texOffs(118, 64).addBox(-0.8268F, 2.5F, -0.5742F, 1.1483F, 1.45F, 1.1483F, new CubeDeformation(0.0F))
-				.texOffs(0, 69).addBox(-0.3003F, 3.75F, -0.5363F, 1.0725F, 1.45F, 1.0725F, new CubeDeformation(0.0F))
-				.texOffs(6, 69).addBox(-0.7176F, 5.0F, -0.4983F, 0.9967F, 1.45F, 0.9967F, new CubeDeformation(0.0F))
-				.texOffs(11, 69).addBox(-0.2578F, 6.25F, -0.4604F, 0.9208F, 1.45F, 0.9208F, new CubeDeformation(0.0F))
-				.texOffs(16, 69).addBox(-0.39F, 7.5F, -0.39F, 0.78F, 0.5F, 0.78F, new CubeDeformation(0.0F))
-				.texOffs(21, 69).addBox(-0.455F, 8.0F, -0.455F, 0.91F, 1.6F, 0.91F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(3.9F, -2.2F, -2.6F, -0.1396F, 0.0F, -0.1047F));
+		PartDefinition lowerPlait = backBraid.addOrReplaceChild("lower_plait", CubeListBuilder.create()
+				.texOffs(54, 81).addBox(-1.0F, 3.75F, -0.625F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(62, 81).addBox(-0.75F, 4.5F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-0.25F, 5.0F, 1.0F));
 
-		head.addOrReplaceChild("short_hair", CubeListBuilder.create()
-				.texOffs(26, 69).addBox(-4.25F, -8.25F, -4.25F, 8.5F, 8.5F, 8.5F, new CubeDeformation(0.0F))
-				.texOffs(61, 69).addBox(-4.6F, -9.1F, -4.5F, 9.2F, 1.6F, 9.2F, new CubeDeformation(0.0F))
-				.texOffs(99, 69).addBox(-4.7F, -8.0F, -4.7F, 5.2F, 2.0F, 0.7F, new CubeDeformation(0.0F))
-				.texOffs(112, 69).addBox(0.5F, -8.0F, -4.6F, 4.0F, 1.2F, 0.6F, new CubeDeformation(0.0F))
-				.texOffs(0, 87).addBox(-4.85F, -7.6F, -3.9F, 0.8F, 6.8F, 7.8F, new CubeDeformation(0.0F))
-				.texOffs(19, 87).addBox(4.05F, -7.6F, -3.9F, 0.8F, 6.8F, 7.8F, new CubeDeformation(0.0F))
-				.texOffs(38, 87).addBox(-4.5F, -7.6F, 3.95F, 9.0F, 6.4F, 0.8F, new CubeDeformation(0.0F)), PartPose.ZERO);
+		lowerPlait.addOrReplaceChild("gathered_lower_plait", CubeListBuilder.create()
+				.texOffs(84, 75).addBox(-1.0F, -0.5F, -1.0F, 2.0F, 5.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0873F, 0.0F, -0.0698F));
+
+		backBraid.addOrReplaceChild("heavy_upper_plait", CubeListBuilder.create()
+				.texOffs(20, 55).addBox(-1.5F, -2.5F, -0.5F, 3.0F, 8.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.1047F, 0.0F, 0.0698F));
+
+		PartDefinition looseTempleLock = longHair.addOrReplaceChild("loose_temple_lock", CubeListBuilder.create(), PartPose.offset(-4.25F, 2.0F, -2.75F));
+
+		looseTempleLock.addOrReplaceChild("loose_lock_over_the_right_shoulder", CubeListBuilder.create()
+				.texOffs(118, 83).addBox(-0.5F, -0.5F, -0.5F, 1.0F, 5.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.1396F));
+
+		longHair.addOrReplaceChild("swept_fringe", CubeListBuilder.create()
+				.texOffs(102, 83).addBox(-4.25F, 0.0F, -0.75F, 6.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -3.0F, -4.0F, 0.0F, 0.0F, -0.1745F));
+
+		longHair.addOrReplaceChild("fringe_on_the_other_side_of_the_part", CubeListBuilder.create()
+				.texOffs(48, 75).addBox(0.0F, -0.5F, -0.65F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.25F, -3.0F, -4.0F, 0.0F, 0.0F, 0.2094F));
+
+		PartDefinition shortHair = head.addOrReplaceChild("short_hair", CubeListBuilder.create()
+				.texOffs(74, 2).addBox(-4.5F, -8.5F, -4.25F, 9.0F, 2.0F, 9.0F, new CubeDeformation(0.0F))
+				.texOffs(2, 40).addBox(3.75F, -7.625F, -3.5F, 1.0F, 4.0F, 7.0F, new CubeDeformation(0.0F))
+				.texOffs(88, 27).addBox(-4.75F, -7.125F, -3.375F, 1.0F, 4.0F, 7.0F, new CubeDeformation(0.0F))
+				.texOffs(108, 64).addBox(-4.0F, -7.625F, 3.5F, 8.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
+
+		shortHair.addOrReplaceChild("crooked_white_fringe", CubeListBuilder.create()
+				.texOffs(102, 88).addBox(-4.25F, -0.25F, -0.625F, 6.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -7.0F, -4.0F, 0.0F, 0.0F, -0.1571F));
+
+		body.addOrReplaceChild("neck_stump", CubeListBuilder.create()
+				.texOffs(70, 75).addBox(-1.75F, -0.625F, -1.25F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(68, 82).addBox(-0.5F, -1.0F, 0.125F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
 
 		PartDefinition neckTick = body.addOrReplaceChild("neck_tick", CubeListBuilder.create()
-				.texOffs(59, 87).addBox(-0.6F, -0.5F, -1.4F, 1.2F, 1.0F, 1.5F, new CubeDeformation(0.0F))
-				.texOffs(66, 87).addBox(-0.3F, -0.3F, -2.0F, 0.6F, 0.6F, 0.7F, new CubeDeformation(0.0F))
-				.texOffs(70, 87).addBox(0.55F, -0.1F, -1.1F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F))
-				.texOffs(74, 87).addBox(-1.65F, -0.1F, -1.1F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F))
-				.texOffs(78, 87).addBox(0.55F, -0.1F, -0.6F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F))
-				.texOffs(82, 87).addBox(-1.65F, -0.1F, -0.6F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F))
-				.texOffs(86, 87).addBox(0.55F, -0.1F, -0.1F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F))
-				.texOffs(90, 87).addBox(-1.65F, -0.1F, -0.1F, 1.1F, 0.2F, 0.2F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.3F, -10.6F, -0.8F, 0.0F, 1.309F, -0.3491F));
+				.texOffs(38, 70).addBox(-0.5F, -1.5F, -0.625F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(74, 82).addBox(-1.0F, -0.875F, -0.875F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.125F, -9.125F, -1.75F, 0.0F, -0.5411F, -0.3142F));
 
 		neckTick.addOrReplaceChild("tick_abdomen", CubeListBuilder.create()
-				.texOffs(94, 87).addBox(-1.0F, -0.9F, 0.0F, 2.0F, 1.8F, 2.4F, new CubeDeformation(0.0F))
-				.texOffs(104, 87).addBox(-1.2F, -0.7F, 0.4F, 2.4F, 1.4F, 1.6F, new CubeDeformation(0.0F))
-				.texOffs(113, 87).addBox(-0.8F, -1.1F, 0.4F, 1.6F, 2.2F, 1.6F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.1F));
+				.texOffs(40, 76).addBox(-0.5F, -0.5F, -0.25F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.75F, -0.125F, 1.125F));
+
+		neckTick.addOrReplaceChild("front_tick_legs", CubeListBuilder.create()
+				.texOffs(102, 79).addBox(-0.625F, -0.5F, -1.0F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.2618F, -0.3142F));
+
+		neckTick.addOrReplaceChild("back_tick_legs", CubeListBuilder.create()
+				.texOffs(58, 77).addBox(-0.625F, -1.5F, 0.875F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, -0.2618F, 0.4887F));
+
+		body.addOrReplaceChild("mantle", CubeListBuilder.create()
+				.texOffs(60, 27).addBox(-4.0F, -0.125F, -2.5F, 8.0F, 2.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(98, 72).addBox(-3.375F, 1.0F, 1.875F, 7.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(70, 69).addBox(-1.5F, 0.25F, -3.25F, 3.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -9.0F, 0.0F));
+
+		body.addOrReplaceChild("collar", CubeListBuilder.create()
+				.texOffs(28, 76).addBox(-2.0F, -1.5F, 1.625F, 4.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(98, 65).addBox(-2.5F, -1.5F, -1.5F, 1.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(118, 92).addBox(1.5F, -1.5F, -1.5F, 1.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(52, 31).addBox(-2.5F, -1.0F, -2.625F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(2, 83).addBox(0.5F, -1.0F, -2.625F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -9.0F, 0.0F));
 
 		PartDefinition rightArm = body.addOrReplaceChild("right_arm", CubeListBuilder.create()
-				.texOffs(0, 103).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 6.2F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -8.0F, 0.0F));
+				.texOffs(112, 2).addBox(-2.0F, -0.5F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(2, 53).addBox(-1.75F, -1.0F, -2.25F, 3.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(-4.5F, -8.0F, 0.0F));
 
 		rightArm.addOrReplaceChild("right_forearm", CubeListBuilder.create()
-				.texOffs(15, 103).addBox(-1.5F, 0.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(30, 103).addBox(-1.4F, -1.2F, -1.9F, 2.8F, 1.3F, 3.8F, new CubeDeformation(0.0F)), PartPose.offset(-0.5F, 4.0F, 0.0F));
+				.texOffs(66, 36).addBox(-1.625F, -1.0F, -2.25F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(64, 60).addBox(-1.75F, 4.0F, -2.5F, 3.0F, 2.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(46, 62).addBox(-1.0F, 5.0F, -1.5F, 2.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-0.5F, 5.5F, 0.0F));
 
 		PartDefinition leftArm = body.addOrReplaceChild("left_arm", CubeListBuilder.create()
-				.texOffs(45, 103).addBox(-1.0F, -2.0F, -2.0F, 3.0F, 6.2F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(5.0F, -8.0F, 0.0F));
+				.texOffs(82, 40).addBox(-1.0F, -0.5F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(32, 43).addBox(-1.25F, -1.0F, -2.25F, 3.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(4.5F, -8.0F, 0.0F));
 
 		leftArm.addOrReplaceChild("left_forearm", CubeListBuilder.create()
-				.texOffs(60, 103).addBox(-1.5F, 0.0F, -2.0F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(75, 103).addBox(-1.4F, -1.2F, -1.9F, 2.8F, 1.3F, 3.8F, new CubeDeformation(0.0F)), PartPose.offset(0.5F, 4.0F, 0.0F));
+				.texOffs(66, 48).addBox(-1.375F, -1.0F, -2.25F, 3.0F, 6.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(32, 53).addBox(-1.25F, 4.0F, -2.5F, 3.0F, 2.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(58, 69).addBox(-1.0F, 5.0F, -1.5F, 2.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.5F, 5.5F, 0.0F));
+
+		PartDefinition robeSkirt = hips.addOrReplaceChild("robe_skirt", CubeListBuilder.create(), PartPose.ZERO);
+
+		PartDefinition skirtFront = robeSkirt.addOrReplaceChild("skirt_front", CubeListBuilder.create()
+				.texOffs(108, 15).addBox(-4.0F, 1.0F, -2.5F, 8.0F, 9.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
+
+		skirtFront.addOrReplaceChild("right_silver_thread_tail", CubeListBuilder.create()
+				.texOffs(120, 27).addBox(-1.0F, 0.0F, -0.5F, 2.0F, 10.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-2.25F, -1.0F, -2.5F, 0.0F, 0.0F, 0.0524F));
+
+		skirtFront.addOrReplaceChild("left_silver_thread_tail", CubeListBuilder.create()
+				.texOffs(2, 71).addBox(-1.0F, 0.0F, -0.5F, 2.0F, 9.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(2.25F, -1.0F, -2.5F, 0.0F, 0.0F, -0.0524F));
+
+		robeSkirt.addOrReplaceChild("skirt_back", CubeListBuilder.create()
+				.texOffs(32, 31).addBox(-4.0F, 1.0F, 1.5F, 8.0F, 9.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(98, 41).addBox(-2.5F, -0.125F, 1.75F, 5.0F, 10.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.ZERO);
+
+		robeSkirt.addOrReplaceChild("right_hanging_fold", CubeListBuilder.create()
+				.texOffs(20, 40).addBox(-0.75F, 0.0F, -1.75F, 1.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-3.5F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0698F));
+
+		robeSkirt.addOrReplaceChild("left_hanging_fold", CubeListBuilder.create()
+				.texOffs(82, 52).addBox(-0.25F, 0.0F, -1.75F, 1.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(3.5F, 0.0F, 0.0F, 0.0F, 0.0F, -0.0698F));
+
+		PartDefinition sashAndCenser = hips.addOrReplaceChild("sash_and_censer", CubeListBuilder.create()
+				.texOffs(2, 20).addBox(-4.0F, 0.0F, -2.75F, 8.0F, 2.0F, 6.0F, new CubeDeformation(0.0F))
+				.texOffs(18, 77).addBox(1.5F, 0.5F, -3.5F, 3.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(10, 81).addBox(2.125F, 1.375F, -3.25F, 2.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.0F, 0.0F));
+
+		sashAndCenser.addOrReplaceChild("belt_censer", CubeListBuilder.create()
+				.texOffs(48, 80).addBox(-0.25F, -0.5F, -0.75F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(58, 62).addBox(-0.5F, 0.5F, -0.875F, 1.0F, 3.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(48, 70).addBox(-1.0F, 3.0F, -1.25F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(28, 70).addBox(-1.0F, 4.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(82, 36).addBox(-0.5F, 6.0F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-3.25F, 1.5F, -2.75F));
 
 		PartDefinition rightLeg = hips.addOrReplaceChild("right_leg", CubeListBuilder.create()
-				.texOffs(90, 103).addBox(-1.9F, 0.0F, -2.0F, 3.8F, 6.2F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-1.9F, 0.0F, 0.0F));
+				.texOffs(50, 50).addBox(-1.375F, -0.75F, -1.5F, 3.0F, 7.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-2.0F, 0.0F, 0.0F));
 
 		rightLeg.addOrReplaceChild("right_shin", CubeListBuilder.create()
-				.texOffs(107, 103).addBox(-1.9F, 0.0F, -2.0F, 3.8F, 6.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 115).addBox(-1.8F, -1.2F, -1.9F, 3.6F, 1.3F, 3.8F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 6.0F, 0.0F));
+				.texOffs(112, 53).addBox(-1.5F, -1.125F, -1.4375F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(2, 63).addBox(-1.5F, 4.0F, -2.5F, 3.0F, 2.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 6.0F, 0.0F));
 
 		PartDefinition leftLeg = hips.addOrReplaceChild("left_leg", CubeListBuilder.create()
-				.texOffs(16, 115).addBox(-1.9F, 0.0F, -2.0F, 3.8F, 6.2F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(1.9F, 0.0F, 0.0F));
+				.texOffs(112, 41).addBox(-1.625F, -0.75F, -1.5F, 3.0F, 7.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(2.0F, 0.0F, 0.0F));
 
 		leftLeg.addOrReplaceChild("left_shin", CubeListBuilder.create()
-				.texOffs(33, 115).addBox(-1.9F, 0.0F, -2.0F, 3.8F, 6.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(50, 115).addBox(-1.8F, -1.2F, -1.9F, 3.6F, 1.3F, 3.8F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 6.0F, 0.0F));
+				.texOffs(94, 54).addBox(-1.5F, -1.125F, -1.4375F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
+				.texOffs(82, 67).addBox(-1.5F, 4.0F, -2.5F, 3.0F, 2.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 6.0F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
@@ -233,7 +278,6 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 	}
 	/** Chooses hair, tick and head visibility for the look about to render. */
 	public void prepare(AnnettaLooks.Look look, float tickSwell, boolean headVisible) {
-		this.look = look;
 		this.tickSwell = tickSwell;
 		boolean purged = AnnettaLooks.purged(look);
 		this.longHair.visible = !purged;
@@ -310,7 +354,8 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 				&& !(state == EncounterState.PURGING)) {
 			plantFeet();
 		}
-		drapeRobe();
+		drapeRobe(state);
+		setAccessoryMotion(ageInTicks, walk, state);
 
 		float pulse = Mth.sin(ageInTicks * 0.3F) * 0.04F * this.tickSwell;
 		this.tickAbdomen.xScale = 1.0F + 1.6F * this.tickSwell + pulse;
@@ -664,7 +709,7 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 	/** Sitting on the floor with her knees drawn up, arms wrapped round them, face pressed down, trembling. */
 	private void cower(float ageInTicks) {
 		float tremble = Mth.sin(ageInTicks * 0.9F) * 0.03F;
-		this.root.y += 10.0F;
+		this.root.y += 9.0F;
 		this.rightLeg.xRot = -2.15F;
 		this.leftLeg.xRot = -2.15F;
 		this.rightLeg.yRot = 0.14F;
@@ -858,7 +903,14 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 	 * The robe hangs from her hips, not her shoulders. The side panels hang halfway between the thighs so the robe
 	 * opens at the sides as little as it can; the front and back panels each follow the thigh that pushes into them.
 	 */
-	private void drapeRobe() {
+	private void drapeRobe(EncounterState state) {
+		if (state == EncounterState.COWERING) {
+			// She sits with her knees drawn up. The front rises with them and the back pools on the floor.
+			this.robeSkirt.xRot = -1.47F;
+			this.skirtFront.xRot = -0.39F;
+			this.skirtBack.xRot = 2.95F;
+			return;
+		}
 		float swing = this.robeSkirt.xRot;
 		float front = Math.min(swing, Math.min(this.rightLeg.xRot, this.leftLeg.xRot));
 		float back = Math.max(swing, Math.max(this.rightLeg.xRot, this.leftLeg.xRot));
@@ -868,24 +920,33 @@ public class AnnettaKnowlesModel extends HierarchicalModel<AnnettaKnowlesEntity>
 		this.skirtBack.xRot = back - sides;
 	}
 
+	/** The plait follows head and torso motion, while the belt censer sways with her gait. */
+	private void setAccessoryMotion(float age, float walk, EncounterState state) {
+		float tremble = state == EncounterState.COWERING ? Mth.sin(age * 0.9F) : 0.0F;
+		float lean = this.body.xRot + this.head.xRot * 0.6F;
+		this.backBraid.xRot += Mth.clamp(-lean * 0.45F + walk * 0.14F, -0.32F, 0.28F);
+		this.backBraid.zRot += walk * 0.09F + tremble * 0.025F;
+		this.lowerPlait.xRot += walk * 0.16F - tremble * 0.035F;
+		this.lowerPlait.zRot += walk * 0.08F;
+		this.looseTempleLock.xRot += Mth.clamp(-lean * 0.28F, -0.23F, 0.23F);
+		this.beltCenser.xRot += walk * 0.28F + tremble * 0.035F;
+		this.beltCenser.zRot += Mth.sin(age * 0.24F) * 0.02F + walk * 0.10F;
+	}
+
 	// ---------------------------------------------------------------- held items
 
 	@Override
 	public void translateToHand(HumanoidArm arm, PoseStack poseStack) {
-		// Through the hips, torso, shoulder and elbow to the hand. Slim arms sit half a pixel inward as on the player
-		// model, and held items expect the hand ten pixels down the arm, so the forearm frame is lifted back to a
-		// virtual shoulder.
+		// Transform through the elbow, then place the vanilla hand frame at the longer cassock sleeve's fist.
 		ModelPart upper = arm == HumanoidArm.LEFT ? this.leftArm : this.rightArm;
 		ModelPart lower = arm == HumanoidArm.LEFT ? this.leftForearm : this.rightForearm;
 		float inset = arm == HumanoidArm.RIGHT ? 0.5F : -0.5F;
 		this.root.translateAndRotate(poseStack);
 		this.hips.translateAndRotate(poseStack);
 		this.body.translateAndRotate(poseStack);
-		upper.x += inset;
 		upper.translateAndRotate(poseStack);
-		upper.x -= inset;
 		lower.translateAndRotate(poseStack);
-		poseStack.translate(-lower.x / 16.0F, -lower.y / 16.0F, 0.0F);
+		poseStack.translate((inset - lower.x) / 16.0F, (2.0F - lower.y) / 16.0F, 0.0F);
 	}
 
 	/**

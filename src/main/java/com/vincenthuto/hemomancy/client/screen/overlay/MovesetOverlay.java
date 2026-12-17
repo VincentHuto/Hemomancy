@@ -350,7 +350,9 @@ public final class MovesetOverlay {
 		} else {
 			BloodManipulation form = FormFlick.formFor(player);
 			if (form != null && !veiled(player, form)) {
-				float alpha = !Moveset.knows(player, form) ? UNLEARNED_ALPHA : readiness.ready() ? 1.0F : NOT_READY_ALPHA;
+				// A fitting's form (the Living Harpoon) is never learned: the seated charm gives it.
+				boolean known = FormFlick.override(player) != null || Moveset.knows(player, form);
+				float alpha = !known ? UNLEARNED_ALPHA : readiness.ready() ? 1.0F : NOT_READY_ALPHA;
 				memoryIcon(gfx, cell, form.getName(), alpha);
 			}
 		}
@@ -362,7 +364,7 @@ public final class MovesetOverlay {
 
 	/** Whether {@code form} is one the HUD must not show yet: still to be learned, and its reason is the veiled one. */
 	private static boolean veiled(Player player, BloodManipulation form) {
-		if (Moveset.knows(player, form)) return false;
+		if (FormFlick.override(player) != null || Moveset.knows(player, form)) return false;
 		return Moveset.cradleTemper(player).flatMap(FormFlickRules::formFor)
 				.map(row -> FormFlickRules.VEILED.equals(row.unlearnedReason())).orElse(false);
 	}

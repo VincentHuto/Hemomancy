@@ -70,6 +70,8 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation KINDLED_CHAMPION = entry("brined_court/pages/kindled_champion");
 	/** The Staff Cradle (2026-11-27): the Staff's moveset (Temper, heavy, variants) and its fitting. The craft has its own page. */
 	public static final ResourceLocation THE_STAFF_CRADLE = entry("manipulations/pages/the_staff_cradle");
+	/** The Living Harpoon and the Whalesong Scrimshaw (2026-12-10): opened when a Voyager carves the charm. */
+	public static final ResourceLocation LIVING_HARPOON = entry("manipulations/pages/the_living_harpoon");
 	/**
 	 * A school's woken ladder (ground blood, stage 2): what its blood does at each step when it wakes for its spiller.
 	 * Opened the first time that school's blood wakes for the player ({@link #wakingPage}); a school whose ladder is not
@@ -103,6 +105,7 @@ public final class LiberEntryDefinitions {
 			new CraftPage(entry("the_hematic_order/pages/mnemonic_reliquary"), "cardinal_rite/working/mnemonic_reliquary", 3),
 			new CraftPage(entry("the_hematic_order/pages/staff_cradle"), "cardinal_rite/working/staff_cradle", 3),
 			new CraftPage(entry("the_hematic_order/pages/somnolent_seat"), "cardinal_rite/working/somnolent_seat", 3),
+			new CraftPage(entry("the_hematic_order/pages/transfusion_chair"), "cardinal_rite/working/transfusion_chair", 3),
 			new CraftPage(entry("the_hematic_order/pages/fungal_implantation_pylon"), "cardinal_rite/working/fungal_implantation_pylon", 4),
 			new CraftPage(entry("the_hematic_order/pages/mason_effigy"), "cardinal_rite/working/mason_effigy", 4),
 			new CraftPage(entry("the_hematic_order/pages/dendritic_distributor"), "cardinal_rite/working/dendritic_distributor", 5),
@@ -142,6 +145,11 @@ public final class LiberEntryDefinitions {
 	public static final ResourceLocation TEMPER = entry("temperament/pages/temper");
 	/** The humoral constitution (2026-12-01): the compass, coction and crisis, the paroxysm. Opens at the third Degree. */
 	public static final ResourceLocation HUMORAL_CONSTITUTION = entry("temperament/pages/humoral_constitution");
+	/**
+	 * Temperament transfusion (2026-12-10, stage 1): the chair, the two bags, the cannula, the loss, the allowance and
+	 * Assimilating. Opens at the third Degree, and earlier by sitting in a Transfusion Chair.
+	 */
+	public static final ResourceLocation TRANSFUSION = entry("temperament/pages/transfusion");
 	public static final ResourceLocation LIVING_BLOOD = entry("the_hematic_order/pages/living_blood");
 	public static final ResourceLocation FED_GROUND = entry("the_hematic_order/pages/fed_ground");
 	public static final ResourceLocation CHUM = entry("the_hematic_order/pages/chum");
@@ -163,7 +171,7 @@ public final class LiberEntryDefinitions {
 			THE_WORLD_ANSWERS, LIGNUM_MORTIS, PYRETIC_FORGE, TENDON_LINE, BLOOD_BINDING, GROUND_SCULPTINGS, STRANDS, STRAND_FORMS,
 			MINING_SCULPTINGS, THE_STAFF_GROWS, BRAZIER_TRANSMUTATION, MENAGERIE, LIVING_VEINS_AND_BASINS, LIVING_LAND,
 			VENOUS_CLING, SECOND_SCULPTINGS, SECOND_SCULPTINGS_WALLS, SECOND_STRANDS, THE_BROOD, STRAIN_BEDS,
-			HUMORAL_CONSTITUTION, GROUND_BLOOD);
+			HUMORAL_CONSTITUTION, GROUND_BLOOD, TRANSFUSION);
 
 	// ── Older pages (CQ-1, core-loop round two P9): written before the core loop and never registered, so hidden. Each
 	// has a Degree floor in LiberKnowledgeHelper (a purity or clarity stage for Liber Immaculatus) and earlier openers ──
@@ -322,6 +330,7 @@ public final class LiberEntryDefinitions {
 		register(THE_STAFF_CRADLE, HemomancyDiscoverySource.DEGREE, CommonDiscoverySource.ITEM_PICKUP,
 				HemomancyDiscoverySource.RITE, HemomancyDiscoverySource.PRACTICE);
 		registerRite("cardinal_rite/working/staff_cradle", THE_STAFF_CRADLE);
+		register(LIVING_HARPOON, HemomancyDiscoverySource.DIALOGUE);
 		register(WOKEN_FLAMMEUS, HemomancyDiscoverySource.PRACTICE);
 		register(WOKEN_ANIMUS, HemomancyDiscoverySource.PRACTICE);
 		register(WOKEN_FERRIC, HemomancyDiscoverySource.PRACTICE);

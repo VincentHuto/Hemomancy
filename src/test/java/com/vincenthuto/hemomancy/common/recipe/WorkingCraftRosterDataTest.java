@@ -29,6 +29,7 @@ final class WorkingCraftRosterDataTest {
 			Map.entry("resonant_forge", new Craft(3, "minor", "hemomancy:ferric_binder", 500)),
 			Map.entry("scarlet_vanity", new Craft(3, "minor", "hemomancy:sanguine_formation", 300)),
 			Map.entry("somatic_loom", new Craft(3, "lesser", "hemomancy:sanguine_formation", 150)),
+			Map.entry("transfusion_chair", new Craft(3, "lesser", "hemomancy:insatiate_vellum", 300)),
 			Map.entry("mycelial_lantern", new Craft(3, "lesser", "hemomancy:ferric_binder", 750)),
 			Map.entry("fungal_implantation_pylon", new Craft(4, "lesser", "hemomancy:hyphal_substrate", 1200)),
 			Map.entry("sporitic_thurible", new Craft(8, "lesser", "hemomancy:spore_sac", 1000)),

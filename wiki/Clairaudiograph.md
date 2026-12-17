@@ -35,6 +35,8 @@ The screen shows a frequency-over-time spectrograph and a separate amplitude wav
 
 Analysis runs away from the render thread and remains available while the sound mixer is muted. Missing or unreadable audio reports **Analysis Unavailable**. Clips over 120 seconds are outside the analysis limit, so the screen does not invent graph data for them. Resource reload clears the bounded cache. Stopping, unloading, leaving range or a dimension, and disconnecting clean up each machine's local sound.
 
+**Whale song (2026-12-10).** An Ambergris Cylinder carved beside a Mnemonic Whale during The Long Dive holds the whale's song. It plays here like an ancient recording, and after ten seconds of play every living player within 8 blocks who is waiting to hear their own recording is credited, each for themselves. Any Clairaudiograph counts; every Survey Cog carries one on deck.
+
 The **Severed Record** adds a separate unresolved trace. Its silent interval has no recorded audio energy even while the trace and nearby sample keep moving. See [Antecedent Inquiry](Antecedent-Inquiry.md) for ancient cylinders, personal observations, and the Vigil.
 
 ## Persistence and missing data
@@ -49,7 +51,7 @@ Definitions live in `data/<namespace>/clairaudiograph_sounds/*.json`. Each decla
 
 Normal pack replacement applies to matching file paths. For distinct paths claiming one entity, the lexically first valid file wins and duplicates are diagnosed. Invalid definitions are rejected; missing registered sounds are omitted with a diagnostic. Reload replaces the catalogue and invalidates open-menu selections. Playback checks the exact source/event/kind/pitch association, including edited cylinder components.
 
-The initial catalogue has 13 sources: pig, cow, sheep, wolf, cat, polar bear, fox, goat, allay, warden, Crimson Doe, Fungling, and Vesper the Crowned Refusal.
+The initial catalogue has 13 sources: pig, cow, sheep, wolf, cat, polar bear, fox, goat, allay, warden, Hollowhind, Fungling, and Vesper the Crowned Refusal.
 
 ## Assets and live acceptance
 

@@ -41,12 +41,12 @@ public final class ConsolidatedLootGameTests {
 
     @GameTest(template = "pool")
     public static void burningFoodLootCooksWithoutRemovingOtherDoeMaterials(GameTestHelper h) {
-        var doe = EntityInit.crimson_doe.get().create(h.getLevel());
-        doe.setRemainingFireTicks(100);
-        var drops = loot(h, doe, true);
-        h.assertTrue(drops.stream().anyMatch(stack -> stack.is(ItemInit.cooked_venison.get())), "Burning doe did not cook venison");
-        h.assertTrue(drops.stream().anyMatch(stack -> stack.is(ItemInit.bleeding_bulb.get())), "Doe lost its existing bulb pool");
-        h.assertTrue(drops.stream().noneMatch(stack -> stack.is(ItemInit.raw_venison.get())), "Burning doe still yielded raw meat");
+        var deer = EntityInit.hollowhind.get().create(h.getLevel());
+        deer.setRemainingFireTicks(100);
+        var drops = loot(h, deer, true);
+        h.assertTrue(drops.stream().anyMatch(stack -> stack.is(ItemInit.cooked_venison.get())), "Burning hollowhind did not cook venison");
+        h.assertTrue(drops.stream().anyMatch(stack -> stack.is(ItemInit.bleeding_bulb.get())), "The hollowhind lost its existing bulb pool");
+        h.assertTrue(drops.stream().noneMatch(stack -> stack.is(ItemInit.raw_venison.get())), "Burning hollowhind still yielded raw meat");
         var herring = EntityInit.pelagic_herring.get().create(h.getLevel()); herring.setRemainingFireTicks(100);
         h.assertTrue(loot(h, herring, false).stream().anyMatch(stack -> stack.is(ItemInit.cooked_pelagic_herring.get())), "Burning fish failed unrestricted cooked food loot");
         h.succeed();

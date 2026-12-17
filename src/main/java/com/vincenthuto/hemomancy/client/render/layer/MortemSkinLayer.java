@@ -3,7 +3,7 @@ package com.vincenthuto.hemomancy.client.render.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.render.AnimationTime;
-import com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.MortemRenderTypes;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals.Form;
 import com.vincenthuto.hemomancy.common.network.particle.ManipulationVisualPacket;
 import net.minecraft.client.Minecraft;
@@ -43,14 +43,14 @@ public final class MortemSkinLayer<T extends LivingEntity,M extends EntityModel<
     }
     @Override public void render(PoseStack p,MultiBufferSource buffer,int light,T entity,float limbSwing,float limbSwingAmount,float partial,float age,float yaw,float pitch) {
         if(entity.isInvisible()||world!=entity.level()||SKINS.isEmpty())return;
-        double now=AnimationTime.gameTime(world, partial);AnimusMortemRenderTypes.begin(now);
+        double now=AnimationTime.gameTime(world, partial);MortemRenderTypes.begin(now);
         for(var entry:SKINS.entrySet()) {
             if(entry.getKey().entity!=entity.getId())continue;
             Skin state=entry.getValue();
             float growth=Mth.clamp((float)(now-state.born)/10,0,1),fade=Mth.clamp((float)(state.until+6-now)/6,0,1);
             int style=switch(entry.getKey().form){case WOUND->0;case HUNGER->1;case GRAVE->2;default->3;};
             int color=(int)(fade*210)<<24|(int)(growth*255)<<16|Math.round(style*255f/7)<<8;
-            getParentModel().renderToBuffer(p,buffer.getBuffer(AnimusMortemRenderTypes.INFECTION),light,OverlayTexture.NO_OVERLAY,color);
+            getParentModel().renderToBuffer(p,buffer.getBuffer(MortemRenderTypes.INFECTION),light,OverlayTexture.NO_OVERLAY,color);
         }
     }
 }

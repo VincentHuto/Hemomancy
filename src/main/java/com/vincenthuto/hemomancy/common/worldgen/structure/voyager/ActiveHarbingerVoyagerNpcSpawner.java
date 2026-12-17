@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.worldgen.structure.voyager;
 
+import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +21,8 @@ public final class ActiveHarbingerVoyagerNpcSpawner {
 
 	public static void spawnForActiveVessel(WorldGenLevel level, BoundingBox fullBox, BlockPos center,
 			RandomSource random) {
+		// Before the crew, so nobody is spawned where the machine stands.
+		placeClairaudiograph(level, fullBox, center.offset(-1, 0, -1));
 		if (ActiveHarbingerVoyagerNpcRules.shouldSpawnVoyager()) {
 			spawnNear(level, fullBox, random, EntityInit.harbinger_voyager.get(), center, 3);
 		}
@@ -27,6 +30,15 @@ public final class ActiveHarbingerVoyagerNpcSpawner {
 				.shouldSpawnVotaryWayfarer(random.nextInt(ActiveHarbingerVoyagerNpcRules.VOTARY_WAYFARER_CHANCE))) {
 			spawnNear(level, fullBox, random, EntityInit.harbinger_votary_wayfarer.get(), center.offset(1, 0, 1), 3);
 		}
+	}
+
+	/**
+	 * Every Survey Cog carries a Clairaudiograph on deck (the Long Dive, 2026-12-10), so a crew can hear the whale songs it
+	 * records. Worldgen post-placement, not a player's edit. No deck floor near {@code origin} means no machine.
+	 */
+	private static void placeClairaudiograph(WorldGenLevel level, BoundingBox fullBox, BlockPos origin) {
+		BlockPos pos = findDeckFloor(level, fullBox, origin, 2);
+		if (pos != null) level.setBlock(pos, BlockInit.clairaudiograph.get().defaultBlockState(), 2);
 	}
 
 	private static <T extends Entity> void spawnNear(WorldGenLevel level, BoundingBox fullBox, RandomSource random,

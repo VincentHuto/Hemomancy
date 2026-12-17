@@ -17,6 +17,8 @@ import com.vincenthuto.hemomancy.common.item.harbinger.QliphothPomeRules;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.SporiticThuribleResonanceState;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
+import com.vincenthuto.hemomancy.common.mission.voyager.MnemonicDrowningRules;
+import com.vincenthuto.hemomancy.common.mission.voyager.WhaleSin;
 import com.vincenthuto.hemomancy.common.rite.harbinger.QliphothBloomEvents;
 import com.vincenthuto.hemomancy.common.rite.harbinger.SanguineDominionEvents;
 import com.vincenthuto.hemomancy.common.util.ProgressionGates;
@@ -116,6 +118,8 @@ public final class ManipulationCostLedger {
 				MnemonicPotionRules.manipulationCostMultiplier(player.hasEffect(EffectInit.mnemonic_screams)));
 		addIfNotNeutral(contributions, "mind_broken", "message.hemomancy.manipulation_cost_ledger.mind_broken", Category.EFFECT,
 				MindBrokenRules.manipulationCostMultiplier(player.hasEffect(EffectInit.mind_broken)));
+		addIfNotNeutral(contributions, "mnemonic_drowning", "message.hemomancy.manipulation_cost_ledger.mnemonic_drowning", Category.OTHER,
+				MnemonicDrowningRules.cost(WhaleSin.drowning(player)));
 
 		if (temperCharge != null) {
 			addIfNotNeutral(contributions, "temper", "message.hemomancy.manipulation_cost_ledger.temper", Category.TEMPER,

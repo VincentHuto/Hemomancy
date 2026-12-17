@@ -7,14 +7,15 @@ import java.util.List;
 import java.util.function.Function;
 
 /** Sorts translucent quads across manipulation materials, retaining buffers between frames. */
-final class LuxUmbraBatch {
-    enum Material { LUX, UMBRA, FLAME, MOLTEN, GLASS, CRUOR, DUCTILIS, ANIMUS, MORTEM, RIME, PUTRICIEL_ROT }
+public final class LuxUmbraBatch {
+    /** {@code PLAIN} is plain blood (the manipulation looks pass, 2026-12-07); {@code ANIMUS} is Animus's own. */
+    public enum Material { LUX, UMBRA, FLAME, MOLTEN, GLASS, CRUOR, DUCTILIS, ANIMUS, MORTEM, RIME, PUTRICIEL_ROT, PLAIN }
     private final List<Quad> quads = new ArrayList<>();
     private final Writer[] writers = java.util.Arrays.stream(Material.values()).map(Writer::new).toArray(Writer[]::new);
     private int count;
 
     VertexConsumer vertices(boolean umbra) { return vertices(umbra ? Material.UMBRA : Material.LUX); }
-    VertexConsumer vertices(Material material) { return writers[material.ordinal()]; }
+    public VertexConsumer vertices(Material material) { return writers[material.ordinal()]; }
 
     void clear() {
         count = 0;

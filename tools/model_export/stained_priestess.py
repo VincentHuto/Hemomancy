@@ -1,27 +1,9 @@
-"""The Stained Priestess: Annetta's headless body, worn by the infection after the tick bursts.
-
-The box rig is only her corpse: robe tatters, dead-grey limbs, the neck stump and a dark knot core where her head
-was. Everything alive on her (wings, the thorn-and-tentacle head, the tendrils wrapping and dragging from her)
-is procedural, drawn by StainedPriestessTendrilLayer from PriestessTendrilRules.
-
-Emits StainedPriestessModel.java and the textures:
-  stained_priestess.png          the corpse
-  stained_priestess_tendril.png  tube strip for every tendril (u around, v along, tiles)
-  stained_priestess_webbing.png  translucent veined membrane between the wing fingers
-  stained_priestess_eye.png      additive almond eye for the three eyes
-
-    python tools/model_export/stained_priestess.py            # write model + textures
-    python tools/model_export/stained_priestess.py --preview  # also write build/stained_priestess_preview.png
-
-Palette: blood, vessel red, infected yellow-orange, fungal grey and bone. Her copper is gone; nothing Unstained
-survives on this body except the blue running through the lancea she pulls from the pool.
-"""
+"""Preview the previous stained priestess asset for comparison with the authored rig."""
 import argparse
-from pathlib import Path
 import math
 
 from PIL import Image
-from annetta_kit import (MODEL_DIR, ROOT, TEXTURE_DIR, Rig, add, blood, entity_java_source, fungus, h, infected_ichor,
+from annetta_kit import (ROOT, Rig, add, blood, fungus, h, infected_ichor,
                          layout, mix, paint_atlases, preview_sheet, quads, robe_white, smooth)
 
 import annetta_kit
@@ -35,7 +17,6 @@ TENDRIL_SIZE = (8, 32)
 WEBBING_SIZE = (16, 32)
 EYE_SIZE = (16, 8)
 
-JAVA = MODEL_DIR / 'StainedPriestessModel.java'
 ATLAS_WIDTH = 128
 
 
@@ -205,42 +186,21 @@ def eye_sprite():
 
 # ---------------------------------------------------------------- Java
 
-EXTRA_FIELDS = '''
-
-	public enum WingPose { FOLDED, SPREAD, SHIELD }
-
-	/** Review-client override for the tendril wings; null in play. */
-	public static WingPose reviewWingPose;'''
-
-# The animation timelines live as plain Java beside this script so they read and diff as Java.
-EXTRA_METHODS = (Path(__file__).with_name('stained_priestess_anim.java')).read_text(encoding='utf-8')
-
-EXTRA_IMPORTS = """import com.vincenthuto.hemomancy.common.entity.boss.annetta.PriestessCombatRules;
-import org.joml.Matrix3f;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
-"""
-
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--preview', action='store_true')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--preview', action='store_true', help='Render the previous rig into build/')
     args = parser.parse_args()
+    if not args.preview:
+        from annetta_bosses import main as bake
+        bake()
+        return
+
     rig = priestess()
     size = layout(rig, ATLAS_WIDTH)
     (base,) = paint_atlases(rig, size, [paint])
-    TEXTURE_DIR.mkdir(parents=True, exist_ok=True)
-    base.save(TEXTURE_DIR / 'stained_priestess.png')
-    tendril_strip().resize(TENDRIL_SIZE, Image.BOX).save(TEXTURE_DIR / 'stained_priestess_tendril.png')
-    webbing().resize(WEBBING_SIZE, Image.BOX).save(TEXTURE_DIR / 'stained_priestess_webbing.png')
-    eye_sprite().resize(EYE_SIZE, Image.BOX).save(TEXTURE_DIR / 'stained_priestess_eye.png')
-    JAVA.write_text(entity_java_source(rig, size, 'StainedPriestessEntity', 'stained_priestess.py', armed=True,
-                                       extra_fields=EXTRA_FIELDS, extra_methods=EXTRA_METHODS,
-                                       extra_imports=EXTRA_IMPORTS), encoding='utf-8')
-    print(f'priestess: {sum(len(p["cubes"]) for p in rig.parts)} cubes, atlas {size[0]}x{size[1]}')
-    if args.preview:
-        q = quads(rig)
-        preview_sheet([(q, base, 0.0, 0.1), (q, base, math.pi, 0.1)], ROOT / 'build/stained_priestess_preview.png')
+    q = quads(rig)
+    preview_sheet([(q, base, 0.0, 0.1), (q, base, math.pi, 0.1)], ROOT / 'build/stained_priestess_preview.png')
 
 
 if __name__ == '__main__':

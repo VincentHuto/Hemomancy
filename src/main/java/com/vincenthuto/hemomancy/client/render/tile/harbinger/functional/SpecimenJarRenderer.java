@@ -88,6 +88,11 @@ public class SpecimenJarRenderer implements BlockEntityRenderer<SpecimenJarBlock
 	@Override
 	public void render(SpecimenJarBlockEntity jar, float partialTicks, PoseStack poseStack, MultiBufferSource buffer,
 			int combinedLight, int combinedOverlay) {
+		if (jar.parasite() != null) {
+			com.vincenthuto.hemomancy.client.render.entity.mob.WildParasiteVisuals.inJar(jar.parasite(), jar.getLevel(),
+					partialTicks, poseStack, buffer, combinedLight);
+			return;
+		}
 		KeptSpecimen kept = jar.kept();
 		if (!kept.occupied()) {
 			return;

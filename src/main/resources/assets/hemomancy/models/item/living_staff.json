@@ -216,6 +216,12 @@
 				"hemomancy:staff_visual": 15
 			},
 			"model": "hemomancy:item/living_staff_assumed_limb"
+		},
+		{
+			"predicate": {
+				"hemomancy:staff_visual": 16
+			},
+			"model": "hemomancy:item/living_staff_whalesong_scrimshaw"
 		}
 	]
 }

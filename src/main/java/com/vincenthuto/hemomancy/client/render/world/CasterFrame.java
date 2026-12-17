@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code motion} the body's movement over the last tick and {@code origin} where the cast was sent from. {@code fingers}
  * is the way the drawn first-person cell hand points, or null when none is drawn.
  */
-record CasterFrame(float bodyYaw, float headYaw, float scale, boolean crouching, boolean firstPerson,
+public record CasterFrame(float bodyYaw, float headYaw, float scale, boolean crouching, boolean firstPerson,
         Vec3 hand, Vec3 look, Vec3 motion, Vec3 origin, Vec3 fingers) {
     static final Vec3 UP = new Vec3(0, 1, 0);
 

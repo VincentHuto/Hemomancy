@@ -51,6 +51,7 @@ public final class AntecedentDialogue {
     public static Optional<List<String>> inquiry(Player player,String speaker,ItemStack stack) {
         if(!(speaker.equals("alchemist") || speaker.equals("vicar"))) return Optional.empty();
         if(AhaematicSample.is(stack)) return Optional.of(List.of("hemomancy.antecedent.sample."+(AntecedentPlayback.analyzed(stack)?"identified":"unknown")));
+        if(AncientRecordings.get(stack)==AncientRecordings.WHALE_SONG) return Optional.of(List.of("hemomancy.voyager.whale_song.cylinder.description"));
         if(AncientRecordings.get(stack)!=null) return Optional.of(List.of("hemomancy.antecedent.cylinder.description"));
         return Optional.empty();
     }

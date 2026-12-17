@@ -42,10 +42,10 @@ public final class BloodBindingTendrilRenderer {
     /** Compatibility entry point for external render integrations. */
     public static void render(PoseStack poses,float partial) {
         var mc=Minecraft.getInstance();if(mc.level==null)return;
-        AnimusMortemRenderTypes.begin(AnimationTime.gameTime(mc.level, partial));
+        AnimusRenderTypes.begin(AnimationTime.gameTime(mc.level, partial));
         var buffers=mc.renderBuffers().bufferSource();
-        draw(poses,buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS),mc.gameRenderer.getMainCamera().getPosition(),partial);
-        buffers.endBatch(AnimusMortemRenderTypes.ANIMUS);
+        draw(poses,buffers.getBuffer(AnimusRenderTypes.ANIMUS),mc.gameRenderer.getMainCamera().getPosition(),partial);
+        buffers.endBatch(AnimusRenderTypes.ANIMUS);
     }
     private static void draw(PoseStack poses,VertexConsumer target,Vec3 camera,float partial) {
         for(var curve:CURVES.values()) {

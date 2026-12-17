@@ -34,7 +34,7 @@ final class WorkingCraftSwallowGeometry {
 		if (views.isEmpty()) return;
 		double time = AnimationTime.gameTime(level, partialTick);
 		float heartbeat = CardinalRiteFloorVisualRules.heartbeat((float) time);
-		VertexConsumer vertices = batch.vertices(LuxUmbraBatch.Material.ANIMUS);
+		VertexConsumer vertices = batch.vertices(LuxUmbraBatch.Material.PLAIN);
 		for (WorkingCraftSwallowRenderer.View view : views) {
 			if (view.fill() <= 0.0F || view.alpha() <= 0.0F) continue;
 			Vec3 origin = new Vec3(view.minX(), view.bottomY() - view.sink(), view.minZ());

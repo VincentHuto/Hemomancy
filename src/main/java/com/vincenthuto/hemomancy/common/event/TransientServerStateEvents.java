@@ -56,6 +56,7 @@ import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.ActiveEng
 import com.vincenthuto.hemomancy.common.tile.harbinger.crafting.engram.EngramTracing;
 import com.vincenthuto.hemomancy.common.world.vein.EarthenVeinTravelManager;
 import com.vincenthuto.hemomancy.common.worldgen.feature.CorticalArchipelagoFeature;
+import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalStormSync;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -125,6 +126,7 @@ public final class TransientServerStateEvents {
 		BloodManipulation.clearSessionState();
 		com.vincenthuto.hemomancy.common.damage.SchoolSwitches.clearSessionState();
 		com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralParoxysm.clearSessionState();
+		com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TransfusionService.clearSessionState();
 		com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGlancePresence.clearSessionState();
 		HematicCommandManager.clearSessionState();
 		com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash.clearSessionState();
@@ -210,6 +212,7 @@ public final class TransientServerStateEvents {
 		com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.clearSessionState();
 		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.clearSessionState();
 		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge.clearSessionState();
+		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.HarpoonHeads.clearSessionState();
 		com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.clearSessionState();
 		com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService.clearSessionState();
 		com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService.clearSessionState();
@@ -267,6 +270,7 @@ public final class TransientServerStateEvents {
 		FoundingFaneEvents.clearSessionState();
 		BloodFlowLedger.clearSessionState();
 		CorticalArchipelagoFeature.clearSessionState();
+		CorticalStormSync.clearSessionState();
 		GardensNetwork.clearSessionState();
 		com.vincenthuto.hemomancy.common.tile.harbinger.puzzle.WardAnchors.clearServer();
 		com.vincenthuto.hemomancy.common.tile.harbinger.functional.VigilSites.clearServer();
@@ -295,6 +299,7 @@ public final class TransientServerStateEvents {
 			com.vincenthuto.hemomancy.common.item.weaponart.WeaponArtSessions.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.damage.SchoolSwitches.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.HumoralParoxysm.logout(serverPlayer);
+			com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TransfusionService.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.item.harbinger.tool.CrasisGlancePresence.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearLunge.logout(serverPlayer);
 			com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.ManipulationDiagnosticsSync.logout(serverPlayer);
@@ -341,6 +346,7 @@ public final class TransientServerStateEvents {
 		com.vincenthuto.hemomancy.common.manipulation.verb.SculptingSessions.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.moveset.Moveset.logout(player);
 		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.FormFlick.logout(player);
+		com.vincenthuto.hemomancy.common.item.harbinger.tool.living.HarpoonHeads.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.moveset.GuardService.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService.logout(player);
@@ -393,6 +399,7 @@ public final class TransientServerStateEvents {
 		com.vincenthuto.hemomancy.common.manipulation.verb.SweepTrail.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.verb.VerbPresence.logout(player);
 		com.vincenthuto.hemomancy.common.command.CoreLoopFixtures.logout(player);
+		CorticalStormSync.forget(player);
 		com.vincenthuto.hemomancy.common.manipulation.lux.LuxTraceSculpting.logout(player);
 		com.vincenthuto.hemomancy.common.manipulation.animus.LivingLandSculpting.logout(player);
 		// Blood moveset, stage 3 (Animus): a gathering crest breaks, the slab splashes, a condensed cloud (or a taken-over

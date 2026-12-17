@@ -58,6 +58,8 @@ public final class KeyMappings {
     public static final KeyMapping crasisGlance = new KeyMapping("key.hemomancy.crasis_glance.desc", GLFW.GLFW_KEY_V,
             "key.hemomancy.category");
 
+    public static final KeyMapping mountLatch = new KeyMapping("key.hemomancy.mount_latch", GLFW.GLFW_KEY_B, "key.categories.hemomancy");
+
     public static boolean isKeyDown(KeyMapping keybind) {
         if (keybind.isUnbound())
             return false;
@@ -75,6 +77,7 @@ public final class KeyMappings {
 
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(mountLatch);
         event.register(cycleSelectedManip);
         event.register(useManip);
         event.register(useStillArt);

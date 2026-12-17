@@ -1,6 +1,7 @@
 package com.vincenthuto.hemomancy.gametest;
 
 import com.vincenthuto.hemomancy.Hemomancy;
+import com.vincenthuto.hemomancy.common.entity.mob.animal.HollowhindEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
@@ -24,8 +25,8 @@ import java.util.UUID;
 /**
  * With hemomancy.animalModelReview=&lt;entity id&gt;, frames one walking animal standing, walking, fleeing and standing at
  * night, each from several sides, into its review directory's screenshots. A water animal gets a flooded arena and
- * floats at its surface; hemomancy.animalModelReview.floor names another floor block. Run with crimsonDoeReviewClient,
- * venousStriderReviewClient, hemojellyReviewClient or myelinBorerReviewClient. Fungling and Hunter Fungus
+ * floats at its surface; hemomancy.animalModelReview.floor names another floor block. The Hollowhind is filmed as a pair,
+ * a hind and a hart side by side. Run with hollowhindReviewClient, venousStriderReviewClient, hemojellyReviewClient or myelinBorerReviewClient. Fungling and Hunter Fungus
  * reviews add a melee-swing scene. Drop
  * {"op":"create","name":"AnimalReview","seed":12345} after startup. Excluded from release jars.
  */
@@ -43,6 +44,10 @@ public final class AnimalModelClientReview {
     private static int ticks;
     private static BlockPos arena;
     private static volatile PathfinderMob actor;
+    /** The Hollowhart beside the Hollowhind, so the two sexes are judged in one frame; null for any other animal. */
+    private static volatile PathfinderMob partner;
+    /** How far the partner stands to the actor's side. */
+    private static final double PAIR_GAP = 1.7;
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
@@ -86,6 +91,8 @@ public final class AnimalModelClientReview {
         server.getCommands().performPrefixedCommand(source, scene.equals("night") ? "time set 18000" : "time set 6000");
         player.setGameMode(GameType.SPECTATOR);
         if (actor != null) actor.discard();
+        if (partner != null) partner.discard();
+        partner = null;
         var animal = (PathfinderMob) BuiltInRegistries.ENTITY_TYPE.get(Hemomancy.rloc(id)).create(level);
         boolean water = animal instanceof WaterAnimal;
         String floorId = System.getProperty("hemomancy.animalModelReview.floor", "");
@@ -102,6 +109,17 @@ public final class AnimalModelClientReview {
         animal.setPos(Vec3.atBottomCenterOf(arena.west(8).above(water ? WATER_DEPTH - 1 : 0)));
         level.addFreshEntity(animal);
         actor = animal;
+        if (animal instanceof HollowhindEntity hind) {
+            hind.setHart(false);
+            var hart = (HollowhindEntity) animal.getType().create(level);
+            hart.setHart(true);
+            hart.setPersistenceRequired();
+            hart.setInvulnerable(true);
+            hart.setNoAi(animal.isNoAi());
+            hart.setPos(animal.position().add(0, 0, PAIR_GAP));
+            level.addFreshEntity(hart);
+            partner = hart;
+        }
     }
 
     /** Sends it back and forth across the floor. */
@@ -109,13 +127,17 @@ public final class AnimalModelClientReview {
         if (actor.isNoAi()) return;
         BlockPos end = leg % 8 < 4 ? arena.east(9) : arena.west(9);
         actor.getNavigation().moveTo(end.getX() + 0.5, end.getY(), end.getZ() + 0.5, scene.equals("flee") ? 1.6 : 0.6);
+        if (partner != null)
+            partner.getNavigation().moveTo(end.getX() + 0.5, end.getY(), end.getZ() + 0.5 + PAIR_GAP, scene.equals("flee") ? 1.6 : 0.6);
     }
 
     private static void camera(MinecraftServer server, UUID uuid, double[] at) {
         var player = server.getPlayerList().getPlayer(uuid);
-        Vec3 focus = actor.position().add(0, actor instanceof WaterAnimal ? -0.6 : Math.min(0.8, actor.getBbHeight() * 0.6), 0);
-        // A small land animal is framed closer, so it fills about as much of the shot as a deer does.
+        Vec3 centre = partner == null ? actor.position() : actor.position().add(partner.position()).scale(0.5);
+        Vec3 focus = centre.add(0, actor instanceof WaterAnimal ? -0.6 : Math.min(0.8, actor.getBbHeight() * 0.6), 0);
+        // A small land animal is framed closer, so it fills about as much of the shot as a deer does; a pair, wider.
         double near = actor instanceof WaterAnimal ? 1.0 : Math.clamp(Math.max(actor.getBbWidth(), actor.getBbHeight()) / 1.4, 0.4, 1.0);
+        if (partner != null) near *= 1.45;
         Vec3 eye = focus.add(at[0] * near, at[1] * near, at[2] * near);
         float yaw = (float) Math.toDegrees(Math.atan2(-(focus.x - eye.x), focus.z - eye.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(focus.y - eye.y, Math.hypot(focus.x - eye.x, focus.z - eye.z)));

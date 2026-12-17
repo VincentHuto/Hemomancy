@@ -8,7 +8,8 @@ import static com.vincenthuto.hemomancy.client.render.world.rite.RiteSurface.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.client.data.ActiveRiteClientData;
-import com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.MortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState.RiteEvent;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
@@ -81,28 +82,29 @@ public final class CardinalRiteCulminationRenderer {
 		Quaternionf rotation = camera.rotation();
 		double time = AnimationTime.gameTime(mc.level, partialTick);
 		var buffers = mc.renderBuffers().bufferSource();
-		AnimusMortemRenderTypes.begin(time);
+		PlainBloodRenderTypes.begin(time);
+		MortemRenderTypes.begin(time);
 
 		VertexConsumer blood = null;
 		for (RiteEvent event : events) {
 			if (!active(event, partialTick, cam)) continue;
-			if (blood == null) blood = buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS);
+			if (blood == null) blood = buffers.getBuffer(PlainBloodRenderTypes.PLAIN);
 			drawBlood(mc, poseStack, blood, event, cam, rotation, time, partialTick);
 		}
 		if (blood == null) return;
-		buffers.endBatch(AnimusMortemRenderTypes.ANIMUS);
+		buffers.endBatch(PlainBloodRenderTypes.PLAIN);
 
 		VertexConsumer decay = null;
 		for (RiteEvent event : events) {
 			if (!isCollapse(event.kind()) || !active(event, partialTick, cam)) continue;
-			if (decay == null) decay = buffers.getBuffer(AnimusMortemRenderTypes.MORTEM);
+			if (decay == null) decay = buffers.getBuffer(MortemRenderTypes.MORTEM);
 			Vec3 origin = burstCentre(event.center());
 			poseStack.pushPose();
 			translate(poseStack, origin, cam, rotation);
 			collapseDecay(poseStack.last().pose(), decay, event.age(partialTick), time, seed(event));
 			poseStack.popPose();
 		}
-		if (decay != null) buffers.endBatch(AnimusMortemRenderTypes.MORTEM);
+		if (decay != null) buffers.endBatch(MortemRenderTypes.MORTEM);
 
 		long tick = mc.level.getGameTime();
 		boolean accentTick = tick != lastAccentTick;

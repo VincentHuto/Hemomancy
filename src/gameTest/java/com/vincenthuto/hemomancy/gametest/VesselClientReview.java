@@ -8,6 +8,8 @@ import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodVolumeEvents;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.KnownManipulationEvents;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
@@ -95,7 +97,7 @@ public final class VesselClientReview {
 	private static final Vec3 FRONT = new Vec3(0.5, 0, 0.6);
 	private static final Vec3 AT_ROW = new Vec3(0.5, 1.2, 4.5);
 
-	private static final List<Shot> SHOTS = List.of(
+	private static final List<Shot> SHOTS = reviewShots(List.of(
 			new Shot("vat-unread", () -> Items.AIR, FRONT, AT_ROW, false, Client.NONE, new int[]{40},
 					(level, player) -> blazeScreen(level, player, 0)),
 			new Shot("vat-read", () -> Items.AIR, FRONT, AT_ROW, false, Client.NONE, new int[]{40},
@@ -123,7 +125,33 @@ public final class VesselClientReview {
 			new Shot("bestiary-studied-notes", () -> Items.AIR, FRONT, AT_ROW, false, Client.BESTIARY_SCROLLED, new int[]{50},
 					(level, player) -> bestiary(level, player, true)),
 			new Shot("syringe", ItemInit.living_syringe::get, new Vec3(-2.5, 0, 2.6), new Vec3(-2.5, 1.0, 4.5), false,
-					Client.USE, new int[]{20, 40}, VesselClientReview::syringeScene));
+					Client.USE, new int[]{20, 40}, VesselClientReview::syringeScene),
+			new Shot("nursery-growth", () -> Items.AIR, FRONT, AT_ROW, false, Client.NONE, new int[]{40},
+					VesselClientReview::nurseryGrowth),
+			new Shot("mosquito-roost", () -> Items.AIR, FRONT, AT_ROW, false, Client.NONE, new int[]{40},
+					VesselClientReview::mosquitoRoost),
+			new Shot("sampling-mounts", () -> Items.AIR, new Vec3(0.5, 0, -2), AT_ROW, false, Client.NONE, new int[]{40},
+					VesselClientReview::samplingMounts),
+			new Shot("husbandry-stations", () -> Items.AIR, new Vec3(-0.5, 0, -1.8), new Vec3(1.4, 0.95, 4.2), false,
+					Client.NONE, new int[]{40}, VesselClientReview::husbandryStations),
+			new Shot("leech-underwater", () -> Items.AIR, new Vec3(0.5, 0.8, 0.4), new Vec3(0.0, 1.5, 4.0), false,
+					Client.NONE, new int[]{40}, VesselClientReview::leechUnderwater),
+			new Shot("wild-parasite-tick", () -> BlockInit.specimen_jar.get().asItem(), new Vec3(0.4, 0, 1.4),
+					new Vec3(0.4, 1.0, 4.0), false, Client.USE, new int[]{8, 40}, VesselClientReview::wildTick),
+			new Shot("wild-parasite-fleas", () -> Items.AIR, new Vec3(0.4, 0, 1.5),
+					new Vec3(0.4, 0.65, 4.0), false, Client.NONE, new int[]{40}, VesselClientReview::wildFleas),
+			new Shot("wild-parasite-leech", () -> Items.AIR, new Vec3(0.5, 0.6, 1.2),
+					new Vec3(0.0, 1.45, 4.0), false, Client.NONE, new int[]{40}, VesselClientReview::wildLeech),
+			new Shot("wild-parasite-swarm", () -> Items.AIR, new Vec3(0.5, 0, 0.0),
+					new Vec3(0.4, 1.1, 4.0), false, Client.NONE, new int[]{40}, VesselClientReview::wildSwarm)));
+
+	private static List<Shot> reviewShots(List<Shot> shots) {
+		String selected = System.getenv("HEMOMANCY_VESSEL_REVIEW_SHOTS");
+		if (selected == null || selected.isBlank()) return shots;
+		List<String> names = List.of(selected.split(","));
+		return shots.stream().filter(shot -> names.contains(shot.name())
+				|| (shot.name().equals("leech-underwater") && names.contains("sampling-mounts"))).toList();
+	}
 
 	@SubscribeEvent
 	public static void tick(ClientTickEvent.Post event) {
@@ -362,6 +390,160 @@ public final class VesselClientReview {
 	}
 
 	/** A lone pig: nothing of its kind beside it, so the brood button is refused. */
+	private static void nurseryGrowth(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		var nursery = vat(level, player, row.offset(0, 0, 4), null, 0, 300);
+		ItemStack sample = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+		ClinicalBloodKnowledge.examined(player, sample);
+		player.setItemInHand(InteractionHand.MAIN_HAND, sample);
+		nursery.seed(level, player, sample, InteractionHand.MAIN_HAND);
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		for (int i = 0; i < 55; i++) nursery.growthSecond(level);
+		player.openMenu(nursery, nursery.getBlockPos());
+	}
+
+	private static void mosquitoRoost(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		BlockPos pos = row.offset(0, 0, 3);
+		level.setBlockAndUpdate(pos, BlockInit.mosquito_roost.get().defaultBlockState());
+		if (!(level.getBlockEntity(pos) instanceof com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.MosquitoRoostBlockEntity roost)) return;
+		roost.inventory().setItem(0, new ItemStack(ItemInit.mosquito_brood.get()));
+		ItemStack sample = vial("minecraft:cow", java.util.UUID.randomUUID().toString());
+		ClinicalBloodKnowledge.examined(player, sample);
+		roost.inventory().setItem(1, sample);
+		roost.inventory().setItem(2, new ItemStack(ItemInit.bloody_vial.get(), 4));
+		roost.takeProjectedBlood(player, pos, 200, false);
+		player.openMenu(roost, pos);
+	}
+
+	private static void husbandryStations(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		level.setBlockAndUpdate(row.offset(-1, 0, 3), BlockInit.mosquito_roost.get().defaultBlockState());
+		vat(level, player, row.offset(1, 0, 4), EntityType.COW, 80, 500);
+		var tick = EntityInit.lantern_tick.get().create(level);
+		if (tick != null) {
+			tick.moveTo(row.getX() + 4.3, row.getY(), row.getZ() + 5.2, 52, 0);
+			tick.setYBodyRot(52);
+			tick.setYHeadRot(52);
+			tick.setNoAi(true);
+			HemoCapabilityAccess.markVatBorn(tick);
+			tick.livingTank().setOwner(player.getUUID());
+			level.addFreshEntity(tick);
+			player.setItemInHand(InteractionHand.MAIN_HAND,
+					com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem.filled(
+							net.minecraft.resources.ResourceLocation.parse("minecraft:cow"), 500, level.getGameTime()));
+			tick.livingTank().use(player, InteractionHand.MAIN_HAND);
+			player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		}
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
+	}
+
+	private static void samplingMounts(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		for (var type : List.of(EntityInit.riding_flea.get(), EntityInit.riding_leech.get())) {
+			var mount = type.create(level);
+			if (mount == null) continue;
+			boolean leech = mount.leech();
+			if (leech) {
+				for (BlockPos pos : BlockPos.betweenClosed(row.offset(1, 0, 2), row.offset(5, 0, 8))) {
+					level.setBlock(pos.below(), Blocks.SMOOTH_BASALT.defaultBlockState(), 2);
+				}
+			}
+			float yaw = leech ? 113 : -126;
+			mount.moveTo(row.getX() + (leech ? 2.35 : -1.5), row.getY(), row.getZ() + 4.1, yaw, 0);
+			mount.setYBodyRot(yaw);
+			mount.setYHeadRot(yaw);
+			mount.claim(player.getUUID());
+			mount.setNoAi(true);
+			level.addFreshEntity(mount);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.sampling_saddle.get()));
+			mount.interact(player, InteractionHand.MAIN_HAND);
+		}
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
+	}
+
+	private static void leechUnderwater(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		for (BlockPos pos : BlockPos.betweenClosed(row.offset(-6, 0, -2), row.offset(6, 5, 9))) {
+			level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+		}
+		var leech = EntityInit.riding_leech.get().create(level);
+		if (leech != null) {
+			leech.moveTo(row.getX() + 0.3, row.getY() + 1.45, row.getZ() + 4.5, 132, 0);
+			leech.setYBodyRot(132);
+			leech.setYHeadRot(132);
+			leech.claim(player.getUUID());
+			leech.setNoAi(true);
+			leech.setNoGravity(true);
+			level.addFreshEntity(leech);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemInit.sampling_saddle.get()));
+			leech.interact(player, InteractionHand.MAIN_HAND);
+			player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		}
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0, false, false));
+	}
+
+	private static void wildTick(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		lightHostReview(player);
+		var host = EntityInit.hollowhind.get().create(level);
+		if (host != null) {
+			host.setHart(true);
+			placeHost(level, host, WildParasite.TICK, 0.4, 0, 4, 92);
+		}
+	}
+
+	private static void wildFleas(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		lightHostReview(player);
+		var wolf = EntityType.WOLF.create(level);
+		if (wolf != null) placeHost(level, wolf, WildParasite.FLEA, -0.3, 0, 3.85, 105);
+		var chicken = EntityType.CHICKEN.create(level);
+		if (chicken != null) placeHost(level, chicken, WildParasite.FLEA, 1.2, 0, 3.65, 138);
+	}
+
+	private static void wildLeech(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		lightHostReview(player);
+		for (BlockPos pos : BlockPos.betweenClosed(row.offset(-6, 0, -2), row.offset(6, 5, 9))) {
+			level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+		}
+		var salmon = EntityType.SALMON.create(level);
+		if (salmon != null) placeHost(level, salmon, WildParasite.LEECH, 0.4, 1.55, 3.9, 90);
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0, false, false));
+	}
+
+	private static void wildSwarm(ServerLevel level, ServerPlayer player) {
+		clearRoom(level);
+		lightHostReview(player);
+		for (BlockPos floor : BlockPos.betweenClosed(row.offset(-4, -1, 1), row.offset(4, -1, 8))) {
+			level.setBlock(floor, Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+		}
+		for (int x : new int[]{-3, 3}) {
+			for (BlockPos leaf : BlockPos.betweenClosed(row.offset(x, 0, 6), row.offset(x, 3, 8))) {
+				level.setBlock(leaf, Blocks.JUNGLE_LEAVES.defaultBlockState(), 2);
+			}
+		}
+		var cow = EntityType.COW.create(level);
+		if (cow != null) placeHost(level, cow, WildParasite.MOSQUITO, 0.4, 0, 4.3, 112);
+	}
+
+	private static void placeHost(ServerLevel level, Mob host, WildParasite kind, double x, double y, double z, float yaw) {
+		host.moveTo(row.getX() + x, row.getY() + y, row.getZ() + z, yaw, 0);
+		host.setYHeadRot(yaw);
+		host.setYBodyRot(yaw);
+		host.setNoAi(true);
+		host.setNoGravity(true);
+		HemoCapabilityAccess.setWildParasites(host, new WildParasiteState(kind, 24_000, false));
+		level.addFreshEntity(host);
+	}
+
+	private static void lightHostReview(ServerPlayer player) {
+		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
+	}
+
 	private static void refusedScreen(ServerLevel level, ServerPlayer player) {
 		clearRoom(level);
 		forgetResearch(player);

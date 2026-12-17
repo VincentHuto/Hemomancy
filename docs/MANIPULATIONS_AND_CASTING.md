@@ -271,6 +271,18 @@ day. A Living weapon form is the Temper's weapon, flicked out of the held Staff 
   never refused); back is free. One 10-tick lockout between any two flicks. G answers in the order planted, seated, no
   Staff, locked, (form out: back), no Temper, no form, not learned, and the HUD's form cell shows the reason
   (`FormFlick.readiness`, keys `hud.hemomancy.moveset.reason.flick_*`). The flick sets the weapon grip.
+- **A fitting's form** (2026-12-10). A fitting may declare one `FittingBonus`; the first kind, `FormOverride`, is asked
+  through `LivingStaffFittingHelper.formOverride` after the planted, seated, no-Staff, lockout and flick-back checks and
+  before the no-Temper refusal. The Whalesong Scrimshaw (The Long Dive's reward) overrides with `conjure_harpoon`: G
+  flicks the **Living Harpoon** for any Cradle Temper, for plain blood, and before the Temper's own form is learned. It
+  costs what any flick costs in blood and burns no Temper; the harpoon is a plain weapon (the owner, 2026-12-11): its
+  hits, struck or thrown, carry no Temper and no school whatever the Cradle holds (`TemperWeaponHelper.getWeaponTemper`
+  is empty for it). Nobody learns the harpoon: `LivingStaffWeaponFormRules.isFittingForm` keeps it off every memory
+  surface (no tree node, Loom recipe, memory item or Manipulations page line), and a registry walk that lists learnable
+  memories must ask it. Its guard and movement are the Cradle Temper's (plain blood's with none); its light chain is its
+  own four weapon-art strokes; use draws and throws a chained head that drags (see `HEMOMANCY_REFERENCE.md` §21.2.1).
+  A harpoon hit on a Mnemonic Whale is the whale sin: the Staff and charm dissolve with no refund and the player is
+  marked with Mnemonic Drowning (below, Cast economy).
 - **The stance.** Light and heavy are the weapon's own (each hit lays its Temper's state); guard and movement are the
   school's (`FormGuard`; the Sickle keeps its sneak-use mode switch); the Cradle's heavy family does not apply while the
   form is out (`Moveset.activeFamily` empty), and the flick back restores it at once. Every return path (blood failure,
@@ -694,6 +706,9 @@ move of its own in each of the four slots.
 
 ## Rulings that bind
 
+- **The Living Harpoon is a plain weapon (2026-12-11, owner).** It shares the Spear's style of moveset and none of
+  Lux's states: its strokes and thrown head carry no Temper and no school whatever the Cradle holds, and its flick
+  burns no Temper. It still takes the Cradle Temper's guard and movement.
 - **The Updraft's wash (2026-11-29, owner).** A Scalding or Soaring jet singes what stands near as it lights
   (`UpdraftMove.wash`, `UpdraftMoveRules.WASH_RADIUS` 2, `WASH_DAMAGE` 1 x Crimson Mastery x the press's work, the scald's
   60 ticks of Searing), once a body a press: it shares the column's hit set, so a body under the soles is struck once.
@@ -772,6 +787,7 @@ Lines dated 2026-11-13 are the owner's answers on the question sheet. The plans 
 - CB-10 (2026-11-13): Endless Hour has a 1,200-tick cooldown that starts again when the hour ends. Superseded on 2026-11-15 when D-1 rebuilt the Hour (B18): 900 ticks from the Hour's end.
 - P03-hour-death (accepted 2026-11-14): a death during Endless Hour also restarts the 1,200-tick cooldown, as expiry and logout do. Built (B04), then removed with the old Hour (D-1, B18): a death ends the Hour as a logout does.
 - NQ-04-15 (2026-11-14): dispelling a conjured Staff or cell hand returns 90% of the blood its conjure paid, the same rule as the Exsanguinate and Grave Debt refunds. The paid amount rides on the item (`conjure_paid`). Built (B04).
+- Mnemonic Drowning (2026-12-10, the owner's numbers): while marked for the whale sin every manipulation costs a tenth more, one row in `ManipulationCostLedger` (`MnemonicDrowningRules.cost`, 1.10, key `message.hemomancy.manipulation_cost_ledger.mnemonic_drowning`), and every school-tagged hit the player owns deals a fifth less, in `SchoolCombatEvents.prepare` (`MnemonicDrowningRules.damage`, 0.80). The form flick's price is outside the ledger and is not raised. The server reads the saved mark (`WhaleSin.drowning`), a client the synced effect, so the cost preview shows the row. The sin's dissolve refunds nothing, unlike NQ-04-15's 90%.
 - NQ-04-14 (2026-11-14): a Hematic Hewing cut costs 2 mL a hardness point for each block cut, never less than 36 mL. Built (B04).
 - CQ-8 (2026-11-13): the Talaromyces vein pays per extra ore (12 mL, NQ-04-5) through `BloodAccounting.pay` and stops where the blood stops; Staff rings count only Sculpting blood, creature draws and digging. Built 2026-11-14 (P03 the rings, B04 the vein).
 - LP-10, CB-1 (2026-11-14): the lash prices of 2026-11-12 stand, tuned in the lash client, and base regeneration is 2 mL/s. Look again in play once the R casts are repriced. Built (B04).

@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.client.render.entity.boss.annetta;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.model.entity.boss.annetta.AnnettaKnowlesModel;
+import com.vincenthuto.hemomancy.client.render.AnimationTime;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.AnnettaEncounterRules;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.AnnettaKnowlesEntity;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.AnnettaKnowlesEntity.EncounterState;
@@ -50,7 +51,7 @@ public class AnnettaKnowlesRenderer extends MobRenderer<AnnettaKnowlesEntity, An
 
     @Override
     public ResourceLocation getTextureLocation(AnnettaKnowlesEntity entity) {
-        return AnnettaLooks.purged(lookOf(entity, 0.0F)) ? PURGED_TEXTURE : TEXTURE;
+        return AnnettaLooks.purged(lookOf(entity, AnimationTime.partialTick())) ? PURGED_TEXTURE : TEXTURE;
     }
 
     /** A faint catch-light in her gold eyes, a tell rather than a glow, until the Draught takes the colour out. */

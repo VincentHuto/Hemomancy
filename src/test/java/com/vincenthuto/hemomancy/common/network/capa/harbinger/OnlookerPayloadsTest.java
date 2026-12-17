@@ -31,7 +31,7 @@ class OnlookerPayloadsTest {
 
 	@Test
 	void aRootedAnchorKeepsItsOwnerFaceAndBlock() {
-		PacketSyncTendonAnchor rooted = new PacketSyncTendonAnchor(4127, true, new BlockPos(-31, 64, 900), Direction.WEST);
+		PacketSyncTendonAnchor rooted = new PacketSyncTendonAnchor(4127, true, new BlockPos(-31, 64, 900), Direction.WEST, false);
 		assertEquals(rooted, roundTrip(PacketSyncTendonAnchor.STREAM_CODEC, rooted));
 	}
 

@@ -22,6 +22,22 @@ public class BloodTemperament implements IBloodTemperament, INBTSerializable<Com
 			EnumBloodTemper.FLAMMEUS, 0f,
 			EnumBloodTemper.CONGEATIO, 0f));
 	private final Map<EnumBloodTemper, Float> transientAlignment = new HashMap<>();
+	private static final String TRANSFUSION_SHARE = "transfusion_share";
+	private static final String TRANSFUSION_STAMP = "transfusion_stamp";
+	/** The share of the day's transfusion allowance left at {@link #transfusionStamp}, refilling from there. */
+	private float transfusionShare = 1.0F;
+	private long transfusionStamp;
+
+	/** The share of the day's transfusion allowance left at game time {@code now}, refilled to then. */
+	public float transfusionShare(long now) {
+		return TransfusionRules.refilled(transfusionShare, now - transfusionStamp);
+	}
+
+	/** Settles the budget to {@code now}, then spends {@code share} of it; it never goes below nothing. */
+	public void spendTransfusion(float share, long now) {
+		transfusionShare = Math.max(0.0F, transfusionShare(now) - Math.max(0.0F, share));
+		transfusionStamp = now;
+	}
 
 	@Override
 	public void addTemperAlignment(EnumBloodTemper temperIn, float value) {
@@ -124,6 +140,11 @@ public class BloodTemperament implements IBloodTemperament, INBTSerializable<Com
 			Float val = temper.get(key);
 			covenTag.putFloat(key.toString(), val != null ? val : 0f);
 		});
+		// A full budget writes nothing: the block attachment this class also backs never carries it.
+		if (transfusionShare < 1.0F) {
+			covenTag.putFloat(TRANSFUSION_SHARE, transfusionShare);
+			covenTag.putLong(TRANSFUSION_STAMP, transfusionStamp);
+		}
 		return covenTag;
 	}
 
@@ -132,6 +153,8 @@ public class BloodTemperament implements IBloodTemperament, INBTSerializable<Com
 		for (EnumBloodTemper coven : EnumBloodTemper.values()) {
 			temper.put(coven, nbt.getFloat(coven.toString()));
 		}
+		transfusionShare = nbt.contains(TRANSFUSION_SHARE) ? nbt.getFloat(TRANSFUSION_SHARE) : 1.0F;
+		transfusionStamp = nbt.contains(TRANSFUSION_STAMP) ? nbt.getLong(TRANSFUSION_STAMP) : 0L;
 	}
 
 }

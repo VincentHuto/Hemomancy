@@ -33,6 +33,7 @@ public final class ClientSessionEvents {
         NpcProgressionMarkerClientState.clear();
         com.vincenthuto.hemomancy.client.data.LidlessPassageClientState.clear();
         com.vincenthuto.hemomancy.client.data.StrandClientState.clear();
+        com.vincenthuto.hemomancy.client.render.item.harbinger.HarpoonSocket.clear();
         com.vincenthuto.hemomancy.client.player.LashCamera.reset();
         com.vincenthuto.hemomancy.client.data.OnlookerVerbState.clear();
         com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.clearClient();
@@ -63,6 +64,7 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.data.LidlessPassageClientState.clear();
         com.vincenthuto.hemomancy.client.screen.overlay.LidlessPassageView.clear();
         com.vincenthuto.hemomancy.client.data.StrandClientState.clear();
+        com.vincenthuto.hemomancy.client.data.HarpoonHeadClientState.clear();
         com.vincenthuto.hemomancy.client.player.LashCamera.reset();
         com.vincenthuto.hemomancy.client.data.OnlookerVerbState.clear();
         com.vincenthuto.hemomancy.common.manipulation.moveset.MovesetHolds.clearClient();
@@ -104,6 +106,9 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteGuidance.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteWorldState.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteSkyWound.clear();
+        com.vincenthuto.hemomancy.client.data.CorticalStormClientState.clear();
+        com.vincenthuto.hemomancy.client.render.world.cortical.CorticalStormLightning.clear();
+        com.vincenthuto.hemomancy.client.render.world.smog.IchorSmogRenderer.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.DaemonHazeQueue.clear();
         com.vincenthuto.hemomancy.client.render.world.RingDoorSpreadQueue.clear();
         com.vincenthuto.hemomancy.client.sound.RiteSoundBed.stopAll();
@@ -174,6 +179,7 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.data.LidlessPassageClientState.clear();
         com.vincenthuto.hemomancy.client.screen.overlay.LidlessPassageView.clear();
         com.vincenthuto.hemomancy.client.render.world.chamberofwill.ChamberProxyView.clear();
+        com.vincenthuto.hemomancy.client.data.HarpoonHeadClientState.clear();
         com.vincenthuto.hemomancy.client.render.world.VanityMirrorView.clear();
         com.vincenthuto.hemomancy.client.model.entity.boss.hemorath.HemorathAnimState.clear();
         com.vincenthuto.hemomancy.client.model.entity.boss.putriciel.PutricielAnimState.clear();
@@ -185,6 +191,9 @@ public final class ClientSessionEvents {
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteGuidance.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteWorldState.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteSkyWound.clear();
+        com.vincenthuto.hemomancy.client.data.CorticalStormClientState.clear();
+        com.vincenthuto.hemomancy.client.render.world.cortical.CorticalStormLightning.clear();
+        com.vincenthuto.hemomancy.client.render.world.smog.IchorSmogRenderer.clear();
         com.vincenthuto.hemomancy.client.render.world.rite.DaemonHazeQueue.clear();
         com.vincenthuto.hemomancy.client.render.world.RingDoorSpreadQueue.clear();
         com.vincenthuto.hemomancy.client.sound.RiteSoundBed.stopAll();

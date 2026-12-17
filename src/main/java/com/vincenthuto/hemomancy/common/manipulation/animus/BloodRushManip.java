@@ -33,7 +33,8 @@ public class BloodRushManip extends BloodManipulation {
 		Vec3 horizontal = new Vec3(look.x, 0, look.z).normalize().scale(1.2D);
 		player.setDeltaMovement(horizontal.x, Math.max(.1D, player.getDeltaMovement().y), horizontal.z);
 		player.hasImpulse = true;
-        ManipulationVisuals.attached(player, ManipulationVisuals.Form.RUSH, 1, 20, 1);
+        ManipulationVisuals.attached(player, ManipulationVisuals.Form.RUSH, 1, 20,
+                com.vincenthuto.hemomancy.common.manipulation.PlainBlood.forCaster(player, 1));
 	        }
     }
 

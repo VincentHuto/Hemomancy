@@ -51,7 +51,7 @@ public final class SpecimenBestiaryDefinitionsSourceTest {
 				"hemomancy:blood_lantern_jelly",
 				"hemomancy:chalybeate_snail",
 				"hemomancy:chitinite",
-				"hemomancy:crimson_doe",
+				"hemomancy:hollowhind",
 				"hemomancy:desiccant",
 				"hemomancy:fervent_chitinite",
 				"hemomancy:hematic_burrower",

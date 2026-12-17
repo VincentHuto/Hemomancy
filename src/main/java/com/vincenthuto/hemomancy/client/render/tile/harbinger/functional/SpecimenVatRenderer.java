@@ -74,7 +74,7 @@ public class SpecimenVatRenderer implements BlockEntityRenderer<SpecimenVatBlock
 	public void render(SpecimenVatBlockEntity vat, float partialTicks, PoseStack poseStack, MultiBufferSource buffer,
 			int combinedLight, int combinedOverlay) {
 		if (!vat.runsVessel()) return;
-		KeptSpecimen kept = vat.kept();
+		KeptSpecimen kept = vat.growing() ? vat.growthDisplay() : vat.kept();
 		if (!kept.occupied()) return;
 		BroodThreadRenderer.draw(vat, partialTicks, poseStack, buffer);
 		Entity entity = SpecimenJarRenderer.display(vat, kept);
@@ -90,7 +90,7 @@ public class SpecimenVatRenderer implements BlockEntityRenderer<SpecimenVatBlock
 		poseStack.translate(width * 0.5D, 0.0D, width * 0.5D);
 		poseStack.mulPose(Vector3.YP.rotationDegrees(180.0F - facing.toYRot()).toMoj());
 		poseStack.translate(-0.5D, 0.0D, -0.5D);
-		SpecimenJarRenderer.drawKept(vat, kept, entity, fit.scale(), SpecimenVatBlock.FLOOR, fit.centring(), fit.pitch(), partialTicks, poseStack,
+		SpecimenJarRenderer.drawKept(vat, kept, entity, fit.scale() * (vat.growing() ? 0.25F + vat.growthProgress() * 0.00075F : 1.0F), SpecimenVatBlock.FLOOR, fit.centring(), fit.pitch(), partialTicks, poseStack,
 				buffer, combinedLight);
 		poseStack.popPose();
 	}

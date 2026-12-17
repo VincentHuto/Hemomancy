@@ -40,8 +40,10 @@ public class CylinderItem extends Item {
             return;
         }
         if (stack.has(DataComponentInit.ANCIENT_RECORDING.get())) {
-            lines.add(Component.translatable(AncientRecordings.get(stack) == null
-                    ? "gui.hemomancy.clairaudiograph.unreadable" : "hemomancy.antecedent.cylinder.description"));
+            var program = AncientRecordings.get(stack);
+            lines.add(Component.translatable(program == null ? "gui.hemomancy.clairaudiograph.unreadable"
+                    : program == AncientRecordings.WHALE_SONG ? "hemomancy.voyager.whale_song.cylinder.description"
+                    : "hemomancy.antecedent.cylinder.description"));
             return;
         }
         var recording = stack.get(DataComponentInit.CLAIRAUDIOGRAPH_RECORDING.get());

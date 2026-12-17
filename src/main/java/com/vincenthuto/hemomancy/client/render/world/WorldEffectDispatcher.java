@@ -80,6 +80,12 @@ public final class WorldEffectDispatcher {
             GroundRunRenderer.render(groundPose, event.getPartialTick().getGameTimeDeltaPartialTick(true));
         }
 
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            // The Living Harpoon's chains: after entities, so each leaves its harpoon's socket as drawn this frame, and
+            // before translucent blocks so water over a sunken chain tints it. The camera is on the model-view stack here.
+            HarpoonChainRenderer.render(new com.mojang.blaze3d.vertex.PoseStack(), event.getPartialTick().getGameTimeDeltaPartialTick(true));
+        }
+
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             MnemonicBlueprintRenderer.render(event);
             float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
@@ -116,6 +122,7 @@ public final class WorldEffectDispatcher {
             ClawSlashRenderer.render(event.getPoseStack(), partialTick);
             WeaponTrailRenderer.render(event.getPoseStack(), partialTick);
             LivingSyringeDrawRenderer.render(event.getPoseStack(), partialTick);
+            TransfusionLineRenderer.render(event.getPoseStack(), partialTick);
             PuppeteerThreadRenderer.render(event.getPoseStack(), partialTick);
             HematicSutureLinkRenderer.render(event.getPoseStack(), partialTick);
             TendonLineRenderer.render(event.getPoseStack(), partialTick);
@@ -127,6 +134,11 @@ public final class WorldEffectDispatcher {
             com.vincenthuto.hemomancy.client.render.world.scarcarve.ScarCarveRenderer.render(event.getPoseStack(), partialTick);
             // Over everything that clings to a body: the row of school-state icons above its head.
             SchoolStateIcons.render(event.getPoseStack(), partialTick);
+            // The Cortical Storm's cloud banks last: they stop at the world's depth and blend over what lies behind
+            // them; lightning (HutosLib, later in the frame) draws over them.
+            com.vincenthuto.hemomancy.client.render.world.cortical.CorticalStormRenderer.render(event);
+            // The smog boiling off Phlegethontic ichor, after the ichor itself (a translucent block).
+            com.vincenthuto.hemomancy.client.render.world.smog.IchorSmogRenderer.render(event);
         }
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_WEATHER) {

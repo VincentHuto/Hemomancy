@@ -7,7 +7,7 @@ import static com.vincenthuto.hemomancy.client.render.world.rite.RiteSurface.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vincenthuto.hemomancy.client.data.ActiveRiteClientData;
-import com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes;
 import com.vincenthuto.hemomancy.client.render.world.rite.escalation.RingTear;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState;
 import com.vincenthuto.hemomancy.common.recipe.CardinalRiteRecipe;
@@ -77,8 +77,8 @@ public final class CardinalRiteAnchorJetRenderer {
 						: RingTear.waking(center, ranks[i], partialTick);
 				if (!full && waking == null) continue;
 				if (blood == null) {
-					AnimusMortemRenderTypes.begin(time);
-					blood = buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS);
+					PlainBloodRenderTypes.begin(time);
+					blood = buffers.getBuffer(PlainBloodRenderTypes.PLAIN);
 				}
 				CardinalRiteCeremonyDefinition.Anchor anchor = anchors.get(i);
 				drawJet(poseStack, blood, mc, camera, center.getX() + anchor.x() + 0.5D, center.getY() + BASE_Y,
@@ -86,7 +86,7 @@ public final class CardinalRiteAnchorJetRenderer {
 						full ? burstAge(center, i, partialTick) : waking.age(partialTick));
 			}
 		}
-		if (blood != null) buffers.endBatch(AnimusMortemRenderTypes.ANIMUS);
+		if (blood != null) buffers.endBatch(PlainBloodRenderTypes.PLAIN);
 	}
 
 	/** Ticks since this anchor's newest fill beat, or -1 when none is remembered. */

@@ -124,7 +124,7 @@ final class HemorathTelegraphPass {
 			HemorathFissureGeometry.begin();
 			fissure = buffers.getBuffer(HemorathRenderTypes.FISSURE);
 		}
-		Scene s = new Scene(p, fissure, solids ? FerricDuctilisGeometry.DISCARD : flows.vertices(LuxUmbraBatch.Material.ANIMUS),
+		Scene s = new Scene(p, fissure, solids ? FerricDuctilisGeometry.DISCARD : flows.vertices(LuxUmbraBatch.Material.PLAIN),
 				solids ? iron : FerricDuctilisGeometry.DISCARD, camera, right, up, time, partial, solids, level);
 		POOLS.clear();
 		for (HemorathEntity boss : bosses) {

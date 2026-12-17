@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.menu.tile.functional.PhlebotomistsCabine
 import com.vincenthuto.hemomancy.common.menu.tile.functional.MnemonicReliquaryMenu;
 import com.vincenthuto.hemomancy.common.menu.tile.functional.SpecimenVesselMenu;
 import com.vincenthuto.hemomancy.common.menu.tile.functional.SporeImplantMenu;
+import com.vincenthuto.hemomancy.common.menu.tile.functional.TransfusionChairMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -86,7 +87,13 @@ public class ContainerInit {
 			.register("mycelial_lantern", () -> IMenuTypeExtension.create(MycelialLanternMenu::new));
 
 	/** A Specimen Jar's or Vat's screen (core-loop round two, P6). */
+	public static final DeferredHolder<MenuType<?>, MenuType<com.vincenthuto.hemomancy.common.menu.tile.functional.MosquitoRoostMenu>> mosquito_roost = CONTAINERS
+			.register("mosquito_roost", () -> IMenuTypeExtension.create(com.vincenthuto.hemomancy.common.menu.tile.functional.MosquitoRoostMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<SpecimenVesselMenu>> specimen_vessel = CONTAINERS
 			.register("specimen_vessel", () -> IMenuTypeExtension.create(SpecimenVesselMenu::new));
+
+	/** The Transfusion Chair's screen (temperament transfusion, stage 1). */
+	public static final DeferredHolder<MenuType<?>, MenuType<TransfusionChairMenu>> transfusion_chair = CONTAINERS
+			.register("transfusion_chair", () -> IMenuTypeExtension.create(TransfusionChairMenu::new));
 
 }

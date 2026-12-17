@@ -53,6 +53,14 @@ public class DataComponentInit {
 					.persistent(Codec.LONG)
 					.networkSynchronized(ByteBufCodecs.VAR_LONG));
 	/**
+	 * The blood a transfusion donor carries (a Vellum Transfusion Sac or an Engorged Tick): its kind, millilitres and
+	 * stamp. The sac clots from the stamp and the tick eats its load from it, so both share this one component.
+	 */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionBlood>> TRANSFUSION_BLOOD = COMPONENTS
+			.registerComponentType("transfusion_blood", builder -> builder
+					.persistent(com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionBlood.CODEC)
+					.networkSynchronized(com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionBlood.STREAM_CODEC));
+	/**
 	 * Growth rings a Living Staff (or a form it took) has laid down, stamped from its owner's handled blood so every
 	 * side reads the same tier and draws the same bands (Track 8).
 	 */

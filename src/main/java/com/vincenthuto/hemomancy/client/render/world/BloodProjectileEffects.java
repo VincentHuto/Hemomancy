@@ -129,7 +129,9 @@ public final class BloodProjectileEffects {
 
     static void render(PoseStack p,LuxUmbraBatch batch,Vec3 camera,Vec3 right,Vec3 up,double time,float partial) {
         if(world==null)return;
+        // Blood Shot and the cloud's lob are Animus's; a needle's and a knife's wake are plain blood (2026-12-07).
         var v=batch.vertices(LuxUmbraBatch.Material.ANIMUS);
+        var plain=batch.vertices(LuxUmbraBatch.Material.PLAIN);
         p.pushPose();p.translate(-camera.x,-camera.y,-camera.z);
         for(Trail trail:TRAILS.values()) {
             Entity entity=trail.entity;boolean alive=!entity.isRemoved();
@@ -156,12 +158,12 @@ public final class BloodProjectileEffects {
                 continue;
             }
             if(entity instanceof CircusKnifeProjectileEntity knife && knife.isTroupeKnife()) {
-                BloodNeedleGeometry.knife(p,v,trim(path,4),heading(trail,alive && !trail.splashed?knife.getDeltaMovement():Vec3.ZERO),camera,right,up,time,
+                BloodNeedleGeometry.knife(p,plain,trim(path,4),heading(trail,alive && !trail.splashed?knife.getDeltaMovement():Vec3.ZERO),camera,right,up,time,
                         seed,alive?alpha:0,trailAlpha,trail.splashed);
                 continue;
             }
             if(entity instanceof BloodNeedleEntity needle && !needle.isCoronationSword()) {
-                BloodNeedleGeometry.flight(p,v,trim(path,needle.isLanceNeedle()?3:2),heading(trail,alive && !trail.splashed?needle.getDeltaMovement():Vec3.ZERO),camera,right,up,time,
+                BloodNeedleGeometry.flight(p,plain,trim(path,needle.isLanceNeedle()?3:2),heading(trail,alive && !trail.splashed?needle.getDeltaMovement():Vec3.ZERO),camera,right,up,time,
                         AnimationTime.age(needle, partial),seed,alive?alpha*needle.swordOpacity():0,trailAlpha,needle.isLanceNeedle(),
                         trail.splashed,needle.shakeTime-partial);
                 continue;

@@ -1161,6 +1161,10 @@ public class BlockInit {
 	public static final DeferredHolder<Block, Block> morphling_cradle = MODELEDBLOCKS.register("morphling_cradle",
 			() -> new MorphlingCradleBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
 					.strength(1.5F, 6.0F).sound(SoundType.STONE)));
+	public static final DeferredHolder<Block, Block> mosquito_roost = MODELEDBLOCKS.register("mosquito_roost",
+			() -> new com.vincenthuto.hemomancy.common.block.harbinger.functional.MosquitoRoostBlock(
+					BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).noOcclusion()));
+
 	public static final DeferredHolder<Block, Block> specimen_jar = MODELEDBLOCKS.register("specimen_jar",
 			() -> new SpecimenJarBlock(BlockBehaviour.Properties.of().strength(0.3F, 1.0F)
 					.sound(SoundType.GLASS).noOcclusion()));
@@ -1292,6 +1296,12 @@ public class BlockInit {
 			() -> new WarpChairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
 					.strength(2.5F, 6.0F).sound(SoundType.WOOD).lightLevel(s -> 3).noOcclusion()
 					.pushReaction(PushReaction.BLOCK)));
+
+	/** Temperament transfusion (stage 1): a reclined chair whose Drip Stand is its one filler. */
+	public static final DeferredHolder<Block, Block> transfusion_chair = MODELEDBLOCKS.register("transfusion_chair",
+			() -> new com.vincenthuto.hemomancy.common.block.harbinger.functional.TransfusionChairBlock(BlockBehaviour.Properties.of()
+					.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(2.5F, 6.0F).sound(SoundType.WOOD)
+					.noOcclusion().pushReaction(PushReaction.BLOCK)));
 
 	public static final DeferredHolder<Block, Block> somnolent_seat_filler = SPECIALBLOCKS.register("somnolent_seat_filler",
 			() -> new WarpChairFillerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)

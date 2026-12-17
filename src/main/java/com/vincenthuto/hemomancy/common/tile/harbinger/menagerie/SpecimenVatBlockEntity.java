@@ -32,6 +32,9 @@ public class SpecimenVatBlockEntity extends HemoBlockEntity implements SpecimenV
 	private static final String TAG_WIDTH = "VatWidth";
 	private static final String TAG_LAYERS = "VatLayers";
 	private final KeptSpecimen kept = new KeptSpecimen();
+	@Nullable
+	private VatGrowth growth;
+	private final KeptSpecimen growthDisplay = new KeptSpecimen();
 	private boolean suppressNextRelease;
 	/** Where the vat running this one's vessel stands, from this one; null when this vat runs its vessel. */
 	@Nullable
@@ -87,6 +90,7 @@ public class SpecimenVatBlockEntity extends HemoBlockEntity implements SpecimenV
 		width = 1;
 		layers = 1;
 		kept.clear();
+		growth = null;
 	}
 
 	/** The lower halves of every vat in this one's vessel, the running vat first. */
@@ -182,10 +186,104 @@ public class SpecimenVatBlockEntity extends HemoBlockEntity implements SpecimenV
 		BlockEntitySync.markAndSync(runner());
 	}
 
+	public boolean occupied() {
+		return growing() || kept().occupied();
+	}
+
+	public boolean growing() {
+		return runner().growth != null;
+	}
+
+	public int growthProgress() {
+		VatGrowth job = runner().growth;
+		return job == null ? 0 : job.progress();
+	}
+
+	public double growthFeed() {
+		VatGrowth job = runner().growth;
+		return job == null ? 0.0 : job.feedPerSecond();
+	}
+
+	public KeptSpecimen growthDisplay() {
+		return runner().growthDisplay;
+	}
+
+	void beginGrowth(VatGrowth job, net.minecraft.server.level.ServerPlayer player) {
+		if (buffer().owner() == null) buffer().setOwner(player.getUUID());
+		growth = job;
+		sendUpdates();
+	}
+
+	public void seed(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+			net.minecraft.world.item.ItemStack vial, net.minecraft.world.InteractionHand hand) {
+		VatGrowth.seed(level, runner(), player, vial, hand);
+	}
+
+	public void startParasite(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+			net.minecraft.world.item.ItemStack jar) {
+		VatGrowth.startParasite(level, runner(), player, jar);
+	}
+
+	public void transferJar(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+			net.minecraft.world.item.ItemStack jar) {
+		if (occupied() || !SpecimenVessels.mayHandle(this, player)) return;
+		if (!com.vincenthuto.hemomancy.common.util.ProgressionGates.hasDegree(player, 3)) {
+			VatGrowth.refuse(player, "needs_degree");
+			return;
+		}
+		var saved = com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData.getSpecimen(jar);
+		var specimen = net.minecraft.world.entity.EntityType.create(saved, level).orElse(null);
+		if (specimen == null) return;
+		boolean fits;
+		try {
+			fits = specimen instanceof Mob mob && fits(mob);
+		} finally {
+			specimen.discard();
+		}
+		if (!fits) {
+			VatGrowth.refuse(player, "seed_fit");
+			return;
+		}
+		if (buffer().owner() == null) buffer().setOwner(player.getUUID());
+		kept.loadFromItem(jar, level.getGameTime());
+		com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData.clearSpecimen(jar);
+		sendUpdates();
+	}
+
+	public int nurseryPairs(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player) {
+		return occupied() ? 0 : VatGrowth.pairs(level, runner(), player).size();
+	}
+
+	public record NurseryParents(BlockPos first, BlockPos second) {}
+
+	public List<NurseryParents> parentChoices(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player) {
+		return occupied() ? List.of() : VatGrowth.pairs(level, runner(), player).stream().map(VatGrowth.Pair::positions).toList();
+	}
+
+	public void startNursery(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+			NurseryParents parents) {
+		VatGrowth.brood(level, runner(), player, parents);
+	}
+
 	// ── Ticking and lifting ──
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, SpecimenVatBlockEntity vat) {
-		if (vat.runsVessel()) SpecimenVessels.serverTick(level, pos, vat);
+		if (!vat.runsVessel()) return;
+		if (vat.growth == null) {
+			SpecimenVessels.serverTick(level, pos, vat);
+		} else if (Math.floorMod(level.getGameTime() + pos.asLong(), VatVigorRules.FEED_INTERVAL) == 0
+				&& level instanceof net.minecraft.server.level.ServerLevel server) {
+			vat.growthSecond(server);
+		}
+	}
+
+	public void growthSecond(net.minecraft.server.level.ServerLevel level) {
+		if (growth == null) return;
+		List<BlockPos> members = vatPositions();
+		if (!members.stream().allMatch(level::isLoaded)) return;
+		if (!members.stream().allMatch(at -> level.getBlockEntity(at) instanceof SpecimenVatBlockEntity tile
+				&& tile.runner() == this) || growth.second(this, level.getGameTime())) growth = null;
+		sendUpdates();
 	}
 
 	public void suppressNextRelease() {
@@ -209,6 +307,13 @@ public class SpecimenVatBlockEntity extends HemoBlockEntity implements SpecimenV
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.loadAdditional(tag, registries);
 		kept.load(tag);
+		growth = VatGrowth.load(tag.getCompound("VatGrowth"));
+		if (growth != null) {
+			CompoundTag specimen = growth.specimen();
+			if (!growthDisplay.specimen().equals(specimen)) growthDisplay.keep(specimen, 20, 1, 0);
+		} else if (growthDisplay.occupied()) {
+			growthDisplay.clear();
+		}
 		suppressNextRelease = false;
 		runnerOffset = tag.contains(TAG_RUNNER) ? BlockPos.of(tag.getLong(TAG_RUNNER)) : null;
 		width = Math.max(1, Math.min(MenagerieRules.VAT_MAX_WIDTH, tag.contains(TAG_WIDTH) ? tag.getInt(TAG_WIDTH) : 1));
@@ -219,6 +324,7 @@ public class SpecimenVatBlockEntity extends HemoBlockEntity implements SpecimenV
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.saveAdditional(tag, registries);
 		kept.save(tag);
+		if (growth != null) tag.put("VatGrowth", growth.save());
 		if (runnerOffset != null) tag.putLong(TAG_RUNNER, runnerOffset.asLong());
 		if (width > 1) tag.putInt(TAG_WIDTH, width);
 		if (layers > 1) tag.putInt(TAG_LAYERS, layers);

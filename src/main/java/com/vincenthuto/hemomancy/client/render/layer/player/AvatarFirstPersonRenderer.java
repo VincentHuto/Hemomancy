@@ -85,10 +85,10 @@ public final class AvatarFirstPersonRenderer {
 
 		RenderType renderType = transition.warping()
 				? BloodAvatarLayer.bloodTransitionType(player, poseStack, age, transition)
-				: com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes.AVATAR;
+				: com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes.AVATAR;
 		MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
 		VertexConsumer consumer = buffer.getBuffer(renderType);
-        com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes.begin(AnimationTime.gameTime(player.level(), partialTick));
+        com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes.begin(AnimationTime.gameTime(player.level(), partialTick));
         if(!transition.warping())consumer=new com.vincenthuto.hemomancy.client.render.world.BloodSurfaceVertices(consumer);
 		int packedLight = LevelRenderer.getLightColor(player.level(), player.blockPosition());
 		model.head.visible = shouldRenderHelmet(stats.stage());

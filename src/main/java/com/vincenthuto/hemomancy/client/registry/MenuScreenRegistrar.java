@@ -11,6 +11,7 @@ import com.vincenthuto.hemomancy.client.screen.tile.functional.MnemonicReliquary
 import com.vincenthuto.hemomancy.client.screen.tile.functional.PhlebotomistsCabinetScreen;
 import com.vincenthuto.hemomancy.client.screen.tile.functional.SpecimenVesselScreen;
 import com.vincenthuto.hemomancy.client.screen.tile.functional.SporeImplantScreen;
+import com.vincenthuto.hemomancy.client.screen.tile.functional.TransfusionChairScreen;
 import com.vincenthuto.hemomancy.common.init.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -51,5 +52,7 @@ public final class MenuScreenRegistrar {
         event.register(ContainerInit.phlebotomists_cabinet.get(), PhlebotomistsCabinetScreen::new);
         event.register(ContainerInit.phlebotomists_field_case.get(), PhlebotomistsCabinetScreen::new);
         event.register(ContainerInit.specimen_vessel.get(), SpecimenVesselScreen::new);
+        event.register(ContainerInit.mosquito_roost.get(), com.vincenthuto.hemomancy.client.screen.tile.functional.MosquitoRoostScreen::new);
+        event.register(ContainerInit.transfusion_chair.get(), TransfusionChairScreen::new);
     }
 }

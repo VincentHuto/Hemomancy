@@ -264,6 +264,8 @@ public final class HarbingerAdvancementGranter {
 	public static final ResourceLocation ADV_STOKED = Hemomancy.rloc("hemomancy/stoked");
 	/** A crisis body's full dominant pool taking over: the first paroxysm (the humoral constitution). */
 	public static final ResourceLocation ADV_PAROXYSM = Hemomancy.rloc("hemomancy/paroxysm");
+	/** The first transfusion: a pulse from the Transfusion Chair's line moved grown alignment (temperament transfusion). */
+	public static final ResourceLocation ADV_TRANSFUSED = Hemomancy.rloc("hemomancy/transfused");
 
 	/** Ordered array of degree advancements, index 0 = degree 1. */
 	private static final ResourceLocation[] DEGREE_ADVANCEMENTS = {

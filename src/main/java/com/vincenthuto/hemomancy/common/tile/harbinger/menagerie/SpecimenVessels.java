@@ -3,7 +3,6 @@ package com.vincenthuto.hemomancy.common.tile.harbinger.menagerie;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.HematicAcclimationRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.EnumBloodTemper;
-import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodProfileData;
@@ -11,6 +10,8 @@ import com.vincenthuto.hemomancy.common.item.harbinger.BloodSampleData;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodSamplingResult;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodVialItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.DonorBloodRules;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.EngorgedTickItem;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.mission.alchemist.BloodResearch;
 import com.vincenthuto.hemomancy.common.mission.alchemist.ClinicalBloodKnowledge;
@@ -52,13 +53,11 @@ import java.util.function.Predicate;
 /**
  * What the Specimen Jar and the Specimen Vat share as blocks (core-loop Track 5): their second's tick, held
  * Absorption drawing from the creature, Projection feeding the buffer, an empty hand reading the creature, taking out
- * a husk or putting a led creature in, and a vial drawing a sample. The creature's own state is {@link KeptSpecimen}.
+ * a husk or opening an empty nursery, and a vial drawing a sample. The creature's own state is {@link KeptSpecimen}.
  */
 public final class SpecimenVessels {
 	/** An Absorption tick that holds the channel on a vessel without pulling, so the stream does not fall through. */
 	public static final double HELD = 0.01D;
-	/** How far a led creature may stand from an empty vessel and still be put in. */
-	public static final double LEAD_IN_RANGE = 6.0D;
 	/** How far a Sanguine Vigil's tending reaches. */
 	public static final int VIGIL_REACH = 8;
 
@@ -123,10 +122,7 @@ public final class SpecimenVessels {
 	// ── Use ──
 
 	/**
-	 * An empty hand on a vessel: takes out a husk, puts a led creature that fits into an empty vessel, or opens the
-	 * vessel's screen on its creature (P6; it used to print {@link #readout} to chat). Returns false when there was
-	 * nothing to do: an empty vessel with no led creature near, or a hand that holds something, which keeps its own use
-	 * (a Living Syringe samples the creature through its own {@code useOn}).
+	 * An empty hand removes a husk or opens the specimen or nursery screen. Held tools keep their own interactions.
 	 */
 	public static boolean useEmptyHand(ServerLevel level, BlockPos pos, SpecimenVessel vessel, ServerPlayer player,
 			Predicate<Mob> fits) {
@@ -143,9 +139,9 @@ public final class SpecimenVessels {
 					.withStyle(ChatFormatting.GRAY), false);
 			return true;
 		}
-		if (!kept.occupied()) return leadIn(level, pos, vessel, player, fits);
+		if (!kept.occupied() && !(vessel instanceof SpecimenVatBlockEntity)) return false;
 		if (!opensScreen(player)) return false;
-		BloodResearch.recordMet(player, kept.type());
+		if (kept.living()) BloodResearch.recordMet(player, kept.type());
 		player.openMenu(vessel, pos);
 		return true;
 	}
@@ -155,52 +151,33 @@ public final class SpecimenVessels {
 		return player.getMainHandItem().isEmpty() && !player.isShiftKeyDown();
 	}
 
+	public static boolean release(ServerLevel level, SpecimenVessel vessel, ServerPlayer player) {
+		if (!vessel.kept().living() || !mayHandle(vessel, player)) return false;
+		BlockPos base = vessel instanceof SpecimenVatBlockEntity vat ? vat.releasePos() : vessel.vesselPos();
+		int width = vessel instanceof SpecimenVatBlockEntity vat ? vat.width() : 1;
+		int height = vessel instanceof SpecimenVatBlockEntity vat ? vat.layers() * 2 : 1;
+		EntityType<?> type = vessel.kept().type();
+		for (BlockPos exit : List.of(base.above(height), base.east(width), base.west(width), base.north(width), base.south(width))) {
+			if (level.isLoaded(exit) && level.noCollision(type.getSpawnAABB(exit.getX() + 0.5, exit.getY(), exit.getZ() + 0.5))
+					&& SpecimenJarData.releaseSpecimen(level, exit, vessel.kept().specimen()).map(released -> {
+						if (released instanceof com.vincenthuto.hemomancy.common.entity.mob.arthropod.LanternTickEntity tick
+								&& tick.ordinaryTick() && vessel.buffer().owner() != null) {
+							tick.livingTank().setOwner(vessel.buffer().owner());
+						}
+						return true;
+					}).orElse(false)) {
+				SpecimenBrood.sever(level, vessel);
+				vessel.kept().clear();
+				BlockEntitySync.markAndSync((BlockEntity) vessel);
+				return true;
+			}
+		}
+		return VatGrowth.refuse(player, "release_blocked");
+	}
+
 	/** The data a vessel's screen shows {@code viewer}, worked out on the server. */
 	public static VesselView viewData(SpecimenVessel vessel, ServerPlayer viewer) {
 		return new VesselView(vessel, viewer);
-	}
-
-	/** Puts the nearest creature {@code player} leads, and that fits, into the empty vessel. */
-	public static boolean leadIn(ServerLevel level, BlockPos pos, SpecimenVessel vessel, ServerPlayer player,
-			Predicate<Mob> fits) {
-		KeptSpecimen kept = vessel.kept();
-		if (kept.occupied()) return false;
-		List<Mob> leads = MenagerieLeash.ledBy(level, player.getUUID());
-		if (leads.isEmpty()) return false;
-		if (!mayHandle(vessel, player)) return true;
-		Mob led = leads.stream()
-				.filter(mob -> mob.distanceToSqr(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D) <= LEAD_IN_RANGE * LEAD_IN_RANGE)
-				.filter(fits)
-				.min(java.util.Comparator.comparingDouble(mob -> mob.distanceToSqr(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D)))
-				.orElse(null);
-		if (led == null) {
-			// A led creature near enough but too big or strong for this vessel is told what it needs.
-			Component why = leads.stream()
-					.filter(mob -> mob.distanceToSqr(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D) <= LEAD_IN_RANGE * LEAD_IN_RANGE)
-					.map(vessel::tooSmallFor).filter(java.util.Objects::nonNull).findFirst()
-					.orElse(Component.translatable("message.hemomancy.menagerie.nothing_to_put_in"));
-			player.displayClientMessage(why.copy().withStyle(ChatFormatting.GRAY), true);
-			return false;
-		}
-		MenagerieLeash.release(led, false);
-		if (led.isPassenger()) led.stopRiding();
-		CompoundTag saved = SpecimenJarData.captureEntity(led);
-		if (saved.isEmpty()) return false;
-		float max = led.getMaxHealth();
-		// A weakened creature starts as weak as it was taken; never under a fifth.
-		double start = Math.max(20.0D, Math.min(VatVigorRules.CAPTURED, 100.0D * led.getHealth() / Math.max(1.0F, max)));
-		kept.keep(saved, max, start, level.getGameTime());
-		BlockEntity blockEntity = (BlockEntity) vessel;
-		BlockBloodVolume buffer = vessel.buffer();
-		if (buffer.owner() == null) buffer.setOwner(player.getUUID());
-		led.discard();
-		BloodResearch.recordMet(player, kept.type());
-		HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_IN_GLASS);
-		level.playSound(null, pos, SoundEvents.BOTTLE_FILL_DRAGONBREATH, SoundSource.BLOCKS, 0.8F, 0.7F);
-		BlockEntitySync.markAndSync(blockEntity);
-		player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.put_in",
-				SpecimenJarData.getSpecimenName(saved)), true);
-		return true;
 	}
 
 	/**
@@ -259,6 +236,78 @@ public final class SpecimenVessels {
 		player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.syringe_sample",
 				SpecimenJarData.getSpecimenName(kept.specimen()), Math.round(VatVigorRules.SYRINGE_SAMPLE_COST)), true);
 		return new Drawn(type, donor(pos, kept, VatVigorRules.SYRINGE_SAMPLE_COST));
+	}
+
+	/**
+	 * Draws {@code ml} of the kept creature's blood for a transfusion donor (a Vellum Transfusion Sac, an Engorged Tick),
+	 * paid in Vigor ({@link DonorBloodRules#vigorCost}). Refuses, saying why and paying nothing, a dead or empty vessel,
+	 * a player the keeper's rights refuse, a kind only the Living Syringe pierces unless {@code syringeKindsAllowed}, a
+	 * creature at or under the draw floor, and one with too little Vigor for the draw. Returns the kind drawn, or null.
+	 */
+	@Nullable
+	public static ResourceLocation drawForTransfusion(ServerLevel level, BlockPos pos, SpecimenVessel vessel,
+			ServerPlayer player, double ml, boolean syringeKindsAllowed) {
+		KeptSpecimen kept = vessel.kept();
+		if (!kept.living()) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.cannot_sample")
+					.withStyle(ChatFormatting.GRAY), true);
+			return null;
+		}
+		if (!maySample(vessel, player)) return null;
+		if (!syringeKindsAllowed && BloodProfileData.profile(kept.type(), false).requiresLivingSyringe()) {
+			player.displayClientMessage(Component.translatable(BloodSamplingResult.REQUIRES_LIVING_SYRINGE.translationKey(),
+					SpecimenJarData.getSpecimenName(kept.specimen())), true);
+			return null;
+		}
+		long now = level.getGameTime();
+		kept.settle(now, true);
+		if (!VatVigorRules.drawable(kept.vigor())) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.spent",
+					SpecimenJarData.getSpecimenName(kept.specimen())).withStyle(ChatFormatting.GRAY), true);
+			return null;
+		}
+		double cost = DonorBloodRules.vigorCost(ml);
+		if (kept.vigor() < cost) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.cannot_sample")
+					.withStyle(ChatFormatting.GRAY), true);
+			return null;
+		}
+		kept.spendVigor(cost, now);
+		BlockEntitySync.markAndSync((BlockEntity) vessel);
+		BloodResearch.recordMet(player, kept.type());
+		return kept.typeId();
+	}
+
+	/** Whether {@code vessel} keeps a living Lantern Tick, which a sinew cord can take out. */
+	public static boolean keepsLanternTick(SpecimenVessel vessel) {
+		return vessel.kept().living() && vessel.kept().type() == EntityInit.lantern_tick.get();
+	}
+
+	/**
+	 * A sinew cord on a vessel that keeps a living Lantern Tick takes the tick out as an Engorged Tick, if it was born
+	 * in a vat: the cord is spent, the vessel is cleared, and the keeper is handed the tick. A wild tick refuses, and so
+	 * does a player the keeper's rights refuse, at no cost. Returns whether the tick came out.
+	 */
+	public static boolean tetherTick(ServerLevel level, BlockPos pos, SpecimenVessel vessel, ServerPlayer player,
+			ItemStack cord, InteractionHand hand) {
+		if (!keepsLanternTick(vessel) || !maySample(vessel, player)) return false;
+		KeptSpecimen kept = vessel.kept();
+		if (!kept.vatBorn()) {
+			player.displayClientMessage(Component.translatable("message.hemomancy.engorged_tick.wild")
+					.withStyle(ChatFormatting.GRAY), true);
+			return false;
+		}
+		ItemStack tick = EngorgedTickItem.tether(kept.specimen(), level.getGameTime());
+		SpecimenBrood.sever(level, vessel);
+		kept.clear();
+		BlockEntitySync.markAndSync((BlockEntity) vessel);
+		cord.shrink(1);
+		if (cord.isEmpty()) player.setItemInHand(hand, tick);
+		else if (!player.addItem(tick)) player.drop(tick, false);
+		level.playSound(null, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
+		player.displayClientMessage(Component.translatable("message.hemomancy.engorged_tick.tethered")
+				.withStyle(ChatFormatting.GRAY), true);
+		return true;
 	}
 
 	/** What a syringe drew from a vessel: the kind and the donor tag its sample carries. */

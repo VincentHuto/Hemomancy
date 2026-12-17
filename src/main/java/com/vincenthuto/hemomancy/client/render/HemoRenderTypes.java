@@ -7,11 +7,13 @@ import com.vincenthuto.hemomancy.client.render.world.rite.DaemonHazeQueue;
 
 import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.systems.RenderSystem;
+import org.lwjgl.opengl.GL11;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.render.shader.ExtendedShaderInstance;
 import com.vincenthuto.hemomancy.client.render.shader.ShaderInit;
+import com.vincenthuto.hemomancy.client.render.world.cortical.CorticalStormRenderer;
 import com.vincenthuto.hemomancy.common.block.harbinger.puzzle.MausoleumWardRules;
 import com.vincenthuto.hemomancy.common.entity.boss.saint.EnumSaintType;
 import net.minecraft.client.Minecraft;
@@ -94,6 +96,13 @@ public final class HemoRenderTypes {
 					.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST).setWriteMaskState(RenderType.COLOR_WRITE)
 					.setCullState(RenderType.NO_CULL).setLightmapState(RenderType.LIGHTMAP)
 					.setLayeringState(RenderType.VIEW_OFFSET_Z_LAYERING).createCompositeState(false));
+
+	/**
+	 * The Living Harpoon's chain (2026-12-10), drawn link by link by HarpoonChainRenderer: lit, opaque, cut out, both
+	 * faces. Its sheet is wet blood on the left half (tinted by each link's colour as it hardens) and rusted hematic iron
+	 * on the right.
+	 */
+	public static final RenderType HARPOON_CHAIN = RenderType.entityCutoutNoCull(Hemomancy.rloc("textures/entity/harpoon_chain.png"));
 
 	public static final RenderType QLIPHOTH_CORE = RenderType.create("qliphoth_core",
 			DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, true,
@@ -2568,6 +2577,65 @@ public final class HemoRenderTypes {
 	}
 
 	/**
+	 * The Cortical Storm's cloud banks (shaders/core/world/cortical_storm, revision 2): every bank drawn this frame is a
+	 * box in one batch, back to front, its values in a matrix uniform the vertex names by index. Depth-tested against
+	 * the world, never written; its uniforms and the scene's depth copy are set by {@code CorticalStormRenderer}.
+	 */
+	public static final RenderType CORTICAL_STORM = RenderType.create("cortical_storm",
+			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 8192, false, false,
+			RenderType.CompositeState.builder()
+					.setShaderState(ShaderInit.CORTICAL_STORM.getShard())
+					// Drawn from the box's far faces and stopped at the depth copy, so every depth passes (see
+					// ICHOR_SMOG for why the compare is set here rather than by a depth shard).
+					.setTexturingState(new RenderStateShard.TexturingStateShard("cortical_storm_uniforms",
+							() -> {
+								CorticalStormRenderer.applyUniforms(ShaderInit.CORTICAL_STORM.getInstance().get());
+								RenderSystem.depthFunc(GL11.GL_ALWAYS);
+							},
+							() -> {
+								RenderSystem.depthFunc(GL11.GL_LEQUAL);
+								RenderSystem.setShaderTexture(0, 0);
+								if (ShaderInit.CORTICAL_STORM.getInstance().get() instanceof ExtendedShaderInstance extended) {
+									extended.setUniformDefaults();
+								}
+							}))
+					.setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
+					.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST)
+					.setWriteMaskState(RenderType.COLOR_WRITE)
+					.setCullState(RenderType.NO_CULL)
+					.setLightmapState(RenderType.NO_LIGHTMAP)
+					.createCompositeState(false));
+
+	/** The smog over Phlegethontic ichor: one static type, its patches' values set by {@code IchorSmogRenderer}. */
+	public static final RenderType ICHOR_SMOG = RenderType.create("ichor_smog",
+			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 8192, false, false,
+			RenderType.CompositeState.builder()
+					.setShaderState(ShaderInit.ICHOR_SMOG.getShard())
+					// The shader stops each ray at the scene-depth copy; the drawn faces are the box's far side and
+					// often sit inside the bank, so the depth compare passes every fragment. Vanilla's NO_DEPTH_TEST
+					// shard leaves the test as it finds it (on, here), so the compare is set to always after the
+					// LEQUAL shard has run (texturing sets up after depth); the LEQUAL shard's clear puts it back.
+					.setTexturingState(new RenderStateShard.TexturingStateShard("ichor_smog_uniforms",
+							() -> {
+								com.vincenthuto.hemomancy.client.render.world.smog.IchorSmogRenderer
+										.applyUniforms(ShaderInit.ICHOR_SMOG.getInstance().get());
+								RenderSystem.depthFunc(GL11.GL_ALWAYS);
+							},
+							() -> {
+								RenderSystem.depthFunc(GL11.GL_LEQUAL);
+								RenderSystem.setShaderTexture(0, 0);
+								if (ShaderInit.ICHOR_SMOG.getInstance().get() instanceof ExtendedShaderInstance extended) {
+									extended.setUniformDefaults();
+								}
+							}))
+					.setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
+					.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST)
+					.setWriteMaskState(RenderType.COLOR_WRITE)
+					.setCullState(RenderType.NO_CULL)
+					.setLightmapState(RenderType.NO_LIGHTMAP)
+					.createCompositeState(false));
+
+	/**
 	 * One haze type per daemon seed, and one more for when the camera is inside the box: then whatever shares the box
 	 * must not hide the smoke in front of it.
 	 */
@@ -2608,8 +2676,10 @@ public final class HemoRenderTypes {
 					setUniform(shader, "HazeTilt", draw.tiltX(), 0.0F, draw.tiltZ(), draw.tiltAngle());
 					setUniform(shader, "HazeFlow", draw.flow(), draw.stream());
 					setUniform(shader, "ColorModulator", 1.0F, 1.0F, 1.0F, 1.0F);
+					setUpHazeDepth(inside);
 				},
 				() -> {
+					clearHazeDepth(inside);
 					ShaderInstance shader = ShaderInit.CARDINAL_DAEMON_HAZE.getInstance().get();
 					if (shader instanceof ExtendedShaderInstance extended) {
 						extended.setUniformDefaults();
@@ -2621,7 +2691,7 @@ public final class HemoRenderTypes {
 						.setShaderState(ShaderInit.CARDINAL_DAEMON_HAZE.getShard())
 						.setTexturingState(uniforms)
 						.setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
-						.setDepthTestState(inside ? RenderType.NO_DEPTH_TEST : RenderType.LEQUAL_DEPTH_TEST)
+						.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST)
 						.setWriteMaskState(RenderType.COLOR_WRITE)
 						.setCullState(RenderType.NO_CULL)
 						.setLightmapState(RenderType.NO_LIGHTMAP)
@@ -2660,8 +2730,10 @@ public final class HemoRenderTypes {
 					setUniform(shader, "HazeShape", 0.0F, 0.0F, (float) DaemonHaze.STAFF_HAZE_HALF_WIDTH,
 							(float) DaemonHaze.STAFF_HAZE_HALF_HEIGHT);
 					setUniform(shader, "ColorModulator", 1.0F, 1.0F, 1.0F, 1.0F);
+					setUpHazeDepth(inside);
 				},
 				() -> {
+					clearHazeDepth(inside);
 					ShaderInstance shader = ShaderInit.CARDINAL_STAFF_HAZE.getInstance().get();
 					if (shader instanceof ExtendedShaderInstance extended) {
 						extended.setUniformDefaults();
@@ -2673,11 +2745,27 @@ public final class HemoRenderTypes {
 						.setShaderState(ShaderInit.CARDINAL_STAFF_HAZE.getShard())
 						.setTexturingState(uniforms)
 						.setTransparencyState(RenderType.TRANSLUCENT_TRANSPARENCY)
-						.setDepthTestState(inside ? RenderType.NO_DEPTH_TEST : RenderType.LEQUAL_DEPTH_TEST)
+						.setDepthTestState(RenderType.LEQUAL_DEPTH_TEST)
 						.setWriteMaskState(RenderType.COLOR_WRITE)
 						.setCullState(RenderType.NO_CULL)
 						.setLightmapState(RenderType.NO_LIGHTMAP)
 						.createCompositeState(false));
+	}
+
+	/**
+	 * A haze marches from the eye and stops at the copy of the scene's depth (taken by {@code DaemonHazeQueue}). From
+	 * inside its box the far faces start the rays, and those often sit in the floor or a wall, so the depth compare
+	 * passes every fragment then. Vanilla's NO_DEPTH_TEST shard leaves the test as it finds it, so the compare is set
+	 * here, after the LEQUAL shard (texturing sets up after depth); that shard's clear puts it back.
+	 */
+	private static void setUpHazeDepth(boolean inside) {
+		RenderSystem.setShaderTexture(0, com.vincenthuto.hemomancy.client.render.world.SceneDepthCopy.textureId());
+		if (inside) RenderSystem.depthFunc(GL11.GL_ALWAYS);
+	}
+
+	private static void clearHazeDepth(boolean inside) {
+		if (inside) RenderSystem.depthFunc(GL11.GL_LEQUAL);
+		RenderSystem.setShaderTexture(0, 0);
 	}
 
 	public static RenderType silentArchonVolumetricFog(ResourceLocation texture, float gameTime, float fogSeed,

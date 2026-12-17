@@ -24,21 +24,8 @@ const MODELS = [
     source: "src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/seraphae/SeraphaeModel.java",
     texture: "textures/entity/boss/seraphae/seraphae.png",
   },
-  {
-    name: "AnnettaKnowlesModel",
-    source: "src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/annetta/AnnettaKnowlesModel.java",
-    texture: "textures/entity/boss/annetta/annetta_knowles.png",
-  },
-  {
-    name: "StainedPriestessModel",
-    source: "src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/annetta/StainedPriestessModel.java",
-    texture: "textures/entity/boss/annetta/stained_priestess.png",
-  },
-  {
-    name: "LatentAnnettaInfectionModel",
-    source: "src/main/java/com/vincenthuto/hemomancy/client/model/entity/boss/annetta/LatentAnnettaInfectionModel.java",
-    texture: "textures/entity/boss/annetta/latent_annetta_infection.png",
-  },
+  // Annetta Knowles and both boss forms use authored Blockbench sources.
+  // See annetta_knowles.py and annetta_bosses.py for the forward bake.
   // Putriciel's Java layer is generated from the authored PutricielVestment.bbmodel.
   {
     name: "VelorumModel",

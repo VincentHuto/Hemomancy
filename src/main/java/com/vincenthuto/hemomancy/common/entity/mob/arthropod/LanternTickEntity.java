@@ -41,6 +41,50 @@ public class LanternTickEntity extends PathfinderMob {
 
 	public final net.minecraft.world.entity.AnimationState idleAnimationState = new net.minecraft.world.entity.AnimationState();
 	private int drainCooldown;
+	private static final com.vincenthuto.hemomancy.common.entity.SyncedOwner TANK_OWNER =
+			com.vincenthuto.hemomancy.common.entity.SyncedOwner.define(LanternTickEntity.class);
+
+	public java.util.UUID tankOwner() { return TANK_OWNER.get(this); }
+
+	public void setTankOwner(java.util.UUID owner) { TANK_OWNER.set(this, owner); }
+	private static final EntityDataAccessor<Float> TANK_FILL =
+			SynchedEntityData.defineId(LanternTickEntity.class, EntityDataSerializers.FLOAT);
+	private final com.vincenthuto.hemomancy.common.entity.menagerie.LivingTickTank livingTank =
+			new com.vincenthuto.hemomancy.common.entity.menagerie.LivingTickTank(this);
+
+	public com.vincenthuto.hemomancy.common.entity.menagerie.LivingTickTank livingTank() {
+		return livingTank;
+	}
+
+	public boolean ordinaryTick() {
+		return getType() == com.vincenthuto.hemomancy.common.init.EntityInit.ordinary_tick.get();
+	}
+
+	public boolean hasTankAbdomen() {
+		return entityData.get(TANK_FILL) >= 0F;
+	}
+
+	public float tankFill() {
+		return Math.max(0, entityData.get(TANK_FILL));
+	}
+
+	public void setTankAppearance(boolean grown, float fullness) {
+		entityData.set(TANK_FILL, grown ? fullness : -1F);
+		var scale = getAttribute(Attributes.SCALE);
+		if (scale != null) scale.setBaseValue(grown ? 2.25 : 1.0);
+	}
+
+	@Override
+	protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+		var item = player.getItemInHand(hand);
+		if (tankOwner() == null || !(item.isEmpty()
+				|| item.is(com.vincenthuto.hemomancy.common.init.ItemInit.sinew_cord.get())
+				|| item.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.transfusion.TransfusionDonor)) {
+			return super.mobInteract(player, hand);
+		}
+		return player instanceof net.minecraft.server.level.ServerPlayer keeper
+				? livingTank.use(keeper, hand) : net.minecraft.world.InteractionResult.SUCCESS;
+	}
 
 	public LanternTickEntity(EntityType<? extends LanternTickEntity> type, Level level) {
 		super(type, level);
@@ -69,6 +113,8 @@ public class LanternTickEntity extends PathfinderMob {
 		builder.define(LATCHED_PLAYER_ID, -1);
 		builder.define(ANIMATION_STATE, ANIMATION_LURE);
 		builder.define(BITE_TICKS, 0);
+		builder.define(TANK_FILL, -1F);
+		TANK_OWNER.defineDefault(builder);
 	}
 
 	@Override
@@ -78,6 +124,14 @@ public class LanternTickEntity extends PathfinderMob {
 			this.idleAnimationState.startIfStopped(this.tickCount);
 			return;
 		}
+		if (level() instanceof net.minecraft.server.level.ServerLevel server && livingTank.active()) {
+			livingTank.tick(server);
+			if (!livingTank.feral()) {
+				if (isLatched()) clearLatch();
+				return;
+			}
+		}
+		if (ordinaryTick() && !livingTank.feral()) return;
 		Player latched = getLatchedPlayer();
 		if (latched != null) {
 			tickLatched(latched);
@@ -199,6 +253,8 @@ public class LanternTickEntity extends PathfinderMob {
 	@Override
 	public void addAdditionalSaveData(CompoundTag tag) {
 		super.addAdditionalSaveData(tag);
+		TANK_OWNER.save(this, tag);
+		livingTank.save(tag);
 		tag.putInt("LatchedPlayerId", this.entityData.get(LATCHED_PLAYER_ID));
 		tag.putInt("DrainCooldown", this.drainCooldown);
 		tag.putInt("AnimationState", this.entityData.get(ANIMATION_STATE));
@@ -208,6 +264,8 @@ public class LanternTickEntity extends PathfinderMob {
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
+		TANK_OWNER.load(this, tag);
+		livingTank.load(tag);
 		this.entityData.set(LATCHED_PLAYER_ID, tag.getInt("LatchedPlayerId"));
 		this.drainCooldown = tag.getInt("DrainCooldown");
 		this.entityData.set(ANIMATION_STATE, tag.getInt("AnimationState"));

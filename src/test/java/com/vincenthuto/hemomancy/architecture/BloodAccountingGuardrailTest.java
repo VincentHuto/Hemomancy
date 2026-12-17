@@ -50,6 +50,7 @@ class BloodAccountingGuardrailTest {
 					new Allowed(1, "Routing source abstraction behind a test-only transfer; no player pays here")),
 			entry(COMMON + "capability/player/unstained/white_humor/WhiteHumorVolume.java",
 					new Allowed(1, "White humor, not blood")),
+			entry(COMMON + "entity/menagerie/LivingTickTank.java", new Allowed(1, "Moves fresh blood from a held donor bag to a tick")),
 			entry(COMMON + "entity/summon/BloodThrallEntity.java", new Allowed(1, "Drains the source reservoir it hauls from")),
 			entry(COMMON + "tile/harbinger/crafting/EnzymaticScriptoriumBlockEntity.java", new Allowed(2, "The Scriptorium's tank: an inscription and a denaturing")),
 			entry(COMMON + "tile/BloodContainerTransfer.java", new Allowed(1, "A reservoir's tank")),
@@ -71,6 +72,8 @@ class BloodAccountingGuardrailTest {
 					new Allowed(1, "A planting basin's own tank paying a crop's extra growth")),
 			entry(COMMON + "world/farm/ScabDrip.java",
 					new Allowed(1, "The tank a scab spike drips from")),
+			entry(COMMON + "tile/harbinger/functional/TransfusionChairBlockEntity.java",
+					new Allowed(1, "The donor bag on the Drip Stand (a sac or a tick), spent by a transfusion pulse; no player pays")),
 			entry(COMMON + "tile/harbinger/menagerie/KeptSpecimen.java",
 					new Allowed(2, "A jar or vat's living buffer feeding its kept creature's Vigor, and paying a brood's share")));
 
@@ -82,7 +85,8 @@ class BloodAccountingGuardrailTest {
 			entry(COMMON + "tile/harbinger/crafting/MorphlingIncubatorBlockEntity.java", new Allowed(1, "The Incubator's tank")),
 			entry(COMMON + "tile/harbinger/crafting/MycelialCrucibleBlockEntity.java", new Allowed(2, "The Crucible's tank")),
 			entry(COMMON + "tile/harbinger/crafting/MycelialLanternBlockEntity.java", new Allowed(1, "The Lantern's tank")),
-			entry(COMMON + "tile/harbinger/functional/SanguineVigilBlockEntity.java", new Allowed(1, "The Vigil's store")));
+			entry(COMMON + "tile/harbinger/functional/SanguineVigilBlockEntity.java", new Allowed(1, "The Vigil's store")),
+			entry(COMMON + "tile/harbinger/menagerie/VatGrowth.java", new Allowed(1, "Feeds growth from the vat's living buffer")));
 
 	private static final Map<String, Allowed> VOLUME_PACKETS = Map.of(
 			COMMON + "capability/player/harbinger/bloodvolume/BloodVolumeEvents.java",

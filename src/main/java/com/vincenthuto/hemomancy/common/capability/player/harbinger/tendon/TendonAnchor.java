@@ -15,6 +15,8 @@ public final class TendonAnchor {
 	private BlockPos pos;
 	private Direction face = Direction.UP;
 	private ResourceKey<Level> dimension;
+	/** Whether the cord draws in plain blood (its caster's Cradle Temper is not Animus), as the server last said. */
+	private boolean plain = true;
 
 	public boolean isSet() {
 		return pos != null;
@@ -42,8 +44,18 @@ public final class TendonAnchor {
 		this.dimension = dimension;
 	}
 
+	/** Whether the cord draws in plain blood: the plain kit's case, as the anchor's sync carried it. */
+	public boolean plain() {
+		return plain;
+	}
+
+	public void drawPlain(boolean plain) {
+		this.plain = plain;
+	}
+
 	public void clear() {
 		pos = null;
+		plain = true;
 		dimension = null;
 		face = Direction.UP;
 	}

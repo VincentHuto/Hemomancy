@@ -16,7 +16,7 @@ final class ManipulationUndulation {
     ManipulationUndulation(Form form,double time,float age,int objectSeed,double radius,Vec3 end) {
         var school=ManipulationMaterials.forForm(form);
         amplitude=switch(school) {
-            case ANIMUS -> .075F;
+            case ANIMUS, PLAIN -> .075F;
             case MORTEM -> .045F;
             case DUCTILIS -> .028F;
             case FERRIC -> .022F;

@@ -111,12 +111,25 @@ public final class FormFlickRules {
 	 */
 	public static Decision decide(boolean staff, boolean formOut, boolean planted, boolean seated, long sinceLast,
 			@Nullable EnumBloodTemper temper, boolean formLearned) {
+		return decide(staff, formOut, planted, seated, sinceLast, temper, formLearned, null);
+	}
+
+	/**
+	 * {@link #decide(boolean, boolean, boolean, boolean, long, EnumBloodTemper, boolean)} with the seated fitting's form
+	 * override: once the planted, seated, no-Staff, lockout and flick-back rules have answered, an override comes out in
+	 * place of the Cradle Temper's form, with no Temper, any Temper, and the Temper's form unlearned alike.
+	 *
+	 * @param override the form the Staff's fitting gives ({@link LivingStaffFittingHelper#formOverride}), else null
+	 */
+	public static Decision decide(boolean staff, boolean formOut, boolean planted, boolean seated, long sinceLast,
+			@Nullable EnumBloodTemper temper, boolean formLearned, @Nullable String override) {
 		if (planted) return Decision.refused(PLANTED);
 		if (seated) return Decision.refused(SEATED);
 		if (!staff && !formOut) return Decision.refused(NO_STAFF);
 		int left = lockoutLeft(sinceLast);
 		if (left > 0) return new Decision(Outcome.REFUSED, LOCKED, left, null);
 		if (formOut) return new Decision(Outcome.BACK, null, 0, null);
+		if (override != null) return new Decision(Outcome.OUT, null, 0, override);
 		if (temper == null) return Decision.refused(NO_TEMPER);
 		Optional<Form> form = formFor(temper);
 		if (form.isEmpty()) return Decision.refused(NO_FORM);

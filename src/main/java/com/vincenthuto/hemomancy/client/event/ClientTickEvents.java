@@ -43,6 +43,13 @@ public final class ClientTickEvents {
                     center -> com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteFloor.at(
                             Minecraft.getInstance().level, center));
             com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteSkyWound.tick(Minecraft.getInstance());
+            // The Cortical Storm eases toward the camera's presence and runs its strikes on the same frozen clock.
+            if (Minecraft.getInstance().player != null) {
+                com.vincenthuto.hemomancy.client.data.CorticalStormClientState.tick(
+                        Minecraft.getInstance().player.getX(), Minecraft.getInstance().player.getZ());
+            }
+            com.vincenthuto.hemomancy.client.render.world.cortical.CorticalStormLightning.tick(Minecraft.getInstance());
+            com.vincenthuto.hemomancy.client.render.world.smog.IchorSmogRenderer.tick(Minecraft.getInstance());
             com.vincenthuto.hemomancy.client.render.world.rite.escalation.RiteBloodRain.tick(Minecraft.getInstance());
         }
         com.vincenthuto.hemomancy.client.sound.RiteSoundBed.tick(Minecraft.getInstance());
@@ -71,6 +78,7 @@ public final class ClientTickEvents {
         }
         EndgameBossMusicHandler.tick();
         ArmatureCameraEvents.handleArmatureCameraFallback();
+        SamplingMountClientInput.tick(Minecraft.getInstance());
         ClientInputEvents.handleCommonClientTickInput();
     }
 }

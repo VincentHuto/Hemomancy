@@ -100,7 +100,7 @@ public final class LivingLandRenderer {
 			if (centre.subtract(root).dot(Vec3.atLowerCornerOf(face.getNormal())) > 0.0D) path.add(centre.subtract(camera));
 		}
 		if (path.size() >= 2) {
-			OutpouringBrushes.ribbonPath(poseStack, OutpouringBrushes.flow(OutpouringBrushes.Mat.ANIMUS), path, CORD_WIDTH * 1.4D,
+			OutpouringBrushes.ribbonPath(poseStack, OutpouringBrushes.flow(OutpouringBrushes.Mat.PLAIN), path, CORD_WIDTH * 1.4D,
 					CORD_WIDTH, OutpouringBrushes.RIBBON, seed, 0xFFFFFF, 1.0F);
 			for (int i = 1; i < path.size(); i++) {
 				OutpouringBrushes.sinew(poseStack, path.get(i - 1), path.get(i), CORD_WIDTH * 0.6D, 0.06D, time, seed + i,
@@ -110,7 +110,7 @@ public final class LivingLandRenderer {
 		Vec3 normal = Vec3.atLowerCornerOf(face.getNormal());
 		Vec3 right = Math.abs(normal.y) > 0.5D ? new Vec3(1.0D, 0.0D, 0.0D) : normal.cross(new Vec3(0.0D, 1.0D, 0.0D)).normalize();
 		Vec3 up = normal.cross(right).normalize();
-		OutpouringBrushes.card(poseStack, OutpouringBrushes.flow(OutpouringBrushes.Mat.ANIMUS),
+		OutpouringBrushes.card(poseStack, OutpouringBrushes.flow(OutpouringBrushes.Mat.PLAIN),
 				root.add(normal.scale(0.02D)).subtract(camera), right, up, POOL_SIZE, POOL_SIZE, OutpouringBrushes.POOL, seed,
 				0xFFFFFF, 0.6F);
 	}

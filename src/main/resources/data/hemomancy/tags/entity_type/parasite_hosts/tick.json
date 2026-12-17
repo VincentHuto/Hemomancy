@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "hemomancy:hollowhind",
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:goat",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:llama",
+    "minecraft:pig"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "hemomancy:whalesong_scrimshaw"
+    },
+    "title": {
+      "translate": "advancements.hemomancy.long_dive_complete.title"
+    },
+    "description": {
+      "translate": "advancements.hemomancy.long_dive_complete.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "hemomancy:hemomancy/degree_3_initiate",
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

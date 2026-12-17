@@ -279,8 +279,8 @@ public final class HemoJourneyController {
 			case BODY_ANSWERS_BRIEFING -> "Speak to the marked Alchemist and accept The Body Answers, then run journey harbinger next.";
 			case BODY_ANSWERS_TINCTURE -> "The supplied ingredients are already loaded into the heated Ghastly Alembic. Wait for the tincture, take it from the output slot, and drink it.";
 			case RED_TAXONOMY -> "Four distinct Red Taxonomy samples are in your hotbar. Hold each one in turn, speak to the marked Alchemist, and submit it.";
-			case LIVING_BESTIARY_RECORD -> "Use the empty Specimen Jar on the marked Crimson Doe, keep the filled jar in hand, then ask the marked Alchemist to record it without surrendering it.";
-			case LIVING_BESTIARY_SURRENDER -> "Keep the recorded Crimson Doe jar in hand and ask the same Alchemist to surrender it for study.";
+			case LIVING_BESTIARY_RECORD -> "Use the empty Specimen Jar on the marked Hollowhind, keep the filled jar in hand, then ask the marked Alchemist to record it without surrendering it.";
+			case LIVING_BESTIARY_SURRENDER -> "Keep the recorded Hollowhind jar in hand and ask the same Alchemist to surrender it for study.";
 			case HYPHAE_DISCOVERED -> "Walk over the supplied Fungal Spine and pick it up to unlock the Hyphae Liber entry.";
 			case ARTIFICER_WORN_VOW_BRIEFING -> "Speak to the marked Artificer and accept The Worn Vow.";
 			case ARTIFICER_ARMATURE_PLACED -> "Place the supplied Hematic Armature at the fixture center, then run journey harbinger next.";

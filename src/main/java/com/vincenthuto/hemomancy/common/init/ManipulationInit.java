@@ -434,6 +434,18 @@ public class ManipulationInit {
 					.setKeyPress(KeyPress.WEAPON_FORM)
 					.setDrudgeAction(DrudgeAction.DRUDGE_UNSUPPORTED, Component.translatable("manipulation.hemomancy.drudge_unsupported")));
 
+	/**
+	 * The Living Harpoon (2026-12-10): the Whalesong Scrimshaw's form, flicked out under any Cradle Temper or none. A
+	 * form nobody learns ({@code LivingStaffWeaponFormRules.isFittingForm}): no memory item, Loom recipe, tree node or
+	 * Liber line, and no memory surface lists it. Its registered Temper is only a placeholder: the harpoon is a plain
+	 * weapon, so the flick burns no Temper and its hits carry none (the owner, 2026-12-11).
+	 */
+	public static final DeferredHolder<BloodManipulation, BloodManipulation> conjure_harpoon = MANIPS.register("conjure_harpoon",
+			() -> new StaffWeaponFormManip("conjure_harpoon", ItemInit.living_harpoon, 0, 0,
+					EnumManipulationRank.MEDIOCRITAS, EnumBloodTemper.ANIMUS, EnumVeinSections.ARMS)
+					.setKeyPress(KeyPress.WEAPON_FORM)
+					.setDrudgeAction(DrudgeAction.DRUDGE_UNSUPPORTED, Component.translatable("manipulation.hemomancy.drudge_unsupported")));
+
 	public static final DeferredHolder<BloodManipulation, BloodManipulation> conjure_claws = MANIPS.register("conjure_claws",
 			() -> new StaffWeaponFormManip("conjure_claws", ItemInit.living_baghnakh, 0, 0,
 					EnumManipulationRank.MEDIOCRITAS, EnumBloodTemper.TENEBRIS, EnumVeinSections.ARMS)

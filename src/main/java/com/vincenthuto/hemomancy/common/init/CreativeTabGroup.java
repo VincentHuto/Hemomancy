@@ -26,7 +26,7 @@ public enum CreativeTabGroup {
 			"harbinger_lodestone", "heart_pattern", "veins_pattern")),
 	BLOOD_TOOLS(List.of(
 			"blood_absorption", "blood_projection", "living_syringe", "bloody_vial", "cleansing_hemolymph", "vial_rack",
-			"bloody_flask", "bloody_jug", "blood_gourd_white", "blood_gourd_red", "blood_gourd_black","curved_horn",
+			"bloody_flask", "bloody_jug", "vellum_transfusion_sac", "engorged_tick", "titration_cannula", "blood_gourd_white", "blood_gourd_red", "blood_gourd_black","curved_horn",
 			"hematic_microscope", "scrying_dish", "hematic_suture_needle", "vascular_poultice", "vitality_chalice", "vascular_status_gauge",
 			"sanguine_conduit", "charm_of_vascularium", "crasis_lens", "crasis_gauge", "unsigned_ancestral_ledger",
 			"terrestrial_speculum", "mind_spike", "listening_scar", "ahaematic_colloid", "wax_cylinder",
@@ -37,12 +37,12 @@ public enum CreativeTabGroup {
 			"sanguine_athanor_kit", "somatic_loom", "ganglionic_harness", "cortical_crown", "mnemonic_reliquary", "staff_cradle",
 			"clairaudiograph", "antecedent_vessel", "mason_effigy", "iron_brazier", "vacant_effigy",
 			"sanguine_condenser", "clotting_lattice", "druse_heart", "scarlet_vanity", "morphling_incubator", "morphling_cradle", "sanguine_vigil",
-			"specimen_jar", "specimen_vat", "enzymatic_scriptorium", "rubricators_quill", "palimpsest_burin", "resonant_forge",
+			"specimen_jar", "specimen_vat", "mosquito_roost", "mosquito_brood", "sampling_saddle", "enzymatic_scriptorium", "rubricators_quill", "palimpsest_burin", "resonant_forge",
 			"precision_governor_kit", "master_cam_kit", "hematic_armature", "vicars_consecration_kit",
 			"monolithic_cornerstone", "consecrated_bloodwell", "cardinal_focus", "covenant_throne",
 			"sanguine_monolith", "scrying_podium", "mycelial_crucible", "mycelial_lantern", "fungal_podium",
 			"fungal_implantation_pylon", "dendritic_distributor", "mortal_display", "earthen_vein", "hematic_stake",
-			"somnolent_seat", "harbinger_escritoire", "dictation_table", "humoral_barometer", "mnemonic_candle",
+			"somnolent_seat", "transfusion_chair", "harbinger_escritoire", "dictation_table", "humoral_barometer", "mnemonic_candle",
 			"hematic_suture_node", "blood_echo_inscription", "rite_fragment_inscription")),
 	MEMORIES(List.of(
 			"hematic_memory", "faded_memory", "bound_mnemonic_remnant", "crude_memory_blood_shot",
@@ -67,9 +67,9 @@ public enum CreativeTabGroup {
 			MorphlingStrains.itemPaths().stream()).toList()),
 	ARSENAL(List.of(
 			"living_staff", "worn_vow_fitting", "barbed_fitting", "chitinite_fitting", "prismatic_fitting",
-			"crimson_vestment_fitting", "monolithic_frame_fitting", "assumed_limb_fitting", "living_weapon_graft",
-			"living_blade", "living_axe", "living_spear", "living_baghnakh", "living_crossbow", "living_torch",
-			"living_flail", "hematic_iron_knapper", "vivianite_scalpel", "hematic_iron_sword", "barbed_blade",
+			"crimson_vestment_fitting", "monolithic_frame_fitting", "assumed_limb_fitting", "whalesong_scrimshaw",
+			"living_weapon_graft", "living_blade", "living_axe", "living_spear", "living_baghnakh", "living_crossbow",
+			"living_torch", "living_flail", "living_harpoon", "hematic_iron_knapper", "vivianite_scalpel", "hematic_iron_sword", "barbed_blade",
 			"barbed_shield", "chitinite_mace", "chitinite_shield", "chitinite_arm_banner", "sanguis_lancea",
 			"annettas_sanguis_lancea")),
 	ARMOR(List.of(
@@ -88,11 +88,11 @@ public enum CreativeTabGroup {
 	DROPS(List.of(
 			"swollen_leech", "dried_leech", "serpent_scale", "chitinous_husk", "fervent_husk", "toxicognath",
 			"fargone_proboscis", "telson",  "venous_pinion", "spore_sac", "queens_physogastrism",
-			"barbed_splinter", "ganglion_cluster", "naeglerophaeon_ganglion")),
+			"barbed_splinter", "ganglion_cluster", "naeglerophaeon_ganglion", "hollow_hide")),
 	MATERIALS(List.of(
 			"sanguine_formation", "sanguine_blob", "blood_crystal_shard", "sanguine_quintessence", "hematic_iron_scrap",
 			"hematic_iron_powder", "vivianite_cluster", "adipocere", "blood_rock", "blood_stained_stone", "bleeding_bulb",
-			"dried_gourd", "scale_grip")),
+			"dried_gourd", "scale_grip", "insatiate_vellum")),
 	FOOD(List.of(
 			"gourd_seeds", "gourd_slice", "gourd_stew", "raw_venison", "cooked_venison", "tainted_meat", "tainted_harvest",
 			"glowroot", "emberpod")),
@@ -116,7 +116,7 @@ public enum CreativeTabGroup {
 	/** Spawn eggs; they always close the section, in this order. */
 	CREATURES(List.of(
 			"spawn_egg_leech", "spawn_egg_chitinite", "spawn_egg_fervent_chitinite", "spawn_egg_hemolymphopoda",
-			"spawn_egg_hematic_burrower", "spawn_egg_crimson_doe", "spawn_egg_sanguine_ram",
+			"spawn_egg_hematic_burrower", "spawn_egg_hollowhind", "spawn_egg_sanguine_ram",
 			"spawn_egg_venous_strider", "spawn_egg_peacock_spider",
 			"spawn_egg_scarlet_serpent", "spawn_egg_desiccant", "spawn_egg_venom_rib_centipede",
 			"spawn_egg_luminal_cicada", "spawn_egg_lantern_tick", "spawn_egg_tooth_pecks",

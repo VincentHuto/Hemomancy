@@ -36,7 +36,8 @@ import java.util.UUID;
 /**
  * The flick (weapon forms in the moveset, 2026-11-28): G with the Living Staff in hand, in either grip, flicks out the
  * weapon form of the Temper set at the Staff Cradle, once that form is learned; G with the form out flicks back to the
- * Staff in the weapon grip. A flick out costs {@link FormFlickRules#price} blood and one Temper of the form's school
+ * Staff in the weapon grip. A fitting that overrides the form (the Whalesong Scrimshaw's Living Harpoon, 2026-12-10)
+ * is asked first: its form comes out with any Temper or none. A flick out costs {@link FormFlickRules#price} blood and one Temper of the form's school
  * under the shared dry rule; flicking back is free; two flicks are {@link FormFlickRules#LOCKOUT_TICKS} apart.
  * {@code FormFlickPacket} decodes, guards and paces the press and calls {@link #press}.
  *
@@ -52,11 +53,22 @@ public final class FormFlick {
 	private FormFlick() {
 	}
 
-	/** The form G would flick out for {@code player} now: the Cradle Temper's, learned or not; null for none. */
+	/**
+	 * The form G would flick out for {@code player} now: the one the held Staff's fitting gives, else the Cradle Temper's,
+	 * learned or not; null for none.
+	 */
 	@Nullable
 	public static BloodManipulation formFor(Player player) {
+		String override = override(player);
+		if (override != null) return ManipulationInit.getByName(override);
 		return FormFlickRules.formFor(Moveset.cradleTemper(player).orElse(null))
 				.map(form -> ManipulationInit.getByName(form.manipulation())).orElse(null);
+	}
+
+	/** The form the fitting on the Staff (or the form) in the main hand gives in place of the Cradle Temper's; else null. */
+	@Nullable
+	public static String override(Player player) {
+		return player == null ? null : LivingStaffFittingHelper.formOverride(player.getMainHandItem());
 	}
 
 	/** What G would do now, decided from this side's own state. */
@@ -67,7 +79,7 @@ public final class FormFlick {
 		EnumBloodTemper temper = Moveset.cradleTemper(player).orElse(null);
 		BloodManipulation form = formFor(player);
 		return FormFlickRules.decide(Moveset.focused(player), Moveset.formOut(player), planted, seated,
-				sinceLast(player), temper, form != null && Moveset.knows(player, form));
+				sinceLast(player), temper, form != null && Moveset.knows(player, form), override(player));
 	}
 
 	/**
@@ -124,8 +136,10 @@ public final class FormFlick {
 		BloodManipulation form = ManipulationInit.getByName(formName);
 		if (form == null) return false;
 		IBloodVolume volume = HemoCapabilityAccess.getBloodVolume(player);
-		TemperCharge.Charge temper = form.getTend() == null ? null
-				: TemperCharge.plan(player, form.getTend(), TemperRules.Kind.CAST, FormFlickRules.FLICK_TEMPER);
+		// A fitting's form is a plain weapon and burns no Temper (the owner, 2026-12-11); its blood price is the same.
+		EnumBloodTemper school = LivingStaffWeaponFormRules.isFittingForm(formName) ? null : form.getTend();
+		TemperCharge.Charge temper = school == null ? null
+				: TemperCharge.plan(player, school, TemperRules.Kind.CAST, FormFlickRules.FLICK_TEMPER);
 		double cost = price(player) * (temper == null ? 1.0D : temper.costMultiplier());
 		if (volume.getBloodVolume() < cost) {
 			player.displayClientMessage(Component.translatable(

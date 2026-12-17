@@ -110,6 +110,12 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.will.get(), WillRenderer::new);
         event.registerEntityRenderer(EntityInit.will_anchor.get(), WillAnchorRenderer::new);
         event.registerEntityRenderer(EntityInit.arbor_of_will.get(), ArborOfWillRenderer::new);
+        event.registerEntityRenderer(EntityInit.flea.get(),
+                context -> new com.vincenthuto.hemomancy.client.render.entity.mob.animal.SamplingMountRenderer(context, false));
+        event.registerEntityRenderer(EntityInit.riding_flea.get(),
+                context -> new com.vincenthuto.hemomancy.client.render.entity.mob.animal.SamplingMountRenderer(context, false));
+        event.registerEntityRenderer(EntityInit.riding_leech.get(),
+                context -> new com.vincenthuto.hemomancy.client.render.entity.mob.animal.SamplingMountRenderer(context, true));
         event.registerEntityRenderer(EntityInit.leech.get(), LeechRenderer::new);
         event.registerEntityRenderer(EntityInit.bloodlicker.get(), BloodlickerRenderer::new);
         event.registerEntityRenderer(EntityInit.unsettled_ichor.get(), UnsettledIchorRenderer::new);
@@ -199,11 +205,15 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.vampire_squid.get(), com.vincenthuto.hemomancy.client.render.entity.mob.aquatic.VampireSquidRenderer::new);
         event.registerEntityRenderer(EntityInit.hemolymphopoda.get(), HemolymphopodaRenderer::new);
         event.registerEntityRenderer(EntityInit.lantern_tick.get(), LanternTickRenderer::new);
+        event.registerEntityRenderer(EntityInit.ordinary_tick.get(), LanternTickRenderer::new);
         event.registerEntityRenderer(EntityInit.erythromycelium_eruptus.get(), ErythromyceliumEruptusRenderer::new);
         event.registerEntityRenderer(EntityInit.morphling_polyp.get(), MorphlingPolypRenderer::new);
         event.registerEntityRenderer(EntityInit.flying_charm.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(EntityInit.hemolytic_vial_projectile.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(EntityInit.sanguis_lancea.get(), SanguisLanceaRenderer::new);
+        // The Living Harpoon's thrown head; its chain is drawn by HarpoonChainRenderer from the world dispatcher.
+        event.registerEntityRenderer(EntityInit.harpoon_head.get(),
+                com.vincenthuto.hemomancy.client.render.entity.projectile.HarpoonHeadRenderer::new);
         event.registerEntityRenderer(EntityInit.unstained_zealot.get(), UnstainedZealotRenderer::new);
         event.registerEntityRenderer(EntityInit.unstained_guardian.get(), UnstainedGuardianRenderer::new);
         event.registerEntityRenderer(EntityInit.unstained_acolyte.get(), UnstainedAcolyteRenderer::new);
@@ -308,7 +318,7 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.spectral_companion.get(), PaleIntercessionRenderer::new);
         event.registerEntityRenderer(EntityInit.phantasmal_echo.get(), PhantasmalEchoRenderer::new);
         event.registerEntityRenderer(EntityInit.desiccant.get(), DesiccantRenderer::new);
-        event.registerEntityRenderer(EntityInit.crimson_doe.get(), CrimsonDoeRenderer::new);
+        event.registerEntityRenderer(EntityInit.hollowhind.get(), HollowhindRenderer::new);
         event.registerEntityRenderer(EntityInit.sanguine_ram.get(), SanguineRamRenderer::new);
         event.registerEntityRenderer(EntityInit.verdigris_moth.get(), VerdigrisMothRenderer::new);
         event.registerEntityRenderer(EntityInit.choir_keeper.get(), ChoirKeeperRenderer::new);
@@ -320,6 +330,8 @@ public final class EntityRendererRegistrar {
         event.registerEntityRenderer(EntityInit.venous_strider.get(), VenousStriderRenderer::new);
         event.registerEntityRenderer(EntityInit.venom_rib_centipede.get(), VenomRibCentipedeRenderer::new);
         event.registerEntityRenderer(EntityInit.covenant_throne_seat.get(), CovenantThroneSeatRenderer::new);
+        event.registerEntityRenderer(EntityInit.transfusion_seat.get(),
+                com.vincenthuto.hemomancy.client.render.entity.misc.TransfusionSeatRenderer::new);
         event.registerEntityRenderer(EntityInit.hematic_armature_restraint.get(), ArmatureRestraintRenderer::new);
 
     }
@@ -374,6 +386,8 @@ public final class EntityRendererRegistrar {
                 SomaticLoomRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.earthen_vein.get(), EarthenVeinRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.mnemonic_reliquary.get(), MnemonicReliquaryRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityInit.transfusion_chair.get(),
+                com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.TransfusionChairRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.staff_cradle.get(),
                 com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.StaffCradleRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityInit.antecedent_vessel.get(), com.vincenthuto.hemomancy.client.render.tile.harbinger.functional.AntecedentVesselRenderer::new);

@@ -6,6 +6,7 @@ import com.vincenthuto.hemomancy.client.model.entity.boss.annetta.StainedPrieste
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.AnnettaKnowlesEntity;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.LatentAnnettaInfectionEntity;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.LatentCombatRules;
+import com.vincenthuto.hemomancy.common.entity.boss.annetta.PriestessCombatRules;
 import com.vincenthuto.hemomancy.common.entity.boss.annetta.StainedPriestessEntity;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.init.ItemInit;
@@ -75,6 +76,7 @@ public final class AnnettaClientReview {
             new Scene("cowering", 3.4, 0.9, 0.35), new Scene("phase_one_fresh", 3.6, 1.0, 0.55),
             new Scene("purged_resolved", 3.6, 1.0, -0.35),
             new Scene("priestess_spread", 13.0, 1.6, 0.25), new Scene("priestess_head", 2.4, 0.2, 0.35, 1.25, new int[]{50}, 60),
+            new Scene("priestess_wings", 9.0, 1.0, 0.35, 0.0, new int[]{14, 28, 44, 60, 70, 83, 98}, 110),
             new Scene("latent_front", 10.0, 2.5, 0.3),
             new Scene("latent_close", 6.5, 1.2, 0.75, 0.6, new int[]{30, 52}, 60),
             // A burst of frames two ticks apart, stitched into a clip to judge how the idle moves.
@@ -359,6 +361,16 @@ public final class AnnettaClientReview {
             setData(latent, "DATA_EMERGE_TICK", Math.min(LatentCombatRules.EMERGE_END, LatentCombatRules.EMERGE_HIDDEN - 10 + tick));
             return;
         }
+        if (actor instanceof StainedPriestessEntity priestess && scene.name().equals("priestess_wings")) {
+            PriestessCombatRules.Mode mode = tick < 32 ? PriestessCombatRules.Mode.LANDED
+                    : tick < 57 ? PriestessCombatRules.Mode.SHIELD : PriestessCombatRules.Mode.WIND_BLAST;
+            if (priestess.getMode() != mode) {
+                invoke(priestess, "setMode", new Class<?>[]{PriestessCombatRules.Mode.class}, mode);
+            }
+            setData(priestess, "DATA_MODE_TICK", tick < 32 ? tick : tick < 57 ? tick - 32 : tick - 57);
+            setData(priestess, "DATA_WING", PriestessCombatRules.wing(mode, tick < 32).ordinal());
+            return;
+        }
         if (actor instanceof StainedPriestessEntity priestess && scene.name().equals("priestess_guard")) {
             // Grounded in guard, held still.
             invoke(priestess, "setMode", new Class<?>[]{com.vincenthuto.hemomancy.common.entity.boss.annetta.PriestessCombatRules.Mode.class},
@@ -402,11 +414,11 @@ public final class AnnettaClientReview {
     }
 
     @SuppressWarnings("unchecked")
-    private static void setData(LatentAnnettaInfectionEntity latent, String accessor, int value) {
+    private static void setData(Entity entity, String accessor, int value) {
         try {
-            Field field = LatentAnnettaInfectionEntity.class.getDeclaredField(accessor);
+            Field field = entity.getClass().getDeclaredField(accessor);
             field.setAccessible(true);
-            latent.getEntityData().set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) field.get(null), value);
+            entity.getEntityData().set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) field.get(null), value);
         } catch (ReflectiveOperationException exception) {
             throw new IllegalStateException("Review data " + accessor + " unavailable", exception);
         }

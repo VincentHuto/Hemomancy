@@ -142,6 +142,10 @@ public class LanternTickModel extends EntityModel<LanternTickEntity> {
 	public void setupAnim(LanternTickEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks,
 			float netHeadYaw, float headPitch) {
 		resetPose();
+		float fill = entity.tankFill();
+		abdomen.xScale = 1 + fill * 0.45F;
+		abdomen.yScale = 1 + fill * 0.85F;
+		abdomen.zScale = 1 + fill * 0.65F;
 		switch (entity.getLanternTickAnimationState()) {
 			case LanternTickEntity.ANIMATION_STALKING -> {
 				applyWalkCycle(limbSwing, limbSwingAmount);

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "B",
+    "V"
+  ],
+  "key": {
+    "I": {
+      "item": "hemomancy:hematic_iron_scrap"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "V": {
+      "item": "hemomancy:insatiate_vellum"
+    }
+  },
+  "result": {
+    "id": "hemomancy:titration_cannula"
+  }
+}

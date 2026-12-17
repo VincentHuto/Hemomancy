@@ -110,6 +110,16 @@ public interface ClientBridge {
 	default void predictWeaponArtHeavy(Player player, int heldTicks) {
 	}
 
+	/** A Living Harpoon head joined ({@code live}) or left a client level: the client's set of live heads follows it. */
+	default void harpoonHeadSeen(com.vincenthuto.hemomancy.common.entity.projectile.HarpoonHeadEntity head, boolean live) {
+	}
+
+	/** {@code owner}'s Living Harpoon head from the client's set of live heads, or null. */
+	@Nullable
+	default com.vincenthuto.hemomancy.common.entity.projectile.HarpoonHeadEntity harpoonHeadOf(Player owner) {
+		return null;
+	}
+
 	/** Whether a client-side player is mid-crossing through a Lidless Door, from the last state sync. */
 	default boolean isCrossingLidlessDoor(Player player) {
 		return false;

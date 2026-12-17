@@ -17,6 +17,9 @@ uniform float HazeHead;  // head yaw in radians, within half a turn of the body'
 uniform vec4 HazeTilt;   // the body's tilt off upright: a level axis (world xyz) and the angle in radians
 uniform vec2 HazeFlow;   // distance flowed in heights, and how far the tail streams (0 hovering, 1 at full speed)
 uniform vec4 ColorModulator;
+uniform sampler2D Sampler0;
+uniform mat4 ProjMat;
+uniform vec2 ScreenSize;
 
 in vec3 localPos;
 
@@ -41,6 +44,16 @@ const float EXTINCTION = 16.0;
 const float SOOT_EXTINCTION = 7.0;
 
 #moj_import <hemomancy:noise/haze_noise.glsl>
+
+// How far (blocks) the scene stands along this pixel's ray, from the copy of the scene's depth: the march stops there,
+// so a block standing in the box hides the smoke behind it even where the box is drawn without a depth test.
+float sceneDistance() {
+    vec2 uv = gl_FragCoord.xy / ScreenSize;
+    float depth = texture(Sampler0, uv).r;
+    if (depth >= 1.0) return 1.0e6;
+    vec4 view = inverse(ProjMat) * vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    return length(view.xyz / view.w);
+}
 
 // Smooth minimum, so the head flows into the shoulders without a seam.
 float softMin(float a, float b, float k) {
@@ -212,6 +225,8 @@ void main() {
     // Outside the box only the near faces start rays, so each pixel is marched once; inside it, the far faces do.
     if (inside == gl_FrontFacing) discard;
     tNear = max(tNear, 0.0);
+    float sceneT = sceneDistance();
+    tFar = min(tFar, sceneT);
     if (tFar <= tNear) discard;
 
     // The eyes: where the ray first meets the head sphere, on its forward-facing surface.
@@ -270,6 +285,11 @@ void main() {
         }
     }
 
+    // Eyes behind a block standing in the box stay hidden.
+    if (eyeT > sceneT) {
+        eyeCover = 0.0;
+        eyeSpill = 0.0;
+    }
     float stepLen = STEP_HEIGHT * height;
     float jitter = hash13(vec3(gl_FragCoord.xy, fract(HemoTime * 0.13) * 97.0));
     vec3 light = normalize(vec3(0.3, 1.0, 0.25));

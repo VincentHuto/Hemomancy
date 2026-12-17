@@ -153,7 +153,8 @@ public final class DialogueRouteCharacterisationGameTests {
 				HarbingerMnemonistDialogueTrees.EVENT_GUIDED_CHAMBER, HarbingerMnemonistDialogueTrees.EVENT_CIRCUS_WAYBILL,
 				HarbingerMnemonistDialogueTrees.EVENT_RELIQUARY_TAUGHT, HarbingerMnemonistDialogueTrees.EVENT_ANCHORITE_COUNSEL,
 				HarbingerMnemonistDialogueTrees.EVENT_WOVEN_VESSEL_TURN_IN, HarbingerMnemonistDialogueTrees.EVENT_BLANK_MEMORY_RECIPE,
-				HarbingerMnemonistDialogueTrees.EVENT_SCRIPTORIUM_LESSON, "recruit_harbinger", "expel_harbinger");
+				HarbingerMnemonistDialogueTrees.EVENT_SCRIPTORIUM_LESSON, WhaleSongDialogue.MNEMONIST_TITHE,
+				"recruit_harbinger", "expel_harbinger");
 		add(routes, Speaker.ALCHEMIST, VagrantMindInquiryDialogue.BIOLOGY_REPORT, DeepDarkCommissionDialogue.REPORT,
 				DeepDarkCommissionDialogue.BEARING, PhlegethonticCommissionDialogue.REPORT,
 				PhlegethonticCommissionDialogue.BEARING, MorphlingHandlingDialogue.INSPECT,
@@ -165,7 +166,8 @@ public final class DialogueRouteCharacterisationGameTests {
 				HarbingerArtificerDialogueTrees.EVENT_CLAIM_THREE_ANSWERS_REWARD,
 				HarbingerArtificerDialogueTrees.EVENT_CLAIM_CRIMSON_VESTMENT_REWARD);
 		add(routes, Speaker.VOYAGER, VoyagerIntroductionDialogue.OBSERVE, CourtDiscoveryDialogue.VOYAGER_LEARN,
-				CourtDiscoveryDialogue.VOYAGER_LETTER, CourtDiscoveryDialogue.VOYAGER_CHART);
+				CourtDiscoveryDialogue.VOYAGER_LETTER, CourtDiscoveryDialogue.VOYAGER_CHART,
+				WhaleSongDialogue.VOYAGER_ACCEPT, WhaleSongDialogue.VOYAGER_HAND_IN);
 		add(routes, Speaker.ALCHEMIST, CourtDiscoveryDialogue.ALCHEMIST_LEAD, CourtDiscoveryDialogue.ALCHEMIST_LETTER);
 		add(routes, Speaker.VICAR, CourtDiscoveryDialogue.VICAR_LETTER);
 		add(routes, Speaker.VICAR, VoyagerIntroductionDialogue.REPORT, VoyagerIntroductionDialogue.BEARING,

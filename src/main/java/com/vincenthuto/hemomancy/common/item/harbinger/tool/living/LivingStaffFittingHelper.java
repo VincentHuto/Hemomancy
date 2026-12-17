@@ -11,11 +11,18 @@ import com.vincenthuto.hemomancy.common.rite.ActiveCardinalRite;
 import com.vincenthuto.hemomancy.common.rite.CardinalRiteSavedData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+
+import javax.annotation.Nullable;
 
 import java.util.List;
 
@@ -23,7 +30,8 @@ import java.util.List;
  * The Living Staff's fitting (the Staff Cradle, 2026-11-27): one Living Staff Fitting seated on the Staff's head, stored
  * on the Staff itself as the {@code hemomancy:staff_fitting} component. The Staff's model reads it from the stack, so
  * the look travels with the Staff through its weapon forms (which keep the Staff inside them), a rite's Focus and the
- * conjured Staff; a dispelled Staff leaves it with the player for the next conjure. A fitting stays cosmetic: nothing else reads it.
+ * conjured Staff; a dispelled Staff leaves it with the player for the next conjure. A fitting may declare one
+ * {@link FittingBonus} (the Whalesong Scrimshaw's form override, {@link #formOverride}); the rest change only the look.
  */
 public final class LivingStaffFittingHelper {
 	public static final int WORN_VOW_VISUAL = 9;
@@ -33,6 +41,7 @@ public final class LivingStaffFittingHelper {
 	public static final int CRIMSON_VESTMENT_VISUAL = 13;
 	public static final int MONOLITHIC_FRAME_VISUAL = 14;
 	public static final int ASSUMED_LIMB_VISUAL = 15;
+	public static final int WHALESONG_VISUAL = 16;
 
 	/**
 	 * The Scarlet Vanity's equipment index that held the fitting before the Cradle took it. Nothing goes in it now; a
@@ -53,6 +62,9 @@ public final class LivingStaffFittingHelper {
 			(player, left) -> HemoCapabilityAccess.getEquipment(player).setStackInSlot(OLD_VANITY_SLOT,
 					left.isEmpty() ? ItemStack.EMPTY : left.get(0).copy()));
 
+	/** The fitting component's id as it is saved inside a stored Staff. */
+	private static final String FITTING_COMPONENT_ID = "hemomancy:staff_fitting";
+
 	private LivingStaffFittingHelper() {
 	}
 
@@ -60,6 +72,36 @@ public final class LivingStaffFittingHelper {
 	public static int staffVisualFor(ItemStack staff) {
 		Item fitting = fittingItem(staff);
 		return fitting instanceof LivingStaffFittingItem fitted ? fitted.getStaffVisualId() : 0;
+	}
+
+	/**
+	 * The weapon form the fitting seated on {@code staffOrForm} makes G flick, or null when it declares no override. A
+	 * weapon form is read through to the Staff stored inside it, so a form out still answers for the Staff it came from.
+	 */
+	@Nullable
+	public static String formOverride(ItemStack staffOrForm) {
+		Item fitting = LivingStaffWeaponFormHelper.isTransformedStaffWeapon(staffOrForm)
+				? storedStaffFitting(staffOrForm) : fittingItem(staffOrForm);
+		if (fitting instanceof LivingStaffFittingItem fitted
+				&& fitted.bonus().orElse(null) instanceof FittingBonus.FormOverride override) {
+			return override.form();
+		}
+		return null;
+	}
+
+	/** The fitting on the Staff saved inside weapon form {@code form}, read from its saved components; else the form's own. */
+	@Nullable
+	private static Item storedStaffFitting(ItemStack form) {
+		CustomData data = form.get(DataComponents.CUSTOM_DATA);
+		if (data != null) {
+			CompoundTag staff = data.copyTag().getCompound(LivingStaffWeaponFormHelper.STORED_STAFF_KEY);
+			if (!staff.isEmpty()) {
+				String id = staff.getCompound("components").getString(FITTING_COMPONENT_ID);
+				ResourceLocation key = id.isEmpty() ? null : ResourceLocation.tryParse(id);
+				return key == null ? null : BuiltInRegistries.ITEM.getOptional(key).orElse(null);
+			}
+		}
+		return fittingItem(form);
 	}
 
 	/** Whether {@code stack} is a fitting the Cradle can seat. */

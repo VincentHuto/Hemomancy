@@ -6,6 +6,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.
 import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.mission.alchemist.BloodResearch;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
 import com.vincenthuto.hemomancy.common.tile.BloodDrawRights;
@@ -337,7 +338,8 @@ public final class SpecimenBrood {
 
 	/**
 	 * A young of {@code type}, made fresh and never added to the level: no spawn finalising (no jockeys, gear or group),
-	 * a baby where the kind has one, carrying a parent's inherited school by {@link BroodRules#inherits}.
+	 * a baby where the kind has one, carrying a parent's inherited school by {@link BroodRules#inherits}, and marked as
+	 * vat-born.
 	 */
 	@Nullable
 	private static Mob young(ServerLevel level, EntityType<?> type, @Nullable EnumBloodTemper bearer,
@@ -350,6 +352,7 @@ public final class SpecimenBrood {
 		if (mob instanceof AgeableMob ageable) ageable.setAge(BroodRules.YOUNG_AGE);
 		EnumBloodTemper school = BroodRules.inherits(bearer, mate, level.random.nextDouble());
 		if (school != null) HemoCapabilityAccess.getAnimalTaint(mob).inherited = school;
+		HemoCapabilityAccess.markVatBorn(mob);
 		return mob;
 	}
 
@@ -364,8 +367,11 @@ public final class SpecimenBrood {
 		level.sendParticles(HemoParticleData.darkGlow(new ParticleColor(90, 12, 20)), centre.x, centre.y, centre.z, 16,
 				0.35D, 0.45D, 0.35D, 0.02D);
 		Vec3 lid = threadAnchor(cradle);
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.BLOOD_SPLASH, lid, lid.add(0.0D, 1.0D, 0.0D), 1.4D, 20, 6);
-		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, centre, centre.add(0.0D, 1.0D, 0.0D), 1.2D, 16);
+		// A brood's birth is plain blood, never Animus (the manipulation looks pass).
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.BLOOD_SPLASH, lid, lid.add(0.0D, 1.0D, 0.0D), 1.4D, 20,
+				PlainBlood.mark(6, true));
+		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, centre, centre.add(0.0D, 1.0D, 0.0D), 1.2D, 16,
+				PlainBlood.mark(1, true));
 		level.playSound(null, pos, SoundEvents.SNIFFER_EGG_HATCH, SoundSource.BLOCKS, 1.0F, 0.7F);
 		level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 0.5F);
 		if (level.getPlayerByUUID(keeper) instanceof ServerPlayer player) {

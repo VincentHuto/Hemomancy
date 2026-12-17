@@ -77,6 +77,7 @@ public final class VesperManipulationCoverage {
 				"conjure_crossbow", "conjure_torch", "conjure_flail", "conjure_sickle", "conjure_staff")) {
 			excluded(conjure, "a weapon form; his own weapons already morph between these");
 		}
+		excluded("conjure_harpoon", "the Whalesong Scrimshaw's form; a Voyager's charm, never his");
 		excluded("blood_absorption", "the player's channel; his wounds and defeat answer it instead");
 		excluded("blood_projection", "fills vessels and stations; no fight effect");
 		castable("crimson_flame_conjuration", FLAMMEUS);

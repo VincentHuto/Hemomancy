@@ -37,7 +37,7 @@ public final class BloodFlowEffects {
             var state=c.state;
             if(state.start==null||Math.min(state.start.distanceToSqr(camera),state.end.distanceToSqr(camera))>128*128)continue;
             boolean living=state.packet.style()==BloodFlowPacket.Style.LIVING;
-            var v=batch.vertices(living?LuxUmbraBatch.Material.ANIMUS:LuxUmbraBatch.Material.MORTEM);
+            var v=batch.vertices(living?LuxUmbraBatch.Material.PLAIN:LuxUmbraBatch.Material.MORTEM);
             float alpha=state.opacity(time);int seed=(int)Math.floorMod(state.packet.key(),113);
             var points=new ArrayList<Vec3>(c.points.size());
             for(int i=0;i<c.points.size();i++)points.add(c.previous.get(i).lerp(c.points.get(i),partial));

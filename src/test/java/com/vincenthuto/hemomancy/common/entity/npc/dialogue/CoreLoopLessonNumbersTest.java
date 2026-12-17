@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.entity.npc.dialogue;
 
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingRules;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TemperRules;
+import com.vincenthuto.hemomancy.common.capability.player.harbinger.temperament.TransfusionRules;
 import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffGrowthRules;
 import com.vincenthuto.hemomancy.common.manipulation.EnumManipulationRank;
 import com.vincenthuto.hemomancy.common.manipulation.ferric.FerricBarrierManip;
@@ -24,8 +25,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class CoreLoopLessonNumbersTest {
 	private static final Map<Double, String> WORDS = Map.ofEntries(
 			Map.entry(0.5D, "half"), Map.entry(1.5D, "half again"), Map.entry(2.0D, "two"),
-			Map.entry(3.5D, "three and a half"), Map.entry(8.0D, "eight"), Map.entry(10.0D, "ten"),
-			Map.entry(12.0D, "twelve"), Map.entry(20.0D, "twenty"), Map.entry(80.0D, "eighty"),
+			Map.entry(3.0D, "three"), Map.entry(3.5D, "three and a half"), Map.entry(5.0D, "five"), Map.entry(7.0D, "seven"),
+			Map.entry(8.0D, "eight"), Map.entry(10.0D, "ten"),
+			Map.entry(12.0D, "twelve"), Map.entry(20.0D, "twenty"), Map.entry(50.0D, "fifty"), Map.entry(80.0D, "eighty"),
 			Map.entry(125.0D, "one hundred and twenty-five"));
 
 	@Test
@@ -55,6 +57,17 @@ class CoreLoopLessonNumbersTest {
 		says(problems, "hemomancy.alchemist.craft.temper.line2", "up to " + word(TemperRules.MAX_CAP));
 		says(problems, "hemomancy.alchemist.craft.temper.fill.line2", word(TemperRules.WILL_PER_TIER) + " for each tier");
 		says(problems, "hemomancy.alchemist.craft.temper.dry.line2", "takes " + word(TemperRules.KEPT_ON_DEATH));
+		// The transfusion (2026-12-10): the share lost, the settling minutes and the smallest day's allowance.
+		says(problems, "hemomancy.alchemist.craft.transfusion.price.line1",
+				word(Math.round((1.0D - TransfusionRules.KEPT) * 10.0D)) + " in ten");
+		says(problems, "hemomancy.alchemist.craft.transfusion.price.line1",
+				word(Math.round(TransfusionRules.KEPT * 10.0D)) + " arrive");
+		says(problems, "hemomancy.alchemist.craft.transfusion.price.line2",
+				word(TransfusionRules.FLAT_ALLOWANCE) + " points a day");
+		says(problems, "hemomancy.alchemist.craft.transfusion.price.line2",
+				word(TransfusionRules.ASSIMILATING_TICKS / 1200.0D) + " quiet minutes");
+		says(problems, "hemomancy.alchemist.craft.transfusion.price.line2", "runs "
+				+ word(TransfusionRules.DRIP_TICKS / 20.0D) + " seconds and " + String.format(Locale.ROOT, "%.0f mL", TransfusionRules.FULL_ML));
 		assertEquals(List.of(), problems);
 	}
 

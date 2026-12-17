@@ -123,8 +123,8 @@ public class StainedPriestessEntity extends Monster {
 
     @Override
     public AABB getBoundingBoxForCulling() {
-        // The wings spread about five blocks either side of the body.
-        return super.getBoundingBoxForCulling().inflate(5.5D, 2.5D, 5.5D);
+        // Include the authored wing tips at full extension and during turns.
+        return super.getBoundingBoxForCulling().inflate(6.25D, 2.5D, 6.25D);
     }
 
     public static AttributeSupplier.Builder setAttributes() {

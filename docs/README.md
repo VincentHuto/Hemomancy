@@ -25,6 +25,7 @@ pointers, not a third reference: a number lives in one place, and a topic doc li
 | The core loop | [CORE_LOOP.md](CORE_LOOP.md) | The 2026-11-09 overhaul: two verbs and Sculptings, strands, living blood, Temper, the menagerie, the ground network, farming and water, the growing Staff, Living Land and cling, the body and the world's answer, and since 2026-11-25 the blood moveset (the Staff's two grips, stage 2: the target decides, and the core-loop rules stage 3 kept); blood on the ground since 2026-12-06 is [GROUND_BLOOD.md](GROUND_BLOOD.md); the play-test script [CORE_LOOP_PLAYTEST.md](CORE_LOOP_PLAYTEST.md) and the Track 11 ledger [CORE_LOOP_TEACHING_LEDGER.md](CORE_LOOP_TEACHING_LEDGER.md) stay live; the track files, the two build logs and the applied `AGENTS.md` patch moved to [archive/tracks/core_loop/](archive/tracks/core_loop/00-README.md) on 2026-11-15 (CQ-14) |
 | Ground blood | [GROUND_BLOOD.md](GROUND_BLOOD.md) | Blood a Harbinger's violence spills as free pools on any surface (stage 1, pools, built 2026-12-06), what reads them, and the sympathetic waking (stage 2, the engine and the Flammeus ladder, built the same day; stage 3, the other seven Tempers' ladders, built
 2026-12-07); it replaced the stain block and the strand kits no memory held |
+| Temperament transfusion | [TRANSFUSION.md](TRANSFUSION.md) | The Transfusion Chair and its Drip Stand, the Titration Cannula, the two donor bags (the Vellum Transfusion Sac and the Engorged Tick), the shift with its daily budget and loss, Assimilating, the Hollowhind and the Hollowhart, Hollow Hide and Insatiate Vellum (stage 1, Degree 3, built 2026-12-10; the vat line and the Exchange Cannula are later stages) |
 | Endgame paths | [ENDGAME_PATHS.md](ENDGAME_PATHS.md) | D8 Apotheos and Silentium, the Fungal Gardens body, the heart-node Fane, possession, gaze and grab, adipocere, Visitation |
 | Saint mausoleums | [SAINT_MAUSOLEUMS.md](SAINT_MAUSOLEUMS.md) | The four complexes, ward, Chapels, ring door, sarcophagus, set pieces, themes, Saint fights and enrage, Recollections |
 | Brined Court | [BRINED_COURT.md](BRINED_COURT.md) | The eight houses, Seats and outposts, Court NPCs, Marimo and Hydra, the Bloom Warden and Kindled Champion, membership and standing |
@@ -43,6 +44,10 @@ pointers, not a third reference: a number lives in one place, and a topic doc li
 | Hematic Succession | [HEMATIC_SUCCESSION_DESIGN_SPEC.md](HEMATIC_SUCCESSION_DESIGN_SPEC.md) | The implementation contract for manifested successor NPCs |
 | Antecedent recordings | [DEEP_DARK_RECORDING_REWRITE.md](DEEP_DARK_RECORDING_REWRITE.md) | The transcript that must match the shipped OGG recordings and captions |
 | Sound | [SOUND.md](SOUND.md) | Sound events, the per-manipulation cast events, the sourcing rules and routine; the credits list [SOUND_CREDITS.md](SOUND_CREDITS.md) |
+
+## Entity art
+
+[Entity model standard](ENTITY_MODEL_STANDARD.md) covers Blockbench models, NPC articulation, textures, animation, visual review and the reusable prompt.
 
 ## Backlog
 
@@ -118,3 +123,5 @@ is authoritative. See its README for the folder map.
   together.
 - Markdown under `docs/` is tracked by git everywhere; only the archive's images, generated output and concept-art
   folders are ignored (`.gitignore`).
+
+- [Specimen husbandry](SPECIMEN_HUSBANDRY.md) covers cultivation, nursery breeding, tick tanks, roost expeditions, and sampling mounts.

@@ -110,6 +110,9 @@ public final class LivingStaffMorphRenderer {
 		if (stack.getItem() instanceof LivingSpearItem) {
 			return LivingSpearItemRenderer.TEXTURE;
 		}
+		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingHarpoonItem) {
+			return LivingHarpoonItemRenderer.TEXTURE;
+		}
 		if (stack.getItem() instanceof LivingTorchItem) {
 			return Hemomancy.rloc("textures/entity/model_living_torch.png");
 		}

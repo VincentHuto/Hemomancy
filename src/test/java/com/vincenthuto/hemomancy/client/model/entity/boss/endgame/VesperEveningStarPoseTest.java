@@ -9,19 +9,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class VesperEveningStarPoseTest {
 	@Test
-	void reParentingKeepsTheRestPoseWhereItWasAuthored() {
-		ModelPart whole = VesperTheEveningStarModel.createBodyLayer().bakeRoot().getChild("whole");
+	void torsoCarriesTheAuthoredNeckAndShoulderPivots() {
+		ModelPart whole = VesperEveningStarMesh.createRoot().getChild("whole");
 		ModelPart body = whole.getChild("body");
-		// The torso has no rest rotation, so each limb's pivot is just the sum of the two offsets: it must land on the
-		// pivot it had when it hung straight from whole.
-		assertPivot(body, body.getChild("head"), -0.0219F, -9.942F, 0.9744F);
-		assertPivot(body, body.getChild("rightArm"), -6.8969F, -3.867F, 0.5994F);
-		assertPivot(body, body.getChild("leftArm"), 6.6031F, -3.867F, 0.5994F);
+		assertPivot(body, body.getChild("head"), 0.0F, -41.5F, 0.0F);
+		assertPivot(body, body.getChild("rightArm"), -7.0F, -40.75F, 0.0F);
+		assertPivot(body, body.getChild("leftArm"), 7.0F, -40.75F, 0.0F);
 	}
 
 	@Test
 	void restingBootsSitOnTheFloor() {
-		ModelPart whole = VesperTheEveningStarModel.createBodyLayer().bakeRoot().getChild("whole");
+		ModelPart whole = VesperEveningStarMesh.createRoot().getChild("whole");
 		float sole = whole.y + whole.getChild("leftLeg").y + VesperEveningStarPose.soleDrop(0.0F, 0.0F, 0.0F);
 		assertEquals(VesperEveningStarPose.FLOOR_Y, sole, 1.0F);
 	}

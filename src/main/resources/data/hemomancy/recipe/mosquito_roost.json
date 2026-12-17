@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    "VJV",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "hemomancy:hematic_iron_scrap"
+    },
+    "V": {
+      "item": "hemomancy:vivianite_glass"
+    },
+    "J": {
+      "item": "hemomancy:specimen_jar"
+    }
+  },
+  "result": {
+    "id": "hemomancy:mosquito_roost",
+    "count": 1
+  }
+}

@@ -1,5 +1,7 @@
 package com.vincenthuto.hemomancy.client.network;
 
+import com.vincenthuto.hemomancy.client.render.entity.mob.WildParasiteVisuals;
+import com.vincenthuto.hemomancy.common.network.menagerie.WildParasiteVisualPacket;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.ClientLiberScreenHooks;
 import com.vincenthuto.hemomancy.client.data.ActiveRiteClientData;
@@ -110,6 +112,7 @@ public final class ClientboundStateHandlers {
 		ClientPayloadHandlers.register(RiteZoneSyncPacket.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(StillArtCooldownPacket.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(PacketSyncVerbPresence.TYPE, ClientboundStateHandlers::handle);
+		ClientPayloadHandlers.register(WildParasiteVisualPacket.TYPE, WildParasiteVisuals::sync);
 		ClientPayloadHandlers.register(PacketSyncStaffGrip.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(PacketSyncCrasisGlance.TYPE, ClientboundStateHandlers::handle);
 		ClientPayloadHandlers.register(VerbRefusalPacket.TYPE, ClientboundStateHandlers::handle);

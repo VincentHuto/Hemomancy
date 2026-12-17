@@ -43,6 +43,8 @@ class LiberPageRegistrationGuardrailTest {
 	private static final Pattern TYPED_NAME = Pattern.compile(
 			"(?<![A-Za-z])([A-Z][A-Za-z']*(?:(?: of| the|:)? [A-Z][A-Za-z']*)*) \\((?:all |both )?(?:QUICK|PASSIVE|CONTINUOUS|CHARGED)");
 	private static final Pattern REGISTERED_MEMORY = Pattern.compile("MANIPS\\.register\\(\"([a-z0-9_]+)\"");
+	/** Registered forms a fitting gives (LivingStaffWeaponFormRules.isFittingForm): never memories, never on a school page. */
+	private static final Set<String> FITTING_FORMS = Set.of("conjure_harpoon");
 	/**
 	 * An mL price on a memory line: inside the memory's type brackets, a rate such as "150 mL per entry", or a plain
 	 * charge such as "costs 150 mL" or "150 mL to cast".
@@ -122,6 +124,8 @@ class LiberPageRegistrationGuardrailTest {
 		}
 		Matcher registered = REGISTERED_MEMORY.matcher(SourceAssertions.readMainJava("common/init/ManipulationInit.java"));
 		while (registered.find()) {
+			// The Whalesong Scrimshaw's form is no memory: the seated charm gives it, so no school page teaches it.
+			if (FITTING_FORMS.contains(registered.group(1))) continue;
 			JsonElement name = lang.get("hemomancy.manipulation." + registered.group(1));
 			if (name == null) problems.add(registered.group(1) + " has no name");
 			else if (!all.toString().contains(name.getAsString())) problems.add(name.getAsString() + " is on no school page");

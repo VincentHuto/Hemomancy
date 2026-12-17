@@ -22,7 +22,7 @@ final class CardinalRitePlantedStaffModelTest {
 	private static final List<String> FITTED_MODELS = List.of(
 			"living_staff_worn_vow", "living_staff_barbed_fitting", "living_staff_chitinite_fitting",
 			"living_staff_prismatic_fitting", "living_staff_crimson_vestment", "living_staff_monolithic_frame",
-			"living_staff_assumed_limb");
+			"living_staff_assumed_limb", "living_staff_whalesong_scrimshaw");
 
 	/**
 	 * Each legacy Morphling head keeps its held model with one contiguous run of fist elements cut out.
@@ -126,7 +126,8 @@ final class CardinalRitePlantedStaffModelTest {
 				"living_staff_prismatic_fitting_planted",
 				"living_staff_crimson_vestment_planted",
 				"living_staff_monolithic_frame_planted",
-				"living_staff_assumed_limb_planted"
+				"living_staff_assumed_limb_planted",
+				"living_staff_whalesong_scrimshaw_planted"
 		};
 
 		for (int visual = 0; visual < expected.length; visual++) {

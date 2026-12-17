@@ -131,6 +131,7 @@ public class ClairaudiographBlockEntity extends HemoBlockEntity implements MenuP
             if(choice == null && program == null) be.stopPlayback();
             else {
                 be.observations.tick(be);
+                WhaleSongPlayback.tick(be);
                 if(be.elapsed()%20==0) be.sendSound(false);
                 if(--be.remaining <= 0) {
                     if(be.loop && (!be.redstoneLoop || power)) {

@@ -459,6 +459,8 @@ Armour is raised at the **Hematic Armature**, worn piece by piece (see the refer
 - **Torch:** channels a seven-block fan of pink and crimson fire with black smoky tips and outward-moving blood cells.
 - **Claws:** with a claw in each hand, clicking or holding attack alternates left and right arm strikes. Each hit draws three separated black Umbral cuts with violet cores, rotated to a fresh random angle.
 
+- **Living Harpoon** (2026-12-10): with the Whalesong Scrimshaw seated on the Staff, G always gives the harpoon, with any Temper or none, and before the Temper's own form is learned. It is a plain weapon: its hits carry no Temper and lay no school state, and flicking it out burns no Temper; it keeps your Temper's guard and movement. Two-handed: a jab, a drive, a gaff hook and a butt sweep. Hold use and release (at least half a second) to throw the head on its chain: 48 blocks in water, 16 on land. A block drags you to it; a creature takes 8 damage and holds the head, and use again hauls it in, unless it is a boss, a player or too heavy, which drags you to it instead (0.9 blocks a tick in water, 0.3 on land). Each block of chain costs 5 mL of blood; if you can't pay, the head comes back. Attack while the head is out reels it home for free. Never strike a Mnemonic Whale with it, even by accident: the harpoon, your Staff and the charm dissolve with no refund, and you are marked with **Mnemonic Drowning** (manipulations cost a tenth more and deal a fifth less) until a Voyager takes a fresh whale-song recording from you or the Mnemonist takes a tithe of 1,500 mL and one Mnemonic Ambergris.
+
 **Sanguis Lancea** and **Annetta's Sanguis Lancea**
 - A thrown and held blood lance; Annetta's comes from her encounter
 

@@ -34,6 +34,14 @@ public final class BloodDrawRights {
 				HemoConfigValues.get(HemoServerConfig.FOREIGN_RESERVOIR_DRAW, false));
 	}
 
+	public static boolean isKeeperOrKin(Player player, @Nullable UUID owner) {
+		if (owner == null) return true;
+		if (owner.equals(player.getUUID())) return true;
+		if (!(player.level() instanceof ServerLevel level)) return false;
+		Bloodline line = BloodlineSavedData.get(level.getServer().overworld()).getBloodlineForPlayer(owner);
+		return line != null && line.hasMember(player.getUUID());
+	}
+
 	/** The rule itself: unowned or own blood, kin's blood, or anyone's when the server says so. */
 	public static boolean permits(@Nullable UUID owner, @Nullable UUID drawer, boolean sameBloodline,
 			boolean foreignAllowed) {

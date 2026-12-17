@@ -26,7 +26,7 @@ public class BloodNeedleRenderer<T extends BloodNeedleEntity> extends EntityRend
 	public void render(T entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn,
 			MultiBufferSource bufferIn, int packedLightIn) {
         if (entityIn.isCoronationSword()) {
-            com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes.begin(AnimationTime.gameTime(entityIn.level(), partialTicks));
+            com.vincenthuto.hemomancy.client.render.world.AnimusRenderTypes.begin(AnimationTime.gameTime(entityIn.level(), partialTicks));
             var direction = entityIn.getDeltaMovement();
             if (direction.lengthSqr() < .0001) direction = entityIn.getLookAngle();
             com.vincenthuto.hemomancy.client.render.world.ManipulationVisualRenderer.projectileSword(

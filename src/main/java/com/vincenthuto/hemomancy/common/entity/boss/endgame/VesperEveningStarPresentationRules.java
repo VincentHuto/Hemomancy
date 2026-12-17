@@ -22,6 +22,10 @@ public final class VesperEveningStarPresentationRules {
 		return !hoodRemoved || isHoodRemovalActive(hoodRemoved, transitionTick);
 	}
 
+	public static boolean shouldRenderBurningCrown(boolean hoodRemoved, int transitionTick, boolean shamed) {
+		return !shamed && !isHoodVisible(hoodRemoved, transitionTick);
+	}
+
 	public static boolean shouldRenderRedLines(float health, float maxHealth, boolean shamed) {
 		return !shamed && maxHealth > 0.0F && health <= maxHealth * 0.5F;
 	}

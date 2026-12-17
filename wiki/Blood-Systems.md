@@ -298,7 +298,9 @@ you; with a full pack it waits until there is room, and it is never dropped.
   controls, each with the memory that answers it and its gestures, lit when known and dim with the Degree that teaches
   it. It stays this way until you change it here.
 - **The head** takes one Living Staff Fitting. The Staff takes its look at once and keeps it through every weapon form,
-  every rite and Conjure Staff; a fitting changes the look and nothing else. The Scarlet Vanity no longer takes one.
+  every rite and Conjure Staff. Most fittings change the look and nothing else; the Whalesong Scrimshaw, a Voyager's
+  reward for The Long Dive, also makes G flick the Staff into a Living Harpoon, whatever Temper is set. The Scarlet
+  Vanity no longer takes one.
 
 **R** casts the one memory you have selected on the wheel. The Mnemonic Reliquary sets which memories stand on the
 wheel (drop a memory from its drawer on the relic; click it there to take it off): your Noetic and Thelemic memories,

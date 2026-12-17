@@ -91,6 +91,11 @@ final class BestiaryBloodBlock {
 		y = wrap(gfx, ctx, Component.translatable("bestiary.hemomancy.creature.yield",
 				number(VatVigorRules.temperPerDraw(VatVigorRules.MAX, 1.0D)),
 				number(VatVigorRules.bloodPerDraw(VatVigorRules.MAX, 1.0D))), x, y + 4, w, TEXT);
+		// Temperament transfusion: the Tempers a transfusion from this kind leans toward (the kill's reading).
+		y = wrap(gfx, ctx, profile.tempers().isEmpty()
+				? Component.translatable("bestiary.hemomancy.creature.transfusion_none")
+				: Component.translatable("bestiary.hemomancy.creature.transfusion", SpecimenVessels.schoolList(profile.tempers())),
+				x, y + 2, w, TEXT);
 		var facts = SpecimenVessels.quirkFacts(type, SpecimenVessels.baseMaxHealth(type), null, true);
 		y += 2;
 		for (Component quirk : KeptQuirks.lines(facts, BloodManipulation::temperName)) {

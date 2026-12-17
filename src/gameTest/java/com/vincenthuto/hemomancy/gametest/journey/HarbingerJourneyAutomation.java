@@ -463,7 +463,7 @@ public final class HarbingerJourneyAutomation {
 
 	private static void recordBestiary(ServerPlayer player, BlockPos origin) {
 		Mob specimen = player.serverLevel().getEntitiesOfClass(Mob.class, HemoJourneyFixtures.bounds(origin),
-				mob -> mob.getType() == EntityInit.crimson_doe.get()).getFirst();
+				mob -> mob.getType() == EntityInit.hollowhind.get()).getFirst();
 		ItemStack jar = player.getMainHandItem();
 		jar.getItem().interactLivingEntity(jar, player, specimen, InteractionHand.MAIN_HAND);
 		dialogue(player, origin, HarbingerAlchemistEntity.class, HarbingerAlchemistDialogueTrees.EVENT_BESTIARY_RECORD);

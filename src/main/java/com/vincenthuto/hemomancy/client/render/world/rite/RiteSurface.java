@@ -8,8 +8,8 @@ import org.joml.Vector3f;
 import com.vincenthuto.hemomancy.client.render.world.MaterialQuads;
 
 /**
- * Allocation-free surfaces for the living-blood ({@code AnimusMortemRenderTypes.ANIMUS}) and decay
- * ({@code AnimusMortemRenderTypes.MORTEM}) materials, using the same UV encoding as the manipulation geometry: the
+ * Allocation-free surfaces for the plain-blood ({@code PlainBloodRenderTypes.PLAIN}) and decay
+ * ({@code MortemRenderTypes.MORTEM}) materials, using the same UV encoding as the manipulation geometry: the
  * shader shape and a stable seed ride in otherwise unused UV tiles. Positions are doubles in the caller's local frame
  * and are written through the pose matrix, so a renderer translates once to its origin and draws relative to it.
  */

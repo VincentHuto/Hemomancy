@@ -39,6 +39,13 @@ public final class LivingStaffWeaponFormRulesTest {
 				LivingStaffWeaponFormRules.isStaffWeaponFormManip("conjure_flail"));
 		assertFalse("staff conjuration is not a weapon form",
 				LivingStaffWeaponFormRules.isStaffWeaponFormManip("conjure_staff"));
+		assertTrue("harpoon form recognized",
+				LivingStaffWeaponFormRules.isStaffWeaponFormManip("conjure_harpoon"));
+		assertTrue("the harpoon is the one form a fitting gives",
+				LivingStaffWeaponFormRules.isFittingForm("conjure_harpoon"));
+		assertFalse("a Temper's form is learned, not given by a fitting",
+				LivingStaffWeaponFormRules.isFittingForm("conjure_spear"));
+		assertFalse("the harpoon does not dig", LivingStaffWeaponFormRules.isDiggingForm("conjure_harpoon"));
 	}
 
 	private static void assertTrue(String label, boolean value) {

@@ -38,6 +38,9 @@ public class BlockEntityInit {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MorphlingCradleBlockEntity>> morphling_cradle = TILES
 			.register("morphling_cradle", () -> BlockEntityType.Builder
 					.of(MorphlingCradleBlockEntity::new, BlockInit.morphling_cradle.get()).build(null));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.MosquitoRoostBlockEntity>> mosquito_roost = TILES
+			.register("mosquito_roost", () -> BlockEntityType.Builder.of(
+					com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.MosquitoRoostBlockEntity::new, BlockInit.mosquito_roost.get()).build(null));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpecimenJarBlockEntity>> specimen_jar = TILES
 			.register("specimen_jar", () -> BlockEntityType.Builder
 					.of(SpecimenJarBlockEntity::new, BlockInit.specimen_jar.get()).build(null));
@@ -288,6 +291,11 @@ public class BlockEntityInit {
 			.register("staff_cradle", () -> BlockEntityType.Builder
 					.of(com.vincenthuto.hemomancy.common.tile.harbinger.functional.StaffCradleBlockEntity::new,
 							BlockInit.staff_cradle.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.vincenthuto.hemomancy.common.tile.harbinger.functional.TransfusionChairBlockEntity>> transfusion_chair = TILES
+			.register("transfusion_chair", () -> BlockEntityType.Builder
+					.of(com.vincenthuto.hemomancy.common.tile.harbinger.functional.TransfusionChairBlockEntity::new,
+							BlockInit.transfusion_chair.get()).build(null));
 
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DictationTableBlockEntity>> dictation_table = TILES
 			.register("dictation_table", () -> BlockEntityType.Builder

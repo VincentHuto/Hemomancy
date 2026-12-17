@@ -20,8 +20,9 @@ class PeacockSpiderAndVampireBatModelTextureTest {
 		assertUvFit("PeacockSpiderModel.bbmodel", "peacock_spider/model_peacock_spider.png", false);
 		// The bat's wings, ears and tail web are flat panels cut to shape, so transparency inside a UV island is the art.
 		assertUvFit("VampireBatModel.bbmodel", "vampire_bat/model_vampire_bat.png", true);
-		// So are the doe's ears.
-		assertUvFit("CrimsonDoeModel.bbmodel", "crimson_doe/model_crimson_doe.png", true);
+		// So are the deer's ears.
+		assertUvFit("HollowhindModel.bbmodel", "hollowhind/model_hollowhind.png", true);
+		assertUvFit("HollowhartModel.bbmodel", "hollowhind/model_hollowhart.png", true);
 		assertUvFit("VenousStriderModel.bbmodel", "venous_strider/model_venous_strider.png", false);
 	}
 

@@ -87,6 +87,7 @@ public final class ClientboundScreenHandlers {
 				msg.firstDrawsBriefed(), msg.firstDrawsSamples(), msg.firstDrawsSpecies(),
 				msg.fungalSurvey(),
 				msg.voyagerIntroduction(),
+				msg.longDive(),
 				msg.circusDiscovered(),
 				msg.firstSeparation(),
 				msg.bodyAnswersBriefed(), msg.bodyAnswersComplete(), msg.thelemicMemoryCount(),

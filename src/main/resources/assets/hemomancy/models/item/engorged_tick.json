@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hemomancy:item/engorged_tick"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hemomancy:engorged": 0.01
+      },
+      "model": "hemomancy:item/engorged_tick_full"
+    }
+  ]
+}

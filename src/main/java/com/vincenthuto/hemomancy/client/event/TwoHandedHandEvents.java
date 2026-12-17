@@ -100,6 +100,9 @@ public final class TwoHandedHandEvents {
 		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.unstained.tool.UnstainedWarhammerItem) {
 			return com.vincenthuto.hemomancy.client.render.item.unstained.UnstainedWarhammerItemRenderer.offHandGrip(held);
 		}
+		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingHarpoonItem) {
+			return com.vincenthuto.hemomancy.client.render.item.harbinger.LivingHarpoonItemRenderer.offHandGrip(stack, context, held);
+		}
 		if (stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingSpearItem) {
 			return com.vincenthuto.hemomancy.client.render.item.harbinger.LivingSpearItemRenderer.offHandGrip(stack, context, held);
 		}

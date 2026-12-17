@@ -27,6 +27,7 @@ public final class LivingArsenalInventoryGuard {
 				|| item == ItemInit.living_blade.get()
 				|| item == ItemInit.living_axe.get()
 				|| item == ItemInit.living_spear.get()
+				|| item == ItemInit.living_harpoon.get()
 				|| item == ItemInit.living_baghnakh.get()
 				|| item == ItemInit.living_crossbow.get()
 				|| item == ItemInit.living_torch.get()

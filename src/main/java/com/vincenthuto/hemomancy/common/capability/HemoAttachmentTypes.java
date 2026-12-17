@@ -93,9 +93,27 @@ public final class HemoAttachmentTypes {
                             .serialize(com.vincenthuto.hemomancy.common.manipulation.verb.strand.StrandBrand.CODEC).build());
 
     /** The game time until which a creature cannot be sampled again (core-loop Track 5); 0 when never drawn. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState>> WILD_PARASITES =
+            ATTACHMENT_TYPES.register("wild_parasites", () -> AttachmentType.builder(
+                    () -> com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState.UNCHECKED)
+                    .serialize(com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState.CODEC).build());
+
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> SAMPLE_DRAWN_UNTIL =
             ATTACHMENT_TYPES.register("sample_drawn_until",
                     () -> AttachmentType.builder(() -> 0L).serialize(com.mojang.serialization.Codec.LONG).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> TICK_FEEDING_DAMAGE =
+            ATTACHMENT_TYPES.register("tick_feeding_damage", () -> AttachmentType.builder(() -> 0F)
+                    .serialize(com.mojang.serialization.Codec.FLOAT).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> VAT_GROWN =
+            ATTACHMENT_TYPES.register("vat_grown", () -> AttachmentType.builder(() -> false)
+                    .serialize(com.mojang.serialization.Codec.BOOL).build());
+
+    /** Only a brood-born Lantern Tick takes the cord. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> VAT_BORN =
+            ATTACHMENT_TYPES.register("vat_born",
+                    () -> AttachmentType.builder(() -> false).serialize(com.mojang.serialization.Codec.BOOL).build());
 
     // ── Player attachments (copyOnDeath so data survives death/respawn) ──
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.AntecedentResearch>> ANTECEDENT = ATTACHMENT_TYPES.register("antecedent", () -> AttachmentType.serializable(com.vincenthuto.hemomancy.common.capability.player.shared.knowledge.AntecedentResearch::new).copyOnDeath().build());
@@ -258,6 +276,11 @@ public final class HemoAttachmentTypes {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.capability.player.harbinger.court.CourtProgress>> COURT_PROGRESS =
             ATTACHMENT_TYPES.register("court_progress", () -> AttachmentType.serializable(
                     com.vincenthuto.hemomancy.common.capability.player.harbinger.court.CourtProgress::new).copyOnDeath().build());
+
+    /** The Long Dive and the whale sin (2026-12-10): quest steps, recording time, the charm earned, Mnemonic Drowning. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.capability.player.harbinger.voyager.WhaleSongProgress>> WHALE_SONG =
+            ATTACHMENT_TYPES.register("whale_song", () -> AttachmentType.serializable(
+                    com.vincenthuto.hemomancy.common.capability.player.harbinger.voyager.WhaleSongProgress::new).copyOnDeath().build());
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.vincenthuto.hemomancy.common.encounter.ChamberAccess>> CHAMBER_ACCESS =
             ATTACHMENT_TYPES.register("chamber_access", () -> AttachmentType.serializable(

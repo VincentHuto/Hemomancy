@@ -79,6 +79,8 @@ class EchoCastCoverageTest {
 		Set<String> pending = new TreeSet<>(Files.readAllLines(Path.of("src/test/resources/echo_cast_pending.txt")).stream()
 				.map(String::strip).filter(s -> !s.isEmpty()).toList());
 		Set<String> missing = new TreeSet<>(manipulations);
+		// The Whalesong Scrimshaw's form is never woven at the Loom (a fitting gives it), so it has no echo to cast.
+		missing.remove("conjure_harpoon");
 		missing.removeAll(cast);
 		missing.removeAll(pending);
 		assertTrue(missing.isEmpty(), "Manipulations with neither an echo cast nor a pending entry: " + missing);

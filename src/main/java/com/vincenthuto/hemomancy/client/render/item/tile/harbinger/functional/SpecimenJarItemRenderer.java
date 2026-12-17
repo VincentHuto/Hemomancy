@@ -44,7 +44,11 @@ public class SpecimenJarItemRenderer extends BlockEntityWithoutLevelRenderer {
 
 		CompoundTag specimen = SpecimenJarData.getSpecimen(stack);
 		Level level = minecraft.level;
-		if (level != null && !specimen.isEmpty()) {
+		var parasite = SpecimenJarData.parasite(stack);
+		if (parasite != null) {
+			com.vincenthuto.hemomancy.client.render.entity.mob.WildParasiteVisuals.inJar(parasite, level,
+					AnimationTime.partialTick(), poseStack, buffer, combinedLight);
+		} else if (level != null && !specimen.isEmpty()) {
 			specimenRenderer.renderSpecimen(level, specimen, AnimationTime.partialTick(), poseStack, buffer, combinedLight);
 		}
 		poseStack.popPose();

@@ -1,0 +1,305 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/blood_still",
+  "blood": "hemomancy:block/blood_still"
+ },
+ "elements": [
+  {
+   "name": "tick_blood",
+   "from": [
+    5.55,
+    7.7,
+    6.9852
+   ],
+   "to": [
+    10.45,
+    8.7,
+    9.0148
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.55,
+      7.3,
+      10.45,
+      8.3
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.55,
+      7.3,
+      10.45,
+      8.3
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      6.985,
+      7.3,
+      9.015,
+      8.3
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      6.985,
+      7.3,
+      9.015,
+      8.3
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "tick_blood",
+   "from": [
+    6.9852,
+    7.74,
+    5.55
+   ],
+   "to": [
+    9.0148,
+    8.66,
+    10.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.985,
+      7.34,
+      9.015,
+      8.26
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      6.985,
+      7.34,
+      9.015,
+      8.26
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      5.55,
+      7.34,
+      10.45,
+      8.26
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      5.55,
+      7.34,
+      10.45,
+      8.26
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      6.985,
+      5.55,
+      9.015,
+      10.45
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      6.985,
+      5.55,
+      9.015,
+      10.45
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "tick_blood",
+   "from": [
+    5.55,
+    7.78,
+    6.9852
+   ],
+   "to": [
+    10.45,
+    8.62,
+    9.0148
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     8,
+     0,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      5.55,
+      7.38,
+      10.45,
+      8.22
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.55,
+      7.38,
+      10.45,
+      8.22
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      6.985,
+      7.38,
+      9.015,
+      8.22
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      6.985,
+      7.38,
+      9.015,
+      8.22
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "tick_blood",
+   "from": [
+    5.55,
+    7.82,
+    6.9852
+   ],
+   "to": [
+    10.45,
+    8.58,
+    9.0148
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     0,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      5.55,
+      7.42,
+      10.45,
+      8.18
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.55,
+      7.42,
+      10.45,
+      8.18
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      6.985,
+      7.42,
+      9.015,
+      8.18
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      6.985,
+      7.42,
+      9.015,
+      8.18
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.55,
+      6.985,
+      10.45,
+      9.015
+     ],
+     "texture": "#blood"
+    }
+   }
+  }
+ ]
+}

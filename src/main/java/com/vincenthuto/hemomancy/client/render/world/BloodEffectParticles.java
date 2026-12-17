@@ -44,7 +44,7 @@ final class BloodEffectParticles {
             if(m.at.distanceToSqr(camera)>48*48)continue;
             double age=time-m.born;Vec3 at=m.at.add(m.velocity.scale(age)).subtract(camera);
             p.pushPose();p.translate(at.x,at.y,at.z);
-            LuxUmbraGeometry.card(p,batch.vertices(m.mortem?LuxUmbraBatch.Material.MORTEM:LuxUmbraBatch.Material.ANIMUS),
+            LuxUmbraGeometry.card(p,batch.vertices(m.mortem?LuxUmbraBatch.Material.MORTEM:LuxUmbraBatch.Material.PLAIN),
                     Vec3.ZERO,right,up,m.size*(1+age*.02),m.size*(1+age*.03),1,m.seed,0xFFFFFF,(float)Math.sin(age/m.life*Math.PI)*.5f);
             p.popPose();
         }

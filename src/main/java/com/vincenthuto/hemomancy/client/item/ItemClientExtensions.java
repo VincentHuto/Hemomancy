@@ -149,6 +149,8 @@ public final class ItemClientExtensions {
 			Map.entry(LivingFlailItem.class, ItemClientExtensions::livingFlailItem),
 			Map.entry(LivingSickleItem.class, ItemClientExtensions::livingSickleItem),
 			Map.entry(LivingSpearItem.class, ItemClientExtensions::livingSpearItem),
+			Map.entry(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingHarpoonItem.class,
+					item -> RenderPropLivingHarpoon.INSTANCE),
 			Map.entry(com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffItem.class,
 					item -> com.vincenthuto.hemomancy.client.player.StaffGripPose.EXTENSIONS),
 			Map.entry(LivingSyringeItem.class, item -> LivingSyringeRenderer.EXTENSIONS),
@@ -1014,6 +1016,34 @@ public final class ItemClientExtensions {
 		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
 			return new LivingSpearItemRenderer(Minecraft.getInstance().getBlockEntityRenderDispatcher(),
 					Minecraft.getInstance().getEntityModels());
+		}
+	}
+
+	/** The Living Harpoon: the Spear's two-handed hand transform; its draw, throw and haul are posed by LivingHarpoonPose. */
+	static final class RenderPropLivingHarpoon implements IClientItemExtensions {
+		static final RenderPropLivingHarpoon INSTANCE = new RenderPropLivingHarpoon();
+
+		@Override
+		public boolean applyForgeHandTransform(PoseStack poses, LocalPlayer player, HumanoidArm arm,
+				ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
+			if (com.vincenthuto.hemomancy.client.player.LivingHarpoonPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick)) {
+				return true;
+			}
+			return com.vincenthuto.hemomancy.client.player.WeaponArtPose.firstPerson(poses, player, arm, stack,
+					equipProgress, partialTick);
+		}
+
+		/** Built once, on first use, after the model layers are baked. */
+		private BlockEntityWithoutLevelRenderer renderer;
+
+		@Override
+		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+			if (renderer == null) {
+				renderer = new com.vincenthuto.hemomancy.client.render.item.harbinger.LivingHarpoonItemRenderer(
+						Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
+			}
+			return renderer;
 		}
 	}
 

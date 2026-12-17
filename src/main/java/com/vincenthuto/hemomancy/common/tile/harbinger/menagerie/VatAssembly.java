@@ -94,7 +94,7 @@ public final class VatAssembly {
 			if (share == null) {
 				SpecimenVatBlockEntity runner = vat.runner();
 				// A vessel keeping a creature or a husk stays exactly as it is.
-				if (runner.kept().occupied()) continue;
+				if (runner.occupied()) continue;
 				BlockBloodVolume buffer = runner.buffer();
 				share = new Share(buffer.getBloodVolume() / runner.vats(), buffer.owner());
 			}

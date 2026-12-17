@@ -63,6 +63,8 @@ repo/
 /docs/superpowers/mockups/
 /docs/**/__pycache__/
 /output/
+# outputs/ is local art and generator work. It is its own local git repo (outputs/.git), never pushed.
+/outputs/
 *.java~
 __pycache__/
 

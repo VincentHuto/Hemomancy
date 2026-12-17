@@ -112,7 +112,8 @@ public class BloodVolumeEvents {
 
 		//  Passive blood regen (Mind Broken slows it by 15%)
 		double passiveRegenMultiplier = MindBrokenRules.passiveRegenMultiplier(player.hasEffect(EffectInit.mind_broken));
-		if (HemoServerConfig.BLOOD_REGEN_ENABLED.get()) {
+		// Assimilating a transfusion (TI-4): the body makes no blood of its own while it takes the donor's in.
+		if (HemoServerConfig.BLOOD_REGEN_ENABLED.get() && !player.hasEffect(EffectInit.assimilating)) {
 			int interval = HemoServerConfig.BLOOD_REGEN_INTERVAL.get();
 			if (player.tickCount % interval == 0) {
 				// The body sets the base rate (core-loop Track 10): the food bar and a night's sleep.

@@ -25,6 +25,17 @@ final class AnimusMortemGeometry {
         };
     }
     static boolean mortem(Form form){return ManipulationMaterials.forForm(form)==ManipulationMaterials.MORTEM;}
+    /**
+     * The blood a living (not Mortem) form draws in (2026-12-07): an Animus memory's in Animus; the plain kit's strike and
+     * gather by their cue's plain bit; another school's or the world's blood in plain blood.
+     */
+    static LuxUmbraBatch.Material blood(Form form,boolean plain) {
+        return switch(form) {
+            case CLOUD,GROWTH,RUPTURE,MORTAR_CHARGE -> LuxUmbraBatch.Material.ANIMUS;
+            case ANIMUS_IMPACT,ANIMUS_CONJURE -> plain?LuxUmbraBatch.Material.PLAIN:LuxUmbraBatch.Material.ANIMUS;
+            default -> LuxUmbraBatch.Material.PLAIN;
+        };
+    }
     /** A glowing core: Animus has its own focus shape (VX-4); Mortem keeps the shape it had. */
     private static int glow(Form form){return mortem(form)?FOCUS:ANIMUS_FOCUS;}
 

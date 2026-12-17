@@ -10,6 +10,7 @@ import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingDispatcher;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -254,7 +255,7 @@ public final class GuardService {
 		Vec3 dir = flat.lengthSqr() < 1.0E-6D ? player.getLookAngle() : flat.normalize();
 		Vec3 contact = player.getEyePosition().add(0.0D, -0.4D, 0.0D).add(dir.scale(0.55D));
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.RIPOSTE_STRIKE, contact, contact.add(dir),
-				projectile ? 0.5D : 0.6D, 8, projectile ? 2 : 1);
+				projectile ? 0.5D : 0.6D, 8, PlainBlood.forCaster(player, projectile ? 2 : 1));
 		level.sendParticles(HemoParticleData.bloodCell(GUARD_RED), contact.x, contact.y, contact.z,
 				projectile ? 4 : 6, 0.2D, 0.15D, 0.2D, 0.05D);
 		level.playSound(null, contact.x, contact.y, contact.z, projectile

@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.harbinger.tile.functional;
 
+import com.vincenthuto.hemomancy.common.entity.mob.animal.HollowhindEntity;
 import com.vincenthuto.hemomancy.common.entity.summon.MorphlingPolypLayer;
 import com.vincenthuto.hemomancy.common.entity.summon.MorphlingPolypLayerRules;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
@@ -35,6 +36,23 @@ public final class SpecimenJarData {
 	private static final String TAG_UUID_MOST = "UUIDMost";
 
 	private SpecimenJarData() {
+	}
+
+	public static boolean hasContents(ItemStack stack) {
+		return hasSpecimen(stack) || parasite(stack) != null;
+	}
+
+	public static com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite parasite(ItemStack stack) {
+		return com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite.parse(
+				stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("CapturedParasite"));
+	}
+
+	public static void setParasite(ItemStack stack, com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite kind) {
+		CompoundTag root = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+		if (kind == null) root.remove("CapturedParasite");
+		else root.putString("CapturedParasite", kind.id());
+		if (root.isEmpty()) stack.remove(DataComponents.CUSTOM_DATA);
+		else stack.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
 	}
 
 	public static boolean hasSpecimen(ItemStack stack) {
@@ -133,6 +151,8 @@ public final class SpecimenJarData {
 		if (specimen == null || !specimen.contains(TAG_ID, Tag.TAG_STRING)) {
 			return Component.translatable("tooltip.hemomancy.specimen_jar.empty");
 		}
+		// One kind with a sex: a kept hart is named for itself, not for its kind.
+		if (HollowhindEntity.isKeptHart(specimen)) return Component.translatable(HollowhindEntity.HART_NAME);
 		return EntityType.byString(specimen.getString(TAG_ID))
 				.map(EntityType::getDescription)
 				.orElse(Component.literal(specimen.getString(TAG_ID)));

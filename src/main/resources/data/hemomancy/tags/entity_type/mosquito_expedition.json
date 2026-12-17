@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:pig",
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "minecraft:horse",
+    "minecraft:spider",
+    "hemomancy:flea",
+    "hemomancy:lantern_tick",
+    "hemomancy:hollowhind",
+    "hemomancy:leech"
+  ]
+}

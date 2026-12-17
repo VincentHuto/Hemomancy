@@ -68,7 +68,9 @@ public final class SaintTelegraphRenderer {
 		if (!solids) poses.mulPose(event.getModelViewMatrix());
 		LuxUmbraRenderTypes.begin(time);
 		ThermalRenderTypes.begin(time);
-		AnimusMortemRenderTypes.begin(time);
+		PlainBloodRenderTypes.begin(time);
+		AnimusRenderTypes.begin(time);
+		MortemRenderTypes.begin(time);
 		FerricDuctilisRenderTypes.begin(time);
 		BATCH.clear();
 		TelegraphCanvas canvas = solids

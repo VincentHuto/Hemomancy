@@ -61,13 +61,13 @@ public class SoundInit {
 
 	// ===== Animals =====
 
-	// Crimson Doe (graceful blood-veined deer)
-	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CRIMSON_DOE_AMBIENT = registerSoundEvent(
-			"entity.crimson_doe.ambient");
-	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CRIMSON_DOE_HURT = registerSoundEvent(
-			"entity.crimson_doe.hurt");
-	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CRIMSON_DOE_DEATH = registerSoundEvent(
-			"entity.crimson_doe.death");
+	// Hollowhind and Hollowhart (the drained deer; one kind, one voice)
+	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_HOLLOWHIND_AMBIENT = registerSoundEvent(
+			"entity.hollowhind.ambient");
+	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_HOLLOWHIND_HURT = registerSoundEvent(
+			"entity.hollowhind.hurt");
+	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_HOLLOWHIND_DEATH = registerSoundEvent(
+			"entity.hollowhind.death");
 
 	// Venous Strider (elegant wading bird with visible veins)
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_VENOUS_STRIDER_AMBIENT = registerSoundEvent(
@@ -426,6 +426,14 @@ public class SoundInit {
 	public static final DeferredHolder<SoundEvent, SoundEvent> PEOPLES_STEEPLE_BURST = registerSoundEvent("item.peoples_steeple.burst");
 	public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_AXE_HAFT_STRETCH = registerSoundEvent("item.living_axe.haft_stretch");
 	public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_AXE_HAFT_DRAW = registerSoundEvent("item.living_axe.haft_draw");
+	// The Living Harpoon (2026-12-10): thrown, lodged, its chain paying out, reeled home.
+	public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_LIVING_HARPOON_THROW = registerSoundEvent("item.living_harpoon.throw");
+	public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_LIVING_HARPOON_LODGE = registerSoundEvent("item.living_harpoon.lodge");
+	public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_LIVING_HARPOON_CHAIN = registerSoundEvent("item.living_harpoon.chain");
+	public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_LIVING_HARPOON_REEL = registerSoundEvent("item.living_harpoon.reel");
+	// The Mnemonic Whale's song: the carved cylinder's playback, and the clean bed a recorder hears while it is carved.
+	public static final DeferredHolder<SoundEvent, SoundEvent> VOYAGER_WHALE_SONG = registerSoundEvent("voyager.whale_song");
+	public static final DeferredHolder<SoundEvent, SoundEvent> VOYAGER_WHALE_SONG_BED = registerSoundEvent("voyager.whale_song_bed");
 
 
 	// Sound S3/S4 (2026-11-29): events for moments that borrowed a vanilla cue or had none, each with a file edited from Game Audio Pro.
@@ -514,6 +522,10 @@ public class SoundInit {
 	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_IRON_BRAZIER_OFFERING = registerSoundEvent("block.iron_brazier.offering");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_IRON_BRAZIER_IGNITE = registerSoundEvent("block.iron_brazier.ignite");
 	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_SANGUINE_MONOLITH_SHATTER = registerSoundEvent("block.sanguine_monolith.shatter");
+	// The Transfusion Chair's line: opened, a drop each pulse, pinched shut.
+	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_TRANSFUSION_CHAIR_LINE_OPEN = registerSoundEvent("block.transfusion_chair.line_open");
+	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_TRANSFUSION_CHAIR_DRIP = registerSoundEvent("block.transfusion_chair.drip");
+	public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_TRANSFUSION_CHAIR_LINE_CLOSE = registerSoundEvent("block.transfusion_chair.line_close");
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHTHONIAN_CHEW = registerSoundEvent("entity.chthonian.chew");
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_GOREBOUND_HULK_STRIKE = registerSoundEvent("entity.gorebound_hulk.strike");
 	public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_HUNTER_FUNGUS_POUNCE = registerSoundEvent("entity.hunter_fungus.pounce");

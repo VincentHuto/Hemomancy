@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 public class VesperEveningStarLinesLayer
         extends RenderLayer<VesperTheEveningStarEntity, VesperTheEveningStarModel> {
     private static final ResourceLocation LINES_TEXTURE =
-            Hemomancy.rloc("textures/entity/boss/endgame/vesper_evening_star_lines.png");
+            Hemomancy.rloc("textures/entity/boss/endgame/vesper_evening_star_redesign_lines.png");
     private static final RenderType LINES = RenderType.entityTranslucentEmissive(LINES_TEXTURE);
     private static final int RED_LINE_LIGHT = VesperEveningStarPresentationRules.RED_LINE_LIGHT;
 

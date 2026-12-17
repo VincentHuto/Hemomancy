@@ -30,7 +30,8 @@ public final class VesselView implements ContainerData {
 	public static final int BROOD_COST = 9;
 	/** Why the brood button would do nothing for this viewer now, as a {@link BroodRules.Refusal} ordinal. */
 	public static final int BROOD_REFUSAL = 10;
-	public static final int COUNT = 11;
+	public static final int PAIR_COUNT = 11;
+	public static final int COUNT = 12;
 
 	public static final int OWNED = 1;
 	public static final int TENDED = 1 << 1;
@@ -72,6 +73,8 @@ public final class VesselView implements ContainerData {
 			case BROOD_REFUSAL -> kept.paired()
 					? (BloodDrawRights.mayDraw(viewer, blockEntity) ? 0 : BroodRules.Refusal.NOT_YOURS.ordinal())
 					: SpecimenBrood.find(level, vessel, viewer).refusal().ordinal();
+			case PAIR_COUNT -> vessel instanceof SpecimenVatBlockEntity vat && level instanceof net.minecraft.server.level.ServerLevel server
+					? vat.nurseryPairs(server, viewer) : 0;
 			default -> 0;
 		};
 	}

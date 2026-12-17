@@ -75,7 +75,12 @@ public class PacketHandler {
     // 79: ground blood stage 1 retired the jet, spray, plant and brand strands and the DRENCH and TELEGRAPH accents
     // (StrandForm and StrandCue.Accent are sent by ordinal).
     // 81: ground blood stage 3 appends the seven schools' woken ManipulationVisuals forms (sent by ordinal).
-    public static final String PROTOCOL_VERSION = "81";
+    // 82: the manipulation looks pass reserves eight ManipulationVisuals forms per school at the end (sent by ordinal),
+    // and plain blood's split: PacketSyncTendonAnchor carries the plain bit, a plain-kit cue's count carries it in bit 30
+    // and a strand cue in school code 8.
+    // 83: the Cortical Storm added PacketSyncCorticalStorm and CorticalStormStrikePacket.
+    // 84: PacketSyncCorticalStorm carries the Mind's height and the archipelago's nodes and cables (cloud banks).
+    public static final String PROTOCOL_VERSION = "87";
 
     // ─────────────────────────────────────────────────────────────────────────
     // ─────────────────────────────────────────────────────────────────────────
@@ -101,6 +106,11 @@ public class PacketHandler {
 
     private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         var net = event.registrar(PROTOCOL_VERSION);
+        net.playToClient(com.vincenthuto.hemomancy.common.network.menagerie.WildParasiteVisualPacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.menagerie.WildParasiteVisualPacket.STREAM_CODEC, ClientPayloadHandlers::dispatch);
+        net.playToServer(com.vincenthuto.hemomancy.common.network.menagerie.SamplingMountInput.TYPE,
+                com.vincenthuto.hemomancy.common.network.menagerie.SamplingMountInput.STREAM_CODEC,
+                com.vincenthuto.hemomancy.common.network.menagerie.SamplingMountInput::handle);
         net.playToClient(PhlegethosomaSuctionPacket.TYPE, PhlegethosomaSuctionPacket.STREAM_CODEC, PhlegethosomaSuctionPacket::handle);
         net.playToClient(PhlegethonticCurrentPacket.TYPE, PhlegethonticCurrentPacket.STREAM_CODEC,
                 PhlegethonticCurrentPacket::handle);
@@ -160,6 +170,14 @@ public class PacketHandler {
         net.playToClient(ManipulationVisualPacket.TYPE, ManipulationVisualPacket.STREAM_CODEC,
                 ClientPayloadHandlers::dispatch);
         net.playToClient(ManipulationAccentPacket.TYPE, ManipulationAccentPacket.STREAM_CODEC,
+                ClientPayloadHandlers::dispatch);
+
+        // ── The Cortical Storm (the Drift's thunderstorm, 2026-12-08) ─────────
+        net.playToClient(com.vincenthuto.hemomancy.common.network.cortical.PacketSyncCorticalStorm.TYPE,
+                com.vincenthuto.hemomancy.common.network.cortical.PacketSyncCorticalStorm.STREAM_CODEC,
+                ClientPayloadHandlers::dispatch);
+        net.playToClient(com.vincenthuto.hemomancy.common.network.cortical.CorticalStormStrikePacket.TYPE,
+                com.vincenthuto.hemomancy.common.network.cortical.CorticalStormStrikePacket.STREAM_CODEC,
                 ClientPayloadHandlers::dispatch);
 
         // ── Blood Volume capability ───────────────────────────────────────────

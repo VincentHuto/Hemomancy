@@ -66,32 +66,32 @@
       }
     ]
   },
-  "entity.crimson_doe.ambient": {
+  "entity.hollowhind.ambient": {
     "category": "entity",
-    "subtitle": "subtitle.hemomancy.entity.crimson_doe.ambient",
+    "subtitle": "subtitle.hemomancy.entity.hollowhind.ambient",
     "sounds": [
       {
-        "name": "hemomancy:entity/crimson_doe/ambient",
+        "name": "hemomancy:entity/hollowhind/ambient",
         "stream": true
       }
     ]
   },
-  "entity.crimson_doe.hurt": {
+  "entity.hollowhind.hurt": {
     "category": "entity",
-    "subtitle": "subtitle.hemomancy.entity.crimson_doe.hurt",
+    "subtitle": "subtitle.hemomancy.entity.hollowhind.hurt",
     "sounds": [
       {
-        "name": "hemomancy:entity/crimson_doe/hurt",
+        "name": "hemomancy:entity/hollowhind/hurt",
         "stream": true
       }
     ]
   },
-  "entity.crimson_doe.death": {
+  "entity.hollowhind.death": {
     "category": "entity",
-    "subtitle": "subtitle.hemomancy.entity.crimson_doe.death",
+    "subtitle": "subtitle.hemomancy.entity.hollowhind.death",
     "sounds": [
       {
-        "name": "hemomancy:entity/crimson_doe/death",
+        "name": "hemomancy:entity/hollowhind/death",
         "stream": true
       }
     ]
@@ -1367,6 +1367,9 @@
   "block.iron_brazier.offering": {"subtitle": "subtitle.hemomancy.block.iron_brazier.offering", "sounds": [{"name": "hemomancy:block/iron_brazier/offering1", "volume": 0.85}]},
   "block.iron_brazier.ignite": {"subtitle": "subtitle.hemomancy.block.iron_brazier.ignite", "sounds": [{"name": "hemomancy:block/iron_brazier/ignite1", "volume": 0.85}]},
   "block.sanguine_monolith.shatter": {"subtitle": "subtitle.hemomancy.block.sanguine_monolith.shatter", "sounds": [{"name": "hemomancy:block/sanguine_monolith/shatter1", "volume": 0.85}]},
+  "block.transfusion_chair.line_open": {"subtitle": "subtitle.hemomancy.block.transfusion_chair.line_open", "sounds": [{"name": "hemomancy:block/transfusion_chair/line_open1", "volume": 0.85}]},
+  "block.transfusion_chair.drip": {"subtitle": "subtitle.hemomancy.block.transfusion_chair.drip", "sounds": [{"name": "hemomancy:block/transfusion_chair/drip1", "volume": 0.6}, {"name": "hemomancy:block/transfusion_chair/drip2", "volume": 0.6}]},
+  "block.transfusion_chair.line_close": {"subtitle": "subtitle.hemomancy.block.transfusion_chair.line_close", "sounds": [{"name": "hemomancy:block/transfusion_chair/line_close1", "volume": 0.85}]},
   "entity.chthonian.chew": {"subtitle": "subtitle.hemomancy.entity.chthonian.chew", "sounds": [{"name": "hemomancy:entity/chthonian/chew1", "volume": 0.4}, {"name": "hemomancy:entity/chthonian/chew2", "volume": 0.4}, {"name": "hemomancy:entity/chthonian/chew3", "volume": 0.4}]},
   "entity.gorebound_hulk.strike": {"subtitle": "subtitle.hemomancy.entity.gorebound_hulk.strike", "sounds": [{"name": "hemomancy:entity/gorebound_hulk/strike1", "volume": 0.85}]},
   "entity.hunter_fungus.pounce": {"subtitle": "subtitle.hemomancy.entity.hunter_fungus.pounce", "sounds": [{"name": "hemomancy:entity/hunter_fungus/pounce1", "volume": 0.85}, {"name": "hemomancy:entity/hunter_fungus/pounce2", "volume": 0.85}]},
@@ -1428,5 +1431,19 @@
   "item.peoples_steeple.flame": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.flame", "sounds": [{"name": "hemomancy:peoples_steeple/flame_loop1", "volume": 0.45}]},
   "item.peoples_steeple.burst": {"category": "player", "subtitle": "subtitle.hemomancy.item.peoples_steeple.burst", "sounds": [{"name": "hemomancy:peoples_steeple/burst1", "volume": 0.85}]},
   "item.living_axe.haft_stretch": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_axe.haft_stretch", "sounds": [{"name": "hemomancy:living_axe/haft_stretch1", "volume": 0.8}]},
-  "item.living_axe.haft_draw": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_axe.haft_draw", "sounds": [{"name": "hemomancy:living_axe/haft_draw1", "volume": 0.8}]}
+  "item.living_axe.haft_draw": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_axe.haft_draw", "sounds": [{"name": "hemomancy:living_axe/haft_draw1", "volume": 0.8}]},
+  "item.living_harpoon.throw": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_harpoon.throw", "sounds": [{"name": "hemomancy:item/living_harpoon/throw1", "volume": 0.85}, {"name": "hemomancy:item/living_harpoon/throw2", "volume": 0.85}, {"name": "hemomancy:item/living_harpoon/throw3", "volume": 0.85}]},
+  "item.living_harpoon.lodge": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_harpoon.lodge", "sounds": [{"name": "hemomancy:item/living_harpoon/lodge1", "volume": 0.85}, {"name": "hemomancy:item/living_harpoon/lodge2", "volume": 0.85}, {"name": "hemomancy:item/living_harpoon/lodge3", "volume": 0.85}]},
+  "item.living_harpoon.chain": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_harpoon.chain", "sounds": [{"name": "hemomancy:item/living_harpoon/chain1", "volume": 0.6}, {"name": "hemomancy:item/living_harpoon/chain2", "volume": 0.6}, {"name": "hemomancy:item/living_harpoon/chain3", "volume": 0.6}]},
+  "item.living_harpoon.reel": {"category": "player", "subtitle": "subtitle.hemomancy.item.living_harpoon.reel", "sounds": [{"name": "hemomancy:item/living_harpoon/reel1", "volume": 0.8}, {"name": "hemomancy:item/living_harpoon/reel2", "volume": 0.8}]},
+  "voyager.whale_song": {
+    "sounds": [
+      {
+        "name": "hemomancy:voyager/whale_song",
+        "stream": true
+      }
+    ],
+    "subtitle": "hemomancy.antecedent.cylinder.whale_song"
+  },
+  "voyager.whale_song_bed": {"category": "neutral", "subtitle": "subtitle.hemomancy.voyager.whale_song_bed", "sounds": [{"name": "hemomancy:voyager/whale_song_bed", "stream": true}]}
 }

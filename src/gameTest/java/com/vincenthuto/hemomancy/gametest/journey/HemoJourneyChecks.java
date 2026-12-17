@@ -142,17 +142,17 @@ public final class HemoJourneyChecks {
 			}
 			case LIVING_BESTIARY_RECORD -> {
 				var bestiary = HemoCapabilityAccess.getSpecimenBestiary(player);
-				require(unmet, bestiary.hasRecordedSpecimen(Hemomancy.rloc("crimson_doe"))
-						&& !bestiary.hasSurrenderedSpecimen(Hemomancy.rloc("crimson_doe")),
-						"Record the captured Crimson Doe with the Alchemist without surrendering it.");
+				require(unmet, bestiary.hasRecordedSpecimen(Hemomancy.rloc("hollowhind"))
+						&& !bestiary.hasSurrenderedSpecimen(Hemomancy.rloc("hollowhind")),
+						"Record the captured Hollowhind with the Alchemist without surrendering it.");
 				require(unmet, SpecimenJarData.getSpecimenEntityId(player.getMainHandItem())
-						.filter(Hemomancy.rloc("crimson_doe")::equals).isPresent(),
-						"Keep the recorded Crimson Doe in the Specimen Jar.");
+						.filter(Hemomancy.rloc("hollowhind")::equals).isPresent(),
+						"Keep the recorded Hollowhind in the Specimen Jar.");
 			}
 			case LIVING_BESTIARY_SURRENDER -> {
 				var bestiary = HemoCapabilityAccess.getSpecimenBestiary(player);
-				require(unmet, bestiary.hasSurrenderedSpecimen(Hemomancy.rloc("crimson_doe")),
-						"Surrender the recorded Crimson Doe to the Alchemist.");
+				require(unmet, bestiary.hasSurrenderedSpecimen(Hemomancy.rloc("hollowhind")),
+						"Surrender the recorded Hollowhind to the Alchemist.");
 				require(unmet, !SpecimenJarData.hasSpecimen(player.getMainHandItem())
 						&& outputPresent(player, stage, origin, claimOutputs),
 						"The surrendered jar was not emptied or its Enzyme Primer was not received.");

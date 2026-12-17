@@ -58,6 +58,7 @@ class MovesetLoomCoverageTest {
 			Map.entry("conjure_torch", "a Living weapon form, grafted at the Brazier"),
 			Map.entry("conjure_flail", "a Living weapon form, grafted at the Brazier"),
 			Map.entry("conjure_sickle", "a Living weapon form, grafted from Vesper's memory"),
+			Map.entry("conjure_harpoon", "the Whalesong Scrimshaw's form: the seated charm gives it, nobody learns it"),
 			Map.entry("conjure_staff", "the Staff bond itself"),
 			Map.entry("blood_projection", "a verb, granted at Degree 1"),
 			Map.entry("blood_absorption", "a verb, granted at Degree 1"),

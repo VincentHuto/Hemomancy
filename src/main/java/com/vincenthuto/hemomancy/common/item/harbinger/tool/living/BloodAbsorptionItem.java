@@ -290,6 +290,11 @@ public class BloodAbsorptionItem extends Item implements IDispellable, ICellHand
 		if (level.isClientSide) {
 			return 0.0D;
 		}
+		if (user instanceof ServerPlayer keeper
+				&& target instanceof com.vincenthuto.hemomancy.common.entity.mob.arthropod.LanternTickEntity tick
+				&& tick.livingTank().active() && !tick.livingTank().feral()) {
+			return tick.livingTank().absorb(keeper, amount);
+		}
 		Player absorbingPlayer = user instanceof Player player ? player : null;
 		// What the creature carries changes the draw (CL-26): one rider table keyed by school state.
 		com.vincenthuto.hemomancy.common.damage.AbsorptionRiders.Rider rider = riders && absorbingPlayer != null
@@ -345,6 +350,10 @@ public class BloodAbsorptionItem extends Item implements IDispellable, ICellHand
 			overflow -= com.vincenthuto.hemomancy.common.item.harbinger.tool.BloodGourdItem.fillWornGourd(absorbingPlayer, overflow);
 		}
 		if (user instanceof ServerPlayer serverPlayer) {
+			if (serverPlayer.getVehicle() instanceof com.vincenthuto.hemomancy.common.entity.mob.animal.SamplingMountEntity mount
+					&& target != mount) {
+				mount.stashOverflow(serverPlayer, overflow);
+			}
 			com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftAssignment.recordAbsorption(
 					serverPlayer, Math.min(personalBlood, room));
 			// Temper: what was drawn carries the creature's schools (core loop Track 4), shared or not. An unread kind

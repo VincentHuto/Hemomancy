@@ -58,7 +58,11 @@ public final class ManipulationTreeCoverageSourceTest {
 			"hemosynthesis", "blood_lamp", "crimson_harvest", "sanguine_excavation", "vital_reservoir",
 			"conjure_sickle", "ferric_resonance", "glacial_bastion", "blood_eclipse_mantle",
 			"crimson_sight", "glacial_circulation", "ferric_transmutation", "vigil_of_glass",
-			"hematic_ballast", "summon_thrall", "venous_travel", "thread_ripper");
+			"hematic_ballast", "summon_thrall", "venous_travel", "thread_ripper",
+			// The Whalesong Scrimshaw's form: the seated charm gives it and nobody learns it, so it is on no tree.
+			"conjure_harpoon");
+	/** Forms whose registered Temper is a placeholder: they take the Cradle Temper, so they share no Temper slot. */
+	private static final Set<String> CRADLE_TEMPER_FORMS = Set.of("conjure_harpoon");
 
 	private ManipulationTreeCoverageSourceTest() {
 	}
@@ -185,6 +189,7 @@ public final class ManipulationTreeCoverageSourceTest {
 		Map<String, String> actual = new java.util.LinkedHashMap<>();
 		Matcher matcher = STAFF_FORM_TEMPER.matcher(manipInit);
 		while (matcher.find()) {
+			if (CRADLE_TEMPER_FORMS.contains(matcher.group(1))) continue;
 			actual.put(matcher.group(1), matcher.group(2));
 		}
 		for (Map.Entry<String, String> expected : LIVING_WEAPON_TEMPERS.entrySet()) {

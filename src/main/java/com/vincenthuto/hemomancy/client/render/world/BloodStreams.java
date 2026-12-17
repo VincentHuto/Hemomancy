@@ -23,14 +23,20 @@ public final class BloodStreams {
     /** A stream along points, its half-width running from startWidth to endWidth, both as the liquid looks. */
     public static void stream(PoseStack poses, MultiBufferSource buffers, List<Vec3> points, Vec3 camera,
             double startWidth, double endWidth, int seed, float alpha) {
-        LuxUmbraGeometry.ribbonPath(poses, buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS_DEPTH), points, camera,
-                startWidth / BODY_SHARE, endWidth / BODY_SHARE, RIBBON, seed, WHITE, alpha);
+        stream(poses, buffers, points, camera, startWidth, endWidth, seed, alpha, WHITE);
+    }
+
+    /** The same stream with its blood multiplied by {@code tint} (0xRRGGBB; white leaves it as it is). */
+    public static void stream(PoseStack poses, MultiBufferSource buffers, List<Vec3> points, Vec3 camera,
+            double startWidth, double endWidth, int seed, float alpha, int tint) {
+        LuxUmbraGeometry.ribbonPath(poses, buffers.getBuffer(PlainBloodRenderTypes.PLAIN_DEPTH), points, camera,
+                startWidth / BODY_SHARE, endWidth / BODY_SHARE, RIBBON, seed, tint, alpha);
     }
 
     /** A drop of blood facing the camera, flattened a little along its fall. */
     public static void droplet(PoseStack poses, MultiBufferSource buffers, Vec3 at, Vec3 right, Vec3 up, double size,
             int seed, float alpha) {
-        LuxUmbraGeometry.card(poses, buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS_DEPTH), at, right, up, size, size * 1.2,
+        LuxUmbraGeometry.card(poses, buffers.getBuffer(PlainBloodRenderTypes.PLAIN_DEPTH), at, right, up, size, size * 1.2,
                 DROPLET, seed, WHITE, alpha);
     }
 }

@@ -45,7 +45,7 @@ public final class WeaponArtInput {
 		if (staysVanilla(mc, stack, art)) return;
 		event.setSwingHand(false);
 		event.setCanceled(true);
-		WeaponArtClientState.predict(mc.player);
+		if (!art.wouldClaimPress(mc.player, stack)) WeaponArtClientState.predict(mc.player);
 		PacketHandler.sendToServer(WeaponArtPressPacket.INSTANCE);
 	}
 

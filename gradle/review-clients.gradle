@@ -52,12 +52,27 @@ def reviewClients = [
     // person (LivingAxeClientReview); drop {"op":"create","name":"AxeReview","seed":"1"} after startup
     livingAxeReviewClient: [dir: 'build/living-axe-review', user: 'AxeReview', size: review,
                             props: ['hemomancy.livingAxeReview': 'true']],
+    // The Cortical Storm (2026-12-08, revision 2: cloud banks): a generated Drift archipelago from an island, the brain,
+    // under an island, through a bank, a bounce from the side, the outer ring and a frozen pair, then the frame time on
+    // and off at detail 5 and 8 (CorticalStormClientReview); drop {"op":"create","name":"StormReview","seed":"1"} after startup
+    corticalStormReviewClient: [dir: 'build/cortical-storm-review', user: 'StormReview', size: review,
+                                props: ['hemomancy.corticalStormReview': 'true']],
+    // The smog boiling off Phlegethontic ichor over a staged basin and fall (IchorSmogClientReview); drop
+    // {"op":"create","name":"SmogReview","seed":"1"} after startup
+    ichorSmogReviewClient: [dir: 'build/ichor-smog-review', user: 'SmogReview', size: review,
+                            props: ['hemomancy.ichorSmogReview': 'true']],
     // Weapon arts (2026-11-30): the People's Steeple and the Living Axe on stands at each state, the Steeple's ground flame,
     // and the player two-handed, mid-swing with its trail and in first person (WeaponArtClientReview); drop
     // {"op":"create","name":"WeaponArtReview","seed":"1"} after startup
     weaponArtReviewClient: [dir: 'build/weapon-art-review', user: 'WeaponArtReview', size: review,
                             props: ['hemomancy.weaponArtReview': 'true',
                                     'hemomancy.weaponArtReviewOnly': gradleOr('weaponArtReviewOnly', '')]],
+    // The Whale Song and the Living Harpoon (2026-12-10): the Staff with the Whalesong Scrimshaw, the harpoon held, its
+    // strokes, draw and throw, the head in flight, in a wall and hauling a body under water on its chain, the chain where it
+    // leaves the body, a whale by night and its recording motes, and the icons (HarpoonClientReview); drop
+    // {"op":"create","name":"HarpoonReview","seed":"1"} after startup
+    harpoonReviewClient: [dir: 'build/harpoon-client', user: 'HarpoonReview', size: review,
+                          props: ['hemomancy.harpoonReview': 'true', 'hemomancy.harpoonReviewOnly': gradleOr('harpoonReviewOnly', '')]],
     // The Alembic drip, Suture Node seep, Engram bite and Armature wind-up and upgrade bursts (HarbingerStationClientReview)
     // Every station of the 2026-11-28 art pass, each stage and brazier mount/phase, item frames, hotbar, and the
     // Hematic Microscope's right- and left-handed viewing pose (StationArtClientReview)
@@ -140,8 +155,9 @@ def reviewClients = [
     bestiaryReviewClient: [dir: 'build/bestiary-review', user: 'BestiaryReview', size: review,
                            props: ['hemomancy.bestiaryReview': 'true']],
     // One animal standing, walking, fleeing and at night, from several sides (AnimalModelClientReview)
-    crimsonDoeReviewClient: [dir: 'build/crimson-doe-review', user: 'AnimalReview', size: review,
-                             props: ['hemomancy.animalModelReview': 'crimson_doe']],
+    // The Hollowhind and the Hollowhart side by side (AnimalModelClientReview films the kind as a pair)
+    hollowhindReviewClient: [dir: 'build/hollowhind-review', user: 'AnimalReview', size: review,
+                             props: ['hemomancy.animalModelReview': 'hollowhind']],
     funglingReviewClient: [dir: 'build/fungling-review', user: 'AnimalReview', size: review,
                            props: ['hemomancy.animalModelReview': 'fungling']],
     hunterFungusReviewClient: [dir: 'build/hunter-fungus-review', user: 'AnimalReview', size: review,
@@ -222,6 +238,14 @@ def reviewClients = [
     // -PmovesetOnly=a,b keeps only the shots whose names start with one of those words.
     movesetTuningClient: [dir: 'build/moveset-tuning-client', user: 'MovesetTuning', size: review,
                           props: ['hemomancy.movesetTuning': 'true', 'hemomancy.movesetTuning.only': gradleOr('movesetOnly', '')]],
+    // The manipulation looks pass (2026-12-07, LooksClientReview): every look in scope fired as a player fires it and
+    // caught at each moment its brief in docs/looks/ names, first person and 8 and 16 blocks off, day and night, into
+    // screenshots/<school>/<id>-<moment>-<1p|3p>-<day|night>-<0|8|16>.png; plain-kit looks again under Animus. Drop
+    // {"op":"create","name":"LooksReview","seed":"1"} after startup ({"op":"open",...} once the save exists); the log ends
+    // LOOKS_REVIEW captured N and the client stops. -PlooksOnly=plain,lux keeps those schools (or ids starting with a
+    // word); -PlooksOnly=budget runs four casters and twelve bodies and logs LOOKS_REVIEW frame <scene> <avg> <worst>.
+    looksReviewClient: [dir: 'build/looks-review-client', user: 'LooksReview', size: review,
+                        props: ['hemomancy.looksReview': 'true', 'hemomancy.looksReview.only': gradleOr('looksOnly', '')]],
     // The Living Staff and mining (core-loop Track 8): staffs in frames from no rings to five, the held Staff young and
     // old, the pickaxe form digging and from the side, the morph into it, Lode Draw held and released, and Hematic
     // Hewing's tunnel and its sneaking face round a chest.
@@ -243,6 +267,11 @@ def reviewClients = [
                              props: ['hemomancy.liberPagesReview': 'true']],
     condenserReviewClient: [dir: 'build/condenser-client-review', user: 'CondenserReview', size: review,
                             props: ['hemomancy.condenserReview': 'true']],
+    // Temperament transfusion, stage 1: the Transfusion Chair bare, sacs and ticks on the stand, its screen, and a sitter
+    // mid-drip in third and first person (TransfusionClientReview); drop
+    // {"op":"create","name":"TransfusionReview","seed":"1"} after startup
+    transfusionReviewClient: [dir: 'build/transfusion-client', user: 'TransfusionRev', size: review,
+                              props: ['hemomancy.transfusionReview': 'true']],
     sickleStrokeReviewClient: [dir: 'build/sickle-stroke-review', user: 'SickleReview', size: review,
                                props: ['hemomancy.sickleStrokeReview': 'true']],
     infusionReviewClient: [dir: 'build/infusion-client-review', user: 'InfusionReview', size: review,

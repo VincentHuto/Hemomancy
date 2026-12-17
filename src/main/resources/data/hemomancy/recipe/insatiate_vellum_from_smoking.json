@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "ingredient": {
+    "item": "hemomancy:hollow_hide"
+  },
+  "result": {
+    "id": "hemomancy:insatiate_vellum"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

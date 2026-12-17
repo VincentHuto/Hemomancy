@@ -121,6 +121,10 @@ public final class CoreLoopLessons {
 			lesson(ALCHEMIST, "alchemist", "constitution", 3, ANY, 2,
 					List.of(b("balance", 2), b("crisis", 2), b("saints", 2)),
 					LiberEntryDefinitions.HUMORAL_CONSTITUTION),
+			// Temperament transfusion (2026-12-10): how the constitution just taught is steered, either way.
+			lesson(ALCHEMIST, "alchemist", "transfusion", 3, ANY, 2,
+					List.of(b("donors", 2), b("price", 2)),
+					LiberEntryDefinitions.TRANSFUSION),
 			lesson(ALCHEMIST, "alchemist", "beds", 3, ANY, 2,
 					List.of(b("strains", 2), b("timber", 2), b("crops", 2)),
 					LiberEntryDefinitions.STRAIN_BEDS),

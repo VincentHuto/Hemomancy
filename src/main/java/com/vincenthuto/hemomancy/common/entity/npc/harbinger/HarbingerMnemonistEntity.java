@@ -117,6 +117,8 @@ public class HarbingerMnemonistEntity extends com.vincenthuto.hemomancy.common.e
 				com.vincenthuto.hemomancy.common.tile.harbinger.crafting.upgrade.UpgradeStation.SCRIPTORIUM, "hemomancy.dialogue.mnemonist.option.leave");
 		tree = com.vincenthuto.hemomancy.common.entity.npc.dialogue.StationUpgradeDialogue.append(tree, serverPlayer,
 				com.vincenthuto.hemomancy.common.tile.harbinger.crafting.upgrade.UpgradeStation.LOOM, "hemomancy.dialogue.mnemonist.option.leave");
+		tree = WhaleSongDialogue.withMnemonistTithe(tree, WhaleSongDialogue.View.of(serverPlayer),
+				com.vincenthuto.hemomancy.common.mission.voyager.WhaleSin.canTithe(serverPlayer));
 		return CoreLoopLessonDialogue.append(ClinicalBloodDialogue.append(tree, serverPlayer, "mnemonist"), CoreLoopLessons.MNEMONIST,
 				serverPlayer);
 	}

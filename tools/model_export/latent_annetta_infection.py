@@ -1,24 +1,8 @@
-"""The Latent Infection: what the Draught of Still Mercy forces out of Annetta on the Unstained route.
-
-Emits LatentAnnettaInfectionModel.java plus 2x painted textures:
-  latent_annetta_infection.png       crimson fungus and vessel, ivory bone, black claws, red hair-rope
-  latent_annetta_infection_glow.png  the chest core and infected nodes only, rendered emissive
-
-    python tools/model_export/latent_annetta_infection.py            # write model + textures
-    python tools/model_export/latent_annetta_infection.py --preview  # also write build/latent_annetta_infection_preview.png
-
-Built at half size and rendered at 2x: a gaunt thing about five blocks tall, only vaguely humanoid. A pointed bone
-hood arches over an empty face and runs down into a toothed maw opening on the chest around a red core; ropes of
-red hair hang from under the hood (hers, taken with it). A ragged skirt of hanging vessel strands hides the serpentine
-lower half, whose tail trails behind over the floor shedding roots and mycelium. The far-left arm is twisted vessels
-ringed with vertebrae, coiled until it lashes out; the two skinny right arms end in long black hooked claws and
-both grip one gnarled lance. Crimson and ivory: the ivory is what is left of her robes and bones. No copper, no blue.
-"""
+"""Preview the previous latent annetta infection asset for comparison with the authored rig."""
 import argparse
-from pathlib import Path
 import math
 
-from annetta_kit import (MODEL_DIR, ROOT, TEXTURE_DIR, Rig, add, bone, clamp, entity_java_source, h, layout, mix,
+from annetta_kit import (ROOT, Rig, add, bone, clamp, h, layout, mix,
                          paint_atlases, preview_sheet, quads, smooth, transforms)
 
 import annetta_kit
@@ -28,7 +12,6 @@ import annetta_kit
 TEXEL_SCALE = 2
 annetta_kit.SCALE = TEXEL_SCALE
 
-JAVA = MODEL_DIR / 'LatentAnnettaInfectionModel.java'
 ATLAS_WIDTH = 128
 WAIST_Y = 4.0
 
@@ -431,50 +414,21 @@ def glow(cube, t):
 
 # ---------------------------------------------------------------- Java
 
-EXTRA_FIELDS = '''
-
-	private final ModelPart[] coils;
-	private final ModelPart[] tail;
-	private final ModelPart[] whipArm;
-	private final ModelPart[] hair;
-	private final ModelPart[] skirtStrands;'''
-
-EXTRA_CTOR = '''
-		this.coils = new ModelPart[]{this.coil0, this.coil1, this.coil2, this.coil3, this.coil4};
-		this.tail = new ModelPart[]{this.tail0, this.tail1, this.tail2, this.tail3, this.tail4, this.tail5,
-				this.tail6, this.tail7};
-		this.whipArm = new ModelPart[]{this.whipArm0, this.whipArm1, this.whipArm2, this.whipArm3, this.whipArm4,
-				this.whipArm5, this.whipArm6, this.whipArm7};
-		this.hair = new ModelPart[]{this.hairStrand0, this.hairStrand1, this.hairStrand2, this.hairStrand3,
-				this.hairStrand4, this.hairStrand5, this.hairStrand6, this.hairStrand7};
-		this.skirtStrands = new ModelPart[]{this.skirtStrand0, this.skirtStrand1, this.skirtStrand2, this.skirtStrand3,
-				this.skirtStrand4, this.skirtStrand5, this.skirtStrand6, this.skirtStrand7, this.skirtStrand8,
-				this.skirtStrand9, this.skirtStrand10, this.skirtStrand11, this.skirtStrand12, this.skirtStrand13};'''
-
-# The animation timelines live as plain Java beside this script so they read and diff as Java.
-EXTRA_METHODS = (Path(__file__).with_name('latent_annetta_infection_anim.java')).read_text(encoding='utf-8')
-
-EXTRA_IMPORTS = """import com.vincenthuto.hemomancy.common.entity.boss.annetta.LatentCombatRules;
-"""
-
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--preview', action='store_true')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--preview', action='store_true', help='Render the previous rig into build/')
     args = parser.parse_args()
+    if not args.preview:
+        from annetta_bosses import main as bake
+        bake()
+        return
+
     rig = infection()
     size = layout(rig, ATLAS_WIDTH)
-    base, glow_image = paint_atlases(rig, size, [paint, glow])
-    TEXTURE_DIR.mkdir(parents=True, exist_ok=True)
-    base.save(TEXTURE_DIR / 'latent_annetta_infection.png')
-    glow_image.save(TEXTURE_DIR / 'latent_annetta_infection_glow.png')
-    JAVA.write_text(entity_java_source(rig, size, 'LatentAnnettaInfectionEntity', 'latent_annetta_infection.py',
-                                       extra_fields=EXTRA_FIELDS, extra_ctor=EXTRA_CTOR,
-                                       extra_methods=EXTRA_METHODS, extra_imports=EXTRA_IMPORTS), encoding='utf-8')
-    print(f'latent infection: {sum(len(p["cubes"]) for p in rig.parts)} cubes, atlas {size[0]}x{size[1]}')
-    if args.preview:
-        q = quads(rig)
-        preview_sheet([(q, base, 0.0, 0.1), (q, base, math.pi / 2, 0.1), (q, base, 0.6, 0.15),
+    base, _ = paint_atlases(rig, size, [paint, glow])
+    q = quads(rig)
+    preview_sheet([(q, base, 0.0, 0.1), (q, base, math.pi / 2, 0.1), (q, base, 0.6, 0.15),
                        (q, base, math.pi * 0.8, 0.25)], ROOT / 'build/latent_annetta_infection_preview.png')
 
 

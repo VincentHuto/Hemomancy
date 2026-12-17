@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.worldgen.terrain.cortical;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -42,5 +43,47 @@ class CorticalArcActivityTest {
 		boolean[] firstTwoConsumed = { true, true, false };
 		assertEquals(-1, CorticalArcActivity.nearest(nodes, 2, firstTwoConsumed),
 				"a lone distant network must not arc to itself or a consumed endpoint");
+	}
+
+	@Test
+	void strike_pick_misses_four_in_five() {
+		List<BlockPos> nodes = List.of(BlockPos.ZERO, new BlockPos(40, 0, 0));
+		int picks = 0;
+		for (long roll = 0; roll < 1000; roll++) {
+			if (CorticalArcActivity.strikePick(nodes, roll) != null) {
+				picks++;
+			}
+		}
+		assertTrue(picks >= 150 && picks <= 250, "about one scan in five should strike: " + picks);
+	}
+
+	@Test
+	void strike_pick_lone_node() {
+		List<BlockPos> nodes = List.of(new BlockPos(5, 100, 5));
+		for (long roll = 0; roll < 100; roll++) {
+			CorticalArcActivity.StrikePick pick = CorticalArcActivity.strikePick(nodes, roll);
+			if (pick != null) {
+				assertEquals(0, pick.from());
+				assertEquals(-1, pick.to(), "a lone node has no return node");
+			}
+		}
+	}
+
+	@Test
+	void strike_pick_far_partner() {
+		List<BlockPos> nodes = List.of(BlockPos.ZERO, new BlockPos(200, 0, 0));
+		for (long roll = 0; roll < 100; roll++) {
+			CorticalArcActivity.StrikePick pick = CorticalArcActivity.strikePick(nodes, roll);
+			if (pick != null) {
+				assertEquals(-1, pick.to(), "a node 200 blocks off is beyond the bounce's reach");
+			}
+		}
+	}
+
+	@Test
+	void strike_pick_empty() {
+		for (long roll = 0; roll < 20; roll++) {
+			assertNull(CorticalArcActivity.strikePick(List.of(), roll));
+		}
 	}
 }

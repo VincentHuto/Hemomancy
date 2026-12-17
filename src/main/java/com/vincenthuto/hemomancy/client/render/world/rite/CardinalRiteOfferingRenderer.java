@@ -7,7 +7,7 @@ import static com.vincenthuto.hemomancy.client.render.world.rite.RiteSurface.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes;
+import com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState;
 import com.vincenthuto.hemomancy.client.data.CardinalRiteEventClientState.RiteEvent;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
@@ -62,18 +62,18 @@ public final class CardinalRiteOfferingRenderer {
 		Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
 		double time = AnimationTime.gameTime(mc.level, partialTick);
 		MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-		AnimusMortemRenderTypes.begin(time);
+		PlainBloodRenderTypes.begin(time);
 
 		boolean any = false;
 		VertexConsumer blood = null;
 		for (RiteEvent event : events) {
 			if (!visible(event, partialTick, camera)) continue;
-			if (blood == null) blood = buffers.getBuffer(AnimusMortemRenderTypes.ANIMUS);
+			if (blood == null) blood = buffers.getBuffer(PlainBloodRenderTypes.PLAIN);
 			drawVessel(poseStack, blood, event, camera, time, event.age(partialTick));
 			any = true;
 		}
 		if (!any) return;
-		buffers.endBatch(AnimusMortemRenderTypes.ANIMUS);
+		buffers.endBatch(PlainBloodRenderTypes.PLAIN);
 
 		long tick = mc.level.getGameTime();
 		for (RiteEvent event : events) {

@@ -27,7 +27,7 @@ class FirstDrawsProgressTest {
 	void unsupportedSourcesNeverCount() {
 		var progress = FirstDrawsProgress.EMPTY.record(ResourceLocation.parse("minecraft:zombie"))
 				.record(ResourceLocation.parse("minecraft:player"))
-				.record(ResourceLocation.parse("hemomancy:crimson_doe"));
+				.record(ResourceLocation.parse("hemomancy:hollowhind"));
 		assertEquals(0, progress.samples());
 		assertFalse(progress.complete());
 	}

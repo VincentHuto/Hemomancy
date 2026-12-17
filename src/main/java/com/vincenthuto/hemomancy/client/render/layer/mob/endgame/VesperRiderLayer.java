@@ -5,7 +5,6 @@ import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperMountModel;
 import com.vincenthuto.hemomancy.client.model.entity.boss.endgame.VesperTheCrownedRefusalModel;
 import com.vincenthuto.hemomancy.common.entity.boss.endgame.VesperTheCrownedRefusalEntity;
-import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -16,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Seats Vesper on the mount: the rider model follows the mount's seat as it bobs, rears and banks. */
 public final class VesperRiderLayer extends RenderLayer<VesperTheCrownedRefusalEntity, VesperMountModel> {
 	public static final ResourceLocation TEXTURE =
-			Hemomancy.rloc("textures/entity/boss/endgame/vesper_crowned_refusal.png");
+			Hemomancy.rloc("textures/entity/boss/endgame/vesper_rider.png");
 	/** The mount seat's rest pivot, in model units (see tools/model_export/vesper_mount.py). */
 	private static final float SEAT_X = 0.0F;
 	private static final float SEAT_Y = -35.0F;
@@ -25,12 +24,10 @@ public final class VesperRiderLayer extends RenderLayer<VesperTheCrownedRefusalE
 	private static final float RIDER_DROP = 1.6F;
 	private static final float RIDER_SHIFT_Z = -0.5F;
 
-	private final VesperTheCrownedRefusalModel rider;
+	private final VesperTheCrownedRefusalModel rider = new VesperTheCrownedRefusalModel();
 
-	public VesperRiderLayer(RenderLayerParent<VesperTheCrownedRefusalEntity, VesperMountModel> parent,
-			EntityModelSet models) {
+	public VesperRiderLayer(RenderLayerParent<VesperTheCrownedRefusalEntity, VesperMountModel> parent) {
 		super(parent);
-		this.rider = new VesperTheCrownedRefusalModel(models.bakeLayer(VesperTheCrownedRefusalModel.LAYER_LOCATION));
 	}
 
 	public VesperTheCrownedRefusalModel rider() {

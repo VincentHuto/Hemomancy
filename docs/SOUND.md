@@ -155,6 +155,16 @@ search phrases; it is a dated snapshot and is not edited.
   stand-ins: `magic.out_of_blood`, `item.living_spear.flare`, `station.somatic_loom.charge`,
   `station.somatic_loom.trace_retract`, `entity.erythromycelium_eruptus.swell`, `rite.brazier.memory`, `rite.floor_form`,
   `rite.sigil_awaken`.
+- The Whale Song and the Living Harpoon (2026-12-10): six events and thirteen files edited from Game Audio Pro without an
+  owner pick (built by `.superpowers/sdd/2026-12-10-whale-song-and-living-harpoon/sound_build.py`). The harpoon's throw
+  (a grab-and-throw, a low deep whoosh and a wet slurp), lodge (a sword into a body, a flesh hit and a dull iron thud),
+  chain (an iron rattle pitched to 0.65 and low-passed at 1.8 kHz, so it never rings) and reel (a crank ratchet over a
+  wet slurp) play as level sounds; the chain at the thrower at most every four ticks, a little higher the faster the
+  head flies, the reel at the thrower when the head turns home. The whale song is five slow low calls (door creaks,
+  a hippo groan, a distant monster groan and a creak, each pitched down to 0.35 to 0.6) over a faint drone, with
+  underwater echoes. `voyager.whale_song` is the cylinder's playback and carries a faint crackle and a narrow band;
+  `voyager.whale_song_bed` is the same song clean, played to the recorder alone at volume 0.35 when a recording's
+  counted seconds start and each time a song's length (30 s) has been counted, so copies never overlap.
 
 ## Open questions
 

@@ -12,6 +12,7 @@ import com.vincenthuto.hemomancy.common.mission.alchemist.OverworldFungalSurveyP
 import com.vincenthuto.hemomancy.common.mission.shared.VagrantMindInquiryProgress;
 import com.vincenthuto.hemomancy.common.mission.vicar.FirstBloodcraftLedgerProgress;
 import com.vincenthuto.hemomancy.common.mission.vicar.VoyagerIntroductionProgress;
+import com.vincenthuto.hemomancy.common.mission.voyager.LongDiveProgress;
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.degree.EnumArchonPath;
 import com.vincenthuto.hemomancy.client.screen.skilltree.harbinger.VeinBackgroundRenderer;
@@ -54,6 +55,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 	private static final int FIRST_DRAWS_HEIGHT = 42 + 3 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP);
 	private static final int FUNGAL_SURVEY_HEIGHT = 42 + 3 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP);
 	private static final int VOYAGER_INTRODUCTION_HEIGHT = 42 + 2 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP);
+	private static final int LONG_DIVE_HEIGHT = 42 + 4 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP);
 	private static final int CIRCUS_REFERRAL_HEIGHT = 42 + ASSIGNMENT_CARD_HEIGHT + CARD_GAP;
 	private static final int FIRST_CULTURE_HEIGHT = 42 + ASSIGNMENT_CARD_HEIGHT + CARD_GAP;
 	private static final int MORPHLING_HANDLING_HEIGHT = 42 + 2 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP);
@@ -136,6 +138,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 		THE_WORN_VOW(2, AssignmentCategory.VOCATION, THE_WORN_VOW_HEIGHT),
 		WOVEN_VESSEL(3, AssignmentCategory.MAIN, WOVEN_VESSEL_HEIGHT),
 		VOYAGER_INTRODUCTION(3, AssignmentCategory.SIDE, VOYAGER_INTRODUCTION_HEIGHT),
+		LONG_DIVE(3, AssignmentCategory.SIDE, LONG_DIVE_HEIGHT),
 		CIRCUS_REFERRAL(4, AssignmentCategory.SIDE, CIRCUS_REFERRAL_HEIGHT),
         CIRCUS_SCHOOL(3, AssignmentCategory.SIDE, 42 + 11 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP)),
 		CLINICAL_ECHOES(3, AssignmentCategory.SIDE, 42 + 3 * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP)),
@@ -189,6 +192,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 	private final int firstDrawsSpecies;
 	private final OverworldFungalSurveyProgress fungalSurvey;
 	private final VoyagerIntroductionProgress voyagerIntroduction;
+	private final LongDiveProgress longDive;
 	private final boolean circusDiscovered;
 	private final boolean ledgerGranted;
 	private final FirstSeparationLedgerProgress firstSeparation;
@@ -265,6 +269,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			boolean firstDrawsBriefed, int firstDrawsSamples, int firstDrawsSpecies,
 			OverworldFungalSurveyProgress fungalSurvey,
 			VoyagerIntroductionProgress voyagerIntroduction,
+			LongDiveProgress longDive,
 			boolean circusDiscovered,
 			FirstSeparationLedgerProgress firstSeparation,
 			boolean bodyAnswersBriefed, boolean bodyAnswersComplete, int thelemicMemoryCount,
@@ -304,6 +309,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 		this.firstDrawsSpecies = firstDrawsSpecies;
 		this.fungalSurvey = fungalSurvey;
 		this.voyagerIntroduction = voyagerIntroduction;
+		this.longDive = longDive;
 		this.circusDiscovered = circusDiscovered;
 		this.ledgerGranted = ledgerGranted;
 		this.firstSeparation = firstSeparation;
@@ -368,6 +374,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			boolean firstDrawsBriefed, int firstDrawsSamples, int firstDrawsSpecies,
 			OverworldFungalSurveyProgress fungalSurvey,
 			VoyagerIntroductionProgress voyagerIntroduction,
+			LongDiveProgress longDive,
 			boolean circusDiscovered,
 			FirstSeparationLedgerProgress firstSeparation,
 			boolean bodyAnswersBriefed, boolean bodyAnswersComplete, int thelemicMemoryCount,
@@ -401,6 +408,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 				firstRemnant, ledgerGranted, firstDrawsBriefed, firstDrawsSamples, firstDrawsSpecies,
 				fungalSurvey,
 				voyagerIntroduction,
+				longDive,
 				circusDiscovered,
 				firstSeparation,
 				bodyAnswersBriefed, bodyAnswersComplete, thelemicMemoryCount,
@@ -686,6 +694,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			case FIRST_DRAWS -> renderFirstDraws(gfx, x, y, w, mouseX, mouseY);
 			case FUNGAL_SURVEY -> renderFungalSurvey(gfx, x, y, w, mouseX, mouseY);
 			case VOYAGER_INTRODUCTION -> renderVoyagerIntroduction(gfx, x, y, w, mouseX, mouseY);
+			case LONG_DIVE -> renderLongDive(gfx, x, y, w, mouseX, mouseY);
 			case CIRCUS_REFERRAL -> renderCircusReferral(gfx, x, y, w, mouseX, mouseY);
             case CIRCUS_SCHOOL -> renderCircusSchool(gfx, x, y, w, mouseX, mouseY);
 			case FIRST_CULTURE -> renderFirstCulture(gfx, x, y, w, mouseX, mouseY);
@@ -932,6 +941,30 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 				w - 16, ASSIGNMENT_CARD_HEIGHT, voyagerIntroduction.reported(), VICAR_PORTRAIT,
 				"screen.hemomancy.harbinger_assignment_ledger.step.voyager_report",
 				"screen.hemomancy.harbinger_assignment_ledger.step.voyager_report.desc", mouseX, mouseY);
+	}
+
+	/** The Long Dive: take the cylinder, record the song, hear it aboard, return it. A finished dive fills every step. */
+	private void renderLongDive(GuiGraphics gfx, int x, int y, int w, int mouseX, int mouseY) {
+		String title = "screen.hemomancy.harbinger_assignment_ledger.long_dive.title";
+		String progress = "screen.hemomancy.harbinger_assignment_ledger.first_separation.progress";
+		boolean done = longDive.complete();
+		boolean[] complete = {longDive.accepted() || done, longDive.recorded() || longDive.heard() || done,
+				longDive.heard() || done, done};
+		String[] steps = {"cylinder", "record", "hear", "return"};
+		int finished = 0;
+		for (boolean step : complete) if (step) finished++;
+		if (renderCollapsedAssignmentIfNeeded(gfx, AssignmentSection.LONG_DIVE, x, y, w,
+				VOYAGER_PORTRAIT, title, progress, finished, steps.length, done)) return;
+		gfx.fill(x, y, x + w, y + LONG_DIVE_HEIGHT, PANEL_DARK);
+		ScreenDrawUtils.drawBorder(gfx, x, y, w, LONG_DIVE_HEIGHT, BORDER, BORDER_MUTED);
+		renderGroupHeader(gfx, AssignmentSection.LONG_DIVE, x + 8, y + 6, w - 16,
+				title, progress, finished, steps.length, done);
+		drawProgressBar(gfx, x + 8, y + 31, w - 16, 7, finished, steps.length);
+		for (int i = 0; i < steps.length; i++) {
+			String key = "screen.hemomancy.harbinger_assignment_ledger.step.long_dive_" + steps[i];
+			renderAssignmentCard(gfx, x + 8, y + 42 + i * (ASSIGNMENT_CARD_HEIGHT + CARD_GAP), w - 16,
+					ASSIGNMENT_CARD_HEIGHT, complete[i], VOYAGER_PORTRAIT, key, key + ".desc", mouseX, mouseY);
+		}
 	}
 
 	private void renderCircusReferral(GuiGraphics gfx, int x, int y, int w, int mouseX, int mouseY) {
@@ -1817,6 +1850,7 @@ public class HarbingerAssignmentLedgerScreen extends Screen {
 			case FIRST_DRAWS -> firstDrawsBriefed && firstDrawsSamples >= 5 && firstDrawsSpecies >= 3;
 			case FUNGAL_SURVEY -> fungalSurvey.reported();
 			case VOYAGER_INTRODUCTION -> voyagerIntroduction.reported();
+			case LONG_DIVE -> longDive.complete();
 			case CIRCUS_REFERRAL -> circusDiscovered;
             case CIRCUS_SCHOOL -> CircusSchoolLedgerState.completedCount() == 10;
 			case FIRST_CULTURE -> firstCultureComplete;

@@ -24,7 +24,8 @@ import java.util.List;
 
 /**
  * The Mnemonist's dialogue events: starter memories, the Vagrant Mind and Chamber errands, the Woven Vessel,
- * the Reliquary, the blank-memory recipe, the Scriptorium lesson and the Vein Mason counsel.
+ * the Reliquary, the blank-memory recipe, the Scriptorium lesson, the Vein Mason counsel and the tithe that lifts
+ * Mnemonic Drowning.
  */
 final class MnemonistDialogueEvents {
 	private MnemonistDialogueEvents() {
@@ -70,6 +71,8 @@ final class MnemonistDialogueEvents {
 		}
 		case HarbingerMnemonistDialogueTrees.EVENT_ANCHORITE_COUNSEL ->
 				VeinMasonAssignments.onCounsel(player);
+		case WhaleSongDialogue.MNEMONIST_TITHE -> event.setRewardDelivered(
+				com.vincenthuto.hemomancy.common.mission.voyager.WhaleSin.tithe(player, player.level().getEntity(event.getEntityId())));
 		case HarbingerMnemonistDialogueTrees.EVENT_WOVEN_VESSEL_TURN_IN ->
 				event.setRewardDelivered(handleMnemonistWovenVessel(player, event.getEntityId()));
 		case HarbingerMnemonistDialogueTrees.EVENT_BLANK_MEMORY_RECIPE -> {

@@ -15,6 +15,7 @@ import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationParticles;
 import com.vincenthuto.hemomancy.common.entity.HemoEntityPredicates;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.ductilis.Paralysis;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.particle.HemoParticleData;
@@ -84,7 +85,8 @@ public final class HematicRiposteEvents {
 		RIPOSTES.put(player.getUUID(), new Riposte(player.level().getGameTime(), side));
 		// A keyed cue would only refresh while alive; retire it so every cast replays the full swing.
 		ManipulationVisuals.attached(player, ManipulationVisuals.Form.RIPOSTE, 0, 0, 0);
-		ManipulationVisuals.attached(player, ManipulationVisuals.Form.RIPOSTE, 1.0D, VISUAL_TICKS, encodeSeed(side, tilt));
+		ManipulationVisuals.attached(player, ManipulationVisuals.Form.RIPOSTE, 1.0D, VISUAL_TICKS,
+				PlainBlood.forCaster(player, encodeSeed(side, tilt)));
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
 				SoundInit.MANIPULATION_HEMATIC_RIPOSTE_EMERGE.get(), SoundSource.PLAYERS, 0.8F,
 				0.9F + player.getRandom().nextFloat() * 0.2F);
@@ -192,7 +194,7 @@ public final class HematicRiposteEvents {
 		ServerLevel level = player.serverLevel();
 		Vec3 dir = direction.lengthSqr() < 1.0E-6D ? player.getLookAngle() : direction.normalize();
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.RIPOSTE_STRIKE, contact, contact.add(dir),
-				projectile ? 0.8D : 1.0D, 10, projectile ? 2 : 1);
+				projectile ? 0.8D : 1.0D, 10, PlainBlood.forCaster(player, projectile ? 2 : 1));
 		if (!projectile)
 			PacketHandler.sendClawSlash(contact, dir, ANIMUS_RED, riposte.side < 0, 0.65F, 48, level);
 		level.sendParticles(HemoParticleData.hitGlow(HOT_CORE), contact.x, contact.y, contact.z,

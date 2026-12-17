@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.event.HarbingerAdvancementGranter;
 import com.vincenthuto.hemomancy.common.init.SoundInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.armor.CleatsFitting;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.moveset.MoveService;
 import com.vincenthuto.hemomancy.common.network.PacketHandler;
 import com.vincenthuto.hemomancy.common.network.capa.harbinger.PacketSyncCling;
@@ -61,7 +62,7 @@ public final class ClingService {
 		sync(player);
 		Vec3 at = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5D));
 		ManipulationVisuals.burst(player.serverLevel(), ManipulationVisuals.Form.ANIMUS_CONJURE, player.position()
-				.add(0.0D, player.getBbHeight() * 0.5D, 0.0D), at, 0.45D, 10);
+				.add(0.0D, player.getBbHeight() * 0.5D, 0.0D), at, 0.45D, 10, PlainBlood.forCaster(player, 1));
 		player.level().playSound(null, at.x, at.y, at.z, SoundInit.PLAYER_CLING_ATTACH.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
 		HarbingerAdvancementGranter.grantIfNotDone(player, HarbingerAdvancementGranter.ADV_CLINGING);
 	}

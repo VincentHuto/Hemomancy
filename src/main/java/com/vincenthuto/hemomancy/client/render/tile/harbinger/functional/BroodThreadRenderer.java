@@ -51,7 +51,7 @@ public final class BroodThreadRenderer {
 		KeptSpecimen kept = vessel.kept();
 		float quickening = kept.quickening(level.getGameTime(), partialTick);
 		if (quickening > 0.0F) {
-			bloom(poseStack, buffer.getBuffer(ManipulationMaterials.ANIMUS.renderType()),
+			bloom(poseStack, buffer.getBuffer(ManipulationMaterials.PLAIN.renderType()),
 					SpecimenBrood.glassCentre(vessel).subtract(base), quickening, time);
 		}
 		if (!kept.broodBearer() || !kept.living()) return;
@@ -63,7 +63,7 @@ public final class BroodThreadRenderer {
 		Vec3 to = SpecimenBrood.threadAnchor(vessel).subtract(base);
 		float alpha = (fed ? 0.75F : 0.4F) + 0.25F * progress;
 		double width = 0.045D + 0.045D * progress;
-		VertexConsumer consumer = buffer.getBuffer(ManipulationMaterials.ANIMUS.renderType());
+		VertexConsumer consumer = buffer.getBuffer(ManipulationMaterials.PLAIN.renderType());
 		strand(poseStack, consumer, from, to, width, time * 0.05D, alpha);
 		strand(poseStack, consumer, from, to, width * 0.65D, time * 0.05D + Math.PI, alpha * 0.85F);
 		if (fed) {

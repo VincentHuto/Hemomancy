@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * The Specimen Vat as an item (core-loop Track 5). A vat picked up with its creature carries it, with its Vigor, and
- * stacks no further. A creature goes in by being led to a placed vat, not by the item.
+ * stacks no further. A placed vat accepts a seed sample or a brood.
  */
 public class SpecimenVatBlockItem extends BlockItem {
 	public SpecimenVatBlockItem(Block block, Properties properties) {

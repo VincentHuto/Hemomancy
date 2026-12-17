@@ -255,7 +255,7 @@ public class BloodVialItem extends Item {
 				ItemStack sample = stack.getCount() == 1 ? stack : stack.copyWithCount(1);
 				tag.putString(TAG_ENTITY_TYPE, entityTypeId.toString());
 				tag.putBoolean(TAG_STATE, true);
-				tag.putString(BloodSampleData.TAG_DONOR, entity.getStringUUID());
+				tag.putString(BloodSampleData.TAG_DONOR, BloodSampleData.fieldDonor(entity));
 				sample.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
                 if (entity instanceof Player donor) com.vincenthuto.hemomancy.common.rite.succession.SuccessionSamples.fill(sample, donor, null, "");
                 sample.remove(DataComponentInit.BLOOD_SAMPLE_IDENTIFIED.get());

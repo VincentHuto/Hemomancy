@@ -29,7 +29,7 @@ public final class SpecimenBestiaryDefinitions {
 			specimen("blood_lantern_jelly"),
 			specimen("chalybeate_snail"),
 			specimen("chitinite"),
-			specimen("crimson_doe"),
+			specimen("hollowhind"),
 			specimen("desiccant"),
 			specimen("fervent_chitinite"),
 			specimen("hematic_burrower"),

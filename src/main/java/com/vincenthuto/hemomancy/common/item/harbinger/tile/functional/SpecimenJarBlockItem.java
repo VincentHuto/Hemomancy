@@ -30,7 +30,7 @@ public class SpecimenJarBlockItem extends BlockItem {
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
 			InteractionHand hand) {
-		if (SpecimenJarData.hasSpecimen(stack)) {
+		if (SpecimenJarData.hasContents(stack)) {
 			return InteractionResult.PASS;
 		}
 		// One rule for keeping a creature at all, shared with the leash and the vat (core-loop Track 5).
@@ -55,6 +55,8 @@ public class SpecimenJarBlockItem extends BlockItem {
 		}
 
 		// A creature riding something is lifted off first: a passenger does not save, and would be deleted unsaved.
+		if (target instanceof com.vincenthuto.hemomancy.common.entity.mob.arthropod.LanternTickEntity tick
+				&& !tick.livingTank().mayHandle(player)) return InteractionResult.PASS;
 		if (target.isPassenger()) target.stopRiding();
 		if (target instanceof net.minecraft.world.entity.Mob led) MenagerieLeash.release(led, false);
 		CompoundTag specimen = SpecimenJarData.captureEntity(target);
@@ -96,12 +98,24 @@ public class SpecimenJarBlockItem extends BlockItem {
 
 	/** A filled jar holds one creature and stacks no further (core-loop Track 5). */
 	@Override
+	public Component getName(ItemStack stack) {
+		var kind = SpecimenJarData.parasite(stack);
+		return kind == null ? super.getName(stack) : Component.translatable("item.hemomancy.parasite_jar", kind.displayName());
+	}
+
+	@Override
 	public int getMaxStackSize(ItemStack stack) {
-		return SpecimenJarData.hasSpecimen(stack) ? 1 : super.getMaxStackSize(stack);
+		return SpecimenJarData.hasContents(stack) ? 1 : super.getMaxStackSize(stack);
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		var parasite = SpecimenJarData.parasite(stack);
+		if (parasite != null) {
+			tooltip.add(Component.translatable(parasite == com.vincenthuto.hemomancy.common.entity.menagerie.WildParasite.MOSQUITO
+					? "tooltip.hemomancy.parasite_jar.roost" : "tooltip.hemomancy.parasite_jar.vat").withStyle(ChatFormatting.GRAY));
+			return;
+		}
 		appendKept(stack, tooltip);
 	}
 

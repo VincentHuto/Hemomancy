@@ -81,6 +81,8 @@ public final class ModelRegistrar {
         for (String part : MasonsEffigyRenderer.PART_MODELS)
             event.register(MasonsEffigyRenderer.part(part));
         event.register(MycelialLanternRenderer.GAUGE_BLOOD);
+        for (String part : TransfusionChairRenderer.PART_MODELS)
+            event.register(TransfusionChairRenderer.part(part));
         for (String part : com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.SomaticLoomRenderer.PART_MODELS)
             event.register(com.vincenthuto.hemomancy.client.render.tile.harbinger.crafting.SomaticLoomRenderer.part(part));
         event.register(ModelResourceLocation.standalone(Hemomancy.rloc("item/blood_absorption_texture")));

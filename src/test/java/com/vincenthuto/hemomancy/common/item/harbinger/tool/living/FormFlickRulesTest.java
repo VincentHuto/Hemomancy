@@ -81,6 +81,39 @@ class FormFlickRulesTest {
 		assertNull(out.reason());
 	}
 
+	// ── A fitting's form override (the Whalesong Scrimshaw, 2026-12-10) ──
+
+	@Test
+	void anOverrideGoesOutWithNoTemper() {
+		var d = FormFlickRules.decide(true, false, false, false, 100, null, false, "conjure_harpoon");
+		assertEquals(FormFlickRules.Outcome.OUT, d.outcome());
+		assertEquals("conjure_harpoon", d.form());
+	}
+
+	@Test
+	void anOverrideBeatsTheTempersFormAndItsUnlearnedRefusal() {
+		var d = FormFlickRules.decide(true, false, false, false, 100, EnumBloodTemper.MORTEM, false, "conjure_harpoon");
+		assertEquals("conjure_harpoon", d.form());
+	}
+
+	@Test
+	void anOverrideStillObeysPlantedSeatedNoStaffAndLockout() {
+		assertEquals(FormFlickRules.PLANTED, FormFlickRules.decide(true, false, true, false, 100, null, false, "conjure_harpoon").reason());
+		assertEquals(FormFlickRules.SEATED, FormFlickRules.decide(true, false, false, true, 100, null, false, "conjure_harpoon").reason());
+		assertEquals(FormFlickRules.NO_STAFF, FormFlickRules.decide(false, false, false, false, 100, null, false, "conjure_harpoon").reason());
+		assertEquals(FormFlickRules.LOCKED, FormFlickRules.decide(true, false, false, false, 1, null, false, "conjure_harpoon").reason());
+	}
+
+	@Test
+	void aFormThatIsOutStillFlicksBack() {
+		assertEquals(FormFlickRules.Outcome.BACK, FormFlickRules.decide(true, true, false, false, 100, null, false, "conjure_harpoon").outcome());
+	}
+
+	@Test
+	void noOverrideLeavesTheOldRulesAlone() {
+		assertEquals(FormFlickRules.NO_TEMPER, FormFlickRules.decide(true, false, false, false, 100, null, false, null).reason());
+	}
+
 	private static void assertReason(String reason, FormFlickRules.Decision decision) {
 		assertEquals(FormFlickRules.Outcome.REFUSED, decision.outcome());
 		assertEquals(reason, decision.reason());

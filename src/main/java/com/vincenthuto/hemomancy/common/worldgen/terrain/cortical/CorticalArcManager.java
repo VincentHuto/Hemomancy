@@ -2,9 +2,12 @@ package com.vincenthuto.hemomancy.common.worldgen.terrain.cortical;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
+import com.vincenthuto.hemomancy.common.network.PacketHandler;
+import com.vincenthuto.hemomancy.common.network.cortical.CorticalStormStrikePacket;
 import com.vincenthuto.hutoslib.common.lightning.LightningTestConfig;
 import com.vincenthuto.hutoslib.common.lightning.LightningTesterSpawner;
 
@@ -64,6 +67,7 @@ public final class CorticalArcManager {
 
 	private static void arc(ServerLevel level, ServerPlayer player) {
 		List<BlockPos> nodes = collectNodes(level, player.blockPosition());
+		strike(level, player, nodes);
 		if (nodes.size() < 2) {
 			return;
 		}
@@ -88,6 +92,19 @@ public final class CorticalArcManager {
 			LightningTesterSpawner.spawn(level, start, end, NERVE_ARC_CONFIG);
 			fired++;
 		}
+	}
+
+	/**
+	 * Now and then a storm strike: one node, and a partner when one is in reach, named to this player only. The storm
+	 * is ambience, so a per-player rate keeps a crowd from multiplying it; the client stages the bounce.
+	 */
+	private static void strike(ServerLevel level, ServerPlayer player, List<BlockPos> nodes) {
+		CorticalArcActivity.StrikePick pick = CorticalArcActivity.strikePick(nodes, level.random.nextLong());
+		if (pick == null) {
+			return;
+		}
+		Optional<BlockPos> to = pick.to() < 0 ? Optional.empty() : Optional.of(nodes.get(pick.to()));
+		PacketHandler.sendToPlayer(player, new CorticalStormStrikePacket(nodes.get(pick.from()), to, level.random.nextLong()));
 	}
 
 	/**

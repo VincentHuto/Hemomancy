@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCombatHelper;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbSculpting;
 import com.vincenthuto.hemomancy.common.manipulation.verb.VerbTarget;
@@ -145,7 +146,8 @@ public final class LivingLandSculpting implements VerbSculpting {
 		ServerLevel level = player.serverLevel();
 		Vec3 face = LivingLandTerrainRules.root(patch.pos, patch.face);
 		ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_CONJURE, face,
-				face.add(Vec3.atLowerCornerOf(patch.face.getNormal())), 1.2D, LivingLandTerrainRules.CHARGE_TICKS);
+				face.add(Vec3.atLowerCornerOf(patch.face.getNormal())), 1.2D, LivingLandTerrainRules.CHARGE_TICKS,
+				PlainBlood.forCaster(player, 1));
 		level.playSound(null, face.x, face.y, face.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.PLAYERS, 1.0F, 0.5F);
 	}
 
@@ -265,7 +267,7 @@ public final class LivingLandSculpting implements VerbSculpting {
 			patch.raised++;
 			Vec3 at = Vec3.atCenterOf(step.into());
 			ManipulationVisuals.burst(level, ManipulationVisuals.Form.ANIMUS_IMPACT, at,
-					at.add(Vec3.atLowerCornerOf(patch.face.getNormal())), 0.7D, 10);
+					at.add(Vec3.atLowerCornerOf(patch.face.getNormal())), 0.7D, 10, PlainBlood.forCaster(player, 1));
 			level.playSound(null, at.x, at.y, at.z, state.getSoundType().getPlaceSound(), SoundSource.PLAYERS, 1.0F, 0.6F);
 		}
 		if (patch.raised > 0 && (patch.marker == null || patch.marker.isRemoved())) {

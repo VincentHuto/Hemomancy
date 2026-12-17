@@ -39,7 +39,7 @@ class MobDropConsolidationTest {
                 assertEquals("hemomancy:raw_" + food, recipe.getAsJsonObject("ingredient").get("item").getAsString());
                 assertEquals("hemomancy:cooked_" + food, recipe.getAsJsonObject("result").get("id").getAsString());
             }
-            String mob = food.equals("venison") ? "crimson_doe" : food;
+            String mob = food.equals("venison") ? "hollowhind" : food;
             var loot = json("data/hemomancy/loot_table/entities/" + mob + ".json").toString();
             assertTrue(loot.contains("minecraft:furnace_smelt"));
             assertTrue(loot.contains("is_on_fire"));

@@ -8,6 +8,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.manip.*;
 import com.vincenthuto.hemomancy.common.capability.player.unstained.*;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
+import com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules;
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipLevel;
 import com.vincenthuto.hemomancy.common.manipulation.family.ManipulationFamilyRegistry;
@@ -251,8 +252,10 @@ final class ManipulationsSubcommand {
 		}
 	}
 
+	/** A memory the command can teach: not a form a fitting gives, which nobody learns. */
 	private static boolean isAvailableManipulation(BloodManipulation manipulation) {
-		return manipulation != null && manipulation != BloodManipulation.BLANK;
+		return manipulation != null && manipulation != BloodManipulation.BLANK
+				&& !LivingStaffWeaponFormRules.isFittingForm(manipulation.getName());
 	}
 
 	private static CompletableFuture<Suggestions> suggestManipulations(SuggestionsBuilder builder) {

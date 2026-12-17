@@ -1,4 +1,4 @@
-"""Own art for the mob effects that shared a byte-identical icon (VX-16, FX-19).
+"""Own art for the mob effects that shared a byte-identical icon (VX-16, FX-19), and for Assimilating (transfusion).
 
 Each icon is drawn from a few shapes on an 18 x 18 grid, the size vanilla draws an effect at, so every texel lands on
 one screen texel. A shape is shaded light on its upper-left edge and dark on its lower-right edge, then the whole icon
@@ -298,8 +298,22 @@ def morphling_sealed():
     return icon
 
 
-ICONS = dict(grave_debt=grave_debt, insatiable_hunger=insatiable_hunger, blood_drunkenness=blood_drunkenness,
-             conductive_mark=conductive_mark, monolithic_dislocation=monolithic_dislocation,
+def assimilating():
+    """A donor's drop sinking into a vein, its red not yet one with the vein's own."""
+    icon = Icon()
+    vein = poly([(0, 13), (6, 12.5), (12, 13), (18, 12.5), (18, 16.5), (12, 17), (6, 16.5), (0, 17)])
+    icon.fill(vein, LACQUER, LACQUER_LIGHT, BLOOD_DARK)
+    icon.fill(line(1, 15, 16, 15), BLOOD_DARK)
+    icon.fill(drop(9, 9, 4.2, 8.5), CRIMSON, BLOOD_SHINE, BLOOD_DARK)
+    icon.fill(rect(7, 13, 11, 14), CRIMSON)
+    for x in (5, 13):
+        icon.dot(x, 15, CRIMSON)
+    icon.dot(7, 7, IVORY).dot(7, 8, BLOOD_SHINE)
+    return icon
+
+
+ICONS = dict(assimilating=assimilating, grave_debt=grave_debt, insatiable_hunger=insatiable_hunger, blood_drunkenness=blood_drunkenness,
+             monolithic_dislocation=monolithic_dislocation,
              counterfeit_scar=counterfeit_scar, hemolysis=hemolysis, web_mobility=web_mobility,
              wither_resistance=wither_resistance, explosion_resistance=explosion_resistance,
              cryoprotection=cryoprotection, ender_resistance=ender_resistance, stung=stung, pinned=pinned,
@@ -308,7 +322,8 @@ ICONS = dict(grave_debt=grave_debt, insatiable_hunger=insatiable_hunger, blood_d
 
 def preview(images):
     scale, label = 8, 14
-    sheet = Image.new('RGBA', (5 * SIZE * scale, 3 * (SIZE * scale + label)), (52, 52, 58, 255))
+    rows = (len(images) + 4) // 5
+    sheet = Image.new('RGBA', (5 * SIZE * scale, rows * (SIZE * scale + label)), (52, 52, 58, 255))
     draw = ImageDraw.Draw(sheet)
     for i, (name, img) in enumerate(images.items()):
         x, y = (i % 5) * SIZE * scale, (i // 5) * (SIZE * scale + label)

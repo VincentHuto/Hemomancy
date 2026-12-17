@@ -9,27 +9,22 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.mojang.serialization.Codec;
-import com.vincenthuto.hemomancy.Hemomancy;
-import com.vincenthuto.hemomancy.common.init.BiomeInit;
 import com.vincenthuto.hemomancy.common.init.BlockInit;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalArchipelagoPlan;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalArchipelagoPlan.Kind;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalArchipelagoPlan.Node;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalAxis;
+import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalMinds;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalIslandShape;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalNetworkPlan;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalNetworkPlan.Cable;
 import com.vincenthuto.hemomancy.common.worldgen.terrain.cortical.CorticalNetworkPlan.Island;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.QuartPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -38,8 +33,6 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.structure.StructureSet;
-import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 
 /**
  * Builds every Cortical Drift island, hub and nerve cable from {@link CorticalArchipelagoPlan}.
@@ -55,13 +48,12 @@ public class CorticalArchipelagoFeature extends Feature<NoneFeatureConfiguration
 	private static final int HUB_RADIUS = 2;
 	private static final int ANCHOR_RADIUS = 2;
 	private static final double MIN_SPAN = 2.0D;
-	private static final ResourceKey<StructureSet> VAGRANT_MIND_SET = ResourceKey
-			.create(Registries.STRUCTURE_SET, Hemomancy.rloc("vagrant_mind"));
 
-	private record Link(Node from, Node to, boolean bundle) {}
-	private record MindCandidate(int x, int z) {}
+	/** A cable between two planned nodes. */
+	public record Link(Node from, Node to, boolean bundle) {}
 
-	private record RegionPlan(List<Node> nodes, List<Link> links) {}
+	/** One Mind's archipelago: its islands and hubs, and the cables between them. */
+	public record RegionPlan(List<Node> nodes, List<Link> links) {}
 
 	/**
 	 * Finished orbital plans keyed by world/dimension seed plus Mind centre. Every intersecting
@@ -87,15 +79,11 @@ public class CorticalArchipelagoFeature extends Feature<NoneFeatureConfiguration
 		ChunkGenerator generator = context.chunkGenerator();
 		RandomState randomState = level.getLevel().getChunkSource().randomState();
 		int placed = 0;
-		BiomeSource biomes = generator.getBiomeSource();
-		Climate.Sampler sampler = randomState.sampler();
-		for (MindCandidate mind : mindCandidates(level, biomes, sampler, chunk)) {
-			long orbitSeed = orbitSeed(level, mind.x(), mind.z());
-			if (!REGION_CACHE.containsKey(orbitSeed) && REGION_CACHE.size() > REGION_CACHE_LIMIT) {
-				REGION_CACHE.clear();
-			}
-			RegionPlan plan = REGION_CACHE.computeIfAbsent(orbitSeed,
-					seed -> planOrbit(level, generator, randomState, seed, mind));
+		// Minds whose orbits could reach this chunk: ORBIT_REACH past its edges on every side.
+		int half = 8;
+		for (CorticalMinds.Mind mind : CorticalMinds.near(level.getLevel(), chunk.getMinBlockX() + half,
+				chunk.getMinBlockZ() + half, ORBIT_REACH + half)) {
+			RegionPlan plan = plan(level, generator, randomState, mind);
 			for (Node node : plan.nodes()) {
 				placed += node.kind() == Kind.ISLAND ? drawIsland(level, chunk, node) : drawHub(level, chunk, node);
 			}
@@ -116,6 +104,23 @@ public class CorticalArchipelagoFeature extends Feature<NoneFeatureConfiguration
 		return placed > 0;
 	}
 
+	/**
+	 * The archipelago of one Mind, exactly as chunks generate it, from the biome source and density function only (no
+	 * chunk is loaded). The Cortical Storm's sync asks for it to plan its cloud banks around the islands.
+	 */
+	public static RegionPlan plan(ServerLevel level, CorticalMinds.Mind mind) {
+		return plan(level, level.getChunkSource().getGenerator(), level.getChunkSource().randomState(), mind);
+	}
+
+	private static RegionPlan plan(WorldGenLevel level, ChunkGenerator generator, RandomState randomState,
+			CorticalMinds.Mind mind) {
+		long orbitSeed = orbitSeed(level, mind.x(), mind.z());
+		if (!REGION_CACHE.containsKey(orbitSeed) && REGION_CACHE.size() > REGION_CACHE_LIMIT) {
+			REGION_CACHE.clear();
+		}
+		return REGION_CACHE.computeIfAbsent(orbitSeed, seed -> planOrbit(level, generator, randomState, seed, mind));
+	}
+
 	private static long orbitSeed(WorldGenLevel level, int mindX, int mindZ) {
 		long dimension = level.getLevel().dimension().location().hashCode() * 0x9E3779B97F4A7C15L;
 		return level.getSeed() ^ dimension ^ (mindX * 341873128712L + mindZ * 132897987541L);
@@ -124,7 +129,7 @@ public class CorticalArchipelagoFeature extends Feature<NoneFeatureConfiguration
 	// ---- planning (biome source + density function only; never generated chunk state) ----
 
 	private static RegionPlan planOrbit(WorldGenLevel level, ChunkGenerator generator, RandomState randomState,
-			long orbitSeed, MindCandidate mind) {
+			long orbitSeed, CorticalMinds.Mind mind) {
 		List<Node> nodes = CorticalArchipelagoPlan.plan(orbitSeed, mind.x(), mind.z(), (x, z, radius) -> {
 			int reach = Mth.ceil(radius * 1.4D) + FOOTPRINT_PAD;
 			// Edge registration also covers the barrens band at vanilla continent rims; keep our islands
@@ -165,48 +170,10 @@ public class CorticalArchipelagoFeature extends Feature<NoneFeatureConfiguration
 		return new RegionPlan(List.copyOf(nodes), List.copyOf(links));
 	}
 
-	/**
-	 * Actual Vagrant Mind placement candidates whose orbital systems could intersect this chunk.
-	 * Uses the world seed exactly as random-spread structure placement does.
-	 */
-	private static List<MindCandidate> mindCandidates(WorldGenLevel level, BiomeSource biomes,
-			Climate.Sampler sampler, ChunkPos chunk) {
-		List<MindCandidate> result = new ArrayList<>();
-		var set = level.registryAccess().registry(Registries.STRUCTURE_SET)
-				.flatMap(registry -> registry.getOptional(VAGRANT_MIND_SET));
-		if (set.isEmpty() || !(set.get().placement() instanceof RandomSpreadStructurePlacement placement)) {
-			return result;
-		}
-		int spacing = placement.spacing();
-		int minChunkX = Math.floorDiv(chunk.getMinBlockX() - ORBIT_REACH, 16);
-		int maxChunkX = Math.floorDiv(chunk.getMaxBlockX() + ORBIT_REACH, 16);
-		int minChunkZ = Math.floorDiv(chunk.getMinBlockZ() - ORBIT_REACH, 16);
-		int maxChunkZ = Math.floorDiv(chunk.getMaxBlockZ() + ORBIT_REACH, 16);
-		long worldSeed = level.getSeed();
-		for (int gx = Math.floorDiv(minChunkX, spacing); gx <= Math.floorDiv(maxChunkX, spacing); gx++) {
-			for (int gz = Math.floorDiv(minChunkZ, spacing); gz <= Math.floorDiv(maxChunkZ, spacing); gz++) {
-				ChunkPos candidate = placement.getPotentialStructureChunk(worldSeed, gx * spacing, gz * spacing);
-				int x = candidate.getMiddleBlockX();
-				int z = candidate.getMiddleBlockZ();
-				if (x >= chunk.getMinBlockX() - ORBIT_REACH && x <= chunk.getMaxBlockX() + ORBIT_REACH
-						&& z >= chunk.getMinBlockZ() - ORBIT_REACH && z <= chunk.getMaxBlockZ() + ORBIT_REACH
-						&& isDrift(biomes, sampler, x, z)) {
-					result.add(new MindCandidate(x, z));
-				}
-			}
-		}
-		return result;
-	}
-
 	private static boolean isSolid(WorldGenLevel level, ChunkGenerator generator, RandomState randomState, int x,
 			int z) {
 		return generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, randomState) > level
 				.getMinBuildHeight();
-	}
-
-	private static boolean isDrift(BiomeSource biomes, Climate.Sampler sampler, int x, int z) {
-		return biomes.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z), sampler)
-				.is(BiomeInit.CORTICAL_DRIFT);
 	}
 
 	private static String unorderedKey(Island a, Island b) {

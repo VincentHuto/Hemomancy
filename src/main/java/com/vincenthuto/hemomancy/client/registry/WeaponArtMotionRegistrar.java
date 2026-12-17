@@ -34,6 +34,7 @@ public final class WeaponArtMotionRegistrar {
 		com.vincenthuto.hemomancy.client.player.LivingClawsMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingSickleMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingSpearMotions.register();
+		com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.register();
 		com.vincenthuto.hemomancy.client.player.LivingFlailMotions.register();
 		LivingBladeMotions.register();
 		LivingTorchMotions.register();
@@ -55,6 +56,20 @@ public final class WeaponArtMotionRegistrar {
 				new ArmPose(PeoplesSteepleMotions.CARRY_X, -PeoplesSteepleMotions.CARRY_Y, 0, 0, 1,
 						PeoplesSteepleMotions.CARRY_OFF_X, -.10F, 0),
 				-.32F, .10F, -.20F, 0, -.72F, .82F));
+		// The Living Harpoon (2026-12-10) rests in a whaler's carry of its own in third person: the point raised ahead, the
+		// weapon hand low on the rear whipping, the free hand forward on the shaft; in first person it takes the Spear's
+		// carry across the view, point to the left (LivingHarpoonMotions).
+		WeaponArtMotions.registerCarry(ItemInit.living_harpoon.get(), new WeaponArtMotions.Carry(
+				new ArmPose(com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_X,
+						-com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_Y, 0, 0, 1,
+						com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_OFF_X,
+						com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_OFF_Y, 0),
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_X,
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_Y,
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_Z,
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_YAW,
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_PITCH,
+				com.vincenthuto.hemomancy.client.player.LivingHarpoonMotions.CARRY_FP_ROLL));
 		// The Silthmere Glaive and the Unstained Warhammer take both hands (the owner's ruling of 2026-12-05): the glaive
 		// rests in the sword-spear's carry, the warhammer in the unleashed axe's; each renderer sizes its first-person frame
 		// so the same offsets place it.
@@ -68,6 +83,7 @@ public final class WeaponArtMotionRegistrar {
 				-.26F, .06F, -.08F, 0, -.72F, .82F));
 		WeaponTrailRenderer.register(ItemInit.living_axe.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
 		WeaponTrailRenderer.register(ItemInit.living_spear.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
+		WeaponTrailRenderer.register(ItemInit.living_harpoon.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
 		WeaponTrailRenderer.register(ItemInit.living_blade.get(), (stack, gameTime) -> WeaponTrailRenderer.bloodStreak());
 		WeaponTrailRenderer.register(ItemInit.peoples_steeple.get(),
 				(stack, gameTime) -> WeaponTrailRenderer.ghostflame(SteepleFlame.lit(stack, gameTime)));

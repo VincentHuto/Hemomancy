@@ -5,9 +5,13 @@ import com.vincenthuto.hemomancy.common.block.harbinger.BlockBloodEndpoint;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieLeash;
 import com.vincenthuto.hemomancy.common.entity.menagerie.MenagerieRules;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodSampleData;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodVialItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData;
+import com.vincenthuto.hemomancy.common.init.BlockInit;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.EngorgedTickItem;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem;
 import com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVatBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVessels;
 import com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.VatAssembly;
@@ -228,7 +232,7 @@ public class SpecimenVatBlock extends BaseEntityBlock implements BlockBloodEndpo
 		if (player.isShiftKeyDown()) {
 			if (!SpecimenVessels.mayHandle(vat, player)) return InteractionResult.CONSUME;
 			// A lone vat lifts with its creature; a joined vessel gives up one empty vat at a time, never its creature.
-			if (vat.vats() > 1 && vat.kept().occupied()) {
+			if (vat.growing() || (vat.vats() > 1 && vat.kept().occupied())) {
 				player.displayClientMessage(Component.translatable("message.hemomancy.menagerie.vat_too_heavy")
 						.withStyle(ChatFormatting.GRAY), true);
 				return InteractionResult.CONSUME;
@@ -257,6 +261,47 @@ public class SpecimenVatBlock extends BaseEntityBlock implements BlockBloodEndpo
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
 		SpecimenVatBlockEntity vat = vat(level, pos, state);
+		if (vat != null && stack.is(BlockInit.specimen_jar.get().asItem()) && SpecimenJarData.parasite(stack) != null) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				vat.startParasite(server, serverPlayer, stack);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		if (vat != null && !vat.occupied()
+				&& stack.getItem() instanceof com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarBlockItem
+				&& com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData.hasSpecimen(stack)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				vat.transferJar(server, serverPlayer, stack);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		if (vat != null && !vat.occupied() && stack.getItem() instanceof BloodVialItem && BloodSampleData.isFilled(stack)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				vat.seed(server, serverPlayer, stack, hand);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// A Vellum Transfusion Sac fills from the kept creature (temperament transfusion).
+		if (stack.getItem() instanceof VellumTransfusionSacItem && vat != null) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				VellumTransfusionSacItem.fillAt(server, vat.getBlockPos(), vat, serverPlayer, stack, hand);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// An Engorged Tick drinks from the kept creature (temperament transfusion).
+		if (stack.getItem() instanceof EngorgedTickItem && vat != null) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				EngorgedTickItem.drinkAt(server, vat.getBlockPos(), vat, serverPlayer, stack);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// A sinew cord takes a vat-born Lantern Tick out as an Engorged Tick.
+		if (stack.is(ItemInit.sinew_cord.get()) && vat != null && SpecimenVessels.keepsLanternTick(vat)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				SpecimenVessels.tetherTick(server, vat.getBlockPos(), vat, serverPlayer, stack, hand);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (!(stack.getItem() instanceof BloodVialItem) || BloodSampleData.isFilled(stack) || vat == null
 				|| !vat.kept().living()) {
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -277,7 +322,7 @@ public class SpecimenVatBlock extends BaseEntityBlock implements BlockBloodEndpo
 	public double absorbBloodFromBlock(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player,
 			double maxAmount) {
 		SpecimenVatBlockEntity vat = vat(level, pos, state);
-		return vat == null ? 0.0D : SpecimenVessels.absorb(level, vat, player);
+		return vat == null || vat.growing() ? 0.0D : SpecimenVessels.absorb(level, vat, player);
 	}
 
 	@Override

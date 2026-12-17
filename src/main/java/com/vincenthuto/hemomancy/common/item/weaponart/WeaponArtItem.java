@@ -2,6 +2,7 @@ package com.vincenthuto.hemomancy.common.item.weaponart;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -47,11 +48,34 @@ public interface WeaponArtItem {
 		return 0;
 	}
 
+	/**
+	 * The attack button went down with this weapon: true when the weapon takes the press for something of its own (the
+	 * Living Harpoon reels its thrown head home), so no light stroke starts. Server only; asked before any stroke.
+	 */
+	default boolean claimsPress(ServerPlayer player, ItemStack stack) {
+		return false;
+	}
+
+	/**
+	 * Whether {@link #claimsPress} would take a press now, asked on the presser's own client so it does not guess at a
+	 * stroke the server will not play. Safe on both sides.
+	 */
+	default boolean wouldClaimPress(Player player, ItemStack stack) {
+		return false;
+	}
+
 	/** A move began on the server (a sound, a buff's ground flame). */
 	default void moveStarted(ServerPlayer player, ItemStack stack, WeaponMove move) {
 	}
 
 	/** A move's strike window opened this tick (its first strike tick). */
 	default void strikeOpened(ServerPlayer player, ItemStack stack, WeaponMove move) {
+	}
+
+	/**
+	 * A move's hit landed on {@code target} (the Living Harpoon's whale sin). Called once per body after the strike's loop
+	 * over bodies has ended, so the item may remove itself from the hand here. Server only.
+	 */
+	default void struck(ServerPlayer player, ItemStack stack, LivingEntity target) {
 	}
 }

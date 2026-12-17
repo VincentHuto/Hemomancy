@@ -6,6 +6,7 @@ import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerCicatrixAn
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerHermitEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerMnemonistEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerVicarEntity;
+import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerVoyagerEntity;
 import com.vincenthuto.hemomancy.common.entity.npc.unstained.UnstainedZealotEntity;
 import net.minecraft.world.entity.Entity;
 
@@ -24,6 +25,7 @@ public final class DialogueEventSpeakers {
 	private static final List<Class<? extends Entity>> ALCHEMIST = List.of(HarbingerAlchemistEntity.class);
 	private static final List<Class<? extends Entity>> MNEMONIST = List.of(HarbingerMnemonistEntity.class);
 	private static final List<Class<? extends Entity>> ANCHORITE = List.of(HarbingerCicatrixAnchoriteEntity.class);
+	private static final List<Class<? extends Entity>> VOYAGER = List.of(HarbingerVoyagerEntity.class);
 	/** The NPCs a bloodline can recruit (HEMOMANCY_REFERENCE §12). */
 	public static final List<Class<? extends Entity>> RECRUITABLE = List.of(HarbingerVicarEntity.class,
 			HarbingerAlchemistEntity.class, HarbingerMnemonistEntity.class);
@@ -40,6 +42,9 @@ public final class DialogueEventSpeakers {
 			Map.entry(FirstSeparationSpinDialogue.CLEAR, ALCHEMIST),
 			Map.entry(HarbingerMnemonistDialogueTrees.EVENT_RELIQUARY_TAUGHT, MNEMONIST),
 			Map.entry(HarbingerMnemonistDialogueTrees.EVENT_ANCHORITE_COUNSEL, MNEMONIST),
+			Map.entry(WhaleSongDialogue.MNEMONIST_TITHE, MNEMONIST),
+			Map.entry(WhaleSongDialogue.VOYAGER_ACCEPT, VOYAGER),
+			Map.entry(WhaleSongDialogue.VOYAGER_HAND_IN, VOYAGER),
 			Map.entry(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_DIAGNOSIS, ANCHORITE),
 			Map.entry(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D5_REWARD, ANCHORITE),
 			Map.entry(HarbingerCicatrixAnchoriteDialogueTrees.EVENT_D6_REFERRAL, ANCHORITE),

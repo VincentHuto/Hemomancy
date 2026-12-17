@@ -52,7 +52,7 @@ final class IchorianSigilFormGeometry {
 			if (sigil == null || sigil.awakenedForm().isEmpty()) continue;
 			poses.pushPose();
 			poses.translate(at.x - camera.x, at.y - camera.y, at.z - camera.z);
-			draw(poses, batch.vertices(LuxUmbraBatch.Material.ANIMUS), batch.vertices(LuxUmbraBatch.Material.LUX),
+			draw(poses, batch.vertices(LuxUmbraBatch.Material.PLAIN), batch.vertices(LuxUmbraBatch.Material.LUX),
 					sigil, form, camera.subtract(at), right, up, AnimationTime.age(form, partial), partial);
 			poses.popPose();
 		}

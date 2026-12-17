@@ -1,0 +1,305 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "hemomancy:block/blood_still",
+  "blood": "hemomancy:block/blood_still"
+ },
+ "elements": [
+  {
+   "name": "sac_blood",
+   "from": [
+    5.85,
+    8.2,
+    7.1094
+   ],
+   "to": [
+    10.15,
+    9.2,
+    8.8906
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      6.8,
+      10.15,
+      7.8
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      6.8,
+      10.15,
+      7.8
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      7.109,
+      6.8,
+      8.891,
+      7.8
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      7.109,
+      6.8,
+      8.891,
+      7.8
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "sac_blood",
+   "from": [
+    7.1094,
+    8.24,
+    5.85
+   ],
+   "to": [
+    8.8906,
+    9.16,
+    10.15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.109,
+      6.84,
+      8.891,
+      7.76
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      7.109,
+      6.84,
+      8.891,
+      7.76
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      5.85,
+      6.84,
+      10.15,
+      7.76
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      5.85,
+      6.84,
+      10.15,
+      7.76
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      7.109,
+      5.85,
+      8.891,
+      10.15
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      7.109,
+      5.85,
+      8.891,
+      10.15
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "sac_blood",
+   "from": [
+    5.85,
+    8.28,
+    7.1094
+   ],
+   "to": [
+    10.15,
+    9.12,
+    8.8906
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     8,
+     0,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      6.88,
+      10.15,
+      7.72
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      6.88,
+      10.15,
+      7.72
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      7.109,
+      6.88,
+      8.891,
+      7.72
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      7.109,
+      6.88,
+      8.891,
+      7.72
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    }
+   }
+  },
+  {
+   "name": "sac_blood",
+   "from": [
+    5.85,
+    8.32,
+    7.1094
+   ],
+   "to": [
+    10.15,
+    9.08,
+    8.8906
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     0,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      6.92,
+      10.15,
+      7.68
+     ],
+     "texture": "#blood"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      6.92,
+      10.15,
+      7.68
+     ],
+     "texture": "#blood"
+    },
+    "east": {
+     "uv": [
+      7.109,
+      6.92,
+      8.891,
+      7.68
+     ],
+     "texture": "#blood"
+    },
+    "west": {
+     "uv": [
+      7.109,
+      6.92,
+      8.891,
+      7.68
+     ],
+     "texture": "#blood"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      7.109,
+      10.15,
+      8.891
+     ],
+     "texture": "#blood"
+    }
+   }
+  }
+ ]
+}

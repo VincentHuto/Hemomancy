@@ -4,6 +4,7 @@ import com.vincenthuto.hemomancy.client.data.BloodFlowDiagnosticsClientData;
 import com.vincenthuto.hemomancy.client.data.ManipulationCostDiagnosticsClientData;
 import com.vincenthuto.hemomancy.client.data.ManipulationSlotDiagnosticsClientData;
 import com.vincenthuto.hemomancy.client.data.MaxBloodDiagnosticsClientData;
+import com.vincenthuto.hemomancy.client.screen.HumoralCompass;
 import com.vincenthuto.hemomancy.client.screen.skilltree.util.ScreenDrawUtils;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.bloodvolume.BloodFlowContribution;
@@ -182,22 +183,7 @@ public class ScryingDiagnosticsScreen extends AbstractContainerScreen<ScryingDia
 		int cx = x + radius + 4;
 		int cy = y + radius + 14;
 		drawSection(graphics, Component.translatable("screen.hemomancy.scrying_diagnostics_tabs.constitution"), x, y);
-		graphics.hLine(cx - radius, cx + radius, cy, BORDER_DARK);
-		graphics.vLine(cx, cy - radius, cy + radius, BORDER_DARK);
-		drawRing(graphics, cx, cy, radius, BORDER);
-		drawRing(graphics, cx, cy, Math.round(radius * HumoralRules.LEANING_EDGE), BAD);
-		drawRing(graphics, cx, cy, Math.round(radius * HumoralRules.EUKRASIA_EDGE), GOOD);
-		for (EnumBloodTemper temper : EnumBloodTemper.values()) {
-			double angle = Math.toRadians(HumoralRules.angle(temper));
-			int px = cx + (int) Math.round(Math.cos(angle) * radius);
-			int py = cy - (int) Math.round(Math.sin(angle) * radius);
-			graphics.fill(px - 3, py - 3, px + 3, py + 3, BORDER_DARK);
-			graphics.fill(px - 2, py - 2, px + 2, py + 2, temperColor(temper));
-		}
-		int px = cx + Math.round(reading.x() * radius);
-		int py = cy - Math.round(reading.y() * radius);
-		graphics.fill(px - 2, py - 2, px + 3, py + 3, BORDER_DARK);
-		graphics.fill(px - 1, py - 1, px + 2, py + 2, 0xFFFFFFFF);
+		HumoralCompass.draw(graphics, cx, cy, radius, reading, null);
 
 		int textX = x + radius * 2 + 18;
 		int width = 290 - (textX - x);
@@ -229,15 +215,6 @@ public class ScryingDiagnosticsScreen extends AbstractContainerScreen<ScryingDia
 		} else {
 			drawWrapped(graphics, Component.translatable("screen.hemomancy.scrying.constitution.leaning"), textX, line + 4,
 					width, MUTED);
-		}
-	}
-
-	private void drawRing(GuiGraphics graphics, int cx, int cy, int radius, int color) {
-		for (int i = 0; i < 72; i++) {
-			double angle = i * Math.PI * 2 / 72;
-			int px = cx + (int) Math.round(Math.cos(angle) * radius);
-			int py = cy + (int) Math.round(Math.sin(angle) * radius);
-			graphics.fill(px, py, px + 1, py + 1, color);
 		}
 	}
 

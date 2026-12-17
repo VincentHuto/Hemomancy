@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hemomancy:block/mosquito_roost"
+    },
+    "facing=east": {
+      "model": "hemomancy:block/mosquito_roost",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hemomancy:block/mosquito_roost",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hemomancy:block/mosquito_roost",
+      "y": 270
+    }
+  }
+}

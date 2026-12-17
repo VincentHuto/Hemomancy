@@ -1303,6 +1303,10 @@ public class SomaticLoomBlockEntity extends HemoBlockEntity implements IBloodRes
 
 			if (own != null && manip.getName().equals(own.getName())) continue;
 
+			// A form a fitting gives is no memory, so it is never woven, not even as a decoy.
+
+			if (com.vincenthuto.hemomancy.common.item.harbinger.tool.living.LivingStaffWeaponFormRules.isFittingForm(manip.getName())) continue;
+
 			any.add(manip);
 
 			if (manip.getTend().ordinal() == colour) same.add(manip);

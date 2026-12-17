@@ -26,6 +26,26 @@ public final class BloodSampleData {
     public static String donor(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(TAG_DONOR);
     }
+    public static String fieldDonor(net.minecraft.world.entity.Entity donor) {
+        return (com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess.isCultivated(donor) ? "cultivated:" : "")
+                + donor.getStringUUID();
+    }
+
+    /** Old field vials already carry a real donor UUID. Vessel and expedition records have named prefixes. */
+    public static boolean cultivationSource(ItemStack stack) {
+        if (!(stack.getItem() instanceof BloodVialItem) || !isFilled(stack)) return false;
+        if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
+                .contains(com.vincenthuto.hemomancy.common.rite.succession.SuccessionSamples.KEY)) return false;
+        String donor = donor(stack);
+        if (donor.equals("expedition:" + rawSource(stack))) return true;
+        try {
+            UUID.fromString(donor);
+            return true;
+        } catch (IllegalArgumentException noFieldDonor) {
+            return false;
+        }
+    }
+
     public record Profile(ResourceLocation sourceEntityId, List<EnumBloodTemper> tempers,
                           List<ResourceLocation> properties, boolean identified) {
         public Profile {

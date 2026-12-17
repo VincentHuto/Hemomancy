@@ -243,7 +243,7 @@ public class LivingSyringeItem extends LivingItem {
 		Slot slot = prepare(player, syringe);
 		if (slot == null) return InteractionResult.FAIL;
 		boolean single = slot.single();
-		ItemStack sampledVial = store(player, syringe, slot, targetId, target.getStringUUID(), vial -> {
+		ItemStack sampledVial = store(player, syringe, slot, targetId, BloodSampleData.fieldDonor(target), vial -> {
             if (donorBloodline != null) com.vincenthuto.hemomancy.common.rite.succession.SuccessionSamples.fill(vial, target, donorBloodline, donorProfession);
             else if (target instanceof Player donor) com.vincenthuto.hemomancy.common.rite.succession.SuccessionSamples.fill(vial, donor, null, "");
             vial.remove(com.vincenthuto.hemomancy.common.init.DataComponentInit.BLOOD_SAMPLE_IDENTIFIED.get());

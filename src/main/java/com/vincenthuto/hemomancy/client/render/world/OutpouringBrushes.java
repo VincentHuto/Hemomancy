@@ -16,8 +16,11 @@ import java.util.List;
  * the rest of the mod because it is the rest of the mod's art.
  */
 public final class OutpouringBrushes {
-    /** The batch materials, in the toolkit's own order. */
-    public enum Mat { LUX, UMBRA, FLAME, MOLTEN, GLASS, CRUOR, DUCTILIS, ANIMUS, MORTEM }
+    /** The batch materials; {@code PLAIN} is plain blood, {@code ANIMUS} Animus's own (the manipulation looks pass). */
+    public enum Mat {
+        LUX, UMBRA, FLAME, MOLTEN, GLASS, CRUOR, DUCTILIS, ANIMUS, MORTEM, PLAIN;
+        private final LuxUmbraBatch.Material material = LuxUmbraBatch.Material.valueOf(name());
+    }
     /** Shape ids the material shaders decode from UV (see each manipulation_*.fsh). */
     public static final int RIBBON = LuxUmbraGeometry.RIBBON, WISP = LuxUmbraGeometry.WISP, POOL = LuxUmbraGeometry.POOL,
             FOCUS = LuxUmbraGeometry.FOCUS, RIPPLE = LuxUmbraGeometry.RIPPLE, FROST_STRAND = ThermalGeometry.FROST_STRAND;
@@ -32,12 +35,14 @@ public final class OutpouringBrushes {
         BATCH.clear();
         LuxUmbraRenderTypes.begin(time);
         ThermalRenderTypes.begin(time);
-        AnimusMortemRenderTypes.begin(time);
+        PlainBloodRenderTypes.begin(time);
+        AnimusRenderTypes.begin(time);
+        MortemRenderTypes.begin(time);
         FerricDuctilisRenderTypes.begin(time);
         FerricDuctilisGeometry.begin();
     }
 
-    public static VertexConsumer flow(Mat material) { return BATCH.vertices(LuxUmbraBatch.Material.values()[material.ordinal()]); }
+    public static VertexConsumer flow(Mat material) { return BATCH.vertices(material.material); }
     /** Solid frozen blood (the clot cores inside frost shells). */
     public static VertexConsumer core(MultiBufferSource buffers) { return buffers.getBuffer(ThermalRenderTypes.CORE); }
     /** Solid blood-iron: alpha is formation, the ferric shader's rising wet-blood front. */

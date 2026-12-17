@@ -1,0 +1,10 @@
+{
+  "type": "hutoslib:page",
+  "decal": false,
+  "ordinality": 41,
+  "texture": "hemomancy:textures/gui/guide/page.png",
+  "title": "The Transfusion Chair",
+  "subtitle": "A seat for another's blood",
+  "text": "A reclined chair of blood-wood and hematic iron, with a bone Drip Stand at the sitter's right hand. Hang a donor from the stand's hook: a Vellum Transfusion Sac filled at a kept creature, or an Engorged Tick that has fed. Lay a Titration Cannula on the arm board, sit, and the line can open. Sneak with an empty hand to take the bag down, then the cannula. At Degree 3 it is raised as a Working craft. Build its frame beside the Cardinal Focus of a Lesser Working floor or larger, seat Insatiate Vellum in the Focus and light a Sinew Cord and two Bones in the braziers. Feed the frame 300 mL and the floor takes it.",
+  "icon": "hemomancy:transfusion_chair"
+}

@@ -66,7 +66,7 @@ final class WorldRiteFinaleGeometry {
 		Vec3 local = camera.subtract(impact);
 		VertexConsumer black = batch.vertices(LuxUmbraBatch.Material.MORTEM);
 		VertexConsumer molten = batch.vertices(LuxUmbraBatch.Material.MOLTEN);
-		VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.ANIMUS);
+		VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.PLAIN);
 		// The crater: scorched black with a red glow welling in it while it is hot.
 		LuxUmbraGeometry.ground(poses, black, new Vec3(0, 0.012D, 0), 1.8D * reach, LuxUmbraGeometry.POOL,
 				event.index(), CHAR, charred * 0.85F);
@@ -137,7 +137,7 @@ final class WorldRiteFinaleGeometry {
 		poses.pushPose();
 		poses.translate(strike.x - camera.x, strike.y - camera.y, strike.z - camera.z);
 		Vec3 local = camera.subtract(strike);
-		VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.ANIMUS);
+		VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.PLAIN);
 		VertexConsumer molten = batch.vertices(LuxUmbraBatch.Material.MOLTEN);
 		double swell = 1.0D + 0.6D * (1.0D - flash);
 		// The bloom where the daemon broke against the sky, and its hot heart.

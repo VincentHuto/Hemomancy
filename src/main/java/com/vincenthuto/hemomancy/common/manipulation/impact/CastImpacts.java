@@ -4,6 +4,7 @@ import com.vincenthuto.hemomancy.Hemomancy;
 import com.vincenthuto.hemomancy.common.damage.SchoolHitContext;
 import com.vincenthuto.hemomancy.common.init.ManipulationInit;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.animation.CastPresentation;
 import com.vincenthuto.hemomancy.common.manipulation.impact.CastImpactRules.Delivery;
 import net.minecraft.server.level.ServerLevel;
@@ -71,6 +72,7 @@ public final class CastImpacts {
         if (delivery != Delivery.AREA) contact = contact.subtract(toward.normalize().scale(.08));
         double radius = Math.clamp(target.getBbWidth() * 1.4, .6, 2.2);
         ManipulationVisuals.burst(level, ManipulationVisuals.Form.CAST_IMPACT, contact, contact.add(toward.normalize()), radius,
-                CastImpactRules.LIFE, CastImpactRules.encode(hit.primary(), hit.secondary(), delivery, weight));
+                CastImpactRules.LIFE, PlainBlood.mark(CastImpactRules.encode(hit.primary(), hit.secondary(), delivery, weight),
+                        PlainBlood.impactDrawsPlain(hit.ability().getPath(), attacker)));
     }
 }

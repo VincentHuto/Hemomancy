@@ -155,6 +155,11 @@ public final class KeptSpecimen {
 		}
 	}
 
+	/** Whether this creature was born in a vat's brood, read from its saved {@code hemomancy:vat_born} attachment. */
+	public boolean vatBorn() {
+		return specimen.getCompound("neoforge:attachments").getBoolean("hemomancy:vat_born");
+	}
+
 	/** Takes in a creature: its save, its maximum health, and a weakened creature's starting Vigor. */
 	public void keep(CompoundTag saved, float maxHealth, double startVigor, long now) {
 		specimen = saved == null ? new CompoundTag() : saved.copy();

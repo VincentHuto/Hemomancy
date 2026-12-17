@@ -1,5 +1,6 @@
 package com.vincenthuto.hemomancy.common.item.weaponart;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.vincenthuto.hemomancy.Hemomancy;
@@ -59,7 +60,7 @@ public final class WeaponArtService {
 
 	public static void press(ServerPlayer player) {
 		ItemStack stack = player.getMainHandItem();
-		if (!(stack.getItem() instanceof WeaponArtItem art)) return;
+		if (!(stack.getItem() instanceof WeaponArtItem art) || art.claimsPress(player, stack)) return;
 		Session session = WeaponArtSessions.of(player);
 		long now = player.level().getGameTime();
 		if (now < session.switchingUntil) return;
@@ -213,11 +214,12 @@ public final class WeaponArtService {
 		List<LivingEntity> near = player.level().getEntitiesOfClass(LivingEntity.class,
 				player.getBoundingBox().inflate(GATHER), body -> body != player && body.isAlive());
 		Vec3 eye = player.getEyePosition();
+		List<LivingEntity> struck = new ArrayList<>();
 		for (LivingEntity body : near) {
 			// A hit can break the weapon or hand back the Staff; the sweep stops with it.
 			if (player.getMainHandItem().getItem() != session.item || player.getInventory().selected != session.slot) {
 				end(session, true);
-				return;
+				break;
 			}
 			if (session.hit.contains(body.getId()) || !ManipulationCombatHelper.canHarm(player, body)) continue;
 			Vec3 middle = body.position();
@@ -228,8 +230,11 @@ public final class WeaponArtService {
 			session.hit.add(body.getId());
 			if (WeaponArtStrikes.strike(player, body, move, session.charge, art.strikeBonus(player, stack, body), !session.landed)) {
 				session.landed = true;
+				struck.add(body);
 			}
 		}
+		// Told after the loop, so an item that removes itself (the harpoon's whale sin) never pulls the hand out mid-sweep.
+		for (LivingEntity body : struck) art.struck(player, stack, body);
 	}
 
 	/** Whether a blade could reach {@code body}: nothing solid between the wielder's eye and its middle or its eyes. */

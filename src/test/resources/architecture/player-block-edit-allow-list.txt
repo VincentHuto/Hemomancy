@@ -20,6 +20,7 @@
 1	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/decoration/WardenBloomBlock.java	growth, spread, decay or survival on a block tick; no player is the actor
 1	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/ConsecratedBloodwellBlock.java	its own fane's stakes go when the bloodwell heart is removed, a removal that already passed its own checks
 2	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/CovenantThroneBlock.java	changes only its own state or its own parts (fillers, halves, storeys), as a door or lever does
+2	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/TransfusionChairBlock.java	changes only its own state or its own parts (fillers, halves, storeys), as a door or lever does
 3	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/EarthenVeinBlock.java	changes or removes the very block the player used, inside the vanilla use path that already checked mayInteract and the right-click event
 1	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/FruitingBodyCacheBlock.java	changes or removes the very block the player used, inside the vanilla use path that already checked mayInteract and the right-click event
 2	src/main/java/com/vincenthuto/hemomancy/common/block/harbinger/functional/FungalImplantationPylonBlock.java	changes or removes the very block the player used, inside the vanilla use path that already checked mayInteract and the right-click event

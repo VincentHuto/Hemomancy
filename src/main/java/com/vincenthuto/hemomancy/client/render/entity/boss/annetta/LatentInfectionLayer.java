@@ -33,7 +33,7 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
     private static final ResourceLocation TENDRIL = Hemomancy.rloc("textures/entity/boss/annetta/stained_priestess_tendril.png");
     private static final ResourceLocation SKIN = Hemomancy.rloc("textures/entity/boss/annetta/latent_annetta_infection.png");
     /** Height of the floor in the coil base's frame: the knot the serpent body rises from sits on it. */
-    private static final float HEM_FLOOR = 2.0F;
+    private static final float HEM_FLOOR = 10.0F;
     private static final int HEM_DRAGS = 6;
 
     LatentInfectionLayer(RenderLayerParent<LatentAnnettaInfectionEntity, LatentAnnettaInfectionModel> parent) {
@@ -90,9 +90,13 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
         for (int i = 0; i < crown.length; i++) {
             TendrilTube.core(torso, core, crown[i], crownRadii(i, crown[i], seed), i * 0.31F, light, overlay, 0.9F);
         }
+        poseStack.popPose();
+        poseStack.pushPose();
+        model.translateToMaw(poseStack);
+        PoseStack.Pose chest = poseStack.last();
         float[][] maw = maw(seed, time, motion);
         for (int i = 0; i < maw.length; i++) {
-            TendrilTube.core(torso, core, maw[i], mawRadii(maw[i], seed + i), i * 0.17F, light, overlay, 0.8F);
+            TendrilTube.core(chest, core, maw[i], mawRadii(maw[i], seed + i), i * 0.17F, light, overlay, 0.8F);
         }
         poseStack.popPose();
 
@@ -127,14 +131,18 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
             TendrilTube.glow(torso, glow, crown[i], crownRadii(i, crown[i], seed), 1.8F, 0.95F, 0.45F, 0.1F,
                     pulse(crown[i], time + i * 9.0F, strength, 0.02F));
         }
+        poseStack.popPose();
+        poseStack.pushPose();
+        model.translateToMaw(poseStack);
+        PoseStack.Pose chest = poseStack.last();
         for (int i = 0; i < maw.length; i++) {
-            TendrilTube.glow(torso, glow, maw[i], mawRadii(maw[i], seed + i), 1.9F, 1.0F, 0.2F, 0.12F,
+            TendrilTube.glow(chest, glow, maw[i], mawRadii(maw[i], seed + i), 1.9F, 1.0F, 0.2F, 0.12F,
                     pulse(maw[i], time + i * 4.0F, strength * 1.3F, 0.04F));
         }
         // The core: a red bloom that swells with each heartbeat and flares when it blooms the infection.
         float bloom = motion.alive() * motion.grow() * (0.16F + 0.24F * motion.thump() + 0.45F * motion.bloom());
-        TendrilTube.halo(torso, glow, 0.0F, -5.5F, -2.35F, 7.5F, 8.5F, 1.0F, 0.16F, 0.12F, bloom);
-        TendrilTube.halo(torso, glow, 0.0F, -5.5F, -2.4F, 3.2F, 3.8F, 1.0F, 0.55F, 0.3F, bloom * 0.8F);
+        TendrilTube.halo(chest, glow, 0.0F, 0.0F, -5.5F, 8.0F, 10.0F, 1.0F, 0.16F, 0.12F, bloom);
+        TendrilTube.halo(chest, glow, 0.0F, 0.0F, -5.6F, 3.2F, 4.6F, 1.0F, 0.55F, 0.3F, bloom * 0.8F);
         poseStack.popPose();
 
         poseStack.pushPose();
@@ -142,7 +150,7 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
         PoseStack.Pose head = poseStack.last();
         // An ember deep in the empty hood, never quite a face.
         float ember = motion.alive() * motion.grow() * (0.12F + 0.05F * Mth.sin(time * 0.11F) + 0.2F * motion.bloom());
-        TendrilTube.halo(head, glow, 0.0F, -2.4F, -1.6F, 2.6F, 3.4F, 0.9F, 0.12F, 0.1F, ember);
+        TendrilTube.halo(head, glow, 0.0F, -7.0F, -0.6F, 2.6F, 3.4F, 0.9F, 0.12F, 0.1F, ember);
         poseStack.popPose();
 
         poseStack.pushPose();
@@ -173,10 +181,10 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
         return new Wave(amplitude, speed * jitter, phaseA, phaseB, droop);
     }
 
-    // Torso frame: the upper back block spans y -13..-8.5 and z -2.4..2.4; +z is its back, -z its chest.
+    // Roots along the authored dorsal ridge, in the torso joint’s frame.
     private static final float[][] CROWN_ROOTS = {
-            {-2.6F, -12.2F, 2.0F}, {2.6F, -12.2F, 2.0F}, {-1.3F, -10.4F, 2.3F}, {1.3F, -10.4F, 2.3F}, {0.0F, -12.6F, 1.7F},
-            {-3.2F, -11.0F, 1.4F}, {3.2F, -11.0F, 1.4F}};
+            {-3.6F, -15.0F, 5.0F}, {3.0F, -14.0F, 5.0F}, {-1.3F, -10.4F, 6.0F}, {1.3F, -10.4F, 6.0F}, {0.0F, -17.6F, 5.0F},
+            {-4.2F, -11.0F, 4.4F}, {4.0F, -11.0F, 4.4F}};
     private static final float[][] CROWN_HEADINGS = {{130.0F, 46.0F}, {50.0F, 46.0F}, {112.0F, 22.0F}, {68.0F, 22.0F},
             {90.0F, 62.0F}, {165.0F, 18.0F}, {15.0F, 18.0F}};
     private static final float[] CROWN_LENGTH = {20.0F, 18.0F, 15.0F, 16.0F, 24.0F, 11.0F, 12.0F};
@@ -188,7 +196,7 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
         for (int i = 0; i < lines.length; i++) {
             float amplitude = (0.95F + 0.6F * motion.bloom() + 1.1F * motion.spasm()) * alive;
             Heading heading = new Heading(CROWN_HEADINGS[i][0], CROWN_HEADINGS[i][1] + 18.0F * motion.bloom() - 30.0F * (1.0F - alive));
-            float length = CROWN_LENGTH[i] * motion.grow() * (1.0F + 0.2F * motion.bloom());
+            float length = CROWN_LENGTH[i] * motion.grow() * (0.55F + 0.75F * motion.bloom());
             lines[i] = PriestessTendrilRules.integrate(CROWN_ROOTS[i], heading, length, 14,
                     wave(seed, i, amplitude, 0.06F + 0.05F * motion.bloom(), 0.8F * (1.0F - motion.bloom()) + (1.0F - alive) * 3.0F), time);
         }
@@ -203,13 +211,13 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
     /** Thin feelers lolling out of the chest maw round the core; they fan out and stiffen when it blooms. */
     private static float[][] maw(long seed, float time, Motion motion) {
         float alive = motion.alive();
-        float[][] roots = {{-1.3F, -7.4F, -2.2F}, {1.1F, -6.6F, -2.2F}, {-0.5F, -5.0F, -2.2F}, {0.7F, -4.0F, -2.1F}};
+        float[][] roots = {{-1.3F, -1.4F, -2.2F}, {1.1F, -0.6F, -2.2F}, {-0.5F, 1.0F, -2.2F}, {0.7F, 2.0F, -2.1F}};
         float[] azimuths = {-120.0F, -60.0F, -100.0F, -75.0F};
         float[][] lines = new float[roots.length][];
         for (int i = 0; i < roots.length; i++) {
             float spread = 1.0F + 0.6F * motion.bloom();
             Heading heading = new Heading(-90.0F + (azimuths[i] + 90.0F) * spread, -38.0F + 45.0F * motion.bloom());
-            float length = (7.0F + i) * motion.grow() * (1.0F + 0.6F * motion.bloom());
+            float length = (5.0F + i) * motion.grow() * (0.65F + 1.2F * motion.bloom());
             lines[i] = PriestessTendrilRules.integrate(roots[i], heading, length, 10,
                     wave(seed, 10 + i, (1.0F + 0.6F * motion.bloom() + motion.spasm()) * alive, 0.14F, 0.5F + (1.0F - alive) * 2.0F), time);
         }
@@ -223,7 +231,7 @@ final class LatentInfectionLayer extends RenderLayer<LatentAnnettaInfectionEntit
     /** The whip arm runs out into a fine lash that cracks with the blow. */
     private static float[] lash(long seed, float time, Motion motion) {
         float amplitude = (0.45F + 0.9F * motion.lash() + motion.spasm()) * motion.alive();
-        return PriestessTendrilRules.integrate(new float[]{0.0F, 4.4F, 0.0F}, new Heading(0.0F, -84.0F),
+        return PriestessTendrilRules.integrate(new float[]{0.0F, 0.0F, 0.0F}, new Heading(-45.0F, -45.0F),
                 12.0F * motion.grow() * (1.0F + 0.25F * motion.lash()), 14,
                 wave(seed, 20, amplitude, 0.12F + 0.3F * motion.lash(), 0.0F), time);
     }

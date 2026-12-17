@@ -54,7 +54,7 @@ final class NapalmGeometry {
             Vec3 origin, double time, float age, float alpha, @Nullable Entity body) {
         if (alpha <= 0) return;
         VertexConsumer flame = batch.vertices(LuxUmbraBatch.Material.FLAME);
-        VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.ANIMUS);
+        VertexConsumer blood = batch.vertices(LuxUmbraBatch.Material.PLAIN);
         switch (packet.form()) {
             case NAPALM_BURST -> burst(packet, p, flame, blood, eye, right, up, time, age, alpha);
             case NAPALM_ORB -> {

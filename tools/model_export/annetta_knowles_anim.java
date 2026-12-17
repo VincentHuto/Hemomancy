@@ -1,6 +1,5 @@
 	/** Chooses hair, tick and head visibility for the look about to render. */
 	public void prepare(AnnettaLooks.Look look, float tickSwell, boolean headVisible) {
-		this.look = look;
 		this.tickSwell = tickSwell;
 		boolean purged = AnnettaLooks.purged(look);
 		this.longHair.visible = !purged;
@@ -77,7 +76,8 @@
 				&& !(state == EncounterState.PURGING)) {
 			plantFeet();
 		}
-		drapeRobe();
+		drapeRobe(state);
+		setAccessoryMotion(ageInTicks, walk, state);
 
 		float pulse = Mth.sin(ageInTicks * 0.3F) * 0.04F * this.tickSwell;
 		this.tickAbdomen.xScale = 1.0F + 1.6F * this.tickSwell + pulse;
@@ -431,7 +431,7 @@
 	/** Sitting on the floor with her knees drawn up, arms wrapped round them, face pressed down, trembling. */
 	private void cower(float ageInTicks) {
 		float tremble = Mth.sin(ageInTicks * 0.9F) * 0.03F;
-		this.root.y += 10.0F;
+		this.root.y += 9.0F;
 		this.rightLeg.xRot = -2.15F;
 		this.leftLeg.xRot = -2.15F;
 		this.rightLeg.yRot = 0.14F;
@@ -625,7 +625,14 @@
 	 * The robe hangs from her hips, not her shoulders. The side panels hang halfway between the thighs so the robe
 	 * opens at the sides as little as it can; the front and back panels each follow the thigh that pushes into them.
 	 */
-	private void drapeRobe() {
+	private void drapeRobe(EncounterState state) {
+		if (state == EncounterState.COWERING) {
+			// She sits with her knees drawn up. The front rises with them and the back pools on the floor.
+			this.robeSkirt.xRot = -1.47F;
+			this.skirtFront.xRot = -0.39F;
+			this.skirtBack.xRot = 2.95F;
+			return;
+		}
 		float swing = this.robeSkirt.xRot;
 		float front = Math.min(swing, Math.min(this.rightLeg.xRot, this.leftLeg.xRot));
 		float back = Math.max(swing, Math.max(this.rightLeg.xRot, this.leftLeg.xRot));
@@ -635,24 +642,33 @@
 		this.skirtBack.xRot = back - sides;
 	}
 
+	/** The plait follows head and torso motion, while the belt censer sways with her gait. */
+	private void setAccessoryMotion(float age, float walk, EncounterState state) {
+		float tremble = state == EncounterState.COWERING ? Mth.sin(age * 0.9F) : 0.0F;
+		float lean = this.body.xRot + this.head.xRot * 0.6F;
+		this.backBraid.xRot += Mth.clamp(-lean * 0.45F + walk * 0.14F, -0.32F, 0.28F);
+		this.backBraid.zRot += walk * 0.09F + tremble * 0.025F;
+		this.lowerPlait.xRot += walk * 0.16F - tremble * 0.035F;
+		this.lowerPlait.zRot += walk * 0.08F;
+		this.looseTempleLock.xRot += Mth.clamp(-lean * 0.28F, -0.23F, 0.23F);
+		this.beltCenser.xRot += walk * 0.28F + tremble * 0.035F;
+		this.beltCenser.zRot += Mth.sin(age * 0.24F) * 0.02F + walk * 0.10F;
+	}
+
 	// ---------------------------------------------------------------- held items
 
 	@Override
 	public void translateToHand(HumanoidArm arm, PoseStack poseStack) {
-		// Through the hips, torso, shoulder and elbow to the hand. Slim arms sit half a pixel inward as on the player
-		// model, and held items expect the hand ten pixels down the arm, so the forearm frame is lifted back to a
-		// virtual shoulder.
+		// Transform through the elbow, then place the vanilla hand frame at the longer cassock sleeve's fist.
 		ModelPart upper = arm == HumanoidArm.LEFT ? this.leftArm : this.rightArm;
 		ModelPart lower = arm == HumanoidArm.LEFT ? this.leftForearm : this.rightForearm;
 		float inset = arm == HumanoidArm.RIGHT ? 0.5F : -0.5F;
 		this.root.translateAndRotate(poseStack);
 		this.hips.translateAndRotate(poseStack);
 		this.body.translateAndRotate(poseStack);
-		upper.x += inset;
 		upper.translateAndRotate(poseStack);
-		upper.x -= inset;
 		lower.translateAndRotate(poseStack);
-		poseStack.translate(-lower.x / 16.0F, -lower.y / 16.0F, 0.0F);
+		poseStack.translate((inset - lower.x) / 16.0F, (2.0F - lower.y) / 16.0F, 0.0F);
 	}
 
 	/**

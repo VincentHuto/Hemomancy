@@ -55,6 +55,22 @@ public final class ItemPropertiesRegistrar {
                     (stack, level, entity, seed) -> com.vincenthuto.hemomancy.common.item.harbinger.ThelemicMemoryTinctureItem.isJug(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ItemInit.tincture_carrion_metabolism.get(), Hemomancy.rloc("jug"),
                     (stack, level, entity, seed) -> com.vincenthuto.hemomancy.common.item.harbinger.ThelemicMemoryTinctureItem.isJug(stack) ? 1.0F : 0.0F);
+            // A Vellum Transfusion Sac flushes while it holds fresh blood and goes bloodless again as it empties or clots.
+            ItemProperties.register(ItemInit.vellum_transfusion_sac.get(), Hemomancy.rloc("filled"),
+                    (stack, level, entity, seed) -> {
+                        net.minecraft.world.level.Level from = level != null ? level
+                                : entity != null ? entity.level() : net.minecraft.client.Minecraft.getInstance().level;
+                        return from == null ? 0.0F : (float) com.vincenthuto.hemomancy.common.item.harbinger.transfusion
+                                .VellumTransfusionSacItem.fullness(stack, from.getGameTime());
+                    });
+            // An Engorged Tick's skin stretches clear as it fills and goes slack as it eats its load or is drawn.
+            ItemProperties.register(ItemInit.engorged_tick.get(), Hemomancy.rloc("engorged"),
+                    (stack, level, entity, seed) -> {
+                        net.minecraft.world.level.Level from = level != null ? level
+                                : entity != null ? entity.level() : net.minecraft.client.Minecraft.getInstance().level;
+                        return from == null ? 0.0F : (float) com.vincenthuto.hemomancy.common.item.harbinger.transfusion
+                                .EngorgedTickItem.fullness(stack, from.getGameTime());
+                    });
             ItemProperties.register(com.vincenthuto.hemomancy.common.init.BlockInit.house_marker.get().asItem(),
                     Hemomancy.rloc("house"), (stack, world, entity, seed) ->
                             com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.HouseMarkerBlockItem

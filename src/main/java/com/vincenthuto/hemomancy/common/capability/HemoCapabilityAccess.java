@@ -41,6 +41,8 @@ import com.vincenthuto.hemomancy.common.tile.IBloodReservoir;
 import com.vincenthuto.hemomancy.common.tile.IWhiteHumorTile;
 import com.vincenthuto.hutoslib.common.book.knowledge.IBookKnowledge;
 import net.minecraft.world.entity.Entity;
+import com.vincenthuto.hemomancy.common.entity.menagerie.WildParasiteState;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -87,6 +89,15 @@ public static com.vincenthuto.hemomancy.common.capability.player.harbinger.circu
 
 public static com.vincenthuto.hemomancy.common.capability.player.harbinger.court.CourtProgress courtProgress(Player player) {
     return player.getData(HemoAttachmentTypes.COURT_PROGRESS);
+}
+
+public static com.vincenthuto.hemomancy.common.capability.player.harbinger.voyager.WhaleSongProgress whaleSong(Player player) {
+    return player.getData(HemoAttachmentTypes.WHALE_SONG);
+}
+
+/** Whether the player has Long Dive state at all; read it first where creating the attachment would be a side effect. */
+public static boolean hasWhaleSong(Player player) {
+    return player.hasData(HemoAttachmentTypes.WHALE_SONG);
 }
 
 public static com.vincenthuto.hemomancy.common.encounter.ChamberAccess chamberAccess(Player player) {
@@ -228,6 +239,42 @@ public static long getSampleDrawnUntil(Entity entity) {
 
 public static void setSampleDrawnUntil(Entity entity, long until) {
     entity.setData(HemoAttachmentTypes.SAMPLE_DRAWN_UNTIL, until);
+}
+
+/** Whether this creature was born in a Specimen Vat's brood. Reading never creates the attachment. */
+public static void addTickFeedingDamage(LivingEntity animal, float amount) {
+    animal.setData(HemoAttachmentTypes.TICK_FEEDING_DAMAGE,
+            animal.getData(HemoAttachmentTypes.TICK_FEEDING_DAMAGE) + amount);
+}
+
+public static float tickFeedingDamage(LivingEntity animal) {
+    return animal.getData(HemoAttachmentTypes.TICK_FEEDING_DAMAGE);
+}
+
+public static WildParasiteState wildParasites(Entity entity) {
+    return entity.hasData(HemoAttachmentTypes.WILD_PARASITES) ? entity.getData(HemoAttachmentTypes.WILD_PARASITES)
+            : WildParasiteState.UNCHECKED;
+}
+
+public static void setWildParasites(Entity entity, WildParasiteState state) {
+    entity.setData(HemoAttachmentTypes.WILD_PARASITES, state);
+}
+
+public static boolean isCultivated(Entity entity) {
+    return isVatBorn(entity) || entity.hasData(HemoAttachmentTypes.VAT_GROWN) && entity.getData(HemoAttachmentTypes.VAT_GROWN);
+}
+
+public static void markVatGrown(Entity entity) {
+    entity.setData(HemoAttachmentTypes.VAT_GROWN, true);
+}
+
+public static boolean isVatBorn(Entity entity) {
+    return entity.hasData(HemoAttachmentTypes.VAT_BORN) && entity.getData(HemoAttachmentTypes.VAT_BORN);
+}
+
+/** Marks this creature as born in a Specimen Vat's brood; the mark is saved with it, so it rides into a jar or a tick. */
+public static void markVatBorn(Entity entity) {
+    entity.setData(HemoAttachmentTypes.VAT_BORN, true);
 }
 
 /** What a Dead Pledge left owed at the player's last logout; 0 with nothing saved (BM-89). */

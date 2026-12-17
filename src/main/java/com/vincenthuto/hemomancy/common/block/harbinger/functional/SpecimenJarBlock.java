@@ -4,10 +4,13 @@ import com.mojang.serialization.MapCodec;
 import com.vincenthuto.hemomancy.common.block.harbinger.BlockBloodEndpoint;
 import com.vincenthuto.hemomancy.common.block.shared.WaterloggedBlockSupport;
 import com.vincenthuto.hemomancy.common.init.BlockEntityInit;
+import com.vincenthuto.hemomancy.common.init.ItemInit;
 import com.vincenthuto.hemomancy.common.init.EntityInit;
 import com.vincenthuto.hemomancy.common.item.harbinger.BloodVialItem;
 import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenCaptureRules;
 import com.vincenthuto.hemomancy.common.item.harbinger.tile.functional.SpecimenJarData;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.EngorgedTickItem;
+import com.vincenthuto.hemomancy.common.item.harbinger.transfusion.VellumTransfusionSacItem;
 import com.vincenthuto.hemomancy.common.tile.harbinger.functional.SpecimenJarBlockEntity;
 import com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenBrood;
 import com.vincenthuto.hemomancy.common.tile.harbinger.menagerie.SpecimenVessels;
@@ -142,10 +145,12 @@ public class SpecimenJarBlock extends BaseEntityBlock implements SimpleWaterlogg
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
 		super.setPlacedBy(level, pos, state, placer, stack);
-		if (!level.isClientSide && level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity jar
-				&& SpecimenJarData.hasSpecimen(stack)) {
-			jar.kept().loadFromItem(stack, level.getGameTime());
-			jar.sendUpdates();
+		if (!level.isClientSide && level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity jar) {
+			if (SpecimenJarData.parasite(stack) != null) jar.setParasite(SpecimenJarData.parasite(stack));
+			else if (SpecimenJarData.hasSpecimen(stack)) {
+				jar.kept().loadFromItem(stack, level.getGameTime());
+				jar.sendUpdates();
+			}
 		}
 	}
 
@@ -179,6 +184,7 @@ public class SpecimenJarBlock extends BaseEntityBlock implements SimpleWaterlogg
 		}
 
 		ItemStack stack = new ItemStack(this);
+		SpecimenJarData.setParasite(stack, jar.parasite());
 		if (jar.hasSpecimen()) {
 			jar.kept().saveToItem(stack);
 		}
@@ -193,6 +199,27 @@ public class SpecimenJarBlock extends BaseEntityBlock implements SimpleWaterlogg
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
+		// A Vellum Transfusion Sac fills from the kept creature (temperament transfusion).
+		if (stack.getItem() instanceof VellumTransfusionSacItem && level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity jar) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				VellumTransfusionSacItem.fillAt(server, pos, jar, serverPlayer, stack, hand);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// An Engorged Tick drinks from the kept creature (temperament transfusion).
+		if (stack.getItem() instanceof EngorgedTickItem && level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity tickJar) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				EngorgedTickItem.drinkAt(server, pos, tickJar, serverPlayer, stack);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
+		// A sinew cord takes a vat-born Lantern Tick out as an Engorged Tick.
+		if (stack.is(ItemInit.sinew_cord.get()) && level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity cordJar && SpecimenVessels.keepsLanternTick(cordJar)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+				SpecimenVessels.tetherTick(server, pos, cordJar, serverPlayer, stack, hand);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
 		if (!(stack.getItem() instanceof BloodVialItem) || com.vincenthuto.hemomancy.common.item.harbinger.BloodSampleData.isFilled(stack)
 				|| !(level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity jar) || !jar.kept().living()) {
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -226,6 +253,18 @@ public class SpecimenJarBlock extends BaseEntityBlock implements SimpleWaterlogg
 			double maxAmount) {
 		return level.getBlockEntity(pos) instanceof SpecimenJarBlockEntity jar
 				? SpecimenVessels.project(jar, player, pos, maxAmount) : 0.0D;
+	}
+
+	@Override
+	protected java.util.List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+		var drops = super.getDrops(state, params);
+		if (params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+				instanceof SpecimenJarBlockEntity jar && jar.parasite() != null) {
+			for (ItemStack drop : drops) {
+				if (drop.is(asItem())) SpecimenJarData.setParasite(drop, jar.parasite());
+			}
+		}
+		return drops;
 	}
 
 	@Override

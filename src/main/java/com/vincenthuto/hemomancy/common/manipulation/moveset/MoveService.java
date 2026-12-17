@@ -7,6 +7,7 @@ import com.vincenthuto.hemomancy.common.capability.player.harbinger.cling.ClingS
 import com.vincenthuto.hemomancy.common.manipulation.BloodManipulation;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationCastSounds;
 import com.vincenthuto.hemomancy.common.manipulation.ManipulationVisuals;
+import com.vincenthuto.hemomancy.common.manipulation.PlainBlood;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingPulse;
 import com.vincenthuto.hemomancy.common.manipulation.verb.SculptingRules;
 import com.vincenthuto.hemomancy.common.manipulation.verb.Verb;
@@ -473,7 +474,7 @@ public final class MoveService {
 		player.resetFallDistance();
 		// A dry pulse lands softer than the client guessed, so its motion is sent; a predicted full one is already moving.
 		if (!predicted || workScale < 1.0D) player.hurtMarked = true;
-		ManipulationVisuals.attached(player, ManipulationVisuals.Form.RUSH, 1, parts().rushLookTicks(), 1);
+		ManipulationVisuals.attached(player, ManipulationVisuals.Form.RUSH, 1, parts().rushLookTicks(), PlainBlood.forCaster(player, 1));
 		ManipulationCastSounds.play(player.level(), player, owner);
 	}
 

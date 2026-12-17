@@ -41,7 +41,7 @@ public final class BestiaryEntityPreview {
 			Map.entry(Hemomancy.rloc("blood_lantern_jelly"), EntityInit.blood_lantern_jelly),
 			Map.entry(Hemomancy.rloc("chalybeate_snail"), EntityInit.chalybeate_snail),
 			Map.entry(Hemomancy.rloc("chitinite"), EntityInit.chitinite),
-			Map.entry(Hemomancy.rloc("crimson_doe"), EntityInit.crimson_doe),
+			Map.entry(Hemomancy.rloc("hollowhind"), EntityInit.hollowhind),
 			Map.entry(Hemomancy.rloc("desiccant"), EntityInit.desiccant),
 			Map.entry(Hemomancy.rloc("fervent_chitinite"), EntityInit.fervent_chitinite),
 			Map.entry(Hemomancy.rloc("hematic_burrower"), EntityInit.hematic_burrower),

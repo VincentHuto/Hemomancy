@@ -1,0 +1,9 @@
+newmtl living_staff_whalesong_scrimshaw
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hemomancy:item/living_staff/living_staff_whalesong_scrimshaw
+
+newmtl living_staff_whalesong_scrimshaw_glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd hemomancy:item/living_staff/living_staff_whalesong_scrimshaw_glow

@@ -3,6 +3,7 @@ package com.vincenthuto.hemomancy.common.entity.npc.dialogue.route;
 import com.vincenthuto.hemomancy.common.capability.HemoCapabilityAccess;
 import com.vincenthuto.hemomancy.common.capability.player.harbinger.court.CourtDiscoveryProgress;
 import com.vincenthuto.hemomancy.common.entity.npc.harbinger.HarbingerVoyagerEntity;
+import com.vincenthuto.hemomancy.common.mission.voyager.LongDive;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,8 +13,8 @@ import java.util.function.Predicate;
 import com.vincenthuto.hemomancy.common.entity.npc.dialogue.*;
 
 /**
- * The Voyager's dialogue events: being observed, and the Brined Court: explaining it, reading a Brine-Sealed Letter
- * and issuing the Relay Chart.
+ * The Voyager's dialogue events: being observed, the Brined Court (explaining it, reading a Brine-Sealed Letter and
+ * issuing the Relay Chart), and the Long Dive (taking it, and handing in a whale song).
  */
 final class VoyagerDialogueEvents {
 	private VoyagerDialogueEvents() {
@@ -31,6 +32,10 @@ final class VoyagerDialogueEvents {
 		case CourtDiscoveryDialogue.VOYAGER_LETTER -> event.setRewardDelivered(
 				court(player, event.getEntityId(), CourtDiscoveryProgress::recordLetter));
 		case CourtDiscoveryDialogue.VOYAGER_CHART -> event.setRewardDelivered(court(player, event.getEntityId(), ignored -> false));
+		case WhaleSongDialogue.VOYAGER_ACCEPT -> event.setRewardDelivered(
+				LongDive.accept(player, player.level().getEntity(event.getEntityId())));
+		case WhaleSongDialogue.VOYAGER_HAND_IN -> event.setRewardDelivered(
+				LongDive.handIn(player, player.level().getEntity(event.getEntityId())) != LongDive.HandIn.REFUSED);
 		default -> {
 			return false;
 		}

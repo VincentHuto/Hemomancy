@@ -100,7 +100,9 @@ public final class ManipulationAmbientParticles {
     }
 
     private static EnumBloodTemper school(ManipulationVisualPacket packet) {
-        return EnumBloodTemper.valueOf(ManipulationMaterials.forForm(packet.form()).name());
+        var material=ManipulationMaterials.forForm(packet.form());
+        // Plain blood is no Temper: its cues read as the plain kit's school, Animus.
+        return material==ManipulationMaterials.PLAIN?EnumBloodTemper.ANIMUS:EnumBloodTemper.valueOf(material.name());
     }
 
     private static boolean ready(ClientLevel level,Vec3 at) {

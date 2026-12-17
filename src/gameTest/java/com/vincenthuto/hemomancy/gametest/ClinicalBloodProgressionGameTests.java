@@ -4466,6 +4466,9 @@ public final class ClinicalBloodProgressionGameTests {
 		if (type == com.vincenthuto.hemomancy.common.mission.vicar.VoyagerIntroductionProgress.class) {
 			return new com.vincenthuto.hemomancy.common.mission.vicar.VoyagerIntroductionProgress(true, false);
 		}
+		if (type == com.vincenthuto.hemomancy.common.mission.voyager.LongDiveProgress.class) {
+			return new com.vincenthuto.hemomancy.common.mission.voyager.LongDiveProgress(true, true, false, true, false);
+		}
 		if (type == com.vincenthuto.hemomancy.common.mission.alchemist.MorphlingHandlingProgress.class) {
 			return new com.vincenthuto.hemomancy.common.mission.alchemist.MorphlingHandlingProgress(true, false);
 		}

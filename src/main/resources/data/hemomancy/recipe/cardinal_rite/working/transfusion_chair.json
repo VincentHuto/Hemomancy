@@ -1,0 +1,76 @@
+{
+  "type": "hemomancy:cardinal_rite_recipe",
+  "id": "hemomancy:cardinal_rite/working/transfusion_chair",
+  "bloodCost": 0,
+  "riteType": "lesser",
+  "purpose": "making",
+  "required_degree": 3,
+  "rankup": false,
+  "riteName": "Working of the Transfusion Chair",
+  "riteDescription": "Build the Transfusion Chair and its stand beside the Cardinal Focus, feed it, and let the Working floor take it.",
+  "floor": "hemomancy:working_lesser",
+  "medium": {
+    "item": "hemomancy:insatiate_vellum"
+  },
+  "brazier_signature": [
+    {
+      "ingredient": {
+        "item": "hemomancy:sinew_cord"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:bone"
+      },
+      "count": 2
+    }
+  ],
+  "subject": {
+    "pattern": [
+      [
+        "  B",
+        " VH",
+        "PPH"
+      ]
+    ],
+    "key": {
+      "B": {
+        "block": "minecraft:bone_block"
+      },
+      "V": {
+        "block": "hemomancy:vivianite_glass"
+      },
+      "H": {
+        "block": "hemomancy:hematic_iron_block"
+      },
+      "P": {
+        "block": "hemomancy:blood_wood_planks"
+      }
+    },
+    "feed": 300
+  },
+  "result": {
+    "id": "hemomancy:transfusion_chair"
+  },
+  "ceremony": {
+    "profile": "simple",
+    "anchors": [],
+    "support_sockets": [],
+    "waves": [],
+    "guaranteed_waves": [],
+    "fragile_offsets": [],
+    "target_duration_ticks": 600,
+    "focus": "living_staff",
+    "required_helpers": 0,
+    "helper_roles": [],
+    "still_interval_ticks": 0,
+    "atmosphere": {
+      "fog": "faint",
+      "lightning": false,
+      "dome": false
+    },
+    "failure": "safe_retry",
+    "culmination": "forging"
+  }
+}

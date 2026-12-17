@@ -88,9 +88,9 @@ public class BloodAvatarLayer<T extends LivingEntity, M extends HumanoidModel<T>
 		applyEmergencePose(ms, transition, avatarScale);
 		RenderType renderType = transition.warping()
 				? bloodTransitionType(player, ms, age, transition)
-				: com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes.AVATAR;
+				: com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes.AVATAR;
 		VertexConsumer consumer = pBuffer.getBuffer(renderType);
-        com.vincenthuto.hemomancy.client.render.world.AnimusMortemRenderTypes.begin(AnimationTime.gameTime(player.level(), pPartialTicks));
+        com.vincenthuto.hemomancy.client.render.world.PlainBloodRenderTypes.begin(AnimationTime.gameTime(player.level(), pPartialTicks));
         if(!transition.warping())consumer=new com.vincenthuto.hemomancy.client.render.world.BloodSurfaceVertices(consumer);
 		modelBloodAvatar.renderToBuffer(ms, consumer, pPackedLight, OverlayTexture.NO_OVERLAY,
 				transition.warping() ? BLOOD_TRANSITION_COLOR : packColor(0.5F, 0.5F, 0.5F, 0.3F));
